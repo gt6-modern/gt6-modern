@@ -243,28 +243,22 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
     }
 
     void loadMachineData(CompoundTag machine, HolderLookup.Provider registries) {
-        int schemaVersion = machine.getInt(SCHEMA_VERSION);
-        if (schemaVersion < 1 || schemaVersion > PERSISTENCE_SCHEMA_VERSION) {
-            throw new IllegalArgumentException(
-                "Unsupported Crusher persistence schema: " + schemaVersion
-            );
-        }
+        machine = CrusherStateMigrations.migrate(machine);
         if (!machine.contains(INVENTORY, Tag.TAG_COMPOUND)
-            || !machine.contains(PROCESSING, Tag.TAG_COMPOUND)) {
+            || !machine.contains(PROCESSING, Tag.TAG_COMPOUND)
+            || !machine.contains(KINETIC_ENERGY, Tag.TAG_COMPOUND)) {
             throw new IllegalArgumentException("Incomplete Crusher persistent state");
         }
 
         ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(
             machine.getCompound(PROCESSING)
         );
+        var restoredKinetic = KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY));
+        KineticEnergyBuffer validatedKinetic = new KineticEnergyBuffer(16, 32, 64, 64);
+        validatedKinetic.restore(restoredKinetic);
         inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
         processing.restoreState(restored);
-        if (schemaVersion >= 2) {
-            if (!machine.contains(KINETIC_ENERGY, Tag.TAG_COMPOUND)) {
-                throw new IllegalArgumentException("Incomplete Crusher kinetic state");
-            }
-            kineticEnergy.restore(KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY)));
-        }
+        kineticEnergy.restore(restoredKinetic);
     }
 
     private static int syncInt(long value) {

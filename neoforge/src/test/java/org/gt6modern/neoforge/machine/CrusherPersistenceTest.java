@@ -82,6 +82,10 @@ class CrusherPersistenceTest {
         CompoundTag legacySchema = current.copy();
         legacySchema.putInt("schema_version", 1);
         legacySchema.remove("kinetic_energy");
+        CompoundTag migratedTag = CrusherStateMigrations.migrate(legacySchema);
+        assertEquals(1, legacySchema.getInt("schema_version"));
+        assertEquals(2, migratedTag.getInt("schema_version"));
+        assertTrue(migratedTag.contains("kinetic_energy", net.minecraft.nbt.Tag.TAG_COMPOUND));
         CrusherBlockEntity migrated = crusher();
         migrated.loadMachineData(legacySchema, REGISTRIES);
         assertEquals(0, migrated.kineticEnergy().storedUnits());

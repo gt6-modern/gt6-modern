@@ -327,3 +327,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `Loader_Recipes_Alloys.mix` supplies exact 3:1:4 amounts, selector 2, energy 16 and duration 4; Mixer ID 20181 consumes `TD.Energy.RU`.
 - **Intentional differences:** The recipe is data-loadable and matchable but not yet executable in-world. This is an explicit safe boundary, not a KU-powered compatibility shortcut. Legacy fluid registry names become T060 stable IDs.
 - **Tests or evidence:** Pure-core tests pin every value, volume conservation, order-independent matching, exact selector/family/power gating and invalid duplicate rejection. NeoForge tests cover codec round-trip, unknown-fluid failure context, transactional reload and generated equivalence; automated dedicated-server logs assert one loaded fluid recipe.
+
+### D030 — Persistent schemas migrate through adjacent, explicit hooks
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T070
+- **Context:** Crusher and Bronze Steam Engine schemas were already versioned, but defaults and migration branches were distributed between NBT readers and core restore methods. That pattern becomes difficult to audit as more machines and item-owned state are introduced.
+- **Decision:** Use a pure-Java `SchemaMigrationPlan` that reads stable integer versions and applies registered one-version hooks in order. Every hook must produce exactly the next version; absent, skipped, invalid and future versions fail closed. The Engine declares 1 -> 2 -> 3 semantic migrations and the Crusher declares 1 -> 2 at its mutable NBT envelope, without mutating the caller's tag.
+- **Legacy behavior:** Legacy machine classes read and wrote evolving raw NBT fields directly, including progress, stopped state, tanks and energy. The modern port preserves semantic recovery, not the raw 1.7.10 layout.
+- **Intentional differences:** No GregTech 6 / Minecraft 1.7.10 world conversion is attempted. Modern migrations are schema-local, adjacent and explicit rather than accepting fields opportunistically.
+- **Tests or evidence:** `SchemaMigrationPlanTest` covers ordered chains, current-state identity, missing hooks, invalid/future versions, skipped versions and duplicate hooks. Engine and Crusher persistence tests cover their complete historical chains and caller-state isolation.

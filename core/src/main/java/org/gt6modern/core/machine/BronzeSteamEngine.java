@@ -138,13 +138,9 @@ public final class BronzeSteamEngine {
     }
 
     public void restore(SteamEngineSnapshot snapshot) {
-        Objects.requireNonNull(snapshot, "snapshot");
-        if (snapshot.schemaVersion() < 1
-            || snapshot.schemaVersion() > SteamEngineSnapshot.CURRENT_SCHEMA_VERSION) {
-            throw new IllegalArgumentException(
-                "Unsupported steam engine schema: " + snapshot.schemaVersion()
-            );
-        }
+        snapshot = SteamEngineStateMigrations.migrate(
+            Objects.requireNonNull(snapshot, "snapshot")
+        );
         if (snapshot.storedKineticUnits() > KINETIC_CAPACITY) {
             throw new IllegalArgumentException(
                 "Saved kinetic energy exceeds engine capacity: "
@@ -152,22 +148,16 @@ public final class BronzeSteamEngine {
             );
         }
         requireFluid(snapshot.steamTank(), StarterFluids.STEAM, "steam");
-        if (snapshot.schemaVersion() >= 3) {
-            requireFluid(
-                snapshot.condensateTank(),
-                StarterFluids.DISTILLED_WATER,
-                "condensate"
-            );
-        }
-        steamTank.restore(snapshot.steamTank());
-        condensateTank.restore(
-            snapshot.schemaVersion() < 3
-                ? org.gt6modern.core.fluid.FluidTankSnapshot.empty()
-                : snapshot.condensateTank()
+        requireFluid(
+            snapshot.condensateTank(),
+            StarterFluids.DISTILLED_WATER,
+            "condensate"
         );
+        steamTank.restore(snapshot.steamTank());
+        condensateTank.restore(snapshot.condensateTank());
         storedKineticUnits = snapshot.storedKineticUnits();
         stopped = snapshot.stopped();
-        pistonPhase = snapshot.schemaVersion() == 1 ? 0 : snapshot.pistonPhase();
+        pistonPhase = snapshot.pistonPhase();
     }
 
     private static void requireFluid(

@@ -386,6 +386,21 @@ No full network rebuild every tick.
 
 Modern saves store semantic state with a schema version.
 
+T070 makes version changes explicit through a shared pure-Java
+`SchemaMigrationPlan`. A state owner declares one hook for each adjacent
+version, and every hook must return exactly the next version. Missing hooks,
+version jumps, zero/negative versions and future versions fail closed. The
+Bronze Steam Engine uses the shared plan for its schema 1 -> 2 -> 3 chain; the
+NeoForge Crusher envelope uses the same mechanism for schema 1 -> 2. Platform
+NBT is decoded only after the envelope reaches the current schema, while core
+snapshots remain Minecraft-free. Migration always works on caller-independent
+state where the representation is mutable.
+
+These are migrations between GT6 Modern schemas only. There is deliberately no
+raw GregTech 6 / Minecraft 1.7.10 world conversion in v0.x. A future item-owned
+component can use the same adjacent-version discipline without treating a
+placed machine's world state as item state.
+
 Example conceptual shape:
 
 ```text

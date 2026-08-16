@@ -148,6 +148,22 @@ class BronzeSteamEngineTest {
             2
         ));
         assertEquals(0, engine.condensateTank().amountMb());
+        assertEquals(SteamEngineSnapshot.CURRENT_SCHEMA_VERSION, engine.snapshot().schemaVersion());
+
+        BronzeSteamEngine schemaOne = new BronzeSteamEngine();
+        schemaOne.restore(new SteamEngineSnapshot(
+            1,
+            FluidTankSnapshot.of(new FluidVolume(StarterFluids.STEAM, 200)),
+            FluidTankSnapshot.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
+            10,
+            true,
+            3
+        ));
+        assertEquals(SteamEngineSnapshot.CURRENT_SCHEMA_VERSION, schemaOne.snapshot().schemaVersion());
+        assertEquals(0, schemaOne.pistonPhase());
+        assertEquals(0, schemaOne.condensateTank().amountMb());
+        assertEquals(200, schemaOne.steamTank().amountMb());
+        assertEquals(10, schemaOne.storedKineticUnits());
 
         assertThrows(
             IllegalArgumentException.class,
