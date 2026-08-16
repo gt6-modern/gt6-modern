@@ -68,6 +68,17 @@ Recipe and recipe-map identities are stable namespaced values. Lists are copied
 on construction, and invalid/empty values fail before a recipe can enter an
 index. Minecraft tags and `ItemStack` adaptation remain in `neoforge`.
 
+## T031 matching and indexing
+
+`RecipeIndex` keys candidates by recipe-map ID, material ID and form ID. A
+lookup therefore visits only the bucket relevant to the supplied semantic
+input, then checks item count and available KU/t. Minecraft common-tag inputs
+match by resolving to the same stable material/form IDs at the platform edge.
+
+Candidates within one bucket are sorted by stable recipe ID. If multiple valid
+definitions overlap, the lowest ID wins independently of registration or data
+reload order; duplicate recipe IDs are rejected.
+
 ## T014 exact quantity semantics
 
 `MaterialAmount` uses the pinned GT6 material unit `U = 648648000`. This value

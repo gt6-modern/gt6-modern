@@ -140,3 +140,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** The Crusher is an item-only recipe map with one minimum input, no fluids, and KU-powered basic machines. Standard ore crushing uses 16 process power and material-dependent duration.
 - **Consequences:** The core value is small, immutable and directly usable by T031/T040. Later processors may extend or introduce sibling recipe types after legacy inspection instead of turning this type into a premature mega-schema.
 - **Tests or evidence:** `ProcessingRecipeTest` covers the inspected value shape, defensive copying and malformed recipe rejection.
+
+### D013 — Recipe lookup is identity-indexed and ID-deterministic
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T031
+- **Context:** GT6 indexed concrete input stacks but stored candidates in hash-based collections, while the modern common-tag boundary can map multiple platform Items to one material/form identity.
+- **Decision:** Index recipes by recipe-map, material and form IDs; check required item count and KU/t only within that bucket. Sort overlapping candidates by stable recipe ID and select the first valid one. Reject duplicate recipe IDs.
+- **Legacy behavior:** Matching remains map-scoped, verifies input amounts and rejects recipes above the machine's available process power. OreDictionary-equivalent inputs continue to share recipe semantics through the modern tag adapter.
+- **Consequences:** Lookup does not scan the full recipe set each tick, reload/registration order cannot change an ambiguous result, and platform registry object identity never enters core matching.
+- **Tests or evidence:** `RecipeIndexTest` covers correct, insufficient, wrong material/form, equivalent semantic identity, power constraint, duplicate-ID and ambiguous-order cases.
