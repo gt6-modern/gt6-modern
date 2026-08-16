@@ -15,5 +15,6 @@ public final class Gt6ProcessingRecipes {
 
     private static void onAddReloadListener(AddReloadListenerEvent event) {
         event.addListener(new ProcessingRecipeReloadListener());
+        event.addListener(new FluidProcessingRecipeReloadListener());
     }
 }

@@ -316,6 +316,14 @@ the KU front, and bounded automatic side transfer with source rollback when a
 destination accepts less during execution. Engine schema 3 persists both tanks
 and migrates schemas 1/2 with an empty condensate tank.
 
+T062 adds a parallel fluid-only recipe boundary only after an exact legacy case
+requires it. `FluidProcessingRecipe` carries multiple fluid inputs/outputs,
+selector, duration and a family-qualified energy requirement; `FluidRecipeIndex`
+matches volumes independent of caller order. NeoForge uses a separate strict
+JSON directory and atomically published reload state. The first definition is
+the 3:1:4 molten Bronze Mixer recipe. No Mixer BlockEntity is attached while RU
+transfer remains unimplemented. See `docs/FLUID_RECIPES.md`.
+
 T051 adds the first real consumer as a server-ticked
 `gt6modern:bronze_steam_engine`. Its pure-core `BronzeSteamEngine` owns the
 steam tank, exact conversion accounting, stored KU and versioned semantic

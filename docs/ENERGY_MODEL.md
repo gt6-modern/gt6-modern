@@ -172,6 +172,11 @@ Known users inspected for this boundary include steam turbines configured in
 RU is not an alias for KU. It will receive a separate family policy when a
 rotational machine or axle becomes the selected progression need.
 
+T062 introduces the stable `gt6modern:kinetic_rotation` identity only so the
+inspected 16 RU/t molten Bronze Mixer recipe can state its real requirement.
+It adds no RU buffer, capability or transfer behavior; therefore the recipe
+cannot accidentally execute on the existing KU-powered Crusher path.
+
 ## HU — heat (documented boundary)
 
 `TD.Energy.HEAT` defines HU with irrelevant size (normally 1) and amount as

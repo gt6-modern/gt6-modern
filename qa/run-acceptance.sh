@@ -264,8 +264,14 @@ current_step='prepare_dedicated_server'
 server_world_status='running'
 write_server_configuration
 start_acceptance_server "$report_directory/server-first.log"
+grep -Fq 'Loaded 1 GT6 Modern fluid processing recipes' \
+    "$report_directory/server-first.log" \
+    || fail 'Dedicated server did not load exactly one fluid processing recipe'
+source "$script_directory/scenarios/phase6_fluids.sh"
 source "$script_directory/scenarios/phase5_powered_chain.sh"
+prepare_phase6_fluid_lifecycle
 run_phase5_powered_chain
+verify_phase6_fluid_lifecycle
 stop_acceptance_server
 
 current_step='headless_client_smoke'

@@ -70,5 +70,9 @@ public final class Gt6DataGenerators {
             event.includeServer(),
             new StarterProcessingRecipeProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new StarterFluidProcessingRecipeProvider(event.getGenerator().getPackOutput())
+        );
     }
 }

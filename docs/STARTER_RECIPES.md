@@ -3,6 +3,10 @@
 Phase 3 selects the GT6 `Crusher` as the first processor and encodes only the
 three standard ore inputs already present in the modern starter catalog.
 
+Phase 6 adds the first separate fluid-only Mixer definition. Its exact values,
+serialization path and RU execution boundary are documented in
+`docs/FLUID_RECIPES.md`.
+
 | Modern recipe ID | Input | Guaranteed output | Duration | Power |
 |---|---:|---:|---:|---:|
 | `gt6modern:crusher/copper_ore` | 1 Copper Ore | 2 Crushed Copper Ore | 128 ticks | 16 KU/t |

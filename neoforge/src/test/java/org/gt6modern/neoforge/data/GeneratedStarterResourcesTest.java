@@ -16,6 +16,9 @@ import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
 import org.gt6modern.neoforge.recipe.ProcessingRecipeJson;
+import org.gt6modern.core.recipe.FluidProcessingRecipe;
+import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
+import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 
 class GeneratedStarterResourcesTest {
@@ -168,6 +171,22 @@ class GeneratedStarterResourcesTest {
             assertEquals(
                 expected,
                 ProcessingRecipeJson.decode(
+                    net.minecraft.resources.ResourceLocation.parse(expected.id().toString()),
+                    loadJson(resourcePath)
+                )
+            );
+        }
+    }
+
+    @Test
+    void everyStarterFluidRecipeHasEquivalentGeneratedData() throws IOException {
+        for (FluidProcessingRecipe expected : StarterFluidProcessingRecipes.all()) {
+            String resourcePath = "/data/" + expected.id().value().namespace()
+                + "/gt6modern/fluid_processing_recipes/"
+                + expected.id().value().path() + ".json";
+            assertEquals(
+                expected,
+                FluidProcessingRecipeJson.decode(
                     net.minecraft.resources.ResourceLocation.parse(expected.id().toString()),
                     loadJson(resourcePath)
                 )

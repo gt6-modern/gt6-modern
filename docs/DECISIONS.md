@@ -316,3 +316,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** The 200:1 conversion ratio, rear input, four side-output faces, no drainable steam tank and explicit unaccepted-condensate loss are retained.
 - **Intentional differences:** Legacy has no condensate inventory and immediately trashes the unaccepted temporary stack. The modern 1,000 mB buffer survives unload/reload to support safe capability transactions; only overflow is trashed.
 - **Tests or evidence:** Core tests prove exact multi-tank commit and full rollback, condensate production/storage/overflow accounting, restricted saved fluids and schema migration. Platform tests prove one-way sided ports, persistence, simulation/execution shortfall rollback and exception rollback. Full build plus real server save/restart acceptance remain required.
+
+### D029 — The first fluid recipe states RU without inventing an RU machine
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T062
+- **Context:** The exact legacy molten Bronze Mixer recipe uses multiple fluid inputs, a circuit/tag selector and rotational power. The current modern machine slice implements KU only; treating Mixer RU as KU would violate D024.
+- **Decision:** Add a separate immutable fluid-only recipe model and deterministic index with map, selector, multiple input/output volumes, duration and a family-qualified energy requirement. Encode only the exact selector-2 recipe: 3 mB molten Copper + 1 mB molten Tin → 4 mB molten Bronze, 4 ticks, 16 RU/t. Load it from a separate strict JSON directory and publish the complete decoded index atomically. Add the RU stable identity but no RU transfer implementation or Mixer BlockEntity.
+- **Legacy behavior:** `Loader_Recipes_Alloys.mix` supplies exact 3:1:4 amounts, selector 2, energy 16 and duration 4; Mixer ID 20181 consumes `TD.Energy.RU`.
+- **Intentional differences:** The recipe is data-loadable and matchable but not yet executable in-world. This is an explicit safe boundary, not a KU-powered compatibility shortcut. Legacy fluid registry names become T060 stable IDs.
+- **Tests or evidence:** Pure-core tests pin every value, volume conservation, order-independent matching, exact selector/family/power gating and invalid duplicate rejection. NeoForge tests cover codec round-trip, unknown-fluid failure context, transactional reload and generated equivalence; automated dedicated-server logs assert one loaded fluid recipe.

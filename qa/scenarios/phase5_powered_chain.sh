@@ -60,6 +60,7 @@ run_phase5_powered_chain() {
 
     start_acceptance_server "$report_directory/server-restart.log"
     current_step='phase5_restart_completion'
+    rcon 'forceload add 3000 3000 3001 3000' >/dev/null
     state="$(rcon "data get block ${crusher} gt6modern_machine")"
     if [[ $state == *'progress: '* ]] && [[ $state =~ progress:\ ([0-9]+)L ]]; then
         local restored_progress="${BASH_REMATCH[1]}"
