@@ -40,9 +40,9 @@ Statuses:
 | First real Crusher processor | `INTENTIONAL_DIFFERENCE` | M3→M4 | T043/D020: all three starter recipes run input→progress→output on the server with exact 16 KU/t from a temporary fixed-power harness; real KU and legacy parallel four wait for T05x |
 | Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
 | Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
-| Water/steam | `NOT_STARTED` | M3 | first powered progression |
+| Water/steam | `TESTED` | M3 | T050/D022: stable water/steam identities, exact 1 mB = 1 L units, bounded one-fluid tank, NeoForge adapter and schema-v1 save/load |
 | GT6 energy families | `NOT_STARTED` | M4+ | one at a time |
-| Fluids | `NOT_STARTED` | M4 | subset first |
+| Fluids | `CORE_MODEL` | M4 | T050/D022 implements only the first water/steam subset; expansion and multi-tank hardening remain T060/T061 |
 | Transport graph | `NOT_STARTED` | M4 | logic before rendering |
 | Fluid pipes | `NOT_STARTED` | M4 | first network transport |
 | Other transport types | `NOT_STARTED` | M5 | incremental |

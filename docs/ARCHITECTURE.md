@@ -289,6 +289,19 @@ The same core processing transition should be testable without starting Minecraf
 
 ## 9. Energy policy
 
+T050 introduces only the fluid boundary needed by the first powered slice.
+Pure-core `FluidId`, `FluidVolume`, `SingleFluidTank` and
+`FluidTankSnapshot` provide stable identity, exact long quantities, bounded
+simulation/execution and schema-v1 semantic state. In this slice one
+millibucket is explicitly one GT6 litre. The NeoForge layer owns the registered
+`gt6modern:steam` fluid, maps vanilla water plus steam to core, implements
+`IFluidHandler`, and serializes the semantic snapshot without persisting a
+platform registry index. Tank capacity remains machine configuration rather
+than save data.
+
+The subset is intentionally only `minecraft:water` and `gt6modern:steam`.
+Additional fluids wait for T060 after a real recipe or machine requires them.
+
 Do not prematurely collapse all GT6 power concepts into generic Forge Energy.
 
 GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.

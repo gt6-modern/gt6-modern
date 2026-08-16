@@ -239,3 +239,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Active progress and already-selected outputs survive unload/reload; machine output slots reject insertion; every open viewer receives progress derived from server state.
 - **Consequences:** Mid-recipe restart resumes from the saved tick with no second input deduction. Menu slot synchronization and clicks use Minecraft's server-authoritative container protocol. The raw 1.7.10 keys, GUI texture path, generic special/fluid slots and short-scaled progress packet are intentionally not save- or network-compatible.
 - **Tests or evidence:** `CrusherPersistenceTest` saves at 64/128 ticks, reconstructs a BlockEntity, finishes once and proves no duplicate output; it also rejects schema 2. `CrusherMenuTest` opens two menus over one server inventory, verifies slot restrictions/progress visibility and proves a menu data write cannot alter core progress. In an isolated dedicated-server world, Iron was saved and stopped at progress 40/384 with no input, observed after process restart at 364/384 with the same buffered output, then completed as exactly two Iron Dust. Datagen, full build and headless-client startup validate physical-side separation.
+
+### D022 — The first fluid boundary is semantic, bounded and deliberately narrow
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T050
+- **Context:** The first powered progression needs water and steam, while legacy `FluidTankGT` stores a mutable Forge `FluidStack` and a long amount. GT6 uses litres and NeoForge fluid handlers use millibuckets.
+- **Decision:** Define stable pure-core fluid IDs, positive long millibucket volumes, a one-fluid bounded tank and schema-v1 semantic snapshots. For this porting boundary, 1 mB equals 1 GT6 litre. Map vanilla `minecraft:water` and a registered non-placeable `gt6modern:steam` through a NeoForge `IFluidHandler`; persist the namespaced ID and amount, never a registry index. Capacity stays machine configuration and unknown schemas fail closed.
+- **Legacy behavior:** `FluidTankGT.fill`, `drain`, `remove`, `readFromNBT` and `writeToNBT` keep one fluid, bound transfers by capacity, retain long semantic amounts and save fluid identity plus quantity. `CS.STEAM_PER_WATER` and steam converters express quantities as litres.
+- **Consequences:** T051 can own a real steam tank without importing Minecraft into core. World placement and buckets are not implied by fluid registration; automated transfer and machine capabilities are the initial access path. Further fluids, multiple tanks and production hardening remain T060/T061.
+- **Tests or evidence:** Pure-core tests cover bounded simulated/executed insert/extract, mixed-fluid rejection, exact emptying and snapshot validation. NeoForge tests cover `FluidStack` transfer, NBT round-trip, change notifications and malformed/unknown save rejection.
