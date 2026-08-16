@@ -302,6 +302,15 @@ than save data.
 The subset is intentionally only `minecraft:water` and `gt6modern:steam`.
 Additional fluids wait for T060 after a real recipe or machine requires them.
 
+T051 adds the first real consumer as a server-ticked
+`gt6modern:bronze_steam_engine`. Its pure-core `BronzeSteamEngine` owns the
+steam tank, exact conversion accounting, stored KU and versioned semantic
+snapshot. The BlockEntity exposes a steam-only `IFluidHandler` on its rear
+face, invokes conversion only on the logical server and persists the core
+snapshot. KU packet transfer remains outside this task and is attached in
+T053. See `docs/STEAM_SLICE.md` for the inspected constants and staging
+differences.
+
 Do not prematurely collapse all GT6 power concepts into generic Forge Energy.
 
 GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.

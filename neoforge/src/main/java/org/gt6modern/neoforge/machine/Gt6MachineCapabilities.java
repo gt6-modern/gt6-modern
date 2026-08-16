@@ -21,5 +21,10 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::itemHandler
         );
+        event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(),
+            BronzeSteamEngineBlockEntity::fluidHandler
+        );
     }
 }

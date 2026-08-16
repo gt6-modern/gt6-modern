@@ -1,8 +1,10 @@
 {
+  "block.gt6modern.bronze_steam_engine": "青铜蒸汽机",
   "block.gt6modern.copper_ore": "铜矿石",
   "block.gt6modern.iron_ore": "铁矿石",
   "block.gt6modern.kinetic_crusher": "动能粉碎机",
   "block.gt6modern.tin_ore": "锡矿石",
+  "fluid_type.gt6modern.steam": "蒸汽",
   "fml.menu.mods.info.description.gt6modern": "面向现代 Minecraft、可维护的 GregTech 6 行为移植。",
   "gui.gt6modern.machine.progress": "进度：%1$s / %2$s",
   "item.gt6modern.bronze_dust": "青铜粉",

@@ -36,6 +36,8 @@ public final class StarterTranslations {
     private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
         switch (locale) {
             case EN_US -> {
+                translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
+                translations.put("fluid_type.gt6modern.steam", "Steam");
                 translations.put("block.gt6modern.kinetic_crusher", "Kinetic Crusher");
                 translations.put("gui.gt6modern.machine.progress", "Progress: %1$s / %2$s");
                 translations.put(
@@ -52,6 +54,8 @@ public final class StarterTranslations {
                 );
             }
             case ZH_CN -> {
+                translations.put("block.gt6modern.bronze_steam_engine", "青铜蒸汽机");
+                translations.put("fluid_type.gt6modern.steam", "蒸汽");
                 translations.put("block.gt6modern.kinetic_crusher", "动能粉碎机");
                 translations.put("gui.gt6modern.machine.progress", "进度：%1$s / %2$s");
                 translations.put(

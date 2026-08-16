@@ -33,6 +33,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             mcLoc("block/deepslate_tiles")
         );
         simpleBlockWithItem(Gt6Blocks.KINETIC_CRUSHER.get(), crusherModel);
+        ModelFile engineModel = models().cubeAll(
+            Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath(),
+            mcLoc("block/copper_block")
+        );
+        simpleBlockWithItem(Gt6Blocks.BRONZE_STEAM_ENGINE.get(), engineModel);
     }
 
     private ResourceLocation vanillaPlaceholderTexture(String blockPath) {

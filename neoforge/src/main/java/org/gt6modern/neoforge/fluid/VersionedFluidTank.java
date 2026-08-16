@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.fluid;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -20,14 +21,33 @@ public final class VersionedFluidTank implements IFluidHandler {
     private final SingleFluidTank tank;
     private final FluidStackAdapter adapter;
     private final Runnable changed;
+    private final Predicate<FluidId> acceptedFluid;
 
     public VersionedFluidTank(long capacityMb, Runnable changed) {
-        this(capacityMb, changed, new FluidStackAdapter());
+        this(new SingleFluidTank(capacityMb), changed, fluidId -> true, new FluidStackAdapter());
     }
 
     VersionedFluidTank(long capacityMb, Runnable changed, FluidStackAdapter adapter) {
-        tank = new SingleFluidTank(capacityMb);
+        this(new SingleFluidTank(capacityMb), changed, fluidId -> true, adapter);
+    }
+
+    public VersionedFluidTank(
+        SingleFluidTank tank,
+        Runnable changed,
+        Predicate<FluidId> acceptedFluid
+    ) {
+        this(tank, changed, acceptedFluid, new FluidStackAdapter());
+    }
+
+    private VersionedFluidTank(
+        SingleFluidTank tank,
+        Runnable changed,
+        Predicate<FluidId> acceptedFluid,
+        FluidStackAdapter adapter
+    ) {
+        this.tank = java.util.Objects.requireNonNull(tank, "tank");
         this.changed = java.util.Objects.requireNonNull(changed, "changed");
+        this.acceptedFluid = java.util.Objects.requireNonNull(acceptedFluid, "acceptedFluid");
         this.adapter = java.util.Objects.requireNonNull(adapter, "adapter");
     }
 
@@ -63,13 +83,19 @@ public final class VersionedFluidTank implements IFluidHandler {
     @Override
     public boolean isFluidValid(int tankIndex, FluidStack stack) {
         requireTank(tankIndex);
-        return adapter.toCore(stack).isPresent();
+        return adapter.toCore(stack)
+            .map(FluidVolume::fluidId)
+            .filter(acceptedFluid)
+            .isPresent();
     }
 
     @Override
     public int fill(FluidStack resource, FluidAction action) {
         Optional<FluidVolume> offered = adapter.toCore(resource);
         if (offered.isEmpty()) {
+            return 0;
+        }
+        if (!acceptedFluid.test(offered.orElseThrow().fluidId())) {
             return 0;
         }
         boolean simulate = action == FluidAction.SIMULATE;

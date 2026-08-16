@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
+import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
@@ -17,6 +18,15 @@ public final class Gt6BlockEntities {
             () -> new BlockEntityType<>(
                 CrusherBlockEntity::new,
                 Set.of(Gt6Blocks.KINETIC_CRUSHER.get()),
+                null
+            )
+        );
+    public static final Supplier<BlockEntityType<BronzeSteamEngineBlockEntity>>
+        BRONZE_STEAM_ENGINE = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath(),
+            () -> new BlockEntityType<>(
+                BronzeSteamEngineBlockEntity::new,
+                Set.of(Gt6Blocks.BRONZE_STEAM_ENGINE.get()),
                 null
             )
         );
@@ -34,6 +44,13 @@ public final class Gt6BlockEntities {
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(KINETIC_CRUSHER.get())
             )) {
                 throw new IllegalStateException("Kinetic Crusher BlockEntity registry mismatch");
+            }
+            if (!Gt6Blocks.BRONZE_STEAM_ENGINE_ID.equals(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BRONZE_STEAM_ENGINE.get())
+            )) {
+                throw new IllegalStateException(
+                    "Bronze Steam Engine BlockEntity registry mismatch"
+                );
             }
         });
     }

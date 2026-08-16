@@ -22,6 +22,12 @@ public final class Gt6Items {
             Gt6Blocks.KINETIC_CRUSHER,
             new Item.Properties()
         );
+    public static final Supplier<? extends Item> BRONZE_STEAM_ENGINE =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath(),
+            Gt6Blocks.BRONZE_STEAM_ENGINE,
+            new Item.Properties()
+        );
 
     private Gt6Items() {
     }
@@ -87,6 +93,11 @@ public final class Gt6Items {
         ResourceLocation crusherId = Gt6Blocks.KINETIC_CRUSHER_ID;
         if (!crusherId.equals(BuiltInRegistries.ITEM.getKey(KINETIC_CRUSHER.get()))) {
             throw new IllegalStateException("Kinetic Crusher Item registry mismatch");
+        }
+        if (!Gt6Blocks.BRONZE_STEAM_ENGINE_ID.equals(
+            BuiltInRegistries.ITEM.getKey(BRONZE_STEAM_ENGINE.get())
+        )) {
+            throw new IllegalStateException("Bronze Steam Engine Item registry mismatch");
         }
     }
 

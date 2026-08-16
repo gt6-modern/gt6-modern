@@ -59,8 +59,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(31, coverage.get("canonical_keys").getAsInt());
-        assertEquals(31, coverage.get("translated_keys").getAsInt());
+        assertEquals(33, coverage.get("canonical_keys").getAsInt());
+        assertEquals(33, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
@@ -88,6 +88,35 @@ class GeneratedStarterResourcesTest {
         );
         assertEquals(
             "gt6modern:kinetic_crusher",
+            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
+    void bronzeSteamEngineHasCompleteStaticWorldResources() throws IOException {
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/bronze_steam_engine.json"
+        );
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/block/bronze_steam_engine.json"
+        );
+        JsonObject itemModel = loadJson(
+            "/assets/gt6modern/models/item/bronze_steam_engine.json"
+        );
+        JsonObject loot = loadJson(
+            "/data/gt6modern/loot_table/blocks/bronze_steam_engine.json"
+        );
+
+        assertTrue(blockstate.has("variants"));
+        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:block/bronze_steam_engine",
+            itemModel.get("parent").getAsString()
+        );
+        assertEquals(
+            "gt6modern:bronze_steam_engine",
             loot.getAsJsonArray("pools").get(0).getAsJsonObject()
                 .getAsJsonArray("entries").get(0).getAsJsonObject()
                 .get("name").getAsString()

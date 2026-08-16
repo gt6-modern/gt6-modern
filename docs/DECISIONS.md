@@ -250,3 +250,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `FluidTankGT.fill`, `drain`, `remove`, `readFromNBT` and `writeToNBT` keep one fluid, bound transfers by capacity, retain long semantic amounts and save fluid identity plus quantity. `CS.STEAM_PER_WATER` and steam converters express quantities as litres.
 - **Consequences:** T051 can own a real steam tank without importing Minecraft into core. World placement and buckets are not implied by fluid registration; automated transfer and machine capabilities are the initial access path. Further fluids, multiple tanks and production hardening remain T060/T061.
 - **Tests or evidence:** Pure-core tests cover bounded simulated/executed insert/extract, mixed-fluid rejection, exact emptying and snapshot validation. NeoForge tests cover `FluidStack` transfer, NBT round-trip, change notifications and malformed/unknown save rejection.
+
+### D023 — Bronze Steam Engine is the first real steam behavior
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T051
+- **Context:** Legacy `MultiTileEntityEngineSteam` is the direct early-game bridge from steam to the KU required by the selected Crusher. The Bronze registration supplies 50% efficiency, 24000 KU capacity, output basis 12 and rear steam/front KU sides.
+- **Decision:** Implement the Bronze engine as a pure-core converter plus a directional server BlockEntity. Every complete 200 mB steam batch represents 100 units before efficiency and produces exactly 50 stored KU plus 50 conversion loss; one mB of unaccepted distilled-water condensate is explicitly accounted and discarded. Only the rear steam capability accepts input. Stop, partial-batch and full-buffer states pause without consuming steam. State uses a strict schema-v1 semantic snapshot.
+- **Legacy behavior:** `MultiTileEntityEngineSteam.onTick2` converts complete 200 L batches with `UT.Code.units(..., 10000, mEfficiency)`, stores KU, emits distilled water to side faces or trashes it, and refuses rear steam input while stopped. ID 1302 configures Bronze at 5000 efficiency and 24000 capacity.
+- **Intentional differences:** T051 stores but does not emit signed KU until T053. A full modern buffer pauses safely rather than entering the legacy overfill/clamp/vent sequence. Distilled water is not registered in the two-fluid starter subset, so unaccepted condensate remains accounted loss. Static placeholder rendering replaces legacy piston/color animation.
+- **Tests or evidence:** Core tests prove exact batch, efficiency/loss conservation, partial/stopped behavior and snapshot recovery. Platform tests prove rear-only steam capability, water rejection, server conversion and strict persistence without repeated consumption.

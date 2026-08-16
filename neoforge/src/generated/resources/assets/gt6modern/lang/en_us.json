@@ -1,8 +1,10 @@
 {
+  "block.gt6modern.bronze_steam_engine": "Bronze Steam Engine",
   "block.gt6modern.copper_ore": "Copper Ore",
   "block.gt6modern.iron_ore": "Iron Ore",
   "block.gt6modern.kinetic_crusher": "Kinetic Crusher",
   "block.gt6modern.tin_ore": "Tin Ore",
+  "fluid_type.gt6modern.steam": "Steam",
   "fml.menu.mods.info.description.gt6modern": "A modern, maintainable behavioral port of GregTech 6.",
   "gui.gt6modern.machine.progress": "Progress: %1$s / %2$s",
   "item.gt6modern.bronze_dust": "Bronze Dust",

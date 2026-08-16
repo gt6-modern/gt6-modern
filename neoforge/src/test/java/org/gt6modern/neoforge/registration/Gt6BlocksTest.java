@@ -51,7 +51,8 @@ class Gt6BlocksTest {
     @Test
     void kineticCrusherHasAStableWorldIdentity() {
         assertEquals("kinetic_crusher", Gt6Blocks.KINETIC_CRUSHER_ID.getPath());
-        assertEquals(4, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
+        assertEquals(5, Gt6Blocks.selfDroppingBlockIds().size());
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Blocks.selfDroppingBlockIds().clear()
