@@ -85,3 +85,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Material and form identity still jointly determine an entry; mutable OreDictionary aliases and registration order no longer determine its registry name.
 - **Consequences:** Registry IDs and standard item translation keys remain stable across Java declaration-order changes. Foreign-domain content needs an explicit future interoperability design instead of being silently claimed by the GT6 Modern namespace.
 - **Tests or evidence:** `StarterRegistrationPlanTest` proves expected IDs, deterministic ordering, invalid-combination omission, canonical-name enforcement and duplicate-free output.
+
+### D008 — Starter ore blocks self-drop until raw-ore semantics exist
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T022
+- **Context:** The first vertical slice needs placeable/minable ore entries, but the Phase 1 domain model does not yet describe GT6 host-rock variants, raw-ore chunks, mining levels or fortune-scaled yields.
+- **Decision:** Register only Iron, Copper and Tin ore Blocks. They use their stable material/form IDs, expose same-ID BlockItems and have explosion-safe self-drop loot. Do not invent Bronze ore, machine casing blocks or premature world generation.
+- **Legacy behavior:** GT6 prefix ore blocks preserve their material on pick-block and normally translate harvesting into raw-ore output; the starter keeps the identity/pick invariant but temporarily self-drops.
+- **Consequences:** The starter slice is collectible and loss-free. Restoring raw-ore and fortune behavior later requires explicit core forms and tests rather than an opaque platform-only drop rule.
+- **Tests or evidence:** `Gt6BlocksTest` verifies the exact three-block set and every self-drop table; client and dedicated-server common-setup audits verify Block/BlockItem registry pairing.

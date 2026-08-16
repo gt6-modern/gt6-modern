@@ -181,6 +181,13 @@ approved `MaterialFormVariant`, while unsupported Bronze ore and crushed-ore
 combinations never enter the deferred registry. A common-setup audit verifies
 the final built-in Item registry on both client and dedicated-server paths.
 
+T022 gives the three elemental starter ore variants a world representation.
+`iron_ore`, `copper_ore` and `tin_ore` are ordinary stone-like Blocks whose
+same-ID inventory entries are BlockItems. Their starter loot tables drop that
+BlockItem and honor explosion survival; default pick-block behavior therefore
+returns the same registered entry. Bronze remains unable to acquire an ore
+Block because the core catalog rejects that variant.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,

@@ -14,7 +14,7 @@ import org.gt6modern.core.Gt6ModernCore;
 
 /** Generated deferred Item registrations for the approved starter material/form plan. */
 public final class Gt6Items {
-    private static final Map<ResourceLocation, Supplier<Item>> MATERIAL_FORM_ITEMS =
+    private static final Map<ResourceLocation, Supplier<? extends Item>> MATERIAL_FORM_ITEMS =
         registerMaterialFormItems();
 
     private Gt6Items() {
@@ -24,19 +24,33 @@ public final class Gt6Items {
         modEventBus.addListener(Gt6Items::onCommonSetup);
     }
 
-    public static Map<ResourceLocation, Supplier<Item>> materialFormItems() {
+    public static Map<ResourceLocation, Supplier<? extends Item>> materialFormItems() {
         return MATERIAL_FORM_ITEMS;
     }
 
-    private static Map<ResourceLocation, Supplier<Item>> registerMaterialFormItems() {
-        Map<ResourceLocation, Supplier<Item>> items = new LinkedHashMap<>();
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerMaterialFormItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (MaterialFormRegistration registration
                 : StarterRegistrationPlan.materialFormItems()) {
-            Supplier<Item> item = Gt6Registries.ITEMS.registerSimpleItem(
-                registration.itemId().getPath(),
-                new Item.Properties()
+            Supplier<? extends Item> item;
+            Supplier<net.minecraft.world.level.block.Block> block =
+                Gt6Blocks.oreBlocks().get(registration.itemId());
+            if (block == null) {
+                item = Gt6Registries.ITEMS.registerSimpleItem(
+                    registration.itemId().getPath(),
+                    new Item.Properties()
+                );
+            } else {
+                item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                    registration.itemId().getPath(),
+                    block,
+                    new Item.Properties()
+                );
+            }
+            Supplier<? extends Item> duplicate = items.putIfAbsent(
+                registration.itemId(),
+                item
             );
-            Supplier<Item> duplicate = items.putIfAbsent(registration.itemId(), item);
             if (duplicate != null) {
                 throw new IllegalStateException(
                     "Duplicate deferred Item registration: " + registration.itemId()
@@ -51,7 +65,7 @@ public final class Gt6Items {
     }
 
     private static void validateRuntimeRegistry() {
-        for (Map.Entry<ResourceLocation, Supplier<Item>> entry
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
                 : MATERIAL_FORM_ITEMS.entrySet()) {
             ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
             if (!entry.getKey().equals(actualId)) {

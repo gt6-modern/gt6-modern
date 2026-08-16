@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.registration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
+import org.junit.jupiter.api.Test;
+
+class Gt6BlocksTest {
+    private static final Set<String> ORE_PATHS = Set.of(
+        "iron_ore",
+        "copper_ore",
+        "tin_ore"
+    );
+
+    @Test
+    void onlyStarterElementOreVariantsBecomeBlocks() {
+        assertEquals(
+            ORE_PATHS,
+            Gt6Blocks.oreBlocks().keySet().stream()
+                .map(ResourceLocation::getPath)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet())
+        );
+        assertEquals(3, Gt6Blocks.oreBlocks().size());
+        assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
+    }
+
+    @Test
+    void everyStarterOreBlockHasAnExplosionSafeSelfDropTable() throws Exception {
+        for (String path : ORE_PATHS) {
+            String resource = "data/gt6modern/loot_table/blocks/" + path + ".json";
+            try (InputStream input = getClass().getClassLoader().getResourceAsStream(resource)) {
+                if (input == null) {
+                    throw new AssertionError("Missing loot table: " + resource);
+                }
+                String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+                org.junit.jupiter.api.Assertions.assertTrue(
+                    json.contains("\"name\": \"gt6modern:" + path + "\"")
+                );
+                org.junit.jupiter.api.Assertions.assertTrue(
+                    json.contains("\"condition\": \"minecraft:survives_explosion\"")
+                );
+            }
+        }
+    }
+}

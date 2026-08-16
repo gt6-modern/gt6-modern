@@ -16,6 +16,8 @@ public final class Gt6Registries {
     }
 
     public static void register(IEventBus modEventBus) {
+        // Block suppliers must exist before their corresponding BlockItems are created.
+        Gt6Blocks.bootstrap(modEventBus);
         Gt6Items.bootstrap(modEventBus);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
