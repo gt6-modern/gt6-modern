@@ -217,3 +217,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Invalid inputs are rejected, automation cannot pull the input or push the output, output capacity is checked before input consumption, and a destination filled during processing blocks completion without loss or duplication.
 - **Consequences:** T043 only needs to select the indexed recipe and invoke the storage transition each server tick. T044 will serialize the same two slots; general multi-output storage waits for a selected machine that requires it.
 - **Tests or evidence:** `CrusherInventoryTest` covers slot rules, valid/invalid insertion, semantic snapshots, capacity and extraction. `CrusherStorageAdapterTest` proves single input consumption and no output loss/duplication across a blocked completion.
+
+### D020 — First Crusher processing uses a fixed-power vertical-slice harness
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T043
+- **Context:** The inspected legacy Crusher requires rear-side tier-one KU, but generation, storage and transfer of kinetic power are deliberately scheduled for T05x. The first processor still needs a complete server-side input-to-output proof before that subsystem exists.
+- **Decision:** On the logical server, resolve the live semantic input against the current `gt6modern:crusher` recipe index and supply exactly 16 KU/t from a clearly named temporary harness. Start and advance on the same tick, matching the inspected legacy active-tick ordering. Keep the machine single-process; legacy parallel factor four is deferred with the real power model.
+- **Legacy behavior:** `Loader_MultiTileEntities` configures Crusher ID 20021 with `RM.Crusher`, rear KU input and parallel four. `MultiTileEntityBasicMachine.doActive` selects/consumes a recipe and progresses it during the same active tick.
+- **Consequences:** Copper, Iron and Tin starter recipes now execute end to end without inventing an incomplete energy network. This intentional difference must be removed, not generalized, when T05x installs actual KU availability.
+- **Tests or evidence:** `CrusherProcessorTest` executes all three exact recipes through their full durations, proves the 16 KU/t threshold, and proves unmatched input remains untouched. Full NeoForge tests/build and dedicated-server startup remain required.

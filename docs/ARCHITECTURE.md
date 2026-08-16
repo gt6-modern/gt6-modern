@@ -261,6 +261,14 @@ without an intervening external inventory operation. Output changes after a
 process starts therefore lead to explicit core blockage, not loss or a second
 input consumption.
 
+T043 closes the first processing vertical slice. On each logical-server tick the
+Crusher resolves its semantic input through the current immutable recipe index,
+starts at most one `gt6modern:crusher` recipe, consumes its input exactly once,
+and advances the new state during that same tick. Completion commits the buffered
+output only after a capacity preflight. Until the first real kinetic network is
+implemented in T05x, the shell deliberately supplies a fixed 16 KU/t test harness;
+this proves all three starter recipes but is not player-facing energy parity.
+
 Separate:
 - processing rules;
 - stored state;

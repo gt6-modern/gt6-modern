@@ -37,3 +37,7 @@ The two identical 100%-chance legacy output slots are consolidated into one
 stack of count 2. This changes representation, not observable yield. Host-rock
 byproducts and raw-ore/fortune behavior remain outside this starter `ore` form,
 as already recorded by D008.
+
+T043 executes this complete set in the world-side Crusher BlockEntity. Its current
+16 KU/t availability is a temporary unpowered validation harness (D020), not an
+implemented kinetic-energy source; T05x will replace it with real KU delivery.
