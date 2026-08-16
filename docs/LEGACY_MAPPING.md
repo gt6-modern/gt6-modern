@@ -66,6 +66,8 @@ revision, license and modification/attribution record before commit.
 | `src/main/java/gregapi/GT_API.java` (`GregTech.lang` setup around lines 705–716) | localization resource loading | `REWRITE_PLATFORM` | T005: optional client config file is not a runtime dependency; modern resource packs own loading/reload. |
 | `src/main/java/gregapi/data/LH.java` key constants | future reviewed key mapping | `TRANSLATE_MODEL` | T005 inspected representative `gt.lang.*` keys; do not copy them wholesale before T025 mapping/import reports. |
 | TeamNED `gregtech6-chinese-translation` `lang/oredict/zh_cn.lang` | optional external `zh_cn` resource-pack migration source | `TRANSLATE_MODEL` / `INTENTIONAL_CHANGE` | T025/D011: pin `v6.14.21` / `f2cd5fbe52edb14f8e0bc9abc0d8cf21c95a80f8` and exact SHA-256; its CC BY-NC-SA 4.0 output is not bundled in the LGPL base mod. The reviewed starter mapping imports 25 legacy names when the user supplies that file. |
+| `src/main/java/gregapi/data/RM.java` (`Crusher`) and `gregapi.recipes.Recipe` / `RecipeMap` | first processing recipe value | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T030/D012: immutable core `ProcessingRecipe` preserves stable map/recipe identity, item input/output, positive duration and 16 KU/t constraint while excluding Minecraft types and unneeded universal fields. |
+| `src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java` and `gregtech/loaders/c/Loader_Recipes_Handlers.java` (`RM.Crusher.add(new RecipeMapHandlerCrushing())`) | Crusher starter semantics | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T030: selected as first processor; standard ore recipes establish the exact fields required by the core model. Recipe instances follow in T034. |
 
 ## Required format for new entries
 

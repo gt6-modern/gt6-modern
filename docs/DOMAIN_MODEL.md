@@ -55,6 +55,19 @@ validates the combination immediately.
 Forms remain domain values. No Minecraft Item or registry object exists in
 Phase 1.
 
+## T030 first recipe model
+
+The first processor is GT6's `Crusher` recipe map. Its starter recipe value is
+pure Java and contains one material/form input, one or more deterministic
+material/form outputs, a positive tick duration, and a positive KU/t
+requirement. The initial schema deliberately omits fluids, heat, pressure and
+chance outputs because the selected Iron/Copper/Tin standard-ore recipes do not
+need them.
+
+Recipe and recipe-map identities are stable namespaced values. Lists are copied
+on construction, and invalid/empty values fail before a recipe can enter an
+index. Minecraft tags and `ItemStack` adaptation remain in `neoforge`.
+
 ## T014 exact quantity semantics
 
 `MaterialAmount` uses the pinned GT6 material unit `U = 648648000`. This value

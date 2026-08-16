@@ -129,3 +129,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 loaded one client-side Forge Configuration file and aliased every registered key with `.name`; the importer accepts that syntax and alias while the running modern mod uses normal resource catalogs.
 - **Consequences:** Established terminology can be reused in a separately licensed resource pack without imposing NonCommercial/ShareAlike terms on the base distribution. The project-original bundled `zh_cn` stays complete.
 - **Tests or evidence:** Parser/importer tests exhaustively classify representative input. The pinned 81,743-entry source imports the 25 reviewed starter keys, reports the other 81,718 as unmapped, identifies four modern keys without a community source, and produces byte-identical output/report on repeated runs.
+
+### D012 — Crusher-first recipe model stays intentionally narrow
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T030
+- **Context:** The first processing model must be based on an inspected GT6 machine rather than a speculative universal recipe schema.
+- **Decision:** Select `RM.Crusher` and model only its starter slice: one material/form item input, deterministic item outputs, duration, and positive kinetic power in KU/t. Keep Minecraft stacks/tags outside core and defer fluids, heat, pressure and chance outputs until a selected recipe needs them.
+- **Legacy behavior:** The Crusher is an item-only recipe map with one minimum input, no fluids, and KU-powered basic machines. Standard ore crushing uses 16 process power and material-dependent duration.
+- **Consequences:** The core value is small, immutable and directly usable by T031/T040. Later processors may extend or introduce sibling recipe types after legacy inspection instead of turning this type into a premature mega-schema.
+- **Tests or evidence:** `ProcessingRecipeTest` covers the inspected value shape, defensive copying and malformed recipe rejection.

@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.recipe;
+
+/** Recipe-map identities selected for the first processing vertical slice. */
+public final class StarterRecipeMaps {
+    public static final RecipeMapId CRUSHER = RecipeMapId.gt6Modern("crusher");
+
+    private StarterRecipeMaps() {
+    }
+}
