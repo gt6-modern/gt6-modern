@@ -21,7 +21,8 @@ Statuses:
 | Simplified Chinese (`zh_cn`) | `TESTED` | M1→ | T005 project-original bootstrap catalog complete; legacy/community terminology migration remains T025 |
 | Legacy `GregTech.lang` importer | `NOT_STARTED` | M1 | conversion + mapping report |
 | Translation CI/coverage | `TESTED` | M1 | T005 baseline validator checks UTF-8 JSON, catalog parity, unknown keys and placeholders; expand during T025/T126 |
-| Material IDs/properties | `NOT_STARTED` | M1 | starter subset first |
+| Material IDs/registries | `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
+| Material properties | `NOT_STARTED` | M1 | starter subset first |
 | Ore/material forms | `NOT_STARTED` | M1 | starter subset first |
 | Material-form items | `NOT_STARTED` | M1 | generated/registered |
 | Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |

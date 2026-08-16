@@ -52,3 +52,14 @@ Do not record routine implementation details.
 - **Decision:** All gameplay/domain identity is language-neutral. Player-facing text uses stable translation keys resolved on clients. `en_us` is the canonical fallback/catalog; `zh_cn` is a first-class validation locale; arbitrary additional locales may be supplied by resource packs without Java changes.
 - **Legacy behavior:** Existing `GregTech.lang` files are migration inputs, not the modern runtime language architecture.
 - **Consequences:** Translation-key stability becomes a compatibility surface. Bundled third-party translations require separate provenance/license review.
+
+### D005 — Namespaced domain identity replaces legacy numeric indexes
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T010
+- **Context:** Legacy `OreDictMaterial` used short metadata IDs and `TagData` used creation-order integer IDs because of 1.7.10 platform constraints.
+- **Decision:** Modern materials and forms use validated namespaced string IDs. Duplicate registration is an error, and observable registry traversal is sorted by ID.
+- **Legacy behavior:** Material/prefix names remain the semantic migration anchor; transient numeric IDs and registration positions do not.
+- **Consequences:** v0.x persistence and generated resources remain stable across Java declaration/order changes, but legacy raw numeric IDs are not load-compatible.
+- **Tests or evidence:** `StableIdentityTest` covers syntax, equality/hash behavior, duplicate rejection and deterministic ordering.

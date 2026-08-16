@@ -160,6 +160,13 @@ Never persist:
 
 Persist stable namespaced identifiers.
 
+T010 implements this boundary with pure Java `MaterialId`, `MaterialFormId`
+and `DomainRegistry` types. Identifier syntax is lowercase and namespaced;
+duplicate registration fails immediately, and registry iteration is sorted by
+the stable identifier rather than registration order. Legacy numeric material
+IDs and tag creation indexes are migration evidence only and are never modern
+persistent identity.
+
 A future material definition should be able to move from hard-coded bootstrap data to data-driven definitions without changing its identity.
 
 ## 7. Recipe policy

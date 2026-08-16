@@ -37,10 +37,10 @@ revision, license and modification/attribution record before commit.
 
 | Legacy path/symbol | Modern subsystem | Classification | Status / notes |
 |---|---|---:|---|
-| `src/main/java/gregapi/data/MT.java` | materials | `TRANSLATE_MODEL` | Inspect during T011/T012. Preserve material semantics, not giant legacy static initialization architecture. |
-| `src/main/java/gregapi/data/OP.java` | material forms / ore prefixes | `TRANSLATE_MODEL` | Inspect during T013. |
+| `src/main/java/gregapi/data/MT.java` and `gregapi.oredict.OreDictMaterial.createMaterial`/`MATERIAL_MAP`/`MATERIAL_ARRAY` | material identity/registry | `TRANSLATE_MODEL` | T010: preserve stable material names; replace metadata-era short IDs, overwrite aliases and registration targets with namespaced `MaterialId` plus strict duplicate validation. |
+| `src/main/java/gregapi/data/OP.java` and `gregapi.oredict.OreDictPrefix.createPrefix`/`sPrefixes` | material-form identity/registry | `TRANSLATE_MODEL` | T010: prefix names become namespaced `MaterialFormId`; deterministic registry order does not depend on static initialization. T013 adds form semantics. |
 | `src/main/java/gregapi/data/TD.java` | tags/properties/domain metadata | `TRANSLATE_MODEL` | Inspect only when required. |
-| `src/main/java/gregapi/data/TagData.java` | domain tags | `KEEP_LOGIC` / `TRANSLATE_MODEL` | Classify precisely after inspection. |
+| `src/main/java/gregapi/code/TagData.java` (`createTagData`, `mTagID`, `mName`) | domain tags | `TRANSLATE_MODEL` | T010 inspected: retain canonical semantic tag names/containment, but never use creation-order integer IDs as identity. T011 adds the starter material tag subset. |
 | `src/main/java/gregapi/block/BlockBaseMeta.java` | block platform layer | `REWRITE_PLATFORM` | Do not mechanically port. |
 | `src/main/java/gregapi/item/ItemBase.java` | item platform layer | `REWRITE_PLATFORM` | Preserve observable behavior through modern item implementation. |
 | `src/main/java/gregapi/render/IIconContainer.java` | rendering | `REWRITE_PLATFORM` | Old rendering abstraction is obsolete for target architecture. |
