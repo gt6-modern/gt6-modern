@@ -14,6 +14,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
 
 /** Generated deferred Item registrations for the approved starter material/form plan. */
 public final class Gt6Items {
@@ -105,7 +106,10 @@ public final class Gt6Items {
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(Gt6Items::validateRuntimeRegistry);
+        event.enqueueWork(() -> {
+            validateRuntimeRegistry();
+            Gt6ItemStateAudit.validateRuntime();
+        });
     }
 
     private static void validateRuntimeRegistry() {

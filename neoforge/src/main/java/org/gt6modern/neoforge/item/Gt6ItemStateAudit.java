@@ -1,0 +1,99 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.item;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6Items;
+
+/** Runtime-enforced item-state ownership inventory for the current content slice. */
+public final class Gt6ItemStateAudit {
+    private static final String MATERIAL_RATIONALE =
+        "Material and form are registry identity; stack count is vanilla state.";
+    private static final String MACHINE_RATIONALE =
+        "Placed inventory, processing, tanks and energy remain BlockEntity-owned.";
+    private static final String BUCKET_RATIONALE =
+        "A full bucket's fluid and amount are represented by vanilla item identity.";
+    private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
+
+    private Gt6ItemStateAudit() {
+    }
+
+    public static List<ItemStateDeclaration> declarations() {
+        return DECLARATIONS;
+    }
+
+    public static void validateRuntime() {
+        Set<ResourceLocation> runtimeItems = new TreeSet<>();
+        BuiltInRegistries.ITEM.keySet().stream()
+            .filter(id -> id.getNamespace().equals(Gt6ModernCore.MOD_ID))
+            .forEach(runtimeItems::add);
+        Set<ResourceLocation> declaredItems = new TreeSet<>();
+        DECLARATIONS.forEach(declaration -> declaredItems.add(declaration.itemId()));
+        if (!runtimeItems.equals(declaredItems)) {
+            throw new IllegalStateException(
+                "GT6 Modern item-state audit is incomplete; runtime=" + runtimeItems
+                    + ", declared=" + declaredItems
+            );
+        }
+
+        boolean itemOwnedStateDeclared = DECLARATIONS.stream()
+            .anyMatch(declaration -> declaration.ownership().customDataComponentRequired());
+        boolean customComponentRegistered = BuiltInRegistries.DATA_COMPONENT_TYPE.keySet().stream()
+            .anyMatch(id -> id.getNamespace().equals(Gt6ModernCore.MOD_ID));
+        if (itemOwnedStateDeclared != customComponentRegistered) {
+            throw new IllegalStateException(
+                "GT6 Modern Data Component registrations do not match item ownership declarations"
+            );
+        }
+    }
+
+    private static List<ItemStateDeclaration> buildDeclarations() {
+        List<ItemStateDeclaration> declarations = new ArrayList<>();
+        Gt6Items.materialFormItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_MATERIAL_FORM,
+                MATERIAL_RATIONALE
+            )
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.KINETIC_CRUSHER_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.BRONZE_STEAM_ENGINE_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        for (ResourceLocation bucketId : List.of(
+            Gt6Items.STEAM_BUCKET_ID,
+            Gt6Items.DISTILLED_WATER_BUCKET_ID,
+            Gt6Items.MOLTEN_COPPER_BUCKET_ID,
+            Gt6Items.MOLTEN_TIN_BUCKET_ID,
+            Gt6Items.MOLTEN_BRONZE_BUCKET_ID
+        )) {
+            declarations.add(new ItemStateDeclaration(
+                bucketId,
+                ItemStateOwnership.VANILLA_FLUID_CONTAINER,
+                BUCKET_RATIONALE
+            ));
+        }
+        declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
+        Set<ResourceLocation> unique = new TreeSet<>();
+        for (ItemStateDeclaration declaration : declarations) {
+            if (!unique.add(declaration.itemId())) {
+                throw new IllegalStateException(
+                    "Duplicate item-state declaration: " + declaration.itemId()
+                );
+            }
+        }
+        return List.copyOf(declarations);
+    }
+}

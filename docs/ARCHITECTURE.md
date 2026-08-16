@@ -401,6 +401,14 @@ raw GregTech 6 / Minecraft 1.7.10 world conversion in v0.x. A future item-owned
 component can use the same adjacent-version discipline without treating a
 placed machine's world state as item state.
 
+T071 applies that ownership test to every current item. Material/form entries
+are registry identity plus vanilla count, full buckets use vanilla item
+identity, and placed-machine state stays in its BlockEntity. Therefore the
+current slice correctly registers no custom Data Component. A runtime audit
+keeps all 33 registered items classified and will fail if a future custom
+component registration has no matching item-owned declaration. See
+`docs/ITEM_STATE.md`.
+
 Example conceptual shape:
 
 ```text

@@ -338,3 +338,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Legacy machine classes read and wrote evolving raw NBT fields directly, including progress, stopped state, tanks and energy. The modern port preserves semantic recovery, not the raw 1.7.10 layout.
 - **Intentional differences:** No GregTech 6 / Minecraft 1.7.10 world conversion is attempted. Modern migrations are schema-local, adjacent and explicit rather than accepting fields opportunistically.
 - **Tests or evidence:** `SchemaMigrationPlanTest` covers ordered chains, current-state identity, missing hooks, invalid/future versions, skipped versions and duplicate hooks. Engine and Crusher persistence tests cover their complete historical chains and caller-state isolation.
+
+### D031 — The current item catalog owns no custom durable state
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T071
+- **Context:** Minecraft 1.21.1 Data Components are the modern ItemStack state mechanism, but the current catalog contains only material/forms, machine BlockItems and fixed full-fluid buckets. Registering a component without an ItemStack-owned use case would move world state to the wrong owner or create meaningless data.
+- **Decision:** Classify every registered item through `Gt6ItemStateAudit`. Material/form identity is registry-owned, full bucket contents are represented by vanilla item identity, and Crusher/Engine inventory, process, fluid and energy state remains BlockEntity-owned. Register zero custom `gt6modern` Data Component types for this slice and fail the runtime audit if item declarations or component registrations drift.
+- **Legacy behavior:** GT6 could write selected tile state into dropped multi-tile items through raw item NBT for machines that explicitly supported it; ordinary machine world state and inventory were not automatically equivalent to item identity.
+- **Intentional differences:** No placed Crusher or Bronze Steam Engine state is retained when converted to its ordinary BlockItem. No placeholder component is registered merely to exercise the 1.21.1 API.
+- **Tests or evidence:** `Gt6ItemStateAuditTest` verifies complete 26 material/form + 2 machine + 5 bucket coverage, zero item-owned declarations, zero custom component registrations and empty component patches for fresh machine BlockItems. The common setup audit runs on client and dedicated server.
