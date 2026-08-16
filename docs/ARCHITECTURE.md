@@ -439,6 +439,13 @@ not a second custom protocol. Crusher UI numbers remain vanilla menu data
 slots, and no custom payload is sent per tick or for unchanged state. See
 `docs/NETWORKING.md`.
 
+T073 verifies that this authority boundary also survives adversarial lifecycle
+ordering. Rapid Engine controls cannot change resources, menus never own the
+Crusher's machine slots or progress, blocked completion survives chunk-style
+save/reload and commits once, disconnected payload senders fail validation,
+and two live menus serialize their moves against one server inventory. See
+`docs/MULTIPLAYER_HARDENING.md`.
+
 ## 13. Data-driven content
 
 Prefer datagen/data-driven content for:

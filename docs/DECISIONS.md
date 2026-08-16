@@ -360,3 +360,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `MultiTileEntityEngineSteam.onToolClick2` toggles `mStopped` only on the server when a soft hammer is used; stopped state prevents steam input/conversion. Legacy tile sync packets distribute required presentation state to nearby clients.
 - **Intentional differences:** Until a modern GT6 tool system exists, empty-hand use triggers the request instead of consuming soft-hammer durability. The payload does not reproduce legacy packet classes or send engine state continuously.
 - **Tests or evidence:** The payload codec test pins an exact 8-byte round-trip. Validation tests cover every rejection path and the 8-block boundary. BlockEntity tests prove toggling cannot alter steam or KU. Full unit/build, dedicated-server and headless-client acceptance remain required.
+
+### D033 — Machine transactions outlive viewers and serialize on the server
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T073
+- **Context:** Rapid input, menu teardown, chunk lifecycle and multiple viewers can expose duplication when a client or menu is treated as the state owner, or when completion can be replayed after persistence.
+- **Decision:** Keep Crusher inventory, processing and buffered output exclusively in the server BlockEntity/core snapshot. Menus share those live slots but own no machine state; removing a viewer cannot roll back consumed input or advance progress. Persist `OUTPUT_BLOCKED` with its pending result and commit it once after capacity becomes available. Handle custom controls on the server main thread and reject an already-disconnected sender before any target lookup or mutation.
+- **Legacy behavior:** Legacy basic machines retained progress and buffered outputs in tile NBT and used server containers around the tile inventory. The modern port preserves the machine-owned lifecycle and server authority without reproducing legacy container packets.
+- **Intentional differences:** The deterministic test suite models interleaved main-thread actions, chunk save/reload and viewer teardown; long-running real-network latency/soak remains T142 rather than being claimed complete here.
+- **Tests or evidence:** `MultiplayerAbuseAndDuplicationTest` covers 100 rapid controls, close-mid-process, blocked-output unload/reload, removed-viewer writes and two-player rapid shift-click conservation. `DisconnectedPayloadTest` proves a disconnected sender is rejected even with an otherwise valid target. Full automated acceptance repeats build, datagen, real dedicated-server save/restart and headless-client load.

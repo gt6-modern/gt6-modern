@@ -14,8 +14,8 @@ version `1`:
 | `gt6modern:toggle_steam_engine` | one packed `BlockPos` (8 bytes) | empty-hand use of a Bronze Steam Engine |
 
 The target dimension is implicitly the sender's current server level. The
-handler runs on the main server thread and validates that the sender is alive,
-not a spectator, inside the world bounds, within 8 blocks, allowed to interact,
+handler runs on the main server thread and validates that the sender is still
+connected, alive, not a spectator, inside the world bounds, within 8 blocks, allowed to interact,
 and targeting an already-loaded Bronze Steam Engine. It checks chunk presence
 before resolving the BlockEntity, so a forged request cannot force-load a
 chunk. Rejected requests are no-ops.
@@ -29,3 +29,6 @@ or for unchanged state.
 The current empty-hand control is an early vertical-slice substitute for the
 legacy soft-hammer interaction. A future tool system may bind the same
 server-side action to a real soft hammer without weakening validation.
+
+T073 adds explicit disconnect rejection and adversarial lifecycle/concurrency
+tests. See `docs/MULTIPLAYER_HARDENING.md`.

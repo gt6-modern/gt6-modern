@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.network;
 
 /** Immutable server-observed facts used to validate a steam-engine control request. */
 public record SteamEngineControlValidation(
+    boolean playerConnected,
     boolean playerAlive,
     boolean playerSpectator,
     boolean positionInWorld,
@@ -14,7 +15,7 @@ public record SteamEngineControlValidation(
     public static final double MAX_DISTANCE_SQUARED = 64.0D;
 
     public SteamEngineControlDecision decision() {
-        if (!playerAlive || playerSpectator) {
+        if (!playerConnected || !playerAlive || playerSpectator) {
             return SteamEngineControlDecision.REJECT_PLAYER;
         }
         if (!positionInWorld) {

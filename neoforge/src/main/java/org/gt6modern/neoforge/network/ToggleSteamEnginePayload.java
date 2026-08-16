@@ -46,9 +46,13 @@ public record ToggleSteamEnginePayload(BlockPos targetPos) implements CustomPack
         ServerLevel level = player.serverLevel();
         BlockPos target = payload.targetPos();
         boolean inWorld = level.isInWorldBounds(target);
-        boolean chunkLoaded = inWorld && level.hasChunkAt(target);
+        boolean chunkLoaded = inWorld && level.getChunkSource().hasChunk(
+            target.getX() >> 4,
+            target.getZ() >> 4
+        );
         BlockEntity blockEntity = chunkLoaded ? level.getBlockEntity(target) : null;
         SteamEngineControlValidation validation = new SteamEngineControlValidation(
+            !player.hasDisconnected(),
             player.isAlive(),
             player.isSpectator(),
             inWorld,
