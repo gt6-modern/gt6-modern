@@ -19,6 +19,14 @@ public final class FluidStackAdapter {
             fluidId = StarterFluids.WATER;
         } else if (Gt6Fluids.STEAM.get().isSame(stack.getFluid())) {
             fluidId = StarterFluids.STEAM;
+        } else if (Gt6Fluids.DISTILLED_WATER.get().isSame(stack.getFluid())) {
+            fluidId = StarterFluids.DISTILLED_WATER;
+        } else if (Gt6Fluids.MOLTEN_COPPER.get().isSame(stack.getFluid())) {
+            fluidId = StarterFluids.MOLTEN_COPPER;
+        } else if (Gt6Fluids.MOLTEN_TIN.get().isSame(stack.getFluid())) {
+            fluidId = StarterFluids.MOLTEN_TIN;
+        } else if (Gt6Fluids.MOLTEN_BRONZE.get().isSame(stack.getFluid())) {
+            fluidId = StarterFluids.MOLTEN_BRONZE;
         } else {
             return Optional.empty();
         }
@@ -32,6 +40,18 @@ public final class FluidStackAdapter {
         }
         if (volume.fluidId().equals(StarterFluids.STEAM)) {
             return new FluidStack(Gt6Fluids.STEAM.get(), amount);
+        }
+        if (volume.fluidId().equals(StarterFluids.DISTILLED_WATER)) {
+            return new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), amount);
+        }
+        if (volume.fluidId().equals(StarterFluids.MOLTEN_COPPER)) {
+            return new FluidStack(Gt6Fluids.MOLTEN_COPPER.get(), amount);
+        }
+        if (volume.fluidId().equals(StarterFluids.MOLTEN_TIN)) {
+            return new FluidStack(Gt6Fluids.MOLTEN_TIN.get(), amount);
+        }
+        if (volume.fluidId().equals(StarterFluids.MOLTEN_BRONZE)) {
+            return new FluidStack(Gt6Fluids.MOLTEN_BRONZE.get(), amount);
         }
         throw new IllegalArgumentException("Unsupported platform fluid: " + volume.fluidId());
     }

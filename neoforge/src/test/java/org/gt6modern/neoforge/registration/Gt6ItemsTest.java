@@ -22,6 +22,10 @@ class Gt6ItemsTest {
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
+        assertEquals("distilled_water_bucket", Gt6Items.DISTILLED_WATER_BUCKET_ID.getPath());
+        assertEquals("molten_copper_bucket", Gt6Items.MOLTEN_COPPER_BUCKET_ID.getPath());
+        assertEquals("molten_tin_bucket", Gt6Items.MOLTEN_TIN_BUCKET_ID.getPath());
+        assertEquals("molten_bronze_bucket", Gt6Items.MOLTEN_BRONZE_BUCKET_ID.getPath());
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Items.materialFormItems().clear()

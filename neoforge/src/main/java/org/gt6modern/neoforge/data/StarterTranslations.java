@@ -39,6 +39,14 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
                 translations.put("fluid_type.gt6modern.steam", "Steam");
                 translations.put("item.gt6modern.steam_bucket", "Steam Bucket");
+                translations.put("fluid_type.gt6modern.distilled_water", "Distilled Water");
+                translations.put("item.gt6modern.distilled_water_bucket", "Distilled Water Bucket");
+                translations.put("fluid_type.gt6modern.molten_copper", "Molten Copper");
+                translations.put("item.gt6modern.molten_copper_bucket", "Molten Copper Bucket");
+                translations.put("fluid_type.gt6modern.molten_tin", "Molten Tin");
+                translations.put("item.gt6modern.molten_tin_bucket", "Molten Tin Bucket");
+                translations.put("fluid_type.gt6modern.molten_bronze", "Molten Bronze");
+                translations.put("item.gt6modern.molten_bronze_bucket", "Molten Bronze Bucket");
                 translations.put("gui.gt6modern.machine.kinetic_stored", "Stored KU: %1$s");
                 translations.put("block.gt6modern.kinetic_crusher", "Kinetic Crusher");
                 translations.put("gui.gt6modern.machine.progress", "Progress: %1$s / %2$s");
@@ -56,6 +64,14 @@ public final class StarterTranslations {
                 );
             }
             case ZH_CN -> {
+                translations.put("fluid_type.gt6modern.distilled_water", "蒸馏水");
+                translations.put("item.gt6modern.distilled_water_bucket", "蒸馏水桶");
+                translations.put("fluid_type.gt6modern.molten_copper", "熔融铜");
+                translations.put("item.gt6modern.molten_copper_bucket", "熔融铜桶");
+                translations.put("fluid_type.gt6modern.molten_tin", "熔融锡");
+                translations.put("item.gt6modern.molten_tin_bucket", "熔融锡桶");
+                translations.put("fluid_type.gt6modern.molten_bronze", "熔融青铜");
+                translations.put("item.gt6modern.molten_bronze_bucket", "熔融青铜桶");
                 translations.put("block.gt6modern.bronze_steam_engine", "青铜蒸汽机");
                 translations.put("fluid_type.gt6modern.steam", "蒸汽");
                 translations.put("item.gt6modern.steam_bucket", "蒸汽桶");

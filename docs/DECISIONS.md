@@ -294,3 +294,14 @@ Do not record routine implementation details.
 - **Decision:** Keep fast logic and adapter checks in JUnit, then run an isolated NeoForge acceptance environment through `qa/run-acceptance.sh`. RCON controls a real dedicated-server world and reads authoritative BlockEntity NBT; the harness stops and restarts the actual server process for persistence checks. A separate Xvfb client run verifies physical-client loading and resources. Each future subsystem adds a small scenario instead of a new one-off manual checklist.
 - **Intentional boundary:** The harness does not pretend to judge visual aesthetics, animation quality, subjective mouse feel or GPU-specific presentation. Those remain milestone-only human checks. The environment is local to the Docker builder and does not require GitHub Actions.
 - **Tests or evidence:** The first full run passed 46 core tests, 52 NeoForge tests, datagen consistency, dedicated-server startup, no-power pause, direct Bronze-engine-to-Crusher KU transfer, exact Copper output, mid-Iron save/stop/restart with non-regressing progress, exact Iron Dust output and a 55-second headless-client resource/atlas load. It produced `summary.json`, a Chinese `summary.md` and separate logs for every layer.
+
+### D027 — Phase 6 fluid expansion follows demonstrated demand
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T060
+- **Context:** T060 requires the next GT6 fluid batch without triggering bulk content generation. The existing Bronze Steam Engine already produces distilled-water condensate, and the existing material set supports one exact legacy molten Bronze recipe.
+- **Decision:** Add only `gt6modern:distilled_water`, `gt6modern:molten_copper`, `gt6modern:molten_tin` and `gt6modern:molten_bronze`. Core retains stable IDs, inspected aliases, phase, temperature, color and semantic tags. NeoForge registers non-placeable transfer fluids, one bucket each, localized names and narrow generated tags. Do not classify distilled water as ordinary common water.
+- **Legacy behavior:** `FL.DistW`, `MT.DistWater` and `Loader_Fluids` define the distilled-water identity and properties. `MT.Cu`, `MT.Sn`, `MT.Bronze` and `Loader_Recipes_Alloys` establish the molten identities and immediate 3:1 Bronze demand.
+- **Intentional differences:** Registry IDs use modern snake case. NeoForge density/viscosity adapter values for non-placeable fluids are explicit platform tuning, not claimed legacy material constants. Bucket models use a built-in placeholder texture.
+- **Tests or evidence:** Core catalog tests pin exact IDs, size, order, aliases, phase, temperatures and tags. NeoForge build/datagen tests cover registrations, adapters, bucket resources and generated fluid tags; the dedicated-server registry path remains part of automated acceptance.

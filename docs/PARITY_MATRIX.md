@@ -45,7 +45,7 @@ Statuses:
 | GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
 | KU energy family | `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
 | Other GT6 energy families | `NOT_STARTED` | M4+ | RU/HU/EU remain distinct documented boundaries and will be implemented one at a time |
-| Fluids | `CORE_MODEL` | M4 | T050/D022 implements only the first water/steam subset; expansion and multi-tank hardening remain T060/T061 |
+| Fluids | `TESTED` | M4→M5 | T050/T060/D022/D026: stable water/steam plus the exact distilled-water and molten Cu/Sn/Bronze batch required by inspected behavior; broad fluid generation remains out of scope |
 | Transport graph | `NOT_STARTED` | M4 | logic before rendering |
 | Fluid pipes | `NOT_STARTED` | M4 | first network transport |
 | Other transport types | `NOT_STARTED` | M5 | incremental |

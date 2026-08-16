@@ -16,6 +16,8 @@ furnace container texture at runtime and adds no copied image asset.
 T051's Bronze Steam Engine model references Minecraft's built-in copper-block
 texture. T053's generated Steam Bucket model references Minecraft's built-in
 bucket texture. Neither task copies a texture file or imports a legacy asset.
+T060's four additional generated bucket models also reference Minecraft's
+built-in bucket texture and import no legacy art.
 
 ## Required record format
 

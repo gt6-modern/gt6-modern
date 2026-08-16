@@ -59,8 +59,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(35, coverage.get("canonical_keys").getAsInt());
-        assertEquals(35, coverage.get("translated_keys").getAsInt());
+        assertEquals(43, coverage.get("canonical_keys").getAsInt());
+        assertEquals(43, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
@@ -124,13 +124,40 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
-    void steamBucketHasAClientInventoryModel() throws IOException {
-        JsonObject model = loadJson("/assets/gt6modern/models/item/steam_bucket.json");
-        assertEquals("minecraft:item/generated", model.get("parent").getAsString());
-        assertEquals(
-            "minecraft:item/bucket",
-            model.getAsJsonObject("textures").get("layer0").getAsString()
+    void everyFluidBucketHasAClientInventoryModel() throws IOException {
+        for (String bucket : new String[] {
+            "steam_bucket",
+            "distilled_water_bucket",
+            "molten_copper_bucket",
+            "molten_tin_bucket",
+            "molten_bronze_bucket"
+        }) {
+            JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
+            assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+            assertEquals(
+                "minecraft:item/bucket",
+                model.getAsJsonObject("textures").get("layer0").getAsString()
+            );
+        }
+    }
+
+    @Test
+    void generatedFluidTagsContainOnlyTheApprovedBatch() throws IOException {
+        assertTag(
+            "/data/gt6modern/tags/fluid/distilled_water.json",
+            "gt6modern:distilled_water"
         );
+        assertTag("/data/gt6modern/tags/fluid/steam.json", "gt6modern:steam");
+        JsonObject molten = loadJson("/data/gt6modern/tags/fluid/molten_metal.json");
+        assertEquals(3, molten.getAsJsonArray("values").size());
+        assertTag("/data/c/tags/fluid/molten_copper.json", "gt6modern:molten_copper");
+        assertTag("/data/c/tags/fluid/molten_tin.json", "gt6modern:molten_tin");
+        assertTag("/data/c/tags/fluid/molten_bronze.json", "gt6modern:molten_bronze");
+    }
+
+    private static void assertTag(String path, String expectedValue) throws IOException {
+        JsonObject tag = loadJson(path);
+        assertEquals(expectedValue, tag.getAsJsonArray("values").get(0).getAsString());
     }
 
     @Test

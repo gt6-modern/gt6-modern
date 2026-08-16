@@ -301,6 +301,12 @@ than save data.
 The subset is intentionally only `minecraft:water` and `gt6modern:steam`.
 Additional fluids wait for T060 after a real recipe or machine requires them.
 
+T060 adds only distilled water and the molten Copper/Tin/Bronze set required
+by the inspected steam-engine condensate path and first real fluid alloy
+recipe. Pure core owns stable IDs, phase, temperature, color, semantic tags and
+legacy-name provenance. NeoForge owns registrations, buckets, transfer stacks,
+localized names and generated data-pack tags. See `docs/FLUID_CATALOG.md`.
+
 T051 adds the first real consumer as a server-ticked
 `gt6modern:bronze_steam_engine`. Its pure-core `BronzeSteamEngine` owns the
 steam tank, exact conversion accounting, stored KU and versioned semantic

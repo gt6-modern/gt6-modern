@@ -28,6 +28,15 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         }
         withExistingParent(Gt6Items.STEAM_BUCKET_ID.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/bucket"));
+        bucketModel(Gt6Items.DISTILLED_WATER_BUCKET_ID);
+        bucketModel(Gt6Items.MOLTEN_COPPER_BUCKET_ID);
+        bucketModel(Gt6Items.MOLTEN_TIN_BUCKET_ID);
+        bucketModel(Gt6Items.MOLTEN_BRONZE_BUCKET_ID);
+    }
+
+    private void bucketModel(ResourceLocation id) {
+        withExistingParent(id.getPath(), mcLoc("item/generated"))
+            .texture("layer0", mcLoc("item/bucket"));
     }
 
     private ResourceLocation vanillaPlaceholderTexture(MaterialFormRegistration registration) {

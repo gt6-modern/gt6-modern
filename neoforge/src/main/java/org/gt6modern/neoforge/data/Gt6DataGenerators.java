@@ -56,6 +56,14 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeServer(),
+            new StarterFluidTagsProvider(
+                event.getGenerator().getPackOutput(),
+                event.getLookupProvider(),
+                event.getExistingFileHelper()
+            )
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
             new StarterSelfDropLootProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(

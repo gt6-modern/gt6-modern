@@ -40,6 +40,26 @@ public final class Gt6Items {
             new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
         )
     );
+    public static final ResourceLocation DISTILLED_WATER_BUCKET_ID = bucketId("distilled_water");
+    public static final Supplier<? extends Item> DISTILLED_WATER_BUCKET = bucket(
+        DISTILLED_WATER_BUCKET_ID,
+        Gt6Fluids.DISTILLED_WATER
+    );
+    public static final ResourceLocation MOLTEN_COPPER_BUCKET_ID = bucketId("molten_copper");
+    public static final Supplier<? extends Item> MOLTEN_COPPER_BUCKET = bucket(
+        MOLTEN_COPPER_BUCKET_ID,
+        Gt6Fluids.MOLTEN_COPPER
+    );
+    public static final ResourceLocation MOLTEN_TIN_BUCKET_ID = bucketId("molten_tin");
+    public static final Supplier<? extends Item> MOLTEN_TIN_BUCKET = bucket(
+        MOLTEN_TIN_BUCKET_ID,
+        Gt6Fluids.MOLTEN_TIN
+    );
+    public static final ResourceLocation MOLTEN_BRONZE_BUCKET_ID = bucketId("molten_bronze");
+    public static final Supplier<? extends Item> MOLTEN_BRONZE_BUCKET = bucket(
+        MOLTEN_BRONZE_BUCKET_ID,
+        Gt6Fluids.MOLTEN_BRONZE
+    );
 
     private Gt6Items() {
     }
@@ -113,6 +133,39 @@ public final class Gt6Items {
         }
         if (!STEAM_BUCKET_ID.equals(BuiltInRegistries.ITEM.getKey(STEAM_BUCKET.get()))) {
             throw new IllegalStateException("Steam Bucket Item registry mismatch");
+        }
+        validateBucket(DISTILLED_WATER_BUCKET_ID, DISTILLED_WATER_BUCKET);
+        validateBucket(MOLTEN_COPPER_BUCKET_ID, MOLTEN_COPPER_BUCKET);
+        validateBucket(MOLTEN_TIN_BUCKET_ID, MOLTEN_TIN_BUCKET);
+        validateBucket(MOLTEN_BRONZE_BUCKET_ID, MOLTEN_BRONZE_BUCKET);
+    }
+
+    private static ResourceLocation bucketId(String fluidPath) {
+        return ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID,
+            fluidPath + "_bucket"
+        );
+    }
+
+    private static Supplier<? extends Item> bucket(
+        ResourceLocation id,
+        Supplier<net.minecraft.world.level.material.Fluid> fluid
+    ) {
+        return Gt6Registries.ITEMS.register(
+            id.getPath(),
+            () -> new BucketItem(
+                fluid.get(),
+                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+            )
+        );
+    }
+
+    private static void validateBucket(
+        ResourceLocation expectedId,
+        Supplier<? extends Item> item
+    ) {
+        if (!expectedId.equals(BuiltInRegistries.ITEM.getKey(item.get()))) {
+            throw new IllegalStateException("Fluid Bucket Item registry mismatch: " + expectedId);
         }
     }
 

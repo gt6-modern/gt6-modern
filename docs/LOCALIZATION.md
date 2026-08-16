@@ -51,6 +51,10 @@ T051/T053 add localized Bronze Steam Engine, Steam, Steam Bucket and stored-KU
 labels to both complete catalogs. Numeric KU remains semantic server data; the
 client resolves the parameterized presentation key.
 
+T060 adds matching `en_us` and `zh_cn` fluid-type and bucket names for
+distilled water plus molten Copper, Tin and Bronze. Stable IDs and recipes never
+depend on those display names.
+
 Generated catalogs are committed under `neoforge/src/generated/resources` and
 are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them
