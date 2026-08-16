@@ -26,7 +26,7 @@ Statuses:
 | Ore/material forms | `TESTED` | M1 | T013: seven pure-core starter forms with explicit material capability filtering and deterministic registration |
 | Material/form quantities | `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
 | Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
-| Material-form items | `NOT_STARTED` | M1 | generated/registered |
+| Material-form items | `TESTED` | M1 | T021: 26 core-approved starter Items registered from one generated table; client/common setup and dedicated-server registry audits reject invalid Bronze ore forms |
 | Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |
 | Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |
 | Recipe model | `NOT_STARTED` | M2 | pure core |

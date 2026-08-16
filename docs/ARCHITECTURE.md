@@ -175,6 +175,12 @@ ID `gt6modern:iron_dust`. Only local, flat material/form paths may use this
 adapter, and the deterministic registration plan rejects any ID collision.
 Changing declaration order therefore cannot rename content or change the plan.
 
+T021 materializes that plan as 26 ordinary, stackable Minecraft `Item`
+registrations. The adapter remains table-driven: every Item has exactly one
+approved `MaterialFormVariant`, while unsupported Bronze ore and crushed-ore
+combinations never enter the deferred registry. A common-setup audit verifies
+the final built-in Item registry on both client and dedicated-server paths.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,

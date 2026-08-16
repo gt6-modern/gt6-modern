@@ -204,6 +204,8 @@ neoForge {
 dependencies {
     implementation project(':core')
     jarJar project(':core')
+    // 1.21.1 ModDev runs isolate non-mod libraries unless they are added explicitly.
+    additionalRuntimeClasspath project(':core')
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
     testImplementation 'org.junit.jupiter:junit-jupiter'

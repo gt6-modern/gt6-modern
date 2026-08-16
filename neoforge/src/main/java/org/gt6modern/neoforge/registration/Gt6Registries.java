@@ -16,6 +16,7 @@ public final class Gt6Registries {
     }
 
     public static void register(IEventBus modEventBus) {
+        Gt6Items.bootstrap(modEventBus);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
     }
