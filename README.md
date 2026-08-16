@@ -22,6 +22,8 @@ Use Java 21 and the checked-in Gradle wrapper:
 ```
 
 Pinned versions are recorded in `docs/BUILD_VERSIONS.md`.
+The GitHub Actions baseline and its local-equivalent commands are documented
+in `docs/CI.md`.
 
 ## Legacy behavioral reference
 
