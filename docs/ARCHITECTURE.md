@@ -195,6 +195,12 @@ demand to the immutable core `MaterialFormVariant`; membership is never cached
 across data reloads, no match remains unrelated, and ambiguous membership is an
 explicit error rather than an order-dependent recipe match.
 
+T032 completes the first recipe-storage boundary. `ItemStackRecipeAdapter`
+resolves each live input stack through the current common-tag membership, then
+passes only a counted `MaterialFormStack` into core. Core outputs map back
+through the canonical starter registry ID; absent entries and counts above the
+target Item's stack limit fail closed. No Minecraft type crosses into core.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,

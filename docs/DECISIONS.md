@@ -151,3 +151,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Matching remains map-scoped, verifies input amounts and rejects recipes above the machine's available process power. OreDictionary-equivalent inputs continue to share recipe semantics through the modern tag adapter.
 - **Consequences:** Lookup does not scan the full recipe set each tick, reload/registration order cannot change an ambiguous result, and platform registry object identity never enters core matching.
 - **Tests or evidence:** `RecipeIndexTest` covers correct, insufficient, wrong material/form, equivalent semantic identity, power constraint, duplicate-ID and ambiguous-order cases.
+
+### D014 — ItemStack recipe adaptation stays at the live tag boundary
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T032
+- **Context:** Core recipe matching needs counted material/form identities, while Minecraft storage uses registry Items, mutable counts and reloadable common-tag membership.
+- **Decision:** Resolve each nonempty `ItemStack` through current tag membership at conversion time and create a counted core stack. Convert core outputs only through canonical starter registry IDs, rejecting absent Items, nonpositive input state and output counts above the Item's stack limit.
+- **Legacy behavior:** OreDictionary-equivalent items remain interchangeable for recipe input while recipe outputs use the project's canonical registered form Item.
+- **Consequences:** Resource reload can change input equivalence without stale caches; core remains free of Minecraft types; malformed or unsupported outputs cannot silently become empty or truncated stacks.
+- **Tests or evidence:** `ItemStackRecipeAdapterTest` covers starter input/output, unrelated and empty inputs, unsupported output identity and stack-limit rejection.
