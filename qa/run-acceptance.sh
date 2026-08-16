@@ -150,10 +150,32 @@ count_tests() {
         "$results_directory"/*.xml
 }
 
+status_label_zh() {
+    case "$1" in
+        passed) printf '通过' ;;
+        failed) printf '失败' ;;
+        running) printf '运行中' ;;
+        not_run) printf '未运行' ;;
+        *) printf '%s' "$1" ;;
+    esac
+}
+
 write_report() {
     local exit_code="$1"
     local ended_at
+    local result_label
+    local build_label
+    local datagen_label
+    local server_label
+    local client_label
+    local step_label="$current_step"
     ended_at="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+    result_label="$(status_label_zh "$result_status")"
+    build_label="$(status_label_zh "$build_status")"
+    datagen_label="$(status_label_zh "$datagen_status")"
+    server_label="$(status_label_zh "$server_world_status")"
+    client_label="$(status_label_zh "$client_status")"
+    [[ $current_step != 'completed' ]] || step_label='已完成'
     mkdir -p "$report_directory"
     cat > "$report_directory/summary.json" <<EOF
 {
@@ -175,18 +197,18 @@ EOF
     cat > "$report_directory/summary.md" <<EOF
 # GT6 Modern 自动验收结果
 
-- 总结果：$result_status
-- 构建与单元测试：$build_status
-- 数据生成一致性：$datagen_status
-- 专用服务器真实世界测试：$server_world_status
-- 无界面客户端资源加载：$client_status
+- 总结果：$result_label
+- 构建与单元测试：$build_label
+- 数据生成一致性：$datagen_label
+- 专用服务器真实世界测试：$server_label
+- 无界面客户端资源加载：$client_label
 - Core 测试数：$core_tests
 - NeoForge 测试数：$neoforge_tests
 - 保存前铁矿进度：$saved_progress / 384
 - JAR SHA-256：$artifact_sha256
 - 开始：$started_at
 - 结束：$ended_at
-- 最后步骤：$current_step
+- 最后步骤：$step_label
 EOF
 }
 
