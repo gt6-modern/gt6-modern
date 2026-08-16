@@ -43,3 +43,10 @@ Work proceeds one task at a time according to `docs/PORTING_PLAN.md` and
 acceptance criterion and its completion report is finished.
 
 Localization is an architectural foundation. See `docs/LOCALIZATION.md`.
+
+## License and provenance
+
+GT6-derived code is licensed under `LGPL-3.0-or-later`; see `LICENSE`,
+`LICENSE.LESSER` and `THIRD_PARTY_NOTICES.md`. Assets use separate terms and
+must be recorded in `docs/ASSET_PROVENANCE.md` before import. No legacy asset
+or GregTech logo is included at the T002 baseline.

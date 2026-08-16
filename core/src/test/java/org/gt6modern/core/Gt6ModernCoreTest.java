@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
 package org.gt6modern.core;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

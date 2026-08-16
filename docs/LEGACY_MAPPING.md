@@ -7,6 +7,24 @@ Legacy baseline:
 - Repository: `GregTech6/gregtech6`
 - Commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
 
+## Source provenance policy
+
+Every implementation that carries forward legacy code or behavior must name
+the exact pinned legacy path and meaningful class, method, field or data
+symbol inspected. A mapping entry must state whether the result is adapted
+code, a clean reimplementation of observed behavior, generated data or an
+intentional difference.
+
+When legacy code is adapted, keep the new file under
+`LGPL-3.0-or-later`, retain an SPDX identifier, and record the upstream path
+and symbol in this file. Do not describe code as independently original when
+its expression was derived from the legacy source.
+
+Assets and translations are tracked separately in
+`docs/ASSET_PROVENANCE.md`; the upstream code license must never be assumed to
+cover them. Every imported asset requires its exact source path, pinned
+revision, license and modification/attribution record before commit.
+
 ## Status vocabulary
 
 - `KEEP_LOGIC`
@@ -43,4 +61,5 @@ For important migrations, include:
 - legacy invariant;
 - target type/path;
 - test that proves behavior;
+- source revision and applicable license;
 - decision ID if intentionally changed.

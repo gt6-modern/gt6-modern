@@ -1,0 +1,41 @@
+# Third-party notices
+
+GT6 Modern is a behavioral and architectural port that uses the pinned
+GregTech 6 source as a read-only specification. This notice must be updated
+whenever legacy code, data, translations or assets are migrated.
+
+## GregTech 6
+
+- Project: GregTech 6
+- Copyright notice: Copyright (c) 2018 Gregorius Techneticies
+- Repository: `https://github.com/GregTech6/gregtech6.git`
+- Pinned commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
+- Reference path: `legacy-reference/`
+
+### Code
+
+GregTech 6 code is licensed under the GNU Lesser General Public License,
+version 3 or, at the recipient's option, any later version
+(`LGPL-3.0-or-later`). The corresponding license texts are shipped as
+`LICENSE` and `LICENSE.LESSER`.
+
+### Assets
+
+Upstream assets are not covered by the code license:
+
+- Assets are dedicated under CC0 1.0 unless upstream states otherwise. The
+  legal text is shipped as `LICENSES/CC0-1.0.txt`.
+- The GregTech logo and derivatives are licensed under CC BY-NC 4.0. The
+  legal text is shipped as `LICENSES/CC-BY-NC-4.0.txt`.
+
+No GregTech 6 asset, logo or logo derivative is included in GT6 Modern as of
+T002. Initial development uses project-original or clearly marked placeholder
+assets. Every future import must be recorded in `docs/ASSET_PROVENANCE.md`
+before it is committed.
+
+## Build dependencies
+
+Gradle, NeoForge, Minecraft mappings and test dependencies retain their own
+licenses. They are build/runtime dependencies and are not copied into the
+GT6 Modern source tree by T002. Packaged dependency notices will be reviewed
+again before a public release.
