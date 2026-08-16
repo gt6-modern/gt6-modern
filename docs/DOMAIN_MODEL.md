@@ -87,6 +87,19 @@ in 128 ticks; Iron takes 384 ticks and yields two dusts because pinned GT6
 disables Iron's crushed forms and its handler falls back to dust. Exact
 provenance and calculations are recorded in `STARTER_RECIPES.md`.
 
+## T040 processing lifecycle
+
+`ProcessingStateMachine` owns only the semantic lifecycle of one active recipe:
+idle, processing and output-blocked. Its immutable snapshot contains the stable
+recipe ID, buffered deterministic outputs, progress and duration. Input
+availability is checked before the transition out of idle; an active or restored
+snapshot cannot start again. Completion emits the buffered outputs exactly once,
+while a full destination retains the same full-progress snapshot until a later
+work tick can commit the output.
+
+The state machine receives `workAvailable` as a boundary input. It does not yet
+model a KU buffer or source; the first powered progression remains Phase 5.
+
 ## T014 exact quantity semantics
 
 `MaterialAmount` uses the pinned GT6 material unit `U = 648648000`. This value

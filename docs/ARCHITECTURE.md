@@ -235,6 +235,15 @@ Do not model all GT6 recipe features in T030. Add fields only when an inspected 
 
 Machines are server-authoritative state machines.
 
+T040 establishes the first immutable semantic snapshot and mutable pure-core
+driver for one non-parallel processor. Starting records the selected recipe,
+duration and already-determined buffered outputs after a semantic input
+preflight. Each work tick advances by at most one tick. At full progress the
+machine either emits those outputs once and becomes idle, or remains explicitly
+`OUTPUT_BLOCKED` with the same buffered outputs. Restoring an active snapshot
+never selects the recipe or consumes its input again. Minecraft inventory
+transactions and snapshot serialization remain platform concerns.
+
 Separate:
 - processing rules;
 - stored state;

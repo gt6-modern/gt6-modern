@@ -34,7 +34,7 @@ Statuses:
 | Recipe matching | `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
 | Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
 | Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
-| Basic machine state machine | `NOT_STARTED` | M3 | pure core |
+| Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
 | First processing BlockEntity | `NOT_STARTED` | M3 | dedicated-server safe |
 | Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |
 | Basic GUI/menu | `NOT_STARTED` | M3 | server authoritative |

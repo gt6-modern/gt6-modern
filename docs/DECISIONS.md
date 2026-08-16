@@ -184,3 +184,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Output fallback order, 2x guaranteed yield, Iron tool-quality duration multiplier, default Copper/Tin duration and kinetic process power are preserved.
 - **Consequences:** The first machine has a small real recipe set with no invented Bronze ore or chance/byproduct fields. The previously registered `iron_crushed` scaffold remains unproduced and must be reclassified or removed before bulk content parity.
 - **Tests or evidence:** `StarterProcessingRecipesTest` verifies every ratio, output form, duration, power requirement and indexed lookup; generated-resource tests decode every emitted JSON back to the same core values.
+
+### D017 — Active processing snapshots own buffered outputs
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T040
+- **Context:** GT6 consumes a recipe input at process start, stores the selected output stacks separately, persists progress/max-progress and holds buffered outputs at full progress when destination slots are blocked.
+- **Decision:** Represent one non-parallel process as a pure-core snapshot containing phase, stable recipe ID, deterministic buffered outputs, progress and duration. Starting requires a sufficient semantic input snapshot and is rejected while active. A work tick advances at most once; completion emits outputs exactly once or remains explicitly output-blocked.
+- **Legacy behavior:** Input is not consumed a second time after interruption; output blockage preserves full progress and pending results; a successful output commit clears active state.
+- **Consequences:** Minecraft storage can apply start/completion as narrow server-thread transactions in T042, and T044 can serialize the semantic snapshot without copying legacy NBT. KU production/storage remains outside this task and supplies the `workAvailable` boundary later.
+- **Tests or evidence:** `ProcessingStateMachineTest` covers start, progress, insufficient/wrong input, pause, completion, blocked output, one-shot emission, malformed state and snapshot recovery.
