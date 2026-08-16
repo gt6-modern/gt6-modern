@@ -1,0 +1,16 @@
+# Configuration file
+enablelangfile {
+    B:UseThisFileAsLanguageFile=true
+}
+
+languagefile {
+    S:oredict.dustCopper.name=测试铜粉
+    S:oredict.ingotTin.name=测试锡锭
+    S:"gt.lang.quoted.name"="值=保留"
+    S:legacy.duplicate.name=相同
+    S:legacy.duplicate=相同
+    S:legacy.ambiguous.name=值一
+    S:legacy.ambiguous=值二
+    S:legacy.obsolete.name=旧值
+    S:legacy.unknown.name=无目标
+}

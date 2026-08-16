@@ -39,3 +39,16 @@ Gradle, NeoForge, Minecraft mappings and test dependencies retain their own
 licenses. They are build/runtime dependencies and are not copied into the
 GT6 Modern source tree by T002. Packaged dependency notices will be reviewed
 again before a public release.
+
+## Optional TeamNED Simplified Chinese migration source
+
+The development-only localization importer has a reviewed mapping for the
+TeamNED `gregtech6-chinese-translation` project, tag `v6.14.21`, commit
+`f2cd5fbe52edb14f8e0bc9abc0d8cf21c95a80f8`, file
+`lang/oredict/zh_cn.lang`. TeamNED licenses that translation project under
+CC BY-NC-SA 4.0 and credits Team Amamiya for the original file.
+
+The source file and its translated values are not distributed with GT6 Modern.
+A user may provide the pinned file to generate a separate resource pack subject
+to the source license. The base mod's bundled `zh_cn` catalog is
+project-original.

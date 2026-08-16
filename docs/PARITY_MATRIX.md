@@ -18,9 +18,9 @@ Statuses:
 | Core architecture guard | `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
 | Localization architecture | `TESTED` | M0 | T005: the same translatable Component resolves through `en_us`/`zh_cn`; resource-only third locale and dedicated-server startup validated |
 | English catalog (`en_us`) | `TESTED` | M0→ | T005 bootstrap canonical fallback/catalog is packaged and validated |
-| Simplified Chinese (`zh_cn`) | `TESTED` | M1→ | T005 project-original bootstrap catalog complete; legacy/community terminology migration remains T025 |
-| Legacy `GregTech.lang` importer | `NOT_STARTED` | M1 | conversion + mapping report |
-| Translation CI/coverage | `TESTED` | M1 | T005 baseline validator checks UTF-8 JSON, catalog parity, unknown keys and placeholders; expand during T025/T126 |
+| Simplified Chinese (`zh_cn`) | `TESTED` | M1→ | T025 keeps the complete project-original base catalog and supports pinned TeamNED terminology as a separately generated external resource pack |
+| Legacy `GregTech.lang` importer | `TESTED` | M1 | T025: Java 21 parser, `.name` normalization, 25 reviewed starter mappings, pinned-input SHA verification and exhaustive deterministic report |
+| Translation CI/coverage | `TESTED` | M1 | T024–T025: generated coverage plus UTF-8/parity/placeholder validation; importer tests cover duplicates, ambiguity, obsolete/unmapped/missing keys and exhaustive input classification |
 | Material IDs/registries | `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
 | Material properties / starter catalog | `TESTED` | M1 | T011–T012: immutable model plus verified Iron, Copper, Tin and 3:1 Bronze catalog; exact starter properties unit-tested |
 | Ore/material forms | `TESTED` | M1 | T013: seven pure-core starter forms with explicit material capability filtering and deterministic registration |

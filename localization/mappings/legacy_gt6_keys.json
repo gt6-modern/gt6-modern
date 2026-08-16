@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": {
+    "project": "TeamNED/gregtech6-chinese-translation",
+    "repository": "https://github.com/TeamNED/gregtech6-chinese-translation.git",
+    "path": "lang/oredict/zh_cn.lang",
+    "tag": "v6.14.21",
+    "revision": "f2cd5fbe52edb14f8e0bc9abc0d8cf21c95a80f8",
+    "sha256": "5c95621d5358fa8e0876ed3ef5138aea3676705da78ab1879fcba47e7833eee8",
+    "license": "CC-BY-NC-SA-4.0",
+    "attribution": "TeamNED; original file credited to Team Amamiya"
+  },
+  "distribution": {
+    "bundled_in_base_mod": false,
+    "mode": "external_resource_pack_only",
+    "reason": "NonCommercial and ShareAlike terms are kept outside the LGPL base mod distribution."
+  },
+  "mappings": {
+    "oredict.crushedCopper": ["item.gt6modern.copper_crushed"],
+    "oredict.crushedIron": ["item.gt6modern.iron_crushed"],
+    "oredict.crushedTin": ["item.gt6modern.tin_crushed"],
+    "oredict.dustBronze": ["item.gt6modern.bronze_dust"],
+    "oredict.dustCopper": ["item.gt6modern.copper_dust"],
+    "oredict.dustIron": ["item.gt6modern.iron_dust"],
+    "oredict.dustSmallBronze": ["item.gt6modern.bronze_small_dust"],
+    "oredict.dustSmallCopper": ["item.gt6modern.copper_small_dust"],
+    "oredict.dustSmallIron": ["item.gt6modern.iron_small_dust"],
+    "oredict.dustSmallTin": ["item.gt6modern.tin_small_dust"],
+    "oredict.dustTin": ["item.gt6modern.tin_dust"],
+    "oredict.dustTinyBronze": ["item.gt6modern.bronze_tiny_dust"],
+    "oredict.dustTinyCopper": ["item.gt6modern.copper_tiny_dust"],
+    "oredict.dustTinyIron": ["item.gt6modern.iron_tiny_dust"],
+    "oredict.dustTinyTin": ["item.gt6modern.tin_tiny_dust"],
+    "oredict.ingotBronze": ["item.gt6modern.bronze_ingot"],
+    "oredict.ingotCopper": ["item.gt6modern.copper_ingot"],
+    "oredict.ingotTin": ["item.gt6modern.tin_ingot"],
+    "oredict.nuggetBronze": ["item.gt6modern.bronze_nugget"],
+    "oredict.nuggetCopper": ["item.gt6modern.copper_nugget"],
+    "oredict.nuggetIron": ["item.gt6modern.iron_nugget"],
+    "oredict.nuggetTin": ["item.gt6modern.tin_nugget"],
+    "oredict.oreCopper": ["block.gt6modern.copper_ore"],
+    "oredict.oreIron": ["block.gt6modern.iron_ore"],
+    "oredict.oreTin": ["block.gt6modern.tin_ore"]
+  },
+  "obsolete": []
+}

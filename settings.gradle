@@ -15,3 +15,5 @@ rootProject.name = 'gt6-modern'
 
 include 'core'
 include 'neoforge'
+include 'localization-tools'
+project(':localization-tools').projectDir = file('tools/localization')

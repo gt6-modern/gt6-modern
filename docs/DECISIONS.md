@@ -118,3 +118,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 generated broad content through mutable prefix/material machinery and custom rendering; the modern baseline keeps only the approved starter identities and uses standard resource files.
 - **Consequences:** Catalog changes produce reviewable resource diffs. Temporary models reference built-in Minecraft textures until original or provenance-reviewed art is approved; no GT6 art is bundled.
 - **Tests or evidence:** Two consecutive `runData` executions must produce identical hashes; `GeneratedStarterResourcesTest` checks model/blockstate/loot/coverage completeness and a headless client resource load checks the packaged assets.
+
+### D011 — Community translations remain an external licensing boundary
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T025
+- **Context:** TeamNED's established GT6 Simplified Chinese catalog is useful migration input, but the selected v6.14.21 source is CC BY-NC-SA 4.0 while the base mod is LGPL-3.0-or-later.
+- **Decision:** Pin and verify the exact TeamNED input, maintain reviewed key mappings, and generate a partial standard `zh_cn.json` plus audit report only when a user supplies that source. Do not bundle the source or migrated values in the base mod.
+- **Legacy behavior:** GT6 loaded one client-side Forge Configuration file and aliased every registered key with `.name`; the importer accepts that syntax and alias while the running modern mod uses normal resource catalogs.
+- **Consequences:** Established terminology can be reused in a separately licensed resource pack without imposing NonCommercial/ShareAlike terms on the base distribution. The project-original bundled `zh_cn` stays complete.
+- **Tests or evidence:** Parser/importer tests exhaustively classify representative input. The pinned 81,743-entry source imports the 25 reviewed starter keys, reports the other 81,718 as unmapped, identifies four modern keys without a community source, and produces byte-identical output/report on repeated runs.

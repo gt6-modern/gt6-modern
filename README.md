@@ -45,6 +45,11 @@ Work proceeds one task at a time according to `docs/PORTING_PLAN.md` and
 acceptance criterion and its completion report is finished.
 
 Localization is an architectural foundation. See `docs/LOCALIZATION.md`.
+
+The development-only legacy localization importer lives in
+`tools/localization`. It can turn the pinned TeamNED GT6 Chinese source into a
+separate standard resource pack plus an audit report; third-party translations
+are not bundled in the base mod.
 The T005 bootstrap includes complete `en_us` and `zh_cn` catalogs plus normal
 build validation; legacy/community translation import remains a later task.
 

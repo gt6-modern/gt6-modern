@@ -184,6 +184,33 @@ migration report
 
 The report must classify imported, remapped, duplicate, obsolete, ambiguous, missing-modern-key and untranslated-modern-key entries. No legacy entry may be silently discarded.
 
+### T025 importer
+
+The Java 21 tool under `tools/localization` parses GT6's Forge Configuration
+string properties (`S:key=value`) both inside a complete `GregTech.lang` file
+and in the community repository's split `.lang` files. It ignores only known
+comments, category braces and the Boolean enable switch; unknown syntax fails
+instead of being silently discarded.
+
+Legacy `LanguageHandler.add` registered both `key` and `key.name`, while
+`translate` tried the requested spelling and then the alternate spelling.
+Accordingly, the importer removes one trailing `.name` before applying the
+reviewed mapping. It never derives gameplay identity or modern keys from a
+translated value.
+
+The pinned starter mapping selects TeamNED's GT6 v6.14.21
+`lang/oredict/zh_cn.lang` at commit
+`f2cd5fbe52edb14f8e0bc9abc0d8cf21c95a80f8`. The input is verified by
+SHA-256 before conversion. The source is CC BY-NC-SA 4.0, so migrated output is
+an opt-in external resource-pack artifact and is not bundled into the LGPL base
+mod. The bundled `zh_cn` catalog remains project-original.
+
+Each migration report contains source/distribution metadata, exact imports and
+remaps, duplicates, ambiguities, explicit obsolete keys, modern keys still
+missing, legacy keys without a modern target and one classification row per
+parsed input property. Values appear in reports only as SHA-256; translation
+text is written only to the requested external catalog.
+
 ## Community Simplified Chinese pack
 
 Before bundling migrated Chinese translations:
