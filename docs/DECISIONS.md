@@ -1,0 +1,54 @@
+# Decisions
+
+Use this file for architectural or gameplay decisions that should survive across Codex sessions.
+
+Do not record routine implementation details.
+
+## Template
+
+### DXXX — Short title
+
+- **Status:** Proposed / Accepted / Superseded
+- **Date:** YYYY-MM-DD
+- **Task:** Txxx
+- **Context:** What forced the decision?
+- **Decision:** What will the project do?
+- **Legacy behavior:** Relevant GT6 behavior.
+- **Consequences:** Tradeoffs / migration impact.
+- **Tests or evidence:** How we verify it.
+
+---
+
+### D001 — Behavioral port, not mechanical source port
+
+- **Status:** Accepted
+- **Task:** Project-wide
+- **Context:** GT6 targets Minecraft 1.7.10/old Forge APIs while GT6 Modern targets Minecraft 1.21.1/NeoForge.
+- **Decision:** Legacy source is a read-only behavioral specification. Platform-facing code is reimplemented with modern APIs. Pure domain semantics are extracted/reimplemented in `core`.
+- **Legacy behavior:** Preserve gameplay semantics where practical.
+- **Consequences:** Java package/class parity is not a goal. Old implementation bugs are not automatically preserved.
+
+### D002 — No legacy save compatibility in v0.x
+
+- **Status:** Accepted
+- **Task:** Project-wide
+- **Context:** Direct conversion of 1.7.10 block IDs, metadata, NBT, chunks and mod ecosystem state would multiply project risk.
+- **Decision:** v0.x does not promise loading GT6 1.7.10 worlds.
+- **Consequences:** Focus first on gameplay parity. A separate migration tool may be considered later.
+
+### D003 — No GregTech logo asset in initial implementation
+
+- **Status:** Accepted
+- **Task:** Project-wide
+- **Context:** Logo-bearing legacy assets use a different, non-commercial asset license than the code.
+- **Decision:** Use original/placeholder branding assets during development; track all imported legacy assets explicitly.
+- **Consequences:** Simplifies licensing and avoids accidental mixing of asset terms.
+
+### D004 — Localization is an M0 architecture requirement
+
+- **Status:** Accepted
+- **Task:** T005
+- **Context:** GT6 has substantial existing community localization, including long-maintained Simplified Chinese translations, and modern Minecraft already has a locale/resource-pack system.
+- **Decision:** All gameplay/domain identity is language-neutral. Player-facing text uses stable translation keys resolved on clients. `en_us` is the canonical fallback/catalog; `zh_cn` is a first-class validation locale; arbitrary additional locales may be supplied by resource packs without Java changes.
+- **Legacy behavior:** Existing `GregTech.lang` files are migration inputs, not the modern runtime language architecture.
+- **Consequences:** Translation-key stability becomes a compatibility surface. Bundled third-party translations require separate provenance/license review.

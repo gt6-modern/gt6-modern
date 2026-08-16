@@ -1,0 +1,288 @@
+# Architecture — GT6 Modern
+
+## 1. Goal
+
+Build a maintainable modern implementation of GregTech 6 gameplay for Minecraft 1.21.1 without coupling the gameplay model to NeoForge.
+
+The guiding rule:
+
+> Preserve GT6 semantics; replace 1.7.10 platform implementation.
+
+## 2. High-level architecture
+
+```text
+┌──────────────────────────────────────────────┐
+│ legacy-reference                             │
+│ GregTech6/gregtech6 @ pinned commit          │
+│ READ ONLY — behavioral specification         │
+└──────────────────────┬───────────────────────┘
+                       │ inspect / compare
+                       ▼
+┌──────────────────────────────────────────────┐
+│ core — pure Java 21                          │
+│                                              │
+│ materials / forms / recipes                  │
+│ processing state machines                    │
+│ energy / heat / rotation semantics           │
+│ transport graph and transfer math            │
+│ deterministic validation/tests               │
+└──────────────────────┬───────────────────────┘
+                       │ adapters
+                       ▼
+┌──────────────────────────────────────────────┐
+│ neoforge — Minecraft 1.21.1 platform layer  │
+│                                              │
+│ registries, items, blocks, BlockEntities     │
+│ tags, fluids, storage adapters               │
+│ data components, payload networking          │
+│ menus/screens, datagen, worldgen, rendering  │
+└──────────────────────┬───────────────────────┘
+                       │ optional integration
+                       ▼
+┌──────────────────────────────────────────────┐
+│ compat                                       │
+│ EMI/JEI, Jade, AE2, other mods               │
+└──────────────────────────────────────────────┘
+```
+
+## 3. Why not compile the legacy source?
+
+Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.
+
+Putting all legacy Java into a 1.21.1 source set produces a compiler-error queue rather than a migration strategy. It also encourages preserving obsolete architecture.
+
+The legacy source therefore stays outside all modern source sets.
+
+## 4. Core design
+
+`core` should expose stable domain types, not Minecraft objects.
+
+Suggested initial packages:
+
+```text
+core/src/main/java/.../
+  material/
+    MaterialId
+    Material
+    MaterialTag
+    MaterialRegistry
+    MaterialStack
+
+  form/
+    MaterialFormId
+    MaterialForm
+    MaterialFormRegistry
+    FormStack
+
+  recipe/
+    GtRecipe
+    RecipeMap
+    RecipeInput
+    RecipeOutput
+    RecipeMatcher
+
+  machine/
+    ProcessingState
+    ProcessingMachine
+    ProcessingSnapshot
+
+  energy/
+    EnergyType
+    EnergyAmount
+    TransferLimit
+
+  network/
+    NodeId
+    Edge
+    TransportGraph
+```
+
+Exact names may change during implementation, but the Minecraft-free boundary may not.
+
+## 5. Platform adapter design
+
+The `neoforge` layer translates between domain values and Minecraft values.
+
+Examples:
+
+```text
+ItemStack + tags
+      │
+      ▼
+Material/Form identity
+      │
+      ▼
+core recipe matcher
+      │
+      ▼
+core result
+      │
+      ▼
+ItemStack output
+```
+
+```text
+BlockEntity server tick
+      │
+      ▼
+read inventories/fluids/energy
+      │
+      ▼
+core processing state transition
+      │
+      ▼
+apply validated state changes
+      │
+      ▼
+mark dirty / synchronize necessary UI state
+```
+
+Avoid letting an `ItemStack`, `BlockPos`, `Level`, `BlockEntity`, renderer or packet type leak into `core`.
+
+## 6. Identity and registry policy
+
+Domain identifiers must be stable strings/IDs and not depend on Java enum ordinals.
+
+Never persist:
+- enum ordinals;
+- collection iteration positions;
+- transient registry indexes.
+
+Persist stable namespaced identifiers.
+
+A future material definition should be able to move from hard-coded bootstrap data to data-driven definitions without changing its identity.
+
+## 7. Recipe policy
+
+Core recipe matching should be deterministic and separately testable.
+
+A recipe may eventually contain:
+- item/form inputs;
+- fluid inputs;
+- item/fluid outputs;
+- amount;
+- chance outputs;
+- duration;
+- required energy/heat/pressure/other constraints;
+- special machine constraints.
+
+Do not model all GT6 recipe features in T030. Add fields only when an inspected legacy feature requires them.
+
+## 8. Machine policy
+
+Machines are server-authoritative state machines.
+
+Separate:
+- processing rules;
+- stored state;
+- Minecraft BlockEntity lifecycle;
+- GUI presentation.
+
+The same core processing transition should be testable without starting Minecraft.
+
+## 9. Energy policy
+
+Do not prematurely collapse all GT6 power concepts into generic Forge Energy.
+
+GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.
+
+For each energy family, document:
+- unit;
+- sign/direction rules;
+- packet/transfer constraints if relevant;
+- conversion rules;
+- conservation/loss behavior;
+- machine interaction.
+
+Implement one family at a time.
+
+## 10. Transport policy
+
+Pipes/cables/transport networks are a late, separate architecture.
+
+Start with a pure logical graph:
+- nodes;
+- edges;
+- capacity;
+- connection state;
+- transfer decision.
+
+Then add world/chunk lifecycle.
+
+Do not begin with rendering.
+
+No full network rebuild every tick.
+
+## 11. Persistence policy
+
+Modern saves store semantic state with a schema version.
+
+Example conceptual shape:
+
+```text
+schema_version
+machine_type
+processing_state
+progress
+selected_recipe_id
+inventories/tanks
+energy state
+attachments/covers
+```
+
+The exact serialization mechanism belongs to the platform layer.
+
+## 12. Data-driven content
+
+Prefer datagen/data-driven content for:
+- tags;
+- recipes where appropriate;
+- blockstates/models;
+- loot;
+- language;
+- worldgen configurations.
+
+Use generators to expand repetitive material-form content once the underlying semantics are proven.
+
+## 13. Rendering policy
+
+Legacy classes such as `IIconContainer` and `TextureSet` are behavioral/art references, not implementation templates.
+
+Default approach:
+- normal block/item models for static forms;
+- resource-driven layers where possible;
+- specialized renderer only when state is truly dynamic.
+
+## 14. API stability
+
+Before v1.0:
+- internal APIs may evolve;
+- avoid exposing a huge public API modeled after legacy implementation classes;
+- define extension points only after two real use cases exist.
+
+## 15. Localization boundary
+
+Localization belongs to the presentation/platform layer.
+
+`core` returns semantic values and stable IDs; it does not know `en_us`, `zh_cn`, translated material names, or Minecraft `Component`.
+
+`neoforge` maps semantic values to stable translation keys and uses Minecraft's standard language resources.
+
+```text
+core: ProcessingStatus.OUTPUT_BLOCKED
+              ↓
+neoforge: message.gt6modern.machine.output_blocked
+              ↓
+client A: Output blocked
+client B: 输出口被阻塞
+```
+
+Arbitrary locales added by resource packs must work without gameplay-code changes.
+
+See `docs/LOCALIZATION.md`.
+
+## 16. Compatibility policy
+
+External integrations begin only after the relevant GT6 subsystem is stable.
+
+Compatibility failures must not prevent the base mod from loading when the external mod is absent.

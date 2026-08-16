@@ -1,0 +1,50 @@
+# GT6 Modern Parity Matrix
+
+Statuses:
+
+- `NOT_STARTED`
+- `CORE_MODEL`
+- `PLATFORM_PORT`
+- `TESTED`
+- `VERIFIED_AGAINST_GT6`
+- `INTENTIONAL_DIFFERENCE`
+
+| Subsystem | Status | Target milestone | Notes |
+|---|---|---|---|
+| Build / loader bootstrap | `TESTED` | M0 | T000: Java 21 + Minecraft 1.21.1 + NeoForge 21.1.248; remote `test` and `build` passed |
+| Legacy reference pinning | `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
+| License/provenance tracking | `NOT_STARTED` | M0 | code + assets |
+| Core architecture guard | `TESTED` | M0 | T000: `core` is a separate pure-Java module with zero Minecraft/NeoForge imports |
+| Localization architecture | `NOT_STARTED` | M0 | stable keys, client-side resolution, arbitrary locales |
+| English catalog (`en_us`) | `NOT_STARTED` | M0→ | canonical fallback/catalog |
+| Simplified Chinese (`zh_cn`) | `NOT_STARTED` | M1→ | first-class language; preserve established GT6 terminology |
+| Legacy `GregTech.lang` importer | `NOT_STARTED` | M1 | conversion + mapping report |
+| Translation CI/coverage | `NOT_STARTED` | M1 | missing/stale/placeholder validation |
+| Material IDs/properties | `NOT_STARTED` | M1 | starter subset first |
+| Ore/material forms | `NOT_STARTED` | M1 | starter subset first |
+| Material-form items | `NOT_STARTED` | M1 | generated/registered |
+| Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |
+| Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |
+| Recipe model | `NOT_STARTED` | M2 | pure core |
+| Recipe matching | `NOT_STARTED` | M2 | deterministic |
+| Recipe serialization/reload | `NOT_STARTED` | M2 | modern data-driven layer |
+| Basic machine state machine | `NOT_STARTED` | M3 | pure core |
+| First processing BlockEntity | `NOT_STARTED` | M3 | dedicated-server safe |
+| Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |
+| Basic GUI/menu | `NOT_STARTED` | M3 | server authoritative |
+| Water/steam | `NOT_STARTED` | M3 | first powered progression |
+| GT6 energy families | `NOT_STARTED` | M4+ | one at a time |
+| Fluids | `NOT_STARTED` | M4 | subset first |
+| Transport graph | `NOT_STARTED` | M4 | logic before rendering |
+| Fluid pipes | `NOT_STARTED` | M4 | first network transport |
+| Other transport types | `NOT_STARTED` | M5 | incremental |
+| Covers | `NOT_STARTED` | M5 | generic attachment model |
+| Worldgen/ore veins | `NOT_STARTED` | M5 | modern deterministic generation |
+| Advanced rendering | `NOT_STARTED` | M5 | only after logic |
+| Bulk material/content migration | `NOT_STARTED` | M6 | generated in batches |
+| Bulk recipes | `NOT_STARTED` | M6 | generated/validated |
+| Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
+| EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
+| Jade | `NOT_STARTED` | M6 | isolated compat |
+| AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
+| Broad GT6 feature parity | `NOT_STARTED` | M7 | release gate |

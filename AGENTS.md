@@ -1,0 +1,281 @@
+# AGENTS.md — GT6 Modern
+
+## Mission
+
+Port GregTech 6 gameplay semantics from Minecraft 1.7.10 to Minecraft 1.21.1 on NeoForge, using Java 21.
+
+This is a **behavioral port and architectural modernization**, not a source-level mechanical port.
+
+The legacy GT6 source tree is a read-only behavioral specification. Do **not** copy the entire legacy source tree into the modern project and attempt to fix compiler errors.
+
+## Fixed baseline
+
+- Target Minecraft: **1.21.1**
+- Mod loader/API: **NeoForge, 1.21.1 line**
+- Java: **21**
+- Legacy reference repository: `GregTech6/gregtech6`
+- Legacy reference commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
+- Legacy source license: LGPL-3.0-or-later
+- Most legacy assets: CC0 1.0
+- Assets containing the GregTech logo or derivatives: CC BY-NC 4.0
+
+Pin the exact NeoForge/Gradle dependency versions chosen during T000 and record them in the repository. Do not silently upgrade them during unrelated tasks.
+
+## Source-of-truth hierarchy
+
+When sources disagree, use this order:
+
+1. The active task's acceptance criteria in `docs/PORTING_PLAN.md`.
+2. Explicit decisions already recorded in `docs/DECISIONS.md`.
+3. Verified behavior of the pinned GT6 legacy source.
+4. Current NeoForge 1.21.1 APIs and official documentation.
+5. A new assumption, only when unavoidable; record it in `docs/DECISIONS.md`.
+
+Do not guess legacy behavior when the source can be inspected.
+
+## Architecture boundary
+
+The repository is divided conceptually into:
+
+- `core`: pure Java 21 domain/gameplay logic.
+- `neoforge`: Minecraft/NeoForge platform integration.
+- `legacy-reference`: read-only pinned GT6 source, excluded from compilation.
+- optional compatibility packages/modules later.
+
+### `core` MUST NOT import
+
+- `net.minecraft.*`
+- `net.neoforged.*`
+- any client/render classes
+- JEI/EMI/Jade/AE2 or other mod APIs
+
+If behavior can be expressed without Minecraft types, put it in `core`.
+
+Examples:
+- materials
+- ore/material forms
+- recipes and matching
+- processing state machines
+- energy/heat/rotation math
+- transfer/network graph math
+- invariant checking
+
+### `neoforge` owns
+
+- registries
+- blocks/items
+- BlockEntities
+- ItemStack adapters
+- tags
+- fluids
+- menus/screens
+- custom payload networking
+- Data Components
+- world generation
+- resource/data generation
+- rendering
+- Minecraft save integration
+
+## Mandatory working method
+
+For every task:
+
+1. Read this `AGENTS.md`.
+2. Read the active task in `docs/PORTING_PLAN.md`.
+3. Read relevant parts of:
+   - `docs/ARCHITECTURE.md`
+   - `docs/LEGACY_MAPPING.md`
+   - `docs/DECISIONS.md`
+   - `docs/PARITY_MATRIX.md`
+   - `docs/LOCALIZATION.md` whenever the task has player-visible text
+4. Inspect repository status before editing.
+5. Inspect every legacy GT6 file/symbol named by the task.
+6. If the task names only a subsystem, search the pinned legacy source and identify the exact symbols before implementing.
+7. Write a short implementation note in your response describing:
+   - legacy behavior/invariants found;
+   - what belongs in `core`;
+   - what belongs in `neoforge`;
+   - any intentional difference.
+8. Implement **only the active task**.
+9. Add/update tests.
+10. Run all acceptance commands for the active task.
+11. Run:
+    - `./gradlew test`
+    - `./gradlew build`
+12. Update migration/decision/parity docs when relevant.
+13. Produce the completion report defined below.
+14. **STOP. Do not begin the next task.**
+
+## Scope discipline
+
+Never implement future tasks merely because they are nearby or convenient.
+
+Small supporting code is allowed only when strictly required to satisfy the active task's acceptance criteria. If it materially belongs to a future task, add a TODO/reference to that task instead.
+
+Do not perform broad refactors during an unrelated task.
+
+## Legacy migration classification
+
+Every legacy subsystem/symbol inspected should eventually be classified in `docs/LEGACY_MAPPING.md` as one of:
+
+- `KEEP_LOGIC`: mostly pure behavior can be retained/adapted.
+- `TRANSLATE_MODEL`: semantics retained, representation redesigned.
+- `REWRITE_PLATFORM`: old Minecraft/Forge integration must be reimplemented.
+- `DROP_PENDING`: intentionally omitted for now.
+- `INTENTIONAL_CHANGE`: behavior deliberately differs; link a decision ID.
+
+Do not mass-copy old classes just to preserve class names.
+
+## Behavioral compatibility policy
+
+Preserve:
+- gameplay rules
+- material relationships
+- processing ratios
+- machine state behavior
+- energy/heat/rotation semantics
+- recipes and progression where technically meaningful
+- edge cases that materially affect gameplay
+
+Do not automatically preserve:
+- obsolete Forge APIs
+- implementation bugs
+- raw 1.7.10 NBT layouts
+- old rendering architecture
+- old registration architecture
+- obsolete cross-mod hacks
+- class/package names with no public compatibility value
+
+Every intentional gameplay difference must be recorded in `docs/DECISIONS.md`.
+
+## Testing rules
+
+Prefer deterministic unit tests for `core`.
+
+For platform code, add the narrowest practical test:
+- unit test for adapters/serialization;
+- GameTest or equivalent integration test where appropriate;
+- dedicated-server smoke test for server-side features;
+- resource/data generation verification for generated content.
+
+Critical invariant areas must have tests before expansion:
+- no item/fluid/energy duplication
+- no accidental loss except explicitly designed loss
+- save/reload mid-process
+- chunk unload/reload
+- multiplayer server authority
+- deterministic recipe matching
+- bounded transfer per tick
+- network graph attach/detach behavior
+
+## Performance rules
+
+Do not:
+- scan an entire world every tick;
+- rebuild an entire transport network every tick;
+- perform client-only work on a dedicated server;
+- allocate large temporary collections in hot per-tick loops without justification.
+
+Transport networks must eventually use incremental dirty-region/topology updates.
+
+Performance optimizations that change behavior require tests and a decision record.
+
+## Persistence rules
+
+All newly designed persistent schemas must be explicitly versionable.
+
+Do not promise 1.7.10 world/save compatibility in v0.x.
+
+Do not blindly reproduce legacy raw NBT structures. Model the modern semantic state and serialize that state.
+
+## Networking rules
+
+The server is authoritative.
+
+Clients may request actions but must not authoritatively:
+- create items/fluids/energy;
+- complete recipes;
+- mutate machine inventories;
+- alter transport-network state.
+
+Validate packet/payload input.
+
+## Rendering rules
+
+Do not recreate the old `IIcon`/1.7.10 rendering stack.
+
+Prefer:
+1. JSON/blockstate/model/resource-driven rendering;
+2. baked/model-data techniques where appropriate;
+3. dynamic custom rendering only for genuinely dynamic visuals.
+
+Keep gameplay logic independent of rendering.
+
+## Compatibility rules
+
+Do not add JEI/EMI/Jade/AE2/etc. as core dependencies before the compatibility phase.
+
+Compatibility code must be isolated under a clearly named package/module such as `compat.<modid>` and use optional/soft dependency boundaries.
+
+## Localization rules
+
+Localization is a foundation requirement.
+
+Before implementing player-visible text, read `docs/LOCALIZATION.md`.
+
+Rules:
+- `core` contains semantic state only, never localized UI strings or Minecraft `Component`s;
+- every normal player-visible string uses a stable translation key;
+- translated text must never be used as an ID, recipe key, material key, machine key or persisted value;
+- use Minecraft's standard locale/resource-pack system;
+- `en_us` is the canonical fallback/catalog;
+- `zh_cn` is a first-class validation language;
+- arbitrary other locales must work without gameplay-code changes;
+- prefer complete parameterized translations over concatenating localized fragments;
+- client-facing translations are resolved on the client, not baked into dedicated-server state;
+- do not cache final resolved strings across language/resource reload;
+- translation-only resource packs must not require a Java addon;
+- old/community `GregTech.lang` files are migration inputs, not the runtime localization architecture.
+
+Any task that introduces player-visible text must add/update translation keys in that same task.
+
+## Asset rules
+
+Initial development should use newly created placeholder/basic assets.
+
+Do not import the GregTech logo into the starter implementation.
+
+Before importing any legacy asset, verify and record its license/provenance.
+
+## Completion report format
+
+At the end of every task, report exactly these sections:
+
+### Task
+`Txxx — name`
+
+### Changed
+Files/modules and the behavior implemented.
+
+### Legacy references
+Exact legacy paths/classes/symbols inspected.
+
+### Behavior preserved
+Concrete legacy semantics carried forward.
+
+### Intentional differences
+List differences, or `None`.
+
+### Validation
+Commands/tests run and their results.
+
+### Documentation updated
+Which of `LEGACY_MAPPING.md`, `DECISIONS.md`, `PARITY_MATRIX.md` changed.
+
+### Risks / TODO
+Only unresolved items relevant to the completed task.
+
+### Next task
+Name the next task from the plan, but **do not implement it**.
+
+Then stop.

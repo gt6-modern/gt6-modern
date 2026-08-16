@@ -1,0 +1,46 @@
+# Legacy Mapping
+
+This file is a living migration index.
+
+Legacy baseline:
+
+- Repository: `GregTech6/gregtech6`
+- Commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
+
+## Status vocabulary
+
+- `KEEP_LOGIC`
+- `TRANSLATE_MODEL`
+- `REWRITE_PLATFORM`
+- `DROP_PENDING`
+- `INTENTIONAL_CHANGE`
+
+## Initial seed mapping
+
+| Legacy path/symbol | Modern subsystem | Classification | Status / notes |
+|---|---|---:|---|
+| `src/main/java/gregapi/data/MT.java` | materials | `TRANSLATE_MODEL` | Inspect during T011/T012. Preserve material semantics, not giant legacy static initialization architecture. |
+| `src/main/java/gregapi/data/OP.java` | material forms / ore prefixes | `TRANSLATE_MODEL` | Inspect during T013. |
+| `src/main/java/gregapi/data/TD.java` | tags/properties/domain metadata | `TRANSLATE_MODEL` | Inspect only when required. |
+| `src/main/java/gregapi/data/TagData.java` | domain tags | `KEEP_LOGIC` / `TRANSLATE_MODEL` | Classify precisely after inspection. |
+| `src/main/java/gregapi/block/BlockBaseMeta.java` | block platform layer | `REWRITE_PLATFORM` | Do not mechanically port. |
+| `src/main/java/gregapi/item/ItemBase.java` | item platform layer | `REWRITE_PLATFORM` | Preserve observable behavior through modern item implementation. |
+| `src/main/java/gregapi/render/IIconContainer.java` | rendering | `REWRITE_PLATFORM` | Old rendering abstraction is obsolete for target architecture. |
+| `src/main/java/gregapi/render/TextureSet.java` | material texture semantics | `TRANSLATE_MODEL` | Preserve useful texture-selection semantics if needed; not old renderer. |
+| legacy Forge/OreDictionary usage | modern tags | `REWRITE_PLATFORM` | Translate semantic equivalence to Minecraft/NeoForge tag model. |
+| legacy TileEntity machinery | BlockEntity + core state machine | `REWRITE_PLATFORM` | Machine rules may move to `core`; lifecycle remains platform code. |
+| legacy `GregTech.lang` localization mechanism | localization migration tooling | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | Preserve translation content/key semantics through a reviewed importer; runtime uses modern Minecraft locale JSON/resource packs. |
+| community GT6 Simplified Chinese localization | `zh_cn` migration source | `TRANSLATE_MODEL` | Pin exact source revision and license before bundling; preserve established terminology where permitted. |
+
+## Required format for new entries
+
+Add one row per meaningful legacy class/symbol or cohesive group:
+
+| Legacy path/symbol | Modern subsystem | Classification | Status / notes |
+|---|---|---:|---|
+
+For important migrations, include:
+- legacy invariant;
+- target type/path;
+- test that proves behavior;
+- decision ID if intentionally changed.

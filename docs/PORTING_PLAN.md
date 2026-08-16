@@ -1,0 +1,1420 @@
+# GT6 Modern — Codex Execution Plan
+
+## 0. Mission
+
+Create a modern, maintainable GregTech 6 behavioral port for:
+
+- Minecraft **1.21.1**
+- **NeoForge**
+- **Java 21**
+
+Legacy baseline:
+
+- Repository: `GregTech6/gregtech6`
+- Commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
+
+The old source is a behavioral specification, not a modern compilation target.
+
+## 1. Definition of success
+
+The project succeeds when it progressively recreates GT6 gameplay semantics while remaining:
+
+- dedicated-server safe;
+- multiplayer/server authoritative;
+- deterministic where required;
+- testable without Minecraft for core logic;
+- maintainable across future Minecraft versions;
+- free of known item/fluid/energy duplication bugs;
+- able to expand content through data/generation instead of endless hand duplication.
+
+Full GT6 parity is a late milestone, not the first deliverable.
+
+## 2. Non-goals for v0.x
+
+Do **not** attempt these during early phases:
+
+- direct GT6 1.7.10 save/world compatibility;
+- every legacy cross-mod integration;
+- every material and recipe before the engine is proven;
+- perfect visual parity;
+- recreation of the old `IIcon` renderer;
+- recreation of old Forge/OreDictionary architecture;
+- public API compatibility with every GT6 Java class;
+- broad Mixins/coremods unless an unavoidable need is demonstrated;
+- logo/branding migration.
+
+## 3. Mandatory project strategy
+
+Build one validated vertical slice at a time.
+
+Bad sequence:
+
+```text
+port 14 MB of Java
+→ fix 30,000 compiler errors
+→ hope it eventually launches
+```
+
+Required sequence:
+
+```text
+modern skeleton
+→ domain model
+→ starter materials/forms
+→ recipe engine
+→ one complete machine
+→ first playable processing/steam slice
+→ fluids/energy
+→ pipes
+→ covers
+→ worldgen
+→ bulk content
+→ compatibility
+→ parity
+```
+
+---
+
+# PHASE 0 — Reproducible modern foundation
+
+## T000 — Modern workspace bootstrap
+
+### Goal
+
+Create a reproducible Minecraft 1.21.1 + NeoForge + Java 21 project with a strict pure-Java core boundary.
+
+### Implement
+
+- Gradle wrapper/project.
+- `core` module:
+  - Java 21;
+  - JUnit;
+  - no Minecraft/NeoForge dependencies.
+- `neoforge` module:
+  - Minecraft 1.21.1;
+  - NeoForge;
+  - depends on `core`;
+  - minimal mod metadata and mod entry point.
+- Pin exact versions selected for:
+  - Java toolchain;
+  - Gradle wrapper;
+  - NeoForge/build plugin;
+  - other build-critical plugins.
+- Document them.
+
+### Do NOT
+
+- import legacy source;
+- add GT6 items/blocks/materials;
+- create machine code;
+- add compatibility mods.
+
+### Acceptance
+
+- `./gradlew test` succeeds.
+- `./gradlew build` succeeds.
+- `core` has no `net.minecraft` or `net.neoforged` imports.
+- `neoforge` resolves Minecraft 1.21.1.
+- Minimal mod entry point compiles.
+- Build versions are pinned/documented.
+
+### Stop condition
+
+Report and stop. Do not execute T001.
+
+---
+
+## T001 — Pin the legacy GT6 reference
+
+### Goal
+
+Make the exact GT6 source used for behavioral comparison reproducible.
+
+### Implement
+
+Preferred option:
+
+```text
+legacy-reference/
+```
+
+as a git submodule pinned to:
+
+`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+
+Alternative: a documented read-only sibling/reference checkout if project constraints make a submodule undesirable.
+
+### Requirements
+
+- Exclude legacy source from all modern source sets.
+- Add `docs/LEGACY_REFERENCE.md` documenting:
+  - repository;
+  - exact commit;
+  - how to initialize/fetch it;
+  - rule that it is read-only behavioral reference.
+
+### Acceptance
+
+- exact commit can be verified locally;
+- modern `./gradlew build` does not compile legacy source;
+- clean checkout instructions reproduce the reference.
+
+---
+
+## T002 — Licensing and provenance baseline
+
+### Goal
+
+Make future migration legally traceable.
+
+### Implement
+
+- Preserve/ship the applicable LGPL-3.0-or-later license for derived GT6 code.
+- Add `THIRD_PARTY_NOTICES.md`.
+- Add an asset provenance table.
+- Record:
+  - GT6 code: LGPL-3.0-or-later;
+  - most upstream assets: CC0 1.0;
+  - logo-bearing/derived logo assets: CC BY-NC 4.0.
+- Add policy for source provenance in `LEGACY_MAPPING.md`.
+- Use original/placeholder modern assets initially.
+
+### Acceptance
+
+- license/notice files exist;
+- no untracked imported legacy asset exists;
+- no GregTech logo asset is imported in this task.
+
+---
+
+## T003 — CI baseline
+
+### Goal
+
+Prevent Codex sessions from silently breaking the baseline.
+
+### Implement
+
+CI for:
+- Java 21;
+- `./gradlew test`;
+- `./gradlew build`.
+
+Optionally cache Gradle safely.
+
+### Acceptance
+
+- CI definition is committed;
+- same commands pass locally;
+- CI is green when run in the host repository.
+
+---
+
+## T004 — Core architecture guard
+
+### Goal
+
+Make the core/platform separation enforceable.
+
+### Implement
+
+A Gradle verification task or architecture test that fails if production `core` code imports:
+- `net.minecraft.*`
+- `net.neoforged.*`
+
+Optionally extend later for compat APIs.
+
+### Acceptance
+
+- normal build passes;
+- an intentionally introduced forbidden import makes the verification fail;
+- remove the intentional violation before completion.
+
+---
+
+## T005 — Localization architecture baseline
+
+### Goal
+
+Make multilingual support an architectural invariant before GT6 content registration.
+
+Simplified Chinese is a first-class validation target, but no code may assume a fixed list of languages.
+
+### Read first
+
+- `docs/LOCALIZATION.md`
+- current official NeoForge/Minecraft localization/resource documentation
+- legacy GT6 localization code only as needed to understand key semantics
+
+### Implement
+
+- finalize stable translation-key naming rules;
+- establish `en_us` as canonical fallback/catalog;
+- establish `zh_cn` as a first-class project locale;
+- add minimal bootstrap locale resources;
+- keep `core` completely language-neutral;
+- add locale JSON validation to the build;
+- document translation-only resource-pack support.
+
+### Required properties
+
+- different clients on one server may use different languages;
+- Minecraft's normal language/resource system selects the language;
+- client-facing translations are resolved on clients;
+- arbitrary new locales require no gameplay-code change;
+- translated strings are never persisted as identity;
+- parameterized messages allow language-specific word order.
+
+### Acceptance
+
+- bootstrap `en_us` and `zh_cn` resources load;
+- normal client language switching changes bootstrap text;
+- dedicated server has no selected client locale dependency;
+- a third test locale can be added as resources only;
+- locale JSON validation is part of normal verification;
+- `core` remains free of Minecraft `Component` and localized UI strings;
+- `docs/LOCALIZATION.md` reflects final conventions.
+
+### Stop condition
+
+Report and stop. Do not execute T010.
+
+---
+
+# PHASE 1 — GT6 domain model, no Minecraft content explosion
+
+## T010 — Stable domain identifiers and registries
+
+### Inspect legacy
+
+Search for identity/registration semantics around:
+- `gregapi.data.MT`
+- `gregapi.data.OP`
+- `gregapi.data.TagData`
+- related `gregapi.oredict` classes.
+
+### Goal
+
+Create stable domain identities without Minecraft types.
+
+### Implement in `core`
+
+Minimum types:
+- `MaterialId`
+- `MaterialFormId` / `OrePrefixId`
+- small registry abstractions
+- duplicate-ID validation
+- deterministic iteration/order where observable
+
+Use stable string/namespaced identity. Never persist ordinals.
+
+### Acceptance
+
+Unit tests prove:
+- valid IDs register;
+- duplicate IDs fail predictably;
+- equality/hash behavior is stable;
+- no Minecraft/NeoForge imports.
+
+---
+
+## T011 — Material property/tag model
+
+### Goal
+
+Represent GT6 material semantics independently of material quantity and item form.
+
+### Inspect
+
+At minimum:
+- `src/main/java/gregapi/data/MT.java`
+- `src/main/java/gregapi/data/TD.java`
+- `src/main/java/gregapi/data/TagData.java`
+- exact referenced helper types discovered from those files.
+
+### Implement
+
+Only properties needed by the first vertical slice.
+
+Possible examples, only after legacy inspection:
+- elemental/alloy categorization;
+- melting/processing properties;
+- flags/tags controlling allowed forms;
+- color/visual metadata if semantically useful.
+
+Avoid a one-to-one recreation of every legacy field.
+
+### Acceptance
+
+- tests for required starter material properties;
+- invariants documented;
+- legacy symbols mapped in `LEGACY_MAPPING.md`.
+
+---
+
+## T012 — Starter material set
+
+### Goal
+
+Prove the material model with a very small real GT6 subset.
+
+### Initial target
+
+Start with only materials required for the first processing chain, e.g.:
+- Iron
+- Copper
+- Tin
+- Bronze
+
+Codex must verify exact legacy identities/properties before encoding them.
+
+Add additional supporting materials only if required for acceptance.
+
+### Do NOT
+
+Import hundreds/thousands of materials.
+
+### Acceptance
+
+- starter materials register deterministically;
+- required properties match inspected GT6 behavior;
+- unit tests cover them.
+
+---
+
+## T013 — Ore/material form model
+
+### Goal
+
+Model GT6 material forms/prefixes independently of Minecraft Items.
+
+### Inspect
+
+At minimum:
+- `src/main/java/gregapi/data/OP.java`
+- related ore-dictionary/prefix classes discovered from source search.
+
+### Initial forms
+
+Only forms needed by the first vertical slice, potentially:
+- ore
+- crushed
+- dust
+- tiny/small dust as required
+- ingot
+- nugget
+
+Do not add a form unless it is needed by the selected slice or the model requires it.
+
+### Acceptance
+
+- valid material/form combinations can be represented;
+- invalid combinations are rejected/filtered according to explicit rules;
+- tests cover starter combinations.
+
+---
+
+## T014 — Quantity and material/form stack semantics
+
+### Goal
+
+Represent amounts safely and precisely.
+
+### Implement
+
+Pure-core immutable/value-style representation for:
+- material quantity;
+- form stack quantity;
+- conversion ratios when required.
+
+Avoid floating-point for exact gameplay ratios.
+
+### Acceptance
+
+Tests cover:
+- add/subtract;
+- comparison;
+- overflow/invalid amount behavior;
+- exact conversion cases needed by starter processing.
+
+---
+
+# PHASE 2 — Modern Minecraft registration and generated resources
+
+## T020 — Registration adapter and naming convention
+
+### Goal
+
+Connect domain IDs to modern Minecraft registry IDs.
+
+### Implement in `neoforge`
+
+- central registration layer;
+- `DeferredRegister`-style modern registration;
+- consistent namespace/path naming convention;
+- adapters from starter domain material/forms to Minecraft entries.
+
+### Do NOT
+
+Generate every possible material/form yet.
+
+### Acceptance
+
+- game/server registry bootstrap succeeds;
+- no duplicate registry IDs;
+- IDs are stable and documented.
+
+---
+
+## T021 — Starter material-form Items
+
+### Goal
+
+Create actual Minecraft Items for the starter forms.
+
+### Implement
+
+Generate/register only combinations approved by core.
+
+Examples may include:
+- iron dust;
+- copper dust;
+- tin dust;
+- bronze dust;
+- bronze ingot;
+- starter processed ore forms.
+
+Prefer generated registration tables rather than hand-written repeated classes.
+
+### Acceptance
+
+- dedicated server loads;
+- client loads;
+- expected starter items exist;
+- invalid combinations are absent.
+
+---
+
+## T022 — Starter block forms
+
+### Goal
+
+Introduce only block forms required for the vertical slice.
+
+Potentially:
+- ore block(s);
+- machine casing/base block later if T04x requires it.
+
+### Acceptance
+
+- registered blocks/items load;
+- loot/pick behavior required by the slice works;
+- dedicated server safe.
+
+---
+
+## T023 — Tag architecture replacing OreDictionary semantics
+
+### Goal
+
+Map relevant GT6 OreDictionary-style interchangeability to modern tags.
+
+### Implement
+
+- namespaced material/form tag convention;
+- tag generation;
+- adapter from tag membership to core recipe identity.
+
+### Acceptance
+
+- starter equivalent items match via tags where intended;
+- unrelated items do not match;
+- tag data reload does not corrupt recipe identity.
+
+---
+
+## T024 — Data generation baseline
+
+### Goal
+
+Eliminate repetitive hand-authored resource files.
+
+### Generate as applicable:
+- translation catalog entries/coverage metadata according to `docs/LOCALIZATION.md`;
+- item models;
+- block models;
+- blockstates;
+- loot;
+- tags;
+- starter recipes/resources.
+
+### Acceptance
+
+- datagen task completes;
+- generated output is deterministic;
+- second generation produces no unexplained diff;
+- client resource loading succeeds.
+
+---
+
+## T025 — Legacy/community localization migration pipeline
+
+### Goal
+
+Reuse established GT6 translation work without making the modern mod depend on the old `GregTech.lang` runtime system.
+
+### Source discovery
+
+Before implementation:
+
+1. identify exact legacy `GregTech.lang` syntax/key semantics;
+2. identify the exact Simplified Chinese community translation repository/file/revision selected as input;
+3. pin its revision;
+4. record attribution and license;
+5. do not bundle third-party translations before provenance/license review.
+
+### Implement
+
+```text
+legacy GregTech.lang
+→ parse
+→ normalize legacy keys
+→ reviewed legacy→modern key mapping
+→ emit assets/<modid>/lang/<locale>.json
+→ emit deterministic migration report
+```
+
+Report:
+- exact imports;
+- remapped keys;
+- duplicates;
+- ambiguous keys;
+- obsolete keys;
+- modern keys lacking translation;
+- legacy translations with no modern target.
+
+### Important rule
+
+The importer is a development/migration tool. The running mod uses Minecraft's standard language/resource-pack system.
+
+### Acceptance
+
+- representative GT6 legacy language input parses;
+- generated modern JSON is valid;
+- no input entry is silently lost;
+- report is deterministic;
+- modern `zh_cn` works through standard resources;
+- client can switch language normally;
+- license/provenance record exists.
+
+---
+
+# PHASE 3 — Recipe engine
+
+## T030 — Pure-core recipe value model
+
+### Goal
+
+Represent enough GT6 processing semantics for the first real machine.
+
+### Inspect
+
+Choose the first legacy processing machine before finalizing fields. Inspect:
+- its recipe map;
+- its input/output matching;
+- duration;
+- energy/heat/etc. constraints;
+- chance outputs if used.
+
+### Implement only required concepts
+
+Possible:
+- material/form item inputs;
+- fluid inputs;
+- outputs;
+- amount;
+- duration;
+- process constraint fields.
+
+Do not create a universal mega-schema speculatively.
+
+### Acceptance
+
+- immutable or safely controlled recipe model;
+- validation rejects malformed recipes;
+- pure unit tests.
+
+---
+
+## T031 — Recipe matching/indexing
+
+### Goal
+
+Efficient, deterministic recipe lookup.
+
+### Implement
+
+- exact/material-form/tag-aware matching as required;
+- amount checks;
+- deterministic selection if multiple recipes could match;
+- index strategy that does not scan every recipe every tick.
+
+### Acceptance
+
+Tests prove:
+- correct recipe matches;
+- insufficient amount fails;
+- wrong form/material fails;
+- equivalent tagged input matches when intended;
+- ambiguous cases have deterministic behavior.
+
+---
+
+## T032 — Minecraft ingredient adapter
+
+### Goal
+
+Translate Minecraft storage stacks to/from core recipe identity.
+
+### Implement in `neoforge`
+
+- `ItemStack` -> material/form/tag match representation;
+- core output -> Minecraft ItemStack;
+- safe count/amount validation.
+
+### Acceptance
+
+- no Minecraft type leaks into `core`;
+- adapter tests cover starter items and a deliberately invalid item.
+
+---
+
+## T033 — Data-driven recipe serialization/reload
+
+### Goal
+
+Allow modern data-pack/resource-driven recipes/config definitions where appropriate.
+
+### Implement
+
+Use a modern 1.21.1 serialization approach suitable for NeoForge/Minecraft:
+- codec/serializer layer;
+- validation;
+- reload behavior.
+
+Keep serialization outside core or behind plain-data DTO adapters.
+
+### Acceptance
+
+- valid starter recipe loads;
+- invalid recipe reports a useful failure;
+- reload reproduces same recipe semantics;
+- unit/integration tests cover round-trip where practical.
+
+---
+
+## T034 — First starter processing recipes
+
+### Goal
+
+Encode the smallest real chain needed for the first machine.
+
+### Rule
+
+Every recipe must cite its legacy source/provenance in mapping/docs.
+
+### Acceptance
+
+- recipe ratios/durations/constraints match inspected GT6 semantics or have an explicit decision;
+- tests exercise the complete starter chain at core level.
+
+---
+
+# PHASE 4 — First complete processing machine
+
+## T040 — Pure-core processing state machine
+
+### Goal
+
+Model a single machine's processing lifecycle without Minecraft.
+
+### State should cover only what is required
+
+For example:
+- idle;
+- recipe selected;
+- processing/progress;
+- blocked output;
+- completion.
+
+### Critical invariants
+
+- never consume inputs twice;
+- never create outputs twice;
+- blocked output behavior is explicit;
+- interrupted/reloaded state is well-defined.
+
+### Acceptance
+
+Deterministic tests cover:
+- start;
+- progress;
+- finish;
+- insufficient input;
+- output blocked;
+- state snapshot/recovery.
+
+---
+
+## T041 — First machine Block + BlockEntity shell
+
+### Goal
+
+Give the first processing state machine a world presence.
+
+### Requirements
+
+- modern Block/BlockEntity registration;
+- server tick owns gameplay;
+- client never authoritatively completes recipes;
+- no GUI yet unless needed for debugging.
+
+### Acceptance
+
+- place/break works;
+- dedicated server boots and ticks it;
+- no client-only class is loaded on server.
+
+---
+
+## T042 — Inventory/storage adapter
+
+### Goal
+
+Connect the first machine to item storage.
+
+### Requirements
+
+- explicit input/output slot rules;
+- safe insertion/extraction;
+- core processing sees a semantic snapshot;
+- applying a core transition is atomic enough to prevent duplication.
+
+### Acceptance
+
+Tests/integration prove:
+- valid insertion;
+- invalid insertion rejection;
+- output extraction;
+- processing cannot dupe through insertion/extraction timing.
+
+---
+
+## T043 — Implement the first real GT6 processor
+
+### Selection rule
+
+Codex must inspect GT6 and select a **simple, progression-relevant processor** compatible with the current starter chain.
+
+Do not invent GT6 behavior from memory.
+
+Before implementing, write down:
+- exact legacy class;
+- exact recipe map;
+- inputs/outputs;
+- process duration;
+- power/heat behavior;
+- edge cases.
+
+If the selected legacy machine fundamentally requires steam/energy first, implement only an unpowered test harness here and defer power to T05x.
+
+### Acceptance
+
+- end-to-end input → progress → output works;
+- semantics are mapped to exact legacy references;
+- tests verify the selected recipes.
+
+---
+
+## T044 — Persistence, synchronization and minimal UI
+
+### Goal
+
+Make the machine robust across real gameplay lifecycle.
+
+### Implement
+
+- versioned persistent state;
+- save/reload;
+- only necessary server→client synchronization;
+- modern menu/screen for essential slots/progress if required.
+
+### Acceptance
+
+- save world halfway through recipe;
+- restart/reload;
+- processing resumes according to documented rule;
+- no duplicate/lost input/output;
+- two-player interaction does not allow client-authoritative mutation;
+- dedicated server passes.
+
+---
+
+# PHASE 5 — First powered progression / steam slice
+
+## T050 — Modern fluid abstraction and water/steam subset
+
+### Goal
+
+Support only the fluids required by the first GT6 power/progression slice.
+
+### Requirements
+
+- core semantic fluid identity if needed;
+- NeoForge/Minecraft fluid/storage adapter;
+- versionable tank state;
+- explicit units/conversions.
+
+### Acceptance
+
+- insert/extract bounded amount;
+- save/reload tank;
+- no fluid duplication;
+- dedicated server safe.
+
+---
+
+## T051 — First steam-powered behavior
+
+### Goal
+
+Connect one real machine to GT6-appropriate steam behavior after legacy inspection.
+
+### Acceptance
+
+- exact consumption/production rules documented;
+- machine cannot run without required steam/conditions;
+- loss/conversion behavior tested.
+
+---
+
+## T052 — Energy/physics vocabulary and invariants
+
+### Goal
+
+Document GT6's relevant energy/heat/rotation concepts before implementing many generators/motors.
+
+### Deliverable
+
+`docs/ENERGY_MODEL.md` with, for every concept needed soon:
+- legacy symbols;
+- semantic meaning;
+- unit/amount representation;
+- transfer direction;
+- loss/conversion rules;
+- packet/capacity constraints if any;
+- known machine users.
+
+### Acceptance
+
+- every claim points to inspected legacy symbols;
+- no premature "everything is Forge Energy" simplification.
+
+---
+
+## T053 — Implement first required GT6 energy family
+
+### Goal
+
+Implement only the energy family needed next.
+
+Examples could include HU/RU/KU/EU depending on the actual inspected progression.
+
+### Acceptance
+
+Core tests cover:
+- conservation/loss;
+- capacity;
+- conversion;
+- invalid direction/amount;
+- deterministic machine interaction.
+
+Platform adapter passes dedicated-server test.
+
+---
+
+# PHASE 6 — Fluid/process expansion
+
+## T060 — Fluid material definitions
+
+Add only the next batch of GT6 fluids required by real recipes.
+
+### Acceptance
+
+- stable IDs;
+- provenance;
+- tags/properties;
+- no content explosion.
+
+## T061 — Tank/transfer production hardening
+
+Cover:
+- multiple tanks where needed;
+- sided rules;
+- chunk/save lifecycle;
+- transfer transactions/rollback behavior where relevant.
+
+## T062 — Fluid recipes
+
+Expand recipe engine only for actual GT6 fluid processing cases.
+
+---
+
+# PHASE 7 — Persistence, Data Components and networking hardening
+
+## T070 — Persistent schema versioning
+
+Define migration hooks for modern machine/item state.
+
+Do not implement 1.7.10 world conversion.
+
+## T071 — Item state via modern Data Components where appropriate
+
+Use Data Components only when an ItemStack genuinely owns state.
+
+Do not move block/machine world state into item components unnecessarily.
+
+## T072 — Custom payload networking
+
+Use modern 1.21.1 NeoForge networking.
+
+Requirements:
+- server authority;
+- validated client requests;
+- minimal payloads;
+- no per-tick spam for unchanged UI data.
+
+## T073 — Multiplayer abuse/duplication tests
+
+Exercise:
+- rapid clicks;
+- closing UI mid-transaction;
+- chunk unload;
+- disconnect;
+- two players accessing the same machine.
+
+---
+
+# PHASE 8 — Pipes and transport networks
+
+Do not start this phase until the first vertical slice is stable.
+
+## T080 — Pure transport graph model
+
+No Minecraft world code, no rendering.
+
+Implement:
+- node identity;
+- edge/connectivity;
+- component membership;
+- incremental topology changes;
+- deterministic graph tests.
+
+## T081 — Chunk/world lifecycle adapter
+
+Map placed transport blocks to graph nodes.
+
+Test:
+- place;
+- remove;
+- neighbor change;
+- chunk load;
+- chunk unload;
+- world reload.
+
+No full-world scan.
+
+## T082 — First transport type
+
+Choose the first type based on progression needs, preferably the simplest required network.
+
+Implement logic before visuals.
+
+## T083 — Capacity/flow semantics
+
+Port actual GT6 transfer constraints.
+
+Tests must prove bounded transfer and no duplication.
+
+## T084 — Additional transport families
+
+One task per energy/item/fluid family. Do not combine all networks into one giant task.
+
+## T085 — Transport connection rendering
+
+Only after graph and transfer behavior are stable.
+
+---
+
+# PHASE 9 — Covers / side attachments
+
+## T090 — Generic side-attachment model
+
+Pure semantic model first:
+- six sides;
+- attachment identity;
+- configuration/state;
+- interaction hooks.
+
+## T091 — Persistence/sync
+
+Version state and synchronize only needed fields.
+
+## T092 — First simple real GT6 cover
+
+Choose one simple cover from legacy source.
+
+Verify exact behavior.
+
+## T093+ — Cover batches
+
+Migrate covers in small coherent groups, with tests/provenance.
+
+---
+
+# PHASE 10 — World generation
+
+## T100 — Ore-vein semantic model
+
+Extract GT6 vein semantics from legacy worldgen:
+- materials;
+- weights;
+- size;
+- height/depth;
+- dimensions/biomes;
+- associated minerals.
+
+Do not copy 1.7.10 worldgen implementation.
+
+## T101 — Modern 1.21.1 worldgen adapter
+
+Implement using current Minecraft/NeoForge worldgen mechanisms.
+
+## T102 — Determinism and distribution tests
+
+For fixed seeds/config:
+- deterministic generation;
+- expected constraints;
+- no pathological chunk-time behavior.
+
+## T103 — Starter GT6 vein set
+
+Migrate a small real batch and verify in-game.
+
+---
+
+# PHASE 11 — Rendering and UI expansion
+
+## T110 — Static material texture system
+
+Reinterpret useful GT6 texture-set semantics using modern models/resources.
+
+Do not port `IIcon` implementation.
+
+## T111 — Machine facing/state visuals
+
+Use blockstates/models/model data where possible.
+
+## T112 — Dynamic visuals only where necessary
+
+Add custom rendering only after documenting why static/resource-driven methods are insufficient.
+
+## T113 — UI component library
+
+Extract reusable widgets only after multiple real machine UIs prove the need.
+
+---
+
+# PHASE 12 — Bulk content migration tooling
+
+This phase is essential for scale.
+
+## T120 — Legacy content inventory generator
+
+Create tooling/scripts that inventory legacy:
+- materials;
+- prefixes/forms;
+- recipes;
+- machines;
+- fluids;
+- covers;
+- worldgen definitions.
+
+Output a machine-readable report and provenance map.
+
+Do not automatically trust generated output; validate.
+
+## T121 — Material migration generator
+
+Generate modern definitions from reviewed mappings.
+
+Batch size: roughly 20–50 materials per task/review.
+
+## T122 — Form/item generation expansion
+
+Only produce valid combinations according to core rules.
+
+## T123 — Recipe migration generator
+
+Transform reviewed legacy definitions into modern data/core definitions.
+
+Batch and test.
+
+## T124 — Translation-key/content catalog generator
+
+Generate deterministic translation keys for bulk migrated materials, forms, items, blocks, machines, covers and relevant worldgen entries.
+
+Do not overwrite human translations blindly.
+
+### Acceptance
+
+- content additions create deterministic new keys;
+- removals/renames create stale-key reports;
+- existing human `zh_cn` values are preserved;
+- key collisions fail validation.
+
+## T125 — Community translation reconciliation
+
+Re-run legacy/community translation imports against the bulk modern catalog.
+
+Produce exact matches, reviewed remaps, a manual-review queue, missing translations, stale legacy entries and a terminology consistency report.
+
+Do not silently machine-translate unresolved strings into the canonical repository.
+
+## T126 — Localization QA and contribution workflow
+
+Implement:
+- translator contribution guide;
+- locale completeness reports;
+- placeholder/argument compatibility checks;
+- missing/stale key checks;
+- translation-only resource-pack instructions;
+- optional translation-platform import/export if the project later chooses one.
+
+Verify at least `en_us`, `zh_cn`, and one additional structurally different locale when available.
+
+## T127+ — Content batches
+
+Each batch:
+1. inspect;
+2. generate/port;
+3. compare;
+4. test;
+5. update parity;
+6. stop.
+
+Never ask Codex to "port all remaining recipes" in one task.
+
+---
+
+# PHASE 13 — Optional compatibility
+
+## T130 — Recipe viewer integration
+
+Choose EMI/JEI based on project requirements at that time.
+
+Keep integration optional and isolated.
+
+## T131 — Jade-style inspection integration
+
+Expose machine/pipe information without making Jade a hard dependency.
+
+## T132 — Storage/network mod integration
+
+AE2 or other integrations only after base material/recipe/transport APIs are stable.
+
+## T133+ — Additional compat
+
+One mod per task.
+
+---
+
+# PHASE 14 — Parity and release hardening
+
+## T140 — Automated parity inventory
+
+Generate a report comparing:
+- known legacy content inventory;
+- migrated content;
+- intentional differences;
+- unsupported/pending features.
+
+## T141 — Save/chunk torture tests
+
+Repeated:
+- save/reload;
+- chunk unload;
+- server restart;
+- machine processing;
+- pipes transferring;
+- cover interactions.
+
+## T142 — Multiplayer soak tests
+
+Focus on concurrency/duplication.
+
+## T143 — Performance profiling
+
+Profile:
+- server tick;
+- large factories;
+- pipe topology changes;
+- recipe lookup;
+- worldgen.
+
+Optimize measured bottlenecks only.
+
+## T144 — Feature parity review
+
+Every missing legacy subsystem must be either:
+- migrated;
+- explicitly deferred;
+- intentionally changed with a decision.
+
+## T145 — 1.0 release gate
+
+Required:
+- clean build/test;
+- dedicated server load;
+- multiplayer smoke;
+- no known critical dupe;
+- versioned saves;
+- documented licenses/provenance;
+- parity matrix reviewed;
+- migration differences documented;
+- reproducible release build.
+
+---
+
+# 4. Milestones
+
+## M0 — Bootable multilingual skeleton
+T000–T005 complete.
+
+Required by M0:
+- Java 21 / NeoForge / Minecraft 1.21.1 boots;
+- core boundary is enforced;
+- standard client locale switching works;
+- `en_us` + `zh_cn` bootstrap resources exist;
+- arbitrary additional locale packs require no gameplay-code changes.
+
+## M1 — Materials exist in modern Minecraft
+T010–T025 complete for starter subset, including the first legacy/community localization migration pipeline.
+
+## M2 — Recipes work independently and in Minecraft
+T030–T034 complete.
+
+## M3 — First playable GT6 vertical slice / Alpha
+T040–T053 sufficient for:
+- a real material processing chain;
+- at least one real GT6 machine;
+- persistent server-side operation;
+- first steam/energy progression required by that chain.
+
+This is the **first meaningful public Alpha target**.
+
+## M4 — Transfer infrastructure
+Fluids + first robust transport network.
+
+## M5 — World interaction
+Covers + worldgen + stronger visuals.
+
+## M6 — Scaled content
+Generators + large material/recipe/machine batches + first compat.
+
+## M7 — Broad parity
+Most intended GT6 systems present, tested and documented.
+
+## 1.0
+Release gates T140–T145 satisfied.
+
+---
+
+# 5. Task sizing rule for Codex
+
+A task should ideally change one coherent behavior and remain reviewable.
+
+Split a task if:
+- it touches unrelated subsystems;
+- it requires more than one new architectural abstraction;
+- acceptance cannot be expressed precisely;
+- it combines logic + networking + rendering + bulk content;
+- Codex begins making broad speculative changes.
+
+Good:
+- “Implement T031 recipe matching.”
+
+Bad:
+- “Port GT6 machines.”
+
+Very bad:
+- “Make GT6 work on 1.21.1.”
+
+---
+
+# 6. Review checklist after every Codex task
+
+Before moving to the next task, the human reviewer should check:
+
+1. Did Codex implement only the requested task?
+2. Did `core` remain Minecraft-free?
+3. Did it inspect exact legacy source rather than guessing?
+4. Are gameplay differences documented?
+5. Are tests meaningful rather than only compile tests?
+6. Did build/test pass?
+7. Is server authority preserved?
+8. Is there any obvious dupe/loss path?
+9. Did it introduce hard-coded player-visible strings or language-dependent IDs?
+10. Do new player-visible strings have translation keys and `en_us` coverage?
+11. Did it introduce future-system abstractions prematurely?
+12. Is the next task still small and well-defined?
+
+If any answer is bad, fix the current task before advancing.
+
+---
+
+# 7. First eleven Codex sessions
+
+Use this sequence exactly at the start:
+
+1. `T000` modern workspace
+2. `T001` legacy reference
+3. `T002` license/provenance
+4. `T003` CI
+5. `T004` core guard
+6. `T005` localization architecture
+7. `T010` IDs/registries
+8. `T011` material property model
+9. `T012` starter materials
+10. `T013` form/prefix model
+11. `T014` amount/stack semantics
+
+Then continue to T020–T025.
+
+Do not skip directly to machines.
+
+---
+
+# 8. Important instruction to the project owner
+
+Codex should be treated as an implementation agent, not as the project's long-term architectural memory.
+
+Keep the architecture and decisions in the repository:
+- `AGENTS.md`
+- `docs/PORTING_PLAN.md`
+- `docs/ARCHITECTURE.md`
+- `docs/DECISIONS.md`
+- `docs/LEGACY_MAPPING.md`
+- `docs/PARITY_MATRIX.md`
+
+That lets a fresh Codex session continue from repository truth instead of relying on chat history.
