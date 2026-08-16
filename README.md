@@ -48,8 +48,9 @@ Localization is an architectural foundation. See `docs/LOCALIZATION.md`.
 The T005 bootstrap includes complete `en_us` and `zh_cn` catalogs plus normal
 build validation; legacy/community translation import remains a later task.
 
-Phase 1 currently includes a pure-core starter material catalog for Iron,
-Copper, Tin and Bronze. These are domain definitions only; Minecraft Items and
+Phase 1 T010–T014 now includes pure-core stable IDs, registries, a verified
+Iron/Copper/Tin/Bronze catalog, seven starter forms and exact checked material
+quantities/conversions. These are domain definitions only; Minecraft Items and
 registration belong to Phase 2.
 
 ## License and provenance

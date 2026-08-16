@@ -55,6 +55,30 @@ validates the combination immediately.
 Forms remain domain values. No Minecraft Item or registry object exists in
 Phase 1.
 
+## T014 exact quantity semantics
+
+`MaterialAmount` uses the pinned GT6 material unit `U = 648648000`. This value
+is deliberately divisible by the common exact form ratios. Arithmetic rejects
+negative values, underflow, overflow and fractions that cannot be represented
+exactly; it never rounds and never uses floating point.
+
+| Starter form | Exact material per item |
+|---|---:|
+| `ore` | unspecified, matching legacy `mAmount = -1` |
+| `crushed` | `9/8 U` |
+| `dust` | `1 U` |
+| `small_dust` | `1/4 U` |
+| `tiny_dust` | `1/9 U` |
+| `ingot` | `1 U` |
+| `nugget` | `1/9 U` |
+
+`MaterialStack` combines one stable material ID with an exact amount.
+`MaterialFormStack` combines a validated material/form variant with a positive
+item count and can convert only when the target item count is integral. For
+example one dust becomes nine tiny dusts, nine nuggets become one ingot, and
+eight crushed pieces contain nine full material units. The unspecified ore
+amount cannot be used for exact conversion.
+
 ## Legacy correspondence
 
 Legacy `OreDictMaterial` combined identity, tags, rendering, integration state,

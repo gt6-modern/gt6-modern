@@ -63,3 +63,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Material/prefix names remain the semantic migration anchor; transient numeric IDs and registration positions do not.
 - **Consequences:** v0.x persistence and generated resources remain stable across Java declaration/order changes, but legacy raw numeric IDs are not load-compatible.
 - **Tests or evidence:** `StableIdentityTest` covers syntax, equality/hash behavior, duplicate rejection and deterministic ordering.
+
+### D006 — Exact non-negative material-unit arithmetic
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T014
+- **Context:** GT6 uses `CS.U = 648648000` for exact form ratios, while legacy `OreDictMaterialStack` also used negative amounts as wildcard matching and unchecked mutable `long` arithmetic.
+- **Decision:** Concrete modern material amounts reuse the exact `U` scale but are immutable and non-negative. Operations reject underflow, overflow, nonrepresentable fractions and nonintegral form conversions.
+- **Legacy behavior:** Exact ratios such as dust `U`, small dust `U/4`, tiny dust/nugget `U/9`, and crushed `9*U/8` are preserved.
+- **Consequences:** Recipe wildcard semantics, if needed later, must use a separate explicit matcher type instead of overloading negative concrete quantities.
+- **Tests or evidence:** `MaterialQuantityTest` covers arithmetic, invalid inputs, overflow, identity mismatch and exact starter form conversions.
