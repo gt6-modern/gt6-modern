@@ -28,6 +28,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             );
             simpleBlockWithItem(block, model);
         }
+        ModelFile crusherModel = models().cubeAll(
+            Gt6Blocks.KINETIC_CRUSHER_ID.getPath(),
+            mcLoc("block/deepslate_tiles")
+        );
+        simpleBlockWithItem(Gt6Blocks.KINETIC_CRUSHER.get(), crusherModel);
     }
 
     private ResourceLocation vanillaPlaceholderTexture(String blockPath) {

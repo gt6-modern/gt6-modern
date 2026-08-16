@@ -35,7 +35,7 @@ Statuses:
 | Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
 | Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
 | Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
-| First processing BlockEntity | `NOT_STARTED` | M3 | dedicated-server safe |
+| First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
 | Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |
 | Basic GUI/menu | `NOT_STARTED` | M3 | server authoritative |
 | Water/steam | `NOT_STARTED` | M3 | first powered progression |

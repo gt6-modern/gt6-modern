@@ -195,3 +195,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Input is not consumed a second time after interruption; output blockage preserves full progress and pending results; a successful output commit clears active state.
 - **Consequences:** Minecraft storage can apply start/completion as narrow server-thread transactions in T042, and T044 can serialize the semantic snapshot without copying legacy NBT. KU production/storage remains outside this task and supplies the `workAvailable` boundary later.
 - **Tests or evidence:** `ProcessingStateMachineTest` covers start, progress, insufficient/wrong input, pause, completion, blocked output, one-shot emission, malformed state and snapshot recovery.
+
+### D018 — The first world machine is a server-ticked kinetic Crusher shell
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T041
+- **Context:** The selected legacy basic Crusher is a KU-powered `MultiTileEntityBasicMachine` with a world tile entity, top item input, bottom item output and rear kinetic input. The current milestone needs the world lifecycle before inventory and power are attached.
+- **Decision:** Register `gt6modern:kinetic_crusher` as one normal block, BlockItem and BlockEntity type. Its block exposes a ticker only on the logical server, and the BlockEntity owns an idle T040 state machine. Use generated static models/loot/localization and no custom renderer or client gameplay tick.
+- **Legacy behavior:** The processor has a persistent world identity and server-owned machine lifecycle; the starter shell uses the legacy tier-one hardness/resistance values of 7.
+- **Consequences:** T042 can attach explicit item storage without changing world identity. T043 can activate the same shell through a temporary unpowered harness, while exact KU input remains T05x.
+- **Tests or evidence:** Registration/resource tests cover the stable ID, self-drop and generated block/item models; `CrusherBlockEntityTest` verifies ownership of the idle core state and server-shell ticks; dedicated-server startup validates physical-side safety.

@@ -25,7 +25,7 @@ public final class StarterSelfDropLootProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
-        for (ResourceLocation blockId : Gt6Blocks.oreBlocks().keySet()) {
+        for (ResourceLocation blockId : Gt6Blocks.selfDroppingBlockIds()) {
             Path target = output.getOutputFolder(PackOutput.Target.DATA_PACK)
                 .resolve(Gt6ModernCore.MOD_ID)
                 .resolve("loot_table")

@@ -47,4 +47,14 @@ class Gt6BlocksTest {
             }
         }
     }
+
+    @Test
+    void kineticCrusherHasAStableWorldIdentity() {
+        assertEquals("kinetic_crusher", Gt6Blocks.KINETIC_CRUSHER_ID.getPath());
+        assertEquals(4, Gt6Blocks.selfDroppingBlockIds().size());
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> Gt6Blocks.selfDroppingBlockIds().clear()
+        );
+    }
 }

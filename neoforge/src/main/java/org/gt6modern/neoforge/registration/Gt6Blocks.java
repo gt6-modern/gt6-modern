@@ -12,12 +12,25 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.neoforge.machine.CrusherBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
     private static final Map<ResourceLocation, Supplier<Block>> ORE_BLOCKS =
         registerOreBlocks();
+    public static final ResourceLocation KINETIC_CRUSHER_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "kinetic_crusher");
+    public static final Supplier<CrusherBlock> KINETIC_CRUSHER =
+        Gt6Registries.BLOCKS.register(
+            KINETIC_CRUSHER_ID.getPath(),
+            () -> new CrusherBlock(
+                BlockBehaviour.Properties.of()
+                    .strength(7.0F, 7.0F)
+                    .sound(SoundType.METAL)
+            )
+        );
 
     private Gt6Blocks() {
     }
@@ -28,6 +41,13 @@ public final class Gt6Blocks {
 
     public static Map<ResourceLocation, Supplier<Block>> oreBlocks() {
         return ORE_BLOCKS;
+    }
+
+    public static java.util.List<ResourceLocation> selfDroppingBlockIds() {
+        java.util.List<ResourceLocation> ids = new java.util.ArrayList<>(ORE_BLOCKS.keySet());
+        ids.add(KINETIC_CRUSHER_ID);
+        ids.sort(ResourceLocation::compareTo);
+        return java.util.List.copyOf(ids);
     }
 
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
@@ -76,6 +96,12 @@ public final class Gt6Blocks {
                         + entry.getKey()
                 );
             }
+        }
+        if (!KINETIC_CRUSHER_ID.equals(BuiltInRegistries.BLOCK.getKey(KINETIC_CRUSHER.get()))) {
+            throw new IllegalStateException("Kinetic Crusher Block registry mismatch");
+        }
+        if (KINETIC_CRUSHER.get().asItem() != Gt6Items.KINETIC_CRUSHER.get()) {
+            throw new IllegalStateException("Kinetic Crusher BlockItem registry mismatch");
         }
     }
 }

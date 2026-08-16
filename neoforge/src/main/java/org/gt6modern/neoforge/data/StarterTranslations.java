@@ -36,6 +36,7 @@ public final class StarterTranslations {
     private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
         switch (locale) {
             case EN_US -> {
+                translations.put("block.gt6modern.kinetic_crusher", "Kinetic Crusher");
                 translations.put(
                     "fml.menu.mods.info.description.gt6modern",
                     "A modern, maintainable behavioral port of GregTech 6."
@@ -50,6 +51,7 @@ public final class StarterTranslations {
                 );
             }
             case ZH_CN -> {
+                translations.put("block.gt6modern.kinetic_crusher", "动能粉碎机");
                 translations.put(
                     "fml.menu.mods.info.description.gt6modern",
                     "面向现代 Minecraft、可维护的 GregTech 6 行为移植。"

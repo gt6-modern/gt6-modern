@@ -59,10 +59,39 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(29, coverage.get("canonical_keys").getAsInt());
-        assertEquals(29, coverage.get("translated_keys").getAsInt());
+        assertEquals(30, coverage.get("canonical_keys").getAsInt());
+        assertEquals(30, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void kineticCrusherHasCompleteStaticWorldResources() throws IOException {
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/kinetic_crusher.json"
+        );
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/block/kinetic_crusher.json"
+        );
+        JsonObject itemModel = loadJson(
+            "/assets/gt6modern/models/item/kinetic_crusher.json"
+        );
+        JsonObject loot = loadJson(
+            "/data/gt6modern/loot_table/blocks/kinetic_crusher.json"
+        );
+
+        assertTrue(blockstate.has("variants"));
+        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:block/kinetic_crusher",
+            itemModel.get("parent").getAsString()
+        );
+        assertEquals(
+            "gt6modern:kinetic_crusher",
+            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
     }
 
     @Test

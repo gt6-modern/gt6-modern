@@ -244,6 +244,13 @@ machine either emits those outputs once and becomes idle, or remains explicitly
 never selects the recipe or consumes its input again. Minecraft inventory
 transactions and snapshot serialization remain platform concerns.
 
+T041 gives that state machine a single modern world owner:
+`gt6modern:kinetic_crusher`. `CrusherBlock` supplies a server-only ticker for a
+registered `CrusherBlockEntity`; the client receives no authoritative ticker.
+The shell owns an initially idle core machine but performs no inventory or
+recipe work until T042/T043. Static block rendering, item model, loot and names
+remain generated resources, and no block-entity renderer is required.
+
 Separate:
 - processing rules;
 - stored state;

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 package org.gt6modern.neoforge.registration;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.gt6modern.core.Gt6ModernCore;
@@ -13,6 +15,8 @@ public final class Gt6Registries {
         DeferredRegister.createItems(Gt6ModernCore.MOD_ID);
     public static final DeferredRegister.Blocks BLOCKS =
         DeferredRegister.createBlocks(Gt6ModernCore.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Gt6ModernCore.MOD_ID);
 
     private Gt6Registries() {
     }
@@ -20,10 +24,12 @@ public final class Gt6Registries {
     public static void register(IEventBus modEventBus) {
         // Block suppliers must exist before their corresponding BlockItems are created.
         Gt6Blocks.bootstrap(modEventBus);
+        Gt6BlockEntities.bootstrap(modEventBus);
         Gt6Items.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
         Gt6DataGenerators.bootstrap(modEventBus);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
+        BLOCK_ENTITY_TYPES.register(modEventBus);
     }
 }
