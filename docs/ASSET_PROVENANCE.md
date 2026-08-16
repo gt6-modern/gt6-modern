@@ -13,6 +13,9 @@ resource types for the kinetic Crusher. Starter models temporarily
 reference Minecraft's built-in textures; no texture or logo files are copied
 into the project. T044's Crusher screen likewise references Minecraft's built-in
 furnace container texture at runtime and adds no copied image asset.
+T051's Bronze Steam Engine model references Minecraft's built-in copper-block
+texture. T053's generated Steam Bucket model references Minecraft's built-in
+bucket texture. Neither task copies a texture file or imports a legacy asset.
 
 ## Required record format
 

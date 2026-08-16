@@ -5,6 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Registers side-aware platform capabilities for machine BlockEntities. */
 public final class Gt6MachineCapabilities {
@@ -26,5 +27,11 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(),
             BronzeSteamEngineBlockEntity::fluidHandler
         );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.KINETIC,
+            Gt6BlockEntities.KINETIC_CRUSHER.get(),
+            CrusherBlockEntity::kineticHandler
+        );
+        event.setNonProxyable(Gt6EnergyCapabilities.KINETIC);
     }
 }

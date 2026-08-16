@@ -265,9 +265,8 @@ T043 closes the first processing vertical slice. On each logical-server tick the
 Crusher resolves its semantic input through the current immutable recipe index,
 starts at most one `gt6modern:crusher` recipe, consumes its input exactly once,
 and advances the new state during that same tick. Completion commits the buffered
-output only after a capacity preflight. Until the first real kinetic network is
-implemented in T05x, the shell deliberately supplies a fixed 16 KU/t test harness;
-this proves all three starter recipes but is not player-facing energy parity.
+output only after a capacity preflight. T043 originally supplied a fixed 16 KU/t
+test harness; T053 removes it from the production tick and installs real KU input.
 
 T044 makes that slice survive normal gameplay lifecycle. `CrusherBlockEntity`
 writes one namespaced, schema-versioned compound containing its two-slot
@@ -318,6 +317,18 @@ Steam remains a fluid; KU is signed push/pull packet energy; RU is signed
 rotation; HU is heat. Family identity, packet size, packet count, physical sign
 and world side are separate facts. T053 therefore uses a custom sided KU
 capability rather than NeoForge FE storage.
+
+T053 implements that first family. Pure-core `EnergyPacket` keeps stable family,
+signed size and whole-packet count separate. `KineticEnergyBuffer` enforces the
+tier-one Crusher's 16/32/64 KU packet window, 64 KU capacity, simulation,
+checked transfer, phase and schema-v1 snapshot. A custom non-proxyable sided
+BlockCapability exposes only the Crusher rear face. The Bronze Steam Engine
+emits from its front, spends offered KU even when delivery fails, and the
+Crusher consumes exactly the recipe's 16 KU for each progressed tick. Crusher
+schema 2 and Steam Engine schema 2 migrate the earlier schema-1 state by adding
+empty KU and piston phase respectively. A project-original Steam Bucket item
+provides a manual/creative fluid-container path without making steam a generic
+FE store.
 
 GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.
 

@@ -19,7 +19,7 @@ public final class CrusherMenu extends AbstractContainerMenu {
     static final int INPUT_MENU_SLOT = 0;
     static final int OUTPUT_MENU_SLOT = 1;
     static final int MACHINE_SLOT_COUNT = 2;
-    static final int DATA_COUNT = 3;
+    static final int DATA_COUNT = 4;
 
     private final ContainerLevelAccess access;
     private final ContainerData data;
@@ -83,6 +83,10 @@ public final class CrusherMenu extends AbstractContainerMenu {
 
     public int durationTicks() {
         return data.get(1);
+    }
+
+    public int storedKineticUnits() {
+        return data.get(3);
     }
 
     public int scaledProgress(int width) {

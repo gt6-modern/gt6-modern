@@ -220,7 +220,7 @@ Do not record routine implementation details.
 
 ### D020 — First Crusher processing uses a fixed-power vertical-slice harness
 
-- **Status:** Accepted
+- **Status:** Superseded by D025 in T053
 - **Date:** 2026-08-17
 - **Task:** T043
 - **Context:** The inspected legacy Crusher requires rear-side tier-one KU, but generation, storage and transfer of kinetic power are deliberately scheduled for T05x. The first processor still needs a complete server-side input-to-output proof before that subsystem exists.
@@ -272,3 +272,15 @@ Do not record routine implementation details.
 - **Legacy behavior:** `TD.Energy` defines each family and the `ALL_*` semantic sets. `ITileEntityEnergy` defines size/amount transfer and accepted-packet returns. `MultiTileEntityBasicMachine.doInject` normalizes KU magnitude while retaining sign, and Crusher ID 20021 derives a 16/32/64 KU input window. KU is alternating; RU has receiver-relative rotation sign; HU size is irrelevant.
 - **Intentional differences:** T053 rejects oversized KU packets instead of implementing legacy overcharge damage. The current processing snapshot does not yet gate final completion on the exact KU push-to-pull transition. These remain explicit parity items rather than being generalized away.
 - **Tests or evidence:** `docs/ENERGY_MODEL.md` points each implemented or deferred invariant to the pinned symbols and defines the conservation, capacity, direction, loss and deterministic-interaction cases required by T053 tests.
+
+### D025 — Signed KU packets replace the Crusher's fixed-power harness
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T053
+- **Context:** The first playable powered chain must connect the selected Bronze Steam Engine to the tier-one Crusher without erasing KU sign, packet limits, faces or explicit loss behind Forge Energy.
+- **Decision:** Implement `gt6modern:kinetic_push` as family-qualified signed whole packets. The pure-core Crusher receiver accepts 16..64 KU packets, recommends 32, stores at most 64 and records push/pull phase. A custom non-proxyable sided NeoForge BlockCapability is exposed only on the Crusher rear; the engine queries it only from its front. The production Crusher tick has no fixed harness and consumes the selected recipe's exact 16 KU per progressed tick. The Bronze engine derives output magnitude from its 0..31 fill state, offers signs in deterministic push/push/pull/pull order and spends the offered KU even when no receiver accepts it. A Steam Bucket enables manual container filling of the rear steam capability.
+- **Legacy behavior:** `TD.Energy.KU` is signed push/pull and alternating. Crusher ID 20021 sets rear KU, input 32 and the inherited 16/32/64 window. `MultiTileEntityBasicMachine.doInject` stores absolute accepted energy while retaining sign. Bronze Steam Engine ID 1302 emits KU from the front, derives output from stored-energy state and subtracts active output regardless of network acceptance.
+- **Intentional differences:** Oversized packets are rejected instead of causing legacy overcharge damage. Crusher processing consumes the exact 16 KU recipe rate rather than clearing up to the full 64 KU receiver window each tick. Final recipe completion is not yet gated on a positive-to-negative transition. Piston sign advances per offered packet instead of legacy render-timer cadence. Steam Bucket art is a static vanilla-derived placeholder and steam remains non-placeable.
+- **Persistence:** Crusher schema 2 adds namespaced KU state and accepts schema 1 as an empty-energy migration. Steam Engine schema 2 adds piston phase and accepts schema 1 with phase zero. Neither format promises 1.7.10 NBT compatibility.
+- **Tests or evidence:** Core tests cover family/amount validation, both signs, whole-packet capacity, simulation, exact consumption, snapshot validation, Bronze conversion/loss and emitted packet loss. Platform tests cover capability notifications, rear-only input, no-power pause, exact 128-tick powered completion, persistence migration, menu visibility and deterministic engine-to-Crusher conservation.

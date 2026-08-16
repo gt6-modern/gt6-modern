@@ -15,6 +15,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
@@ -62,6 +64,27 @@ class CrusherPersistenceTest {
             IllegalArgumentException.class,
             () -> crusher.loadMachineData(persisted, REGISTRIES)
         );
+    }
+
+    @Test
+    void kineticBufferRoundTripsAndSchemaOneMigratesToEmpty() {
+        CrusherBlockEntity original = crusher();
+        original.kineticEnergy().receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -32, 1),
+            false
+        );
+        CompoundTag current = original.saveMachineData(REGISTRIES);
+
+        CrusherBlockEntity restored = crusher();
+        restored.loadMachineData(current, REGISTRIES);
+        assertEquals(original.kineticEnergy().snapshot(), restored.kineticEnergy().snapshot());
+
+        CompoundTag legacySchema = current.copy();
+        legacySchema.putInt("schema_version", 1);
+        legacySchema.remove("kinetic_energy");
+        CrusherBlockEntity migrated = crusher();
+        migrated.loadMachineData(legacySchema, REGISTRIES);
+        assertEquals(0, migrated.kineticEnergy().storedUnits());
     }
 
     private static CrusherBlockEntity crusher() {

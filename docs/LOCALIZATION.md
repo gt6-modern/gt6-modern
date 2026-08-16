@@ -47,6 +47,10 @@ T044 adds the parameterized `gui.gt6modern.machine.progress` label to both
 generated base catalogs. The server synchronizes numeric semantic values only;
 each client resolves the label in its selected language.
 
+T051/T053 add localized Bronze Steam Engine, Steam, Steam Bucket and stored-KU
+labels to both complete catalogs. Numeric KU remains semantic server data; the
+client resolves the parameterized presentation key.
+
 Generated catalogs are committed under `neoforge/src/generated/resources` and
 are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them

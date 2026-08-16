@@ -67,10 +67,11 @@ class BronzeSteamEngineTest {
         assertThrows(
             IllegalArgumentException.class,
             () -> engine.restore(new SteamEngineSnapshot(
-                2,
+                3,
                 FluidTankSnapshot.empty(),
                 0,
-                false
+                false,
+                0
             ))
         );
         assertThrows(
@@ -79,8 +80,32 @@ class BronzeSteamEngineTest {
                 1,
                 new FluidTankSnapshot(1, Optional.empty()),
                 BronzeSteamEngine.KINETIC_CAPACITY + 1,
-                false
+                false,
+                0
             ))
         );
+    }
+
+    @Test
+    void outputUsesSignedPistonPacketsAndSpendsUndeliveredEnergy() {
+        BronzeSteamEngine engine = new BronzeSteamEngine();
+        engine.restore(new SteamEngineSnapshot(
+            SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
+            FluidTankSnapshot.empty(),
+            18_000,
+            false,
+            0
+        ));
+
+        long before = engine.storedKineticUnits();
+        var first = engine.emitKineticPacket().orElseThrow();
+        var second = engine.emitKineticPacket().orElseThrow();
+        var third = engine.emitKineticPacket().orElseThrow();
+
+        assertEquals(18, first.signedSize());
+        assertEquals(18, second.signedSize());
+        assertEquals(-18, third.signedSize());
+        assertEquals(before - 54, engine.storedKineticUnits());
+        assertEquals(3, engine.pistonPhase());
     }
 }

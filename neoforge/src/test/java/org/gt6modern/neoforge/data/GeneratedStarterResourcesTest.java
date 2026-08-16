@@ -59,8 +59,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(33, coverage.get("canonical_keys").getAsInt());
-        assertEquals(33, coverage.get("translated_keys").getAsInt());
+        assertEquals(35, coverage.get("canonical_keys").getAsInt());
+        assertEquals(35, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
@@ -120,6 +120,16 @@ class GeneratedStarterResourcesTest {
             loot.getAsJsonArray("pools").get(0).getAsJsonObject()
                 .getAsJsonArray("entries").get(0).getAsJsonObject()
                 .get("name").getAsString()
+        );
+    }
+
+    @Test
+    void steamBucketHasAClientInventoryModel() throws IOException {
+        JsonObject model = loadJson("/assets/gt6modern/models/item/steam_bucket.json");
+        assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+        assertEquals(
+            "minecraft:item/bucket",
+            model.getAsJsonObject("textures").get("layer0").getAsString()
         );
     }
 

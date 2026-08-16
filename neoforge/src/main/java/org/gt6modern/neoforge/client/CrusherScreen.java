@@ -48,5 +48,16 @@ public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
             0x404040,
             false
         );
+        graphics.drawString(
+            font,
+            Component.translatable(
+                "gui.gt6modern.machine.kinetic_stored",
+                menu.storedKineticUnits()
+            ),
+            56,
+            70,
+            0x404040,
+            false
+        );
     }
 }

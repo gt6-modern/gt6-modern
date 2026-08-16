@@ -30,6 +30,8 @@ class RecipeIndexTest {
         RecipeIndex index = new RecipeIndex(List.of(copper, otherMap, iron));
 
         assertEquals(iron, index.find(StarterRecipeMaps.CRUSHER, iron.input(), 16).orElseThrow());
+        assertEquals(iron, index.findById(iron.id()).orElseThrow());
+        assertTrue(index.findById(RecipeId.gt6Modern("missing")).isEmpty());
         assertEquals(1, index.candidateCount(StarterRecipeMaps.CRUSHER, iron.input()));
         assertEquals(3, index.size());
     }

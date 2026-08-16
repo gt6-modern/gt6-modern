@@ -18,6 +18,7 @@ final class SteamEngineSnapshotNbt {
     private static final String AMOUNT_MB = "amount_mb";
     private static final String STORED_KINETIC = "stored_kinetic_units";
     private static final String STOPPED = "stopped";
+    private static final String PISTON_PHASE = "piston_phase";
 
     private SteamEngineSnapshotNbt() {
     }
@@ -34,6 +35,7 @@ final class SteamEngineSnapshotNbt {
         root.put(STEAM_TANK, tank);
         root.putLong(STORED_KINETIC, snapshot.storedKineticUnits());
         root.putBoolean(STOPPED, snapshot.stopped());
+        root.putInt(PISTON_PHASE, snapshot.pistonPhase());
         return root;
     }
 
@@ -42,6 +44,10 @@ final class SteamEngineSnapshotNbt {
         require(root, STEAM_TANK, Tag.TAG_COMPOUND);
         require(root, STORED_KINETIC, Tag.TAG_LONG);
         require(root, STOPPED, Tag.TAG_BYTE);
+        int schemaVersion = root.getInt(SCHEMA_VERSION);
+        if (schemaVersion >= 2) {
+            require(root, PISTON_PHASE, Tag.TAG_INT);
+        }
         CompoundTag tank = root.getCompound(STEAM_TANK);
         require(tank, FLUID_SCHEMA_VERSION, Tag.TAG_INT);
         boolean hasFluid = tank.contains(FLUID_ID, Tag.TAG_STRING);
@@ -56,10 +62,11 @@ final class SteamEngineSnapshotNbt {
             ))
             : Optional.empty();
         return new SteamEngineSnapshot(
-            root.getInt(SCHEMA_VERSION),
+            schemaVersion,
             new FluidTankSnapshot(tank.getInt(FLUID_SCHEMA_VERSION), contents),
             root.getLong(STORED_KINETIC),
-            root.getBoolean(STOPPED)
+            root.getBoolean(STOPPED),
+            schemaVersion >= 2 ? root.getInt(PISTON_PHASE) : 0
         );
     }
 

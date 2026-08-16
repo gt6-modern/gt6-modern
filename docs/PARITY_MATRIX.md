@@ -37,13 +37,13 @@ Statuses:
 | Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
 | First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
 | Machine inventory/storage adapter | `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
-| First real Crusher processor | `INTENTIONAL_DIFFERENCE` | M3→M4 | T043/D020: all three starter recipes run input→progress→output on the server with exact 16 KU/t from a temporary fixed-power harness; real KU and legacy parallel four wait for T05x |
+| First real Crusher processor | `TESTED` | M3→M4 | T043/T053/D020/D025: all three recipes run server-authoritatively; production now requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
 | Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
 | Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
 | Water/steam | `TESTED` | M3 | T050/D022: stable water/steam identities, exact 1 mB = 1 L units, bounded one-fluid tank, NeoForge adapter and schema-v1 save/load |
-| Bronze Steam Engine | `PLATFORM_PORT` | M4 | T051/D023: exact 200 L to 50 KU Bronze conversion, loss accounting, rear-only steam capability and save/load tested; signed KU output connects in T053 |
+| Bronze Steam Engine | `TESTED` | M4 | T051/T053/D023/D025: exact 200 L to 50 KU conversion/loss, rear steam, front signed KU output, explicit rejected-output loss and schema migration tested |
 | GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
-| KU energy family | `CORE_MODEL` | M4 | T052/D024 defines signed push/pull packets and Crusher's 16/32/64 window; T053 implements core transfer and platform capability |
+| KU energy family | `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
 | Other GT6 energy families | `NOT_STARTED` | M4+ | RU/HU/EU remain distinct documented boundaries and will be implemented one at a time |
 | Fluids | `CORE_MODEL` | M4 | T050/D022 implements only the first water/steam subset; expansion and multi-tank hardening remain T060/T061 |
 | Transport graph | `NOT_STARTED` | M4 | logic before rendering |

@@ -21,6 +21,7 @@ class Gt6ItemsTest {
         assertEquals(26, Gt6Items.materialFormItems().size());
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
+        assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Items.materialFormItems().clear()

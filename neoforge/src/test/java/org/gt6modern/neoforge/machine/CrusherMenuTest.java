@@ -13,6 +13,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
 import org.junit.jupiter.api.Test;
@@ -27,6 +29,12 @@ class CrusherMenuTest {
         Inventory secondPlayer = new Inventory(null);
         CrusherMenu first = new CrusherMenu(1, firstPlayer, crusher);
         CrusherMenu second = new CrusherMenu(2, secondPlayer, crusher);
+        crusher.kineticEnergy().receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 16, 1),
+            false
+        );
+        assertEquals(16, first.storedKineticUnits());
+        assertEquals(16, second.storedKineticUnits());
 
         assertTrue(first.getSlot(CrusherMenu.INPUT_MENU_SLOT).mayPlace(new ItemStack(Items.STONE)));
         assertFalse(first.getSlot(CrusherMenu.INPUT_MENU_SLOT).mayPlace(new ItemStack(Items.DIRT)));

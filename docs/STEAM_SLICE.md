@@ -40,14 +40,17 @@ T060/T061.
 
 ## Intentional staging differences
 
-- The T051 machine converts and stores KU but does not emit it. The signed KU
-  packet family and deterministic machine interaction are T053.
+- T051 converted and stored KU without emission. T053 now emits the first
+  signed KU family through a front-sided custom capability; this line remains
+  historical staging context.
 - When the 24000 KU buffer has insufficient room for another 50 KU batch, the
   modern core pauses without consuming steam. Legacy can overfill, clamp and
   eventually stop/vent. The safe pause avoids unmodelled overpressure loss;
   revisiting pressure/venting requires its own inspected gameplay slice.
 - Rendering is a static project-original placeholder. The legacy piston,
   temperature color and sound animation are not copied.
+- T053 advances push/pull phase per offered packet rather than at the legacy
+  render-timer cadence, and rejects overcharge instead of damaging the block.
 
 ## Validation invariants
 

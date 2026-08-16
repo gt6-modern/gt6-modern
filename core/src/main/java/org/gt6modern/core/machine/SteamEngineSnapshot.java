@@ -9,9 +9,10 @@ public record SteamEngineSnapshot(
     int schemaVersion,
     FluidTankSnapshot steamTank,
     long storedKineticUnits,
-    boolean stopped
+    boolean stopped,
+    int pistonPhase
 ) {
-    public static final int CURRENT_SCHEMA_VERSION = 1;
+    public static final int CURRENT_SCHEMA_VERSION = 2;
 
     public SteamEngineSnapshot {
         Objects.requireNonNull(steamTank, "steamTank");
@@ -19,6 +20,9 @@ public record SteamEngineSnapshot(
             throw new IllegalArgumentException(
                 "Stored kinetic energy must not be negative: " + storedKineticUnits
             );
+        }
+        if (pistonPhase < 0 || pistonPhase > 3) {
+            throw new IllegalArgumentException("Steam engine piston phase must be 0..3");
         }
     }
 }

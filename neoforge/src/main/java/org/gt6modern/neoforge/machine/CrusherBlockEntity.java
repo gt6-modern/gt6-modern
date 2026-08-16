@@ -17,30 +17,40 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.energy.KineticEnergyBuffer;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingStateMachine;
 import org.gt6modern.core.machine.ProcessingStateSnapshot;
 import org.gt6modern.core.recipe.RecipeIndex;
+import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
+import org.gt6modern.neoforge.energy.KineticEnergyCapabilityAdapter;
+import org.gt6modern.neoforge.energy.KineticEnergyHandler;
+import org.gt6modern.neoforge.energy.KineticEnergyNbt;
 
 /** Server-authoritative platform owner for the first Crusher state machine. */
 public final class CrusherBlockEntity extends BlockEntity implements MenuProvider {
-    static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    static final int PERSISTENCE_SCHEMA_VERSION = 2;
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String INVENTORY = "inventory";
     private static final String PROCESSING = "processing";
+    private static final String KINETIC_ENERGY = "kinetic_energy";
 
     private final ProcessingStateMachine processing = new ProcessingStateMachine();
     private final CrusherInventory inventory;
     private final CrusherStorageAdapter storage;
+    private final KineticEnergyBuffer kineticEnergy = new KineticEnergyBuffer(16, 32, 64, 64);
+    private final KineticEnergyHandler kineticHandler =
+        new KineticEnergyCapabilityAdapter(kineticEnergy, this::setChanged);
     private final ContainerData menuData = new ContainerData() {
         @Override
         public int get(int index) {
@@ -48,6 +58,7 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
                 case 0 -> syncInt(processing.state().progressTicks());
                 case 1 -> syncInt(processing.state().durationTicks());
                 case 2 -> processing.state().phase().ordinal();
+                case 3 -> syncInt(kineticEnergy.storedUnits());
                 default -> throw new IndexOutOfBoundsException("Crusher data index: " + index);
             };
         }
@@ -63,9 +74,6 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         }
     };
     private long observedServerTicks;
-
-    /** Temporary unpowered vertical-slice harness; a real KU source replaces this in T05x. */
-    static final long HARNESS_KINETIC_POWER_PER_TICK = 16;
 
     public CrusherBlockEntity(BlockPos pos, BlockState state) {
         this(Gt6BlockEntities.KINETIC_CRUSHER.get(), pos, state);
@@ -108,6 +116,10 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         return inventory;
     }
 
+    public KineticEnergyBuffer kineticEnergy() {
+        return kineticEnergy;
+    }
+
     CrusherStorageAdapter storage() {
         return storage;
     }
@@ -126,6 +138,14 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         return null;
     }
 
+    public KineticEnergyHandler kineticHandler(Direction side) {
+        if (side == null) {
+            return null;
+        }
+        Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+        return side == facing.getOpposite() ? kineticHandler : null;
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
@@ -137,10 +157,33 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
 
     void tickServerShell() {
         observedServerTicks++;
-        tickProcessing(
-            ProcessingRecipeManager.instance().index(),
-            HARNESS_KINETIC_POWER_PER_TICK
-        );
+        tickPoweredProcessing(ProcessingRecipeManager.instance().index());
+    }
+
+    void tickPoweredProcessing(RecipeIndex recipes) {
+        ProcessingStateSnapshot before = processing.state();
+        long energyBefore = kineticEnergy.storedUnits();
+        if (before.phase() == ProcessingPhase.IDLE) {
+            inventory.semanticInput()
+                .flatMap(input -> recipes.find(
+                    StarterRecipeMaps.CRUSHER,
+                    input,
+                    kineticEnergy.storedUnits()
+                ))
+                .ifPresent(recipe -> storage.tryStart(processing, recipe));
+        }
+        if (processing.state().phase() != ProcessingPhase.IDLE) {
+            long required = processing.state().selectedRecipeId()
+                .flatMap(recipes::findById)
+                .map(ProcessingRecipe::requiredPower)
+                .map(requirement -> requirement.unitsPerTick())
+                .orElse(0L);
+            boolean powered = required > 0 && kineticEnergy.consumeExact(required, false);
+            storage.tick(processing, powered);
+        }
+        if (!processing.state().equals(before) || kineticEnergy.storedUnits() != energyBefore) {
+            setChanged();
+        }
     }
 
     void tickProcessing(RecipeIndex recipes, long availableKineticPowerPerTick) {
@@ -195,12 +238,13 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         machine.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
         machine.put(INVENTORY, inventory.serializeNBT(registries));
         machine.put(PROCESSING, ProcessingSnapshotNbt.write(processing.state()));
+        machine.put(KINETIC_ENERGY, KineticEnergyNbt.write(kineticEnergy.snapshot()));
         return machine;
     }
 
     void loadMachineData(CompoundTag machine, HolderLookup.Provider registries) {
         int schemaVersion = machine.getInt(SCHEMA_VERSION);
-        if (schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
+        if (schemaVersion < 1 || schemaVersion > PERSISTENCE_SCHEMA_VERSION) {
             throw new IllegalArgumentException(
                 "Unsupported Crusher persistence schema: " + schemaVersion
             );
@@ -215,6 +259,12 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         );
         inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
         processing.restoreState(restored);
+        if (schemaVersion >= 2) {
+            if (!machine.contains(KINETIC_ENERGY, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("Incomplete Crusher kinetic state");
+            }
+            kineticEnergy.restore(KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY)));
+        }
     }
 
     private static int syncInt(long value) {

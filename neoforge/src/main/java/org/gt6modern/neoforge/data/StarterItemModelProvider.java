@@ -7,6 +7,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 
@@ -25,6 +26,8 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             withExistingParent(registration.itemId().getPath(), mcLoc("item/generated"))
                 .texture("layer0", vanillaPlaceholderTexture(registration));
         }
+        withExistingParent(Gt6Items.STEAM_BUCKET_ID.getPath(), mcLoc("item/generated"))
+            .texture("layer0", mcLoc("item/bucket"));
     }
 
     private ResourceLocation vanillaPlaceholderTexture(MaterialFormRegistration registration) {

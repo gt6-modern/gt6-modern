@@ -10,6 +10,7 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Platform fluid registrations for the first deliberately narrow water/steam slice. */
 public final class Gt6Fluids {
@@ -52,6 +53,7 @@ public final class Gt6Fluids {
 
     private static BaseFlowingFluid.Properties properties() {
         return new BaseFlowingFluid.Properties(STEAM_TYPE, STEAM, FLOWING_STEAM)
+            .bucket(Gt6Items.STEAM_BUCKET)
             .slopeFindDistance(1)
             .levelDecreasePerBlock(1)
             .tickRate(5);

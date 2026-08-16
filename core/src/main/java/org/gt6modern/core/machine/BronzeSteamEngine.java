@@ -4,6 +4,9 @@ package org.gt6modern.core.machine;
 import java.util.Objects;
 import org.gt6modern.core.fluid.SingleFluidTank;
 import org.gt6modern.core.fluid.StarterFluids;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import java.util.Optional;
 
 /** Pure-core steam conversion state for the selected GT6 Bronze Steam Engine. */
 public final class BronzeSteamEngine {
@@ -20,6 +23,7 @@ public final class BronzeSteamEngine {
     private final SingleFluidTank steamTank = new SingleFluidTank(STEAM_TANK_CAPACITY_MB);
     private long storedKineticUnits;
     private boolean stopped;
+    private int pistonPhase;
 
     public SingleFluidTank steamTank() {
         return steamTank;
@@ -31,6 +35,10 @@ public final class BronzeSteamEngine {
 
     public boolean stopped() {
         return stopped;
+    }
+
+    public int pistonPhase() {
+        return pistonPhase;
     }
 
     public void setStopped(boolean stopped) {
@@ -79,13 +87,37 @@ public final class BronzeSteamEngine {
             SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
             steamTank.snapshot(),
             storedKineticUnits,
-            stopped
+            stopped,
+            pistonPhase
         );
+    }
+
+    /**
+     * Emits one signed KU packet and spends it even when the world adapter cannot deliver it,
+     * matching the selected engine's explicit running loss.
+     */
+    public Optional<EnergyPacket> emitKineticPacket() {
+        if (stopped) {
+            return Optional.empty();
+        }
+        int state = (int) Math.min(31, storedKineticUnits * 32 / KINETIC_CAPACITY);
+        long outputSize = LEGACY_RECOMMENDED_OUTPUT * (state + 1) / 16;
+        boolean active = outputSize > 0
+            && storedKineticUnits > outputSize
+            && outputSize * 2 > LEGACY_RECOMMENDED_OUTPUT;
+        if (!active) {
+            return Optional.empty();
+        }
+        long signedSize = pistonPhase > 1 ? -outputSize : outputSize;
+        storedKineticUnits -= outputSize;
+        pistonPhase = (pistonPhase + 1) & 3;
+        return Optional.of(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, signedSize, 1));
     }
 
     public void restore(SteamEngineSnapshot snapshot) {
         Objects.requireNonNull(snapshot, "snapshot");
-        if (snapshot.schemaVersion() != SteamEngineSnapshot.CURRENT_SCHEMA_VERSION) {
+        if (snapshot.schemaVersion() < 1
+            || snapshot.schemaVersion() > SteamEngineSnapshot.CURRENT_SCHEMA_VERSION) {
             throw new IllegalArgumentException(
                 "Unsupported steam engine schema: " + snapshot.schemaVersion()
             );
@@ -99,5 +131,6 @@ public final class BronzeSteamEngine {
         steamTank.restore(snapshot.steamTank());
         storedKineticUnits = snapshot.storedKineticUnits();
         stopped = snapshot.stopped();
+        pistonPhase = snapshot.schemaVersion() == 1 ? 0 : snapshot.pistonPhase();
     }
 }

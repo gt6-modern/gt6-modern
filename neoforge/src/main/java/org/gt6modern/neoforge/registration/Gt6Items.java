@@ -8,9 +8,12 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 
 /** Generated deferred Item registrations for the approved starter material/form plan. */
 public final class Gt6Items {
@@ -28,6 +31,15 @@ public final class Gt6Items {
             Gt6Blocks.BRONZE_STEAM_ENGINE,
             new Item.Properties()
         );
+    public static final ResourceLocation STEAM_BUCKET_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "steam_bucket");
+    public static final Supplier<? extends Item> STEAM_BUCKET = Gt6Registries.ITEMS.register(
+        STEAM_BUCKET_ID.getPath(),
+        () -> new BucketItem(
+            Gt6Fluids.STEAM.get(),
+            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+        )
+    );
 
     private Gt6Items() {
     }
@@ -98,6 +110,9 @@ public final class Gt6Items {
             BuiltInRegistries.ITEM.getKey(BRONZE_STEAM_ENGINE.get())
         )) {
             throw new IllegalStateException("Bronze Steam Engine Item registry mismatch");
+        }
+        if (!STEAM_BUCKET_ID.equals(BuiltInRegistries.ITEM.getKey(STEAM_BUCKET.get()))) {
+            throw new IllegalStateException("Steam Bucket Item registry mismatch");
         }
     }
 

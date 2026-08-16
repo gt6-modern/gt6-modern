@@ -51,7 +51,7 @@ Minecraft `Direction` remains a NeoForge concern and never enters core.
 | Family | Legacy symbol | Size meaning | Amount meaning | Sign | Near-term users | Current status |
 |---|---|---|---|---|---|---|
 | Steam | `TD.Energy.STEAM` | unused, always 1 | litres of steam per tick | positive | boilers, steam engines/turbines | represented as fluid for T050/T051 |
-| Kinetic push | `TD.Energy.KU` / `KINETIC_PUSH` | push (+) or pull (-) impulse | packet/power count | both signs valid; alternating for basic machines | Bronze Steam Engine, Crusher | first implemented family in T053 |
+| Kinetic push | `TD.Energy.KU` / `KINETIC_PUSH` | push (+) or pull (-) impulse | packet/power count | both signs valid; alternating for basic machines | Bronze Steam Engine, Crusher | implemented and tested in T053 |
 | Rotation | `TD.Energy.RU` / `KINETIC_ROTATION` | speed; clockwise (+), counter-clockwise (-) from receiver perspective | power | both signs valid | turbines, motors, rotational machines/axles | documented, not implemented |
 | Heat | `TD.Energy.HU` / `HEAT` | unused, always 1 | heat/temperature amount | positive in the first slice | burning boxes, boilers, furnaces | documented, not implemented |
 | Electricity | `TD.Energy.EU` / `ELECTRICITY` | voltage | amperage | legacy list permits negative, normal transfer is positive | later electrical machines | out of current scope |
@@ -153,8 +153,8 @@ KU output face      front
    piston phase, emit one packet, and subtract that output from stored KU while
    active.
 
-T051 implements and tests operation 1. T053 adds the KU packet and adjacent
-machine interaction for operation 2. An emitter can lose its offered output
+T051 implements and tests operation 1. T053 implements the KU packet and
+adjacent machine interaction for operation 2. An emitter can lose its offered output
 when no compatible receiver consumes the packet; this is an explicit legacy
 loss path, not duplication.
 

@@ -22,11 +22,13 @@ public final class RecipeIndex {
         Comparator.comparing(ProcessingRecipe::id);
 
     private final Map<InputKey, List<ProcessingRecipe>> recipesByInput;
+    private final Map<RecipeId, ProcessingRecipe> recipesById;
     private final int size;
 
     public RecipeIndex(Collection<ProcessingRecipe> recipes) {
         Objects.requireNonNull(recipes, "recipes");
         Map<InputKey, List<ProcessingRecipe>> mutableIndex = new TreeMap<>();
+        Map<RecipeId, ProcessingRecipe> mutableById = new TreeMap<>();
         Set<RecipeId> ids = new HashSet<>();
         int recipeCount = 0;
         for (ProcessingRecipe recipe : recipes) {
@@ -34,6 +36,7 @@ public final class RecipeIndex {
             if (!ids.add(recipe.id())) {
                 throw new IllegalArgumentException("Duplicate recipe ID: " + recipe.id());
             }
+            mutableById.put(recipe.id(), recipe);
             mutableIndex.computeIfAbsent(InputKey.of(recipe), ignored -> new ArrayList<>())
                 .add(recipe);
             recipeCount++;
@@ -45,6 +48,7 @@ public final class RecipeIndex {
             immutableIndex.put(key, List.copyOf(candidates));
         });
         recipesByInput = Map.copyOf(immutableIndex);
+        recipesById = Map.copyOf(mutableById);
         size = recipeCount;
     }
 
@@ -74,6 +78,11 @@ public final class RecipeIndex {
 
     public int size() {
         return size;
+    }
+
+    public Optional<ProcessingRecipe> findById(RecipeId recipeId) {
+        Objects.requireNonNull(recipeId, "recipeId");
+        return Optional.ofNullable(recipesById.get(recipeId));
     }
 
     int candidateCount(RecipeMapId recipeMapId, MaterialFormStack input) {

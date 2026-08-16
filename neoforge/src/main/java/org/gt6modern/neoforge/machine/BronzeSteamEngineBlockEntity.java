@@ -17,6 +17,7 @@ import org.gt6modern.core.machine.BronzeSteamEngine;
 import org.gt6modern.core.machine.SteamEngineTickResult;
 import org.gt6modern.neoforge.fluid.VersionedFluidTank;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Server-authoritative platform owner for Bronze Steam Engine conversion and persistence. */
 public final class BronzeSteamEngineBlockEntity extends BlockEntity {
@@ -29,6 +30,7 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         StarterFluids.STEAM::equals
     );
     private long observedServerTicks;
+    private boolean lastEmissionDelivered;
 
     public BronzeSteamEngineBlockEntity(BlockPos pos, BlockState state) {
         this(Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(), pos, state);
@@ -46,6 +48,10 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         return observedServerTicks;
     }
 
+    public boolean lastEmissionDelivered() {
+        return lastEmissionDelivered;
+    }
+
     public IFluidHandler fluidHandler(Direction side) {
         if (engine.stopped() || side == null) {
             return null;
@@ -60,13 +66,33 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         BlockState state,
         BronzeSteamEngineBlockEntity blockEntity
     ) {
-        blockEntity.tickServer();
+        blockEntity.tickServer(level);
     }
 
     void tickServer() {
         observedServerTicks++;
         SteamEngineTickResult result = engine.tickConversion();
         if (result.converted()) {
+            setChanged();
+        }
+    }
+
+    void tickServer(Level level) {
+        observedServerTicks++;
+        SteamEngineTickResult result = engine.tickConversion();
+        var offered = engine.emitKineticPacket();
+        lastEmissionDelivered = false;
+        if (offered.isPresent()) {
+            Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+            var receiver = level.getCapability(
+                Gt6EnergyCapabilities.KINETIC,
+                getBlockPos().relative(facing),
+                facing.getOpposite()
+            );
+            lastEmissionDelivered = receiver != null
+                && receiver.receive(offered.orElseThrow(), false) == offered.orElseThrow().packetCount();
+        }
+        if (result.converted() || offered.isPresent()) {
             setChanged();
         }
     }

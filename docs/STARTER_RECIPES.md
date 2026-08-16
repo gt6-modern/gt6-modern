@@ -38,6 +38,8 @@ stack of count 2. This changes representation, not observable yield. Host-rock
 byproducts and raw-ore/fortune behavior remain outside this starter `ore` form,
 as already recorded by D008.
 
-T043 executes this complete set in the world-side Crusher BlockEntity. Its current
-16 KU/t availability is a temporary unpowered validation harness (D020), not an
-implemented kinetic-energy source; T05x will replace it with real KU delivery.
+T043 executes this complete set in the world-side Crusher BlockEntity. T053/D025
+removes the temporary 16 KU/t production harness: the machine now starts and
+advances only when its rear KU receiver can consume the recipe's exact 16 KU for
+that tick. Raw-power overload and strict alternating-phase completion remain
+documented follow-ups.
