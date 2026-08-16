@@ -1,6 +1,161 @@
+import groovy.io.FileType
+import groovy.json.JsonSlurper
+import java.nio.ByteBuffer
+import java.nio.charset.CodingErrorAction
+import java.nio.charset.StandardCharsets
+import java.nio.file.Files
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.provider.ListProperty
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.InputFiles
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev'
+}
+
+abstract class ValidateLocaleFilesTask extends DefaultTask {
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getMainLanguageDirectory()
+
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getAdditionalLanguageFiles()
+
+    @Input
+    abstract ListProperty<String> getRequiredCompleteLocales()
+
+    @TaskAction
+    void validateLocales() {
+        File mainDirectory = mainLanguageDirectory.get().asFile
+        List<File> files = []
+        mainDirectory.eachFileMatch(FileType.FILES, ~/^[a-z0-9_]+\.json$/) {
+            files.add(it)
+        }
+        files.addAll(additionalLanguageFiles.files)
+
+        Map<String, Map<String, String>> catalogs = [:]
+        files.sort { it.path }.each { File file ->
+            if (!(file.name ==~ /^[a-z0-9_]+\.json$/)) {
+                throw new GradleException("Invalid locale filename: ${file}")
+            }
+
+            String locale = file.name.substring(0, file.name.length() - '.json'.length())
+            if (catalogs.containsKey(locale)) {
+                throw new GradleException("Duplicate locale catalog: ${locale}")
+            }
+            catalogs.put(locale, ValidateLocaleFilesTask.parseCatalog(file))
+        }
+
+        Map<String, String> canonical = catalogs.get('en_us')
+        if (canonical == null) {
+            throw new GradleException('Missing canonical locale: en_us.json')
+        }
+
+        requiredCompleteLocales.get().each { String locale ->
+            Map<String, String> catalog = catalogs.get(locale)
+            if (catalog == null) {
+                throw new GradleException("Missing required locale: ${locale}.json")
+            }
+
+            Set<String> missing = new TreeSet<>(canonical.keySet())
+            missing.removeAll(catalog.keySet())
+            Set<String> extra = new TreeSet<>(catalog.keySet())
+            extra.removeAll(canonical.keySet())
+            if (!missing.isEmpty() || !extra.isEmpty()) {
+                throw new GradleException(
+                    "Locale ${locale} does not match en_us; missing=${missing}, extra=${extra}"
+                )
+            }
+        }
+
+        catalogs.each { String locale, Map<String, String> catalog ->
+            Set<String> unknown = new TreeSet<>(catalog.keySet())
+            unknown.removeAll(canonical.keySet())
+            if (!unknown.isEmpty()) {
+                throw new GradleException("Locale ${locale} has unknown keys: ${unknown}")
+            }
+
+            catalog.each { String key, String value ->
+                List<String> expected = ValidateLocaleFilesTask.placeholderSignature(
+                    canonical.get(key)
+                )
+                List<String> actual = ValidateLocaleFilesTask.placeholderSignature(value)
+                if (actual != expected) {
+                    throw new GradleException(
+                        "Locale ${locale} has incompatible placeholders for ${key}; " +
+                            "expected=${expected}, actual=${actual}"
+                    )
+                }
+            }
+        }
+
+        int entryCount = catalogs.values().sum { it.size() } as int
+        logger.lifecycle(
+            "Validated ${catalogs.size()} locale catalogs and ${entryCount} translations."
+        )
+    }
+
+    static Map<String, String> parseCatalog(File file) {
+        String text
+        try {
+            byte[] bytes = Files.readAllBytes(file.toPath())
+            text = StandardCharsets.UTF_8.newDecoder()
+                .onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT)
+                .decode(ByteBuffer.wrap(bytes))
+                .toString()
+        } catch (Exception exception) {
+            throw new GradleException("Locale file is not valid UTF-8: ${file}", exception)
+        }
+
+        Object parsed
+        try {
+            parsed = new JsonSlurper().parseText(text)
+        } catch (Exception exception) {
+            throw new GradleException("Invalid locale JSON: ${file}", exception)
+        }
+        if (!(parsed instanceof Map)) {
+            throw new GradleException("Locale root must be a JSON object: ${file}")
+        }
+
+        Map<String, String> catalog = [:]
+        parsed.each { Object key, Object value ->
+            if (!(value instanceof String)) {
+                throw new GradleException(
+                    "Locale value must be a string in ${file}: ${key}"
+                )
+            }
+            if (key.toString().isBlank() || value.isBlank()) {
+                throw new GradleException("Locale key/value must not be blank in ${file}")
+            }
+            catalog.put(key.toString(), value)
+        }
+        return catalog
+    }
+
+    static List<String> placeholderSignature(String value) {
+        List<String> signature = []
+        def matcher = value =~ /%(?:(\d+)\$)?s/
+        int implicitIndex = 0
+        while (matcher.find()) {
+            String explicitIndex = matcher.group(1)
+            signature.add(
+                explicitIndex == null
+                    ? "implicit:${++implicitIndex}"
+                    : "indexed:${explicitIndex}"
+            )
+        }
+        return signature.sort()
+    }
 }
 
 base {
@@ -39,11 +194,20 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
+
+    unitTest {
+        enable()
+        testedMod = mods.getByName(project.mod_id)
+    }
 }
 
 dependencies {
     implementation project(':core')
     jarJar project(':core')
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
@@ -65,6 +229,28 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+
+def validateLocales = tasks.register('validateLocales', ValidateLocaleFilesTask) {
+    group = 'verification'
+    description = 'Validates locale JSON, canonical keys and placeholders.'
+    mainLanguageDirectory.set(
+        layout.projectDirectory.dir('src/main/resources/assets/gt6modern/lang')
+    )
+    additionalLanguageFiles.from(
+        fileTree('src/test/resources/assets/gt6modern/lang') {
+            include '*.json'
+        }
+    )
+    requiredCompleteLocales.set(['en_us', 'zh_cn'])
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+tasks.named('check') {
+    dependsOn validateLocales
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

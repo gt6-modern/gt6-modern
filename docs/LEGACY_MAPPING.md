@@ -48,6 +48,9 @@ revision, license and modification/attribution record before commit.
 | legacy Forge/OreDictionary usage | modern tags | `REWRITE_PLATFORM` | Translate semantic equivalence to Minecraft/NeoForge tag model. |
 | legacy TileEntity machinery | BlockEntity + core state machine | `REWRITE_PLATFORM` | Machine rules may move to `core`; lifecycle remains platform code. |
 | legacy `GregTech.lang` localization mechanism | localization migration tooling | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | Preserve translation content/key semantics through a reviewed importer; runtime uses modern Minecraft locale JSON/resource packs. |
+| `src/main/java/gregapi/lang/LanguageHandler.java` (`add`, `set`, `translate`) | localization catalog and client resolution | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | T005: preserve stable-key/fallback intent; replace runtime English injection and `.name` probing with static JSON and normal client fallback. |
+| `src/main/java/gregapi/GT_API.java` (`GregTech.lang` setup around lines 705–716) | localization resource loading | `REWRITE_PLATFORM` | T005: optional client config file is not a runtime dependency; modern resource packs own loading/reload. |
+| `src/main/java/gregapi/data/LH.java` key constants | future reviewed key mapping | `TRANSLATE_MODEL` | T005 inspected representative `gt.lang.*` keys; do not copy them wholesale before T025 mapping/import reports. |
 | community GT6 Simplified Chinese localization | `zh_cn` migration source | `TRANSLATE_MODEL` | Pin exact source revision and license before bundling; preserve established terminology where permitted. |
 
 ## Required format for new entries

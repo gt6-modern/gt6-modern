@@ -14,6 +14,26 @@ GT6 Modern must be designed from the beginning so that:
 
 Simplified Chinese (`zh_cn`) is a first-class validation language, but the architecture must not special-case Chinese.
 
+## T005 baseline
+
+The baseline follows the official NeoForge 1.21.1 localization model:
+
+- language resources live at `assets/<modid>/lang/<locale>.json`;
+- `Component.translatable()` carries a stable key and optional arguments;
+- final text is resolved lazily by each client;
+- missing non-English entries fall back to `en_us`;
+- translation keys are presentation keys, never gameplay identity.
+
+References:
+
+- `https://docs.neoforged.net/docs/1.21.1/resources/client/i18n/`
+- `https://docs.neoforged.net/docs/1.21.1/concepts/sides/`
+
+The bootstrap catalogs contain a localized Mods-screen description using the
+NeoForge metadata key `fml.menu.mods.info.description.gt6modern`. Switching the
+normal client language changes that description without any server setting or
+gameplay-state change.
+
 ## Modern resource format
 
 Use Minecraft's standard layout:
@@ -38,6 +58,22 @@ Translated text must never be used as gameplay identity.
 
 ## Stable translation keys
 
+Key grammar is lowercase and semantic:
+
+```text
+<domain>.gt6modern.<stable_path>
+```
+
+Registry-backed content follows Minecraft conventions such as
+`item.gt6modern.<id>` and `block.gt6modern.<id>`. Project presentation domains
+include `material`, `form`, `machine`, `gui`, `tooltip`, `message`, `energy`,
+`cover` and `worldgen`. `<stable_path>` uses lowercase snake case segments.
+Keys must not contain a locale, Java class name, display text, ordinal or
+transient registry index. Moving Java code does not justify renaming a key.
+
+NeoForge/Minecraft-reserved keys, such as the Mods-screen description key,
+follow their platform-defined grammar.
+
 Use stable semantic keys, for example:
 
 ```text
@@ -61,6 +97,10 @@ Never use translated text, enum ordinals, numeric registry indexes or Java class
 Normal player-facing production text must use translation keys.
 
 Prefer whole parameterized sentences/components rather than concatenating translated fragments, because word order and grammar differ by language.
+
+Use indexed `%1$s`, `%2$s`, ... placeholders whenever a translation may reorder
+arguments. Every locale must contain the same placeholder signature as the
+canonical English value.
 
 Conceptual example:
 
@@ -106,6 +146,13 @@ Support:
 ## Legacy GT6 localization migration
 
 Old `GregTech.lang` files are migration input, not the runtime localization architecture.
+
+The pinned legacy implementation dynamically injected English defaults through
+`gregapi.lang.LanguageHandler` and optionally loaded a client-side
+`GregTech.lang` file from `gregapi.GT_API`. GT6 Modern intentionally replaces
+that runtime/config mechanism with static resource catalogs and normal client
+resource reloads. Legacy keys remain migration inputs and must receive an
+explicit reviewed mapping rather than being copied blindly.
 
 ```text
 legacy GregTech.lang
@@ -156,6 +203,28 @@ tools/
 
 ## Validation
 
+The `:neoforge:validateLocales` task is part of `:neoforge:check` and the normal
+root `build`. It discovers locale JSON files rather than using a gameplay
+locale whitelist and verifies:
+
+- UTF-8 JSON objects with nonblank string keys and values;
+- an `en_us` canonical catalog;
+- complete bootstrap parity for `zh_cn`;
+- no unknown repository locale keys;
+- placeholder compatibility with `en_us`;
+- resource-only loading of a third test locale.
+
+The NeoForge-enabled JUnit suite also resolves the same Minecraft
+`Component.translatable()` instance first through `en_us` and then through
+`zh_cn`. This verifies that the bootstrap text follows the selected client
+language rather than being captured as a server or construction-time string.
+The T005 dedicated-server smoke test reaches the normal `Done` state with the
+mod loaded, confirming that the base localization path does not require a
+selected client locale.
+
+Partial future locales may omit keys and use Minecraft's `en_us` fallback, but
+any keys they do provide must exist in the canonical catalog.
+
 CI should eventually check:
 - complete `en_us` catalog;
 - valid locale JSON;
@@ -172,6 +241,33 @@ CI should eventually check:
 Use Minecraft's normal language/resource system. Changing client language must not require restarting the server, changing server config, regenerating recipes, or changing machine state.
 
 If a GT6 Modern screen caches final translated strings across language/resource reloads, that is a bug.
+
+Manual T005 client check:
+
+1. Start the client and open the Mods screen.
+2. Select GT6 Modern and observe the English description.
+3. Change the normal Minecraft language to Simplified Chinese.
+4. Return to the Mods screen and observe the Chinese description.
+5. Change back without restarting or altering a server.
+
+## Translation-only resource packs
+
+An existing Minecraft locale can override or extend GT6 Modern using only:
+
+```text
+<resource-pack>/
+  pack.mcmeta
+  assets/gt6modern/lang/<locale>.json
+```
+
+No Java addon, server installation or gameplay-code change is required. A
+completely new locale also needs the normal Minecraft resource-pack language
+metadata so that it appears in the client selector. Packs may be partial;
+missing keys fall back to the base `en_us` catalog.
+
+Translation packs must preserve keys and placeholder signatures. They must not
+use translated values as IDs or assume that every player connected to a server
+uses the same locale.
 
 ## Release policy
 

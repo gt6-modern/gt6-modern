@@ -16,11 +16,11 @@ Statuses:
 | Legacy reference pinning | `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
 | License/provenance tracking | `TESTED` | M0 | T002: LGPL code texts, third-party notice and empty audited asset inventory established |
 | Core architecture guard | `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
-| Localization architecture | `NOT_STARTED` | M0 | stable keys, client-side resolution, arbitrary locales |
-| English catalog (`en_us`) | `NOT_STARTED` | M0→ | canonical fallback/catalog |
-| Simplified Chinese (`zh_cn`) | `NOT_STARTED` | M1→ | first-class language; preserve established GT6 terminology |
+| Localization architecture | `TESTED` | M0 | T005: the same translatable Component resolves through `en_us`/`zh_cn`; resource-only third locale and dedicated-server startup validated |
+| English catalog (`en_us`) | `TESTED` | M0→ | T005 bootstrap canonical fallback/catalog is packaged and validated |
+| Simplified Chinese (`zh_cn`) | `TESTED` | M1→ | T005 project-original bootstrap catalog complete; legacy/community terminology migration remains T025 |
 | Legacy `GregTech.lang` importer | `NOT_STARTED` | M1 | conversion + mapping report |
-| Translation CI/coverage | `NOT_STARTED` | M1 | missing/stale/placeholder validation |
+| Translation CI/coverage | `TESTED` | M1 | T005 baseline validator checks UTF-8 JSON, catalog parity, unknown keys and placeholders; expand during T025/T126 |
 | Material IDs/properties | `NOT_STARTED` | M1 | starter subset first |
 | Ore/material forms | `NOT_STARTED` | M1 | starter subset first |
 | Material-form items | `NOT_STARTED` | M1 | generated/registered |

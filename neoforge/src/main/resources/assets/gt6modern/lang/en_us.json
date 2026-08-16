@@ -1,0 +1,5 @@
+{
+  "fml.menu.mods.info.description.gt6modern": "A modern, maintainable behavioral port of GregTech 6.",
+  "message.gt6modern.bootstrap.parameterized": "%1$s processed %2$s.",
+  "message.gt6modern.bootstrap.ready": "GT6 Modern language resources are active."
+}
