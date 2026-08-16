@@ -261,3 +261,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `MultiTileEntityEngineSteam.onTick2` converts complete 200 L batches with `UT.Code.units(..., 10000, mEfficiency)`, stores KU, emits distilled water to side faces or trashes it, and refuses rear steam input while stopped. ID 1302 configures Bronze at 5000 efficiency and 24000 capacity.
 - **Intentional differences:** T051 stores but does not emit signed KU until T053. A full modern buffer pauses safely rather than entering the legacy overfill/clamp/vent sequence. Distilled water is not registered in the two-fluid starter subset, so unaccepted condensate remains accounted loss. Static placeholder rendering replaces legacy piston/color animation.
 - **Tests or evidence:** Core tests prove exact batch, efficiency/loss conservation, partial/stopped behavior and snapshot recovery. Platform tests prove rear-only steam capability, water rejection, server conversion and strict persistence without repeated consumption.
+
+### D024 — GT6 energy families retain packet semantics instead of collapsing to FE
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T052
+- **Context:** Legacy GT6 distinguishes steam, KU push/pull, RU rotation, HU heat and EU electricity. Its energy API separately carries family, world side, signed packet size and packet count. NeoForge FE cannot represent KU phase or the tier-one Crusher packet window.
+- **Decision:** Keep stable family IDs and family-specific invariants in core. Steam remains fluid quantity. KU uses a non-zero signed packet size and positive packet count, while receivers store only absolute accepted units and preserve phase separately. World side stays in NeoForge. T053 will use a custom sided KU capability; RU, HU and EU remain separate deferred families.
+- **Legacy behavior:** `TD.Energy` defines each family and the `ALL_*` semantic sets. `ITileEntityEnergy` defines size/amount transfer and accepted-packet returns. `MultiTileEntityBasicMachine.doInject` normalizes KU magnitude while retaining sign, and Crusher ID 20021 derives a 16/32/64 KU input window. KU is alternating; RU has receiver-relative rotation sign; HU size is irrelevant.
+- **Intentional differences:** T053 rejects oversized KU packets instead of implementing legacy overcharge damage. The current processing snapshot does not yet gate final completion on the exact KU push-to-pull transition. These remain explicit parity items rather than being generalized away.
+- **Tests or evidence:** `docs/ENERGY_MODEL.md` points each implemented or deferred invariant to the pinned symbols and defines the conservation, capacity, direction, loss and deterministic-interaction cases required by T053 tests.

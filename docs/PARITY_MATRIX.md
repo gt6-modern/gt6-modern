@@ -42,7 +42,9 @@ Statuses:
 | Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
 | Water/steam | `TESTED` | M3 | T050/D022: stable water/steam identities, exact 1 mB = 1 L units, bounded one-fluid tank, NeoForge adapter and schema-v1 save/load |
 | Bronze Steam Engine | `PLATFORM_PORT` | M4 | T051/D023: exact 200 L to 50 KU Bronze conversion, loss accounting, rear-only steam capability and save/load tested; signed KU output connects in T053 |
-| GT6 energy families | `NOT_STARTED` | M4+ | one at a time |
+| GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
+| KU energy family | `CORE_MODEL` | M4 | T052/D024 defines signed push/pull packets and Crusher's 16/32/64 window; T053 implements core transfer and platform capability |
+| Other GT6 energy families | `NOT_STARTED` | M4+ | RU/HU/EU remain distinct documented boundaries and will be implemented one at a time |
 | Fluids | `CORE_MODEL` | M4 | T050/D022 implements only the first water/steam subset; expansion and multi-tank hardening remain T060/T061 |
 | Transport graph | `NOT_STARTED` | M4 | logic before rendering |
 | Fluid pipes | `NOT_STARTED` | M4 | first network transport |

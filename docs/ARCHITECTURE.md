@@ -313,6 +313,12 @@ differences.
 
 Do not prematurely collapse all GT6 power concepts into generic Forge Energy.
 
+T052 fixes the near-term vocabulary and invariants in `docs/ENERGY_MODEL.md`.
+Steam remains a fluid; KU is signed push/pull packet energy; RU is signed
+rotation; HU is heat. Family identity, packet size, packet count, physical sign
+and world side are separate facts. T053 therefore uses a custom sided KU
+capability rather than NeoForge FE storage.
+
 GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.
 
 For each energy family, document:
