@@ -38,6 +38,23 @@ identity is the namespaced string. Iron, Copper and Tin carry ore, dust and
 ingot-form capabilities. Bronze carries dust and ingot capabilities but not an
 ore capability, matching its `clloymachine` construction path.
 
+## T013 starter material forms
+
+The starter form catalog contains `ore`, `crushed`, `dust`, `small_dust`,
+`tiny_dust`, `ingot` and `nugget`. A `MaterialForm` declares stable semantic
+material tags required by that form. Constructing a `MaterialFormVariant`
+validates the combination immediately.
+
+- `ore` and `crushed` require the legacy-equivalent `ORES` capability.
+- the three dust forms require the `DUSTS` capability.
+- `ingot` and `nugget` require the `INGOTS` capability.
+- Iron, Copper and Tin accept every starter form.
+- Bronze accepts processed dust/ingot families but rejects ore/crushed because
+  its legacy `clloymachine` path did not add `ORES`.
+
+Forms remain domain values. No Minecraft Item or registry object exists in
+Phase 1.
+
 ## Legacy correspondence
 
 Legacy `OreDictMaterial` combined identity, tags, rendering, integration state,

@@ -23,7 +23,8 @@ Statuses:
 | Translation CI/coverage | `TESTED` | M1 | T005 baseline validator checks UTF-8 JSON, catalog parity, unknown keys and placeholders; expand during T025/T126 |
 | Material IDs/registries | `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
 | Material properties / starter catalog | `TESTED` | M1 | T011–T012: immutable model plus verified Iron, Copper, Tin and 3:1 Bronze catalog; exact starter properties unit-tested |
-| Ore/material forms | `NOT_STARTED` | M1 | starter subset first |
+| Ore/material forms | `TESTED` | M1 | T013: seven pure-core starter forms with explicit material capability filtering and deterministic registration |
+| Material/form quantities | `NOT_STARTED` | M1 | exact U-based amounts and stacks follow in T014 |
 | Material-form items | `NOT_STARTED` | M1 | generated/registered |
 | Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |
 | Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |
