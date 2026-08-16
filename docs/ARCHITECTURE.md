@@ -251,6 +251,16 @@ The shell owns an initially idle core machine but performs no inventory or
 recipe work until T042/T043. Static block rendering, item model, loot and names
 remain generated resources, and no block-entity renderer is required.
 
+T042 attaches a two-slot `CrusherInventory`. The top capability exposes one
+insert-only input view, the bottom exposes one extract-only output view, and
+other directions expose no item handler. `CrusherStorageAdapter` converts the
+live input to a counted core identity, preflights both input and output, then
+starts the core state and deducts the exact input within one server-thread
+operation. Completion likewise preflights and commits the buffered output
+without an intervening external inventory operation. Output changes after a
+process starts therefore lead to explicit core blockage, not loss or a second
+input consumption.
+
 Separate:
 - processing rules;
 - stored state;

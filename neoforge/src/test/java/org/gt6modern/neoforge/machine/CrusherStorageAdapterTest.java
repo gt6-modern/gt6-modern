@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import org.gt6modern.core.machine.ProcessingPhase;
+import org.gt6modern.core.machine.ProcessingStateMachine;
+import org.gt6modern.core.machine.ProcessingTickEvent;
+import org.gt6modern.core.machine.ProcessingTickResult;
+import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.recipe.StarterProcessingRecipes;
+import org.junit.jupiter.api.Test;
+
+class CrusherStorageAdapterTest {
+    private static final ProcessingRecipe COPPER = StarterProcessingRecipes.COPPER_ORE;
+
+    @Test
+    void startTransactionConsumesInputExactlyOnce() {
+        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        CrusherStorageAdapter storage = storage(inventory);
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+        inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 2), false);
+
+        assertTrue(storage.tryStart(machine, COPPER));
+        assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertFalse(storage.tryStart(machine, COPPER));
+        assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
+    @Test
+    void blockedCompletionCannotLoseOrDuplicateOutput() {
+        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        CrusherStorageAdapter storage = storage(inventory);
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+        inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE), false);
+        inventory.insertOutputExact(new ItemStack(Items.RAW_COPPER, 64));
+        assertFalse(storage.tryStart(machine, COPPER));
+
+        inventory.outputView().extractItem(0, 64, false);
+        assertTrue(storage.tryStart(machine, COPPER));
+        inventory.insertOutputExact(new ItemStack(Items.RAW_COPPER, 63));
+
+        ProcessingTickResult result = null;
+        for (long tick = 0; tick < COPPER.durationTicks(); tick++) {
+            result = storage.tick(machine, true);
+        }
+        assertEquals(ProcessingTickEvent.OUTPUT_BLOCKED, result.event());
+        assertEquals(ProcessingPhase.OUTPUT_BLOCKED, machine.state().phase());
+        assertEquals(63, inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+
+        inventory.outputView().extractItem(0, 63, false);
+        assertEquals(ProcessingTickEvent.COMPLETED, storage.tick(machine, true).event());
+        assertEquals(2, inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+        assertEquals(ProcessingTickEvent.IDLE, storage.tick(machine, true).event());
+        assertEquals(2, inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+    }
+
+    private static CrusherStorageAdapter storage(CrusherInventory inventory) {
+        return new CrusherStorageAdapter(
+            inventory,
+            output -> new ItemStack(Items.RAW_COPPER, Math.toIntExact(output.itemCount()))
+        );
+    }
+}

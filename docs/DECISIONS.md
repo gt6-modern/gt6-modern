@@ -206,3 +206,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** The processor has a persistent world identity and server-owned machine lifecycle; the starter shell uses the legacy tier-one hardness/resistance values of 7.
 - **Consequences:** T042 can attach explicit item storage without changing world identity. T043 can activate the same shell through a temporary unpowered harness, while exact KU input remains T05x.
 - **Tests or evidence:** Registration/resource tests cover the stable ID, self-drop and generated block/item models; `CrusherBlockEntityTest` verifies ownership of the idle core state and server-shell ticks; dedicated-server startup validates physical-side safety.
+
+### D019 — Crusher storage uses two slots and side-limited capability views
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T042
+- **Context:** The legacy basic Crusher exposes item input on top and item output on bottom. Its recipe start verifies output capacity before consuming inputs, while results already buffered by an active process must survive later output blockage.
+- **Decision:** Give the modern Crusher exactly one input and one output slot. Expose an insert-only top capability, an extract-only bottom capability and no horizontal/unsided capability. Convert the input through the live tag adapter, preflight storage, then apply core start/input deduction and core completion/output insertion as non-interleaved server-thread transactions.
+- **Legacy behavior:** Invalid inputs are rejected, automation cannot pull the input or push the output, output capacity is checked before input consumption, and a destination filled during processing blocks completion without loss or duplication.
+- **Consequences:** T043 only needs to select the indexed recipe and invoke the storage transition each server tick. T044 will serialize the same two slots; general multi-output storage waits for a selected machine that requires it.
+- **Tests or evidence:** `CrusherInventoryTest` covers slot rules, valid/invalid insertion, semantic snapshots, capacity and extraction. `CrusherStorageAdapterTest` proves single input consumption and no output loss/duplication across a blocked completion.

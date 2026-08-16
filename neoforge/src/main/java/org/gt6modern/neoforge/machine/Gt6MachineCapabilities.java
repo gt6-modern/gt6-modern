@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+/** Registers side-aware platform capabilities for machine BlockEntities. */
+public final class Gt6MachineCapabilities {
+    private Gt6MachineCapabilities() {
+    }
+
+    public static void bootstrap(IEventBus modEventBus) {
+        modEventBus.addListener(Gt6MachineCapabilities::registerCapabilities);
+    }
+
+    private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.KINETIC_CRUSHER.get(),
+            CrusherBlockEntity::itemHandler
+        );
+    }
+}

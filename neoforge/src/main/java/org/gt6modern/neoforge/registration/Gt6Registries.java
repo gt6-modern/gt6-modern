@@ -7,6 +7,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.data.Gt6DataGenerators;
+import org.gt6modern.neoforge.machine.Gt6MachineCapabilities;
 import org.gt6modern.neoforge.tag.Gt6ItemTags;
 
 /** The single attachment point for all GT6 Modern deferred registries. */
@@ -26,6 +27,7 @@ public final class Gt6Registries {
         Gt6Blocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);
         Gt6Items.bootstrap(modEventBus);
+        Gt6MachineCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
         Gt6DataGenerators.bootstrap(modEventBus);
         ITEMS.register(modEventBus);
