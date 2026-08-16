@@ -424,7 +424,22 @@ attachments/covers
 
 The exact serialization mechanism belongs to the platform layer.
 
-## 12. Data-driven content
+## 12. Networking policy
+
+T072 registers payloads through NeoForge's `RegisterPayloadHandlersEvent` and
+keeps payload types in the platform layer. The first server-bound request is an
+8-byte target position for toggling a Bronze Steam Engine. The sending client
+does not provide the resulting state. The server derives the dimension and all
+authority facts, rejects dead/spectator, out-of-world, unloaded, distant,
+protected or wrong-type targets, and mutates only the loaded BlockEntity on the
+main thread. It resolves no target before checking chunk presence.
+
+The server replies through a normal localized Minecraft action-bar message,
+not a second custom protocol. Crusher UI numbers remain vanilla menu data
+slots, and no custom payload is sent per tick or for unchanged state. See
+`docs/NETWORKING.md`.
+
+## 13. Data-driven content
 
 Prefer datagen/data-driven content for:
 - tags;
@@ -436,7 +451,7 @@ Prefer datagen/data-driven content for:
 
 Use generators to expand repetitive material-form content once the underlying semantics are proven.
 
-## 13. Rendering policy
+## 14. Rendering policy
 
 Legacy classes such as `IIconContainer` and `TextureSet` are behavioral/art references, not implementation templates.
 
@@ -445,14 +460,14 @@ Default approach:
 - resource-driven layers where possible;
 - specialized renderer only when state is truly dynamic.
 
-## 14. API stability
+## 15. API stability
 
 Before v1.0:
 - internal APIs may evolve;
 - avoid exposing a huge public API modeled after legacy implementation classes;
 - define extension points only after two real use cases exist.
 
-## 15. Localization boundary
+## 16. Localization boundary
 
 Localization belongs to the presentation/platform layer.
 
@@ -473,13 +488,13 @@ Arbitrary locales added by resource packs must work without gameplay-code change
 
 See `docs/LOCALIZATION.md`.
 
-## 16. Compatibility policy
+## 17. Compatibility policy
 
 External integrations begin only after the relevant GT6 subsystem is stable.
 
 Compatibility failures must not prevent the base mod from loading when the external mod is absent.
 
-## 17. Automated acceptance boundary
+## 18. Automated acceptance boundary
 
 The reusable acceptance entrypoint is `qa/run-acceptance.sh`. It owns isolated
 NeoForge client and server game directories under `neoforge/build/acceptance`;

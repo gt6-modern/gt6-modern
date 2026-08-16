@@ -48,6 +48,14 @@ public final class StarterTranslations {
                 translations.put("fluid_type.gt6modern.molten_bronze", "Molten Bronze");
                 translations.put("item.gt6modern.molten_bronze_bucket", "Molten Bronze Bucket");
                 translations.put("gui.gt6modern.machine.kinetic_stored", "Stored KU: %1$s");
+                translations.put(
+                    "message.gt6modern.steam_engine.stopped",
+                    "Steam engine stopped."
+                );
+                translations.put(
+                    "message.gt6modern.steam_engine.resumed",
+                    "Steam engine resumed."
+                );
                 translations.put("block.gt6modern.kinetic_crusher", "Kinetic Crusher");
                 translations.put("gui.gt6modern.machine.progress", "Progress: %1$s / %2$s");
                 translations.put(
@@ -76,6 +84,14 @@ public final class StarterTranslations {
                 translations.put("fluid_type.gt6modern.steam", "蒸汽");
                 translations.put("item.gt6modern.steam_bucket", "蒸汽桶");
                 translations.put("gui.gt6modern.machine.kinetic_stored", "已储存 KU：%1$s");
+                translations.put(
+                    "message.gt6modern.steam_engine.stopped",
+                    "蒸汽机已停止。"
+                );
+                translations.put(
+                    "message.gt6modern.steam_engine.resumed",
+                    "蒸汽机已恢复运行。"
+                );
                 translations.put("block.gt6modern.kinetic_crusher", "动能粉碎机");
                 translations.put("gui.gt6modern.machine.progress", "进度：%1$s / %2$s");
                 translations.put(

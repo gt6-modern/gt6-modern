@@ -55,6 +55,10 @@ T060 adds matching `en_us` and `zh_cn` fluid-type and bucket names for
 distilled water plus molten Copper, Tin and Bronze. Stable IDs and recipes never
 depend on those display names.
 
+T072 adds localized stopped/resumed action feedback for the Bronze Steam
+Engine. The server sends stable translation keys after accepting a validated
+request; each receiving client resolves its own language.
+
 Generated catalogs are committed under `neoforge/src/generated/resources` and
 are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them

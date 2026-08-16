@@ -15,11 +15,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.gt6modern.neoforge.network.ToggleSteamEnginePayload;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Static directional world shell for the selected Bronze Steam Engine. */
@@ -77,6 +80,20 @@ public final class BronzeSteamEngineBlock extends BaseEntityBlock {
         )
             ? ItemInteractionResult.sidedSuccess(level.isClientSide)
             : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Player player,
+        BlockHitResult hitResult
+    ) {
+        if (level.isClientSide) {
+            PacketDistributor.sendToServer(new ToggleSteamEnginePayload(pos));
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

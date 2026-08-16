@@ -68,6 +68,14 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         return lastCondensateTransferredMb;
     }
 
+    /** Server-only mutation reached through the validated payload handler. */
+    public boolean toggleStoppedByPlayer() {
+        boolean stopped = !engine.stopped();
+        engine.setStopped(stopped);
+        setChanged();
+        return stopped;
+    }
+
     public IFluidHandler fluidHandler(Direction side) {
         if (side == null) {
             return null;

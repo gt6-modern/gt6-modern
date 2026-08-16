@@ -8,6 +8,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.client.Gt6Client;
+import org.gt6modern.neoforge.network.Gt6Network;
 import org.gt6modern.neoforge.recipe.Gt6ProcessingRecipes;
 import org.gt6modern.neoforge.registration.Gt6Registries;
 
@@ -16,6 +17,7 @@ import org.gt6modern.neoforge.registration.Gt6Registries;
 public final class Gt6Modern {
     public Gt6Modern(IEventBus modEventBus, ModContainer modContainer) {
         Gt6Registries.register(modEventBus);
+        Gt6Network.bootstrap(modEventBus);
         Gt6ProcessingRecipes.bootstrap();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             Gt6Client.bootstrap(modEventBus);

@@ -349,3 +349,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 could write selected tile state into dropped multi-tile items through raw item NBT for machines that explicitly supported it; ordinary machine world state and inventory were not automatically equivalent to item identity.
 - **Intentional differences:** No placed Crusher or Bronze Steam Engine state is retained when converted to its ordinary BlockItem. No placeholder component is registered merely to exercise the 1.21.1 API.
 - **Tests or evidence:** `Gt6ItemStateAuditTest` verifies complete 26 material/form + 2 machine + 5 bucket coverage, zero item-owned declarations, zero custom component registrations and empty component patches for fresh machine BlockItems. The common setup audit runs on client and dedicated server.
+
+### D032 — Custom payloads carry requests, never machine authority
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T072
+- **Context:** The current Crusher UI already uses vanilla server-authoritative menu synchronization, but the persisted Bronze Steam Engine stopped state has no modern player control. T072 needs a real custom-payload boundary without duplicating unchanged UI state every tick.
+- **Decision:** Register protocol version `1` and one play-to-server `gt6modern:toggle_steam_engine` payload containing only an 8-byte packed BlockPos. On the main server thread, derive the sender's level and validate alive/non-spectator state, world bounds, loaded chunk, 8-block range, interaction permission and exact BlockEntity type before toggling the server-owned stopped flag. Use built-in localized action-bar feedback and no custom response payload.
+- **Legacy behavior:** `MultiTileEntityEngineSteam.onToolClick2` toggles `mStopped` only on the server when a soft hammer is used; stopped state prevents steam input/conversion. Legacy tile sync packets distribute required presentation state to nearby clients.
+- **Intentional differences:** Until a modern GT6 tool system exists, empty-hand use triggers the request instead of consuming soft-hammer durability. The payload does not reproduce legacy packet classes or send engine state continuously.
+- **Tests or evidence:** The payload codec test pins an exact 8-byte round-trip. Validation tests cover every rejection path and the 8-block boundary. BlockEntity tests prove toggling cannot alter steam or KU. Full unit/build, dedicated-server and headless-client acceptance remain required.

@@ -41,5 +41,7 @@
   "item.gt6modern.tin_small_dust": "Small Pile of Tin Dust",
   "item.gt6modern.tin_tiny_dust": "Tiny Pile of Tin Dust",
   "message.gt6modern.bootstrap.parameterized": "%1$s processed %2$s.",
-  "message.gt6modern.bootstrap.ready": "GT6 Modern language resources are active."
+  "message.gt6modern.bootstrap.ready": "GT6 Modern language resources are active.",
+  "message.gt6modern.steam_engine.resumed": "Steam engine resumed.",
+  "message.gt6modern.steam_engine.stopped": "Steam engine stopped."
 }

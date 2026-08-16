@@ -83,6 +83,29 @@ class BronzeSteamEngineBlockEntityTest {
     }
 
     @Test
+    void validatedControlMutationOnlyChangesStoppedState() {
+        BronzeSteamEngineBlockEntity engine = engineFacing(Direction.NORTH);
+        engine.fluidHandler(Direction.SOUTH).fill(
+            new FluidStack(Gt6Fluids.STEAM.get(), 200),
+            IFluidHandler.FluidAction.EXECUTE
+        );
+        long steamBefore = engine.engine().steamTank().amountMb();
+        long kineticBefore = engine.engine().storedKineticUnits();
+
+        assertTrue(engine.toggleStoppedByPlayer());
+        assertFalse(engine.toggleStoppedByPlayer());
+        assertEquals(steamBefore, engine.engine().steamTank().amountMb());
+        assertEquals(kineticBefore, engine.engine().storedKineticUnits());
+
+        assertTrue(engine.toggleStoppedByPlayer());
+        BronzeSteamEngineBlockEntity restored = engineFacing(Direction.NORTH);
+        restored.loadMachineData(engine.saveMachineData());
+        assertTrue(restored.engine().stopped());
+        assertEquals(steamBefore, restored.engine().steamTank().amountMb());
+        assertEquals(kineticBefore, restored.engine().storedKineticUnits());
+    }
+
+    @Test
     void machineStateRoundTripsWithoutRepeatingSteamConsumption() {
         BronzeSteamEngineBlockEntity original = engineFacing(Direction.NORTH);
         original.fluidHandler(Direction.SOUTH).fill(
