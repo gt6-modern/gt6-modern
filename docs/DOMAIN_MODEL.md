@@ -24,6 +24,20 @@ Only properties required by the starter processing slice are represented.
 Additional legacy fields are added later only when an inspected behavior needs
 them.
 
+## T012 starter catalog
+
+| Modern ID | Legacy symbol/ID | Kind | Modeled phase points | Composition |
+|---|---:|---|---|---|
+| `gt6modern:iron` | `Fe` / 260 | element | 1811 K / 3134 K | — |
+| `gt6modern:copper` | `Cu` / 290 | element | 1357 K / 2835 K | — |
+| `gt6modern:tin` | `Sn` / 500 | element | 505 K / 2875 K | — |
+| `gt6modern:bronze` | `Bronze` / 8610 | alloy | 1357 K / 2835 K | 3 Copper : 1 Tin |
+
+The legacy numeric IDs are documentation/migration evidence only. Modern
+identity is the namespaced string. Iron, Copper and Tin carry ore, dust and
+ingot-form capabilities. Bronze carries dust and ingot capabilities but not an
+ore capability, matching its `clloymachine` construction path.
+
 ## Legacy correspondence
 
 Legacy `OreDictMaterial` combined identity, tags, rendering, integration state,

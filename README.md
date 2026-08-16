@@ -48,6 +48,10 @@ Localization is an architectural foundation. See `docs/LOCALIZATION.md`.
 The T005 bootstrap includes complete `en_us` and `zh_cn` catalogs plus normal
 build validation; legacy/community translation import remains a later task.
 
+Phase 1 currently includes a pure-core starter material catalog for Iron,
+Copper, Tin and Bronze. These are domain definitions only; Minecraft Items and
+registration belong to Phase 2.
+
 ## License and provenance
 
 GT6-derived code is licensed under `LGPL-3.0-or-later`; see `LICENSE`,

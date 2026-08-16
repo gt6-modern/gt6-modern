@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.material;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class StarterMaterialsTest {
+    @Test
+    void elementalPropertiesMatchThePinnedGt6Definitions() {
+        assertElement(StarterMaterials.IRON, "Fe", 26, 30, 1811, 3134,
+            new RgbaColor(200, 200, 200, 255));
+        assertElement(StarterMaterials.COPPER, "Cu", 29, 34, 1357, 2835,
+            new RgbaColor(255, 130, 90, 255));
+        assertElement(StarterMaterials.TIN, "Sn", 50, 68, 505, 2875,
+            new RgbaColor(220, 220, 220, 255));
+
+        assertTrue(StarterMaterials.IRON.hasTag(MaterialTags.NEVER_FURNACE));
+        assertFalse(StarterMaterials.IRON.hasTag(MaterialTags.FURNACE_SMELTABLE));
+        assertTrue(StarterMaterials.COPPER.hasTag(MaterialTags.FURNACE_SMELTABLE));
+        assertTrue(StarterMaterials.TIN.hasTag(MaterialTags.SOLDERING_MATERIAL));
+    }
+
+    @Test
+    void bronzeMatchesThePinnedThreeToOneAlloyDefinition() {
+        Material bronze = StarterMaterials.BRONZE;
+
+        assertEquals(MaterialKind.ALLOY, bronze.kind());
+        assertEquals(new ThermalProperties(1357, 2835), bronze.thermalProperties());
+        assertEquals(new RgbaColor(210, 130, 60, 255), bronze.solidColor());
+        assertEquals(
+            List.of(
+                new MaterialComponent(StarterMaterials.COPPER_ID, 3),
+                new MaterialComponent(StarterMaterials.TIN_ID, 1)
+            ),
+            bronze.components()
+        );
+        assertTrue(bronze.hasTag(MaterialTags.DECOMPOSABLE));
+        assertFalse(bronze.hasTag(MaterialTags.ORE_FORMS));
+    }
+
+    @Test
+    void starterRegistryIsCompleteAndDeterministic() {
+        MaterialRegistry registry = StarterMaterials.createRegistry();
+
+        assertEquals(4, registry.size());
+        assertEquals(
+            List.of(
+                StarterMaterials.BRONZE,
+                StarterMaterials.COPPER,
+                StarterMaterials.IRON,
+                StarterMaterials.TIN
+            ),
+            registry.values()
+        );
+        assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));
+    }
+
+    private static void assertElement(
+        Material material,
+        String symbol,
+        int protons,
+        int neutrons,
+        long meltingPoint,
+        long boilingPoint,
+        RgbaColor color
+    ) {
+        assertEquals(MaterialKind.ELEMENT, material.kind());
+        assertEquals(new ElementStats(symbol, protons, neutrons), material.elementStats().orElseThrow());
+        assertEquals(new ThermalProperties(meltingPoint, boilingPoint), material.thermalProperties());
+        assertEquals(color, material.solidColor());
+        assertTrue(material.hasTag(MaterialTags.METAL));
+        assertTrue(material.hasTag(MaterialTags.ORE_FORMS));
+        assertTrue(material.hasTag(MaterialTags.DUST_FORMS));
+        assertTrue(material.hasTag(MaterialTags.INGOT_FORMS));
+    }
+}

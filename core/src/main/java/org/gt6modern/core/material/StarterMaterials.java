@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.material;
+
+import java.util.List;
+import java.util.Set;
+
+/** The deliberately small GT6 material catalog used to prove the Phase 1 model. */
+public final class StarterMaterials {
+    public static final MaterialId IRON_ID = MaterialId.gt6Modern("iron");
+    public static final MaterialId COPPER_ID = MaterialId.gt6Modern("copper");
+    public static final MaterialId TIN_ID = MaterialId.gt6Modern("tin");
+    public static final MaterialId BRONZE_ID = MaterialId.gt6Modern("bronze");
+
+    public static final Material IRON = Material.element(
+        IRON_ID,
+        new ElementStats("Fe", 26, 30),
+        new ThermalProperties(1811, 3134),
+        new RgbaColor(200, 200, 200, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.MOLTEN,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.MAGNETIC_PASSIVE,
+            MaterialTags.NEVER_FURNACE
+        )
+    );
+
+    public static final Material COPPER = Material.element(
+        COPPER_ID,
+        new ElementStats("Cu", 29, 34),
+        new ThermalProperties(1357, 2835),
+        new RgbaColor(255, 130, 90, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.MOLTEN,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.FURNACE_SMELTABLE,
+            MaterialTags.SOFT
+        )
+    );
+
+    public static final Material TIN = Material.element(
+        TIN_ID,
+        new ElementStats("Sn", 50, 68),
+        new ThermalProperties(505, 2875),
+        new RgbaColor(220, 220, 220, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.MOLTEN,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.FURNACE_SMELTABLE,
+            MaterialTags.SOFT,
+            MaterialTags.SOLDERING_MATERIAL
+        )
+    );
+
+    public static final Material BRONZE = Material.alloy(
+        BRONZE_ID,
+        new ThermalProperties(1357, 2835),
+        new RgbaColor(210, 130, 60, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.DECOMPOSABLE,
+            MaterialTags.MOLTEN,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.FURNACE_SMELTABLE,
+            MaterialTags.SOFT
+        ),
+        List.of(
+            new MaterialComponent(COPPER_ID, 3),
+            new MaterialComponent(TIN_ID, 1)
+        )
+    );
+
+    private StarterMaterials() {
+    }
+
+    public static MaterialRegistry createRegistry() {
+        MaterialRegistry registry = new MaterialRegistry();
+        // Deliberately not sorted: DomainRegistry owns observable deterministic order.
+        registry.register(IRON);
+        registry.register(COPPER);
+        registry.register(TIN);
+        registry.register(BRONZE);
+        return registry;
+    }
+}
