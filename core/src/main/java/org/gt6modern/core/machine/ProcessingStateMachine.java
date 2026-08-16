@@ -35,6 +35,11 @@ public final class ProcessingStateMachine {
         return state;
     }
 
+    /** Replaces the current state with a previously validated persistent snapshot. */
+    public void restoreState(ProcessingStateSnapshot snapshot) {
+        state = Objects.requireNonNull(snapshot, "snapshot");
+    }
+
     /** Starts only when the supplied semantic storage snapshot contains the recipe input. */
     public boolean tryStart(ProcessingRecipe recipe, MaterialFormStack availableInput) {
         Objects.requireNonNull(recipe, "recipe");

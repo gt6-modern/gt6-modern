@@ -228,3 +228,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `Loader_MultiTileEntities` configures Crusher ID 20021 with `RM.Crusher`, rear KU input and parallel four. `MultiTileEntityBasicMachine.doActive` selects/consumes a recipe and progresses it during the same active tick.
 - **Consequences:** Copper, Iron and Tin starter recipes now execute end to end without inventing an incomplete energy network. This intentional difference must be removed, not generalized, when T05x installs actual KU availability.
 - **Tests or evidence:** `CrusherProcessorTest` executes all three exact recipes through their full durations, proves the 16 KU/t threshold, and proves unmatched input remains untouched. Full NeoForge tests/build and dedicated-server startup remain required.
+
+### D021 — Crusher persistence stores semantic state and menus mirror server state
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T044
+- **Context:** Legacy `MultiTileEntityBasicMachine` persisted progress, maximum progress and buffered outputs in a broad raw NBT layout, while its common container sent a scaled progress bar to each viewer. The modern machine must resume without selecting or consuming its input again and must not allow either viewer's client to author machine state.
+- **Decision:** Store schema version 1 under `gt6modern_machine`, including the NeoForge item-handler compound and a strict semantic snapshot of phase, stable recipe ID, material/form output identities, counts, progress and duration. Reject unknown/incomplete schemas. Register a vanilla menu with the two live server slots and read-only `ContainerData` for progress, duration and phase; register the screen only on the physical client and send no extra per-tick payload.
+- **Legacy behavior:** Active progress and already-selected outputs survive unload/reload; machine output slots reject insertion; every open viewer receives progress derived from server state.
+- **Consequences:** Mid-recipe restart resumes from the saved tick with no second input deduction. Menu slot synchronization and clicks use Minecraft's server-authoritative container protocol. The raw 1.7.10 keys, GUI texture path, generic special/fluid slots and short-scaled progress packet are intentionally not save- or network-compatible.
+- **Tests or evidence:** `CrusherPersistenceTest` saves at 64/128 ticks, reconstructs a BlockEntity, finishes once and proves no duplicate output; it also rejects schema 2. `CrusherMenuTest` opens two menus over one server inventory, verifies slot restrictions/progress visibility and proves a menu data write cannot alter core progress. In an isolated dedicated-server world, Iron was saved and stopped at progress 40/384 with no input, observed after process restart at 364/384 with the same buffered output, then completed as exactly two Iron Dust. Datagen, full build and headless-client startup validate physical-side separation.

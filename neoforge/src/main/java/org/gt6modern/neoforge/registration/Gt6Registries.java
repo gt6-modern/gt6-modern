@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.registration;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.gt6modern.core.Gt6ModernCore;
@@ -18,6 +19,8 @@ public final class Gt6Registries {
         DeferredRegister.createBlocks(Gt6ModernCore.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES =
         DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Gt6ModernCore.MOD_ID);
+    public static final DeferredRegister<MenuType<?>> MENUS =
+        DeferredRegister.create(Registries.MENU, Gt6ModernCore.MOD_ID);
 
     private Gt6Registries() {
     }
@@ -26,6 +29,7 @@ public final class Gt6Registries {
         // Block suppliers must exist before their corresponding BlockItems are created.
         Gt6Blocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);
+        Gt6Menus.bootstrap();
         Gt6Items.bootstrap(modEventBus);
         Gt6MachineCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
@@ -33,5 +37,6 @@ public final class Gt6Registries {
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
+        MENUS.register(modEventBus);
     }
 }

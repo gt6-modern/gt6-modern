@@ -43,6 +43,10 @@ terminology. Datagen also emits
 `assets/gt6modern/lang/coverage/zh_cn.json`, which records canonical and
 translated key counts plus sorted missing/extra key lists.
 
+T044 adds the parameterized `gui.gt6modern.machine.progress` label to both
+generated base catalogs. The server synchronizes numeric semantic values only;
+each client resolves the label in its selected language.
+
 Generated catalogs are committed under `neoforge/src/generated/resources` and
 are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them

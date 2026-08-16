@@ -38,8 +38,8 @@ Statuses:
 | First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
 | Machine inventory/storage adapter | `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
 | First real Crusher processor | `INTENTIONAL_DIFFERENCE` | M3→M4 | T043/D020: all three starter recipes run input→progress→output on the server with exact 16 KU/t from a temporary fixed-power harness; real KU and legacy parallel four wait for T05x |
-| Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |
-| Basic GUI/menu | `NOT_STARTED` | M3 | server authoritative |
+| Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
+| Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
 | Water/steam | `NOT_STARTED` | M3 | first powered progression |
 | GT6 energy families | `NOT_STARTED` | M4+ | one at a time |
 | Fluids | `NOT_STARTED` | M4 | subset first |

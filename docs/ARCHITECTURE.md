@@ -269,6 +269,16 @@ output only after a capacity preflight. Until the first real kinetic network is
 implemented in T05x, the shell deliberately supplies a fixed 16 KU/t test harness;
 this proves all three starter recipes but is not player-facing energy parity.
 
+T044 makes that slice survive normal gameplay lifecycle. `CrusherBlockEntity`
+writes one namespaced, schema-versioned compound containing its two-slot
+inventory and the complete semantic processing snapshot. An active snapshot is
+restored directly, so input is never selected or consumed again after load.
+Unknown schemas and incomplete state fail closed. The registered `CrusherMenu`
+shares the live server inventory with every viewer and synchronizes only three
+small values—progress, duration and phase—through vanilla container data slots.
+The client-only `CrusherScreen` renders those slots and values with a built-in
+Minecraft texture; it has no gameplay transition or inventory mutation path.
+
 Separate:
 - processing rules;
 - stored state;

@@ -11,7 +11,8 @@ No legacy or third-party assets are included. T024 generates project-original
 model, blockstate, loot, tag and language JSON. T041 adds the same generated
 resource types for the kinetic Crusher. Starter models temporarily
 reference Minecraft's built-in textures; no texture or logo files are copied
-into the project.
+into the project. T044's Crusher screen likewise references Minecraft's built-in
+furnace container texture at runtime and adds no copied image asset.
 
 ## Required record format
 
