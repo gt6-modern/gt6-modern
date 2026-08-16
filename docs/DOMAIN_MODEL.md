@@ -79,6 +79,14 @@ Candidates within one bucket are sorted by stable recipe ID. If multiple valid
 definitions overlap, the lowest ID wins independently of registration or data
 reload order; duplicate recipe IDs are rejected.
 
+## T034 starter Crusher set
+
+The first complete recipe set contains exactly Copper Ore, Iron Ore and Tin Ore
+inputs. Each consumes one ore at 16 KU/t. Copper and Tin yield two crushed ores
+in 128 ticks; Iron takes 384 ticks and yields two dusts because pinned GT6
+disables Iron's crushed forms and its handler falls back to dust. Exact
+provenance and calculations are recorded in `STARTER_RECIPES.md`.
+
 ## T014 exact quantity semantics
 
 `MaterialAmount` uses the pinned GT6 material unit `U = 648648000`. This value

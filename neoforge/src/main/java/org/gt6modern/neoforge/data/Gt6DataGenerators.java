@@ -58,5 +58,9 @@ public final class Gt6DataGenerators {
             event.includeServer(),
             new StarterSelfDropLootProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new StarterProcessingRecipeProvider(event.getGenerator().getPackOutput())
+        );
     }
 }

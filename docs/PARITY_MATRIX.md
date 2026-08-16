@@ -29,11 +29,11 @@ Statuses:
 | Material-form items | `TESTED` | M1 | T021: 26 core-approved starter Items registered from one generated table; client/common setup and dedicated-server registry audits reject invalid Bronze ore forms |
 | Starter ore blocks | `INTENTIONAL_DIFFERENCE` | M1→M5 | T022/D008: Iron/Copper/Tin Blocks + BlockItems load and self-drop safely; legacy host-rock/raw-ore/fortune semantics wait for their domain model |
 | Tags | `TESTED` | M1 | T023/D009: 26 generated common Item tags, exact core identity adapter, ambiguity rejection and runtime data-reload audit |
-| Datagen | `TESTED` | M1 | T024: deterministic generated language/coverage, item and block models, blockstates, self-drop loot and common tags for the starter catalog; recipes intentionally wait for T030 |
-| Recipe model | `CORE_MODEL` | M2 | T030/D012: immutable item-only Crusher recipe values with stable IDs, tick duration and KU/t constraint; malformed values are pure-core tested |
-| Recipe matching | `CORE_MODEL` | M2 | T031/D013: map/material/form index, amount and KU/t checks, tag-equivalent semantic identity and deterministic ambiguous selection are pure-core tested |
-| Minecraft recipe adapter | `PLATFORM_PORT` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
-| Recipe serialization/reload | `PLATFORM_PORT` | M2 | T033/D015: Codec-validated server data resources reload into an atomically published sorted list/index; round-trip and failed-reload preservation tested |
+| Datagen | `TESTED` | M1→M2 | T024/T034: deterministic generated language/coverage, models, blockstates, loot, tags and three provenance-audited processing recipes |
+| Recipe model | `TESTED` | M2 | T030/T034/D012/D016: immutable item-only Crusher values plus the exact three-recipe starter set are pure-core tested |
+| Recipe matching | `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
+| Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
+| Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
 | Basic machine state machine | `NOT_STARTED` | M3 | pure core |
 | First processing BlockEntity | `NOT_STARTED` | M3 | dedicated-server safe |
 | Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |

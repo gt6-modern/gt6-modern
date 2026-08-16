@@ -1,0 +1,39 @@
+# Starter processing recipes
+
+Phase 3 selects the GT6 `Crusher` as the first processor and encodes only the
+three standard ore inputs already present in the modern starter catalog.
+
+| Modern recipe ID | Input | Guaranteed output | Duration | Power |
+|---|---:|---:|---:|---:|
+| `gt6modern:crusher/copper_ore` | 1 Copper Ore | 2 Crushed Copper Ore | 128 ticks | 16 KU/t |
+| `gt6modern:crusher/iron_ore` | 1 Iron Ore | 2 Iron Dust | 384 ticks | 16 KU/t |
+| `gt6modern:crusher/tin_ore` | 1 Tin Ore | 2 Crushed Tin Ore | 128 ticks | 16 KU/t |
+
+## Legacy provenance and calculation
+
+All rows derive from the pinned GT6 reference commit documented in
+`LEGACY_REFERENCE.md`:
+
+- `gregapi/data/RM.java`: `RM.Crusher` is an item-only map with one minimum
+  item input and no fluid inputs.
+- `gregtech/loaders/c/Loader_Recipes_Handlers.java`: installs
+  `RecipeMapHandlerCrushing` into `RM.Crusher`.
+- `gregapi/recipes/handlers/RecipeMapHandlerCrushing.java`, lines 50–85:
+  standard ore uses one input, output multiplier 2 (two guaranteed identical
+  output entries), `mEUt = 16`, and duration
+  `128 * primaryOutputStackSize * max(1, toolQuality + 1)`.
+- `gregapi/oredict/OreDictMaterial.java`: default crushing target is the same
+  material at `U`; ore and processing multipliers default to 1; tool quality
+  defaults to 0.
+- `gregapi/data/MT.java`: Iron sets tool quality 2, Copper sets 0, and Tin keeps
+  the default 0. Therefore durations are 384, 128, and 128 ticks respectively.
+- `gregtech/GT6_Main.java`, lines 145–150: Iron's crushed forms are explicitly
+  disabled. The crushing handler therefore follows its next fallback and emits
+  Iron Dust. Copper and Tin retain the normal Crushed Ore output.
+- `gregtech/loaders/b/Loader_MultiTileEntities.java`, Crusher registrations:
+  the selected basic machines consume kinetic energy (`TD.Energy.KU`).
+
+The two identical 100%-chance legacy output slots are consolidated into one
+stack of count 2. This changes representation, not observable yield. Host-rock
+byproducts and raw-ore/fortune behavior remain outside this starter `ore` form,
+as already recorded by D008.

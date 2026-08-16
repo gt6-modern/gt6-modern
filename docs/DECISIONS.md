@@ -114,7 +114,7 @@ Do not record routine implementation details.
 - **Date:** 2026-08-17
 - **Task:** T024
 - **Context:** Hand-authored language, model, blockstate, loot and tag files repeat the same 26 material/form identities and can drift apart.
-- **Decision:** NeoForge datagen derives all repetitive starter JSON from the sorted registration plan. Generated output is committed and included as a normal resource source directory. No starter recipes are invented before the Phase 3 recipe model exists.
+- **Decision:** NeoForge datagen derives all repetitive starter JSON from sorted core catalogs. Generated output is committed and included as a normal resource source directory. T034 adds processing recipe JSON only after the Phase 3 model and legacy semantics are verified.
 - **Legacy behavior:** GT6 generated broad content through mutable prefix/material machinery and custom rendering; the modern baseline keeps only the approved starter identities and uses standard resource files.
 - **Consequences:** Catalog changes produce reviewable resource diffs. Temporary models reference built-in Minecraft textures until original or provenance-reviewed art is approved; no GT6 art is bundled.
 - **Tests or evidence:** Two consecutive `runData` executions must produce identical hashes; `GeneratedStarterResourcesTest` checks model/blockstate/loot/coverage completeness and a headless client resource load checks the packaged assets.
@@ -173,3 +173,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Recipe maps remain data collections rebuilt as a coherent set, and malformed definitions cannot become partially active machine behavior.
 - **Consequences:** `/reload` and data packs can replace starter definitions without restarting; failures name the resource and codec problem; serialization types remain in `neoforge`, outside core.
 - **Tests or evidence:** `ProcessingRecipeSerializationTest` covers valid load, useful invalid failure, codec round-trip, deterministic repeated reload and preservation of the previous state after a failed reload.
+
+### D016 — Starter Crusher recipes preserve Iron's dust fallback
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T034
+- **Context:** GT6's standard crushing handler normally prefers crushed ore, but `GT6_Main` explicitly disables crushed forms for Iron and the handler falls back to dust. The starter material set already contains Iron, Copper and Tin ore inputs.
+- **Decision:** Encode exactly three Crusher recipes: Copper Ore and Tin Ore each produce two matching crushed ores in 128 ticks; Iron Ore produces two Iron Dust in 384 ticks; all require 16 KU/t. Consolidate the handler's two identical guaranteed output slots into one count-2 stack.
+- **Legacy behavior:** Output fallback order, 2x guaranteed yield, Iron tool-quality duration multiplier, default Copper/Tin duration and kinetic process power are preserved.
+- **Consequences:** The first machine has a small real recipe set with no invented Bronze ore or chance/byproduct fields. The previously registered `iron_crushed` scaffold remains unproduced and must be reclassified or removed before bulk content parity.
+- **Tests or evidence:** `StarterProcessingRecipesTest` verifies every ratio, output form, duration, power requirement and indexed lookup; generated-resource tests decode every emitted JSON back to the same core values.

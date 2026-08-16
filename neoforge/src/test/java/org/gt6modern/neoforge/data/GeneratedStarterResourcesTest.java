@@ -13,6 +13,9 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.recipe.StarterProcessingRecipes;
+import org.gt6modern.neoforge.recipe.ProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 
 class GeneratedStarterResourcesTest {
@@ -60,6 +63,21 @@ class GeneratedStarterResourcesTest {
         assertEquals(29, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void everyStarterProcessingRecipeHasEquivalentGeneratedData() throws IOException {
+        for (ProcessingRecipe expected : StarterProcessingRecipes.all()) {
+            String resourcePath = "/data/" + expected.id().value().namespace()
+                + "/gt6modern/processing_recipes/" + expected.id().value().path() + ".json";
+            assertEquals(
+                expected,
+                ProcessingRecipeJson.decode(
+                    net.minecraft.resources.ResourceLocation.parse(expected.id().toString()),
+                    loadJson(resourcePath)
+                )
+            );
+        }
     }
 
     private static JsonObject loadJson(String path) throws IOException {
