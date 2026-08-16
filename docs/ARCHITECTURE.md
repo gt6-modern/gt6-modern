@@ -432,3 +432,24 @@ See `docs/LOCALIZATION.md`.
 External integrations begin only after the relevant GT6 subsystem is stable.
 
 Compatibility failures must not prevent the base mod from loading when the external mod is absent.
+
+## 17. Automated acceptance boundary
+
+The reusable acceptance entrypoint is `qa/run-acceptance.sh`. It owns isolated
+NeoForge client and server game directories under `neoforge/build/acceptance`;
+it never reuses the normal development world.
+
+Acceptance is layered:
+
+1. pure-core and NeoForge JUnit tests prove deterministic logic and adapters;
+2. datagen must leave committed generated resources unchanged;
+3. RCON drives a real dedicated-server world and asserts BlockEntity state;
+4. the same world is saved, the server process stops, and a fresh process must
+   restore and complete the in-flight operation without loss or duplication;
+5. Xvfb launches the real client long enough to load the mod resource pack and
+   build texture atlases, while known container audio/narrator limitations are
+   kept separate from mod-loading failures.
+
+New world-dependent behavior should add a scenario under `qa/scenarios`.
+Human testing is reserved for visual quality, subjective input feel and a small
+number of milestone multiplayer checks, not repeated after every task.

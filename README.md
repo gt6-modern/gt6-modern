@@ -21,6 +21,17 @@ Use Java 21 and the checked-in Gradle wrapper:
 ./gradlew build
 ```
 
+On the Linux Docker build host, run the complete isolated acceptance environment with:
+
+```bash
+bash qa/run-acceptance.sh
+```
+
+This adds datagen consistency, a script-driven real dedicated-server world,
+save/stop/restart assertions and an Xvfb headless-client resource smoke test.
+See `qa/README.zh_CN.md` for the Chinese operating guide and the boundary
+between automated and milestone-only manual testing.
+
 Pinned versions are recorded in `docs/BUILD_VERSIONS.md`.
 The GitHub Actions baseline and its local-equivalent commands are documented
 in `docs/CI.md`.

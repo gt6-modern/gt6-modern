@@ -170,6 +170,10 @@ java {
 neoForge {
     version = project.neo_version
 
+    File acceptanceRootDirectory = providers.gradleProperty('gt6AcceptanceRoot')
+        .map { project.file(it) }
+        .getOrElse(layout.buildDirectory.dir('acceptance/runtime').get().asFile)
+
     runs {
         client {
             client()
@@ -177,6 +181,19 @@ neoForge {
 
         server {
             server()
+            programArgument '--nogui'
+        }
+
+        acceptanceClient {
+            client()
+            disableIdeRun()
+            gameDirectory.set(new File(acceptanceRootDirectory, 'client'))
+        }
+
+        acceptanceServer {
+            server()
+            disableIdeRun()
+            gameDirectory.set(new File(acceptanceRootDirectory, 'server'))
             programArgument '--nogui'
         }
 
