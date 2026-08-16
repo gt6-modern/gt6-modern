@@ -74,3 +74,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Exact ratios such as dust `U`, small dust `U/4`, tiny dust/nugget `U/9`, and crushed `9*U/8` are preserved.
 - **Consequences:** Recipe wildcard semantics, if needed later, must use a separate explicit matcher type instead of overloading negative concrete quantities.
 - **Tests or evidence:** `MaterialQuantityTest` covers arithmetic, invalid inputs, overflow, identity mismatch and exact starter form conversions.
+
+### D007 — Stable material-first platform registry names
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T020
+- **Context:** GT6 1.7.10 assembled global OreDictionary names by concatenating mutable prefix and material names; modern Minecraft requires unique namespaced registry IDs.
+- **Decision:** A local material/form pair maps to `gt6modern:<material_path>_<form_path>`. The adapter accepts only flat IDs in the GT6 Modern namespace, emits a sorted immutable plan and fails on collisions. All NeoForge registries attach through one `DeferredRegister` entry point.
+- **Legacy behavior:** Material and form identity still jointly determine an entry; mutable OreDictionary aliases and registration order no longer determine its registry name.
+- **Consequences:** Registry IDs and standard item translation keys remain stable across Java declaration-order changes. Foreign-domain content needs an explicit future interoperability design instead of being silently claimed by the GT6 Modern namespace.
+- **Tests or evidence:** `StarterRegistrationPlanTest` proves expected IDs, deterministic ordering, invalid-combination omission, canonical-name enforcement and duplicate-free output.

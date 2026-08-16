@@ -25,6 +25,7 @@ Statuses:
 | Material properties / starter catalog | `TESTED` | M1 | T011–T012: immutable model plus verified Iron, Copper, Tin and 3:1 Bronze catalog; exact starter properties unit-tested |
 | Ore/material forms | `TESTED` | M1 | T013: seven pure-core starter forms with explicit material capability filtering and deterministic registration |
 | Material/form quantities | `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
+| Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
 | Material-form items | `NOT_STARTED` | M1 | generated/registered |
 | Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |
 | Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |

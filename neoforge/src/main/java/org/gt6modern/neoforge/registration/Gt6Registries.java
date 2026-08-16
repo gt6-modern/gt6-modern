@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.registration;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import org.gt6modern.core.Gt6ModernCore;
+
+/** The single attachment point for all GT6 Modern deferred registries. */
+public final class Gt6Registries {
+    public static final DeferredRegister.Items ITEMS =
+        DeferredRegister.createItems(Gt6ModernCore.MOD_ID);
+    public static final DeferredRegister.Blocks BLOCKS =
+        DeferredRegister.createBlocks(Gt6ModernCore.MOD_ID);
+
+    private Gt6Registries() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        ITEMS.register(modEventBus);
+        BLOCKS.register(modEventBus);
+    }
+}

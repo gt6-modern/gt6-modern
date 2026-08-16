@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.registration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.HashSet;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.form.MaterialForm;
+import org.gt6modern.core.form.MaterialFormId;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.Material;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.StarterMaterials;
+import org.junit.jupiter.api.Test;
+
+class StarterRegistrationPlanTest {
+    @Test
+    void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
+        List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
+
+        assertEquals(26, entries.size());
+        assertEquals(26, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(
+            entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
+            entries.stream().map(entry -> entry.itemId().toString()).toList()
+        );
+        assertTrue(hasId(entries, "gt6modern:iron_dust"));
+        assertTrue(hasId(entries, "gt6modern:bronze_ingot"));
+        assertFalse(hasId(entries, "gt6modern:bronze_ore"));
+        assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
+        assertThrows(UnsupportedOperationException.class, entries::clear);
+    }
+
+    @Test
+    void namingAdapterRejectsForeignOrHierarchicalDomainIds() {
+        Material foreignMaterial = new Material(
+            new MaterialId("other", "iron"),
+            StarterMaterials.IRON.kind(),
+            StarterMaterials.IRON.elementStats(),
+            StarterMaterials.IRON.thermalProperties(),
+            StarterMaterials.IRON.solidColor(),
+            StarterMaterials.IRON.tags(),
+            StarterMaterials.IRON.components()
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> RegistryNames.materialFormItem(
+                new MaterialFormVariant(foreignMaterial, StarterMaterialForms.DUST)
+            )
+        );
+
+        MaterialForm hierarchicalForm = new MaterialForm(
+            new MaterialFormId("gt6modern", "dust/fine"),
+            StarterMaterialForms.DUST.requiredMaterialTags(),
+            StarterMaterialForms.DUST.materialPerItem()
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> RegistryNames.materialFormItem(
+                new MaterialFormVariant(StarterMaterials.IRON, hierarchicalForm)
+            )
+        );
+    }
+
+    @Test
+    void registrationRecordCannotCarryAnAdHocRegistryId() {
+        MaterialFormVariant variant = new MaterialFormVariant(
+            StarterMaterials.IRON,
+            StarterMaterialForms.DUST
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new MaterialFormRegistration(
+                variant,
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "dust_iron")
+            )
+        );
+    }
+
+    private static boolean hasId(List<MaterialFormRegistration> entries, String id) {
+        return entries.stream().anyMatch(entry -> entry.itemId().toString().equals(id));
+    }
+}

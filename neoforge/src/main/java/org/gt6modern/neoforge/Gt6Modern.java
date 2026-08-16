@@ -5,13 +5,12 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.registration.Gt6Registries;
 
-/**
- * Minimal NeoForge entry point. Gameplay registration begins in later tasks.
- */
+/** NeoForge entry point for GT6 Modern platform integration. */
 @Mod(Gt6ModernCore.MOD_ID)
 public final class Gt6Modern {
     public Gt6Modern(IEventBus modEventBus, ModContainer modContainer) {
-        // T000 intentionally registers no gameplay content.
+        Gt6Registries.register(modEventBus);
     }
 }

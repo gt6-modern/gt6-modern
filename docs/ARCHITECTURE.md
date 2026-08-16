@@ -167,6 +167,14 @@ the stable identifier rather than registration order. Legacy numeric material
 IDs and tag creation indexes are migration evidence only and are never modern
 persistent identity.
 
+T020 adds the NeoForge registry boundary. All platform registries attach from
+one `Gt6Registries` entry point and use `DeferredRegister`. A starter
+material/form pair maps to `gt6modern:<material_path>_<form_path>`; for example,
+the domain pair `gt6modern:iron` + `gt6modern:dust` becomes the Minecraft item
+ID `gt6modern:iron_dust`. Only local, flat material/form paths may use this
+adapter, and the deterministic registration plan rejects any ID collision.
+Changing declaration order therefore cannot rename content or change the plan.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,
