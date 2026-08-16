@@ -96,3 +96,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 prefix ore blocks preserve their material on pick-block and normally translate harvesting into raw-ore output; the starter keeps the identity/pick invariant but temporarily self-drops.
 - **Consequences:** The starter slice is collectible and loss-free. Restoring raw-ore and fortune behavior later requires explicit core forms and tests rather than an opaque platform-only drop rule.
 - **Tests or evidence:** `Gt6BlocksTest` verifies the exact three-block set and every self-drop table; client and dedicated-server common-setup audits verify Block/BlockItem registry pairing.
+
+### D009 — Common tags adapt items to exact core recipe identities
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T023
+- **Context:** Legacy OreDictionary names provided cross-mod item equivalence but mixed string parsing, mutable registration lists and preferred-stack selection with recipe identity.
+- **Decision:** Each approved starter pair owns a generated `c:<plural_form_family>/<material>` Item tag. Matching reads current `ItemStack` tag membership and returns the exact immutable core `MaterialFormVariant`; zero matches mean unrelated, while multiple matches are rejected as ambiguous.
+- **Legacy behavior:** Equivalent items may satisfy the same material/form recipe requirement, and material plus form remain the semantic identity.
+- **Consequences:** Other loaders/mods can interoperate through common tags. Data reload changes membership without mutating or renaming core identity, and recipe outcomes do not depend on registration order.
+- **Tests or evidence:** `MaterialFormTagResolverTest` covers all 26 unique tags, expected names, unrelated membership, reload reevaluation and ambiguity rejection; runtime `TagsUpdatedEvent` audits every registered starter Item after initial load and reload.

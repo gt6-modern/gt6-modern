@@ -5,3 +5,4 @@ out/
 **/build/
 **/run/
 **/run-*/
+**/src/generated/resources/.cache/

@@ -28,7 +28,7 @@ Statuses:
 | Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
 | Material-form items | `TESTED` | M1 | T021: 26 core-approved starter Items registered from one generated table; client/common setup and dedicated-server registry audits reject invalid Bronze ore forms |
 | Starter ore blocks | `INTENTIONAL_DIFFERENCE` | M1→M5 | T022/D008: Iron/Copper/Tin Blocks + BlockItems load and self-drop safely; legacy host-rock/raw-ore/fortune semantics wait for their domain model |
-| Tags | `NOT_STARTED` | M1 | replaces OreDictionary semantics |
+| Tags | `TESTED` | M1 | T023/D009: 26 generated common Item tags, exact core identity adapter, ambiguity rejection and runtime data-reload audit |
 | Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |
 | Recipe model | `NOT_STARTED` | M2 | pure core |
 | Recipe matching | `NOT_STARTED` | M2 | deterministic |

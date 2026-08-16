@@ -188,6 +188,13 @@ BlockItem and honor explosion survival; default pick-block behavior therefore
 returns the same registered entry. Bronze remains unable to acquire an ore
 Block because the core catalog rejects that variant.
 
+T023 replaces the starter OreDictionary matching boundary with common tags.
+Every approved variant has one `c:<form_family>/<material>` Item tag, such as
+`c:dusts/iron` or `c:ingots/bronze`. Minecraft tag membership is resolved on
+demand to the immutable core `MaterialFormVariant`; membership is never cached
+across data reloads, no match remains unrelated, and ambiguous membership is an
+explicit error rather than an order-dependent recipe match.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,

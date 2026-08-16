@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.tag;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.HashSet;
+import java.util.Set;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.junit.jupiter.api.Test;
+
+class MaterialFormTagResolverTest {
+    @Test
+    void catalogUsesStableCommonTagsWithoutCollisions() {
+        assertEquals(26, StarterMaterialFormTags.entries().size());
+        assertEquals(
+            26,
+            new HashSet<>(StarterMaterialFormTags.entries().stream()
+                .map(MaterialFormItemTag::tag)
+                .toList()).size()
+        );
+        assertTrue(hasTag("c:ores/iron"));
+        assertTrue(hasTag("c:dusts/bronze"));
+        assertTrue(hasTag("c:small_dusts/copper"));
+        assertTrue(hasTag("c:nuggets/tin"));
+    }
+
+    @Test
+    void currentMembershipResolvesToCoreIdentityAndUnrelatedItemsDoNotMatch() {
+        MaterialFormItemTag ironDust = requireTag("c:dusts/iron");
+
+        assertEquals(
+            ironDust.registration().variant(),
+            MaterialFormTagResolver.resolve(tag -> tag.equals(ironDust.tag())).orElseThrow()
+        );
+        assertTrue(MaterialFormTagResolver.resolve(tag -> false).isEmpty());
+    }
+
+    @Test
+    void membershipIsReevaluatedAfterReloadAndAmbiguityFailsClosed() {
+        MaterialFormItemTag ironDust = requireTag("c:dusts/iron");
+        MaterialFormItemTag copperDust = requireTag("c:dusts/copper");
+        Set<TagKey<Item>> currentTags = new HashSet<>();
+        currentTags.add(ironDust.tag());
+
+        MaterialFormVariant before = MaterialFormTagResolver.resolve(currentTags::contains)
+            .orElseThrow();
+        currentTags.clear();
+        currentTags.add(copperDust.tag());
+        MaterialFormVariant after = MaterialFormTagResolver.resolve(currentTags::contains)
+            .orElseThrow();
+
+        assertEquals(ironDust.registration().variant(), before);
+        assertEquals(copperDust.registration().variant(), after);
+        currentTags.add(ironDust.tag());
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MaterialFormTagResolver.resolve(currentTags::contains)
+        );
+    }
+
+    private static boolean hasTag(String id) {
+        return StarterMaterialFormTags.entries().stream()
+            .anyMatch(entry -> entry.tag().location().toString().equals(id));
+    }
+
+    private static MaterialFormItemTag requireTag(String id) {
+        return StarterMaterialFormTags.entries().stream()
+            .filter(entry -> entry.tag().location().toString().equals(id))
+            .findFirst()
+            .orElseThrow();
+    }
+}

@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.TagsProvider;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.tag.MaterialFormItemTag;
+import org.gt6modern.neoforge.tag.StarterMaterialFormTags;
+
+/** Generates common Item tags for each approved starter material/form identity. */
+public final class StarterItemTagsProvider extends TagsProvider<Item> {
+    public StarterItemTagsProvider(
+        PackOutput output,
+        CompletableFuture<HolderLookup.Provider> lookupProvider,
+        ExistingFileHelper existingFileHelper
+    ) {
+        super(output, Registries.ITEM, lookupProvider, Gt6ModernCore.MOD_ID, existingFileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider lookupProvider) {
+        for (MaterialFormItemTag entry : StarterMaterialFormTags.entries()) {
+            tag(entry.tag()).add(
+                ResourceKey.create(Registries.ITEM, entry.registration().itemId())
+            );
+        }
+    }
+}
