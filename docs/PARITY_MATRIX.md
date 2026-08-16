@@ -33,7 +33,7 @@ Statuses:
 | Recipe model | `CORE_MODEL` | M2 | T030/D012: immutable item-only Crusher recipe values with stable IDs, tick duration and KU/t constraint; malformed values are pure-core tested |
 | Recipe matching | `CORE_MODEL` | M2 | T031/D013: map/material/form index, amount and KU/t checks, tag-equivalent semantic identity and deterministic ambiguous selection are pure-core tested |
 | Minecraft recipe adapter | `PLATFORM_PORT` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
-| Recipe serialization/reload | `NOT_STARTED` | M2 | modern data-driven layer |
+| Recipe serialization/reload | `PLATFORM_PORT` | M2 | T033/D015: Codec-validated server data resources reload into an atomically published sorted list/index; round-trip and failed-reload preservation tested |
 | Basic machine state machine | `NOT_STARTED` | M3 | pure core |
 | First processing BlockEntity | `NOT_STARTED` | M3 | dedicated-server safe |
 | Save/reload mid-process | `NOT_STARTED` | M3 | no loss/dupe |

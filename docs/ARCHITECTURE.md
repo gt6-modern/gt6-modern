@@ -201,6 +201,13 @@ passes only a counted `MaterialFormStack` into core. Core outputs map back
 through the canonical starter registry ID; absent entries and counts above the
 target Item's stack limit fail closed. No Minecraft type crosses into core.
 
+T033 stores processing definitions under
+`data/<namespace>/gt6modern/processing_recipes/*.json`. A NeoForge-side Mojang
+`Codec` parses plain DTOs and resolves them against the starter domain
+registries before constructing core recipes. A server data reload builds the
+entire sorted list and index before atomically publishing either; one invalid
+definition rejects that reload without replacing the last valid state.
+
 T011 adds an immutable starter `Material` model with element/alloy category,
 integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
 metadata and stable semantic tags. It intentionally omits legacy integration,

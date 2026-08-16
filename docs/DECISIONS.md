@@ -162,3 +162,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** OreDictionary-equivalent items remain interchangeable for recipe input while recipe outputs use the project's canonical registered form Item.
 - **Consequences:** Resource reload can change input equivalence without stale caches; core remains free of Minecraft types; malformed or unsupported outputs cannot silently become empty or truncated stacks.
 - **Tests or evidence:** `ItemStackRecipeAdapterTest` covers starter input/output, unrelated and empty inputs, unsupported output identity and stack-limit rejection.
+
+### D015 — Processing recipes use a transactional custom data reload
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T033
+- **Context:** The selected machine recipes are not crafting recipes, but pack authors need a standard server-data override/reload path with modern validation.
+- **Decision:** Load `data/<namespace>/gt6modern/processing_recipes/*.json` through a 1.21.1 Mojang `Codec` registered with `AddReloadListenerEvent`. Decode resource IDs plus plain DTOs into core values, build the complete sorted index off to the side, and atomically publish it only after every definition succeeds.
+- **Legacy behavior:** Recipe maps remain data collections rebuilt as a coherent set, and malformed definitions cannot become partially active machine behavior.
+- **Consequences:** `/reload` and data packs can replace starter definitions without restarting; failures name the resource and codec problem; serialization types remain in `neoforge`, outside core.
+- **Tests or evidence:** `ProcessingRecipeSerializationTest` covers valid load, useful invalid failure, codec round-trip, deterministic repeated reload and preservation of the previous state after a failed reload.
