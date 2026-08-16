@@ -53,6 +53,16 @@ Putting all legacy Java into a 1.21.1 source set produces a compiler-error queue
 
 The legacy source therefore stays outside all modern source sets.
 
+### Enforced core boundary
+
+The `:core:verifyCoreArchitecture` Gradle task scans production Java imports
+and fails on `net.minecraft.*` or `net.neoforged.*`. It is a dependency of
+`:core:check`, so the normal root `build` and CI build enforce the boundary.
+The task reports every violating file and line before failing.
+
+This guard supplements, but does not replace, review of other platform or
+client libraries that must also remain outside `core`.
+
 ## 4. Core design
 
 `core` should expose stable domain types, not Minecraft objects.

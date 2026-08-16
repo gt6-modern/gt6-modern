@@ -15,7 +15,7 @@ Statuses:
 | Continuous integration | `PLATFORM_PORT` | M0 | T003: GitHub Actions workflow committed; equivalent Java 21 commands pass, first hosted run pending repository publication |
 | Legacy reference pinning | `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
 | License/provenance tracking | `TESTED` | M0 | T002: LGPL code texts, third-party notice and empty audited asset inventory established |
-| Core architecture guard | `TESTED` | M0 | T000: `core` is a separate pure-Java module with zero Minecraft/NeoForge imports |
+| Core architecture guard | `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
 | Localization architecture | `NOT_STARTED` | M0 | stable keys, client-side resolution, arbitrary locales |
 | English catalog (`en_us`) | `NOT_STARTED` | M0→ | canonical fallback/catalog |
 | Simplified Chinese (`zh_cn`) | `NOT_STARTED` | M1→ | first-class language; preserve established GT6 terminology |

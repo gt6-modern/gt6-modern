@@ -1,5 +1,53 @@
+import groovy.io.FileType
+import java.util.regex.Pattern
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.tasks.InputDirectory
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+
 plugins {
     id 'java-library'
+}
+
+abstract class VerifyCoreArchitectureTask extends DefaultTask {
+    private static final Pattern FORBIDDEN_IMPORT = Pattern.compile(
+        '^\\s*import\\s+(?:static\\s+)?net\\.(?:minecraft|neoforged)(?:\\.[^;\\s]+)*\\s*;.*$'
+    )
+
+    @InputDirectory
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract DirectoryProperty getSourceDirectory()
+
+    @TaskAction
+    void verifyArchitecture() {
+        File root = sourceDirectory.get().asFile
+        List<String> violations = []
+
+        root.eachFileRecurse(FileType.FILES) { File sourceFile ->
+            if (!sourceFile.name.endsWith('.java')) {
+                return
+            }
+
+            sourceFile.readLines('UTF-8').eachWithIndex { String line, int index ->
+                if (FORBIDDEN_IMPORT.matcher(line).matches()) {
+                    String relativePath = root.toPath().relativize(sourceFile.toPath())
+                        .toString()
+                        .replace('\\', '/')
+                    violations.add("${relativePath}:${index + 1}: ${line.trim()}")
+                }
+            }
+        }
+
+        if (!violations.isEmpty()) {
+            throw new GradleException(
+                'core production sources must not import Minecraft or NeoForge APIs:\n' +
+                    violations.sort().collect { " - ${it}" }.join('\n')
+            )
+        }
+    }
 }
 
 java {
@@ -15,6 +63,19 @@ dependencies {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+}
+
+def verifyCoreArchitecture = tasks.register(
+    'verifyCoreArchitecture',
+    VerifyCoreArchitectureTask
+) {
+    group = 'verification'
+    description = 'Fails when core production code imports Minecraft or NeoForge APIs.'
+    sourceDirectory.set(layout.projectDirectory.dir('src/main/java'))
+}
+
+tasks.named('check') {
+    dependsOn verifyCoreArchitecture
 }
 
 tasks.withType(JavaCompile).configureEach {
