@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import org.gt6modern.neoforge.registration.MaterialFormRegistration;
+import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+import org.junit.jupiter.api.Test;
+
+class GeneratedStarterResourcesTest {
+    @Test
+    void everyStarterRegistrationHasAnInventoryModel() throws IOException {
+        for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/item/" + registration.itemId().getPath() + ".json"
+            );
+            assertTrue(model.has("parent"));
+        }
+    }
+
+    @Test
+    void everyStarterOreHasBlockstateModelAndSelfDropLoot() throws IOException {
+        for (String block : new String[] {"copper_ore", "iron_ore", "tin_ore"}) {
+            JsonObject blockstate = loadJson(
+                "/assets/gt6modern/blockstates/" + block + ".json"
+            );
+            assertTrue(blockstate.has("variants"));
+
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/block/" + block + ".json"
+            );
+            assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
+
+            JsonObject loot = loadJson(
+                "/data/gt6modern/loot_table/blocks/" + block + ".json"
+            );
+            String drop = loot.getAsJsonArray("pools")
+                .get(0).getAsJsonObject()
+                .getAsJsonArray("entries")
+                .get(0).getAsJsonObject()
+                .get("name").getAsString();
+            assertEquals("gt6modern:" + block, drop);
+        }
+    }
+
+    @Test
+    void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
+        JsonObject coverage = loadJson(
+            "/assets/gt6modern/lang/coverage/zh_cn.json"
+        );
+        assertEquals(29, coverage.get("canonical_keys").getAsInt());
+        assertEquals(29, coverage.get("translated_keys").getAsInt());
+        assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
+        assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    private static JsonObject loadJson(String path) throws IOException {
+        try (InputStream stream = GeneratedStarterResourcesTest.class.getResourceAsStream(path)) {
+            assertNotNull(stream, "Missing generated resource: " + path);
+            return JsonParser.parseReader(
+                new InputStreamReader(stream, StandardCharsets.UTF_8)
+            ).getAsJsonObject();
+        }
+    }
+}

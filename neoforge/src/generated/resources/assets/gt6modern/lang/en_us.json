@@ -1,8 +1,8 @@
 {
-  "fml.menu.mods.info.description.gt6modern": "A modern, maintainable behavioral port of GregTech 6.",
   "block.gt6modern.copper_ore": "Copper Ore",
   "block.gt6modern.iron_ore": "Iron Ore",
   "block.gt6modern.tin_ore": "Tin Ore",
+  "fml.menu.mods.info.description.gt6modern": "A modern, maintainable behavioral port of GregTech 6.",
   "item.gt6modern.bronze_dust": "Bronze Dust",
   "item.gt6modern.bronze_ingot": "Bronze Ingot",
   "item.gt6modern.bronze_nugget": "Bronze Nugget",

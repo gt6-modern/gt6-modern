@@ -107,3 +107,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Equivalent items may satisfy the same material/form recipe requirement, and material plus form remain the semantic identity.
 - **Consequences:** Other loaders/mods can interoperate through common tags. Data reload changes membership without mutating or renaming core identity, and recipe outcomes do not depend on registration order.
 - **Tests or evidence:** `MaterialFormTagResolverTest` covers all 26 unique tags, expected names, unrelated membership, reload reevaluation and ambiguity rejection; runtime `TagsUpdatedEvent` audits every registered starter Item after initial load and reload.
+
+### D010 — Committed deterministic resources from one starter catalog
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T024
+- **Context:** Hand-authored language, model, blockstate, loot and tag files repeat the same 26 material/form identities and can drift apart.
+- **Decision:** NeoForge datagen derives all repetitive starter JSON from the sorted registration plan. Generated output is committed and included as a normal resource source directory. No starter recipes are invented before the Phase 3 recipe model exists.
+- **Legacy behavior:** GT6 generated broad content through mutable prefix/material machinery and custom rendering; the modern baseline keeps only the approved starter identities and uses standard resource files.
+- **Consequences:** Catalog changes produce reviewable resource diffs. Temporary models reference built-in Minecraft textures until original or provenance-reviewed art is approved; no GT6 art is bundled.
+- **Tests or evidence:** Two consecutive `runData` executions must produce identical hashes; `GeneratedStarterResourcesTest` checks model/blockstate/loot/coverage completeness and a headless client resource load checks the packaged assets.

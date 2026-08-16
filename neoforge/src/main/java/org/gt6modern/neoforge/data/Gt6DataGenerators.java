@@ -15,12 +15,48 @@ public final class Gt6DataGenerators {
 
     private static void gatherData(GatherDataEvent event) {
         event.getGenerator().addProvider(
+            event.includeClient(),
+            new StarterLanguageProvider(
+                event.getGenerator().getPackOutput(),
+                StarterTranslations.EN_US
+            )
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new StarterLanguageProvider(
+                event.getGenerator().getPackOutput(),
+                StarterTranslations.ZH_CN
+            )
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new LocalizationCoverageProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new StarterBlockStateProvider(
+                event.getGenerator().getPackOutput(),
+                event.getExistingFileHelper()
+            )
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new StarterItemModelProvider(
+                event.getGenerator().getPackOutput(),
+                event.getExistingFileHelper()
+            )
+        );
+        event.getGenerator().addProvider(
             event.includeServer(),
             new StarterItemTagsProvider(
                 event.getGenerator().getPackOutput(),
                 event.getLookupProvider(),
                 event.getExistingFileHelper()
             )
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new StarterSelfDropLootProvider(event.getGenerator().getPackOutput())
         );
     }
 }

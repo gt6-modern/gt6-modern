@@ -1,8 +1,8 @@
 {
-  "fml.menu.mods.info.description.gt6modern": "面向现代 Minecraft、可维护的 GregTech 6 行为移植。",
   "block.gt6modern.copper_ore": "铜矿石",
   "block.gt6modern.iron_ore": "铁矿石",
   "block.gt6modern.tin_ore": "锡矿石",
+  "fml.menu.mods.info.description.gt6modern": "面向现代 Minecraft、可维护的 GregTech 6 行为移植。",
   "item.gt6modern.bronze_dust": "青铜粉",
   "item.gt6modern.bronze_ingot": "青铜锭",
   "item.gt6modern.bronze_nugget": "青铜粒",

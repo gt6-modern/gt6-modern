@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import java.util.Collections;
+import java.util.Map;
+import java.util.TreeMap;
+import org.gt6modern.neoforge.registration.MaterialFormRegistration;
+import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+
+/** Deterministic starter translation catalogs derived from domain registrations. */
+public final class StarterTranslations {
+    public static final String EN_US = "en_us";
+    public static final String ZH_CN = "zh_cn";
+
+    private StarterTranslations() {
+    }
+
+    public static Map<String, String> catalog(String locale) {
+        Map<String, String> translations = new TreeMap<>();
+        addBootstrapTranslations(translations, locale);
+        for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
+            translations.put(
+                translationKey(registration),
+                displayName(registration, locale)
+            );
+        }
+        return Collections.unmodifiableMap(translations);
+    }
+
+    public static String translationKey(MaterialFormRegistration registration) {
+        String form = registration.variant().form().id().value().path();
+        String domain = form.equals("ore") ? "block" : "item";
+        return domain + ".gt6modern." + registration.itemId().getPath();
+    }
+
+    private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
+        switch (locale) {
+            case EN_US -> {
+                translations.put(
+                    "fml.menu.mods.info.description.gt6modern",
+                    "A modern, maintainable behavioral port of GregTech 6."
+                );
+                translations.put(
+                    "message.gt6modern.bootstrap.parameterized",
+                    "%1$s processed %2$s."
+                );
+                translations.put(
+                    "message.gt6modern.bootstrap.ready",
+                    "GT6 Modern language resources are active."
+                );
+            }
+            case ZH_CN -> {
+                translations.put(
+                    "fml.menu.mods.info.description.gt6modern",
+                    "面向现代 Minecraft、可维护的 GregTech 6 行为移植。"
+                );
+                translations.put(
+                    "message.gt6modern.bootstrap.parameterized",
+                    "%1$s 已处理 %2$s。"
+                );
+                translations.put(
+                    "message.gt6modern.bootstrap.ready",
+                    "GT6 Modern 语言资源已启用。"
+                );
+            }
+            default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
+        }
+    }
+
+    private static String displayName(MaterialFormRegistration registration, String locale) {
+        String material = registration.variant().material().id().value().path();
+        String form = registration.variant().form().id().value().path();
+        return switch (locale) {
+            case EN_US -> englishFormName(englishMaterialName(material), form);
+            case ZH_CN -> simplifiedChineseFormName(simplifiedChineseMaterialName(material), form);
+            default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
+        };
+    }
+
+    private static String englishMaterialName(String material) {
+        return switch (material) {
+            case "bronze" -> "Bronze";
+            case "copper" -> "Copper";
+            case "iron" -> "Iron";
+            case "tin" -> "Tin";
+            default -> throw new IllegalArgumentException("Missing English material name: " + material);
+        };
+    }
+
+    private static String englishFormName(String material, String form) {
+        return switch (form) {
+            case "ore" -> material + " Ore";
+            case "crushed" -> "Crushed " + material + " Ore";
+            case "dust" -> material + " Dust";
+            case "small_dust" -> "Small Pile of " + material + " Dust";
+            case "tiny_dust" -> "Tiny Pile of " + material + " Dust";
+            case "ingot" -> material + " Ingot";
+            case "nugget" -> material + " Nugget";
+            default -> throw new IllegalArgumentException("Missing English form name: " + form);
+        };
+    }
+
+    private static String simplifiedChineseMaterialName(String material) {
+        return switch (material) {
+            case "bronze" -> "青铜";
+            case "copper" -> "铜";
+            case "iron" -> "铁";
+            case "tin" -> "锡";
+            default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
+        };
+    }
+
+    private static String simplifiedChineseFormName(String material, String form) {
+        return switch (form) {
+            case "ore" -> material + "矿石";
+            case "crushed" -> "粉碎" + material + "矿石";
+            case "dust" -> material + "粉";
+            case "small_dust" -> "小堆" + material + "粉";
+            case "tiny_dust" -> "微小堆" + material + "粉";
+            case "ingot" -> material + "锭";
+            case "nugget" -> material + "粒";
+            default -> throw new IllegalArgumentException(
+                "Missing Simplified Chinese form name: " + form
+            );
+        };
+    }
+}

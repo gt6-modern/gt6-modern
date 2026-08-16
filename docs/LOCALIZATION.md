@@ -34,6 +34,20 @@ NeoForge metadata key `fml.menu.mods.info.description.gt6modern`. Switching the
 normal client language changes that description without any server setting or
 gameplay-state change.
 
+## T024 generated catalogs
+
+The base `en_us` and `zh_cn` catalogs are generated from the deterministic
+starter registration plan. Bootstrap messages remain explicit catalog entries;
+the repetitive material/form names are derived from reviewed material and form
+terminology. Datagen also emits
+`assets/gt6modern/lang/coverage/zh_cn.json`, which records canonical and
+translated key counts plus sorted missing/extra key lists.
+
+Generated catalogs are committed under `neoforge/src/generated/resources` and
+are validated and packaged like normal resources. A second datagen run must not
+change their content. Translation-only resource packs can still override them
+through Minecraft's standard resource system.
+
 ## Modern resource format
 
 Use Minecraft's standard layout:

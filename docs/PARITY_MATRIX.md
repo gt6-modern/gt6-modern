@@ -29,7 +29,7 @@ Statuses:
 | Material-form items | `TESTED` | M1 | T021: 26 core-approved starter Items registered from one generated table; client/common setup and dedicated-server registry audits reject invalid Bronze ore forms |
 | Starter ore blocks | `INTENTIONAL_DIFFERENCE` | M1→M5 | T022/D008: Iron/Copper/Tin Blocks + BlockItems load and self-drop safely; legacy host-rock/raw-ore/fortune semantics wait for their domain model |
 | Tags | `TESTED` | M1 | T023/D009: 26 generated common Item tags, exact core identity adapter, ambiguity rejection and runtime data-reload audit |
-| Datagen | `NOT_STARTED` | M1 | models/lang/tags/etc. |
+| Datagen | `TESTED` | M1 | T024: deterministic generated language/coverage, item and block models, blockstates, self-drop loot and common tags for the starter catalog; recipes intentionally wait for T030 |
 | Recipe model | `NOT_STARTED` | M2 | pure core |
 | Recipe matching | `NOT_STARTED` | M2 | deterministic |
 | Recipe serialization/reload | `NOT_STARTED` | M2 | modern data-driven layer |

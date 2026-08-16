@@ -7,8 +7,10 @@ revision and license.
 
 ## Current inventory
 
-No legacy or third-party assets are included as of T002. The current
-`neoforge` module contains no image, sound, model, texture or logo assets.
+No legacy or third-party assets are included. T024 generates project-original
+model, blockstate, loot, tag and language JSON. Starter models temporarily
+reference Minecraft's built-in textures; no texture or logo files are copied
+into the project.
 
 ## Required record format
 

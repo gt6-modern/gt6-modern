@@ -237,7 +237,7 @@ def validateLocales = tasks.register('validateLocales', ValidateLocaleFilesTask)
     group = 'verification'
     description = 'Validates locale JSON, canonical keys and placeholders.'
     mainLanguageDirectory.set(
-        layout.projectDirectory.dir('src/main/resources/assets/gt6modern/lang')
+        layout.projectDirectory.dir('src/generated/resources/assets/gt6modern/lang')
     )
     additionalLanguageFiles.from(
         fileTree('src/test/resources/assets/gt6modern/lang') {
