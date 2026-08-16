@@ -167,6 +167,11 @@ the stable identifier rather than registration order. Legacy numeric material
 IDs and tag creation indexes are migration evidence only and are never modern
 persistent identity.
 
+T011 adds an immutable starter `Material` model with element/alloy category,
+integer composition parts, exact Kelvin phase boundaries, canonical solid RGBA
+metadata and stable semantic tags. It intentionally omits legacy integration,
+rendering and recipe fields until a later task demonstrates a domain need.
+
 A future material definition should be able to move from hard-coded bootstrap data to data-driven definitions without changing its identity.
 
 ## 7. Recipe policy
