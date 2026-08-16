@@ -46,3 +46,12 @@ Generated tags are deliberately narrow:
 
 Distilled water is not added to a broad common water tag: recipes that require
 ordinary water must not silently accept the purified product.
+
+## Tank and transfer boundary
+
+T061 stores steam and condensate in distinct pure-core tanks. Conversion drains
+the exact steam batch and fills every recoverable condensate unit in one
+rollback-capable transaction. The platform exposes one-way ports: rear steam
+input, front reserved for KU, and distilled-water output on the other four
+faces. Automatic output is capped at 24 mB per tick, the maximum condensate a
+full 4,800 mB steam tank can produce in one conversion tick.

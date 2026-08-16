@@ -223,7 +223,8 @@ T053 tests these cases:
 Known deliberate loss paths:
 
 - Bronze conversion loses 50 of each theoretical 100 units at 50% efficiency;
-- unaccepted 1 mB distilled-water condensate is discarded in the T051 subset;
+- T061 buffers distilled-water condensate and discards only output-capacity
+  overflow; destination execution shortfalls roll back to the output tank;
 - active legacy steam-engine output can be spent even if no adjacent receiver
   accepts it; T053 records whether the packet was delivered while preserving
   the declared loss.
@@ -242,7 +243,7 @@ The current implementation does not promise conversion of 1.7.10 NBT.
 - strict KU completion only on a push-to-pull transition;
 - legacy overcharge damage and explosions;
 - pressure/overfill/vent behavior of steam engines and boilers;
-- distilled-water registration and closed-loop recovery;
+- full closed-loop distilled-water use beyond the registered/buffered output;
 - RU axle topology and receiver-relative sign;
 - HU temperature, boiler calcification and material limits;
 - EU voltage/amperage and external compatibility.

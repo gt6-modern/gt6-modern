@@ -7,12 +7,18 @@ public record SteamEngineTickResult(
     long steamConsumedMb,
     long kineticProduced,
     long conversionLoss,
+    long condensateProducedMb,
+    long condensateStoredMb,
     long condensateDiscardedMb
 ) {
     public SteamEngineTickResult {
         if (conversions < 0 || steamConsumedMb < 0 || kineticProduced < 0
-            || conversionLoss < 0 || condensateDiscardedMb < 0) {
+            || conversionLoss < 0 || condensateProducedMb < 0
+            || condensateStoredMb < 0 || condensateDiscardedMb < 0) {
             throw new IllegalArgumentException("Steam conversion accounting cannot be negative");
+        }
+        if (condensateProducedMb != condensateStoredMb + condensateDiscardedMb) {
+            throw new IllegalArgumentException("Condensate storage/loss must equal production");
         }
     }
 
@@ -21,6 +27,6 @@ public record SteamEngineTickResult(
     }
 
     public static SteamEngineTickResult idle() {
-        return new SteamEngineTickResult(0, 0, 0, 0, 0);
+        return new SteamEngineTickResult(0, 0, 0, 0, 0, 0, 0);
     }
 }

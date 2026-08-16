@@ -305,3 +305,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** `FL.DistW`, `MT.DistWater` and `Loader_Fluids` define the distilled-water identity and properties. `MT.Cu`, `MT.Sn`, `MT.Bronze` and `Loader_Recipes_Alloys` establish the molten identities and immediate 3:1 Bronze demand.
 - **Intentional differences:** Registry IDs use modern snake case. NeoForge density/viscosity adapter values for non-placeable fluids are explicit platform tuning, not claimed legacy material constants. Bucket models use a built-in placeholder texture.
 - **Tests or evidence:** Core catalog tests pin exact IDs, size, order, aliases, phase, temperatures and tags. NeoForge build/datagen tests cover registrations, adapters, bucket resources and generated fluid tags; the dedicated-server registry path remains part of automated acceptance.
+
+### D028 — Condensate uses a persisted rollback-capable output tank
+
+- **Status:** Accepted
+- **Date:** 2026-08-17
+- **Task:** T061
+- **Context:** The legacy Steam Engine accepts steam only at its rear, creates one litre of distilled water per 200 litres of steam, tries the four faces around its front/rear axis and trashes any remainder. Modern capability transfer can simulate one result and execute another, while chunk unload requires explicit semantic ownership.
+- **Decision:** Give the core engine separate 4,800 mB steam and 1,000 mB condensate tanks. Commit steam drain and recoverable condensate fill atomically; account only output-capacity overflow as loss. Expose a fill-only rear input, drain-only four-side output and no front fluid port. Automatically transfer at most 24 mB/tick in deterministic side order; if execution accepts less than simulation, restore the remainder to the source. Persist both tanks in schema 3 and migrate schemas 1/2 with empty condensate.
+- **Legacy behavior:** The 200:1 conversion ratio, rear input, four side-output faces, no drainable steam tank and explicit unaccepted-condensate loss are retained.
+- **Intentional differences:** Legacy has no condensate inventory and immediately trashes the unaccepted temporary stack. The modern 1,000 mB buffer survives unload/reload to support safe capability transactions; only overflow is trashed.
+- **Tests or evidence:** Core tests prove exact multi-tank commit and full rollback, condensate production/storage/overflow accounting, restricted saved fluids and schema migration. Platform tests prove one-way sided ports, persistence, simulation/execution shortfall rollback and exception rollback. Full build plus real server save/restart acceptance remain required.

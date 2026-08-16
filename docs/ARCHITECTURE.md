@@ -307,6 +307,15 @@ recipe. Pure core owns stable IDs, phase, temperature, color, semantic tags and
 legacy-name provenance. NeoForge owns registrations, buckets, transfer stacks,
 localized names and generated data-pack tags. See `docs/FLUID_CATALOG.md`.
 
+T061 hardens the first multi-tank owner. The Bronze Steam Engine now has a
+4,800 mB steam input tank and a separate 1,000 mB distilled-water output tank.
+Core conversion uses an exact multi-tank transaction that restores all tanks
+if any required mutation fails. The NeoForge shell exposes fill-only steam on
+the rear, drain-only condensate on the four axis-side faces, no fluid port on
+the KU front, and bounded automatic side transfer with source rollback when a
+destination accepts less during execution. Engine schema 3 persists both tanks
+and migrates schemas 1/2 with an empty condensate tank.
+
 T051 adds the first real consumer as a server-ticked
 `gt6modern:bronze_steam_engine`. Its pure-core `BronzeSteamEngine` owns the
 steam tank, exact conversion accounting, stored KU and versioned semantic

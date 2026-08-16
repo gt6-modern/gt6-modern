@@ -12,16 +12,20 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.machine.BronzeSteamEngine;
 import org.gt6modern.core.machine.SteamEngineTickResult;
 import org.gt6modern.neoforge.fluid.VersionedFluidTank;
+import org.gt6modern.neoforge.fluid.FluidHandlerViews;
+import org.gt6modern.neoforge.fluid.TransactionalFluidTransfer;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Server-authoritative platform owner for Bronze Steam Engine conversion and persistence. */
 public final class BronzeSteamEngineBlockEntity extends BlockEntity {
     private static final String MACHINE_DATA = "gt6modern_machine";
+    public static final int MAX_CONDENSATE_TRANSFER_PER_TICK_MB = 24;
 
     private final BronzeSteamEngine engine = new BronzeSteamEngine();
     private final VersionedFluidTank steamTank = new VersionedFluidTank(
@@ -29,8 +33,16 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         this::setChanged,
         StarterFluids.STEAM::equals
     );
+    private final VersionedFluidTank condensateTank = new VersionedFluidTank(
+        engine.condensateTank(),
+        this::setChanged,
+        StarterFluids.DISTILLED_WATER::equals
+    );
+    private final IFluidHandler steamInput = FluidHandlerViews.fillOnly(steamTank);
+    private final IFluidHandler condensateOutput = FluidHandlerViews.drainOnly(condensateTank);
     private long observedServerTicks;
     private boolean lastEmissionDelivered;
+    private int lastCondensateTransferredMb;
 
     public BronzeSteamEngineBlockEntity(BlockPos pos, BlockState state) {
         this(Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(), pos, state);
@@ -52,12 +64,19 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         return lastEmissionDelivered;
     }
 
+    public int lastCondensateTransferredMb() {
+        return lastCondensateTransferredMb;
+    }
+
     public IFluidHandler fluidHandler(Direction side) {
-        if (engine.stopped() || side == null) {
+        if (side == null) {
             return null;
         }
         Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
-        return side == facing.getOpposite() ? steamTank : null;
+        if (side == facing.getOpposite()) {
+            return engine.stopped() ? null : steamInput;
+        }
+        return side == facing ? null : condensateOutput;
     }
 
     public static void serverTick(
@@ -72,6 +91,7 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
     void tickServer() {
         observedServerTicks++;
         SteamEngineTickResult result = engine.tickConversion();
+        lastCondensateTransferredMb = 0;
         if (result.converted()) {
             setChanged();
         }
@@ -80,6 +100,7 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
     void tickServer(Level level) {
         observedServerTicks++;
         SteamEngineTickResult result = engine.tickConversion();
+        lastCondensateTransferredMb = pushCondensate(level);
         var offered = engine.emitKineticPacket();
         lastEmissionDelivered = false;
         if (offered.isPresent()) {
@@ -92,9 +113,40 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
             lastEmissionDelivered = receiver != null
                 && receiver.receive(offered.orElseThrow(), false) == offered.orElseThrow().packetCount();
         }
-        if (result.converted() || offered.isPresent()) {
+        if (result.converted() || offered.isPresent() || lastCondensateTransferredMb > 0) {
             setChanged();
         }
+    }
+
+    private int pushCondensate(Level level) {
+        Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+        int remaining = MAX_CONDENSATE_TRANSFER_PER_TICK_MB;
+        int moved = 0;
+        for (Direction side : new Direction[] {
+            Direction.UP,
+            Direction.DOWN,
+            facing.getClockWise(),
+            facing.getCounterClockWise()
+        }) {
+            if (remaining <= 0) {
+                break;
+            }
+            IFluidHandler destination = level.getCapability(
+                Capabilities.FluidHandler.BLOCK,
+                getBlockPos().relative(side),
+                side.getOpposite()
+            );
+            if (destination != null) {
+                int transferred = TransactionalFluidTransfer.move(
+                    condensateTank,
+                    destination,
+                    remaining
+                );
+                moved += transferred;
+                remaining -= transferred;
+            }
+        }
+        return moved;
     }
 
     @Override

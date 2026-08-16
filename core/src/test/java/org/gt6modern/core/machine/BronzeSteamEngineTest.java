@@ -23,9 +23,12 @@ class BronzeSteamEngineTest {
         assertEquals(400, result.steamConsumedMb());
         assertEquals(100, result.kineticProduced());
         assertEquals(100, result.conversionLoss());
-        assertEquals(2, result.condensateDiscardedMb());
+        assertEquals(2, result.condensateProducedMb());
+        assertEquals(2, result.condensateStoredMb());
+        assertEquals(0, result.condensateDiscardedMb());
         assertEquals(50, engine.steamTank().amountMb());
         assertEquals(100, engine.storedKineticUnits());
+        assertEquals(2, engine.condensateTank().amountMb());
         assertEquals(
             result.conversions() * BronzeSteamEngine.THEORETICAL_KINETIC_PER_CONVERSION,
             result.kineticProduced() + result.conversionLoss()
@@ -67,7 +70,8 @@ class BronzeSteamEngineTest {
         assertThrows(
             IllegalArgumentException.class,
             () -> engine.restore(new SteamEngineSnapshot(
-                3,
+                4,
+                FluidTankSnapshot.empty(),
                 FluidTankSnapshot.empty(),
                 0,
                 false,
@@ -79,6 +83,7 @@ class BronzeSteamEngineTest {
             () -> engine.restore(new SteamEngineSnapshot(
                 1,
                 new FluidTankSnapshot(1, Optional.empty()),
+                FluidTankSnapshot.empty(),
                 BronzeSteamEngine.KINETIC_CAPACITY + 1,
                 false,
                 0
@@ -91,6 +96,7 @@ class BronzeSteamEngineTest {
         BronzeSteamEngine engine = new BronzeSteamEngine();
         engine.restore(new SteamEngineSnapshot(
             SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
+            FluidTankSnapshot.empty(),
             FluidTankSnapshot.empty(),
             18_000,
             false,
@@ -107,5 +113,52 @@ class BronzeSteamEngineTest {
         assertEquals(-18, third.signedSize());
         assertEquals(before - 54, engine.storedKineticUnits());
         assertEquals(3, engine.pistonPhase());
+    }
+
+    @Test
+    void fullCondensateTankMakesOnlyTheExplicitOverflowAConversionLoss() {
+        BronzeSteamEngine engine = new BronzeSteamEngine();
+        engine.condensateTank().insert(
+            new FluidVolume(
+                StarterFluids.DISTILLED_WATER,
+                BronzeSteamEngine.CONDENSATE_TANK_CAPACITY_MB
+            ),
+            false
+        );
+        engine.steamTank().insert(new FluidVolume(StarterFluids.STEAM, 200), false);
+
+        SteamEngineTickResult result = engine.tickConversion();
+
+        assertEquals(1, result.condensateProducedMb());
+        assertEquals(0, result.condensateStoredMb());
+        assertEquals(1, result.condensateDiscardedMb());
+        assertEquals(0, engine.steamTank().amountMb());
+        assertEquals(50, engine.storedKineticUnits());
+    }
+
+    @Test
+    void oldSchemaMigratesWithEmptyCondensateAndInvalidTankFluidFailsClosed() {
+        BronzeSteamEngine engine = new BronzeSteamEngine();
+        engine.restore(new SteamEngineSnapshot(
+            2,
+            FluidTankSnapshot.of(new FluidVolume(StarterFluids.STEAM, 200)),
+            FluidTankSnapshot.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
+            10,
+            false,
+            2
+        ));
+        assertEquals(0, engine.condensateTank().amountMb());
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> engine.restore(new SteamEngineSnapshot(
+                3,
+                FluidTankSnapshot.empty(),
+                FluidTankSnapshot.of(new FluidVolume(StarterFluids.STEAM, 1)),
+                0,
+                false,
+                0
+            ))
+        );
     }
 }

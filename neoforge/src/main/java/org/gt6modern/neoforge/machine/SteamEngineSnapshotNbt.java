@@ -13,6 +13,7 @@ import org.gt6modern.core.machine.SteamEngineSnapshot;
 final class SteamEngineSnapshotNbt {
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String STEAM_TANK = "steam_tank";
+    private static final String CONDENSATE_TANK = "condensate_tank";
     private static final String FLUID_SCHEMA_VERSION = "schema_version";
     private static final String FLUID_ID = "fluid_id";
     private static final String AMOUNT_MB = "amount_mb";
@@ -26,13 +27,8 @@ final class SteamEngineSnapshotNbt {
     static CompoundTag write(SteamEngineSnapshot snapshot) {
         CompoundTag root = new CompoundTag();
         root.putInt(SCHEMA_VERSION, snapshot.schemaVersion());
-        CompoundTag tank = new CompoundTag();
-        tank.putInt(FLUID_SCHEMA_VERSION, snapshot.steamTank().schemaVersion());
-        snapshot.steamTank().contents().ifPresent(contents -> {
-            tank.putString(FLUID_ID, contents.fluidId().toString());
-            tank.putLong(AMOUNT_MB, contents.amountMb());
-        });
-        root.put(STEAM_TANK, tank);
+        root.put(STEAM_TANK, writeTank(snapshot.steamTank()));
+        root.put(CONDENSATE_TANK, writeTank(snapshot.condensateTank()));
         root.putLong(STORED_KINETIC, snapshot.storedKineticUnits());
         root.putBoolean(STOPPED, snapshot.stopped());
         root.putInt(PISTON_PHASE, snapshot.pistonPhase());
@@ -48,12 +44,39 @@ final class SteamEngineSnapshotNbt {
         if (schemaVersion >= 2) {
             require(root, PISTON_PHASE, Tag.TAG_INT);
         }
-        CompoundTag tank = root.getCompound(STEAM_TANK);
+        if (schemaVersion >= 3) {
+            require(root, CONDENSATE_TANK, Tag.TAG_COMPOUND);
+        }
+        FluidTankSnapshot steamTank = readTank(root.getCompound(STEAM_TANK), "steam");
+        FluidTankSnapshot condensateTank = schemaVersion >= 3
+            ? readTank(root.getCompound(CONDENSATE_TANK), "condensate")
+            : FluidTankSnapshot.empty();
+        return new SteamEngineSnapshot(
+            schemaVersion,
+            steamTank,
+            condensateTank,
+            root.getLong(STORED_KINETIC),
+            root.getBoolean(STOPPED),
+            schemaVersion >= 2 ? root.getInt(PISTON_PHASE) : 0
+        );
+    }
+
+    private static CompoundTag writeTank(FluidTankSnapshot snapshot) {
+        CompoundTag tank = new CompoundTag();
+        tank.putInt(FLUID_SCHEMA_VERSION, snapshot.schemaVersion());
+        snapshot.contents().ifPresent(contents -> {
+            tank.putString(FLUID_ID, contents.fluidId().toString());
+            tank.putLong(AMOUNT_MB, contents.amountMb());
+        });
+        return tank;
+    }
+
+    private static FluidTankSnapshot readTank(CompoundTag tank, String tankName) {
         require(tank, FLUID_SCHEMA_VERSION, Tag.TAG_INT);
         boolean hasFluid = tank.contains(FLUID_ID, Tag.TAG_STRING);
         boolean hasAmount = tank.contains(AMOUNT_MB, Tag.TAG_LONG);
         if (hasFluid != hasAmount) {
-            throw new IllegalArgumentException("Incomplete steam tank state");
+            throw new IllegalArgumentException("Incomplete " + tankName + " tank state");
         }
         Optional<FluidVolume> contents = hasFluid
             ? Optional.of(new FluidVolume(
@@ -61,13 +84,7 @@ final class SteamEngineSnapshotNbt {
                 tank.getLong(AMOUNT_MB)
             ))
             : Optional.empty();
-        return new SteamEngineSnapshot(
-            schemaVersion,
-            new FluidTankSnapshot(tank.getInt(FLUID_SCHEMA_VERSION), contents),
-            root.getLong(STORED_KINETIC),
-            root.getBoolean(STOPPED),
-            schemaVersion >= 2 ? root.getInt(PISTON_PHASE) : 0
-        );
+        return new FluidTankSnapshot(tank.getInt(FLUID_SCHEMA_VERSION), contents);
     }
 
     private static void require(CompoundTag tag, String key, int type) {

@@ -86,6 +86,7 @@ class PoweredCrusherTest {
         engine.restore(new SteamEngineSnapshot(
             SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
             FluidTankSnapshot.empty(),
+            FluidTankSnapshot.empty(),
             18_000,
             false,
             0

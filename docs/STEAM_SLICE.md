@@ -32,11 +32,11 @@ many complete 200 mB batches as the current steam tank and remaining 24000 KU
 capacity permit. It never consumes a partial batch. No steam is consumed while
 the machine is stopped or while fewer than 200 mB are available.
 
-T050 deliberately registers only water and steam. Distilled water is therefore
-accounted as `condensateDiscardedMb` and discarded, matching the legacy
-engine's behavior when no adjacent receiver accepts its distilled-water output.
-Its registration and recoverable output wait for the first real requirement in
-T060/T061.
+T060 registers distilled water. T061 adds a separate 1,000 mB condensate tank,
+drain-only access on the four sides around the front/rear axis, and bounded
+automatic transfer to adjacent fluid handlers. Each conversion reports exact
+condensate production, storage and overflow loss. A full output tank preserves
+legacy's explicit trash path for the unaccepted remainder.
 
 ## Intentional staging differences
 
@@ -47,6 +47,10 @@ T060/T061.
   modern core pauses without consuming steam. Legacy can overfill, clamp and
   eventually stop/vent. The safe pause avoids unmodelled overpressure loss;
   revisiting pressure/venting requires its own inspected gameplay slice.
+- Legacy immediately offers a temporary distilled-water stack to adjacent side
+  receivers and trashes the remainder. The modern engine keeps up to 1,000 mB
+  across chunk unload/reload so destination execution shortfalls can roll back
+  without loss; only capacity overflow remains explicit condensate loss.
 - Rendering is a static project-original placeholder. The legacy piston,
   temperature color and sound animation are not copied.
 - T053 advances push/pull phase per offered packet rather than at the legacy
@@ -60,5 +64,9 @@ T060/T061.
 - water cannot enter the steam-only rear capability;
 - other sides cannot fill the tank;
 - stop state prevents filling and conversion;
-- save/reload preserves steam, stored KU and stop state without repeating a
-  conversion.
+- save/reload preserves steam, condensate, stored KU and stop state without
+  repeating a conversion;
+- rear input cannot drain, side output cannot fill, and the front has no fluid
+  capability;
+- failed multi-tank commits and destination shortfalls restore their source
+  contents exactly.

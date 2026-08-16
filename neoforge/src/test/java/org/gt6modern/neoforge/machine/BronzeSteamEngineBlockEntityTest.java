@@ -4,6 +4,8 @@ package org.gt6modern.neoforge.machine;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import net.minecraft.core.BlockPos;
@@ -25,7 +27,9 @@ class BronzeSteamEngineBlockEntityTest {
         IFluidHandler back = engine.fluidHandler(Direction.SOUTH);
 
         assertNull(engine.fluidHandler(Direction.NORTH));
-        assertNull(engine.fluidHandler(Direction.UP));
+        assertNotNull(engine.fluidHandler(Direction.EAST));
+        IFluidHandler sideOutput = engine.fluidHandler(Direction.UP);
+        assertNotNull(sideOutput);
         assertEquals(
             0,
             back.fill(
@@ -46,6 +50,19 @@ class BronzeSteamEngineBlockEntityTest {
         assertEquals(1, engine.observedServerTicks());
         assertEquals(50, engine.engine().storedKineticUnits());
         assertEquals(0, engine.engine().steamTank().amountMb());
+        assertEquals(1, engine.engine().condensateTank().amountMb());
+        assertTrue(back.drain(1, IFluidHandler.FluidAction.EXECUTE).isEmpty());
+        assertEquals(
+            1,
+            sideOutput.drain(1, IFluidHandler.FluidAction.EXECUTE).getAmount()
+        );
+        assertEquals(
+            0,
+            sideOutput.fill(
+                new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), 1),
+                IFluidHandler.FluidAction.EXECUTE
+            )
+        );
     }
 
     @Test
@@ -59,6 +76,7 @@ class BronzeSteamEngineBlockEntityTest {
         engine.engine().setStopped(true);
 
         assertNull(engine.fluidHandler(Direction.WEST));
+        assertNotNull(engine.fluidHandler(Direction.UP));
         engine.tickServer();
         assertEquals(0, engine.engine().storedKineticUnits());
         assertEquals(200, engine.engine().steamTank().amountMb());
@@ -80,10 +98,18 @@ class BronzeSteamEngineBlockEntityTest {
         restored.tickServer();
         assertEquals(50, restored.engine().storedKineticUnits());
         assertEquals(50, restored.engine().steamTank().amountMb());
+        assertEquals(1, restored.engine().condensateTank().amountMb());
 
         CompoundTag malformed = saved.copy();
         malformed.remove("steam_tank");
         assertThrows(IllegalArgumentException.class, () -> restored.loadMachineData(malformed));
+
+        CompoundTag oldSchema = saved.copy();
+        oldSchema.putInt("schema_version", 2);
+        oldSchema.remove("condensate_tank");
+        BronzeSteamEngineBlockEntity migrated = engineFacing(Direction.NORTH);
+        migrated.loadMachineData(oldSchema);
+        assertEquals(0, migrated.engine().condensateTank().amountMb());
     }
 
     private static BronzeSteamEngineBlockEntity engineFacing(Direction facing) {

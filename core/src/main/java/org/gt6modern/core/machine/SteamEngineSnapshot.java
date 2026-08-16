@@ -8,14 +8,16 @@ import org.gt6modern.core.fluid.FluidTankSnapshot;
 public record SteamEngineSnapshot(
     int schemaVersion,
     FluidTankSnapshot steamTank,
+    FluidTankSnapshot condensateTank,
     long storedKineticUnits,
     boolean stopped,
     int pistonPhase
 ) {
-    public static final int CURRENT_SCHEMA_VERSION = 2;
+    public static final int CURRENT_SCHEMA_VERSION = 3;
 
     public SteamEngineSnapshot {
         Objects.requireNonNull(steamTank, "steamTank");
+        Objects.requireNonNull(condensateTank, "condensateTank");
         if (storedKineticUnits < 0) {
             throw new IllegalArgumentException(
                 "Stored kinetic energy must not be negative: " + storedKineticUnits
