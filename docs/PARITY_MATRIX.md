@@ -46,6 +46,7 @@ Statuses:
 | Custom payload networking | `TESTED` | M4 | T072/D032: one 8-byte Engine-control request is server-validated for player, bounds, loaded chunk, range, permission and target; no client-authoritative or per-tick custom state traffic |
 | Multiplayer abuse / duplication | `TESTED` | M4 | T073/D033: rapid control, close mid-process, blocked-output reload, disconnect rejection and two-viewer rapid transfer preserve exact item/fluid/energy totals; long soak remains T142 |
 | Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
+| UI component extraction gate | `TESTED` | M6 | T113/D061: exactly one real modern machine screen exists, so no speculative component library is extracted; `check` must fail and require review when that inventory changes |
 | Water/steam | `TESTED` | M3 | T050/D022: stable water/steam identities, exact 1 mB = 1 L units, bounded one-fluid tank, NeoForge adapter and schema-v1 save/load |
 | Bronze Steam Engine | `TESTED` | M4→M5 | T051/T053/T061/D023/D025/D028: exact 200 L to 50 KU conversion/loss, rear steam, front signed KU, four-side buffered distilled-water output, rollback and schema migrations tested |
 | GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |

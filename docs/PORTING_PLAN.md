@@ -1255,6 +1255,16 @@ behavior. Boundary/unit tests, full build, deterministic datagen and screenshot
 
 Extract reusable widgets only after multiple real machine UIs prove the need.
 
+Completed as an explicit no-extraction gate under D061. The current modern code
+contains exactly one real container screen, `CrusherScreen`; the Steam Engine is
+world-interaction driven and has no invented menu. One screen cannot prove a
+stable reusable widget contract, so T113 adds no runtime base screen, widget
+hierarchy or copied legacy GUI framework. `verifyMachineUiExtractionGate` keeps
+that inventory machine checked and requires a deliberate revisit when a second
+real machine screen appears. Existing menu/state tests and the full build remain
+the acceptance boundary; no screenshot is required because presentation did not
+change.
+
 ---
 
 # PHASE 12 — Bulk content migration tooling

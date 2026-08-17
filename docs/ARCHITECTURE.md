@@ -278,6 +278,14 @@ small values—progress, duration and phase—through vanilla container data slo
 The client-only `CrusherScreen` renders those slots and values with a built-in
 Minecraft texture; it has no gameplay transition or inventory mutation path.
 
+T113 audits UI reuse at the end of the first vertical slice. Only
+`CrusherScreen` is a real modern container screen; the Bronze Steam Engine has
+no menu and is not given one merely to manufacture a second example. Therefore
+there is currently no shared machine-screen superclass or widget library.
+`verifyMachineUiExtractionGate` fails `check` when the screen inventory changes,
+forcing the next real UI to compare its layout, progress, tank and energy needs
+against the Crusher before any reusable contract is extracted.
+
 Separate:
 - processing rules;
 - stored state;

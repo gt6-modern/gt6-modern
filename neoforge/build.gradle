@@ -289,12 +289,40 @@ def validateLocales = tasks.register('validateLocales', ValidateLocaleFilesTask)
     requiredCompleteLocales.set(['en_us', 'zh_cn'])
 }
 
+def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGate') {
+    group = 'verification'
+    description = 'Prevents a shared machine UI library before multiple real screens justify it.'
+    def moduleRoot = layout.projectDirectory.asFile
+    def javaSources = fileTree('src/main/java') {
+        include '**/*.java'
+    }
+    inputs.files(javaSources)
+
+    doLast {
+        List<String> screens = javaSources.files.findAll { File source ->
+            source.getText('UTF-8') =~ /\bextends\s+AbstractContainerScreen\s*</
+        }.collect { File source ->
+            moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
+        }.sort()
+        List<String> expected = [
+            'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java'
+        ]
+        if (screens != expected) {
+            throw new GradleException(
+                "Machine UI inventory changed: ${screens}. Revisit T113/D061 before " +
+                    'adding or extracting shared UI components.'
+            )
+        }
+        logger.lifecycle('T113 UI extraction gate verified one real machine screen: CrusherScreen.')
+    }
+}
+
 tasks.named('test', Test) {
     useJUnitPlatform()
 }
 
 tasks.named('check') {
-    dependsOn validateLocales
+    dependsOn validateLocales, verifyMachineUiExtractionGate
 }
 
 tasks.withType(JavaCompile).configureEach {
