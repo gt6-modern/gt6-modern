@@ -1,0 +1,629 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.tools.migration;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
+
+/**
+ * Produces deterministic, review-required candidates from the pinned GT6 source tree.
+ * This is deliberately a syntax inventory rather than a source-to-source port.
+ */
+public final class LegacyInventoryGenerator {
+    public static final int SCHEMA_VERSION = 1;
+    public static final String EXTRACTOR_VERSION = "t120-v1";
+    public static final String REVIEW_STATE = "UNREVIEWED";
+    public static final String TRUST_NOTICE =
+        "Generated candidates are not approved migration definitions; inspect their source evidence.";
+
+    private static final Gson GSON = new GsonBuilder()
+        .setPrettyPrinting()
+        .disableHtmlEscaping()
+        .create();
+    private static final List<String> CATEGORIES = List.of(
+        "materials",
+        "prefixes_forms",
+        "recipes",
+        "machines",
+        "fluids",
+        "covers",
+        "worldgen"
+    );
+    private static final Pattern MATERIAL = Pattern.compile(
+        "\\b([a-z][A-Za-z0-9_]*)\\s*\\(\\s*(-?\\d+)\\s*,\\s*\"([^\"]+)\""
+    );
+    private static final Pattern PREFIX = Pattern.compile(
+        "\\b([A-Za-z][A-Za-z0-9_]*)\\s*=\\s*(create|unused)\\s*\\(\\s*\"([^\"]+)\""
+    );
+    private static final Pattern RECIPE_MAP = Pattern.compile(
+        "\\b([A-Z][A-Za-z0-9_]*)\\s*=\\s*new\\s+([A-Za-z0-9_]+)[^(]*\\([^\"\\r\\n]*"
+            + "\"((?:gt|mc)\\.recipe\\.[^\"]+)\""
+    );
+    private static final Pattern RECIPE_CALL = Pattern.compile(
+        "\\.\\s*(add(?:Fake)?Recipe[A-Za-z0-9_]*)\\s*\\("
+    );
+    private static final Pattern PUBLIC_CLASS = Pattern.compile(
+        "\\bpublic\\s+(abstract\\s+)?class\\s+([A-Za-z][A-Za-z0-9_]*)"
+    );
+    private static final Pattern FLUID = Pattern.compile(
+        "^\\s*,?\\s*([A-Z][A-Za-z0-9_]*)\\s*\\(\\s*\"([^\"]+)\""
+    );
+    private static final Pattern COVER_REGISTRATION = Pattern.compile(
+        "CoverRegistry\\.put\\s*\\("
+    );
+    private static final Pattern WORLDGEN_REGISTRATION = Pattern.compile(
+        "new\\s+(Worldgen[A-Za-z0-9_]+)\\s*\\(\\s*\"([^\"]+)\""
+    );
+
+    private LegacyInventoryGenerator() {
+    }
+
+    public static void main(String[] args) throws Exception {
+        Cli cli = Cli.parse(args);
+        GeneratedFiles generated = generate(cli.legacyRoot(), cli.legacyCommit());
+        if (cli.operation().equals("generate")) {
+            generated.writeTo(cli.output());
+            System.out.printf(
+                Locale.ROOT,
+                "Generated T120 inventory at %s (%s).%n",
+                cli.output(),
+                generated.digest()
+            );
+        } else {
+            generated.verifyAgainst(cli.output());
+            System.out.printf(
+                Locale.ROOT,
+                "Verified deterministic T120 inventory at %s (%s).%n",
+                cli.output(),
+                generated.digest()
+            );
+        }
+    }
+
+    public static GeneratedFiles generate(Path legacyRoot, String legacyCommit) throws IOException {
+        Path root = legacyRoot.toAbsolutePath().normalize();
+        validateCommit(legacyCommit);
+        InventoryBuilder builder = new InventoryBuilder(root, legacyCommit);
+        builder.scanMaterials();
+        builder.scanPrefixes();
+        builder.scanRecipes();
+        builder.scanMachines();
+        builder.scanFluids();
+        builder.scanCovers();
+        builder.scanWorldgen();
+        return builder.finish();
+    }
+
+    private static void validateCommit(String commit) {
+        if (commit == null || !commit.matches("[0-9a-f]{40}")) {
+            throw new IllegalArgumentException("Legacy commit must be a lowercase 40-character SHA-1");
+        }
+    }
+
+    public record SourceRef(String path, int line, String fileSha256, String evidence) {
+    }
+
+    public record Entry(
+        String entryKey,
+        String category,
+        String legacyId,
+        String kind,
+        String label,
+        String confidence,
+        String reviewState,
+        SourceRef source
+    ) {
+    }
+
+    public record GeneratedFiles(Map<String, String> files) {
+        public GeneratedFiles {
+            files = Map.copyOf(files);
+        }
+
+        public void writeTo(Path output) throws IOException {
+            Files.createDirectories(output);
+            for (Map.Entry<String, String> file : files.entrySet()) {
+                Files.writeString(
+                    output.resolve(file.getKey()),
+                    file.getValue(),
+                    StandardCharsets.UTF_8
+                );
+            }
+        }
+
+        public void verifyAgainst(Path output) throws IOException {
+            for (Map.Entry<String, String> file : files.entrySet()) {
+                Path expected = output.resolve(file.getKey());
+                if (!Files.isRegularFile(expected)) {
+                    throw new IllegalStateException("Missing generated inventory file: " + expected);
+                }
+                String actual = Files.readString(expected, StandardCharsets.UTF_8);
+                if (!actual.equals(file.getValue())) {
+                    throw new IllegalStateException(
+                        "Stale generated inventory file: " + expected
+                            + " (run :migration-tools:generateLegacyInventory)"
+                    );
+                }
+            }
+        }
+
+        public String digest() {
+            StringBuilder joined = new StringBuilder();
+            files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
+                joined.append(entry.getKey()).append('\0').append(entry.getValue()).append('\0')
+            );
+            return sha256(joined.toString());
+        }
+    }
+
+    private static final class InventoryBuilder {
+        private final Path root;
+        private final String legacyCommit;
+        private final Map<String, List<Entry>> categories = new LinkedHashMap<>();
+        private final Map<Path, String> fileHashes = new HashMap<>();
+
+        private InventoryBuilder(Path root, String legacyCommit) {
+            this.root = root;
+            this.legacyCommit = legacyCommit;
+            for (String category : CATEGORIES) {
+                categories.put(category, new ArrayList<>());
+            }
+        }
+
+        private void scanMaterials() throws IOException {
+            Path file = required("src/main/java/gregapi/data/MT.java");
+            scanLines(file, (line, text) -> {
+                Matcher matcher = MATERIAL.matcher(text);
+                while (matcher.find()) {
+                    add(
+                        "materials",
+                        matcher.group(2),
+                        "material-call:" + matcher.group(1),
+                        matcher.group(3),
+                        "EXACT_SYNTAX",
+                        file,
+                        line,
+                        text
+                    );
+                }
+            });
+        }
+
+        private void scanPrefixes() throws IOException {
+            Path file = required("src/main/java/gregapi/data/OP.java");
+            scanLines(file, (line, text) -> {
+                Matcher matcher = PREFIX.matcher(text);
+                while (matcher.find()) {
+                    add(
+                        "prefixes_forms",
+                        matcher.group(3),
+                        "prefix-call:" + matcher.group(2),
+                        matcher.group(1),
+                        "EXACT_SYNTAX",
+                        file,
+                        line,
+                        text
+                    );
+                }
+            });
+        }
+
+        private void scanRecipes() throws IOException {
+            Path recipeMaps = required("src/main/java/gregapi/data/RM.java");
+            scanLines(recipeMaps, (line, text) -> {
+                Matcher matcher = RECIPE_MAP.matcher(text);
+                while (matcher.find()) {
+                    add(
+                        "recipes",
+                        matcher.group(3),
+                        "recipe-map:" + matcher.group(2),
+                        matcher.group(1),
+                        "EXACT_SYNTAX",
+                        recipeMaps,
+                        line,
+                        text
+                    );
+                }
+            });
+
+            for (Path file : javaFiles("src/main/java/gregtech/loaders", "src/main/java/gregtech/old")) {
+                scanLines(file, (line, text) -> {
+                    Matcher matcher = RECIPE_CALL.matcher(text);
+                    while (matcher.find()) {
+                        add(
+                            "recipes",
+                            relative(file) + ":" + line + ":c" + (matcher.start() + 1)
+                                + ":" + matcher.group(1),
+                            "recipe-registration-call",
+                            matcher.group(1),
+                            "HEURISTIC_REVIEW_REQUIRED",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanMachines() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregtech/tileentity")) {
+                scanLines(file, (line, text) -> {
+                    Matcher matcher = PUBLIC_CLASS.matcher(text);
+                    while (matcher.find()) {
+                        String name = matcher.group(2);
+                        if (name.startsWith("MultiTileEntity")) {
+                            add(
+                                "machines",
+                                name,
+                                matcher.group(1) == null ? "concrete-class" : "abstract-class",
+                                name,
+                                "EXACT_SYNTAX",
+                                file,
+                                line,
+                                text
+                            );
+                        }
+                    }
+                });
+            }
+        }
+
+        private void scanFluids() throws IOException {
+            Path file = required("src/main/java/gregapi/data/FL.java");
+            scanLines(file, (line, text) -> {
+                Matcher matcher = FLUID.matcher(text);
+                if (matcher.find()) {
+                    add(
+                        "fluids",
+                        matcher.group(2),
+                        "fluid-alias",
+                        matcher.group(1),
+                        "EXACT_SYNTAX",
+                        file,
+                        line,
+                        text
+                    );
+                }
+            });
+        }
+
+        private void scanCovers() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregapi/cover/covers")) {
+                scanLines(file, (line, text) -> {
+                    Matcher matcher = PUBLIC_CLASS.matcher(text);
+                    while (matcher.find()) {
+                        String name = matcher.group(2);
+                        if (name.startsWith("Cover") || name.startsWith("AbstractCover")) {
+                            add(
+                                "covers",
+                                name,
+                                matcher.group(1) == null ? "cover-class" : "abstract-cover-class",
+                                name,
+                                "EXACT_SYNTAX",
+                                file,
+                                line,
+                                text
+                            );
+                        }
+                    }
+                });
+            }
+            for (Path file : javaFiles("src/main/java/gregtech/loaders")) {
+                scanLines(file, (line, text) -> {
+                    if (COVER_REGISTRATION.matcher(text).find()) {
+                        add(
+                            "covers",
+                            relative(file) + ":" + line,
+                            "cover-registration-call",
+                            "CoverRegistry.put",
+                            "HEURISTIC_REVIEW_REQUIRED",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanWorldgen() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregapi/worldgen", "src/main/java/gregtech/worldgen")) {
+                scanLines(file, (line, text) -> {
+                    Matcher matcher = PUBLIC_CLASS.matcher(text);
+                    while (matcher.find()) {
+                        String name = matcher.group(2);
+                        if (name.startsWith("Worldgen")) {
+                            add(
+                                "worldgen",
+                                name,
+                                matcher.group(1) == null ? "worldgen-class" : "abstract-worldgen-class",
+                                name,
+                                "EXACT_SYNTAX",
+                                file,
+                                line,
+                                text
+                            );
+                        }
+                    }
+                });
+            }
+            for (Path file : javaFiles("src/main/java/gregtech/loaders")) {
+                scanLines(file, (line, text) -> {
+                    Matcher matcher = WORLDGEN_REGISTRATION.matcher(text);
+                    while (matcher.find()) {
+                        add(
+                            "worldgen",
+                            matcher.group(2),
+                            "worldgen-registration:" + matcher.group(1),
+                            matcher.group(2),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private GeneratedFiles finish() {
+            Comparator<Entry> order = Comparator.comparing(Entry::legacyId)
+                .thenComparing(entry -> entry.source().path())
+                .thenComparingInt(entry -> entry.source().line())
+                .thenComparing(Entry::kind);
+            categories.values().forEach(entries -> entries.sort(order));
+            validateInventory();
+
+            JsonObject inventory = new JsonObject();
+            inventory.addProperty("schemaVersion", SCHEMA_VERSION);
+            inventory.addProperty("extractorVersion", EXTRACTOR_VERSION);
+            inventory.addProperty("legacyCommit", legacyCommit);
+            inventory.addProperty("trust", TRUST_NOTICE);
+            JsonObject categoryJson = new JsonObject();
+            int total = 0;
+            for (String category : CATEGORIES) {
+                JsonArray entries = new JsonArray();
+                for (Entry entry : categories.get(category)) {
+                    entries.add(GSON.toJsonTree(entry));
+                    total++;
+                }
+                categoryJson.add(category, entries);
+            }
+            inventory.addProperty("entryCount", total);
+            inventory.add("categories", categoryJson);
+
+            JsonObject provenance = new JsonObject();
+            provenance.addProperty("schemaVersion", SCHEMA_VERSION);
+            provenance.addProperty("legacyCommit", legacyCommit);
+            JsonObject provenanceEntries = new JsonObject();
+            categories.values().stream().flatMap(List::stream).forEach(entry -> {
+                JsonObject item = new JsonObject();
+                item.addProperty("category", entry.category());
+                item.addProperty("legacyId", entry.legacyId());
+                item.addProperty("kind", entry.kind());
+                item.addProperty("confidence", entry.confidence());
+                item.addProperty("reviewState", entry.reviewState());
+                JsonArray sources = new JsonArray();
+                sources.add(GSON.toJsonTree(entry.source()));
+                item.add("sources", sources);
+                provenanceEntries.add(entry.entryKey(), item);
+            });
+            provenance.add("entries", provenanceEntries);
+
+            JsonObject summary = new JsonObject();
+            summary.addProperty("schemaVersion", SCHEMA_VERSION);
+            summary.addProperty("legacyCommit", legacyCommit);
+            summary.addProperty("entryCount", total);
+            summary.addProperty("approvedEntryCount", 0);
+            summary.addProperty("reviewRequiredEntryCount", total);
+            JsonObject counts = new JsonObject();
+            for (String category : CATEGORIES) {
+                counts.addProperty(category, categories.get(category).size());
+            }
+            summary.add("categoryCounts", counts);
+            summary.addProperty("validation", "sentinels-present; unique-entry-keys; source-lines-bounded");
+            summary.addProperty("trust", TRUST_NOTICE);
+
+            Map<String, String> files = new LinkedHashMap<>();
+            files.put("legacy-inventory.json", json(inventory));
+            files.put("legacy-provenance.json", json(provenance));
+            files.put("legacy-inventory-summary.json", json(summary));
+            return new GeneratedFiles(files);
+        }
+
+        private void validateInventory() {
+            for (String category : CATEGORIES) {
+                if (categories.get(category).isEmpty()) {
+                    throw new IllegalStateException("Inventory category is empty: " + category);
+                }
+            }
+            requireSentinel("materials", entry -> entry.label().equals("Copper"), "Copper material");
+            requireSentinel("prefixes_forms", entry -> entry.legacyId().equals("dust"), "dust prefix");
+            requireSentinel("recipes", entry -> entry.legacyId().equals("gt.recipe.crusher"), "Crusher map");
+            requireSentinel("machines", entry -> entry.legacyId().equals("MultiTileEntityEngineSteam"), "Steam Engine class");
+            requireSentinel("fluids", entry -> entry.legacyId().equals("steam"), "steam fluid alias");
+            requireSentinel("covers", entry -> entry.legacyId().equals("CoverShutter"), "Shutter cover class");
+            requireSentinel("worldgen", entry -> entry.legacyId().equals("ore.large.copper"), "Copper vein");
+
+            Set<String> keys = new HashSet<>();
+            for (Entry entry : categories.values().stream().flatMap(List::stream).toList()) {
+                if (!keys.add(entry.entryKey())) {
+                    throw new IllegalStateException("Duplicate inventory entry key: " + entry.entryKey());
+                }
+                if (!entry.reviewState().equals(REVIEW_STATE)) {
+                    throw new IllegalStateException("Generated entry was incorrectly approved: " + entry.entryKey());
+                }
+                if (entry.source().line() < 1 || entry.source().evidence().isBlank()) {
+                    throw new IllegalStateException("Invalid source evidence: " + entry.entryKey());
+                }
+            }
+        }
+
+        private void requireSentinel(
+            String category,
+            java.util.function.Predicate<Entry> predicate,
+            String description
+        ) {
+            if (categories.get(category).stream().noneMatch(predicate)) {
+                throw new IllegalStateException("Extractor drift: missing " + description);
+            }
+        }
+
+        private void add(
+            String category,
+            String legacyId,
+            String kind,
+            String label,
+            String confidence,
+            Path file,
+            int line,
+            String evidence
+        ) {
+            String path = relative(file);
+            String normalizedEvidence = evidence.strip().replaceAll("\\s+", " ");
+            if (normalizedEvidence.length() > 320) {
+                normalizedEvidence = normalizedEvidence.substring(0, 320);
+            }
+            String entryKey = category + "/" + slug(legacyId) + "-" + sha256(
+                category + "\0" + legacyId + "\0" + kind + "\0" + path + "\0" + line
+            ).substring(0, 16);
+            SourceRef source = new SourceRef(
+                path,
+                line,
+                fileHashes.computeIfAbsent(file, InventoryBuilder::fileSha256),
+                normalizedEvidence
+            );
+            categories.get(category).add(new Entry(
+                entryKey,
+                category,
+                legacyId,
+                kind,
+                label,
+                confidence,
+                REVIEW_STATE,
+                source
+            ));
+        }
+
+        private Path required(String relative) {
+            Path file = root.resolve(relative).normalize();
+            if (!file.startsWith(root) || !Files.isRegularFile(file)) {
+                throw new IllegalArgumentException("Missing required legacy source: " + relative);
+            }
+            return file;
+        }
+
+        private List<Path> javaFiles(String... relativeDirectories) throws IOException {
+            List<Path> files = new ArrayList<>();
+            for (String relative : relativeDirectories) {
+                Path directory = root.resolve(relative).normalize();
+                if (!directory.startsWith(root) || !Files.isDirectory(directory)) {
+                    throw new IllegalArgumentException("Missing required legacy directory: " + relative);
+                }
+                try (Stream<Path> walk = Files.walk(directory)) {
+                    walk.filter(Files::isRegularFile)
+                        .filter(path -> path.getFileName().toString().endsWith(".java"))
+                        .forEach(files::add);
+                }
+            }
+            files.sort(Comparator.comparing(this::relative));
+            return files;
+        }
+
+        private void scanLines(Path file, LineConsumer consumer) throws IOException {
+            List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+            for (int index = 0; index < lines.size(); index++) {
+                consumer.accept(index + 1, lines.get(index));
+            }
+        }
+
+        private String relative(Path file) {
+            return root.relativize(file.toAbsolutePath().normalize()).toString().replace('\\', '/');
+        }
+
+        private static String fileSha256(Path file) {
+            try {
+                return sha256(Files.readAllBytes(file));
+            } catch (IOException exception) {
+                throw new IllegalStateException("Cannot hash source file: " + file, exception);
+            }
+        }
+    }
+
+    @FunctionalInterface
+    private interface LineConsumer {
+        void accept(int line, String text);
+    }
+
+    private record Cli(String operation, Path legacyRoot, String legacyCommit, Path output) {
+        private static Cli parse(String[] args) {
+            if (args.length < 1 || (!args[0].equals("generate") && !args[0].equals("verify"))) {
+                throw new IllegalArgumentException(
+                    "Usage: generate|verify --legacy-root PATH --legacy-commit SHA --output PATH"
+                );
+            }
+            Map<String, String> values = new HashMap<>();
+            for (int index = 1; index < args.length; index += 2) {
+                if (index + 1 >= args.length || !args[index].startsWith("--")) {
+                    throw new IllegalArgumentException("Malformed argument list");
+                }
+                if (values.put(args[index], args[index + 1]) != null) {
+                    throw new IllegalArgumentException("Duplicate option: " + args[index]);
+                }
+            }
+            Set<String> expected = Set.of("--legacy-root", "--legacy-commit", "--output");
+            if (!values.keySet().equals(expected)) {
+                throw new IllegalArgumentException("Expected options " + expected + ", got " + values.keySet());
+            }
+            return new Cli(
+                args[0],
+                Path.of(values.get("--legacy-root")),
+                values.get("--legacy-commit"),
+                Path.of(values.get("--output"))
+            );
+        }
+    }
+
+    private static String json(JsonObject object) {
+        return GSON.toJson(object) + "\n";
+    }
+
+    private static String slug(String value) {
+        String slug = value.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9._-]+", "-");
+        slug = slug.replaceAll("^-+|-+$", "");
+        return slug.isBlank() ? "entry" : slug;
+    }
+
+    private static String sha256(String text) {
+        return sha256(text.getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static String sha256(byte[] bytes) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(bytes);
+            return java.util.HexFormat.of().formatHex(digest);
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("SHA-256 is unavailable", exception);
+        }
+    }
+}

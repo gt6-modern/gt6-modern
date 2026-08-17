@@ -14,7 +14,7 @@ allprojects {
 tasks.register('test') {
     group = 'verification'
     description = 'Runs tests in every compiled module.'
-    dependsOn ':core:test', ':neoforge:test', ':localization-tools:test'
+    dependsOn ':core:test', ':neoforge:test', ':localization-tools:test', ':migration-tools:test'
 }
 
 tasks.named('check') {
@@ -22,5 +22,5 @@ tasks.named('check') {
 }
 
 tasks.named('assemble') {
-    dependsOn ':core:assemble', ':neoforge:assemble', ':localization-tools:assemble'
+    dependsOn ':core:assemble', ':neoforge:assemble', ':localization-tools:assemble', ':migration-tools:assemble'
 }

@@ -17,3 +17,5 @@ include 'core'
 include 'neoforge'
 include 'localization-tools'
 project(':localization-tools').projectDir = file('tools/localization')
+include 'migration-tools'
+project(':migration-tools').projectDir = file('tools/migration')

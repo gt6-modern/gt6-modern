@@ -679,3 +679,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Preserve only the demonstrated principle that presentation is separated from server containers. Do not copy the legacy GUI hierarchy, its fixed slot matrix or defensive rendering workarounds into modern code without a real consumer.
 - **Intentional differences:** T113 is completed by a tested extraction gate rather than by producing a component library. A library remains deferred until at least two real screens reveal a stable shared contract.
 - **Evidence:** Repository source inventory finds only `CrusherScreen` extending `AbstractContainerScreen`. The verification task is part of `check`, reports that exact screen, and fails on any unreviewed addition. Existing Crusher menu synchronization/abuse tests plus the full build cover the unchanged runtime path; graphical output is unchanged, so no new screenshot is claimed.
+
+### D062 — Legacy discovery produces review queues, never executable content
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T120
+- **Context:** GT6 definitions are spread across large Java tables, chained constructors, loader registration calls and hundreds of machine/worldgen classes. A regex or source parser can inventory syntax, but aliases, loops, runtime conditions and 1.7.10 platform assumptions prevent automatic semantic approval.
+- **Decision:** Add an independent Java 21 `migration-tools` module with no runtime dependency edge. Scan the pinned source into seven required categories. Give every candidate a stable key, legacy ID, extraction kind/confidence, source-relative path, one-based line, whole-file SHA-256 and bounded evidence. Mark every generated entry `UNREVIEWED`; reviewed mappings live separately in later tasks. Track deterministic inventory, provenance and summary JSON, and make exact regeneration part of `check`.
+- **Legacy behavior:** Preserve discoverability of material/form tables, recipe maps and calls, machine classes, fluid aliases, Cover implementations/registrations and worldgen implementations/registrations at the fixed reference revision.
+- **Intentional differences:** The inventory describes syntax candidates rather than instantiated runtime registries. It deliberately does not evaluate legacy Java, resolve aliases, expand loops or infer modern IDs. Candidate counts are not parity percentages.
+- **Evidence:** Unit fixtures cover every category, deterministic byte output, all-unreviewed state, commit validation and stale-output rejection. The full pinned scan produced 5,886 candidates: 1,115 materials, 452 prefixes/forms, 3,187 recipes, 255 machines, 453 fluids, 78 covers and 346 worldgen entries. Copper/dust/Crusher/Steam Engine/steam/Shutter/Copper-vein sentinels, unique keys and source evidence validate the result; a second generation has the same aggregate digest `3af7b1c5f62821b71e29582af77366c797ddfde7d53aeae4ef2af90bd974b24c`.

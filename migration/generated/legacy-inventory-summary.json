@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "entryCount": 5886,
+  "approvedEntryCount": 0,
+  "reviewRequiredEntryCount": 5886,
+  "categoryCounts": {
+    "materials": 1115,
+    "prefixes_forms": 452,
+    "recipes": 3187,
+    "machines": 255,
+    "fluids": 453,
+    "covers": 78,
+    "worldgen": 346
+  },
+  "validation": "sentinels-present; unique-entry-keys; source-lines-bounded",
+  "trust": "Generated candidates are not approved migration definitions; inspect their source evidence."
+}

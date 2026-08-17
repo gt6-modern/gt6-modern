@@ -1286,6 +1286,14 @@ Output a machine-readable report and provenance map.
 
 Do not automatically trust generated output; validate.
 
+Implemented under D062 as the independent Java 21 `migration-tools` module.
+The pinned snapshot contains 5,886 deterministic candidates across all seven
+required categories, plus a stable provenance map and summary. Every candidate
+is `UNREVIEWED` even when syntax extraction is exact. Source-relative paths,
+one-based lines, whole-file SHA-256 and bounded evidence make each row
+auditable. Known cross-category sentinels, duplicate-key/source validation,
+unit tests and exact tracked-output regeneration are wired into `check`.
+
 ## T121 — Material migration generator
 
 Generate modern definitions from reviewed mappings.

@@ -1,0 +1,59 @@
+plugins {
+    id 'application'
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+application {
+    mainClass = 'org.gt6modern.tools.migration.LegacyInventoryGenerator'
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def legacyRoot = rootProject.layout.projectDirectory.dir('legacy-reference')
+def inventoryOutput = rootProject.layout.projectDirectory.dir('migration/generated')
+
+tasks.register('generateLegacyInventory', JavaExec) {
+    group = 'migration'
+    description = 'Generates the deterministic T120 legacy candidate inventory.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = application.mainClass
+    args 'generate',
+        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
+        '--output', inventoryOutput.asFile.absolutePath
+}
+
+def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
+    group = 'verification'
+    description = 'Verifies tracked T120 inventory files are deterministic and current.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = application.mainClass
+    args 'verify',
+        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
+        '--output', inventoryOutput.asFile.absolutePath
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+
+tasks.named('check') {
+    dependsOn verifyLegacyInventory
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

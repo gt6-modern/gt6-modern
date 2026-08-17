@@ -45,6 +45,12 @@ The guiding rule:
 └──────────────────────────────────────────────┘
 ```
 
+Phase 12 adds `migration-tools` beside the runtime modules. It may read the
+pinned `legacy-reference` and emit review reports, but neither `core` nor
+`neoforge` depends on it. T120 output is syntax inventory with provenance and
+an explicit `UNREVIEWED` state. Later generators may consume only separate
+reviewed mappings, never the raw inventory as executable content.
+
 ## 3. Why not compile the legacy source?
 
 Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.
