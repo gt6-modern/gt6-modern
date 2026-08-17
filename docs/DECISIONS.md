@@ -733,4 +733,37 @@ Do not record routine implementation details.
 - **Decision:** Treat batch 001 only as a pipeline trial. Split the remainder into complete material, form/item/block, fluid, energy/transport/cover, machine, recipe/progression, world-content and asset/localization workstreams. Phase 12 ends only after a deterministic T128 ledger resolves every T120 candidate and the T129 full-content gate proves all GT6-owned base content and progression. RU/HU/EU, remaining transports and T095+ covers stay demand-ordered by real machine batches, but all base-machine dependencies must be complete before T129. Phase 13 remains blocked until then.
 - **Legacy behavior:** The full pinned GT6 base catalog remains the behavioral scope; batching changes review size, not the final scope.
 - **Intentional differences:** Legacy aliases do not require duplicate modern registrations. Obsolete platform representations may use cited modern replacements, and integrations that exist solely for optional foreign mods belong to Phase 13. Neither classification may hide missing GT6-owned content.
-- **Evidence:** T120 currently has 5,886 unreviewed syntax candidates, while the runtime has only 25 materials, 133 material/form items, two machines and four Crusher recipes. The former `65/76` number therefore measured heading position rather than content completeness and is withdrawn.
+- **Evidence:** The initial T120 scan had 5,886 unreviewed syntax candidates and the schema-2 full-surface scan now has 28,680, while the runtime has only 25 materials, 133 material/form items, two machines and four Crusher recipes. The former `65/76` number therefore measured heading position rather than content completeness and is withdrawn.
+
+### D067 — Earlier TESTED labels prove a lane, not full subsystem parity
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** Phase 0-11 completeness audit / T127A-T129
+- **Context:** T000-T112 deliberately established narrow vertical slices. Their acceptance tests are valid, but rows such as worldgen, fluids, covers and machines could be misread as complete because the parity matrix used `TESTED` for the implemented slice.
+- **Decision:** Preserve the evidence from those tests but reopen every documented `starter`, `first`, `surrogate`, `deferred`, `remaining` or `broad ... out of scope` boundary under Phase 12. A subsystem row remains `CORE_MODEL` or `PLATFORM_PORT` until its complete GT6-owned base catalog is covered. T129, not an earlier slice test, is the only full-content completion gate.
+- **Legacy behavior:** All GT6-owned base gameplay content at the pinned revision remains in scope. Tests of one representative machine, pipe or vein family are architectural evidence, not permission to omit the rest.
+- **Intentional differences:** Optional foreign-mod dimensions and adapters remain Phase 13 after explicit classification; obsolete 1.7.10 platform mechanisms may use modern replacements. Base Overworld/Nether/End progression and GT6-owned content cannot be classified away as compatibility.
+- **Evidence:** The current worldgen lane implements four of 41 legacy large-vein registrations and none of the 77 small-ore, 48 bedrock-ore or 35 vanilla-style registrations. The runtime also has only two machines, six semantic fluids, one fluid-pipe family, one item-pipe family, five cover items and four item-processing recipes plus one fluid recipe. The detailed audit is `docs/PRE_PHASE_12_COMPLETENESS_AUDIT_2026-08-18.zh_CN.md`.
+
+### D068 — Full-surface discovery must include registered content and resources
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T120/T128
+- **Context:** The original T120 scanner covered seven domain-heavy categories but omitted independent items, blocks, registered MultiTile variants, entities, energy/transport types and resources. Closing only that queue could therefore report zero pending entries while leaving player-visible content undiscovered.
+- **Decision:** Upgrade the deterministic inventory to schema 2 and 13 categories. In addition to the original material/form/recipe/machine/fluid/cover/worldgen lanes, scan `addItem` registrations and item classes, block registrations/classes, every `aRegistry.add` MultiTile call, entity types, energy/connector types and every file under the GT6 asset namespace. Keep all new entries `UNREVIEWED`, retain file hashes/evidence and make exact regeneration part of `check`.
+- **Legacy behavior:** Preserve discoverability of the complete shipped GT6 content surface, including metadata-era registrations and resource variants that do not have one Java class per runtime identity.
+- **Intentional differences:** Registration expressions and loop-generated variants remain syntax candidates until semantic review expands them. Asset files are tracked individually for coverage/provenance but do not imply one runtime object each.
+- **Evidence:** Schema 2 contains 28,680 candidates: the original 5,886 plus 1,032 item, 171 block, 1,366 MultiTile registration, 4 entity, 82 energy/transport and 20,139 asset entries. Unit tests cover every category, the generated inventory has no duplicate key, and its aggregate digest is `6198c20b95a1937e055240b1871bc91c3c65336c45da316c4fd021d2e9bd907c`.
+
+### D069 — Coverage is terminal only when complete source semantics have evidence
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T128/T129
+- **Context:** A reviewed batch can prove one useful slice without covering every behavior represented by its legacy source line. Counting such a source entry as fully migrated would recreate the same false-completion problem at a smaller granularity.
+- **Decision:** Generate a deterministic semantic coverage ledger over every schema-2 T120 key. Terminal states are `MIGRATED`, `CANONICAL_ALIAS`, `MODERN_REPLACEMENT`, `PHASE_13_COMPAT` and `INTENTIONAL_DROP`, each with state-specific target, decision and test evidence requirements. Add nonterminal `PARTIALLY_MIGRATED` for tested slices. Normal `check` verifies the current ledger exactly; the separate T129 task fails unless both partial and unreviewed counts are zero.
+- **Legacy behavior:** Each legacy identity or mechanism remains visible until its complete relevant semantics have a modern disposition.
+- **Intentional differences:** Coverage is measured per discovery entry rather than by source lines compiled, task headings or registered item count. Asset and alias candidates may resolve to canonical targets instead of duplicate runtime registrations.
+- **Evidence:** Generator tests prove deterministic output, unknown/duplicate/evidence-free rejection, stale-output rejection and the complete/incomplete gate. The first real ledger has 28,680 entries: zero terminal, 20 partial reviewed material identities and 28,660 unreviewed. Its aggregate digest is `044c07959e5e4b4999640a1966f4606993a66760c3be529594761ff16d0e3bc5`; `verifyPhase12Coverage` must fail at this state.

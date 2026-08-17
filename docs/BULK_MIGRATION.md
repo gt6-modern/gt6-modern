@@ -17,7 +17,13 @@ The `migration-tools` module scans the read-only GT6 reference at
 | Fluid aliases | 453 |
 | Cover classes/registrations | 78 |
 | Worldgen classes/registrations | 346 |
-| Total | 5,886 |
+| Standalone item registrations/classes | 1,032 |
+| Block registrations/classes | 171 |
+| MultiTile registrations | 1,366 |
+| Entities | 4 |
+| Energy/transport types | 82 |
+| Asset files | 20,139 |
+| Total | 28,680 |
 
 These counts describe syntax candidates, not unique gameplay objects and not
 completed content. Recipe registration calls and some cover registrations are
@@ -40,7 +46,7 @@ files and aggregate digest.
 ## T121–T126 reviewed generation boundary
 
 `migration/reviewed/batch-001-metals.json` is the first executable review
-input. It is deliberately separate from the 5,886-row discovery inventory.
+input. It is deliberately separate from the 28,680-row discovery inventory.
 The generator reads every sorted JSON batch in that directory, preserves each
 20–50-material review boundary, then performs global ID/key collision checks
 before emitting one accumulated runtime catalog. A later batch therefore adds
@@ -89,12 +95,23 @@ Phase 12 or authorize Phase 13.
 
 ## T128 semantic closure ledger
 
-The discovery inventory is alias-heavy syntax, not 5,886 independent runtime
+The discovery inventory is alias-heavy syntax, not 28,680 independent runtime
 objects. A second deterministic ledger must nevertheless resolve every source
 entry to `MIGRATED`, `CANONICAL_ALIAS`, `MODERN_REPLACEMENT`,
 `PHASE_13_COMPAT` or `INTENTIONAL_DROP`. The latter four states require a
 canonical target or cited decision as applicable. No `UNREVIEWED` or
 `DROP_PENDING` entry is allowed at the final gate.
+
+During migration, `PARTIALLY_MIGRATED` records a tested slice whose complete
+source semantics are not yet covered. It requires a modern target and test
+evidence, remains pending and fails T129. Batch 001's 20 material identities
+currently use this state because their five item forms do not yet cover each
+legacy material's full capabilities and processing behavior.
+
+`generateSemanticCoverage` writes the tracked ledger and per-category summary.
+`verifySemanticCoverage` is part of normal `check`; it proves deterministic
+current accounting. `verifyPhase12Coverage` additionally requires zero partial
+and zero unreviewed entries and is expected to fail until full migration ends.
 
 ## T129 completion rule
 

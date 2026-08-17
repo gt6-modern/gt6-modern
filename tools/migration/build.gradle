@@ -46,6 +46,7 @@ def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
 }
 
 def reviewedBatches = rootProject.layout.projectDirectory.dir('migration/reviewed')
+def semanticResolutions = rootProject.layout.projectDirectory.dir('migration/resolutions')
 
 tasks.register('generateReviewedContent', JavaExec) {
     group = 'migration'
@@ -69,13 +70,46 @@ def verifyReviewedContent = tasks.register('verifyReviewedContent', JavaExec) {
         '--batch', reviewedBatches.asFile.absolutePath
 }
 
+tasks.register('generateSemanticCoverage', JavaExec) {
+    group = 'migration'
+    description = 'Generates the fail-closed T128 semantic coverage ledger.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.SemanticCoverageGenerator'
+    args 'generate',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--resolutions', semanticResolutions.asFile.absolutePath
+}
+
+def verifySemanticCoverage = tasks.register('verifySemanticCoverage', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the current T128 coverage ledger without claiming completion.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.SemanticCoverageGenerator'
+    args 'verify',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--resolutions', semanticResolutions.asFile.absolutePath
+}
+
+tasks.register('verifyPhase12Coverage', JavaExec) {
+    group = 'verification'
+    description = 'T129 gate: fails until every T120 entry has a terminal reviewed resolution.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.SemanticCoverageGenerator'
+    args 'verify-complete',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--resolutions', semanticResolutions.asFile.absolutePath
+}
+
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory, verifyReviewedContent
+    dependsOn verifyLegacyInventory, verifyReviewedContent, verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

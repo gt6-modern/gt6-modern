@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "batchId": "phase12-batch-001-material-identities",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "materials/130-c536078ac306284d",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/aluminium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/510-cc768e55d5deb311",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/antimony",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/830-0089e849d9fd21f7",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/bismuth",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/240-c159d2996ac2b463",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/chromium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/270-0b33e0da8bdb0acc",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/cobalt",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/770-9252d4007b07292f",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/iridium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/820-0a9f0ee76e5746ee",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/lead",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/30-f25ed1a9abf0dddf",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/lithium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/120-e764dff04c41b903",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/magnesium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/250-16c42c7b9412c506",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/manganese",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/420-2b696e5eb918b62d",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/molybdenum",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/600-5a863c0976a061b0",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/neodymium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/280-d3959338f58c357e",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/nickel",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/760-312709ecf7246a9d",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/osmium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/460-f5b3c3c1915e4860",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/palladium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/780-0a323ad1ff6329b9",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/platinum",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/470-ea867cb804b0ac13",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/silver",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/220-c4589cb1cd243621",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/titanium",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/740-acef09527c226760",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/tungsten",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "materials/300-2a97e81dbb1615e5",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:material/zinc",
+      "decision": "D063/D065",
+      "evidence": "Reviewed batch 001 material identity is compiled into GeneratedBulkMaterials and registered through the accumulated material catalog.",
+      "testEvidence": [
+        "StarterMaterialsTest",
+        "StarterRegistrationPlanTest",
+        "GeneratedStarterResourcesTest",
+        "LocalizationResourcesTest"
+      ]
+    }
+  ]
+}

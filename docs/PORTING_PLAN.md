@@ -1286,13 +1286,16 @@ Output a machine-readable report and provenance map.
 
 Do not automatically trust generated output; validate.
 
-Implemented under D062 as the independent Java 21 `migration-tools` module.
-The pinned snapshot contains 5,886 deterministic candidates across all seven
-required categories, plus a stable provenance map and summary. Every candidate
-is `UNREVIEWED` even when syntax extraction is exact. Source-relative paths,
-one-based lines, whole-file SHA-256 and bounded evidence make each row
-auditable. Known cross-category sentinels, duplicate-key/source validation,
-unit tests and exact tracked-output regeneration are wired into `check`.
+Implemented under D062/D068 as the independent Java 21 `migration-tools`
+module. The first seven-category snapshot contained 5,886 candidates, but the
+full-surface audit showed that it omitted standalone items, blocks, registered
+MultiTile variants, entities, energy/transport types and assets. Schema 2 now
+contains 28,680 deterministic candidates across 13 categories, plus a stable
+provenance map and summary. Every candidate is `UNREVIEWED` even when syntax
+extraction is exact. Source-relative paths, one-based lines, whole-file SHA-256
+and bounded evidence make each row auditable. Cross-category sentinels,
+duplicate-key/source validation, unit tests and exact tracked-output
+regeneration are wired into `check`.
 
 ## T121 — Material migration generator
 
@@ -1433,6 +1436,15 @@ other GT6-owned world content needed by base progression. Rework height and
 host rules for Minecraft 1.21.1 explicitly; do not mechanically shift legacy Y.
 Run fixed-seed abundance and determinism tests after every worldgen batch.
 
+The T100–T103 implementation is only the proven first lane: four of 41 legacy
+large-vein registrations and eight owned Copper/Iron/Gold/Tin host blocks. The
+closure audit must also resolve the 77 small-ore, 48 bedrock-ore and 35
+vanilla-style ore registrations, plus fluid springs, stone layers, rocks, pits,
+hives, trees/plants, logs, rivers/swamps/oceans and other GT6-owned generation.
+Registrations that exist solely for an optional foreign dimension belong to
+`PHASE_13_COMPAT`; Overworld, Nether, End and GT6-owned base progression may
+not be deferred that way.
+
 ## T127H — Complete assets and localization
 
 Provide provenance-audited non-logo assets, models, blockstates, animations,
@@ -1442,7 +1454,7 @@ automated resource checks must cover the complete registry.
 
 ## T128 — Semantic inventory closure
 
-Produce a deterministic de-duplicated coverage ledger for all 5,886 T120
+Produce a deterministic de-duplicated coverage ledger for all 28,680 T120
 candidates. Every candidate must resolve to exactly one of:
 
 - `MIGRATED` — implemented and linked to tests;
@@ -1456,6 +1468,14 @@ candidates. Every candidate must resolve to exactly one of:
 `UNREVIEWED`, `DROP_PENDING`, missing source keys and undocumented many-to-one
 mappings fail the gate. Candidate counts are never used as content-completion
 percentages.
+
+The fail-closed ledger infrastructure is implemented under D069. Normal
+`check` verifies that the tracked ledger exactly matches the inventory and
+reviewed resolution batches without claiming completeness. The separate
+`verifyPhase12Coverage` task is the T129 exit gate. Its current honest baseline
+is zero terminal entries, 20 `PARTIALLY_MIGRATED` batch-001 material entries
+and 28,660 `UNREVIEWED` entries; partial work is visible but does not count as
+completion.
 
 ## T129 — Phase 12 full-content exit gate
 

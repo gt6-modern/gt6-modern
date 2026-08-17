@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "inventoryEntryCount": 28680,
+  "terminalEntryCount": 0,
+  "partiallyMigratedEntryCount": 20,
+  "unreviewedEntryCount": 28660,
+  "pendingEntryCount": 28680,
+  "complete": false,
+  "coverageBasisPoints": 0,
+  "reviewedBasisPoints": 6,
+  "resolutionCounts": {
+    "UNREVIEWED": 28660,
+    "PARTIALLY_MIGRATED": 20,
+    "CANONICAL_ALIAS": 0,
+    "INTENTIONAL_DROP": 0,
+    "MIGRATED": 0,
+    "MODERN_REPLACEMENT": 0,
+    "PHASE_13_COMPAT": 0
+  },
+  "categories": {
+    "materials": {
+      "inventory": 1115,
+      "terminal": 0,
+      "partiallyMigrated": 20,
+      "unreviewed": 1095,
+      "resolutionCounts": {
+        "UNREVIEWED": 1095,
+        "PARTIALLY_MIGRATED": 20,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "prefixes_forms": {
+      "inventory": 452,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 452,
+      "resolutionCounts": {
+        "UNREVIEWED": 452,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "recipes": {
+      "inventory": 3187,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 3187,
+      "resolutionCounts": {
+        "UNREVIEWED": 3187,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "machines": {
+      "inventory": 255,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 255,
+      "resolutionCounts": {
+        "UNREVIEWED": 255,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "fluids": {
+      "inventory": 453,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 453,
+      "resolutionCounts": {
+        "UNREVIEWED": 453,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "covers": {
+      "inventory": 78,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 78,
+      "resolutionCounts": {
+        "UNREVIEWED": 78,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "worldgen": {
+      "inventory": 346,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 346,
+      "resolutionCounts": {
+        "UNREVIEWED": 346,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "items": {
+      "inventory": 1032,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 1032,
+      "resolutionCounts": {
+        "UNREVIEWED": 1032,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "blocks": {
+      "inventory": 171,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 171,
+      "resolutionCounts": {
+        "UNREVIEWED": 171,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "multitile_registrations": {
+      "inventory": 1366,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 1366,
+      "resolutionCounts": {
+        "UNREVIEWED": 1366,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "entities": {
+      "inventory": 4,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 4,
+      "resolutionCounts": {
+        "UNREVIEWED": 4,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "energy_transport": {
+      "inventory": 82,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 82,
+      "resolutionCounts": {
+        "UNREVIEWED": 82,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    },
+    "assets": {
+      "inventory": 20139,
+      "terminal": 0,
+      "partiallyMigrated": 0,
+      "unreviewed": 20139,
+      "resolutionCounts": {
+        "UNREVIEWED": 20139,
+        "PARTIALLY_MIGRATED": 0,
+        "CANONICAL_ALIAS": 0,
+        "INTENTIONAL_DROP": 0,
+        "MIGRATED": 0,
+        "MODERN_REPLACEMENT": 0,
+        "PHASE_13_COMPAT": 0
+      }
+    }
+  },
+  "gate": "T129 requires zero UNREVIEWED entries and evidence-backed terminal resolutions"
+}
