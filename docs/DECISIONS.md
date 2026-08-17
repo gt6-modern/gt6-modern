@@ -690,3 +690,36 @@ Do not record routine implementation details.
 - **Legacy behavior:** Preserve discoverability of material/form tables, recipe maps and calls, machine classes, fluid aliases, Cover implementations/registrations and worldgen implementations/registrations at the fixed reference revision.
 - **Intentional differences:** The inventory describes syntax candidates rather than instantiated runtime registries. It deliberately does not evaluate legacy Java, resolve aliases, expand loops or infer modern IDs. Candidate counts are not parity percentages.
 - **Evidence:** Unit fixtures cover every category, deterministic byte output, all-unreviewed state, commit validation and stale-output rejection. The full pinned scan produced 5,886 candidates: 1,115 materials, 452 prefixes/forms, 3,187 recipes, 255 machines, 453 fluids, 78 covers and 346 worldgen entries. Copper/dust/Crusher/Steam Engine/steam/Shutter/Copper-vein sentinels, unique keys and source evidence validate the result; a second generation has the same aggregate digest `3af7b1c5f62821b71e29582af77366c797ddfde7d53aeae4ef2af90bd974b24c`.
+
+### D063 — Only reviewed source mappings may generate runtime content
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T121-T123
+- **Context:** T120 intentionally inventories syntax without approving semantics. Directly generating thousands of registrations from that queue would turn parser confidence into gameplay policy and would silently recreate legacy combinations that no longer make sense on Minecraft 1.21.1.
+- **Decision:** Require separate `APPROVED_FOR_GENERATION` batches of 20–50 materials. Read all batch files in stable order, validate each review boundary and then check global IDs/symbols/recipes/translation keys before emitting one accumulated catalog, so a new batch cannot replace an earlier one. Every material and recipe cites a stable T120 source key at the pinned commit. Validate IDs, elements, thermals, colors, capability tags, texture families and stack definitions. Forms are capability-derived; batch 001 permits only dust, small dust, tiny dust, ingot and nugget. Move the four already accepted starter Crusher recipes behind the same reviewed generator without changing their values; infer no new recipe.
+- **Legacy behavior:** Preserve explicitly reviewed material identities/properties, the five selected prefix shapes and the existing four Crusher definitions.
+- **Intentional differences:** Mutable legacy material/prefix tables, automatic all-prefix expansion, runtime recipe registration and unreviewed processing tags are replaced by deterministic generated sources. DULL and ROUGH presentation choices use the closest currently imported static `METALLIC` template until a later reviewed art batch; this does not alter material identity.
+- **Evidence:** Generator tests prove deterministic output and stale-file rejection. Batch 001 produces 20 materials, 100 unique form variants and four unchanged recipes. Exact accumulated generation is wired into `check`; manifest payload digest is `35e5c0bc80d07d5e0d6b5cb635c09b2b54dc7cf4ca5e24077b9c2768452d46cd`.
+
+### D064 — Bulk localization preserves human text and license boundaries
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T124-T126
+- **Context:** Bulk items need stable keys and repeatable coverage, but regenerating catalogs must not erase edited Chinese terminology or copy separately licensed community strings into the base mod.
+- **Decision:** Generate a deterministic content catalog, translation diff, reviewed legacy-key map, community reconciliation and localization QA report from the approved batch. Existing `en_us`/`zh_cn` values take precedence; key collisions fail. Keep community values absent unless their source is deliberately provided for an external artifact. Check UTF-8, canonical parity, indexed placeholders, missing/stale batch keys and the deliberately partial structurally different `en_ud` lane. Document the normal translation-only resource-pack contribution path.
+- **Legacy behavior:** Preserve reviewed legacy key relationships and human-facing material/form terminology while keeping gameplay identity language-neutral.
+- **Intentional differences:** Static Minecraft language JSON and reports replace runtime `LanguageHandler` injection. The LGPL base repository records 100 approved community-key remaps but bundles none of the CC-BY-NC-SA values.
+- **Evidence:** After datagen, `en_us` and `zh_cn` each contain 190 keys; all 100 batch Chinese values are preserved. Missing, stale, collision and placeholder issue arrays are empty. `en_ud` is UTF-8 and intentionally partial. Two datagen runs produced identical aggregate digest `3f0095b323869cf1dd18680b728e8c6ed3c80867c7455305fc5f0663a882cb4a`.
+
+### D065 — The first bulk batch proves the pipeline without claiming broad parity
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T127+
+- **Context:** Completing the generators alone would not prove that generated definitions survive the actual material registry, NeoForge item registration, common tags, datagen, localization, client models and item-state audit.
+- **Decision:** Register batch 001's 20 reviewed elemental metals through the existing adapters, producing exactly 100 stateless item variants and reusing the already audited GT6 non-logo material templates. Keep ore/crushed forms, new processing recipes, machines, covers, transport families and RU/HU/EU out until a real reviewed batch requires them. Treat T127+ as repeatable small batches, not one unlimited migration task.
+- **Legacy behavior:** Preserve reviewed material colors and static texture-family vocabulary so the new items remain visually distinct and resource-pack compatible.
+- **Intentional differences:** Batch 001 provides catalog identity and valid forms only; it does not invent obtainability or processing chains. The historical `Starter*` adapter class names remain internal implementation names for now and do not limit the registered catalog.
+- **Evidence:** The deterministic registry contains 25 materials and 133 material/form items; the item-state audit covers all 151 current items. Datagen emits 100 new layered models and 100 common tags, with exact model/tag/language tests covering every variant. The exact final jar (`4430a73b883661f27360fb083d3d41948340f353072741776dec1407f2088a2d`) loaded on the isolated NeoForge 21.1.248 server. Optimized FPS 3.1.23 then proved all 20 server-owned ingot IDs and captured the complete inventory plus Chinese Aluminium/Zinc tooltips; screenshot hashes and manual inspection are recorded in the Phase 12 completion report.

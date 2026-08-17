@@ -36,3 +36,49 @@ inventory entries and unknown source hashes.
 `check` task depends on that verifier. The inventory excludes timestamps and
 absolute paths, so another checkout of the same source commit produces the same
 files and aggregate digest.
+
+## T121–T126 reviewed generation boundary
+
+`migration/reviewed/batch-001-metals.json` is the first executable review
+input. It is deliberately separate from the 5,886-row discovery inventory.
+The generator reads every sorted JSON batch in that directory, preserves each
+20–50-material review boundary, then performs global ID/key collision checks
+before emitting one accumulated runtime catalog. A later batch therefore adds
+to rather than overwrites earlier content. The generator rejects an unapproved
+batch, a mismatched legacy commit, an
+unknown T120 source key, duplicate/colliding IDs or translation keys,
+unsupported forms/tags, invalid elemental data and a batch outside the 20–50
+material review window.
+
+From the repository root:
+
+```bash
+./gradlew :migration-tools:generateReviewedContent
+./gradlew :migration-tools:verifyReviewedContent
+```
+
+Generation writes pure-core material and recipe Java, NeoForge presentation
+data, reviewed form/content catalogs, translation diffs, community-key
+reconciliation, localization QA and a payload manifest. `check` regenerates all
+ten outputs in memory and rejects byte drift.
+
+Batch 001 contains 20 elemental metals and exactly 100 supported item variants
+(dust, small dust, tiny dust, ingot and nugget). It does not grant ore forms,
+machine recipes or broader processing semantics. The four generated Crusher
+recipes are the previously reviewed starter definitions, moved behind the same
+source/provenance gate without changing their behavior.
+
+## T127+ batch procedure
+
+For every later batch:
+
+1. select T120 entries and inspect the pinned source;
+2. record a small reviewed mapping with intentional differences;
+3. generate and review the exact diff;
+4. run datagen twice and compare aggregate digests;
+5. run unit, resource, dedicated-server and applicable graphical checks;
+6. update decisions, mapping, parity and provenance before committing.
+
+Raw T120 candidates never become runtime registrations. Other covers,
+transport families and RU/HU/EU are introduced only when a real machine batch
+requires them.

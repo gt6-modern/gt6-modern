@@ -51,6 +51,14 @@ pinned `legacy-reference` and emit review reports, but neither `core` nor
 an explicit `UNREVIEWED` state. Later generators may consume only separate
 reviewed mappings, never the raw inventory as executable content.
 
+T121–T126 implement that second gate. A reviewed batch cites stable T120 source
+keys and generates checked-in pure-core definitions plus platform presentation
+sources and QA reports. Runtime modules compile those generated sources, but
+retain no dependency on `migration-tools`; a clean checkout can build without
+executing legacy code. T127's first batch registers 20 reviewed metals through
+the existing material/form adapter, proving the path without widening forms,
+recipes, energy families or machine scope.
+
 ## 3. Why not compile the legacy source?
 
 Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.

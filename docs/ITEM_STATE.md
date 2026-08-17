@@ -14,13 +14,13 @@ inventory, active recipes, fluids, topology or energy into the item. A later
 machine-retention feature would be a separate gameplay decision with explicit
 loss/duplication tests, not an automatic serialization shortcut.
 
-## T071 audit, extended by T103
+## T071 audit, extended by T103 and T127
 
-The current 51 items are classified as follows:
+The current 151 items are classified as follows:
 
 | Category | Count | State owner |
 |---|---:|---|
-| Core material/form items | 33 | Registry identity plus vanilla stack count |
+| Core material/form items | 133 | Registry identity plus vanilla stack count |
 | Host-specialized deepslate ore BlockItems | 4 | Registry identity plus vanilla stack count |
 | Machine BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
 | Transport BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |

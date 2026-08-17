@@ -33,6 +33,9 @@ T111 supersedes the temporary vanilla Crusher and Steam Engine art with 42
 exact non-logo GT6 machine files. All source/destination SHA-256 pairs match.
 The generated JSON applies the existing Bronze color and selects synchronized
 state layers; no image bytes are edited.
+T127 batch 001 adds no image files. Its 100 item models reuse the exact
+non-logo `METALLIC`, `COPPER` and `SHINY` GT6 shape templates already recorded
+for T110, with reviewed per-material colors and texture-family mappings.
 The Phase 7 player-validation follow-up makes machine direction visible by
 referencing Minecraft's built-in Copper Bulb, Cut Copper, Blast Furnace,
 Polished Deepslate and Deepslate Tiles textures. No texture file is copied.

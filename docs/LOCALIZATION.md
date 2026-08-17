@@ -82,6 +82,15 @@ Gold and Tin block names. Datagen now keeps 90 canonical `en_us` and 90 complete
 `zh_cn` entries in parity; worldgen identities and processing never depend on
 those display names.
 
+T124–T126 extend the same catalog through an approved Phase 12 batch. Twenty
+reviewed metals add 100 material/form item keys. Generation preserves an
+existing human `zh_cn` value instead of overwriting it, reports missing/stale
+keys and collisions, and emits community-key reconciliation without bundling
+the separately licensed translation values. After batch 001, `en_us` and
+`zh_cn` each contain 190 UTF-8 keys with identical coverage and placeholder
+signatures; `en_ud` remains a deliberately partial resource-only structural
+test. The contributor procedure is in `docs/TRANSLATING.md`.
+
 T072 adds localized stopped/resumed action feedback for the Bronze Steam
 Engine. The server sends stable translation keys after accepting a validated
 request; each receiving client resolves its own language.

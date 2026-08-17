@@ -92,8 +92,12 @@ bash qa/run-acceptance.sh
 - `neoforge/build/visual-qa/screenshots/17-t111-crusher-states.png`
 - `neoforge/build/visual-qa/screenshots/18-t111-steam-engine-states.png`
 - `neoforge/build/visual-qa/screenshots/19-t112-steam-energy-bands.png`
+- `neoforge/build/visual-qa/screenshots/20-t127-bulk-metals-inventory.png`
+- `neoforge/build/visual-qa/screenshots/21-t127-aluminium-ingot-tooltip.png`
+- `neoforge/build/visual-qa/screenshots/22-t127-zinc-ingot-tooltip.png`
 - `neoforge/build/visual-qa/report/t112-energy-band-assertions.txt`
 - `neoforge/build/visual-qa/report/t112-color-pixel-assertions.txt`
+- `neoforge/build/visual-qa/report/t127-bulk-material-inventory.txt`
 - `neoforge/build/visual-qa/report/summary.txt`
 
 截图来自 Xvfb 中真实运行的 1280×720 NeoForge 客户端，连接状态同时由
@@ -152,6 +156,22 @@ T112 先做动态渲染必要性审计：粉碎机已有真实资源动画，继
 
 这个动态层只绘制蒸汽机正面的 6×6 储能核心；外壳、朝向和停止/待机/运行
 边框仍由普通资源模型负责，也没有新增自定义网络负载或客户端机器权限。
+
+## Phase 12 / T127 首批材料图形场景
+
+脚本把首批 20 种新金属锭放入真实玩家生存物品栏，而不是把图标后期拼到
+截图上：
+
+1. RCON 逐项写入并读取 Aluminium 到 Zinc 的 20 个 `gt6modern:*_ingot`
+   注册 ID，完整原始结果写入 `t127-bulk-material-inventory.txt`。
+2. `20-t127-bulk-metals-inventory.png` 在鼠标移出背包后显示全部 20 个锭，
+   用于检查形状、着色和缺失纹理。
+3. 第 21、22 张截图分别悬停批次两端的铝锭与锌锭，高级提示同时展示中文
+   名称和稳定注册 ID。
+4. 100 个 dust/small_dust/tiny_dust/ingot/nugget 组合由资源测试逐项覆盖；
+   截图是代表性图形冒烟测试，不冒充全部 100 个物品的人工审美检查。
+5. 客户端仍固定为 Optimized FPS 3.1.23，并要求没有 GT6 缺失模型、纹理或
+   GT6 transformer 调用栈。
 
 ## Phase 10 世界生成审计
 

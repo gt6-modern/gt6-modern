@@ -1300,15 +1300,34 @@ Generate modern definitions from reviewed mappings.
 
 Batch size: roughly 20–50 materials per task/review.
 
+Completed under D063. `ReviewedContentGenerator` accepts only a checked-in
+`APPROVED_FOR_GENERATION` batch whose source keys exist in the T120 inventory
+at the pinned legacy commit. It validates IDs, elemental/thermal/color data,
+capability tags and texture-family choices before emitting pure-core material
+definitions. It reads sorted batch files, enforces 20–50 entries per file and
+checks global collisions before accumulating them, so later batches cannot
+overwrite earlier ones. The first reviewed batch contains 20 elemental metals.
+
 ## T122 — Form/item generation expansion
 
 Only produce valid combinations according to core rules.
+
+Completed for the first batch. The reviewed capability tags permit exactly
+five forms per material: dust, small dust, tiny dust, ingot and nugget. The
+generated report and runtime registration plan agree on 100 unique variants;
+ore, crushed and other unsupported combinations are not inferred.
 
 ## T123 — Recipe migration generator
 
 Transform reviewed legacy definitions into modern data/core definitions.
 
 Batch and test.
+
+Completed as a reviewed-source generator boundary. The four already accepted
+Copper/Gold/Iron/Tin Crusher recipes now come from the reviewed batch and
+generate the same immutable core definitions and data JSON as before. No new
+gameplay recipe was inferred for the 20 metals; later recipes require their own
+reviewed mappings and real machine consumers.
 
 ## T124 — Translation-key/content catalog generator
 
@@ -1323,6 +1342,11 @@ Do not overwrite human translations blindly.
 - existing human `zh_cn` values are preserved;
 - key collisions fail validation.
 
+Completed under D064. The first batch emits 100 stable item keys, a complete
+content catalog and missing/stale/collision reports. Existing human `zh_cn`
+values win over regenerated defaults. After datagen, `en_us` and `zh_cn` each
+contain 190 keys and the batch diff has no missing, stale or collision entry.
+
 ## T125 — Community translation reconciliation
 
 Re-run legacy/community translation imports against the bulk modern catalog.
@@ -1330,6 +1354,11 @@ Re-run legacy/community translation imports against the bulk modern catalog.
 Produce exact matches, reviewed remaps, a manual-review queue, missing translations, stale legacy entries and a terminology consistency report.
 
 Do not silently machine-translate unresolved strings into the canonical repository.
+
+Completed for batch 001 as a license-safe reconciliation report: 100 reviewed
+legacy-key remaps are recorded without copying values from the separately
+licensed community source. Exact matches, manual review, missing values and
+stale targets remain explicit arrays rather than silent fallbacks.
 
 ## T126 — Localization QA and contribution workflow
 
@@ -1343,6 +1372,12 @@ Implement:
 
 Verify at least `en_us`, `zh_cn`, and one additional structurally different locale when available.
 
+Completed under D064. `localization-qa.json` checks UTF-8, full canonical
+parity, placeholders and batch missing/stale keys for `en_us` and `zh_cn`, and
+records the deliberately partial upside-down-English `en_ud` resource-only
+test locale as the third structural lane. `docs/TRANSLATING.md` defines the
+contribution and translation-only resource-pack workflow.
+
 ## T127+ — Content batches
 
 Each batch:
@@ -1354,6 +1389,14 @@ Each batch:
 6. stop.
 
 Never ask Codex to "port all remaining recipes" in one task.
+
+First batch completed: Aluminium, Antimony, Bismuth, Chromium, Cobalt,
+Iridium, Lead, Lithium, Magnesium, Manganese, Molybdenum, Neodymium, Nickel,
+Osmium, Palladium, Platinum, Silver, Titanium, Tungsten and Zinc. Their 100
+items, common tags, models and English/Chinese names are registered and tested.
+This is one reviewed content slice, not broad GT6 parity. T095+ covers, other
+transport families and RU/HU/EU stay demand-driven and are not expanded merely
+because the batch generator exists.
 
 ---
 
