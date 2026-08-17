@@ -15,12 +15,16 @@ class StarterMaterialsTest {
             new RgbaColor(200, 200, 200, 255));
         assertElement(StarterMaterials.COPPER, "Cu", 29, 34, 1357, 2835,
             new RgbaColor(255, 130, 90, 255));
+        assertElement(StarterMaterials.GOLD, "Au", 79, 117, 1337, 3129,
+            new RgbaColor(255, 230, 80, 255));
         assertElement(StarterMaterials.TIN, "Sn", 50, 68, 505, 2875,
             new RgbaColor(220, 220, 220, 255));
 
         assertTrue(StarterMaterials.IRON.hasTag(MaterialTags.NEVER_FURNACE));
         assertFalse(StarterMaterials.IRON.hasTag(MaterialTags.FURNACE_SMELTABLE));
         assertTrue(StarterMaterials.COPPER.hasTag(MaterialTags.FURNACE_SMELTABLE));
+        assertFalse(StarterMaterials.GOLD.hasTag(MaterialTags.FURNACE_SMELTABLE));
+        assertTrue(StarterMaterials.GOLD.hasTag(MaterialTags.SOFT));
         assertTrue(StarterMaterials.TIN.hasTag(MaterialTags.SOLDERING_MATERIAL));
     }
 
@@ -46,11 +50,12 @@ class StarterMaterialsTest {
     void starterRegistryIsCompleteAndDeterministic() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
-        assertEquals(4, registry.size());
+        assertEquals(5, registry.size());
         assertEquals(
             List.of(
                 StarterMaterials.BRONZE,
                 StarterMaterials.COPPER,
+                StarterMaterials.GOLD,
                 StarterMaterials.IRON,
                 StarterMaterials.TIN
             ),

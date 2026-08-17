@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.junit.jupiter.api.Test;
+
+class OreBlockResolverTest {
+    @Test
+    void everyStarterHostVariantUsesGt6OwnedBlocksAndNeverVanilla() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        for (MaterialId material : new MaterialId[] {
+            StarterMaterials.COPPER_ID,
+            StarterMaterials.GOLD_ID,
+            StarterMaterials.IRON_ID,
+            StarterMaterials.TIN_ID
+        }) {
+            String path = material.value().path();
+            Block stone = block(resolver, material, OreHostRock.STONE);
+            Block deepslate = block(resolver, material, OreHostRock.DEEPSLATE);
+            assertEquals(Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(), stone);
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
+                deepslate
+            );
+        }
+        assertNotEquals(Blocks.COPPER_ORE, block(
+            resolver, StarterMaterials.COPPER_ID, OreHostRock.STONE
+        ));
+        assertNotEquals(Blocks.DEEPSLATE_GOLD_ORE, block(
+            resolver, StarterMaterials.GOLD_ID, OreHostRock.DEEPSLATE
+        ));
+    }
+
+    @Test
+    void ownedLookupReceivesTheHostFamily() {
+        OreBlockResolver resolver = new OreBlockResolver((material, hostRock) -> Optional.of(
+            hostRock == OreHostRock.STONE ? Blocks.COAL_ORE : Blocks.DEEPSLATE_COAL_ORE
+        ));
+
+        assertEquals(Blocks.COAL_ORE, block(
+            resolver, StarterMaterials.GOLD_ID, OreHostRock.STONE
+        ));
+        assertEquals(Blocks.DEEPSLATE_COAL_ORE, block(
+            resolver, StarterMaterials.GOLD_ID, OreHostRock.DEEPSLATE
+        ));
+    }
+
+    @Test
+    void unapprovedHostAndUnknownMaterialAreNotReplaced() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        assertTrue(resolver.resolve(StarterMaterials.COPPER_ID, Blocks.NETHERRACK.defaultBlockState()).isEmpty());
+        assertTrue(
+            resolver.resolve(MaterialId.gt6Modern("unknown"), OreHostRock.STONE).isEmpty()
+        );
+    }
+
+    private static Block block(
+        OreBlockResolver resolver,
+        MaterialId material,
+        OreHostRock host
+    ) {
+        return resolver.resolve(material, host).orElseThrow().getBlock();
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath("gt6modern", path);
+    }
+}

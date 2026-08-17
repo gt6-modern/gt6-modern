@@ -1,0 +1,176 @@
+# GT6 Modern World-Generation Model
+
+## Phase 10 task boundaries
+
+T100 defines only immutable, Minecraft-free ore-vein semantics in `core`.
+T101 adds the pure placement plan and the NeoForge 1.21.1 adapter, but does not
+register a configured feature, placed feature or biome modifier and therefore
+does not change an existing or newly generated world. T102 owns fixed-seed
+determinism/distribution/performance evidence, and T103 owns the first reviewed
+content batch and activation data.
+
+## Verified legacy large-vein semantics
+
+The pinned `WorldgenOresLarge` definition contains:
+
+- a default-enabled flag and per-world/dimension configuration override;
+- a random selection weight;
+- minimum and maximum height inputs;
+- density and horizontal size controls;
+- minimum distance from spawn;
+- optional surface indicator rocks;
+- four material roles: `top`, `bottom`, `between` and `spread`;
+- membership in one or more dimension/environment lists.
+
+The legacy generator chooses one enabled large vein by weight for candidate
+origins on a three-chunk grid. A selected base Y is below the configured upper
+height. Bottom and spread occupy offsets down to base Y - 1, while top and
+spread reach base Y + 5. T100 therefore keeps a signed inclusive lower bound
+for the base and an exclusive upper bound for all generated layers, and
+requires at least six levels between the configured bounds. The model exposes
+the actual minimum generated Y separately so T101 cannot lose the lower layer.
+
+Legacy large-vein registrations do not carry a per-vein biome whitelist.
+Biome names are used mainly to recognize special modded environments and to
+reject void/space environments when a provider is otherwise unknown. The
+modern scope supports exact dimension/biome IDs and tags without inventing a
+biome preference for every vein.
+
+## Pure-core types
+
+- `OreVeinId`: stable namespaced definition identity.
+- `OreVeinHeightRange`: signed minimum base Y, exclusive maximum layer Y and
+  the derived one-block-lower generated bound.
+- `OreVeinMaterials`: optional `top`, `bottom`, `between` and `spread` roles,
+  with at least one role required.
+- `WorldgenLocation`: dimension/biome IDs and tag snapshots supplied by an
+  adapter.
+- `WorldgenPlacementScope`: dimension and biome inclusion/exclusion rules.
+- `OreVeinDefinition`: weight, density, size, distance, indicator and material
+  semantics.
+- `OreVeinCatalog`: duplicate rejection, stable ordering, scope filtering and
+  standard half-open weighted selection from a caller-supplied roll.
+- `OreVeinRegion`: stable grid-cell identity and candidate enumeration across
+  positive and negative chunk coordinates.
+- `OreVeinPlacementPlanner`: seed-, dimension-, catalog-, spacing- and
+  region-derived selection, base height and footprint.
+- `OreVeinPlacement`: current-chunk-clipped ordered bottom/top/between/spread
+  attempts using position-stable density rolls.
+
+No core type imports Minecraft or NeoForge APIs.
+
+## T101 modern adapter
+
+`gt6modern:large_ore_vein` is a registered Minecraft 1.21.1 `Feature`. Its
+configuration names a code-validated ore-vein catalog and a 1-64 chunk grid
+spacing. Three chunks is the legacy scheduling baseline, not a final balance
+choice; T102 can change the value without replacing the generator.
+
+For every candidate that can intersect the current chunk, the adapter:
+
+1. verifies that the active catalog is biome-agnostic, then snapshots the
+   current dimension identity from a biome position inside the available
+   chunk; it never force-loads a candidate origin in a neighbouring chunk;
+2. derives one region identity from world seed, dimension, catalog, spacing and
+   region coordinates, independently of chunk generation order;
+3. applies spawn-distance rejection once to the whole region using the modern
+   shared spawn point;
+4. replays the planned attempts only inside the currently generated chunk and
+   build-height interval;
+5. replaces a block only when it belongs to
+   `minecraft:stone_ore_replaceables` or
+   `minecraft:deepslate_ore_replaceables`.
+
+The block resolver accepts only GT6 Modern-owned ore identities after the host
+check. A stone host maps to `gt6modern:<material>_ore`; a deepslate host maps to
+`gt6modern:deepslate_<material>_ore`. No material, including Copper, Iron or
+Gold, falls back to a vanilla ore block. A missing owned variant returns no
+placement, and no Netherrack or untagged mod-rock fallback exists. T103
+registers all eight normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
+catalogs fail explicitly until a future design can sample stable candidate
+biomes without querying unavailable world-generation neighbours.
+
+## T103 starter catalog
+
+`gt6modern:starter_overworld` uses the legacy three-chunk grid, a 16-block
+spawn exclusion and four direct-metal surrogate definitions:
+
+| Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Current four roles |
+|---|---:|---:|---:|---:|---|
+| Copper | `[-48, -16)` | 80 | 4 | 24 | Copper |
+| Gold | `[-40, -8)` | 5 | 3 | 16 | Gold |
+| Iron | `[-32, 16)` | 120 | 4 | 24 | Iron |
+| Tin | `[-8, 64)` | 170 | 5 | 24 | Tin |
+
+The weights, density and size come from the reviewed legacy Copper, Gold, Iron
+and Cassiterite registrations. Heights are individual signed-Y remaps. Direct
+metals temporarily replace compound roles not yet migrated; this is explicit
+surrogate content, not a claim that Pyrite, Chalcopyrite, Limonite, Stannite or
+Cassiterite have already been ported. Indicator rocks remain disabled.
+
+## Modern rewrite decisions
+
+T103 implements the following reviewed gates for the first real starter vein:
+
+1. **GT6-owned replacement.** D055 supersedes D049-D052. Copper, iron and gold
+   material roles use GT6 Modern normal/deepslate block families. T102 records
+   an unmodified vanilla baseline, then measures the replacement configuration;
+   coexistence is no longer the target. T103 enables GT6 veins only in the same
+   data change that removes the eight vanilla Overworld copper/iron/gold placed
+   features, preventing both double generation and a resource gap.
+2. **Signed world height.** Minecraft 1.21.1 Overworld terrain reaches negative
+   Y, while legacy `WorldgenOresLarge` clamps `MinHeight` to zero. Modern
+   definitions may use negative Y. D055 retains the earlier shallow/deep/cross-layer
+   remapping per vein rather than one mechanical global shift.
+3. **Stable dimensions.** Numeric 1.7.10 dimension IDs and provider-name probes
+   are not persisted. T101 adapts modern dimension keys/dimension-type tags and
+   biome keys/tags; optional mod-dimension content remains isolated from the
+   adapter.
+4. **Host rocks and block identity.** Stone, deepslate, netherrack and optional
+   modded host rocks require explicit replaceable targets and corresponding
+   GT6 ore/drop semantics. The first batch is Overworld-only and replaces only
+   the vanilla stone and deepslate ore-replaceable tags; untagged mod rocks are
+   not touched. Every enabled material needs both owned host variants.
+5. **Existing chunks.** World generation is for new chunks by default. No
+   retro-generation or rewriting of an existing test/player world is allowed
+   without a separate migration design and owner approval.
+6. **Atomic vanilla feature removal.** T101 activates no worldgen. T103 removes
+   `ore_iron_upper`, `ore_iron_middle`, `ore_iron_small`, `ore_gold_extra`,
+   `ore_gold`, `ore_gold_lower`, `ore_copper` and `ore_copper_large` from the
+   Overworld underground-ores step while enabling GT6 veins. Vanilla blocks
+   remain registered, and Nether Gold features remain untouched. Minecraft's
+   independent noise-router Copper/Iron veins are not placed features; D057
+   restores only their four native ore/raw states to Granite or Tuff during
+   `raw_generation`, before structures and modded placed features run.
+7. **Drops and processing.** Natural progression starts from GT6-owned ore
+   blocks and GT6 processing. Vanilla ore/raw items still exist for old worlds,
+   commands and other mods, but any machine compatibility inputs for them are
+   a later explicit decision. Nether Gold remains isolated from Overworld Gold.
+8. **External inspection.** D053 adds Amulet as a read-only view over a
+   disposable world copy. Independent fixed-seed reports remain authoritative;
+   an editor screenshot never substitutes for deterministic counts or save
+   invariants.
+
+Existing `gt6modern:copper_ore`, `gt6modern:iron_ore` and
+`gt6modern:tin_ore` registrations become the stone-host members of the active
+GT6 family under D055. They are no longer deprecated compatibility-only IDs.
+T103 registers `gt6modern:gold_ore` and all four
+`gt6modern:deepslate_<material>_ore` members before replacement worldgen is
+enabled. Missing members still deliberately fail closed.
+
+## Accepted activation and deferred behavior
+
+T103 now supplies the catalog, configured/placed features, vanilla removal,
+noise-vein cleanup, all eight block resources and four Crusher routes. Two
+fixed-seed replacement runs produced one exact digest, 70,691 GT6 ore blocks,
+25 vein identities and zero tracked vanilla ore/raw blocks. The audit generates
+the complete bounded chunk set before scanning final state and fixes Minecraft
+background generation to one thread only inside the reproducibility lane.
+
+Compound-mineral roles, indicator rocks, final drop/Fortune semantics, final
+GT6 ore textures and real-play abundance tuning remain deferred. The current
+169-chunk sample contains no Gold block because legacy weight 5 is rare; pure
+catalog tests prove Gold is selected elsewhere in the same deterministic map.
+Amulet UI inspection was deferred by the owner. Generated standard resources
+prove the eight identities are package-visible, but no editor-open/save claim
+is made.

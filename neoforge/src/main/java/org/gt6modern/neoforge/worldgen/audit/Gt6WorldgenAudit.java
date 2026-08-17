@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen.audit;
+
+import com.mojang.logging.LogUtils;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeSet;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.OreVeinCatalog;
+import org.gt6modern.core.worldgen.OreVeinPlacement;
+import org.gt6modern.core.worldgen.OreVeinPlacementPlanner;
+import org.gt6modern.core.worldgen.OreVeinRegion;
+import org.gt6modern.core.worldgen.WorldgenLocation;
+import org.gt6modern.core.worldgen.audit.WorldgenAuditBounds;
+import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
+import org.gt6modern.core.worldgen.audit.WorldgenDistributionAccumulator;
+import org.gt6modern.core.worldgen.audit.WorldgenDistributionSnapshot;
+import org.gt6modern.core.worldgen.audit.WorldgenVeinIdentity;
+import org.gt6modern.neoforge.worldgen.Gt6OreVeinCatalogs;
+import org.gt6modern.neoforge.worldgen.WorldgenLocationAdapter;
+import org.slf4j.Logger;
+
+/** Opt-in isolated-server scanner; normal game launches register no audit listener. */
+public final class Gt6WorldgenAudit {
+    public static final String FAILURE_FILE = "failure.txt";
+    private static final Logger LOGGER = LogUtils.getLogger();
+
+    private Gt6WorldgenAudit() {
+    }
+
+    public static void bootstrap() {
+        WorldgenAuditRequest.fromEnvironment(System.getenv()).ifPresent(request -> {
+            LOGGER.info(
+                "GT6 worldgen audit enabled: mode={}, chunks=({}, {})-({}, {})",
+                request.mode().serializedName(),
+                request.minimumChunkX(),
+                request.minimumChunkZ(),
+                request.maximumChunkX(),
+                request.maximumChunkZ()
+            );
+            NeoForge.EVENT_BUS.addListener(
+                (ServerStartedEvent event) -> onServerStarted(event, request)
+            );
+        });
+    }
+
+    private static void onServerStarted(
+        ServerStartedEvent event,
+        WorldgenAuditRequest request
+    ) {
+        try {
+            run(event.getServer().getLevel(Level.OVERWORLD), request);
+        } catch (Throwable throwable) {
+            LOGGER.error("GT6 worldgen audit failed", throwable);
+            writeFailure(request.outputDirectory(), throwable);
+        }
+    }
+
+    static void run(ServerLevel level, WorldgenAuditRequest request) throws Exception {
+        if (level == null) {
+            throw new IllegalStateException("Dedicated server has no Overworld level");
+        }
+        WorldgenAuditBounds bounds = request.bounds(
+            level.getMinBuildHeight(),
+            level.getMaxBuildHeight()
+        );
+        NamespacedId dimensionId = WorldgenLocationAdapter.adapt(
+            level.dimension().location()
+        );
+        WorldgenDistributionAccumulator accumulator =
+            new WorldgenDistributionAccumulator(
+                request.mode(),
+                level.getSeed(),
+                dimensionId,
+                request.configurationDigest(),
+                bounds,
+                request.yBandWidth()
+            );
+        Map<Block, NamespacedId> trackedBlocks = trackedBlocks();
+        List<LevelChunk> generatedChunks = new ArrayList<>(bounds.chunkCount());
+        List<Long> generationTimes = new ArrayList<>(bounds.chunkCount());
+        List<WorldgenChunkTiming> timings = new ArrayList<>(bounds.chunkCount());
+
+        for (int chunkX = bounds.minimumChunkX(); chunkX <= bounds.maximumChunkX(); chunkX++) {
+            for (int chunkZ = bounds.minimumChunkZ();
+                 chunkZ <= bounds.maximumChunkZ();
+                 chunkZ++) {
+                long generationStarted = System.nanoTime();
+                LevelChunk chunk = level.getChunk(chunkX, chunkZ);
+                long generationNanos = System.nanoTime() - generationStarted;
+                generatedChunks.add(chunk);
+                generationTimes.add(generationNanos);
+            }
+        }
+
+        // A neighboring chunk may run a feature that writes across its own border.
+        // Generate the complete bounded set before observing any final block state.
+        for (int index = 0; index < generatedChunks.size(); index++) {
+            LevelChunk chunk = generatedChunks.get(index);
+            long scanStarted = System.nanoTime();
+            scanChunk(level, chunk, bounds, trackedBlocks, accumulator);
+            long scanNanos = System.nanoTime() - scanStarted;
+            timings.add(new WorldgenChunkTiming(
+                chunk.getPos().x,
+                chunk.getPos().z,
+                generationTimes.get(index),
+                scanNanos
+            ));
+        }
+
+        if (request.catalogId().isPresent()) {
+            recordPlannedVeins(level, request, bounds, accumulator);
+        }
+        WorldgenDistributionSnapshot snapshot = accumulator.snapshot();
+        List<String> violations = WorldgenAuditReportWriter.write(
+            request.outputDirectory(),
+            snapshot,
+            timings,
+            SharedConstants.getCurrentVersion().getName(),
+            ModList.get().getModContainerById(Gt6ModernCore.MOD_ID)
+                .orElseThrow()
+                .getModInfo()
+                .getVersion()
+                .toString()
+        );
+        if (!violations.isEmpty()) {
+            throw new IllegalStateException(
+                "Worldgen audit invariant failure: " + String.join(",", violations)
+            );
+        }
+        LOGGER.info(
+            "GT6 worldgen audit passed: mode={}, chunks={}, ores={}, digest={}",
+            request.mode().serializedName(),
+            bounds.chunkCount(),
+            snapshot.observedOreBlocks(),
+            snapshot.deterministicDigest()
+        );
+    }
+
+    private static void scanChunk(
+        ServerLevel level,
+        LevelChunk chunk,
+        WorldgenAuditBounds bounds,
+        Map<Block, NamespacedId> trackedBlocks,
+        WorldgenDistributionAccumulator accumulator
+    ) {
+        int minimumX = chunk.getPos().getMinBlockX();
+        int minimumZ = chunk.getPos().getMinBlockZ();
+        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        for (int y = bounds.minimumBuildY(); y < bounds.maximumBuildYExclusive(); y++) {
+            for (int localZ = 0; localZ < 16; localZ++) {
+                for (int localX = 0; localX < 16; localX++) {
+                    int x = minimumX + localX;
+                    int z = minimumZ + localZ;
+                    target.set(x, y, z);
+                    BlockState state = chunk.getBlockState(target);
+                    NamespacedId blockId = trackedBlocks.get(state.getBlock());
+                    if (blockId == null) {
+                        continue;
+                    }
+                    ResourceLocation biomeId = level.getBiome(target)
+                        .unwrapKey()
+                        .orElseThrow(() -> new IllegalStateException(
+                            "Worldgen audit encountered an unregistered biome"
+                        ))
+                        .location();
+                    accumulator.recordOre(
+                        x,
+                        y,
+                        z,
+                        blockId,
+                        WorldgenLocationAdapter.adapt(biomeId)
+                    );
+                }
+            }
+        }
+    }
+
+    private static Map<Block, NamespacedId> trackedBlocks() {
+        Map<Block, NamespacedId> blocks = new IdentityHashMap<>();
+        for (NamespacedId id : WorldgenAuditPolicy.ALL_TRACKED_ORES) {
+            ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
+                id.namespace(),
+                id.path()
+            );
+            if (BuiltInRegistries.BLOCK.containsKey(location)) {
+                blocks.put(BuiltInRegistries.BLOCK.get(location), id);
+            }
+        }
+        return Map.copyOf(blocks);
+    }
+
+    private static void recordPlannedVeins(
+        ServerLevel level,
+        WorldgenAuditRequest request,
+        WorldgenAuditBounds bounds,
+        WorldgenDistributionAccumulator accumulator
+    ) {
+        ResourceLocation catalogLocation = request.catalogId().orElseThrow();
+        OreVeinCatalog catalog = Gt6OreVeinCatalogs.find(catalogLocation)
+            .orElseThrow(() -> new IllegalStateException(
+                "Worldgen audit catalog is not registered: " + catalogLocation
+            ));
+        if (!catalog.isBiomeAgnostic()) {
+            throw new IllegalStateException(
+                "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
+            );
+        }
+        int maximumSize = catalog.definitions().stream()
+            .map(definition -> definition.horizontalSizeBlocks())
+            .max(Comparator.naturalOrder())
+            .orElseThrow();
+        TreeSet<OreVeinRegion> regions = new TreeSet<>();
+        for (int chunkX = bounds.minimumChunkX(); chunkX <= bounds.maximumChunkX(); chunkX++) {
+            for (int chunkZ = bounds.minimumChunkZ();
+                 chunkZ <= bounds.maximumChunkZ();
+                 chunkZ++) {
+                regions.addAll(OreVeinRegion.candidatesIntersectingChunk(
+                    chunkX,
+                    chunkZ,
+                    maximumSize,
+                    request.gridSpacingChunks()
+                ));
+            }
+        }
+
+        NamespacedId dimensionId = WorldgenLocationAdapter.adapt(
+            level.dimension().location()
+        );
+        NamespacedId catalogId = WorldgenLocationAdapter.adapt(catalogLocation);
+        BlockPos spawn = level.getSharedSpawnPos();
+        BlockPos localBiomeSample = new BlockPos(
+            bounds.minimumChunkX() * 16 + 8,
+            level.getSeaLevel(),
+            bounds.minimumChunkZ() * 16 + 8
+        );
+        WorldgenLocation location = WorldgenLocationAdapter.from(level, localBiomeSample);
+        for (OreVeinRegion region : regions) {
+            Optional<OreVeinPlacement> planned = OreVeinPlacementPlanner.plan(
+                level.getSeed(),
+                dimensionId,
+                catalogId,
+                region,
+                catalog,
+                location,
+                request.gridSpacingChunks(),
+                spawn.getX(),
+                spawn.getZ()
+            );
+            planned.filter(placement -> intersectsBounds(placement, bounds)).ifPresent(
+                placement -> accumulator.recordVein(new WorldgenVeinIdentity(
+                    region.x(),
+                    region.z(),
+                    placement.definition().id(),
+                    placement.identitySeed()
+                ))
+            );
+        }
+    }
+
+    private static boolean intersectsBounds(
+        OreVeinPlacement placement,
+        WorldgenAuditBounds bounds
+    ) {
+        int minimumX = Math.multiplyExact(bounds.minimumChunkX(), 16);
+        int minimumZ = Math.multiplyExact(bounds.minimumChunkZ(), 16);
+        int maximumX = Math.addExact(
+            Math.multiplyExact(Math.addExact(bounds.maximumChunkX(), 1), 16),
+            -1
+        );
+        int maximumZ = Math.addExact(
+            Math.multiplyExact(Math.addExact(bounds.maximumChunkZ(), 1), 16),
+            -1
+        );
+        return placement.minimumX() <= maximumX
+            && placement.maximumX() >= minimumX
+            && placement.minimumZ() <= maximumZ
+            && placement.maximumZ() >= minimumZ;
+    }
+
+    private static void writeFailure(Path outputDirectory, Throwable throwable) {
+        try {
+            Files.createDirectories(outputDirectory);
+            StringWriter stack = new StringWriter();
+            throwable.printStackTrace(new PrintWriter(stack));
+            Files.writeString(
+                outputDirectory.resolve(FAILURE_FILE),
+                stack.toString(),
+                StandardCharsets.UTF_8
+            );
+        } catch (Exception writeFailure) {
+            LOGGER.error("Could not write GT6 worldgen audit failure report", writeFailure);
+        }
+    }
+}

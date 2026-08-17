@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import org.gt6modern.core.Gt6ModernCore;
+
+/** Deferred registration for GT6 Modern world-generation feature types. */
+public final class Gt6Worldgen {
+    public static final DeferredRegister<Feature<?>> FEATURES =
+        DeferredRegister.create(Registries.FEATURE, Gt6ModernCore.MOD_ID);
+    public static final DeferredHolder<Feature<?>, Gt6LargeOreVeinFeature> LARGE_ORE_VEIN =
+        FEATURES.register("large_ore_vein", Gt6LargeOreVeinFeature::new);
+    public static final DeferredHolder<Feature<?>, VanillaNoiseVeinCleanupFeature>
+        VANILLA_NOISE_VEIN_CLEANUP = FEATURES.register(
+            "vanilla_noise_vein_cleanup",
+            VanillaNoiseVeinCleanupFeature::new
+        );
+
+    private Gt6Worldgen() {
+    }
+
+    public static void bootstrap(IEventBus modEventBus) {
+        FEATURES.register(modEventBus);
+    }
+}

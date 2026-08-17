@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "gt6modern:vanilla_noise_vein_cleanup",
+  "step": "raw_generation"
+}

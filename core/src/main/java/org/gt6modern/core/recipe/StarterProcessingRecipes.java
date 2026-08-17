@@ -21,13 +21,23 @@ public final class StarterProcessingRecipes {
         StarterMaterialForms.DUST,
         384
     );
+    public static final ProcessingRecipe GOLD_ORE = crusherOre(
+        StarterMaterials.GOLD,
+        StarterMaterialForms.CRUSHED,
+        384
+    );
     public static final ProcessingRecipe TIN_ORE = crusherOre(
         StarterMaterials.TIN,
         StarterMaterialForms.CRUSHED,
         128
     );
 
-    private static final List<ProcessingRecipe> ALL = List.of(COPPER_ORE, IRON_ORE, TIN_ORE);
+    private static final List<ProcessingRecipe> ALL = List.of(
+        COPPER_ORE,
+        GOLD_ORE,
+        IRON_ORE,
+        TIN_ORE
+    );
 
     private StarterProcessingRecipes() {
     }

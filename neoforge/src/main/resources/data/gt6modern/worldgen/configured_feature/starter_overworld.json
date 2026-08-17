@@ -1,0 +1,7 @@
+{
+  "type": "gt6modern:large_ore_vein",
+  "config": {
+    "catalog": "gt6modern:starter_overworld",
+    "grid_spacing_chunks": 3
+  }
+}

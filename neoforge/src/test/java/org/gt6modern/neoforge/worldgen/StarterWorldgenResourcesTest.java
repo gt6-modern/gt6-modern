@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class StarterWorldgenResourcesTest {
+    @Test
+    void configuredAndPlacedFeatureUseTheReviewedCatalogAndSpacing() throws IOException {
+        JsonObject configured = load(
+            "/data/gt6modern/worldgen/configured_feature/starter_overworld.json"
+        );
+        assertEquals("gt6modern:large_ore_vein", configured.get("type").getAsString());
+        JsonObject config = configured.getAsJsonObject("config");
+        assertEquals("gt6modern:starter_overworld", config.get("catalog").getAsString());
+        assertEquals(3, config.get("grid_spacing_chunks").getAsInt());
+
+        JsonObject placed = load(
+            "/data/gt6modern/worldgen/placed_feature/starter_overworld.json"
+        );
+        assertEquals("gt6modern:starter_overworld", placed.get("feature").getAsString());
+        assertEquals(0, placed.getAsJsonArray("placement").size());
+
+        JsonObject cleanupConfigured = load(
+            "/data/gt6modern/worldgen/configured_feature/"
+                + "vanilla_noise_vein_cleanup.json"
+        );
+        assertEquals(
+            "gt6modern:vanilla_noise_vein_cleanup",
+            cleanupConfigured.get("type").getAsString()
+        );
+        assertEquals(0, cleanupConfigured.getAsJsonObject("config").size());
+
+        JsonObject cleanupPlaced = load(
+            "/data/gt6modern/worldgen/placed_feature/vanilla_noise_vein_cleanup.json"
+        );
+        assertEquals(
+            "gt6modern:vanilla_noise_vein_cleanup",
+            cleanupPlaced.get("feature").getAsString()
+        );
+        assertEquals(0, cleanupPlaced.getAsJsonArray("placement").size());
+    }
+
+    @Test
+    void activationAddsGt6AndRemovesExactlyTheEightOverworldFeatures() throws IOException {
+        JsonObject added = load(
+            "/data/gt6modern/neoforge/biome_modifier/add_starter_overworld_veins.json"
+        );
+        assertEquals("neoforge:add_features", added.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", added.get("biomes").getAsString());
+        assertEquals("gt6modern:starter_overworld", added.get("features").getAsString());
+        assertEquals("top_layer_modification", added.get("step").getAsString());
+
+        JsonObject removed = load(
+            "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_metals.json"
+        );
+        assertEquals("neoforge:remove_features", removed.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", removed.get("biomes").getAsString());
+        assertEquals("underground_ores", removed.get("steps").getAsString());
+        JsonArray features = removed.getAsJsonArray("features");
+        assertEquals(
+            List.of(
+                "minecraft:ore_iron_upper",
+                "minecraft:ore_iron_middle",
+                "minecraft:ore_iron_small",
+                "minecraft:ore_gold_extra",
+                "minecraft:ore_gold",
+                "minecraft:ore_gold_lower",
+                "minecraft:ore_copper",
+                "minecraft:ore_copper_large"
+            ),
+            features.asList().stream().map(value -> value.getAsString()).toList()
+        );
+        assertFalse(features.asList().stream().anyMatch(
+            value -> value.getAsString().contains("nether")
+        ));
+
+        JsonObject cleanup = load(
+            "/data/gt6modern/neoforge/biome_modifier/"
+                + "add_vanilla_noise_vein_cleanup.json"
+        );
+        assertEquals("neoforge:add_features", cleanup.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", cleanup.get("biomes").getAsString());
+        assertEquals(
+            "gt6modern:vanilla_noise_vein_cleanup",
+            cleanup.get("features").getAsString()
+        );
+        assertEquals("raw_generation", cleanup.get("step").getAsString());
+    }
+
+    private static JsonObject load(String path) throws IOException {
+        try (InputStream input = StarterWorldgenResourcesTest.class.getResourceAsStream(path)) {
+            assertNotNull(input, "Missing worldgen activation resource: " + path);
+            return JsonParser.parseReader(
+                new InputStreamReader(input, StandardCharsets.UTF_8)
+            ).getAsJsonObject();
+        }
+    }
+}

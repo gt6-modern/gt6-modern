@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.worldgen.audit;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.OreVeinId;
+import org.junit.jupiter.api.Test;
+
+class WorldgenAuditPolicyTest {
+    private static final NamespacedId OVERWORLD = NamespacedId.parse(
+        "minecraft:overworld"
+    );
+    private static final NamespacedId PLAINS = NamespacedId.parse("minecraft:plains");
+    private static final WorldgenAuditBounds BOUNDS = new WorldgenAuditBounds(
+        0,
+        0,
+        0,
+        0,
+        -64,
+        320
+    );
+
+    @Test
+    void vanillaBaselineRequiresVanillaOreAndRejectsGt6Ore() {
+        WorldgenDistributionAccumulator valid = accumulator(
+            WorldgenAuditMode.VANILLA_BASELINE
+        );
+        valid.recordOre(
+            0,
+            16,
+            0,
+            NamespacedId.parse("minecraft:iron_ore"),
+            PLAINS
+        );
+        assertDoesNotThrow(() -> WorldgenAuditPolicy.requireValid(valid.snapshot()));
+
+        WorldgenDistributionAccumulator invalid = accumulator(
+            WorldgenAuditMode.VANILLA_BASELINE
+        );
+        invalid.recordOre(
+            0,
+            16,
+            0,
+            NamespacedId.parse("gt6modern:iron_ore"),
+            PLAINS
+        );
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(invalid.snapshot())
+        );
+        assertTrue(exception.getMessage().contains("vanilla_baseline_contains_gt6"));
+    }
+
+    @Test
+    void replacementRequiresGt6OreAndVeinIdentityWithZeroVanillaOre() {
+        WorldgenDistributionAccumulator valid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        valid.recordOre(
+            0,
+            -16,
+            0,
+            NamespacedId.parse("gt6modern:deepslate_iron_ore"),
+            PLAINS
+        );
+        valid.recordVein(new WorldgenVeinIdentity(
+            0,
+            0,
+            OreVeinId.gt6Modern("starter_iron"),
+            9L
+        ));
+        assertDoesNotThrow(() -> WorldgenAuditPolicy.requireValid(valid.snapshot()));
+
+        WorldgenDistributionAccumulator invalid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        invalid.recordOre(
+            0,
+            -16,
+            0,
+            NamespacedId.parse("minecraft:deepslate_iron_ore"),
+            PLAINS
+        );
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(invalid.snapshot())
+        );
+        assertTrue(exception.getMessage().contains("replacement_contains_vanilla"));
+        assertTrue(exception.getMessage().contains("replacement_contains_no_gt6"));
+        assertTrue(exception.getMessage().contains("replacement_contains_no_gt6_vein"));
+    }
+
+    @Test
+    void replacementAlsoRejectsRawMetalBlocksFromVanillaNoiseVeins() {
+        WorldgenDistributionAccumulator invalid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        invalid.recordOre(
+            0,
+            16,
+            0,
+            NamespacedId.parse("minecraft:raw_copper_block"),
+            PLAINS
+        );
+
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(invalid.snapshot())
+        );
+        assertTrue(exception.getMessage().contains("vanilla_noise_vein_raw_block"));
+    }
+
+    @Test
+    void netherGoldIsRejectedFromBothOverworldModes() {
+        WorldgenDistributionAccumulator accumulator = accumulator(
+            WorldgenAuditMode.VANILLA_BASELINE
+        );
+        accumulator.recordOre(
+            0,
+            16,
+            0,
+            NamespacedId.parse("minecraft:iron_ore"),
+            PLAINS
+        );
+        accumulator.recordOre(1, 16, 0, WorldgenAuditPolicy.NETHER_GOLD_ORE, PLAINS);
+
+        assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(accumulator.snapshot())
+        );
+    }
+
+    private static WorldgenDistributionAccumulator accumulator(WorldgenAuditMode mode) {
+        return new WorldgenDistributionAccumulator(
+            mode,
+            1L,
+            OVERWORLD,
+            "b".repeat(64),
+            BOUNDS,
+            32
+        );
+    }
+}

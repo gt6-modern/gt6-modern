@@ -18,6 +18,7 @@ class StarterProcessingRecipesTest {
         assertEquals(
             List.of(
                 RecipeId.gt6Modern("crusher/copper_ore"),
+                RecipeId.gt6Modern("crusher/gold_ore"),
                 RecipeId.gt6Modern("crusher/iron_ore"),
                 RecipeId.gt6Modern("crusher/tin_ore")
             ),
@@ -29,6 +30,12 @@ class StarterProcessingRecipesTest {
             StarterMaterials.COPPER,
             StarterMaterialForms.CRUSHED,
             128
+        );
+        assertRecipe(
+            StarterProcessingRecipes.GOLD_ORE,
+            StarterMaterials.GOLD,
+            StarterMaterialForms.CRUSHED,
+            384
         );
         assertRecipe(
             StarterProcessingRecipes.IRON_ORE,

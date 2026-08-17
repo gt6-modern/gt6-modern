@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.worldgen.OreVeinCatalog;
+import org.gt6modern.core.worldgen.StarterOverworldOreVeins;
+
+/** Code-owned catalog boundary; T103 supplies the first real catalog. */
+public final class Gt6OreVeinCatalogs {
+    private static final Map<ResourceLocation, OreVeinCatalog> CATALOGS =
+        new LinkedHashMap<>();
+
+    static {
+        register(starterOverworldId(), StarterOverworldOreVeins.catalog());
+    }
+
+    private Gt6OreVeinCatalogs() {
+    }
+
+    public static synchronized void register(
+        ResourceLocation id,
+        OreVeinCatalog catalog
+    ) {
+        Objects.requireNonNull(id, "id");
+        Objects.requireNonNull(catalog, "catalog");
+        OreVeinCatalog existing = CATALOGS.putIfAbsent(id, catalog);
+        if (existing != null) {
+            throw new IllegalArgumentException("Duplicate ore-vein catalog ID: " + id);
+        }
+    }
+
+    public static synchronized Optional<OreVeinCatalog> find(ResourceLocation id) {
+        return Optional.ofNullable(CATALOGS.get(Objects.requireNonNull(id, "id")));
+    }
+
+    public static ResourceLocation starterOverworldId() {
+        var id = StarterOverworldOreVeins.CATALOG_ID;
+        return ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path());
+    }
+}

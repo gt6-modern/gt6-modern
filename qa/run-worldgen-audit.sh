@@ -1,0 +1,354 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+repository_root="$(cd -- "$script_directory/.." && pwd)"
+audit_root="$repository_root/neoforge/build/worldgen-audit"
+report_root="$audit_root/report"
+rcon_host='127.0.0.1'
+rcon_port="${GT6_WORLDGEN_AUDIT_RCON_PORT:-25595}"
+server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25585}"
+audit_seed="${GT6_WORLDGEN_AUDIT_SEED:-602214076000}"
+minimum_chunk="${GT6_WORLDGEN_AUDIT_MIN_CHUNK:-64}"
+maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
+maximum_total_ms="${GT6_WORLDGEN_AUDIT_MAX_TOTAL_MS:-180000}"
+maximum_chunk_ms="${GT6_WORLDGEN_AUDIT_MAX_CHUNK_MS:-30000}"
+audit_mode="${GT6_WORLDGEN_AUDIT_MODE:-vanilla_baseline}"
+audit_catalog=''
+grid_spacing="${GT6_WORLDGEN_AUDIT_GRID_SPACING:-3}"
+run_prefix='baseline'
+case "$audit_mode" in
+    vanilla_baseline) ;;
+    gt6_replacement)
+        audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:starter_overworld}"
+        run_prefix='replacement'
+        ;;
+    *)
+        printf '[GT6 worldgen audit] ERROR: Unsupported audit mode: %s\n' "$audit_mode" >&2
+        exit 2
+        ;;
+esac
+rcon_password='gt6-worldgen-audit-local-only'
+server_pid=''
+
+log() {
+    printf '[GT6 worldgen audit] %s\n' "$*"
+}
+
+fail() {
+    printf '[GT6 worldgen audit] ERROR: %s\n' "$*" >&2
+    return 1
+}
+
+rcon() {
+    perl "$script_directory/rcon.pl" \
+        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+}
+
+stop_server() {
+    if [[ -z $server_pid ]]; then
+        return 0
+    fi
+    rcon 'stop' >/dev/null 2>&1 || true
+    for _ in $(seq 1 60); do
+        if ! kill -0 "$server_pid" 2>/dev/null; then
+            wait "$server_pid" 2>/dev/null || true
+            server_pid=''
+            return 0
+        fi
+        sleep 1
+    done
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    server_pid=''
+}
+
+on_exit() {
+    local exit_code=$?
+    set +e
+    stop_server
+    trap - EXIT
+    exit "$exit_code"
+}
+trap on_exit EXIT
+
+write_server_configuration() {
+    local runtime_directory="$1"
+    mkdir -p "$runtime_directory"
+    cat > "$runtime_directory/eula.txt" <<'EOF'
+eula=true
+EOF
+    cat > "$runtime_directory/server.properties" <<EOF
+difficulty=peaceful
+enable-rcon=true
+enable-status=false
+generate-structures=false
+level-name=world
+level-seed=$audit_seed
+level-type=minecraft:normal
+max-players=1
+max-tick-time=300000
+motd=GT6 Modern worldgen audit
+online-mode=false
+rcon.password=$rcon_password
+rcon.port=$rcon_port
+server-port=$server_port
+spawn-protection=0
+sync-chunk-writes=true
+view-distance=2
+simulation-distance=2
+EOF
+}
+
+run_audit() {
+    local run_name="$1"
+    local runtime_directory="$audit_root/runtime-$run_name"
+    local output_directory="$report_root/$run_name"
+    local log_file="$report_root/$run_name-server.log"
+    local configuration_digest="$2"
+    write_server_configuration "$runtime_directory"
+    mkdir -p "$output_directory"
+    : > "$log_file"
+
+    log "Generating $audit_mode world $run_name"
+    (
+        cd "$repository_root"
+        GT6_WORLDGEN_AUDIT_MODE="$audit_mode" \
+        GT6_WORLDGEN_AUDIT_OUTPUT="$output_directory" \
+        GT6_WORLDGEN_AUDIT_CONFIG_DIGEST="$configuration_digest" \
+        GT6_WORLDGEN_AUDIT_CATALOG="$audit_catalog" \
+        GT6_WORLDGEN_AUDIT_GRID_SPACING="$grid_spacing" \
+        GT6_WORLDGEN_AUDIT_MIN_CHUNK_X="$minimum_chunk" \
+        GT6_WORLDGEN_AUDIT_MAX_CHUNK_X="$maximum_chunk" \
+        GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z="$minimum_chunk" \
+        GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z="$maximum_chunk" \
+        GT6_WORLDGEN_AUDIT_Y_BAND_WIDTH='32' \
+        JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Dmax.bg.threads=1" \
+        ./gradlew :neoforge:runWorldgenAuditServer \
+            "-Pgt6WorldgenAuditRoot=$runtime_directory" \
+            --no-daemon --console=plain
+    ) > "$log_file" 2>&1 &
+    server_pid=$!
+
+    for _ in $(seq 1 360); do
+        if [[ -f $output_directory/failure.txt ]]; then
+            tail -n 120 "$log_file" >&2 || true
+            sed -n '1,120p' "$output_directory/failure.txt" >&2 || true
+            fail "Worldgen audit $run_name reported failure"
+        fi
+        if [[ -f $output_directory/summary.json ]]; then
+            stop_server
+            local world_digest
+            world_digest="$(
+                find "$runtime_directory/world" -type f -print0 \
+                    | sort -z \
+                    | xargs -0 sha256sum \
+                    | sha256sum \
+                    | awk '{print $1}'
+            )"
+            printf '%s\n' "$world_digest" > "$output_directory/world.sha256"
+            return 0
+        fi
+        if ! kill -0 "$server_pid" 2>/dev/null; then
+            tail -n 120 "$log_file" >&2 || true
+            fail "Worldgen audit $run_name exited before producing a report"
+        fi
+        sleep 1
+    done
+    tail -n 120 "$log_file" >&2 || true
+    fail "Worldgen audit $run_name timed out"
+}
+
+case "$audit_root" in
+    "$repository_root"/neoforge/build/worldgen-audit) ;;
+    *) fail "Unsafe worldgen audit directory: $audit_root" ;;
+esac
+rm -rf -- "$audit_root"
+mkdir -p "$report_root"
+
+configuration_text="minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$audit_mode;seed=$audit_seed;chunks=$minimum_chunk..$maximum_chunk;y_band=32;structures=false;max_bg_threads=1"
+if [[ $audit_mode == 'gt6_replacement' ]]; then
+    configuration_text+=";catalog=$audit_catalog;grid_spacing=$grid_spacing"
+fi
+configuration_digest="$(printf '%s' "$configuration_text" | sha256sum | awk '{print $1}')"
+
+log 'Compiling the isolated audit server'
+(
+    cd "$repository_root"
+    ./gradlew :neoforge:classes --no-daemon --console=plain
+) > "$report_root/compile.log" 2>&1
+
+run_audit "$run_prefix-a" "$configuration_digest"
+run_audit "$run_prefix-b" "$configuration_digest"
+
+perl -MJSON::PP - \
+    "$report_root/$run_prefix-a/summary.json" \
+    "$report_root/$run_prefix-b/summary.json" \
+    "$report_root/summary.json" \
+    "$report_root/summary.zh_CN.md" \
+    "$maximum_total_ms" \
+    "$maximum_chunk_ms" \
+    "$audit_mode" <<'PERL'
+use strict;
+use warnings;
+use utf8;
+use JSON::PP;
+
+sub read_json {
+    my ($path) = @_;
+    open my $handle, '<:encoding(UTF-8)', $path
+        or die "Cannot read $path: $!\n";
+    local $/;
+    return decode_json(<$handle>);
+}
+
+my ($first_path, $second_path, $output_path, $markdown_path,
+    $maximum_total_ms, $maximum_chunk_ms, $expected_mode) = @ARGV;
+my $first = read_json($first_path);
+my $second = read_json($second_path);
+
+for my $entry (['run-a', $first], ['run-b', $second]) {
+    my ($label, $report) = @$entry;
+    die "$label invariant status is not passed\n"
+        unless $report->{status} eq 'passed';
+    die "$label has wrong mode\n"
+        unless $report->{mode} eq $expected_mode;
+    my $performance = $report->{performance};
+    my $total_ms = $performance->{generation_elapsed_ms}
+        + $performance->{scan_elapsed_ms};
+    die "$label total time $total_ms ms exceeds $maximum_total_ms ms\n"
+        if $total_ms > $maximum_total_ms;
+    die "$label maximum chunk time $performance->{maximum_chunk_elapsed_ms} ms "
+        . "exceeds $maximum_chunk_ms ms\n"
+        if $performance->{maximum_chunk_elapsed_ms} > $maximum_chunk_ms;
+}
+
+die "Repeated worldgen configuration digests differ\n"
+    unless $first->{configuration_digest} eq $second->{configuration_digest};
+
+my $exact_digest_match =
+    $first->{deterministic_digest} eq $second->{deterministic_digest};
+my %first_buckets = map {
+    join('|', $_->{block}, $_->{minimum_y}, $_->{maximum_y_exclusive}, $_->{biome})
+        => $_->{count}
+} @{$first->{counts}};
+my %second_buckets = map {
+    join('|', $_->{block}, $_->{minimum_y}, $_->{maximum_y_exclusive}, $_->{biome})
+        => $_->{count}
+} @{$second->{counts}};
+my %bucket_keys = map { $_ => 1 } (keys %first_buckets, keys %second_buckets);
+my $maximum_bucket_delta = 0;
+for my $key (keys %bucket_keys) {
+    my $first_count = $first_buckets{$key} // 0;
+    my $second_count = $second_buckets{$key} // 0;
+    my $delta = abs($first_count - $second_count);
+    $maximum_bucket_delta = $delta if $delta > $maximum_bucket_delta;
+    my $largest = $first_count > $second_count ? $first_count : $second_count;
+    my $relative_allowance = int($largest * 0.01 + 0.999999);
+    my $allowance = $relative_allowance > 16 ? $relative_allowance : 16;
+    if ($expected_mode eq 'vanilla_baseline') {
+        die "Vanilla baseline bucket drift $delta exceeds $allowance for $key\n"
+            if $delta > $allowance;
+    } elsif ($delta != 0) {
+        die "GT6 replacement bucket differs by $delta for $key\n";
+    }
+}
+
+my %totals = map { $_->{block} => $_->{count} } @{$first->{block_totals}};
+my @vanilla_ids = (
+    'minecraft:copper_ore',
+    'minecraft:deepslate_copper_ore',
+    'minecraft:iron_ore',
+    'minecraft:deepslate_iron_ore',
+    'minecraft:gold_ore',
+    'minecraft:deepslate_gold_ore',
+    'minecraft:raw_copper_block',
+    'minecraft:raw_iron_block',
+);
+my $vanilla = 0;
+$vanilla += $totals{$_} for @vanilla_ids;
+my $gt6 = 0;
+$gt6 += $totals{$_} for grep { /^gt6modern:/ } keys %totals;
+if ($expected_mode eq 'vanilla_baseline') {
+    die "Vanilla baseline contains no tracked Overworld ore\n" unless $vanilla > 0;
+    die "Vanilla baseline unexpectedly contains GT6 ore\n" unless $gt6 == 0;
+} else {
+    die "GT6 replacement still contains vanilla Overworld ore\n" unless $vanilla == 0;
+    die "GT6 replacement contains no GT6 ore\n" unless $gt6 > 0;
+    die "GT6 replacement contains no vein identities\n" unless @{$first->{veins}};
+    die "GT6 replacement deterministic digests differ\n" unless $exact_digest_match;
+    my $json = JSON::PP->new->canonical;
+    die "GT6 replacement vein identities differ\n"
+        unless $json->encode($first->{veins}) eq $json->encode($second->{veins});
+}
+my %second_totals = map { $_->{block} => $_->{count} } @{$second->{block_totals}};
+for my $block (keys %totals) {
+    my $first_count = $totals{$block};
+    my $second_count = $second_totals{$block};
+    my $delta = abs($first_count - $second_count);
+    my $largest = $first_count > $second_count ? $first_count : $second_count;
+    my $relative_allowance = int($largest * 0.005 + 0.999999);
+    my $allowance = $relative_allowance > 32 ? $relative_allowance : 32;
+    if ($expected_mode eq 'vanilla_baseline') {
+        die "Vanilla baseline block-total drift $delta exceeds $allowance for $block\n"
+            if $delta > $allowance;
+    } elsif ($delta != 0) {
+        die "GT6 replacement block-total drift $delta for $block\n";
+    }
+}
+my $total_delta = abs(
+    $first->{observed_ore_blocks} - $second->{observed_ore_blocks}
+);
+my $total_relative_delta = $total_delta / $first->{observed_ore_blocks};
+
+my $combined = {
+    status => 'passed',
+    seed => $first->{seed},
+    configuration_digest => $first->{configuration_digest},
+    first_deterministic_digest => $first->{deterministic_digest},
+    second_deterministic_digest => $second->{deterministic_digest},
+    exact_digest_match => $exact_digest_match
+        ? JSON::PP::true
+        : JSON::PP::false,
+    total_delta => $total_delta,
+    total_relative_delta => $total_relative_delta,
+    maximum_bucket_delta => $maximum_bucket_delta,
+    chunk_count => $first->{bounds}->{chunk_count},
+    vanilla_tracked_ore_blocks => $vanilla,
+    gt6_ore_blocks => $gt6,
+    first_performance => $first->{performance},
+    second_performance => $second->{performance},
+    mode => $expected_mode,
+};
+open my $output, '>:encoding(UTF-8)', $output_path
+    or die "Cannot write $output_path: $!\n";
+print {$output} JSON::PP->new->canonical->pretty->encode($combined);
+close $output;
+
+open my $markdown, '>:encoding(UTF-8)', $markdown_path
+    or die "Cannot write $markdown_path: $!\n";
+print {$markdown} $expected_mode eq 'vanilla_baseline'
+    ? "# GT6 Modern T102 原版世界生成审计\n\n"
+    : "# GT6 Modern T103 替代世界生成审计\n\n";
+print {$markdown} "- 结果：通过\n";
+print {$markdown} "- 固定种子：$first->{seed}\n";
+print {$markdown} "- 两次生成区块数：各 $first->{bounds}->{chunk_count}\n";
+print {$markdown} "- 第一次摘要：`$first->{deterministic_digest}`\n";
+print {$markdown} "- 第二次摘要：`$second->{deterministic_digest}`\n";
+print {$markdown} "- 两次逐块摘要完全一致："
+    . ($exact_digest_match ? "是" : "否（仅原版基线允许受控边界噪声）") . "\n";
+print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_delta）\n";
+print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
+print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
+print {$markdown} "- GT6 自有矿石方块数：$gt6\n";
+print {$markdown} $expected_mode eq 'vanilla_baseline'
+    ? "- 替代模式零原版矿石门：等待 T103 执行\n"
+    : "- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过\n";
+print {$markdown} "- Amulet：未执行；只读图形检查仍需兼容且已授权的版本\n";
+close $markdown;
+PERL
+
+cp "$report_root/$run_prefix-a/counts.csv" "$report_root/$run_prefix-counts.csv"
+cp "$report_root/$run_prefix-a/chunk-timings.csv" "$report_root/$run_prefix-chunk-timings.csv"
+log "Audit passed: $report_root/summary.zh_CN.md"

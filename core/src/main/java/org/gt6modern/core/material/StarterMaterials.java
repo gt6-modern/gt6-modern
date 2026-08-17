@@ -8,6 +8,7 @@ import java.util.Set;
 public final class StarterMaterials {
     public static final MaterialId IRON_ID = MaterialId.gt6Modern("iron");
     public static final MaterialId COPPER_ID = MaterialId.gt6Modern("copper");
+    public static final MaterialId GOLD_ID = MaterialId.gt6Modern("gold");
     public static final MaterialId TIN_ID = MaterialId.gt6Modern("tin");
     public static final MaterialId BRONZE_ID = MaterialId.gt6Modern("bronze");
 
@@ -63,6 +64,22 @@ public final class StarterMaterials {
         )
     );
 
+    public static final Material GOLD = Material.element(
+        GOLD_ID,
+        new ElementStats("Au", 79, 117),
+        new ThermalProperties(1337, 3129),
+        new RgbaColor(255, 230, 80, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.MOLTEN,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.SOFT
+        )
+    );
+
     public static final Material BRONZE = Material.alloy(
         BRONZE_ID,
         new ThermalProperties(1357, 2835),
@@ -91,6 +108,7 @@ public final class StarterMaterials {
         // Deliberately not sorted: DomainRegistry owns observable deterministic order.
         registry.register(IRON);
         registry.register(COPPER);
+        registry.register(GOLD);
         registry.register(TIN);
         registry.register(BRONZE);
         return registry;
