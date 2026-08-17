@@ -1,0 +1,207 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.transport;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.transport.StarterTransportTypes;
+import org.gt6modern.core.transport.TransportFamilyId;
+import org.gt6modern.core.transport.TransportType;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.AttachmentResourceIds;
+import org.junit.jupiter.api.Test;
+
+class BronzeFluidPipeBlockEntityTest {
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    @Test
+    void exposesTheStableBronzeFluidPipeType() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+
+        assertEquals(StarterTransportTypes.BRONZE_FLUID_PIPE, pipe.transportType());
+    }
+
+    @Test
+    void connectsReciprocallyToItsFamilyOnEveryPhysicalSide() {
+        BronzeFluidPipeBlockEntity first = pipe(BlockPos.ZERO);
+        BronzeFluidPipeBlockEntity second = pipe(BlockPos.ZERO.east());
+
+        for (Direction side : Direction.values()) {
+            assertTrue(first.canConnectTransport(side, second));
+            assertTrue(second.canConnectTransport(side.getOpposite(), first));
+        }
+    }
+
+    @Test
+    void rejectsAnotherTransportFamilyAndUntypedHosts() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        TypedTransportNodeHost otherFamily = () -> new TransportType(
+            new NamespacedId("gt6modern", "test_other_transport"),
+            new TransportFamilyId(new NamespacedId("gt6modern", "test_other_family")),
+            StarterMaterials.BRONZE_ID
+        );
+        TransportNodeHost untyped = (side, neighbor) -> true;
+
+        assertFalse(pipe.canConnectTransport(Direction.NORTH, otherFamily));
+        assertFalse(pipe.canConnectTransport(Direction.NORTH, untyped));
+    }
+
+    @Test
+    void tankCapacitySimulationAndSaveReloadPreserveExactFluid() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        IFluidHandler north = pipe.fluidHandler(Direction.NORTH);
+        FluidStack offered = new FluidStack(Gt6Fluids.STEAM.get(), 1_000);
+
+        assertEquals(900, north.fill(offered, IFluidHandler.FluidAction.SIMULATE));
+        assertTrue(north.getFluidInTank(0).isEmpty());
+        assertEquals(900, north.fill(offered, IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(900, north.getFluidInTank(0).getAmount());
+
+        CompoundTag saved = pipe.savePipeData();
+        BronzeFluidPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadPipeData(saved);
+        assertEquals(900, restored.fluidHandler(null).getFluidInTank(0).getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(
+            north.getFluidInTank(0),
+            restored.fluidHandler(null).getFluidInTank(0)
+        ));
+    }
+
+    @Test
+    void malformedOrFuturePipeStateFailsClosed() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        CompoundTag future = pipe.savePipeData();
+        future.putInt("schema_version", 2);
+        assertThrows(IllegalArgumentException.class, () -> pipe.loadPipeData(future));
+
+        CompoundTag incomplete = new CompoundTag();
+        incomplete.putInt("schema_version", 1);
+        assertThrows(IllegalArgumentException.class, () -> pipe.loadPipeData(incomplete));
+    }
+
+    @Test
+    void attachmentStatePersistsWhileUpdateTagContainsOnlyVisualProjection() {
+        BronzeFluidPipeBlockEntity original = pipe(BlockPos.ZERO);
+        original.attachments().install(
+            AttachmentSide.EAST,
+            Gt6Attachments.REDSTONE_EMITTER.defaultAttachment()
+        );
+        original.attachments().interact(
+            AttachmentSide.EAST,
+            AttachmentInteraction.use(12, 1, false)
+        );
+
+        CompoundTag saved = new CompoundTag();
+        original.saveAdditional(saved, REGISTRIES);
+        BronzeFluidPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadAdditional(saved, REGISTRIES);
+
+        var attachment = restored.attachments().attachment(AttachmentSide.EAST).orElseThrow();
+        assertEquals(1, Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment));
+        String visual = original.getUpdateTag(REGISTRIES).toString();
+        assertTrue(visual.contains("signal"));
+        assertFalse(visual.contains("strong"));
+        assertFalse(visual.contains("configuration"));
+
+        BronzeFluidPipeBlockEntity clientMirror = pipe(BlockPos.ZERO);
+        clientMirror.loadAdditional(original.getUpdateTag(REGISTRIES), REGISTRIES);
+        assertEquals(
+            "1",
+            clientMirror.attachments().receivedVisuals().attachments()
+                .get(AttachmentSide.EAST).fields().require("signal")
+        );
+    }
+
+    @Test
+    void fluidFilterAppliesWhitelistAndBlacklistPerFluidIdentity() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        pipe.attachments().install(
+            AttachmentSide.NORTH,
+            Gt6Attachments.FLUID_FILTER.defaultAttachment()
+        );
+        FluidStack steam = new FluidStack(Gt6Fluids.STEAM.get(), 100);
+        FluidStack distilled = new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), 100);
+        pipe.attachments().interact(
+            AttachmentSide.NORTH,
+            AttachmentInteraction.configure(
+                AttachmentResourceIds.fluid(steam),
+                0,
+                0,
+                false
+            )
+        );
+
+        IFluidHandler north = pipe.fluidHandler(Direction.NORTH);
+        assertEquals(0, north.fill(distilled, IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(100, north.fill(steam, IFluidHandler.FluidAction.EXECUTE));
+        pipe.attachments().install(
+            AttachmentSide.SOUTH,
+            Gt6Attachments.COVER_CONTROLLER.defaultAttachment()
+        );
+        assertTrue(pipe.attachments().refreshHostState(side -> 0));
+        assertTrue(north.drain(steam, IFluidHandler.FluidAction.EXECUTE).isEmpty());
+        assertTrue(pipe.attachments().refreshHostState(side -> 15));
+        assertEquals(100, north.drain(steam, IFluidHandler.FluidAction.SIMULATE).getAmount());
+        pipe.attachments().interact(
+            AttachmentSide.NORTH,
+            AttachmentInteraction.use(0, 0, false)
+        );
+        assertTrue(north.drain(steam, IFluidHandler.FluidAction.EXECUTE).isEmpty());
+    }
+
+    @Test
+    void controllerAndShutterGateTopologyAndFluidWithoutLoss() {
+        BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        pipe.attachments().install(
+            AttachmentSide.NORTH,
+            Gt6Attachments.COVER_CONTROLLER.defaultAttachment()
+        );
+        pipe.attachments().install(
+            AttachmentSide.EAST,
+            Gt6Attachments.SHUTTER.defaultAttachment()
+        );
+        IFluidHandler east = pipe.fluidHandler(Direction.EAST);
+        FluidStack offered = new FluidStack(Gt6Fluids.STEAM.get(), 600);
+
+        assertTrue(pipe.attachments().refreshHostState(side -> 0));
+        assertEquals(0, east.fill(offered, IFluidHandler.FluidAction.EXECUTE));
+        assertTrue(east.getFluidInTank(0).isEmpty());
+        assertFalse(pipe.canConnectTransport(Direction.EAST, pipe(BlockPos.ZERO.east())));
+
+        assertTrue(pipe.attachments().refreshHostState(side -> 15));
+        assertEquals(600, east.fill(offered, IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(600, east.getFluidInTank(0).getAmount());
+        assertTrue(pipe.canConnectTransport(Direction.EAST, pipe(BlockPos.ZERO.east())));
+
+        pipe.attachments().interact(
+            AttachmentSide.EAST,
+            AttachmentInteraction.use(0, 0, false)
+        );
+        assertTrue(east.drain(600, IFluidHandler.FluidAction.EXECUTE).isEmpty());
+        assertEquals(600, east.getFluidInTank(0).getAmount());
+    }
+
+    private static BronzeFluidPipeBlockEntity pipe(BlockPos pos) {
+        return new BronzeFluidPipeBlockEntity(
+            BlockEntityType.FURNACE,
+            pos,
+            Blocks.FURNACE.defaultBlockState()
+        );
+    }
+}

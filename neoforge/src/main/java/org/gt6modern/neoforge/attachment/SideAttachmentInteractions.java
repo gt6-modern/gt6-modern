@@ -1,0 +1,392 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.attachment;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import org.gt6modern.core.attachment.AttachmentBehavior;
+import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.SideAttachment;
+import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
+import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
+import org.gt6modern.core.attachment.covers.CoverControllerMode;
+import org.gt6modern.core.attachment.covers.ItemFilterCoverBehavior;
+import org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior;
+import org.gt6modern.core.attachment.covers.ResourceFilterCoverBehavior;
+import org.gt6modern.core.attachment.covers.ResourceFilterMode;
+import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
+import org.gt6modern.core.attachment.covers.ShutterMode;
+import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
+import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
+
+/** Server-authoritative placement, configuration and removal for pipe attachments. */
+public final class SideAttachmentInteractions {
+    private SideAttachmentInteractions() {
+    }
+
+    public static ItemInteractionResult useItemOn(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        BlockHitResult hit
+    ) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof SideAttachmentHost host)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        Direction direction = hit.getDirection();
+        AttachmentSide side = AttachmentDirections.attachmentSide(direction);
+        SideAttachmentComponent component = host.attachments();
+        SideAttachment installed = component.attachment(side).orElse(null);
+        AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(
+            direction,
+            pos,
+            hit
+        );
+
+        if (installed != null) {
+            return interactWithInstalled(
+                stack,
+                level,
+                player,
+                side,
+                cell,
+                component,
+                installed
+            );
+        }
+
+        AttachmentBehavior behavior = behaviorForItem(stack);
+        if (behavior == null) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!compatibleHost(behavior.id(), blockEntity)) {
+            if (!level.isClientSide) {
+                message(player, "message.gt6modern.cover.incompatible_host");
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (ItemFilterCoverBehavior.ID.equals(behavior.id())
+            && level.getBlockEntity(pos.relative(direction))
+                instanceof BrassItemPipeBlockEntity) {
+            if (!level.isClientSide) {
+                message(player, "message.gt6modern.cover.item_filter.pipe_face_blocked");
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (!level.isClientSide) {
+            component.install(side, behavior.defaultAttachment());
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+            message(player, attachedMessage(behavior.id()));
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult interactWithInstalled(
+        ItemStack stack,
+        Level level,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed
+    ) {
+        if (stack.is(Items.SHEARS)
+            && (RedstoneEmitterCoverBehavior.ID.equals(installed.id())
+                || isFilter(installed.id()))) {
+            if (!level.isClientSide) {
+                var result = component.interact(
+                    side,
+                    AttachmentInteraction.tool(
+                        RedstoneEmitterCoverBehavior.ID.equals(installed.id())
+                            ? RedstoneEmitterCoverBehavior.CUTTER_TOOL
+                            : ResourceFilterCoverBehavior.RESET_TOOL,
+                        cell.u(),
+                        cell.v(),
+                        player.isShiftKeyDown()
+                    )
+                );
+                if (result.handled()) {
+                    if (RedstoneEmitterCoverBehavior.ID.equals(installed.id())) {
+                        boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(
+                            result.attachment()
+                        );
+                        message(
+                            player,
+                            strong
+                                ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                                : "message.gt6modern.cover.redstone_emitter.output_weak"
+                        );
+                    } else {
+                        message(player, "message.gt6modern.cover.filter.cleared");
+                    }
+                }
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
+        if (ItemFilterCoverBehavior.ID.equals(installed.id())) {
+            if (!level.isClientSide) {
+                component.interact(
+                    side,
+                    AttachmentInteraction.configure(
+                        AttachmentResourceIds.item(stack),
+                        cell.u(),
+                        cell.v(),
+                        player.isShiftKeyDown()
+                    )
+                );
+                message(
+                    player,
+                    "message.gt6modern.cover.item_filter.configured",
+                    stack.getHoverName()
+                );
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
+        if (FluidFilterCoverBehavior.ID.equals(installed.id())) {
+            FluidStack fluid = FluidUtil.getFluidContained(stack).orElse(FluidStack.EMPTY);
+            if (fluid.isEmpty()) {
+                if (behaviorForItem(stack) != null) {
+                    if (!level.isClientSide) {
+                        message(player, "message.gt6modern.cover.side_occupied");
+                    }
+                    return ItemInteractionResult.SUCCESS;
+                }
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (!level.isClientSide) {
+                component.interact(
+                    side,
+                    AttachmentInteraction.configure(
+                        AttachmentResourceIds.fluid(fluid),
+                        cell.u(),
+                        cell.v(),
+                        player.isShiftKeyDown()
+                    )
+                );
+                message(
+                    player,
+                    "message.gt6modern.cover.fluid_filter.configured",
+                    fluid.getHoverName()
+                );
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+
+        if (behaviorForItem(stack) != null) {
+            if (!level.isClientSide) {
+                message(player, "message.gt6modern.cover.side_occupied");
+            }
+            return ItemInteractionResult.SUCCESS;
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    public static InteractionResult useWithoutItem(
+        Level level,
+        BlockPos pos,
+        Player player,
+        BlockHitResult hit
+    ) {
+        SideAttachmentHost host = host(level, pos);
+        if (host == null) {
+            return InteractionResult.PASS;
+        }
+        Direction direction = hit.getDirection();
+        AttachmentSide side = AttachmentDirections.attachmentSide(direction);
+        SideAttachmentComponent component = host.attachments();
+        SideAttachment installed = component.attachment(side).orElse(null);
+        if (installed == null) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player.isShiftKeyDown()) {
+            component.remove(side);
+            ItemStack returned = returnedCover(installed.id());
+            if (!player.addItem(returned)) {
+                player.drop(returned, false);
+            }
+            message(player, removedMessage(installed.id()));
+            return InteractionResult.SUCCESS;
+        }
+
+        AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(
+            direction,
+            pos,
+            hit
+        );
+        var result = component.interact(
+            side,
+            AttachmentInteraction.use(cell.u(), cell.v(), false)
+        );
+        if (result.handled()) {
+            if (RedstoneEmitterCoverBehavior.ID.equals(result.attachment().id())) {
+                message(
+                    player,
+                    "message.gt6modern.cover.redstone_emitter.signal",
+                    Gt6Attachments.REDSTONE_EMITTER.signal(result.attachment())
+                );
+            } else if (isFilter(result.attachment().id())) {
+                ResourceFilterMode mode = filterBehavior(result.attachment().id())
+                    .mode(result.attachment());
+                message(
+                    player,
+                    mode == ResourceFilterMode.WHITELIST
+                        ? "message.gt6modern.cover.filter.mode_whitelist"
+                        : "message.gt6modern.cover.filter.mode_blacklist"
+                );
+            } else if (CoverControllerBehavior.ID.equals(result.attachment().id())) {
+                CoverControllerMode mode = Gt6Attachments.COVER_CONTROLLER.mode(
+                    result.attachment()
+                );
+                message(
+                    player,
+                    mode == CoverControllerMode.INPUT_ON
+                        ? "message.gt6modern.cover.cover_controller.work_input_on"
+                        : "message.gt6modern.cover.cover_controller.work_input_off"
+                );
+            } else if (ShutterCoverBehavior.ID.equals(result.attachment().id())) {
+                ShutterMode mode = Gt6Attachments.SHUTTER.mode(result.attachment());
+                message(
+                    player,
+                    mode == ShutterMode.NORMAL
+                        ? "message.gt6modern.cover.shutter.mode_normal"
+                        : "message.gt6modern.cover.shutter.mode_inverted"
+                );
+            }
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    public static int weakSignal(Level level, BlockPos pos, Direction coverSide) {
+        SideAttachmentHost host = host(level, pos);
+        if (host == null) {
+            return 0;
+        }
+        SideAttachment attachment = host.attachments()
+            .attachment(AttachmentDirections.attachmentSide(coverSide))
+            .orElse(null);
+        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+            ? Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment)
+            : 0;
+    }
+
+    public static int strongSignal(Level level, BlockPos pos, Direction coverSide) {
+        SideAttachmentHost host = host(level, pos);
+        if (host == null) {
+            return 0;
+        }
+        SideAttachment attachment = host.attachments()
+            .attachment(AttachmentDirections.attachmentSide(coverSide))
+            .orElse(null);
+        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+            ? Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment)
+            : 0;
+    }
+
+    private static AttachmentBehavior behaviorForItem(ItemStack stack) {
+        if (stack.is(Gt6Items.REDSTONE_EMITTER_COVER.get())) {
+            return Gt6Attachments.REDSTONE_EMITTER;
+        }
+        if (stack.is(Gt6Items.ITEM_FILTER_COVER.get())) {
+            return Gt6Attachments.ITEM_FILTER;
+        }
+        if (stack.is(Gt6Items.FLUID_FILTER_COVER.get())) {
+            return Gt6Attachments.FLUID_FILTER;
+        }
+        if (stack.is(Gt6Items.COVER_CONTROLLER.get())) {
+            return Gt6Attachments.COVER_CONTROLLER;
+        }
+        if (stack.is(Gt6Items.SHUTTER_COVER.get())) {
+            return Gt6Attachments.SHUTTER;
+        }
+        return null;
+    }
+
+    private static boolean compatibleHost(AttachmentId id, BlockEntity blockEntity) {
+        if (ItemFilterCoverBehavior.ID.equals(id)) {
+            return blockEntity instanceof BrassItemPipeBlockEntity;
+        }
+        if (FluidFilterCoverBehavior.ID.equals(id)) {
+            return blockEntity instanceof BronzeFluidPipeBlockEntity;
+        }
+        return RedstoneEmitterCoverBehavior.ID.equals(id)
+            || CoverControllerBehavior.ID.equals(id)
+            || ShutterCoverBehavior.ID.equals(id);
+    }
+
+    private static boolean isFilter(AttachmentId id) {
+        return ItemFilterCoverBehavior.ID.equals(id) || FluidFilterCoverBehavior.ID.equals(id);
+    }
+
+    private static ResourceFilterCoverBehavior filterBehavior(AttachmentId id) {
+        if (ItemFilterCoverBehavior.ID.equals(id)) {
+            return Gt6Attachments.ITEM_FILTER;
+        }
+        if (FluidFilterCoverBehavior.ID.equals(id)) {
+            return Gt6Attachments.FLUID_FILTER;
+        }
+        throw new IllegalArgumentException("Not a resource filter: " + id);
+    }
+
+    private static ItemStack returnedCover(AttachmentId id) {
+        Item item;
+        if (RedstoneEmitterCoverBehavior.ID.equals(id)) {
+            item = Gt6Items.REDSTONE_EMITTER_COVER.get();
+        } else if (ItemFilterCoverBehavior.ID.equals(id)) {
+            item = Gt6Items.ITEM_FILTER_COVER.get();
+        } else if (FluidFilterCoverBehavior.ID.equals(id)) {
+            item = Gt6Items.FLUID_FILTER_COVER.get();
+        } else if (CoverControllerBehavior.ID.equals(id)) {
+            item = Gt6Items.COVER_CONTROLLER.get();
+        } else if (ShutterCoverBehavior.ID.equals(id)) {
+            item = Gt6Items.SHUTTER_COVER.get();
+        } else {
+            throw new IllegalArgumentException("No item for attachment: " + id);
+        }
+        return new ItemStack(item);
+    }
+
+    private static String attachedMessage(AttachmentId id) {
+        return coverMessage(id, "attached");
+    }
+
+    private static String removedMessage(AttachmentId id) {
+        return coverMessage(id, "removed");
+    }
+
+    private static String coverMessage(AttachmentId id, String action) {
+        return "message.gt6modern.cover." + id.value().path().replace("_cover", "")
+            + '.' + action;
+    }
+
+    private static SideAttachmentHost host(Level level, BlockPos pos) {
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        return blockEntity instanceof SideAttachmentHost host ? host : null;
+    }
+
+    private static void message(Player player, String key, Object... arguments) {
+        player.displayClientMessage(Component.translatable(key, arguments), true);
+    }
+}
