@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.Set;
+import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.ElementStats;
+import org.gt6modern.core.material.Material;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.RgbaColor;
+import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.ThermalProperties;
+import org.junit.jupiter.api.Test;
+
+class StarterMaterialTextureCatalogTest {
+    @Test
+    void starterMaterialsUseReviewedLegacyTextureFamiliesAndCoreColors() {
+        assertProfile(StarterMaterials.IRON, StaticMaterialTextureSet.METALLIC, "FFC8C8C8");
+        assertProfile(StarterMaterials.COPPER, StaticMaterialTextureSet.COPPER, "FFFF825A");
+        assertProfile(StarterMaterials.GOLD, StaticMaterialTextureSet.SHINY, "FFFFE650");
+        assertProfile(StarterMaterials.TIN, StaticMaterialTextureSet.COPPER, "FFDCDCDC");
+        assertProfile(StarterMaterials.BRONZE, StaticMaterialTextureSet.COPPER, "FFD2823C");
+        assertEquals(5, StarterMaterialTextureCatalog.profiles().size());
+    }
+
+    @Test
+    void itemAndOrePathsAreStableLowercaseResourceLocations() {
+        assertEquals(
+            "gt6modern:item/material/shiny/small_dust",
+            StarterMaterialTextureCatalog.itemTexture(
+                StarterMaterials.GOLD,
+                StarterMaterialForms.SMALL_DUST
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:item/material/metallic/ingot_overlay",
+            StarterMaterialTextureCatalog.itemOverlayTexture(
+                StarterMaterials.IRON,
+                StarterMaterialForms.INGOT
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:block/material/copper/ore",
+            StarterMaterialTextureCatalog.oreTexture(StarterMaterials.TIN).toString()
+        );
+    }
+
+    @Test
+    void unsupportedMaterialAndOreItemFormFailClosed() {
+        Material unsupported = Material.element(
+            MaterialId.gt6Modern("unsupported"),
+            new ElementStats("X", 1, 1),
+            new ThermalProperties(100, 200),
+            new RgbaColor(1, 2, 3, 255),
+            Set.of()
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> StarterMaterialTextureCatalog.profile(unsupported)
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> StarterMaterialTextureCatalog.formTextureName(StarterMaterialForms.ORE)
+        );
+    }
+
+    private static void assertProfile(
+        Material material,
+        StaticMaterialTextureSet textureSet,
+        String color
+    ) {
+        var profile = StarterMaterialTextureCatalog.profile(material);
+        assertEquals(material.id(), profile.materialId());
+        assertEquals(textureSet, profile.textureSet());
+        assertEquals(color, profile.colorHex());
+    }
+}

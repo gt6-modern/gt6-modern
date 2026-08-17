@@ -1,7 +1,49 @@
 {
   "variants": {
-    "": {
-      "model": "gt6modern:block/bronze_steam_engine"
+    "facing=east,machine_state=ready": {
+      "model": "gt6modern:block/bronze_steam_engine_ready",
+      "y": 90
+    },
+    "facing=east,machine_state=running": {
+      "model": "gt6modern:block/bronze_steam_engine_running",
+      "y": 90
+    },
+    "facing=east,machine_state=stopped": {
+      "model": "gt6modern:block/bronze_steam_engine_stopped",
+      "y": 90
+    },
+    "facing=north,machine_state=ready": {
+      "model": "gt6modern:block/bronze_steam_engine_ready"
+    },
+    "facing=north,machine_state=running": {
+      "model": "gt6modern:block/bronze_steam_engine_running"
+    },
+    "facing=north,machine_state=stopped": {
+      "model": "gt6modern:block/bronze_steam_engine_stopped"
+    },
+    "facing=south,machine_state=ready": {
+      "model": "gt6modern:block/bronze_steam_engine_ready",
+      "y": 180
+    },
+    "facing=south,machine_state=running": {
+      "model": "gt6modern:block/bronze_steam_engine_running",
+      "y": 180
+    },
+    "facing=south,machine_state=stopped": {
+      "model": "gt6modern:block/bronze_steam_engine_stopped",
+      "y": 180
+    },
+    "facing=west,machine_state=ready": {
+      "model": "gt6modern:block/bronze_steam_engine_ready",
+      "y": 270
+    },
+    "facing=west,machine_state=running": {
+      "model": "gt6modern:block/bronze_steam_engine_running",
+      "y": 270
+    },
+    "facing=west,machine_state=stopped": {
+      "model": "gt6modern:block/bronze_steam_engine_stopped",
+      "y": 270
     }
   }
 }

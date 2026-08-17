@@ -135,6 +135,35 @@ class BronzeSteamEngineBlockEntityTest {
         assertEquals(0, migrated.engine().condensateTank().amountMb());
     }
 
+    @Test
+    void clientUpdateTagContainsOnlyTheBoundedEnergyBand() {
+        BronzeSteamEngineBlockEntity engine = engineFacing(Direction.NORTH);
+        engine.fluidHandler(Direction.SOUTH).fill(
+            new FluidStack(Gt6Fluids.STEAM.get(), 3_000),
+            IFluidHandler.FluidAction.EXECUTE
+        );
+        engine.tickServer();
+
+        CompoundTag update = engine.getUpdateTag(null);
+        assertEquals(1, update.size());
+        assertEquals(1, update.getInt("gt6modern_visual_energy_band"));
+
+        BronzeSteamEngineBlockEntity clientMirror = engineFacing(Direction.NORTH);
+        clientMirror.handleUpdateTag(update, null);
+        assertEquals(1, clientMirror.synchronizedVisualEnergyBand());
+
+        // NeoForge live BlockEntity packets call loadWithComponents/loadAdditional
+        // by default, while initial chunk tags call handleUpdateTag.
+        BronzeSteamEngineBlockEntity livePacketMirror = engineFacing(Direction.NORTH);
+        livePacketMirror.loadAdditional(update, null);
+        assertEquals(1, livePacketMirror.synchronizedVisualEnergyBand());
+
+        CompoundTag malformed = new CompoundTag();
+        malformed.putInt("gt6modern_visual_energy_band", 32);
+        clientMirror.handleUpdateTag(malformed, null);
+        assertEquals(0, clientMirror.synchronizedVisualEnergyBand());
+    }
+
     private static BronzeSteamEngineBlockEntity engineFacing(Direction facing) {
         return new BronzeSteamEngineBlockEntity(
             BlockEntityType.FURNACE,

@@ -20,6 +20,10 @@ public final class CrusherMenu extends AbstractContainerMenu {
     static final int OUTPUT_MENU_SLOT = 1;
     static final int MACHINE_SLOT_COUNT = 2;
     static final int DATA_COUNT = 4;
+    static final int INPUT_SLOT_X = 56;
+    static final int INPUT_SLOT_Y = 17;
+    static final int OUTPUT_SLOT_X = 116;
+    static final int OUTPUT_SLOT_Y = 35;
 
     private final ContainerLevelAccess access;
     private final ContainerData data;
@@ -58,8 +62,18 @@ public final class CrusherMenu extends AbstractContainerMenu {
         this.data = data;
         checkContainerDataCount(data, DATA_COUNT);
 
-        addSlot(new SlotItemHandler(inventory, CrusherInventory.INPUT_SLOT, 56, 35));
-        addSlot(new SlotItemHandler(inventory, CrusherInventory.OUTPUT_SLOT, 116, 35) {
+        addSlot(new SlotItemHandler(
+            inventory,
+            CrusherInventory.INPUT_SLOT,
+            INPUT_SLOT_X,
+            INPUT_SLOT_Y
+        ));
+        addSlot(new SlotItemHandler(
+            inventory,
+            CrusherInventory.OUTPUT_SLOT,
+            OUTPUT_SLOT_X,
+            OUTPUT_SLOT_Y
+        ) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;

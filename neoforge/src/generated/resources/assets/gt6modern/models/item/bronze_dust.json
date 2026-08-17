@@ -1,6 +1,15 @@
 {
   "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "0": {
+        "color": "FFD2823C"
+      }
+    }
+  },
   "textures": {
-    "layer0": "minecraft:item/gunpowder"
+    "layer0": "gt6modern:item/material/copper/dust",
+    "layer1": "gt6modern:item/material/copper/dust_overlay"
   }
 }

@@ -1,0 +1,169 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.core.Direction;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.MaterialFormRegistration;
+import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
+import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+
+/** Generates static layered item and host-aware ore models for starter materials. */
+public final class StaticMaterialModelProvider implements DataProvider {
+    private final PackOutput output;
+
+    public StaticMaterialModelProvider(PackOutput output) {
+        this.output = output;
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        List<CompletableFuture<?>> writes = new ArrayList<>();
+        for (MaterialFormRegistration registration
+                : StarterRegistrationPlan.materialFormItems()) {
+            if (Gt6Blocks.oreBlocks().containsKey(registration.itemId())) {
+                continue;
+            }
+            writes.add(DataProvider.saveStable(
+                cache,
+                itemModel(registration),
+                itemModelPath(registration.itemId())
+            ));
+        }
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            writes.add(DataProvider.saveStable(
+                cache,
+                oreModel(family, false),
+                blockModelPath(family.stoneId())
+            ));
+            writes.add(DataProvider.saveStable(
+                cache,
+                oreModel(family, true),
+                blockModelPath(family.deepslateId())
+            ));
+        }
+        return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    @Override
+    public String getName() {
+        return "Static material models: " + Gt6ModernCore.MOD_ID;
+    }
+
+    private static JsonObject itemModel(MaterialFormRegistration registration) {
+        var profile = StarterMaterialTextureCatalog.profile(
+            registration.variant().material()
+        );
+        JsonObject textures = new JsonObject();
+        textures.addProperty(
+            "layer0",
+            StarterMaterialTextureCatalog.itemTexture(
+                registration.variant().material(),
+                registration.variant().form()
+            ).toString()
+        );
+        textures.addProperty(
+            "layer1",
+            StarterMaterialTextureCatalog.itemOverlayTexture(
+                registration.variant().material(),
+                registration.variant().form()
+            ).toString()
+        );
+
+        JsonObject layerZero = new JsonObject();
+        layerZero.addProperty("color", profile.colorHex());
+        JsonObject layers = new JsonObject();
+        layers.add("0", layerZero);
+        JsonObject neoForgeData = new JsonObject();
+        neoForgeData.add("layers", layers);
+
+        JsonObject model = new JsonObject();
+        model.addProperty("loader", "neoforge:item_layers");
+        model.addProperty("parent", "minecraft:item/generated");
+        model.add("textures", textures);
+        model.add("neoforge_data", neoForgeData);
+        return model;
+    }
+
+    private static JsonObject oreModel(
+        StarterOreBlockFamilies.Family family,
+        boolean deepslate
+    ) {
+        String host = deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone";
+        var profile = StarterMaterialTextureCatalog.profile(family.material());
+
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", host);
+        textures.addProperty("host", host);
+        textures.addProperty(
+            "ore",
+            StarterMaterialTextureCatalog.oreTexture(family.material()).toString()
+        );
+
+        JsonArray elements = new JsonArray();
+        elements.add(cubeElement("#host", null));
+        elements.add(cubeElement("#ore", profile.colorHex()));
+
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        model.addProperty("render_type", "minecraft:cutout_mipped");
+        model.add("textures", textures);
+        model.add("elements", elements);
+        return model;
+    }
+
+    private static JsonObject cubeElement(String texture, String color) {
+        JsonObject faces = new JsonObject();
+        for (Direction direction : Direction.values()) {
+            JsonObject face = new JsonObject();
+            face.addProperty("texture", texture);
+            face.addProperty("cullface", direction.getName());
+            if (color != null) {
+                JsonObject neoForgeData = new JsonObject();
+                neoForgeData.addProperty("color", color);
+                face.add("neoforge_data", neoForgeData);
+            }
+            faces.add(direction.getName(), face);
+        }
+
+        JsonObject element = new JsonObject();
+        element.add("from", coordinates(0, 0, 0));
+        element.add("to", coordinates(16, 16, 16));
+        element.add("faces", faces);
+        return element;
+    }
+
+    private static JsonArray coordinates(int x, int y, int z) {
+        JsonArray coordinates = new JsonArray();
+        coordinates.add(x);
+        coordinates.add(y);
+        coordinates.add(z);
+        return coordinates;
+    }
+
+    private Path blockModelPath(ResourceLocation id) {
+        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+            .resolve(id.getNamespace())
+            .resolve("models")
+            .resolve("block")
+            .resolve(id.getPath() + ".json");
+    }
+
+    private Path itemModelPath(ResourceLocation id) {
+        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+            .resolve(id.getNamespace())
+            .resolve("models")
+            .resolve("item")
+            .resolve(id.getPath() + ".json");
+    }
+}

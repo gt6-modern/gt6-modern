@@ -17,6 +17,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -153,6 +154,7 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         CrusherBlockEntity blockEntity
     ) {
         blockEntity.tickServerShell();
+        blockEntity.syncVisualState(level);
     }
 
     void tickServerShell() {
@@ -202,6 +204,21 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         }
         if (!processing.state().equals(before)) {
             setChanged();
+        }
+    }
+
+    private void syncVisualState(Level level) {
+        BlockState state = getBlockState();
+        if (!state.hasProperty(CrusherBlock.VISUAL_STATE)) {
+            return;
+        }
+        CrusherVisualState visualState = CrusherVisualState.from(processing.state().phase());
+        if (state.getValue(CrusherBlock.VISUAL_STATE) != visualState) {
+            level.setBlock(
+                getBlockPos(),
+                state.setValue(CrusherBlock.VISUAL_STATE, visualState),
+                Block.UPDATE_CLIENTS
+            );
         }
     }
 

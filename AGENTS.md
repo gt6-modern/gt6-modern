@@ -247,6 +247,10 @@ Do not import the GregTech logo into the starter implementation.
 
 Before importing any legacy asset, verify and record its license/provenance.
 
+For implemented GT6 content with a direct visual match, prefer the pinned
+legacy repository's verified non-logo CC0 art over Minecraft built-in
+placeholders. Keep each imported path traceable in `docs/ASSET_PROVENANCE.md`.
+
 ## Completion report format
 
 At the end of every task, report exactly these sections:

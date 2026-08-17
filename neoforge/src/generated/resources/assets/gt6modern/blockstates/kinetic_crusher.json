@@ -1,7 +1,49 @@
 {
   "variants": {
-    "": {
-      "model": "gt6modern:block/kinetic_crusher"
+    "facing=east,machine_state=idle": {
+      "model": "gt6modern:block/kinetic_crusher_idle",
+      "y": 90
+    },
+    "facing=east,machine_state=output_blocked": {
+      "model": "gt6modern:block/kinetic_crusher_output_blocked",
+      "y": 90
+    },
+    "facing=east,machine_state=processing": {
+      "model": "gt6modern:block/kinetic_crusher_processing",
+      "y": 90
+    },
+    "facing=north,machine_state=idle": {
+      "model": "gt6modern:block/kinetic_crusher_idle"
+    },
+    "facing=north,machine_state=output_blocked": {
+      "model": "gt6modern:block/kinetic_crusher_output_blocked"
+    },
+    "facing=north,machine_state=processing": {
+      "model": "gt6modern:block/kinetic_crusher_processing"
+    },
+    "facing=south,machine_state=idle": {
+      "model": "gt6modern:block/kinetic_crusher_idle",
+      "y": 180
+    },
+    "facing=south,machine_state=output_blocked": {
+      "model": "gt6modern:block/kinetic_crusher_output_blocked",
+      "y": 180
+    },
+    "facing=south,machine_state=processing": {
+      "model": "gt6modern:block/kinetic_crusher_processing",
+      "y": 180
+    },
+    "facing=west,machine_state=idle": {
+      "model": "gt6modern:block/kinetic_crusher_idle",
+      "y": 270
+    },
+    "facing=west,machine_state=output_blocked": {
+      "model": "gt6modern:block/kinetic_crusher_output_blocked",
+      "y": 270
+    },
+    "facing=west,machine_state=processing": {
+      "model": "gt6modern:block/kinetic_crusher_processing",
+      "y": 270
     }
   }
 }

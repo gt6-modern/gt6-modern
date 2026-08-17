@@ -29,6 +29,10 @@ class CrusherMenuTest {
         Inventory secondPlayer = new Inventory(null);
         CrusherMenu first = new CrusherMenu(1, firstPlayer, crusher);
         CrusherMenu second = new CrusherMenu(2, secondPlayer, crusher);
+        assertEquals(CrusherMenu.INPUT_SLOT_X, first.getSlot(CrusherMenu.INPUT_MENU_SLOT).x);
+        assertEquals(CrusherMenu.INPUT_SLOT_Y, first.getSlot(CrusherMenu.INPUT_MENU_SLOT).y);
+        assertEquals(CrusherMenu.OUTPUT_SLOT_X, first.getSlot(CrusherMenu.OUTPUT_MENU_SLOT).x);
+        assertEquals(CrusherMenu.OUTPUT_SLOT_Y, first.getSlot(CrusherMenu.OUTPUT_MENU_SLOT).y);
         crusher.kineticEnergy().receive(
             new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 16, 1),
             false

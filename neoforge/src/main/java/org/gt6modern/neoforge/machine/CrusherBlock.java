@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.phys.BlockHitResult;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -22,13 +23,16 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 /** Static world shell for the first kinetic Crusher. */
 public final class CrusherBlock extends BaseEntityBlock {
     public static final MapCodec<CrusherBlock> CODEC = simpleCodec(CrusherBlock::new);
+    public static final EnumProperty<CrusherVisualState> VISUAL_STATE =
+        EnumProperty.create("machine_state", CrusherVisualState.class);
 
     public CrusherBlock(BlockBehaviour.Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(
-            HorizontalDirectionalBlock.FACING,
-            net.minecraft.core.Direction.NORTH
-        ));
+        registerDefaultState(
+            stateDefinition.any()
+                .setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
+                .setValue(VISUAL_STATE, CrusherVisualState.IDLE)
+        );
     }
 
     @Override
@@ -53,7 +57,7 @@ public final class CrusherBlock extends BaseEntityBlock {
     protected void createBlockStateDefinition(
         StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
     ) {
-        builder.add(HorizontalDirectionalBlock.FACING);
+        builder.add(HorizontalDirectionalBlock.FACING, VISUAL_STATE);
     }
 
     @Override

@@ -6,8 +6,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,6 +27,7 @@ import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 /** Server-authoritative platform owner for Bronze Steam Engine conversion and persistence. */
 public final class BronzeSteamEngineBlockEntity extends BlockEntity {
     private static final String MACHINE_DATA = "gt6modern_machine";
+    private static final String VISUAL_ENERGY_BAND = "gt6modern_visual_energy_band";
     public static final int MAX_CONDENSATE_TRANSFER_PER_TICK_MB = 24;
 
     private final BronzeSteamEngine engine = new BronzeSteamEngine();
@@ -43,6 +46,8 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
     private long observedServerTicks;
     private boolean lastEmissionDelivered;
     private int lastCondensateTransferredMb;
+    private int clientVisualEnergyBand;
+    private int lastSentVisualEnergyBand = -1;
 
     public BronzeSteamEngineBlockEntity(BlockPos pos, BlockState state) {
         this(Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(), pos, state);
@@ -68,11 +73,27 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         return lastCondensateTransferredMb;
     }
 
+    public int visualEnergyBand() {
+        return level != null && level.isClientSide
+            ? clientVisualEnergyBand
+            : SteamEngineVisualBands.fromStoredKineticUnits(
+                engine.storedKineticUnits()
+            );
+    }
+
+    int synchronizedVisualEnergyBand() {
+        return clientVisualEnergyBand;
+    }
+
     /** Server-only mutation reached through the validated payload handler. */
     public boolean toggleStoppedByPlayer() {
         boolean stopped = !engine.stopped();
         engine.setStopped(stopped);
         setChanged();
+        Level level = getLevel();
+        if (level != null && !level.isClientSide) {
+            syncVisualState(level, SteamEngineVisualState.from(stopped, false));
+        }
         return stopped;
     }
 
@@ -124,6 +145,42 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         if (result.converted() || offered.isPresent() || lastCondensateTransferredMb > 0) {
             setChanged();
         }
+        syncVisualState(
+            level,
+            SteamEngineVisualState.from(engine.stopped(), offered.isPresent())
+        );
+        syncDynamicVisual(level);
+    }
+
+    private void syncDynamicVisual(Level level) {
+        int energyBand = SteamEngineVisualBands.fromStoredKineticUnits(
+            engine.storedKineticUnits()
+        );
+        if (lastSentVisualEnergyBand == energyBand) {
+            return;
+        }
+        lastSentVisualEnergyBand = energyBand;
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(
+            getBlockPos(),
+            state,
+            state,
+            Block.UPDATE_CLIENTS
+        );
+    }
+
+    private void syncVisualState(Level level, SteamEngineVisualState visualState) {
+        BlockState state = getBlockState();
+        if (!state.hasProperty(BronzeSteamEngineBlock.VISUAL_STATE)) {
+            return;
+        }
+        if (state.getValue(BronzeSteamEngineBlock.VISUAL_STATE) != visualState) {
+            level.setBlock(
+                getBlockPos(),
+                state.setValue(BronzeSteamEngineBlock.VISUAL_STATE, visualState),
+                Block.UPDATE_CLIENTS
+            );
+        }
     }
 
     private int pushCondensate(Level level) {
@@ -169,6 +226,39 @@ public final class BronzeSteamEngineBlockEntity extends BlockEntity {
         if (tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) {
             engine.restore(SteamEngineSnapshotNbt.read(tag.getCompound(MACHINE_DATA)));
         }
+        applyVisualEnergyBand(tag);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt(
+            VISUAL_ENERGY_BAND,
+            SteamEngineVisualBands.fromStoredKineticUnits(engine.storedKineticUnits())
+        );
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        applyVisualEnergyBand(tag);
+    }
+
+    private void applyVisualEnergyBand(CompoundTag tag) {
+        if (!tag.contains(VISUAL_ENERGY_BAND, Tag.TAG_INT)) {
+            clientVisualEnergyBand = 0;
+            return;
+        }
+        int energyBand = tag.getInt(VISUAL_ENERGY_BAND);
+        clientVisualEnergyBand = energyBand >= 0
+            && energyBand < SteamEngineVisualBands.BAND_COUNT
+            ? energyBand
+            : 0;
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     CompoundTag saveMachineData() {
