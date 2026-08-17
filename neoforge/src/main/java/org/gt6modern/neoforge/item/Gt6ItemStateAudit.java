@@ -19,6 +19,10 @@ public final class Gt6ItemStateAudit {
         "Placed inventory, processing, tanks and energy remain BlockEntity-owned.";
     private static final String BUCKET_RATIONALE =
         "A full bucket's fluid and amount are represented by vanilla item identity.";
+    private static final String TRANSPORT_RATIONALE =
+        "Placed topology and future contents remain BlockEntity-owned.";
+    private static final String ATTACHMENT_RATIONALE =
+        "Configuration and signal state begin only after placement on a BlockEntity side.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -62,6 +66,13 @@ public final class Gt6ItemStateAudit {
                 MATERIAL_RATIONALE
             )
         ));
+        Gt6Items.oreBlockItems().keySet().stream()
+            .filter(id -> !Gt6Items.materialFormItems().containsKey(id))
+            .forEach(id -> declarations.add(new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_MATERIAL_FORM,
+                MATERIAL_RATIONALE
+            )));
         declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
@@ -71,6 +82,41 @@ public final class Gt6ItemStateAudit {
             Gt6Blocks.BRONZE_STEAM_ENGINE_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
             MACHINE_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.BRONZE_FLUID_PIPE_ID,
+            ItemStateOwnership.STATELESS_TRANSPORT_BLOCK,
+            TRANSPORT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.BRASS_ITEM_PIPE_ID,
+            ItemStateOwnership.STATELESS_TRANSPORT_BLOCK,
+            TRANSPORT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.REDSTONE_EMITTER_COVER_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            ATTACHMENT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.ITEM_FILTER_COVER_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            ATTACHMENT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.FLUID_FILTER_COVER_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            ATTACHMENT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.COVER_CONTROLLER_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            ATTACHMENT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.SHUTTER_COVER_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            ATTACHMENT_RATIONALE
         ));
         for (ResourceLocation bucketId : List.of(
             Gt6Items.STEAM_BUCKET_ID,

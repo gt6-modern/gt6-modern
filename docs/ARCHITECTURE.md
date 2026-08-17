@@ -376,11 +376,114 @@ Start with a pure logical graph:
 - connection state;
 - transfer decision.
 
-Then add world/chunk lifecycle.
+T080 establishes the structural layer in `core.transport`. A
+`TransportNodeId` combines a namespaced dimension identity with integer block
+coordinates. `TransportEdge` is a canonical undirected physical connection,
+and every connected component is exposed as an immutable, sorted snapshot
+whose stable identity is its smallest node. Adding an edge merges only its two
+components. Removing an edge or node traverses only its former component to
+decide whether it split; unrelated networks are never scanned.
 
-Do not begin with rendering.
+Capacity, transfer family, sided direction and flow do not belong to this
+structural layer. T081 will bind topology mutations to world/chunk lifecycle,
+and T082-T084 will add concrete transport policy. See
+`docs/TRANSPORT_GRAPH.md` and D036.
 
-No full network rebuild every tick.
+T081 supplies that lifecycle boundary in `neoforge.transport`. Only server-side
+BlockEntities implementing `TransportNodeHost` are eligible. Place and local
+neighbour events reconcile at most the changed position plus its six adjacent
+positions. Chunk load consumes the chunk's existing BlockEntity map on the
+following level tick, as required by NeoForge's chunk-load deadlock warning;
+chunk unload removes nodes through a per-chunk index. Level unload discards the
+entire per-dimension runtime graph, so subsequent world/chunk loads rebuild it
+without persisted transient topology or a full-world scan. See D037.
+
+T082 introduces the first concrete family without coupling topology to fluid
+storage. `TransportType` gives the medium Bronze pipe a stable material-specific
+identity, while `TransportFamilyId` represents the legacy common
+`PIPE_FLUID` connector contract. The platform BlockEntity implements
+`TypedTransportNodeHost`, so reciprocal family equality connects adjacent fluid
+pipes on all six sides. It deliberately has no tank, tick transfer, endpoint
+capability or connected model yet; those are T083 and T085 responsibilities.
+See `docs/BRONZE_FLUID_PIPE.md` and D038.
+
+T083 adds the bounded flow layer. A pure `FluidPipeFlow` planner snapshots the
+source and eligible destinations, computes legacy-style pressure equalization,
+and emits a conservation-checked immutable plan. The medium Bronze pipe owns a
+schema-versioned 900 mB single-fluid tank and caps every physical connection at
+450 mB per server tick. NeoForge discovers only six adjacent capabilities,
+executes every planned move through simulate/execute/rollback transactions and
+marks the incoming side to prevent immediate reversal. Pipe targets are handled
+before external tanks, using deterministic direction order. See D039.
+
+T084 adds one additional family only: the medium Brass pneumatic item pipe.
+`ItemPipeRouting` performs deterministic weighted shortest-path selection over
+the already cached component snapshot, using the legacy 32768 normal-pipe step
+cost and excluding capacity-saturated nodes. The NeoForge pipe owns one saved
+item slot and routes at most one stack movement per second directly from the
+entry buffer to an inventory adjacent to a reachable pipe. Exact path nodes are
+charged once, and simulate/execute/rollback prevents item loss or duplication.
+Every lookup stays within the known component plus six sides of candidate output
+pipes. See `docs/BRASS_ITEM_PIPE.md` and D040.
+
+T085 keeps transport rendering resource-driven. Both starter pipes expose six
+server-owned Boolean connection properties. Generated multipart blockstates
+always render an 8/16 centre and conditionally add one 8/16 arm per connected
+face; the cached voxel shape uses the same 64 masks. Same-family BlockEntities
+and real sided endpoint capabilities drive the visible state, while the graph
+and BlockEntities remain the transport authority. The Bronze Steam Engine's
+physical ports remain visible while stopped. No block-entity renderer, client
+gameplay tick, copied legacy art or whole-network render scan is introduced.
+See D041.
+
+Phase 9 starts with a Minecraft-free side-attachment boundary. T090 models six
+stable named faces, one validated attachment per face, separate behavior
+configuration and semantic state, revisioned install/remove/interaction, and
+explicit connector/item/fluid interception hooks. Behaviors live behind a
+deterministic namespaced registry and expose only the visual-state projection
+that a later platform adapter is allowed to synchronize. No legacy numeric
+cover ID, enum ordinal, NBT tag, packet or renderer enters `core`. See
+`docs/SIDE_ATTACHMENTS.md` and D042.
+
+T091 gives the boundary two different versioned representations. Complete
+schema-1 persistence contains identity, configuration and semantic state for
+occupied stable sides. The client update representation contains only identity
+plus the behavior-declared visual projection and a monotonic source revision;
+it rejects stale or same-revision-conflicting updates. The NeoForge
+`SideAttachmentComponent` converts these values to strict NBT and owns the
+dirty callback, but remains host-agnostic until T092 embeds it in a real
+BlockEntity. See D043.
+
+T092 embeds that component in both starter pipe BlockEntities and selects the
+legacy constant Redstone Emitter as the first real behavior. Its exact 0–15
+face-grid controls and weak/strong output configuration remain pure core;
+Minecraft directions, clicks, stateless cover item, redstone notification,
+BlockEntity save/update tags and generated face-panel models remain in
+NeoForge. The server owns all mutations. BlockEntity visual data drives a
+client-only 2/16 panel renderer and matching dynamic selection/collision shape,
+while update tags contain only identity and the declared signal visual. Cover
+presence deliberately does not enter BlockState: combining six cover bits with
+six connection bits would inflate each pipe from 64 to 4096 registered states.
+See D044.
+
+T093 extends the attachment boundary with resource-aware item/fluid permission
+queries while keeping registry identities in pure Java. The Item Filter and
+Fluid Filter share validated whitelist/blacklist semantics and keep their
+private configured target out of the client visual projection. NeoForge maps
+`ItemStack` and `FluidStack` to stable registry IDs at the last possible
+boundary; sided capabilities and active pipe output both consult the same
+behavior before moving anything. Rejected resources remain in their source.
+The Item Filter also prevents a through-pipe topology connection on its face,
+matching the legacy connector interception rule. See D045.
+
+T094 adds one pure host-context value instead of coupling cover behavior to a
+pipe implementation. Each pipe resolves directional redstone through its six
+installed behaviors; the Cover Controller may set the shared stopped flag,
+and the normal/inverted Shutter consumes that flag through the existing
+connection/item/fluid policy boundary. Existing filters also preserve their
+legacy stopped check. The flag has a versioned persistent sub-envelope and an
+independently revisioned minimal client projection, while every state change
+recomputes only local connection faces. See D046.
 
 ## 11. Persistence policy
 
@@ -405,7 +508,7 @@ T071 applies that ownership test to every current item. Material/form entries
 are registry identity plus vanilla count, full buckets use vanilla item
 identity, and placed-machine state stays in its BlockEntity. Therefore the
 current slice correctly registers no custom Data Component. A runtime audit
-keeps all 33 registered items classified and will fail if a future custom
+keeps all 40 registered items classified and will fail if a future custom
 component registration has no matching item-owned declaration. See
 `docs/ITEM_STATE.md`.
 
@@ -448,6 +551,50 @@ and two live menus serialize their moves against one server inventory. See
 
 ## 13. Data-driven content
 
+Phase 10 begins from a pure-core world-generation semantic boundary. An
+`OreVeinDefinition` owns signed height, relative weight, density, horizontal
+size, spawn distance, indicator-rock intent, four material roles and stable
+dimension/biome selectors. It never owns Minecraft blocks, registries, random
+sources, chunks or placed features. `OreVeinCatalog` validates duplicate IDs
+and weighted intervals. T101 adds pure `OreVeinRegion`,
+`OreVeinPlacementPlanner` and `OreVeinPlacement` types so region identity,
+signed layer attempts and current-chunk clipping remain testable without the
+game.
+
+The `neoforge` layer registers `gt6modern:large_ore_vein`, decodes a stable
+catalog ID plus tunable grid spacing, snapshots modern dimension keys,
+dimension-type tags, biome keys and biome tags, and maps approved host rocks to
+blocks. All materials resolve only to host-aware GT6 Modern-owned normal or
+deepslate ore identities after the host matches the corresponding ore-
+replaceable tag; missing variants fail closed and never fall back to vanilla
+ores. T101 registers no configured/placed instance. T103/D057 now supplies the
+first active catalog and the complete normal/deepslate Copper, Iron, Gold and
+Tin families. Its atomic data layer removes the eight vanilla Overworld
+Copper/Iron/Gold placed features, cleans only Minecraft's separate
+OreVeinifier Copper/Iron states during `raw_generation`, and schedules GT6
+placement after vanilla decoration. Vanilla registrations and Nether Gold
+generation remain intact. The cleanup runs before structures and later modded
+features, so it does not globally erase compatible block IDs.
+
+T102 adds a measurement boundary without making world generation active.
+`core.worldgen.audit` owns bounded coordinates, order-independent observations,
+signed Y buckets, stable vein identities, SHA-256 and baseline/replacement
+invariants. The NeoForge `worldgen.audit` package is an opt-in dedicated-server
+adapter that first synchronously generates the complete bounded chunk set and
+only then scans final block state. It writes JSON/CSV plus per-chunk timing
+evidence and tracks the two raw-metal blocks produced by vanilla noise veins
+as well as ore IDs. No listener is registered unless the dedicated audit
+environment explicitly supplies a mode. Vanilla baselines retain their
+recorded bounded drift policy. Replacement runs fix only Minecraft's
+background generation thread count for reproducibility and require exact GT6
+positions, buckets and vein identities. T103 passed that gate twice under
+D057.
+
+Signed Y is intentional: modern Overworld depth extends below zero, so the
+legacy `WorldgenOresLarge` clamp to Y >= 0 is not part of the semantic model.
+Numeric legacy dimension IDs are likewise excluded. See
+`docs/WORLDGEN_MODEL.md` and D048/D054/D056/D057.
+
 Prefer datagen/data-driven content for:
 - tags;
 - recipes where appropriate;
@@ -466,6 +613,64 @@ Default approach:
 - normal block/item models for static forms;
 - resource-driven layers where possible;
 - specialized renderer only when state is truly dynamic.
+
+T110 applies that policy to the starter material catalog. A presentation-only
+mapping assigns Iron to `METALLIC`, Copper/Tin/Bronze to `COPPER`, and Gold to
+`SHINY`; the authoritative RGBA value stays in the pure-core `Material`. The
+datagen provider combines exact reviewed GT6 masks with constant model colors:
+29 non-ore items use NeoForge item layers, and eight normal/deepslate ore models
+combine a vanilla host cube with a colored GT6 ore-mask cube. The overlay item
+layer is intentionally uncolored, matching the useful two-pass legacy result.
+
+There is no runtime icon registry, `IIcon` port, custom item renderer,
+BlockEntity renderer or client color-handler registration for material forms.
+Unknown material/form mappings fail during generation rather than silently
+selecting a placeholder. See `docs/STATIC_MATERIAL_TEXTURES.md` and D058.
+
+T111 applies the same resource-first rule to machines. `facing` remains the
+physical side contract and `machine_state` is a small client-visible projection
+of server truth; combining them in the normal blockstate definition gives each
+starter machine 12 valid states without a render packet or a second persisted
+machine state. The Crusher projects `ProcessingPhase` directly. The Engine
+projects its stopped flag and whether the current server tick offered a KU
+packet, with stopped taking precedence. The BlockEntity changes the property
+only on a transition and uses the normal block update path to synchronize it.
+
+`MachineStateModelProvider` generates three layered models per machine. The
+Crusher uses the legacy Bronze-colored six-face base plus idle, active or
+running overlay directories; the modern explicit `OUTPUT_BLOCKED` meaning is an
+intentional reinterpretation of the third legacy surface. The Engine uses its
+legacy front/back/side layers and a small static front status insert: dark gray
+for stopped, the legacy low-energy blue for ready and legacy green for
+KU-offered. The item models choose idle/ready. There is still no BlockEntity
+renderer, custom model loader, per-tick custom network traffic or client-owned
+state. See `docs/MACHINE_VISUALS.md` and D059.
+
+The resource-pack animation metadata already shipped with the Crusher's two
+state overlays remains data driven. T112's necessity audit therefore leaves the
+Crusher without a BlockEntity renderer.
+
+The Steam Engine's 32 stored-energy colors are the one necessary dynamic case.
+Representing them as ordinary states would multiply the existing four facings
+and three semantic states into 384 model variants and would rebuild the block's
+render state whenever stored KU crossed a band. `SteamEngineVisualBands` instead
+maps the authoritative 0..24,000 KU range to the exact pinned 32-color palette.
+The server sends only the bounded 0..31 band through the standard BlockEntity
+update tag, only when the band changes. Both initial chunk tags and NeoForge's
+live `loadAdditional` packet path apply the same validation; no gameplay state
+is accepted from the client.
+
+`BronzeSteamEngineDynamicRenderer` draws only a 6×6 front energy core from the
+exact `colored/engine` and `overlay/engine` resources. The generated model keeps
+the static `engine_hull`, facing, and stopped/ready/running frame, so resource
+packs still own all non-dynamic geometry. There is no custom payload, client
+tick, per-frame state mutation, custom model loader, or moving geometry.
+
+The pinned Engine updates and synchronizes `mPiston`, but its active
+`setBlockBounds2`/`getTexture2` render path never reads that phase. It is used by
+the machine logic to determine KU sign. T112 therefore does not animate the
+piston: doing so would invent visible legacy behavior rather than preserve it.
+See `docs/MACHINE_VISUALS.md` and D060.
 
 ## 15. API stability
 

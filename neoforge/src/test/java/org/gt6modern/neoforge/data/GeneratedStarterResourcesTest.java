@@ -11,7 +11,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
+import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
@@ -34,26 +37,52 @@ class GeneratedStarterResourcesTest {
 
     @Test
     void everyStarterOreHasBlockstateModelAndSelfDropLoot() throws IOException {
-        for (String block : new String[] {"copper_ore", "iron_ore", "tin_ore"}) {
-            JsonObject blockstate = loadJson(
-                "/assets/gt6modern/blockstates/" + block + ".json"
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            assertStarterOreResources(family, family.stoneId(), "minecraft:block/stone");
+            assertStarterOreResources(
+                family,
+                family.deepslateId(),
+                "minecraft:block/deepslate"
             );
-            assertTrue(blockstate.has("variants"));
+        }
+    }
 
+    @Test
+    void everyNonOreMaterialFormUsesStaticTintedLegacyLayers() throws IOException {
+        for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
+            if (registration.variant().form().equals(StarterMaterialForms.ORE)) {
+                continue;
+            }
             JsonObject model = loadJson(
-                "/assets/gt6modern/models/block/" + block + ".json"
+                "/assets/gt6modern/models/item/" + registration.itemId().getPath() + ".json"
             );
-            assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
-
-            JsonObject loot = loadJson(
-                "/data/gt6modern/loot_table/blocks/" + block + ".json"
+            var profile = StarterMaterialTextureCatalog.profile(
+                registration.variant().material()
             );
-            String drop = loot.getAsJsonArray("pools")
-                .get(0).getAsJsonObject()
-                .getAsJsonArray("entries")
-                .get(0).getAsJsonObject()
-                .get("name").getAsString();
-            assertEquals("gt6modern:" + block, drop);
+            assertEquals("neoforge:item_layers", model.get("loader").getAsString());
+            assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+            assertEquals(
+                StarterMaterialTextureCatalog.itemTexture(
+                    registration.variant().material(),
+                    registration.variant().form()
+                ).toString(),
+                model.getAsJsonObject("textures").get("layer0").getAsString()
+            );
+            assertEquals(
+                StarterMaterialTextureCatalog.itemOverlayTexture(
+                    registration.variant().material(),
+                    registration.variant().form()
+                ).toString(),
+                model.getAsJsonObject("textures").get("layer1").getAsString()
+            );
+            assertEquals(
+                profile.colorHex(),
+                model.getAsJsonObject("neoforge_data")
+                    .getAsJsonObject("layers")
+                    .getAsJsonObject("0")
+                    .get("color")
+                    .getAsString()
+            );
         }
     }
 
@@ -62,8 +91,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(45, coverage.get("canonical_keys").getAsInt());
-        assertEquals(45, coverage.get("translated_keys").getAsInt());
+        assertEquals(90, coverage.get("canonical_keys").getAsInt());
+        assertEquals(90, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
@@ -73,9 +102,6 @@ class GeneratedStarterResourcesTest {
         JsonObject blockstate = loadJson(
             "/assets/gt6modern/blockstates/kinetic_crusher.json"
         );
-        JsonObject model = loadJson(
-            "/assets/gt6modern/models/block/kinetic_crusher.json"
-        );
         JsonObject itemModel = loadJson(
             "/assets/gt6modern/models/item/kinetic_crusher.json"
         );
@@ -83,12 +109,28 @@ class GeneratedStarterResourcesTest {
             "/data/gt6modern/loot_table/blocks/kinetic_crusher.json"
         );
 
-        assertTrue(blockstate.has("variants"));
-        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
+        assertMachineFacingVariants(
+            blockstate,
+            "kinetic_crusher",
+            new String[] {"idle", "processing", "output_blocked"}
+        );
+        for (String state : new String[] {"idle", "processing", "output_blocked"}) {
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/block/kinetic_crusher_" + state + ".json"
+            );
+            assertEquals("minecraft:block/block", model.get("parent").getAsString());
+            assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
+            assertEquals(2, model.getAsJsonArray("elements").size());
+            assertEquals(
+                "FFD2823C",
+                faceColor(model, 0, "north")
+            );
+        }
         assertEquals(
-            "gt6modern:block/kinetic_crusher",
+            "gt6modern:block/kinetic_crusher_idle",
             itemModel.get("parent").getAsString()
         );
+        assertCrusherTexturesArePackaged();
         assertEquals(
             "gt6modern:kinetic_crusher",
             loot.getAsJsonArray("pools").get(0).getAsJsonObject()
@@ -102,9 +144,6 @@ class GeneratedStarterResourcesTest {
         JsonObject blockstate = loadJson(
             "/assets/gt6modern/blockstates/bronze_steam_engine.json"
         );
-        JsonObject model = loadJson(
-            "/assets/gt6modern/models/block/bronze_steam_engine.json"
-        );
         JsonObject itemModel = loadJson(
             "/assets/gt6modern/models/item/bronze_steam_engine.json"
         );
@@ -112,18 +151,122 @@ class GeneratedStarterResourcesTest {
             "/data/gt6modern/loot_table/blocks/bronze_steam_engine.json"
         );
 
-        assertTrue(blockstate.has("variants"));
-        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString());
+        assertMachineFacingVariants(
+            blockstate,
+            "bronze_steam_engine",
+            new String[] {"stopped", "ready", "running"}
+        );
+        String[] states = {"stopped", "ready", "running"};
+        String[] colors = {"FF555555", "FF0000FF", "FF00FF00"};
+        for (int index = 0; index < states.length; index++) {
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/block/bronze_steam_engine_"
+                    + states[index] + ".json"
+            );
+            assertEquals("minecraft:block/block", model.get("parent").getAsString());
+            assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
+            assertEquals(4, model.getAsJsonArray("elements").size());
+            assertEquals("FFD2823C", faceColor(model, 0, "north"));
+            assertEquals(colors[index], faceColor(model, 2, "north"));
+            assertEquals(
+                "gt6modern:block/machine/bronze_steam_engine/colored/engine_hull",
+                model.getAsJsonObject("textures").get("status_base").getAsString()
+            );
+            assertEquals(
+                "gt6modern:block/machine/bronze_steam_engine/overlay/engine_hull",
+                model.getAsJsonObject("textures").get("status_overlay").getAsString()
+            );
+        }
         assertEquals(
-            "gt6modern:block/bronze_steam_engine",
+            "gt6modern:block/bronze_steam_engine_ready",
             itemModel.get("parent").getAsString()
         );
+        assertSteamEngineTexturesArePackaged();
         assertEquals(
             "gt6modern:bronze_steam_engine",
             loot.getAsJsonArray("pools").get(0).getAsJsonObject()
                 .getAsJsonArray("entries").get(0).getAsJsonObject()
                 .get("name").getAsString()
         );
+    }
+
+    @Test
+    void bronzeFluidPipeHasCompletePlaceholderWorldResources() throws IOException {
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/bronze_fluid_pipe.json"
+        );
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/block/bronze_fluid_pipe.json"
+        );
+        JsonObject itemModel = loadJson(
+            "/assets/gt6modern/models/item/bronze_fluid_pipe.json"
+        );
+        JsonObject loot = loadJson(
+            "/data/gt6modern/loot_table/blocks/bronze_fluid_pipe.json"
+        );
+
+        assertConnectedTransportResources(blockstate, model);
+        assertEquals(
+            "gt6modern:block/bronze_fluid_pipe",
+            itemModel.get("parent").getAsString()
+        );
+        assertEquals(
+            "gt6modern:bronze_fluid_pipe",
+            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
+    void brassItemPipeHasCompletePlaceholderWorldResources() throws IOException {
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/brass_item_pipe.json"
+        );
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/block/brass_item_pipe.json"
+        );
+        JsonObject itemModel = loadJson(
+            "/assets/gt6modern/models/item/brass_item_pipe.json"
+        );
+        JsonObject loot = loadJson(
+            "/data/gt6modern/loot_table/blocks/brass_item_pipe.json"
+        );
+
+        assertConnectedTransportResources(blockstate, model);
+        assertEquals(
+            "gt6modern:block/brass_item_pipe",
+            itemModel.get("parent").getAsString()
+        );
+        assertEquals(
+            "gt6modern:brass_item_pipe",
+            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    private static void assertConnectedTransportResources(
+        JsonObject blockstate,
+        JsonObject inventoryModel
+    ) {
+        var multipart = blockstate.getAsJsonArray("multipart");
+        assertNotNull(multipart);
+        assertEquals(7, multipart.size());
+        assertEquals("minecraft:block/block", inventoryModel.get("parent").getAsString());
+        assertEquals(1, inventoryModel.getAsJsonArray("elements").size());
+        for (String direction : new String[] {
+            "down", "up", "north", "south", "west", "east"
+        }) {
+            assertTrue(multipart.asList().stream().anyMatch(element -> {
+                JsonObject part = element.getAsJsonObject();
+                return part.has("when")
+                    && part.getAsJsonObject("when").has(direction)
+                    && "true".equals(
+                        part.getAsJsonObject("when").get(direction).getAsString()
+                    );
+            }));
+        }
     }
 
     @Test
@@ -145,6 +288,105 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void redstoneEmitterCoverHasAClientInventoryModel() throws IOException {
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/item/redstone_emitter_cover.json"
+        );
+        assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:item/legacy/cover/redstone_emitter",
+            model.getAsJsonObject("textures").get("layer0").getAsString()
+        );
+    }
+
+    @Test
+    void resourceFilterCoversHaveClientInventoryModels() throws IOException {
+        JsonObject itemFilter = loadJson(
+            "/assets/gt6modern/models/item/item_filter_cover.json"
+        );
+        JsonObject fluidFilter = loadJson(
+            "/assets/gt6modern/models/item/fluid_filter_cover.json"
+        );
+        assertEquals("minecraft:item/generated", itemFilter.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:item/legacy/cover/item_filter",
+            itemFilter.getAsJsonObject("textures").get("layer0").getAsString()
+        );
+        assertEquals("minecraft:item/generated", fluidFilter.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:item/legacy/cover/fluid_filter",
+            fluidFilter.getAsJsonObject("textures").get("layer0").getAsString()
+        );
+    }
+
+    @Test
+    void controlCoversHaveClientInventoryModels() throws IOException {
+        JsonObject controller = loadJson(
+            "/assets/gt6modern/models/item/cover_controller.json"
+        );
+        JsonObject shutter = loadJson(
+            "/assets/gt6modern/models/item/shutter_cover.json"
+        );
+        assertEquals("minecraft:item/generated", controller.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:item/legacy/cover/cover_controller",
+            controller.getAsJsonObject("textures").get("layer0").getAsString()
+        );
+        assertEquals("minecraft:item/generated", shutter.get("parent").getAsString());
+        assertEquals(
+            "gt6modern:item/legacy/cover/shutter",
+            shutter.getAsJsonObject("textures").get("layer0").getAsString()
+        );
+    }
+
+    @Test
+    void legacyCoverArtIsPackagedForItemsAndDynamicWorldSurfaces() throws IOException {
+        for (String itemTexture : new String[] {
+            "redstone_emitter", "item_filter", "fluid_filter", "cover_controller", "shutter"
+        }) {
+            assertPng("/assets/gt6modern/textures/item/legacy/cover/" + itemTexture + ".png");
+        }
+
+        for (String blockTexture : new String[] {
+            "base",
+            "filteritem/normal", "filteritem/inverted",
+            "filterfluid/normal", "filterfluid/inverted",
+            "coverswitch/base", "coverswitch/circuit",
+            "shutter/normal", "shutter/inverted",
+            "redstoneemitter/underlay"
+        }) {
+            assertPng("/assets/gt6modern/textures/block/legacy/cover/" + blockTexture + ".png");
+        }
+        for (int signal = 0; signal <= 15; signal++) {
+            assertPng(
+                "/assets/gt6modern/textures/block/legacy/cover/redstoneemitter/"
+                    + signal + ".png"
+            );
+        }
+    }
+
+    @Test
+    void legacyMaterialShapeTemplatesArePackaged() throws IOException {
+        for (String textureSet : new String[] {"metallic", "copper", "shiny"}) {
+            assertPng(
+                "/assets/gt6modern/textures/block/material/" + textureSet + "/ore.png"
+            );
+            for (String form : new String[] {
+                "crushed", "dust", "small_dust", "tiny_dust", "ingot", "nugget"
+            }) {
+                assertPng(
+                    "/assets/gt6modern/textures/item/material/" + textureSet + "/"
+                        + form + ".png"
+                );
+                assertPng(
+                    "/assets/gt6modern/textures/item/material/" + textureSet + "/"
+                        + form + "_overlay.png"
+                );
+            }
+        }
+    }
+
+    @Test
     void generatedFluidTagsContainOnlyTheApprovedBatch() throws IOException {
         assertTag(
             "/data/gt6modern/tags/fluid/distilled_water.json",
@@ -161,6 +403,136 @@ class GeneratedStarterResourcesTest {
     private static void assertTag(String path, String expectedValue) throws IOException {
         JsonObject tag = loadJson(path);
         assertEquals(expectedValue, tag.getAsJsonArray("values").get(0).getAsString());
+    }
+
+    private static void assertPng(String path) throws IOException {
+        try (InputStream stream = GeneratedStarterResourcesTest.class.getResourceAsStream(path)) {
+            assertNotNull(stream, "Missing PNG resource: " + path);
+            byte[] signature = stream.readNBytes(8);
+            assertEquals(8, signature.length, "Truncated PNG resource: " + path);
+            assertEquals(0x89, Byte.toUnsignedInt(signature[0]));
+            assertEquals('P', Byte.toUnsignedInt(signature[1]));
+            assertEquals('N', Byte.toUnsignedInt(signature[2]));
+            assertEquals('G', Byte.toUnsignedInt(signature[3]));
+        }
+    }
+
+    private static void assertStarterOreResources(
+        StarterOreBlockFamilies.Family family,
+        ResourceLocation blockId,
+        String hostTexture
+    ) throws IOException {
+        String block = blockId.getPath();
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/" + block + ".json"
+        );
+        assertTrue(blockstate.has("variants"));
+
+        JsonObject model = loadJson(
+            "/assets/gt6modern/models/block/" + block + ".json"
+        );
+        assertEquals("minecraft:block/block", model.get("parent").getAsString());
+        assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
+        assertEquals(
+            hostTexture,
+            model.getAsJsonObject("textures").get("host").getAsString()
+        );
+        assertEquals(
+            StarterMaterialTextureCatalog.oreTexture(family.material()).toString(),
+            model.getAsJsonObject("textures").get("ore").getAsString()
+        );
+        assertEquals(2, model.getAsJsonArray("elements").size());
+        assertEquals(
+            StarterMaterialTextureCatalog.profile(family.material()).colorHex(),
+            model.getAsJsonArray("elements")
+                .get(1).getAsJsonObject()
+                .getAsJsonObject("faces")
+                .getAsJsonObject("north")
+                .getAsJsonObject("neoforge_data")
+                .get("color").getAsString()
+        );
+
+        JsonObject itemModel = loadJson(
+            "/assets/gt6modern/models/item/" + block + ".json"
+        );
+        assertEquals("gt6modern:block/" + block, itemModel.get("parent").getAsString());
+
+        JsonObject loot = loadJson(
+            "/data/gt6modern/loot_table/blocks/" + block + ".json"
+        );
+        String drop = loot.getAsJsonArray("pools")
+            .get(0).getAsJsonObject()
+            .getAsJsonArray("entries")
+            .get(0).getAsJsonObject()
+            .get("name").getAsString();
+        assertEquals(blockId.toString(), drop);
+    }
+
+    private static void assertMachineFacingVariants(
+        JsonObject blockstate,
+        String modelPrefix,
+        String[] states
+    ) {
+        JsonObject variants = blockstate.getAsJsonObject("variants");
+        assertNotNull(variants);
+        assertEquals(12, variants.size());
+        for (String direction : new String[] {"north", "east", "south", "west"}) {
+            for (String state : states) {
+                String key = "facing=" + direction + ",machine_state=" + state;
+                assertTrue(variants.has(key), "Missing machine blockstate variant: " + key);
+                assertEquals(
+                    "gt6modern:block/" + modelPrefix + "_" + state,
+                    variants.getAsJsonObject(key).get("model").getAsString()
+                );
+            }
+        }
+    }
+
+    private static String faceColor(JsonObject model, int element, String face) {
+        return model.getAsJsonArray("elements")
+            .get(element).getAsJsonObject()
+            .getAsJsonObject("faces")
+            .getAsJsonObject(face)
+            .getAsJsonObject("neoforge_data")
+            .get("color").getAsString();
+    }
+
+    private static void assertCrusherTexturesArePackaged() throws IOException {
+        for (String directory : new String[] {
+            "colored", "overlay", "overlay_active", "overlay_running"
+        }) {
+            for (String face : new String[] {
+                "bottom", "top", "front", "back", "left", "right"
+            }) {
+                assertPng(
+                    "/assets/gt6modern/textures/block/machine/crusher/"
+                        + directory + "/" + face + ".png"
+                );
+            }
+        }
+        for (String directory : new String[] {"overlay_active", "overlay_running"}) {
+            JsonObject animation = loadJson(
+                "/assets/gt6modern/textures/block/machine/crusher/"
+                    + directory + "/front.png.mcmeta"
+            );
+            assertEquals(
+                2,
+                animation.getAsJsonObject("animation").get("frametime").getAsInt()
+            );
+        }
+    }
+
+    private static void assertSteamEngineTexturesArePackaged() throws IOException {
+        for (String directory : new String[] {"colored", "overlay"}) {
+            for (String texture : new String[] {
+                "front", "back", "side", "cage", "pipe_side", "pipe", "engine", "engine_hull"
+            }) {
+                assertPng(
+                    "/assets/gt6modern/textures/block/machine/bronze_steam_engine/"
+                        + directory + "/" + texture + ".png"
+                );
+            }
+        }
     }
 
     @Test

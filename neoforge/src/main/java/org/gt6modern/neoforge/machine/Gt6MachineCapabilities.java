@@ -28,6 +28,16 @@ public final class Gt6MachineCapabilities {
             BronzeSteamEngineBlockEntity::fluidHandler
         );
         event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.BRASS_ITEM_PIPE.get(),
+            org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity::itemHandler
+        );
+        event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.BRONZE_FLUID_PIPE.get(),
+            org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity::fluidHandler
+        );
+        event.registerBlockEntity(
             Gt6EnergyCapabilities.KINETIC,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::kineticHandler

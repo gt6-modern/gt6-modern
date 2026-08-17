@@ -13,8 +13,13 @@ import org.junit.jupiter.api.Test;
 class Gt6BlocksTest {
     private static final Set<String> ORE_PATHS = Set.of(
         "iron_ore",
+        "deepslate_iron_ore",
         "copper_ore",
-        "tin_ore"
+        "deepslate_copper_ore",
+        "gold_ore",
+        "deepslate_gold_ore",
+        "tin_ore",
+        "deepslate_tin_ore"
     );
 
     @Test
@@ -25,7 +30,7 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(3, Gt6Blocks.oreBlocks().size());
+        assertEquals(8, Gt6Blocks.oreBlocks().size());
         assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
     }
 
@@ -52,7 +57,9 @@ class Gt6BlocksTest {
     void kineticCrusherHasAStableWorldIdentity() {
         assertEquals("kinetic_crusher", Gt6Blocks.KINETIC_CRUSHER_ID.getPath());
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
-        assertEquals(5, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
+        assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
+        assertEquals(12, Gt6Blocks.selfDroppingBlockIds().size());
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Blocks.selfDroppingBlockIds().clear()

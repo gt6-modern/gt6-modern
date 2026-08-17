@@ -7,20 +7,24 @@ genuinely owns durable state that must follow that stack through inventory,
 drop, transfer and save operations. Registry identity, stack count and vanilla
 container semantics do not justify a custom component.
 
-Placed-machine state belongs to its `BlockEntity`. Breaking a Crusher or Bronze
-Steam Engine in the current slice drops the ordinary machine BlockItem; it does
-not move inventory, active recipes, fluids or energy into the item. A later
+Placed-machine and transport state belongs to its `BlockEntity`. Breaking a
+Crusher, Bronze Steam Engine, Bronze Fluid Pipe or Brass Item Pipe in the
+current slice drops the ordinary stateless BlockItem; it does not move
+inventory, active recipes, fluids, topology or energy into the item. A later
 machine-retention feature would be a separate gameplay decision with explicit
 loss/duplication tests, not an automatic serialization shortcut.
 
-## T071 audit
+## T071 audit, extended by T103
 
-The current 33 items are classified as follows:
+The current 51 items are classified as follows:
 
 | Category | Count | State owner |
 |---|---:|---|
-| Material/form items | 26 | Registry identity plus vanilla stack count |
+| Core material/form items | 33 | Registry identity plus vanilla stack count |
+| Host-specialized deepslate ore BlockItems | 4 | Registry identity plus vanilla stack count |
 | Machine BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
+| Transport BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
+| Side-attachment items | 5 | Configuration/state begins only on a placed host side |
 | Full fluid buckets | 5 | Vanilla bucket item identity |
 
 No current item owns custom durable state, so T071 intentionally registers zero

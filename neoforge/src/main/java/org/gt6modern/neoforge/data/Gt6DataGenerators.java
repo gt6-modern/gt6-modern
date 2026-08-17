@@ -34,10 +34,22 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeClient(),
+            new StaticMaterialModelProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new MachineStateModelProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
             new StarterBlockStateProvider(
                 event.getGenerator().getPackOutput(),
                 event.getExistingFileHelper()
             )
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new TransportConnectionModelProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
             event.includeClient(),

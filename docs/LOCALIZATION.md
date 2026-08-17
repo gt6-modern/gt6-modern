@@ -55,9 +55,41 @@ T060 adds matching `en_us` and `zh_cn` fluid-type and bucket names for
 distilled water plus molten Copper, Tin and Bronze. Stable IDs and recipes never
 depend on those display names.
 
+T082 adds `block.gt6modern.bronze_fluid_pipe` as “Bronze Fluid Pipe” and
+“青铜流体管道”. Its transport family and material identity remain language-neutral.
+
+T084 adds `block.gt6modern.brass_item_pipe` as “Brass Item Pipe” and
+“黄铜物品管道”. Route costs and the reserved Brass material ID never depend on
+either localized display name.
+
+T092 adds the Redstone Emitter Cover item plus localized attach, remove,
+occupied-side, signal-strength and weak/strong-output feedback. The server
+sends translation keys and the numeric signal argument; cover identity,
+persistence and redstone behavior never depend on either locale's text.
+
+T093 adds Item/Fluid Filter Cover names and localized attach, remove, invalid
+host, configuration, clear and whitelist/blacklist feedback. Item/fluid
+registry IDs remain semantic state; display-name arguments are resolved from
+the current platform stack while every surrounding sentence is translated.
+
+T094 adds Cover Controller and Shutter Cover names plus localized attach,
+remove, input-on/input-off and normal/inverted feedback. Persisted modes remain
+stable lowercase semantic values; redstone state and gameplay behavior never
+depend on the translated sentences.
+
+T103 adds Gold's seven starter form names plus normal/deepslate Copper, Iron,
+Gold and Tin block names. Datagen now keeps 90 canonical `en_us` and 90 complete
+`zh_cn` entries in parity; worldgen identities and processing never depend on
+those display names.
+
 T072 adds localized stopped/resumed action feedback for the Bronze Steam
 Engine. The server sends stable translation keys after accepting a validated
 request; each receiving client resolves its own language.
+
+The Phase 7 player-validation follow-up adds localized feedback when a Steam
+Bucket is used on a non-rear face or when the rear tank cannot currently accept
+steam. Held-item interaction is consumed and never falls through to the
+empty-hand start/stop payload.
 
 Generated catalogs are committed under `neoforge/src/generated/resources` and
 are validated and packaged like normal resources. A second datagen run must not

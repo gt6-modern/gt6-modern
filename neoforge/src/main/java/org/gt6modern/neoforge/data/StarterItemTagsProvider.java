@@ -9,9 +9,13 @@ import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.tag.MaterialFormItemTag;
+import org.gt6modern.neoforge.tag.MaterialFormTagNames;
 import org.gt6modern.neoforge.tag.StarterMaterialFormTags;
+import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
 
 /** Generates common Item tags for each approved starter material/form identity. */
 public final class StarterItemTagsProvider extends TagsProvider<Item> {
@@ -29,6 +33,12 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
             tag(entry.tag()).add(
                 ResourceKey.create(Registries.ITEM, entry.registration().itemId())
             );
+        }
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            tag(MaterialFormTagNames.itemTag(new MaterialFormVariant(
+                family.material(),
+                StarterMaterialForms.ORE
+            ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
         }
     }
 }

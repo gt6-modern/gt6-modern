@@ -18,7 +18,12 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(26, Gt6Items.materialFormItems().size());
+        assertEquals(33, Gt6Items.materialFormItems().size());
+        assertEquals(8, Gt6Items.oreBlockItems().size());
+        assertEquals(
+            Gt6Blocks.oreBlocks().keySet(),
+            Gt6Items.oreBlockItems().keySet()
+        );
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
@@ -26,9 +31,63 @@ class Gt6ItemsTest {
         assertEquals("molten_copper_bucket", Gt6Items.MOLTEN_COPPER_BUCKET_ID.getPath());
         assertEquals("molten_tin_bucket", Gt6Items.MOLTEN_TIN_BUCKET_ID.getPath());
         assertEquals("molten_bronze_bucket", Gt6Items.MOLTEN_BRONZE_BUCKET_ID.getPath());
+        assertEquals(
+            "redstone_emitter_cover",
+            Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath()
+        );
+        assertEquals("item_filter_cover", Gt6Items.ITEM_FILTER_COVER_ID.getPath());
+        assertEquals("fluid_filter_cover", Gt6Items.FLUID_FILTER_COVER_ID.getPath());
+        assertEquals("cover_controller", Gt6Items.COVER_CONTROLLER_ID.getPath());
+        assertEquals("shutter_cover", Gt6Items.SHUTTER_COVER_ID.getPath());
+        assertEquals(
+            Gt6Blocks.BRONZE_FLUID_PIPE_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.BRONZE_FLUID_PIPE.get()
+            )
+        );
+        assertEquals(
+            Gt6Blocks.BRASS_ITEM_PIPE_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.BRASS_ITEM_PIPE.get()
+            )
+        );
+        assertEquals(
+            Gt6Items.REDSTONE_EMITTER_COVER_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.REDSTONE_EMITTER_COVER.get()
+            )
+        );
+        assertEquals(
+            Gt6Items.ITEM_FILTER_COVER_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.ITEM_FILTER_COVER.get()
+            )
+        );
+        assertEquals(
+            Gt6Items.FLUID_FILTER_COVER_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.FLUID_FILTER_COVER.get()
+            )
+        );
+        assertEquals(
+            Gt6Items.COVER_CONTROLLER_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.COVER_CONTROLLER.get()
+            )
+        );
+        assertEquals(
+            Gt6Items.SHUTTER_COVER_ID,
+            net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(
+                Gt6Items.SHUTTER_COVER.get()
+            )
+        );
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Items.materialFormItems().clear()
+        );
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> Gt6Items.oreBlockItems().clear()
         );
     }
 

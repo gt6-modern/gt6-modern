@@ -7,23 +7,58 @@ revision and license.
 
 ## Current inventory
 
-No legacy or third-party assets are included. T024 generates project-original
-model, blockstate, loot, tag and language JSON. T041 adds the same generated
-resource types for the kinetic Crusher. Starter models temporarily
-reference Minecraft's built-in textures; no texture or logo files are copied
-into the project. T044's Crusher screen likewise references Minecraft's built-in
+The Phase 9 art follow-up imports the exact non-logo GT6 item icons and dynamic
+surface textures for the five implemented covers. They come from the pinned
+legacy revision, remain unmodified, and are covered by its default CC0 1.0
+asset terms. No GregTech logo or logo derivative is imported.
+
+T024 generates project-original model, blockstate, loot, tag and language JSON.
+T041 adds the same generated resource types for the kinetic Crusher. Other
+starter models still temporarily reference Minecraft's built-in textures.
+T044's Crusher screen likewise references Minecraft's built-in
 furnace container texture at runtime and adds no copied image asset.
 T051's Bronze Steam Engine model references Minecraft's built-in copper-block
 texture. T053's generated Steam Bucket model references Minecraft's built-in
 bucket texture. Neither task copies a texture file or imports a legacy asset.
 T060's four additional generated bucket models also reference Minecraft's
 built-in bucket texture and import no legacy art.
+T103 adds generated blockstates/models for the eight normal/deepslate starter
+ore identities and generated models for Gold forms. They reference temporary
+Minecraft ore/item textures and copy no image files. Final GT6 material art is
+the T110 concern; this worldgen task itself adds no external asset inventory.
+T110 supersedes those placeholders with 39 exact non-logo GT6 material-template
+PNGs. The imported bytes are unchanged; only directory case and the modern
+`small_dust`/`tiny_dust` destination names differ from legacy naming.
+T111 supersedes the temporary vanilla Crusher and Steam Engine art with 42
+exact non-logo GT6 machine files. All source/destination SHA-256 pairs match.
+The generated JSON applies the existing Bronze color and selects synchronized
+state layers; no image bytes are edited.
+The Phase 7 player-validation follow-up makes machine direction visible by
+referencing Minecraft's built-in Copper Bulb, Cut Copper, Blast Furnace,
+Polished Deepslate and Deepslate Tiles textures. No texture file is copied.
+T085's generated multipart Bronze and Brass pipe models reference Minecraft's
+built-in Cut Copper and Yellow Terracotta textures. Their centre/arm geometry
+and blockstates are project-original generated JSON; no legacy pipe texture or
+model is imported.
+T092-T094 originally used built-in Minecraft placeholders. D047 supersedes
+only that visual choice: inventory models now reference the exact legacy item
+icons, while the BlockEntity renderer layers the legacy cover base and
+state-specific surface textures. Redstone values 0-15, filter modes and Shutter
+modes therefore remain visually distinct without changing saved or synchronized
+gameplay state.
 
 ## Required record format
 
 | Destination path | Source project and path | Source revision | License | Modification / attribution | Added by task |
 |---|---|---|---|---|---|
-| _No imported assets_ | — | — | — | Project-original resources do not require an upstream record | T002 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/*.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/items/gt.multiitem.technological/{1021,1023,1024,1025,1026}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Exact unmodified copies renamed to the modern cover IDs; no logo content | D047 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/base.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/machines/covers/base.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Exact unmodified copy; rendered as the common cover backing | D047 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/{filteritem,filterfluid,coverswitch,shutter}/**` | `GregTech6/gregtech6`, matching directories under `assets/gregtech/textures/blocks/machines/covers/` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Exact unmodified copies; normal/inverted and base/circuit layers selected from synchronized state | D047 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/redstoneemitter/**` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/machines/covers/redstoneemitter/{underlay,0..15}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Exact unmodified copies; the synchronized 0-15 signal selects the matching foreground | D047 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/item/material/{metallic,copper,shiny}/{crushed,dust,small_dust,tiny_dust,ingot,nugget}{,_overlay}.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/items/materialicons/{METALLIC,COPPER,SHINY}/{crushed,dust,dustSmall,dustTiny,ingot,nugget}{,_OVERLAY}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | 36 exact unmodified copies; case/path names normalized for modern resource IDs; source/destination SHA-256 pairs match; no logo content | T110/D058 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/material/{metallic,copper,shiny}/ore.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/materialicons/{METALLIC,COPPER,SHINY}/ore.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Three exact unmodified copies used as colored masks over normal Stone/Deepslate hosts; source/destination SHA-256 pairs match; no logo content | T110/D058 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/crusher/{colored,overlay,overlay_active,overlay_running}/**` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/machines/basicmachines/crusher/{colored,overlay,overlay_active,overlay_running}/**` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | 24 PNGs and two animation metadata files are exact unmodified copies; source/destination SHA-256 pairs match; no logo content | T111/D059 |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/bronze_steam_engine/{colored,overlay}/**` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/machines/engines/kinetic_steam/{colored,overlay}/**` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | 16 PNGs are exact unmodified copies; source/destination SHA-256 pairs match; generated models use front/back/side plus static `engine_hull`, while T112 reuses `engine` for the dynamic color core without adding assets; no logo content | T111-T112/D059-D060 |
 
 ## Import policy
 
@@ -36,7 +71,9 @@ built-in bucket texture and import no legacy art.
 5. Do not infer an asset's license from the code license.
 6. Treat any GregTech logo or derivative as CC BY-NC 4.0 and do not import it
    without an explicit project-owner decision.
-7. Prefer project-original placeholder assets until provenance is reviewed.
+7. Prefer a verified non-logo CC0 legacy asset when it directly represents the
+   migrated GT6 content. Use a project-original placeholder only when no exact
+   reviewed match is available yet.
 
 ## Reviewed external localization input (not bundled)
 

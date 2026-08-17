@@ -25,12 +25,23 @@ class GeneratedItemTagsTest {
                     new InputStreamReader(input, StandardCharsets.UTF_8)
                 ).getAsJsonObject();
                 JsonArray values = root.getAsJsonArray("values");
-                assertEquals(1, values.size(), resource);
+                boolean oreTag = entry.registration().variant().formId()
+                    .equals(org.gt6modern.core.form.StarterMaterialForms.ORE.id());
+                assertEquals(oreTag ? 2 : 1, values.size(), resource);
                 assertEquals(
                     entry.registration().itemId().toString(),
                     values.get(0).getAsString(),
                     resource
                 );
+                if (oreTag) {
+                    String material = entry.registration().variant().materialId()
+                        .value().path();
+                    assertEquals(
+                        "gt6modern:deepslate_" + material + "_ore",
+                        values.get(1).getAsString(),
+                        resource
+                    );
+                }
             }
         }
     }

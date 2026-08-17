@@ -254,9 +254,13 @@ build_status='passed'
 current_step='datagen_consistency'
 datagen_status='running'
 log 'Running datagen and checking committed generated resources'
+generated_snapshot="$acceptance_root/generated-before"
+cp -a "$repository_root/neoforge/src/generated/resources" "$generated_snapshot"
 ./gradlew :neoforge:runData --no-daemon --console=plain \
     > "$report_directory/datagen.log" 2>&1
-git diff --exit-code -- neoforge/src/generated/resources \
+diff -ru --exclude='.cache' \
+    "$generated_snapshot" \
+    "$repository_root/neoforge/src/generated/resources" \
     > "$report_directory/datagen-diff.log"
 datagen_status='passed'
 
@@ -268,10 +272,22 @@ grep -Fq 'Loaded 1 GT6 Modern fluid processing recipes' \
     "$report_directory/server-first.log" \
     || fail 'Dedicated server did not load exactly one fluid processing recipe'
 source "$script_directory/scenarios/phase6_fluids.sh"
+source "$script_directory/scenarios/phase8_transport.sh"
+source "$script_directory/scenarios/phase9_redstone_cover.sh"
+source "$script_directory/scenarios/phase9_resource_filters.sh"
+source "$script_directory/scenarios/phase9_cover_control.sh"
 source "$script_directory/scenarios/phase5_powered_chain.sh"
 prepare_phase6_fluid_lifecycle
+prepare_phase8_transport
+prepare_phase9_redstone_cover
+prepare_phase9_resource_filters
+prepare_phase9_cover_control
 run_phase5_powered_chain
 verify_phase6_fluid_lifecycle
+verify_phase8_transport
+verify_phase9_redstone_cover
+verify_phase9_resource_filters
+verify_phase9_cover_control
 stop_acceptance_server
 
 current_step='headless_client_smoke'

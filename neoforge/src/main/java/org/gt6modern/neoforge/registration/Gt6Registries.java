@@ -11,6 +11,7 @@ import org.gt6modern.neoforge.data.Gt6DataGenerators;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.Gt6MachineCapabilities;
 import org.gt6modern.neoforge.tag.Gt6ItemTags;
+import org.gt6modern.neoforge.worldgen.Gt6Worldgen;
 
 /** The single attachment point for all GT6 Modern deferred registries. */
 public final class Gt6Registries {
@@ -28,6 +29,7 @@ public final class Gt6Registries {
 
     public static void register(IEventBus modEventBus) {
         Gt6Fluids.register(modEventBus);
+        Gt6Worldgen.bootstrap(modEventBus);
         // Block suppliers must exist before their corresponding BlockItems are created.
         Gt6Blocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);

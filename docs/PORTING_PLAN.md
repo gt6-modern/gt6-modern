@@ -1076,7 +1076,30 @@ Choose one simple cover from legacy source.
 
 Verify exact behavior.
 
-## T093+ — Cover batches
+## T093 — Resource filter cover batch
+
+Migrate the legacy Item Filter and Fluid Filter as one coherent batch:
+- pure resource-identity whitelist/blacklist semantics;
+- real sided item/fluid capability enforcement;
+- server-authoritative sample configuration;
+- persistence, minimal visual sync and graphical evidence;
+- no item/fluid loss or duplication when a resource is rejected.
+
+## T094 — Cover Controller and Shutter batch
+
+Migrate the legacy Cover Controller and Shutter Cover as one coherent control batch:
+- a host-wide, persisted `stopped` state derived from directional redstone input;
+- the exact default/inverted controller truth table and deterministic six-side order;
+- normal/inverted Shutter connection, item and fluid interception;
+- existing Item/Fluid Filters also reject movement while their host is stopped;
+- server-authoritative updates, minimal visual sync and graphical evidence;
+- no item/fluid loss or duplication while a Shutter changes state.
+
+The legacy controller's cross-face click/tool proxy is not part of this batch;
+normal direct face interaction remains available and the proxy can be revisited
+with the GT6 tool system.
+
+## T095+ — Remaining cover batches
 
 Migrate covers in small coherent groups, with tests/provenance.
 
@@ -1100,16 +1123,77 @@ Do not copy 1.7.10 worldgen implementation.
 
 Implement using current Minecraft/NeoForge worldgen mechanisms.
 
+Implemented boundary: a registered `gt6modern:large_ore_vein` feature resolves
+a stable catalog ID, adapts registry-backed dimension/biome keys and tags,
+plans order-independent region identities, clips every write to the current
+chunk and replaces only approved host tags. Grid spacing is a codec-validated
+1-64 chunk setting whose default three-chunk baseline mirrors legacy scheduling
+but remains tunable by T102 evidence. Ore resolution is host-aware and accepts
+only GT6 Modern-owned normal/deepslate identities; missing variants fail closed
+instead of falling back to vanilla blocks. No configured feature, placed
+feature or biome modifier is enabled until T103 supplies reviewed content.
+
 ## T102 — Determinism and distribution tests
 
 For fixed seeds/config:
 - deterministic generation;
 - expected constraints;
-- no pathological chunk-time behavior.
+- no pathological chunk-time behavior;
+- an unmodified vanilla copper/iron/gold baseline followed by a separate GT6
+  replacement-mode report by block ID, signed-Y band and relevant biome, with
+  machine-readable JSON/CSV output;
+- replacement-mode proof that newly generated Overworld test bounds contain
+  zero vanilla Copper Ore, Deepslate Copper Ore, Iron Ore, Deepslate Iron Ore,
+  Gold Ore or Deepslate Gold Ore blocks;
+- repeatable horizontal/vertical distribution evidence suitable for owner
+  review and later real-play tuning;
+- read-only Amulet inspection of a disposable world copy when a compatible,
+  properly licensed version is available, while independent automated counts
+  remain authoritative and no editor save operation is allowed.
+
+Implemented boundary under D056: pure core owns an order-independent bounded
+observation accumulator, signed 32-block Y bands, stable count buckets,
+candidate-vein identities, SHA-256 and mode invariants. An opt-in NeoForge
+dedicated-server scanner generates/scans fixed chunks and writes JSON plus
+counts/timing CSV without registering anything in normal launches.
+`qa/run-worldgen-audit.sh` creates two fresh vanilla worlds for seed
+`602214076000`, chunks X/Z 64-76, validates bounded baseline drift and records
+both exact digests. Reversed-chunk calibration must give exact GT6 planner
+digest/count/vein equality. The replacement-mode gate is implemented now, but
+its real execution remains a T103 activation acceptance command because T102
+may not register T103's Gold/deepslate blocks, catalog or biome modifiers.
+Amulet remains optional and was not executed in this task.
 
 ## T103 — Starter GT6 vein set
 
-Migrate a small real batch and verify in-game.
+Migrate a small real Overworld batch and verify in-game. Register the required
+GT6 Modern normal/deepslate Copper, Iron, Gold and Tin ore families before any
+activation. In one atomic data change, enable the reviewed GT6 placed feature
+and remove vanilla `ore_iron_upper`, `ore_iron_middle`, `ore_iron_small`,
+`ore_gold_extra`, `ore_gold`, `ore_gold_lower`, `ore_copper` and
+`ore_copper_large` from the Overworld underground-ores step. Replace only
+vanilla stone/deepslate ore-replaceable hosts, never fall back to vanilla ore
+blocks and leave Nether Gold generation untouched. Verify GT6 processing,
+absence of a resource-generation gap, unchanged vanilla registrations for old
+world/command compatibility, and Amulet/resource-pack visibility on a copied
+world. Execute the T102 scanner twice in `gt6_replacement` mode and require
+exact matching GT6 digests, non-empty GT6 ore/vein evidence and zero vanilla
+Overworld Copper/Iron/Gold target blocks before activation is accepted.
+
+Implemented boundary under D057: all eight GT6-owned normal/deepslate block
+families are registered, Gold has complete starter forms and a reviewed
+Crusher recipe, and `gt6modern:starter_overworld` activates four direct-metal
+surrogate veins on a three-chunk grid. The eight vanilla placed features are
+removed. Minecraft's separate noise-router copper/iron veins are neutralized
+at `raw_generation`, including their raw-metal blocks, because they cannot be
+removed by a biome feature modifier. The GT6 feature runs after other vanilla
+decoration, clips writes to the current chunk and still replaces only the two
+approved host tags. Seed `602214076000`, chunks 64-76 in both axes, passed two
+fresh replacement runs with the identical digest
+`8e6f8f140aa950a3e18064d6678299b2a832c1bfeef31217e45cfef4853a9850`,
+70,691 GT6 blocks, 25 vein identities and zero tracked vanilla ore/raw blocks.
+Automated resource visibility passed; Amulet UI inspection remains deferred by
+the owner and does not weaken the authoritative gate.
 
 ---
 
@@ -1121,13 +1205,51 @@ Reinterpret useful GT6 texture-set semantics using modern models/resources.
 
 Do not port `IIcon` implementation.
 
+Implemented boundary under D058: the five starter materials map to the reviewed
+legacy `METALLIC`, `COPPER` and `SHINY` shape families, while their canonical
+solid colors continue to come from the pure-core material catalog. Datagen emits
+29 layered material-form item models and eight host-aware ore models. The exact
+39 non-logo CC0 template PNGs are copied from pinned revision `3703e403`; every
+source/destination SHA-256 matches. NeoForge resource JSON replaces runtime
+icon registration, texture passes and client color handlers. Unit/resource
+tests, two deterministic datagen runs, full build and isolated graphical-client
+captures are the acceptance boundary. Machine facing/state visuals remain T111.
+
 ## T111 — Machine facing/state visuals
 
 Use blockstates/models/model data where possible.
 
+Implemented boundary under D059: the Crusher and Bronze Steam Engine each own
+one horizontal facing property and one three-value presentation property, for
+12 valid blockstates per machine. The server derives those presentation values
+from the existing core/BlockEntity truth (`IDLE`/`PROCESSING`/`OUTPUT_BLOCKED`
+and stopped/ready/KU-offered); clients never select them. Six generated layered
+models use 42 exact non-logo CC0 GT6 machine resources. State transitions send
+normal block updates only when the value changes, with no new payload, copied
+NBT field, client tick or BlockEntity renderer. Unit/resource tests, two
+identical datagen digests, full build, an Optimized FPS client join, RCON state
+assertions and screenshots 16–18 form the acceptance boundary. At the T111
+gate, piston motion, 32 stored-energy bands and other geometry animation were
+deferred for the T112 necessity audit.
+
 ## T112 — Dynamic visuals only where necessary
 
 Add custom rendering only after documenting why static/resource-driven methods are insufficient.
+
+Implemented boundary under D060: the Crusher remains entirely resource driven,
+including its existing `.mcmeta` animation. The Steam Engine alone receives a
+small BlockEntity renderer for the genuinely continuous 32-band stored-KU
+color scale. Encoding that scale beside four facings and three semantic states
+would expand one machine to 384 blockstate variants and force block/chunk model
+updates as energy crosses bands. Instead, the server synchronizes one bounded
+integer in the standard BlockEntity update tag, and only when the band changes;
+the client renders one 6×6 front `engine` layer over the static `engine_hull`.
+No custom payload, client authority, per-tick traffic or moving geometry is
+added. Inspection of pinned `MultiTileEntityEngineSteam` showed `mPiston` is
+synchronized and affects KU sign, but the active legacy bounds/texture render
+path never reads it, so piston motion would invent rather than preserve visible
+behavior. Boundary/unit tests, full build, deterministic datagen and screenshot
+19 on the Optimized FPS client form the acceptance boundary.
 
 ## T113 — UI component library
 

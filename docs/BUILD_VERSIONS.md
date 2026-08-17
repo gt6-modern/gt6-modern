@@ -10,12 +10,15 @@ during unrelated tasks.
 | Foojay toolchain resolver | 1.0.0 |
 | ModDevGradle | 2.0.144 |
 | Minecraft | 1.21.1 |
-| NeoForge | 21.1.248 |
+| NeoForge minimum compatibility baseline | 21.1.230 |
 | JUnit | 5.12.2 |
 
-The NeoForge/Gradle selections were taken from the official
+The initial NeoForge/Gradle selections were taken from the official
 `NeoForgeMDKs/MDK-1.21.1-ModDevGradle` template at commit
-`b893096cab5bd133d8cb7bcdb61dc38ce285caf5` on 2026-08-16.
+`b893096cab5bd133d8cb7bcdb61dc38ce285caf5` on 2026-08-16. D035 later
+lowered the compile-and-test floor from 21.1.248 to the independently pinned
+21.1.230 Optimized FPS baseline after the complete build and graphical client
+suite passed there.
 
 The initial remote validation environment uses Eclipse Temurin
 `21.0.11+10` from:
@@ -47,3 +50,15 @@ Validated on 2026-08-16 in the pinned Temurin 21 container:
 - The packaged mod JAR contains the `core` JAR through Jar-in-Jar metadata.
 - `core/src` contains zero Minecraft, NeoForge, Mojang, client/render, or
   optional-mod API imports.
+
+## Minimum compatibility validation record
+
+Validated on 2026-08-17 with NeoForge 21.1.230:
+
+- `./gradlew test build`: passed.
+- The packaged metadata requires NeoForge `[21.1.230,)`.
+- Optimized FPS 3.1.23 plus GT6 Modern loaded on the real graphical client.
+- The client joined the isolated server and completed the direction, steam
+  input and Crusher-menu interaction suite.
+- The same client path remains compatible with the newer 21.1.248 staging
+  server; newer loaders are not the declared minimum.

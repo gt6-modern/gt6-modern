@@ -6,12 +6,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.gt6modern.core.Gt6ModernCore;
-import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6Items;
-import org.gt6modern.neoforge.registration.MaterialFormRegistration;
-import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 
-/** Generates inventory models for non-block starter material forms. */
+/** Generates non-material inventory models; T110 owns material-form models. */
 public final class StarterItemModelProvider extends ItemModelProvider {
     public StarterItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Gt6ModernCore.MOD_ID, existingFileHelper);
@@ -19,19 +16,32 @@ public final class StarterItemModelProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
-        for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
-            if (Gt6Blocks.oreBlocks().containsKey(registration.itemId())) {
-                continue;
-            }
-            withExistingParent(registration.itemId().getPath(), mcLoc("item/generated"))
-                .texture("layer0", vanillaPlaceholderTexture(registration));
-        }
         withExistingParent(Gt6Items.STEAM_BUCKET_ID.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/bucket"));
         bucketModel(Gt6Items.DISTILLED_WATER_BUCKET_ID);
         bucketModel(Gt6Items.MOLTEN_COPPER_BUCKET_ID);
         bucketModel(Gt6Items.MOLTEN_TIN_BUCKET_ID);
         bucketModel(Gt6Items.MOLTEN_BRONZE_BUCKET_ID);
+        withExistingParent(
+            Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
+            mcLoc("item/generated")
+        ).texture("layer0", modLoc("item/legacy/cover/redstone_emitter"));
+        withExistingParent(
+            Gt6Items.ITEM_FILTER_COVER_ID.getPath(),
+            mcLoc("item/generated")
+        ).texture("layer0", modLoc("item/legacy/cover/item_filter"));
+        withExistingParent(
+            Gt6Items.FLUID_FILTER_COVER_ID.getPath(),
+            mcLoc("item/generated")
+        ).texture("layer0", modLoc("item/legacy/cover/fluid_filter"));
+        withExistingParent(
+            Gt6Items.COVER_CONTROLLER_ID.getPath(),
+            mcLoc("item/generated")
+        ).texture("layer0", modLoc("item/legacy/cover/cover_controller"));
+        withExistingParent(
+            Gt6Items.SHUTTER_COVER_ID.getPath(),
+            mcLoc("item/generated")
+        ).texture("layer0", modLoc("item/legacy/cover/shutter"));
     }
 
     private void bucketModel(ResourceLocation id) {
@@ -39,17 +49,4 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             .texture("layer0", mcLoc("item/bucket"));
     }
 
-    private ResourceLocation vanillaPlaceholderTexture(MaterialFormRegistration registration) {
-        String form = registration.variant().form().id().value().path();
-        return switch (form) {
-            case "crushed" -> mcLoc("item/raw_iron");
-            case "dust" -> mcLoc("item/gunpowder");
-            case "small_dust", "tiny_dust" -> mcLoc("item/sugar");
-            case "ingot" -> mcLoc("item/iron_ingot");
-            case "nugget" -> mcLoc("item/iron_nugget");
-            default -> throw new IllegalArgumentException(
-                "Missing starter item placeholder texture for form: " + form
-            );
-        };
-    }
 }

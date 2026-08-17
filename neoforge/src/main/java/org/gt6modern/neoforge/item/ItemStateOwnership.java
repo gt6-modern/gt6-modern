@@ -5,6 +5,8 @@ package org.gt6modern.neoforge.item;
 public enum ItemStateOwnership {
     STATELESS_MATERIAL_FORM(false),
     STATELESS_MACHINE_BLOCK(false),
+    STATELESS_TRANSPORT_BLOCK(false),
+    STATELESS_ATTACHMENT(false),
     VANILLA_FLUID_CONTAINER(false),
     ITEM_OWNED(true);
 

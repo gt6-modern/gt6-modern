@@ -15,7 +15,7 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitNonItemOwnedStateDecision() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(33, Gt6ItemStateAudit.declarations().size());
+        assertEquals(51, Gt6ItemStateAudit.declarations().size());
         assertFalse(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -25,17 +25,33 @@ class Gt6ItemStateAuditTest {
                 ItemStateDeclaration::ownership,
                 Collectors.counting()
             ));
-        assertEquals(26, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        assertEquals(37, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(2, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
+        assertEquals(2, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
+        assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
     }
 
     @Test
     void machineBlockItemsDoNotCarryPlacedMachineState() {
         ItemStack crusher = new ItemStack(Gt6Items.KINETIC_CRUSHER.get());
         ItemStack engine = new ItemStack(Gt6Items.BRONZE_STEAM_ENGINE.get());
+        ItemStack pipe = new ItemStack(Gt6Items.BRONZE_FLUID_PIPE.get());
+        ItemStack itemPipe = new ItemStack(Gt6Items.BRASS_ITEM_PIPE.get());
+        ItemStack cover = new ItemStack(Gt6Items.REDSTONE_EMITTER_COVER.get());
+        ItemStack itemFilter = new ItemStack(Gt6Items.ITEM_FILTER_COVER.get());
+        ItemStack fluidFilter = new ItemStack(Gt6Items.FLUID_FILTER_COVER.get());
+        ItemStack controller = new ItemStack(Gt6Items.COVER_CONTROLLER.get());
+        ItemStack shutter = new ItemStack(Gt6Items.SHUTTER_COVER.get());
 
         assertTrue(crusher.getComponentsPatch().isEmpty());
         assertTrue(engine.getComponentsPatch().isEmpty());
+        assertTrue(pipe.getComponentsPatch().isEmpty());
+        assertTrue(itemPipe.getComponentsPatch().isEmpty());
+        assertTrue(cover.getComponentsPatch().isEmpty());
+        assertTrue(itemFilter.getComponentsPatch().isEmpty());
+        assertTrue(fluidFilter.getComponentsPatch().isEmpty());
+        assertTrue(controller.getComponentsPatch().isEmpty());
+        assertTrue(shutter.getComponentsPatch().isEmpty());
     }
 }

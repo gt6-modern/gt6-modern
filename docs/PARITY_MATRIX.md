@@ -11,8 +11,9 @@ Statuses:
 
 | Subsystem | Status | Target milestone | Notes |
 |---|---|---|---|
-| Build / loader bootstrap | `TESTED` | M0 | T000: Java 21 + Minecraft 1.21.1 + NeoForge 21.1.248; remote `test` and `build` passed |
+| Build / loader bootstrap | `TESTED` | M0 | T000/D035: Java 21 + Minecraft 1.21.1 + tested NeoForge minimum 21.1.230; remote `test` and `build` passed |
 | Continuous integration | `PLATFORM_PORT` | M0 | T003: GitHub Actions workflow committed; equivalent Java 21 commands pass, first hosted run pending repository publication |
+| Optimized modpack compatibility | `TESTED` | M0+ | D035: pinned Optimized FPS 3.1.23/NeoForge 21.1.230, verified downloads, real 24-mod graphical client load, server join and machine interactions |
 | Legacy reference pinning | `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
 | License/provenance tracking | `TESTED` | M0 | T002: LGPL code texts, third-party notice and empty audited asset inventory established |
 | Core architecture guard | `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
@@ -22,15 +23,15 @@ Statuses:
 | Legacy `GregTech.lang` importer | `TESTED` | M1 | T025: Java 21 parser, `.name` normalization, 25 reviewed starter mappings, pinned-input SHA verification and exhaustive deterministic report |
 | Translation CI/coverage | `TESTED` | M1 | T024–T025: generated coverage plus UTF-8/parity/placeholder validation; importer tests cover duplicates, ambiguity, obsolete/unmapped/missing keys and exhaustive input classification |
 | Material IDs/registries | `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
-| Material properties / starter catalog | `TESTED` | M1 | T011–T012: immutable model plus verified Iron, Copper, Tin and 3:1 Bronze catalog; exact starter properties unit-tested |
+| Material properties / starter catalog | `TESTED` | M1→M5 | T011–T012/T103: immutable model plus verified Iron, Copper, Gold, Tin and 3:1 Bronze catalog; exact starter properties unit-tested |
 | Ore/material forms | `TESTED` | M1 | T013: seven pure-core starter forms with explicit material capability filtering and deterministic registration |
 | Material/form quantities | `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
 | Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
-| Material-form items | `TESTED` | M1 | T021: 26 core-approved starter Items registered from one generated table; client/common setup and dedicated-server registry audits reject invalid Bronze ore forms |
-| Starter ore blocks | `INTENTIONAL_DIFFERENCE` | M1→M5 | T022/D008: Iron/Copper/Tin Blocks + BlockItems load and self-drop safely; legacy host-rock/raw-ore/fortune semantics wait for their domain model |
-| Tags | `TESTED` | M1 | T023/D009: 26 generated common Item tags, exact core identity adapter, ambiguity rejection and runtime data-reload audit |
-| Datagen | `TESTED` | M1→M2 | T024/T034: deterministic generated language/coverage, models, blockstates, loot, tags and three provenance-audited processing recipes |
-| Recipe model | `TESTED` | M2 | T030/T034/D012/D016: immutable item-only Crusher values plus the exact three-recipe starter set are pure-core tested |
+| Material-form items | `TESTED` | M1→M5 | T021/T103: 33 core-approved starter items plus four host-specialized deepslate ore BlockItems; client/common setup and registry audits reject invalid Bronze ore forms |
+| Starter ore blocks | `TESTED` | M1→M6 | T022/T103/T110/D008/D055/D057/D058: all eight normal/deepslate Copper/Iron/Gold/Tin Blocks + BlockItems load, self-drop safely, are the active first GT6 vein identities and use host-aware colored GT6 ore masks; final loot/Fortune semantics remain deferred |
+| Tags | `TESTED` | M1→M5 | T023/T103/D009: 33 generated common Item tags; every ore material tag contains both host variants, with exact identity adaptation, ambiguity rejection and runtime reload audit |
+| Datagen | `TESTED` | M1→M6 | T024/T034/T103/T110: deterministic generated language/coverage, static layered material models, blockstates, loot, tags and four provenance-audited processing recipes |
+| Recipe model | `TESTED` | M2→M5 | T030/T034/T103/D012/D016/D057: immutable item-only Crusher values plus the exact four-recipe starter set are pure-core tested |
 | Recipe matching | `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
 | Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
 | Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
@@ -38,10 +39,10 @@ Statuses:
 | Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
 | First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
 | Machine inventory/storage adapter | `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
-| First real Crusher processor | `TESTED` | M3→M4 | T043/T053/D020/D025: all three recipes run server-authoritatively; production now requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
+| First real Crusher processor | `TESTED` | M3→M5 | T043/T053/T103/D020/D025/D057: all four ore recipes run server-authoritatively; production requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
 | Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
 | Persistent schema migration | `TESTED` | M4 | T070/D030: shared adjacent-version hooks migrate Crusher 1 -> 2 and Engine 1 -> 2 -> 3; missing, skipped, invalid and future schemas fail closed; no 1.7.10 world conversion |
-| ItemStack Data Components | `TESTED` | M4 | T071/D031: all 33 current items have explicit ownership declarations; none owns custom durable state, so no placeholder component is registered and machine state remains BlockEntity-owned |
+| ItemStack Data Components | `TESTED` | M4→M5 | T071/T103/D031: all 51 current items have explicit ownership declarations; none owns custom durable state, so no placeholder component is registered and machine state remains BlockEntity-owned |
 | Custom payload networking | `TESTED` | M4 | T072/D032: one 8-byte Engine-control request is server-validated for player, bounds, loaded chunk, range, permission and target; no client-authoritative or per-tick custom state traffic |
 | Multiplayer abuse / duplication | `TESTED` | M4 | T073/D033: rapid control, close mid-process, blocked-output reload, disconnect rejection and two-viewer rapid transfer preserve exact item/fluid/energy totals; long soak remains T142 |
 | Basic GUI/menu | `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
@@ -51,12 +52,16 @@ Statuses:
 | KU energy family | `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
 | Other GT6 energy families | `NOT_STARTED` | M4+ | RU/HU/EU remain distinct documented boundaries and will be implemented one at a time |
 | Fluids | `TESTED` | M4→M5 | T050/T060/D022/D026: stable water/steam plus the exact distilled-water and molten Cu/Sn/Bronze batch required by inspected behavior; broad fluid generation remains out of scope |
-| Transport graph | `NOT_STARTED` | M4 | logic before rendering |
-| Fluid pipes | `NOT_STARTED` | M4 | first network transport |
-| Other transport types | `NOT_STARTED` | M5 | incremental |
-| Covers | `NOT_STARTED` | M5 | generic attachment model |
-| Worldgen/ore veins | `NOT_STARTED` | M5 | modern deterministic generation |
-| Advanced rendering | `NOT_STARTED` | M5 | only after logic |
+| Transport graph | `TESTED` | M4 | T080-T085/D036-D041: deterministic topology, local world/chunk lifecycle, conservation-checked fluid flow, weighted item routes and server-owned connection rendering; no whole-world or per-tick whole-network scan |
+| Fluid pipes | `TESTED` | M4 | T082-T085/D038-D041: medium Bronze type, six-side family connectivity, 900 mB persisted tank, 450 mB/t per-edge flow, endpoint capabilities, anti-backflow, no-duplication tests and matching 8/16 multipart/collision geometry |
+| Item pipes | `TESTED` | M5 | T084-T085/D040-D041: medium Brass family, one saved slot, weighted cached-component routing, one stack movement/s capacity, transactional endpoint insertion and matching 8/16 multipart/collision geometry; side configuration/restrictive variants remain pending |
+| Other transport types | `NOT_STARTED` | M5 | RU axles, electric/logistics/redstone/laser families remain separate future tasks |
+| Covers / side attachments | `TESTED` | M5 | T090-T094/D042-D047: tested six-side semantics, strict persistence/minimal visuals, Redstone Emitter, Item/Fluid Filters, host-wide redstone control and normal/inverted Shutters with exact non-logo GT6 CC0 item/surface art; later cover families remain T095+ batches |
+| Worldgen/ore veins | `TESTED` | M5 | T100-T103/D048-D057: four real Overworld surrogate veins, all eight owned host variants, eight-feature removal and targeted vanilla noise-vein cleanup are active. Two fresh 169-chunk replacement worlds produced an identical exact digest, 70,691 GT6 blocks, 25 vein identities and zero tracked vanilla ore/raw blocks; Amulet art review and abundance tuning remain deferred |
+| Connection-aware transport rendering | `TESTED` | M5 | T085/T092-T094/D041/D044-D047: generated centre/arm multipart models plus BlockEntity-driven attachment surfaces without a 4096-state explosion; implemented covers use exact state-specific GT6 textures, while final pipe material art remains later work |
+| Static material texture system | `TESTED` | M6 | T110/D058: five starter materials preserve reviewed GT6 `METALLIC`/`COPPER`/`SHINY` semantics through 29 layered item and eight host-aware ore models; 39 exact non-logo CC0 template PNGs, deterministic datagen and real-client screenshots are verified; no `IIcon` port |
+| Machine facing/state visuals | `TESTED` | M6 | T111/D059: Crusher and Bronze Steam Engine each expose four horizontal facings plus three server-derived visual states through 12 normal blockstates; six layered models use 42 exact non-logo CC0 GT6 resources. Optimized FPS screenshots and RCON prove real idle/processing/output-blocked and stopped/ready/KU-offered states |
+| Necessary dynamic machine visuals | `TESTED` | M6 | T112/D060: only the Steam Engine's exact 32-band stored-KU color scale uses a custom front-core renderer and change-only standard BlockEntity tag. Five identical stopped/south blockstates at 0/6,000/12,000/18,000/23,999 KU render blue through red in the Optimized FPS client; Crusher animation stays resource driven, and no piston motion is invented because the pinned active legacy renderer does not consume its phase |
 | Bulk material/content migration | `NOT_STARTED` | M6 | generated in batches |
 | Bulk recipes | `NOT_STARTED` | M6 | generated/validated |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |

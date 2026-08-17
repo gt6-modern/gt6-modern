@@ -20,6 +20,10 @@ import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
 public final class Gt6Items {
     private static final Map<ResourceLocation, Supplier<? extends Item>> MATERIAL_FORM_ITEMS =
         registerMaterialFormItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> DEEPSLATE_ORE_ITEMS =
+        registerDeepslateOreItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
+        collectOreBlockItems();
     public static final Supplier<? extends Item> KINETIC_CRUSHER =
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             Gt6Blocks.KINETIC_CRUSHER_ID.getPath(),
@@ -30,6 +34,60 @@ public final class Gt6Items {
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath(),
             Gt6Blocks.BRONZE_STEAM_ENGINE,
+            new Item.Properties()
+        );
+    public static final Supplier<? extends Item> BRONZE_FLUID_PIPE =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath(),
+            Gt6Blocks.BRONZE_FLUID_PIPE,
+            new Item.Properties()
+        );
+    public static final Supplier<? extends Item> BRASS_ITEM_PIPE =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath(),
+            Gt6Blocks.BRASS_ITEM_PIPE,
+            new Item.Properties()
+        );
+    public static final ResourceLocation REDSTONE_EMITTER_COVER_ID =
+        ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID,
+            "redstone_emitter_cover"
+        );
+    public static final Supplier<? extends Item> REDSTONE_EMITTER_COVER =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            REDSTONE_EMITTER_COVER_ID.getPath(),
+            new Item.Properties()
+        );
+    public static final ResourceLocation ITEM_FILTER_COVER_ID = attachmentId(
+        "item_filter_cover"
+    );
+    public static final Supplier<? extends Item> ITEM_FILTER_COVER =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            ITEM_FILTER_COVER_ID.getPath(),
+            new Item.Properties()
+        );
+    public static final ResourceLocation FLUID_FILTER_COVER_ID = attachmentId(
+        "fluid_filter_cover"
+    );
+    public static final Supplier<? extends Item> FLUID_FILTER_COVER =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            FLUID_FILTER_COVER_ID.getPath(),
+            new Item.Properties()
+        );
+    public static final ResourceLocation COVER_CONTROLLER_ID = attachmentId(
+        "cover_controller"
+    );
+    public static final Supplier<? extends Item> COVER_CONTROLLER =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            COVER_CONTROLLER_ID.getPath(),
+            new Item.Properties()
+        );
+    public static final ResourceLocation SHUTTER_COVER_ID = attachmentId(
+        "shutter_cover"
+    );
+    public static final Supplier<? extends Item> SHUTTER_COVER =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            SHUTTER_COVER_ID.getPath(),
             new Item.Properties()
         );
     public static final ResourceLocation STEAM_BUCKET_ID =
@@ -73,6 +131,10 @@ public final class Gt6Items {
         return MATERIAL_FORM_ITEMS;
     }
 
+    public static Map<ResourceLocation, Supplier<? extends Item>> oreBlockItems() {
+        return ORE_BLOCK_ITEMS;
+    }
+
     private static Map<ResourceLocation, Supplier<? extends Item>> registerMaterialFormItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (MaterialFormRegistration registration
@@ -105,6 +167,34 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            ResourceLocation id = family.deepslateId();
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(),
+                Gt6Blocks.oreBlocks().get(id),
+                new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate deepslate ore Item: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> collectOreBlockItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            items.put(family.stoneId(), MATERIAL_FORM_ITEMS.get(family.stoneId()));
+            items.put(family.deepslateId(), DEEPSLATE_ORE_ITEMS.get(family.deepslateId()));
+        }
+        if (items.values().stream().anyMatch(java.util.Objects::isNull)) {
+            throw new IllegalStateException("Incomplete starter ore BlockItem family");
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             validateRuntimeRegistry();
@@ -123,6 +213,16 @@ public final class Gt6Items {
                 );
             }
         }
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
+                : DEEPSLATE_ORE_ITEMS.entrySet()) {
+            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
+            if (!entry.getKey().equals(actualId)) {
+                throw new IllegalStateException(
+                    "Deepslate ore Item registry mismatch; expected " + entry.getKey()
+                        + " but found " + actualId
+                );
+            }
+        }
 
         assertAbsent("bronze_ore");
         assertAbsent("bronze_crushed");
@@ -135,6 +235,25 @@ public final class Gt6Items {
         )) {
             throw new IllegalStateException("Bronze Steam Engine Item registry mismatch");
         }
+        if (!Gt6Blocks.BRONZE_FLUID_PIPE_ID.equals(
+            BuiltInRegistries.ITEM.getKey(BRONZE_FLUID_PIPE.get())
+        )) {
+            throw new IllegalStateException("Bronze Fluid Pipe Item registry mismatch");
+        }
+        if (!Gt6Blocks.BRASS_ITEM_PIPE_ID.equals(
+            BuiltInRegistries.ITEM.getKey(BRASS_ITEM_PIPE.get())
+        )) {
+            throw new IllegalStateException("Brass Item Pipe Item registry mismatch");
+        }
+        if (!REDSTONE_EMITTER_COVER_ID.equals(
+            BuiltInRegistries.ITEM.getKey(REDSTONE_EMITTER_COVER.get())
+        )) {
+            throw new IllegalStateException("Redstone Emitter Cover Item registry mismatch");
+        }
+        validateItem(ITEM_FILTER_COVER_ID, ITEM_FILTER_COVER);
+        validateItem(FLUID_FILTER_COVER_ID, FLUID_FILTER_COVER);
+        validateItem(COVER_CONTROLLER_ID, COVER_CONTROLLER);
+        validateItem(SHUTTER_COVER_ID, SHUTTER_COVER);
         if (!STEAM_BUCKET_ID.equals(BuiltInRegistries.ITEM.getKey(STEAM_BUCKET.get()))) {
             throw new IllegalStateException("Steam Bucket Item registry mismatch");
         }
@@ -149,6 +268,10 @@ public final class Gt6Items {
             Gt6ModernCore.MOD_ID,
             fluidPath + "_bucket"
         );
+    }
+
+    private static ResourceLocation attachmentId(String path) {
+        return ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, path);
     }
 
     private static Supplier<? extends Item> bucket(
@@ -170,6 +293,15 @@ public final class Gt6Items {
     ) {
         if (!expectedId.equals(BuiltInRegistries.ITEM.getKey(item.get()))) {
             throw new IllegalStateException("Fluid Bucket Item registry mismatch: " + expectedId);
+        }
+    }
+
+    private static void validateItem(
+        ResourceLocation expectedId,
+        Supplier<? extends Item> item
+    ) {
+        if (!expectedId.equals(BuiltInRegistries.ITEM.getKey(item.get()))) {
+            throw new IllegalStateException("Item registry mismatch: " + expectedId);
         }
     }
 

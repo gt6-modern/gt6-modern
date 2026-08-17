@@ -1,0 +1,573 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+repository_root="$(cd -- "$script_directory/.." && pwd)"
+visual_root="$repository_root/neoforge/build/visual-qa"
+client_directory="$visual_root/client"
+screenshot_directory="$visual_root/screenshots"
+report_directory="$visual_root/report"
+rcon_host="${GT6_VISUAL_RCON_HOST:-127.0.0.1}"
+rcon_port="${GT6_VISUAL_RCON_PORT:-25596}"
+rcon_password="${GT6_VISUAL_RCON_PASSWORD:-gt6-visual-qa-local-only}"
+server_address="${GT6_VISUAL_SERVER_ADDRESS:-127.0.0.1:25576}"
+display_number=:99
+client_pid=''
+xvfb_pid=''
+openbox_pid=''
+
+rcon() {
+    perl "$script_directory/rcon.pl" \
+        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+}
+
+fail() {
+    printf '[GT6 visual QA] ERROR: %s\n' "$*" >&2
+    exit 1
+}
+
+cleanup() {
+    set +e
+    [[ -z $client_pid ]] || kill "$client_pid" 2>/dev/null || true
+    [[ -z $client_pid ]] || wait "$client_pid" 2>/dev/null || true
+    [[ -z $openbox_pid ]] || kill "$openbox_pid" 2>/dev/null || true
+    [[ -z $xvfb_pid ]] || kill "$xvfb_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+case "$visual_root" in
+    "$repository_root"/neoforge/build/visual-qa) ;;
+    *) fail "Unsafe visual QA directory: $visual_root" ;;
+esac
+rm -rf -- "$visual_root"
+mkdir -p "$client_directory" "$screenshot_directory" "$report_directory"
+if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
+    [[ -f $GT6_VISUAL_MRPACK ]] || fail "Missing mrpack: $GT6_VISUAL_MRPACK"
+    mrpack_name="$(basename -- "$GT6_VISUAL_MRPACK" .mrpack)"
+    pack_cache="${GT6_VISUAL_PACK_CACHE:-$repository_root/neoforge/build/compatibility-cache/$mrpack_name-client}"
+    mkdir -p "$pack_cache"
+    python3 "$script_directory/prepare-mrpack.py" \
+        "$GT6_VISUAL_MRPACK" \
+        "$pack_cache" \
+        --minecraft "${GT6_VISUAL_MINECRAFT_VERSION:-1.21.1}" \
+        --neoforge "${GT6_VISUAL_PACK_NEOFORGE_VERSION:-21.1.230}" \
+        > "$report_directory/mrpack.log" 2>&1
+    cp -a "$pack_cache/." "$client_directory/"
+fi
+install -m 0644 "$script_directory/visual/options.txt" "$client_directory/options.txt"
+
+Xvfb "$display_number" -screen 0 1280x720x24 -ac +extension GLX +render -noreset \
+    > "$report_directory/xvfb.log" 2>&1 &
+xvfb_pid=$!
+export DISPLAY="$display_number"
+sleep 2
+openbox > "$report_directory/openbox.log" 2>&1 &
+openbox_pid=$!
+
+(
+    cd "$repository_root"
+    ./gradlew :neoforge:runVisualQaClient \
+        "-Pgt6VisualQaRoot=$visual_root" \
+        "-Pgt6VisualQaServer=$server_address" \
+        --no-daemon --console=plain
+) > "$report_directory/client.log" 2>&1 &
+client_pid=$!
+
+window_id=''
+for _ in $(seq 1 180); do
+    window_id="$(xdotool search --onlyvisible --name 'Minecraft' 2>/dev/null | tail -1 || true)"
+    [[ -z $window_id ]] || break
+    kill -0 "$client_pid" 2>/dev/null || fail 'Minecraft client exited before opening a window'
+    sleep 1
+done
+[[ -n $window_id ]] || fail 'Minecraft window did not appear within 180 seconds'
+xdotool windowactivate --sync "$window_id"
+xdotool key --window "$window_id" alt+F10
+
+for _ in $(seq 1 180); do
+    player_list="$(rcon 'list' 2>/dev/null || true)"
+    [[ $player_list == *VisualQA* ]] && break
+    kill -0 "$client_pid" 2>/dev/null || fail 'Minecraft client exited before joining the server'
+    sleep 1
+done
+[[ ${player_list:-} == *VisualQA* ]] || fail 'VisualQA did not join within 180 seconds'
+
+if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
+    for required_mod in \
+        'GT6 Modern 0.0.1-dev (gt6modern)' \
+        'ModernFix 5.27.8+mc1.21.1 (modernfix)' \
+        'Lithium 0.15.3+mc1.21.1 (lithium)' \
+        'Sodium 0.6.13+mc1.21.1 (sodium)' \
+        'Iris 1.8.12-snapshot+mc1.21.1-local (iris)' \
+        'Ferrite Core 7.0.3 (ferritecore)' \
+        'ImmediatelyFast 1.6.10+1.21.1 (immediatelyfast)' \
+        'NeoForge 21.1.230 (neoforge)'
+    do
+        grep -Fq "$required_mod" "$report_directory/client.log" \
+            || fail "Required compatibility mod was not loaded: $required_mod"
+    done
+    if grep -Fq 'at TRANSFORMER/gt6modern' "$report_directory/client.log"; then
+        fail 'A compatibility stack trace entered GT6 Modern code'
+    fi
+fi
+
+# Let one-time connection notifications clear before the evidence captures.
+sleep 8
+
+rcon 'gamerule doDaylightCycle false' >/dev/null
+rcon 'time set noon' >/dev/null
+rcon 'weather clear' >/dev/null
+rcon 'forceload add -8 -8 8 8' >/dev/null
+rcon 'fill -8 69 -8 8 69 8 minecraft:smooth_stone' >/dev/null
+rcon 'fill -8 70 -8 8 76 8 minecraft:air' >/dev/null
+rcon 'setblock -2 70 0 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'setblock 2 70 0 gt6modern:kinetic_crusher[facing=south]' >/dev/null
+rcon 'data merge block 2 70 0 {gt6modern_machine:{inventory:{Size:2,Items:[{Slot:0b,id:"gt6modern:copper_ore",count:1}]}}}' >/dev/null
+rcon 'gamemode creative VisualQA' >/dev/null
+rcon 'clear VisualQA' >/dev/null
+rcon 'effect give VisualQA minecraft:night_vision infinite 0 true' >/dev/null
+
+capture() {
+    local filename="$1"
+    sleep 2
+    scrot --overwrite "$screenshot_directory/$filename"
+    test -s "$screenshot_directory/$filename" || fail "Screenshot is empty: $filename"
+}
+
+assert_dominant_color() {
+    local filename="$1"
+    local geometry="$2"
+    local channel="$3"
+    local count
+    count="$(
+        convert "$screenshot_directory/$filename" -crop "$geometry" txt:- \
+            | awk -F'[(),]' -v channel="$channel" '
+                NR > 1 {
+                    red = $3
+                    green = $4
+                    blue = $5
+                    if ((channel == "red" && red > green + 30 && red > blue + 30) ||
+                        (channel == "green" && green > red + 30 && green > blue + 30) ||
+                        (channel == "blue" && blue > red + 30 && blue > green + 30)) {
+                        count++
+                    }
+                }
+                END { print count + 0 }
+            '
+    )"
+    (( count >= 200 )) \
+        || fail "T112 $channel color evidence is missing from $geometry: $count pixels"
+    printf '%s geometry=%s dominant_pixels=%s\n' "$channel" "$geometry" "$count" \
+        >> "$report_directory/t112-color-pixel-assertions.txt"
+}
+
+wait_for_machine_state() {
+    local position="$1"
+    local block_id="$2"
+    local expected_state="$3"
+    local result=''
+    for _ in $(seq 1 120); do
+        result="$(rcon "execute if block ${position} ${block_id}[machine_state=${expected_state}] run data get block ${position}" 2>/dev/null || true)"
+        if [[ $result != *'Test failed'* && $result == *'following block data'* ]]; then
+            printf '%s\n' "$result"
+            return 0
+        fi
+        sleep 0.25
+    done
+    fail "Machine at ${position} did not reach ${expected_state}: ${result}"
+}
+
+stop_client_gracefully() {
+    xdotool windowactivate --sync "$window_id" 2>/dev/null || true
+    xdotool key --window "$window_id" alt+F4 2>/dev/null || true
+    for _ in $(seq 1 30); do
+        if ! kill -0 "$client_pid" 2>/dev/null; then
+            wait "$client_pid" 2>/dev/null || true
+            client_pid=''
+            return 0
+        fi
+        sleep 1
+    done
+    kill "$client_pid" 2>/dev/null || true
+    wait "$client_pid" 2>/dev/null || true
+    client_pid=''
+}
+
+rcon 'tp VisualQA 0.5 70 6.5 180 10' >/dev/null
+capture '01-machine-direction.png'
+
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:steam_bucket' >/dev/null
+rcon 'tp VisualQA -1.5 70 3.5 180 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+capture '02-wrong-side-feedback.png'
+
+rcon 'tp VisualQA -1.5 70 -2.5 0 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+capture '03-rear-steam-input.png'
+engine_state="$(rcon 'data get block -2 70 0 gt6modern_machine')"
+[[ $engine_state == *'stored_kinetic_units: 250L'* ]] \
+    || fail "Steam Bucket did not produce 250 stored KU: $engine_state"
+[[ $engine_state == *'stopped: 0b'* ]] \
+    || fail "Held Steam Bucket toggled the engine: $engine_state"
+
+rcon 'item replace entity VisualQA hotbar.0 with air' >/dev/null
+rcon 'tp VisualQA 2.5 70 3.5 180 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+capture '04-crusher-ui.png'
+
+# Phase 8 rendering evidence uses real placed blocks and the server-owned
+# connection properties. The Engine is stopped before a forced neighbour
+# refresh to prove physical geometry is independent of temporary capability
+# availability.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock -5 70 -1 gt6modern:bronze_fluid_pipe' >/dev/null
+rcon 'setblock -4 70 -1 gt6modern:bronze_fluid_pipe' >/dev/null
+rcon 'setblock -3 70 -1 gt6modern:bronze_fluid_pipe' >/dev/null
+rcon 'setblock -2 70 -1 gt6modern:bronze_steam_engine[facing=east]' >/dev/null
+rcon 'data merge block -2 70 -1 {gt6modern_machine:{stopped:1b}}' >/dev/null
+rcon 'setblock -3 71 -1 minecraft:stone' >/dev/null
+rcon 'setblock -3 71 -1 minecraft:air' >/dev/null
+rcon 'setblock 1 70 1 gt6modern:brass_item_pipe' >/dev/null
+rcon 'setblock 2 70 1 gt6modern:brass_item_pipe' >/dev/null
+rcon 'setblock 3 70 1 gt6modern:brass_item_pipe' >/dev/null
+rcon 'setblock 4 70 1 minecraft:chest[facing=south]' >/dev/null
+
+fluid_connection="$(rcon 'execute if block -4 70 -1 gt6modern:bronze_fluid_pipe[east=true,west=true] run data get block -4 70 -1')"
+[[ $fluid_connection != *'Test failed'* ]] \
+    || fail "Fluid multipart state was not reciprocal: $fluid_connection"
+engine_connection="$(rcon 'execute if block -3 70 -1 gt6modern:bronze_fluid_pipe[east=true,west=true] run data get block -3 70 -1')"
+[[ $engine_connection != *'Test failed'* ]] \
+    || fail "Stopped Engine physical connection disappeared: $engine_connection"
+item_connection="$(rcon 'execute if block 2 70 1 gt6modern:brass_item_pipe[east=true,west=true] run data get block 2 70 1')"
+[[ $item_connection != *'Test failed'* ]] \
+    || fail "Item multipart state was not reciprocal: $item_connection"
+chest_connection="$(rcon 'execute if block 3 70 1 gt6modern:brass_item_pipe[east=true,west=true] run data get block 3 70 1')"
+[[ $chest_connection != *'Test failed'* ]] \
+    || fail "Item pipe did not render its chest endpoint: $chest_connection"
+
+rcon 'tp VisualQA 0.5 72 8.5 180 18' >/dev/null
+capture '05-phase8-pipe-connections.png'
+
+# Phase 9 proves that an actual client interaction installs the stateless item
+# on the clicked face and that the resulting server-owned blockstate renders a
+# real 2/16 panel. The screenshot is captured from that synchronized client
+# state; no screenshot overlay or command-only visual is fabricated.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock 0 70 0 gt6modern:brass_item_pipe' >/dev/null
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:redstone_emitter_cover' >/dev/null
+rcon 'tp VisualQA 0.5 70 3.5 180 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 2
+phase9_attachment="$(rcon 'data get block 0 70 0 gt6modern_attachments')"
+[[ $phase9_attachment == *'gt6modern:redstone_emitter_cover'* ]] \
+    || fail "Client did not install the Redstone Emitter cover: $phase9_attachment"
+rcon 'tp VisualQA 3.5 71 5.5 150 10' >/dev/null
+capture '06-phase9-redstone-emitter-cover.png'
+
+# T093 configures both filter covers through real client interactions. The
+# synchronized panels deliberately show different legacy normal/inverted
+# surfaces while their private filter targets remain server-only state.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock -1 70 0 gt6modern:brass_item_pipe' >/dev/null
+rcon 'setblock 1 70 0 gt6modern:bronze_fluid_pipe' >/dev/null
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:item_filter_cover' >/dev/null
+rcon 'tp VisualQA -0.5 70 3.5 180 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 1
+rcon 'item replace entity VisualQA hotbar.0 with minecraft:iron_ingot' >/dev/null
+xdotool mousemove --window "$window_id" 640 360 click 3
+rcon 'setblock -1 70 1 gt6modern:brass_item_pipe' >/dev/null
+filtered_source_connection="$(rcon 'execute if block -1 70 0 gt6modern:brass_item_pipe[south=false] run data get block -1 70 0')"
+[[ $filtered_source_connection != *'Test failed'* ]] \
+    || fail "Item Filter face reconnected to an adjacent pipe: $filtered_source_connection"
+filtered_neighbor_connection="$(rcon 'execute if block -1 70 1 gt6modern:brass_item_pipe[north=false] run data get block -1 70 1')"
+[[ $filtered_neighbor_connection != *'Test failed'* ]] \
+    || fail "Adjacent pipe connected through the Item Filter: $filtered_neighbor_connection"
+rcon 'setblock -1 70 1 air' >/dev/null
+
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:fluid_filter_cover' >/dev/null
+rcon 'tp VisualQA 1.5 70 3.5 180 22' >/dev/null
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 1
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:steam_bucket' >/dev/null
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 2
+
+item_filter_state="$(rcon 'data get block -1 70 0 gt6modern_attachments')"
+[[ $item_filter_state == *'gt6modern:item_filter_cover'* ]] \
+    || fail "Client did not install the Item Filter cover: $item_filter_state"
+[[ $item_filter_state == *'minecraft:iron_ingot'* ]] \
+    || fail "Client did not configure the Item Filter cover: $item_filter_state"
+fluid_filter_state="$(rcon 'data get block 1 70 0 gt6modern_attachments')"
+[[ $fluid_filter_state == *'gt6modern:fluid_filter_cover'* ]] \
+    || fail "Client did not install the Fluid Filter cover: $fluid_filter_state"
+[[ $fluid_filter_state == *'gt6modern:steam'* ]] \
+    || fail "Client did not configure the Fluid Filter cover: $fluid_filter_state"
+rcon 'tp VisualQA 3.5 71 5.5 150 10' >/dev/null
+capture '07-phase9-resource-filter-covers.png'
+
+# T094 installs both control covers through actual client clicks on two faces
+# of one pipe. With no input the default Cover Controller stops its host and a
+# normal Shutter closes; a powered wire then resumes the host and reopens it.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock 0 70 0 gt6modern:brass_item_pipe' >/dev/null
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:cover_controller' >/dev/null
+rcon 'tp VisualQA 0.5 70 3.5 180 22' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 1
+rcon 'item replace entity VisualQA hotbar.0 with gt6modern:shutter_cover' >/dev/null
+rcon 'tp VisualQA 3.5 70 0.5 90 22' >/dev/null
+xdotool mousemove --window "$window_id" 640 360 click 3
+sleep 2
+rcon 'setblock 1 70 0 minecraft:chest[facing=south]' >/dev/null
+
+control_state="$(rcon 'data get block 0 70 0 gt6modern_attachments')"
+[[ $control_state == *'gt6modern:cover_controller'* ]] \
+    || fail "Client did not install the Cover Controller: $control_state"
+[[ $control_state == *'gt6modern:shutter_cover'* ]] \
+    || fail "Client did not install the Shutter Cover: $control_state"
+[[ $control_state == *'stopped: 1b'* ]] \
+    || fail "Unpowered default controller did not stop its host: $control_state"
+closed_shutter="$(rcon 'execute if block 0 70 0 gt6modern:brass_item_pipe[east=false] run data get block 0 70 0')"
+[[ $closed_shutter != *'Test failed'* ]] \
+    || fail "Normal Shutter did not close while stopped: $closed_shutter"
+rcon 'setblock 1 70 0 air' >/dev/null
+rcon 'item replace entity VisualQA hotbar.0 with air' >/dev/null
+rcon 'tp VisualQA 3.5 71 4.5 135 12' >/dev/null
+capture '08-phase9-controller-shutter-closed.png'
+
+rcon 'setblock 1 70 0 minecraft:chest[facing=south]' >/dev/null
+rcon 'setblock 0 69 1 minecraft:redstone_block' >/dev/null
+rcon 'setblock 0 70 1 minecraft:redstone_wire[power=15]' >/dev/null
+sleep 2
+control_state_powered="$(rcon 'data get block 0 70 0 gt6modern_attachments')"
+[[ $control_state_powered == *'stopped: 0b'* ]] \
+    || fail "Powered default controller did not resume its host: $control_state_powered"
+open_shutter="$(rcon 'execute if block 0 70 0 gt6modern:brass_item_pipe[east=true] run data get block 0 70 0')"
+[[ $open_shutter != *'Test failed'* ]] \
+    || fail "Normal Shutter did not reopen while running: $open_shutter"
+rcon 'setblock 1 70 0 air' >/dev/null
+rcon 'tp VisualQA 3.5 71 4.5 135 12' >/dev/null
+capture '09-phase9-controller-shutter-open.png'
+
+# T110 renders all eight host-aware starter ores from standard layered models.
+# Material-item evidence deliberately uses the survival inventory instead of a
+# vanilla creative tab. The server first proves every visible slot contains the
+# expected gt6modern registry ID; advanced tooltips then expose representative
+# IDs from all five starter materials in the real client screenshots.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'fill -5 69 -1 5 69 1 minecraft:smooth_stone' >/dev/null
+rcon 'setblock -3 70 0 gt6modern:copper_ore' >/dev/null
+rcon 'setblock -1 70 0 gt6modern:iron_ore' >/dev/null
+rcon 'setblock 1 70 0 gt6modern:gold_ore' >/dev/null
+rcon 'setblock 3 70 0 gt6modern:tin_ore' >/dev/null
+rcon 'setblock -3 71 0 gt6modern:deepslate_copper_ore' >/dev/null
+rcon 'setblock -1 71 0 gt6modern:deepslate_iron_ore' >/dev/null
+rcon 'setblock 1 71 0 gt6modern:deepslate_gold_ore' >/dev/null
+rcon 'setblock 3 71 0 gt6modern:deepslate_tin_ore' >/dev/null
+rcon 'tp VisualQA 0.5 71 7.5 180 8' >/dev/null
+capture '10-t110-starter-ores.png'
+
+t110_item_ids=(
+    'gt6modern:copper_crushed'
+    'gt6modern:iron_dust'
+    'gt6modern:gold_ingot'
+    'gt6modern:tin_nugget'
+    'gt6modern:bronze_dust'
+    'gt6modern:gold_small_dust'
+    'gt6modern:tin_ingot'
+    'gt6modern:bronze_nugget'
+    'gt6modern:deepslate_copper_ore'
+)
+for slot in "${!t110_item_ids[@]}"; do
+    rcon "item replace entity VisualQA hotbar.$slot with ${t110_item_ids[$slot]}" \
+        >/dev/null
+done
+t110_inventory_state="$(rcon 'data get entity VisualQA Inventory')"
+printf '%s\n' "$t110_inventory_state" \
+    > "$report_directory/t110-material-inventory.txt"
+for item_id in "${t110_item_ids[@]}"; do
+    [[ $t110_inventory_state == *"$item_id"* ]] \
+        || fail "T110 material slot is not server-owned item $item_id: $t110_inventory_state"
+done
+
+rcon 'gamemode survival VisualQA' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool key --window "$window_id" e
+sleep 2
+for evidence in \
+    '0:11-t110-copper-crushed-tooltip.png' \
+    '1:12-t110-iron-dust-tooltip.png' \
+    '2:13-t110-gold-ingot-tooltip.png' \
+    '3:14-t110-tin-nugget-tooltip.png' \
+    '4:15-t110-bronze-dust-tooltip.png'
+do
+    slot="${evidence%%:*}"
+    filename="${evidence#*:}"
+    xdotool mousemove --window "$window_id" "$((495 + slot * 36))" 478
+    capture "$filename"
+done
+xdotool key --window "$window_id" e
+
+# T111 first proves that the same GT6 Crusher model resolves all four horizontal
+# facings. The server assertions are the oracle; the screenshot makes the
+# front/back/left/right texture semantics reviewable without mining or guessing.
+rcon 'gamemode creative VisualQA' >/dev/null
+rcon 'clear VisualQA' >/dev/null
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'fill -5 69 -1 5 69 1 minecraft:smooth_stone' >/dev/null
+rcon 'setblock -3 70 0 gt6modern:kinetic_crusher[facing=north]' >/dev/null
+rcon 'setblock -1 70 0 gt6modern:kinetic_crusher[facing=east]' >/dev/null
+rcon 'setblock 1 70 0 gt6modern:kinetic_crusher[facing=south]' >/dev/null
+rcon 'setblock 3 70 0 gt6modern:kinetic_crusher[facing=west]' >/dev/null
+for facing_assertion in \
+    '-3 70 0:north' \
+    '-1 70 0:east' \
+    '1 70 0:south' \
+    '3 70 0:west'
+do
+    position="${facing_assertion%:*}"
+    facing="${facing_assertion#*:}"
+    result="$(rcon "execute if block ${position} gt6modern:kinetic_crusher[facing=${facing},machine_state=idle] run data get block ${position}")"
+    [[ $result != *'Test failed'* ]] \
+        || fail "T111 Crusher facing assertion failed at ${position}: ${result}"
+    printf '%s facing=%s %s\n' "$position" "$facing" "$result" \
+        >> "$report_directory/t111-facing-assertions.txt"
+done
+rcon 'tp VisualQA 0.5 72 7.5 180 15' >/dev/null
+capture '16-t111-machine-facing.png'
+
+# Three Crushers now reach their visual states from the real server machine
+# lifecycle. PROCESSING starts from a real Iron input and KU stream. For the
+# third Crusher, a Stone stack is inserted only after processing starts, so the
+# core reaches OUTPUT_BLOCKED naturally at completion.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock -5 70 0 gt6modern:kinetic_crusher[facing=south]' >/dev/null
+rcon 'setblock -2 70 -1 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'setblock -2 70 0 gt6modern:kinetic_crusher[facing=south]' >/dev/null
+rcon 'data merge block -2 70 0 {gt6modern_machine:{inventory:{Size:2,Items:[{Slot:0b,id:"gt6modern:iron_ore",count:1}]}}}' >/dev/null
+rcon 'data merge block -2 70 -1 {gt6modern_machine:{stored_kinetic_units:24000L}}' >/dev/null
+wait_for_machine_state '-2 70 0' 'gt6modern:kinetic_crusher' 'processing' \
+    > "$report_directory/t111-crusher-processing.txt"
+
+rcon 'setblock 2 70 -1 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'setblock 2 70 0 gt6modern:kinetic_crusher[facing=south]' >/dev/null
+rcon 'data merge block 2 70 0 {gt6modern_machine:{inventory:{Size:2,Items:[{Slot:0b,id:"gt6modern:copper_ore",count:1}]}}}' >/dev/null
+rcon 'data merge block 2 70 -1 {gt6modern_machine:{stored_kinetic_units:24000L}}' >/dev/null
+wait_for_machine_state '2 70 0' 'gt6modern:kinetic_crusher' 'processing' >/dev/null
+rcon 'data merge block 2 70 0 {gt6modern_machine:{inventory:{Size:2,Items:[{Slot:1b,id:"minecraft:stone",count:1}]}}}' >/dev/null
+wait_for_machine_state '2 70 0' 'gt6modern:kinetic_crusher' 'output_blocked' \
+    > "$report_directory/t111-crusher-output-blocked.txt"
+wait_for_machine_state '-5 70 0' 'gt6modern:kinetic_crusher' 'idle' \
+    > "$report_directory/t111-crusher-idle.txt"
+rcon 'data merge block -2 70 -1 {gt6modern_machine:{stopped:1b}}' >/dev/null
+rcon 'tp VisualQA 0.5 72 7.5 180 15' >/dev/null
+capture '17-t111-crusher-states.png'
+
+# The Engine row is likewise derived from real BlockEntity state: a stopped
+# control flag, a default enabled-but-empty engine, and an engine offering KU.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+rcon 'setblock -3 70 0 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'data merge block -3 70 0 {gt6modern_machine:{stopped:1b}}' >/dev/null
+rcon 'setblock 0 70 0 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'setblock 3 70 0 gt6modern:bronze_steam_engine[facing=south]' >/dev/null
+rcon 'data merge block 3 70 0 {gt6modern_machine:{stored_kinetic_units:24000L}}' >/dev/null
+wait_for_machine_state '-3 70 0' 'gt6modern:bronze_steam_engine' 'stopped' \
+    > "$report_directory/t111-engine-stopped.txt"
+wait_for_machine_state '0 70 0' 'gt6modern:bronze_steam_engine' 'ready' \
+    > "$report_directory/t111-engine-ready.txt"
+wait_for_machine_state '3 70 0' 'gt6modern:bronze_steam_engine' 'running' \
+    > "$report_directory/t111-engine-running.txt"
+rcon 'tp VisualQA 0.5 72 7.5 180 15' >/dev/null
+capture '18-t111-steam-engine-states.png'
+
+# T112 keeps all five Engines stopped and identically oriented, then varies
+# only their persisted KU. This isolates the 32-band client visual from the
+# existing blockstate models and proves the dynamic layer is driven by the
+# synchronized BlockEntity band instead of a hidden state/model variant.
+rcon 'fill -8 70 -3 8 76 3 minecraft:air' >/dev/null
+t112_engine_bands=(
+    '-4 70 0:0'
+    '-2 70 0:6000'
+    '0 70 0:12000'
+    '2 70 0:18000'
+    '4 70 0:23999'
+)
+: > "$report_directory/t112-energy-band-assertions.txt"
+for band_assertion in "${t112_engine_bands[@]}"; do
+    position="${band_assertion%:*}"
+    stored_ku="${band_assertion#*:}"
+    rcon "setblock ${position} gt6modern:bronze_steam_engine[facing=south]" \
+        >/dev/null
+    rcon "data merge block ${position} {gt6modern_machine:{stopped:1b,stored_kinetic_units:${stored_ku}L}}" \
+        >/dev/null
+done
+sleep 2
+for band_assertion in "${t112_engine_bands[@]}"; do
+    position="${band_assertion%:*}"
+    stored_ku="${band_assertion#*:}"
+    block_state="$(rcon "execute if block ${position} gt6modern:bronze_steam_engine[facing=south,machine_state=stopped] run data get block ${position}")"
+    [[ $block_state != *'Test failed'* ]] \
+        || fail "T112 Engine blockstate assertion failed at ${position}: ${block_state}"
+    stored_state="$(rcon "data get block ${position} gt6modern_machine.stored_kinetic_units")"
+    [[ $stored_state == *"${stored_ku}L"* ]] \
+        || fail "T112 Engine KU assertion failed at ${position}: ${stored_state}"
+    printf '%s facing=south machine_state=stopped stored_ku=%s %s\n' \
+        "$position" "$stored_ku" "$stored_state" \
+        >> "$report_directory/t112-energy-band-assertions.txt"
+done
+rcon 'tp VisualQA 0.5 72 7.5 180 15' >/dev/null
+capture '19-t112-steam-energy-bands.png'
+: > "$report_directory/t112-color-pixel-assertions.txt"
+assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+320+310' 'blue'
+assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+620+310' 'green'
+assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+925+310' 'red'
+
+stop_client_gracefully
+
+if grep -Eqi \
+    'missing (model|texture).*gt6modern|unable to load model.*gt6modern|using missing texture.*gt6modern' \
+    "$report_directory/client.log"
+then
+    fail 'Client reported a missing GT6 Modern model or texture'
+fi
+
+printf 'status=passed\n' > "$report_directory/summary.txt"
+if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
+    printf 'compatibility_pack=%s\n' "$(basename -- "$GT6_VISUAL_MRPACK")" \
+        >> "$report_directory/summary.txt"
+    printf 'client_warning_lines=%s\n' \
+        "$(grep -c '/WARN' "$report_directory/client.log" || true)" \
+        >> "$report_directory/summary.txt"
+    printf 'client_error_lines=%s\n' \
+        "$(grep -c '/ERROR' "$report_directory/client.log" || true)" \
+        >> "$report_directory/summary.txt"
+fi
+printf 'engine_state=%s\n' "$engine_state" >> "$report_directory/summary.txt"
+printf 'phase8_fluid_connection=passed\n' >> "$report_directory/summary.txt"
+printf 'phase8_stopped_engine_connection=passed\n' >> "$report_directory/summary.txt"
+printf 'phase8_item_connection=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_client_placement=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_attachment_panel=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_resource_filter_client_config=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_resource_filter_panels=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_item_filter_topology_block=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_cover_controller_client_placement=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_shutter_client_placement=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_shutter_closed_visual=passed\n' >> "$report_directory/summary.txt"
+printf 'phase9_shutter_open_visual=passed\n' >> "$report_directory/summary.txt"
+printf 't110_starter_ore_layers=passed\n' >> "$report_directory/summary.txt"
+printf 't110_material_item_ids=passed\n' >> "$report_directory/summary.txt"
+printf 't110_material_item_tooltips=passed\n' >> "$report_directory/summary.txt"
+printf 't111_machine_facing=passed\n' >> "$report_directory/summary.txt"
+printf 't111_crusher_visual_states=passed\n' >> "$report_directory/summary.txt"
+printf 't111_engine_visual_states=passed\n' >> "$report_directory/summary.txt"
+printf 't112_dynamic_energy_bands=passed\n' >> "$report_directory/summary.txt"
+printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

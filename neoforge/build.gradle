@@ -173,6 +173,14 @@ neoForge {
     File acceptanceRootDirectory = providers.gradleProperty('gt6AcceptanceRoot')
         .map { project.file(it) }
         .getOrElse(layout.buildDirectory.dir('acceptance/runtime').get().asFile)
+    File visualQaRootDirectory = providers.gradleProperty('gt6VisualQaRoot')
+        .map { project.file(it) }
+        .getOrElse(layout.buildDirectory.dir('visual-qa').get().asFile)
+    File worldgenAuditRootDirectory = providers.gradleProperty('gt6WorldgenAuditRoot')
+        .map { project.file(it) }
+        .getOrElse(layout.buildDirectory.dir('worldgen-audit/runtime').get().asFile)
+    String visualQaServer = providers.gradleProperty('gt6VisualQaServer')
+        .getOrElse('127.0.0.1:25576')
 
     runs {
         client {
@@ -190,10 +198,27 @@ neoForge {
             gameDirectory.set(new File(acceptanceRootDirectory, 'client'))
         }
 
+        visualQaClient {
+            client()
+            disableIdeRun()
+            gameDirectory.set(new File(visualQaRootDirectory, 'client'))
+            programArguments.addAll '--username', 'VisualQA',
+                    '--width', '1280',
+                    '--height', '720',
+                    '--quickPlayMultiplayer', visualQaServer
+        }
+
         acceptanceServer {
             server()
             disableIdeRun()
             gameDirectory.set(new File(acceptanceRootDirectory, 'server'))
+            programArgument '--nogui'
+        }
+
+        worldgenAuditServer {
+            server()
+            disableIdeRun()
+            gameDirectory.set(worldgenAuditRootDirectory)
             programArgument '--nogui'
         }
 

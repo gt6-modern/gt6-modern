@@ -9,6 +9,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
+import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
+import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
@@ -27,6 +29,24 @@ public final class Gt6BlockEntities {
             () -> new BlockEntityType<>(
                 BronzeSteamEngineBlockEntity::new,
                 Set.of(Gt6Blocks.BRONZE_STEAM_ENGINE.get()),
+                null
+            )
+        );
+    public static final Supplier<BlockEntityType<BronzeFluidPipeBlockEntity>>
+        BRONZE_FLUID_PIPE = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath(),
+            () -> new BlockEntityType<>(
+                BronzeFluidPipeBlockEntity::new,
+                Set.of(Gt6Blocks.BRONZE_FLUID_PIPE.get()),
+                null
+            )
+        );
+    public static final Supplier<BlockEntityType<BrassItemPipeBlockEntity>>
+        BRASS_ITEM_PIPE = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath(),
+            () -> new BlockEntityType<>(
+                BrassItemPipeBlockEntity::new,
+                Set.of(Gt6Blocks.BRASS_ITEM_PIPE.get()),
                 null
             )
         );
@@ -50,6 +70,20 @@ public final class Gt6BlockEntities {
             )) {
                 throw new IllegalStateException(
                     "Bronze Steam Engine BlockEntity registry mismatch"
+                );
+            }
+            if (!Gt6Blocks.BRONZE_FLUID_PIPE_ID.equals(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BRONZE_FLUID_PIPE.get())
+            )) {
+                throw new IllegalStateException(
+                    "Bronze Fluid Pipe BlockEntity registry mismatch"
+                );
+            }
+            if (!Gt6Blocks.BRASS_ITEM_PIPE_ID.equals(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(BRASS_ITEM_PIPE.get())
+            )) {
+                throw new IllegalStateException(
+                    "Brass Item Pipe BlockEntity registry mismatch"
                 );
             }
         });

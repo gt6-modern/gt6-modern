@@ -1,0 +1,14 @@
+version:3955
+autoJump:false
+advancedItemTooltips:true
+enableVsync:false
+fullscreen:false
+guiScale:2
+joinedFirstServer:true
+lang:zh_cn
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:4
+simulationDistance:5
+skipMultiplayerWarning:true
+tutorialStep:none

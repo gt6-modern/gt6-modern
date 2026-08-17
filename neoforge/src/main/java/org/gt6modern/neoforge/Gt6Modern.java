@@ -11,6 +11,8 @@ import org.gt6modern.neoforge.client.Gt6Client;
 import org.gt6modern.neoforge.network.Gt6Network;
 import org.gt6modern.neoforge.recipe.Gt6ProcessingRecipes;
 import org.gt6modern.neoforge.registration.Gt6Registries;
+import org.gt6modern.neoforge.transport.Gt6TransportNetworks;
+import org.gt6modern.neoforge.worldgen.audit.Gt6WorldgenAudit;
 
 /** NeoForge entry point for GT6 Modern platform integration. */
 @Mod(Gt6ModernCore.MOD_ID)
@@ -19,6 +21,8 @@ public final class Gt6Modern {
         Gt6Registries.register(modEventBus);
         Gt6Network.bootstrap(modEventBus);
         Gt6ProcessingRecipes.bootstrap();
+        Gt6TransportNetworks.bootstrap();
+        Gt6WorldgenAudit.bootstrap();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             Gt6Client.bootstrap(modEventBus);
         }
