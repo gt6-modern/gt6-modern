@@ -723,3 +723,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Preserve reviewed material colors and static texture-family vocabulary so the new items remain visually distinct and resource-pack compatible.
 - **Intentional differences:** Batch 001 provides catalog identity and valid forms only; it does not invent obtainability or processing chains. The historical `Starter*` adapter class names remain internal implementation names for now and do not limit the registered catalog.
 - **Evidence:** The deterministic registry contains 25 materials and 133 material/form items; the item-state audit covers all 151 current items. Datagen emits 100 new layered models and 100 common tags, with exact model/tag/language tests covering every variant. The exact final jar (`4430a73b883661f27360fb083d3d41948340f353072741776dec1407f2088a2d`) loaded on the isolated NeoForge 21.1.248 server. Optimized FPS 3.1.23 then proved all 20 server-owned ingot IDs and captured the complete inventory plus Chinese Aluminium/Zinc tooltips; screenshot hashes and manual inspection are recorded in the Phase 12 completion report.
+
+### D066 — Phase 12 ends at complete base-content closure, not the first batch
+
+- **Status:** Accepted
+- **Date:** 2026-08-18
+- **Task:** T127A-T129
+- **Context:** The initial plan used one open-ended `T127+` heading for all later content batches. Counting its first 20-material batch as a completed plan node made the reported project percentage look close to compatibility/release even though most legacy materials, items, machines and recipes were still unreviewed.
+- **Decision:** Treat batch 001 only as a pipeline trial. Split the remainder into complete material, form/item/block, fluid, energy/transport/cover, machine, recipe/progression, world-content and asset/localization workstreams. Phase 12 ends only after a deterministic T128 ledger resolves every T120 candidate and the T129 full-content gate proves all GT6-owned base content and progression. RU/HU/EU, remaining transports and T095+ covers stay demand-ordered by real machine batches, but all base-machine dependencies must be complete before T129. Phase 13 remains blocked until then.
+- **Legacy behavior:** The full pinned GT6 base catalog remains the behavioral scope; batching changes review size, not the final scope.
+- **Intentional differences:** Legacy aliases do not require duplicate modern registrations. Obsolete platform representations may use cited modern replacements, and integrations that exist solely for optional foreign mods belong to Phase 13. Neither classification may hide missing GT6-owned content.
+- **Evidence:** T120 currently has 5,886 unreviewed syntax candidates, while the runtime has only 25 materials, 133 material/form items, two machines and four Crusher recipes. The former `65/76` number therefore measured heading position rather than content completeness and is withdrawn.

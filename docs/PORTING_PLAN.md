@@ -1378,25 +1378,101 @@ records the deliberately partial upside-down-English `en_ud` resource-only
 test locale as the third structural lane. `docs/TRANSLATING.md` defines the
 contribution and translation-only resource-pack workflow.
 
-## T127+ — Content batches
+## T127A — Complete material catalog
 
-Each batch:
-1. inspect;
-2. generate/port;
-3. compare;
-4. test;
-5. update parity;
-6. stop.
+Resolve every T120 material candidate into one canonical semantic identity.
+Migrate every GT6-owned material and its gameplay properties. Aliases must map
+to a canonical identity; compatibility-only foreign identities must be marked
+for Phase 13; obsolete or impossible identities require an explicit decision.
 
-Never ask Codex to "port all remaining recipes" in one task.
+Batch 001's 20 metals are a completed pipeline trial, not completion of T127A.
 
-First batch completed: Aluminium, Antimony, Bismuth, Chromium, Cobalt,
-Iridium, Lead, Lithium, Magnesium, Manganese, Molybdenum, Neodymium, Nickel,
-Osmium, Palladium, Platinum, Silver, Titanium, Tungsten and Zinc. Their 100
-items, common tags, models and English/Chinese names are registered and tested.
-This is one reviewed content slice, not broad GT6 parity. T095+ covers, other
-transport families and RU/HU/EU stay demand-driven and are not expanded merely
-because the batch generator exists.
+## T127B — Complete forms, items and blocks
+
+Migrate every valid material/form combination plus all GT6-owned standalone
+items, tools, armour, components, blocks and storage forms. Form availability
+must follow reviewed material capabilities rather than a Cartesian product.
+Every registered object needs an obtainability classification, model, tags,
+localization and item-state ownership audit.
+
+## T127C — Complete fluid catalog
+
+Migrate every GT6-owned liquid, gas, plasma and container identity used by the
+base progression. Resolve aliases and preserve temperature/state/container
+semantics. Fluid/item conversions must be conservation tested.
+
+## T127D — Energy, transport and covers required by the complete machine set
+
+Implement the remaining RU, HU and EU families without collapsing them into
+Forge Energy. Complete axles, wires/cables and other GT6-owned transport
+families, then complete all covers and side attachments used by base machines.
+T095+ remains demand-ordered: these systems are added in reviewable batches
+when their first real machine needs them, but none required by the complete
+machine catalog may remain missing at the Phase 12 exit gate.
+
+## T127E — Complete machine and multiblock catalog
+
+Migrate every GT6-owned machine, generator, storage device and multiblock with
+its actual inventories, tanks, energy interfaces, processing state, GUI,
+persistence, networking and server authority. Shared UI abstractions are
+extracted only from demonstrated consumers. Each machine family receives
+loss/duplication, save/reload and chunk lifecycle tests before expansion.
+
+## T127F — Complete recipes and progression
+
+Migrate the complete base GT6 crafting and machine-processing graph after its
+consumers exist. Preserve reviewed ratios, durations, by-products, selector and
+energy constraints. Validate reachability from a new survival world, detect
+cycles/dead ends and prove that every non-creative-only content item has an
+obtainable path.
+
+## T127G — Complete world and gameplay content
+
+Migrate the remaining ores, vein definitions, rocks, plants, trees, loot and
+other GT6-owned world content needed by base progression. Rework height and
+host rules for Minecraft 1.21.1 explicitly; do not mechanically shift legacy Y.
+Run fixed-seed abundance and determinism tests after every worldgen batch.
+
+## T127H — Complete assets and localization
+
+Provide provenance-audited non-logo assets, models, blockstates, animations,
+sounds and complete `en_us`/`zh_cn` coverage for every migrated content entry.
+Representative graphical screenshots are required for each visual family, and
+automated resource checks must cover the complete registry.
+
+## T128 — Semantic inventory closure
+
+Produce a deterministic de-duplicated coverage ledger for all 5,886 T120
+candidates. Every candidate must resolve to exactly one of:
+
+- `MIGRATED` — implemented and linked to tests;
+- `CANONICAL_ALIAS` — mapped to a migrated canonical identity;
+- `MODERN_REPLACEMENT` — obsolete platform representation replaced by cited
+  modern behavior;
+- `PHASE_13_COMPAT` — solely an optional external-mod integration, with no
+  missing GT6 base content;
+- `INTENTIONAL_DROP` — deliberately excluded with a decision and rationale.
+
+`UNREVIEWED`, `DROP_PENDING`, missing source keys and undocumented many-to-one
+mappings fail the gate. Candidate counts are never used as content-completion
+percentages.
+
+## T129 — Phase 12 full-content exit gate
+
+Phase 12 is complete only when:
+
+- all GT6-owned materials, valid forms, items, blocks, fluids, machines,
+  multiblocks, recipes, energy/transport systems, covers and world content are
+  migrated or explicitly resolved by T128;
+- the base progression is obtainable and machine-consumable end to end;
+- all registry, assets, localization and provenance inventories have zero gap;
+- deterministic unit/integration/GameTests, clean build, dedicated server,
+  save/chunk/multiplayer tests and graphical client validation pass;
+- the exact tested JAR and coverage-ledger digest are recorded;
+- broad GT6 parity is no longer `NOT_STARTED` in `PARITY_MATRIX.md`.
+
+The former first T127 batch therefore proves only the migration pipeline.
+Phase 13 must not begin before T129 passes.
 
 ---
 

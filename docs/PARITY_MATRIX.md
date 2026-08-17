@@ -64,10 +64,12 @@ Statuses:
 | Machine facing/state visuals | `TESTED` | M6 | T111/D059: Crusher and Bronze Steam Engine each expose four horizontal facings plus three server-derived visual states through 12 normal blockstates; six layered models use 42 exact non-logo CC0 GT6 resources. Optimized FPS screenshots and RCON prove real idle/processing/output-blocked and stopped/ready/KU-offered states |
 | Necessary dynamic machine visuals | `TESTED` | M6 | T112/D060: only the Steam Engine's exact 32-band stored-KU color scale uses a custom front-core renderer and change-only standard BlockEntity tag. Five identical stopped/south blockstates at 0/6,000/12,000/18,000/23,999 KU render blue through red in the Optimized FPS client; Crusher animation stays resource driven, and no piston motion is invented because the pinned active legacy renderer does not consume its phase |
 | Legacy content inventory tooling | `TESTED` | M6 | T120/D062: deterministic Java 21 scanner records 5,886 unreviewed material/form/recipe/machine/fluid/cover/worldgen candidates with source-line and SHA-256 provenance; exact regeneration is part of `check` |
-| Bulk material/content migration | `TESTED` | M6 | T121-T122/T124/T127/D063-D065: first approved batch generates and registers 20 cited metals, 100 valid item forms/models/tags and 100 complete English/Chinese keys; this is a first slice, not broad parity |
-| Bulk recipe generation | `TESTED` | M6 | T123/D063: reviewed generator owns the four established Crusher definitions without behavior drift; no unreviewed or inferred batch recipes are added |
+| Bulk material/content migration | `PLATFORM_PORT` | M6 | T121-T122/T124/T127A/D063-D065: pipeline and first approved batch are tested (20 metals, 100 forms), but the complete material/content catalog is still in progress |
+| Bulk recipe generation | `CORE_MODEL` | M6 | T123/T127F/D063: reviewed generator owns the four established Crusher definitions without behavior drift; the complete processing/progression graph is not migrated |
 | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
+| Phase 12 semantic inventory closure | `NOT_STARTED` | M6 | T128: all 5,886 discovery candidates must reach a tested/cited terminal classification with zero unreviewed or pending entries |
+| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus server, persistence, multiplayer and graphical validation must pass before compatibility work |
 | EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |

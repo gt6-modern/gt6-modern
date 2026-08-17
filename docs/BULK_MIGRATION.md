@@ -68,7 +68,7 @@ machine recipes or broader processing semantics. The four generated Crusher
 recipes are the previously reviewed starter definitions, moved behind the same
 source/provenance gate without changing their behavior.
 
-## T127+ batch procedure
+## T127A–T127H batch procedure
 
 For every later batch:
 
@@ -80,5 +80,27 @@ For every later batch:
 6. update decisions, mapping, parity and provenance before committing.
 
 Raw T120 candidates never become runtime registrations. Other covers,
-transport families and RU/HU/EU are introduced only when a real machine batch
-requires them.
+transport families and RU/HU/EU are introduced when a real machine batch first
+requires them, but every base-GT6 dependency must be present before the T129
+Phase 12 exit gate.
+
+The 20-material batch 001 is a proven pipeline trial. It does not complete
+Phase 12 or authorize Phase 13.
+
+## T128 semantic closure ledger
+
+The discovery inventory is alias-heavy syntax, not 5,886 independent runtime
+objects. A second deterministic ledger must nevertheless resolve every source
+entry to `MIGRATED`, `CANONICAL_ALIAS`, `MODERN_REPLACEMENT`,
+`PHASE_13_COMPAT` or `INTENTIONAL_DROP`. The latter four states require a
+canonical target or cited decision as applicable. No `UNREVIEWED` or
+`DROP_PENDING` entry is allowed at the final gate.
+
+## T129 completion rule
+
+Phase 12 completes only after all GT6-owned materials, valid forms, items,
+blocks, fluids, machines, multiblocks, recipes, base progression, energy and
+transport families, covers and world content have implementation evidence and
+tests. The exact coverage digest, clean build, dedicated server, persistence,
+multiplayer and graphical-client results are recorded together. Optional
+foreign-mod adapters remain Phase 13, but may not hide missing base content.
