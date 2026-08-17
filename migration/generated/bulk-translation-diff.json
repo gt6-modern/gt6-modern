@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "missingEnUs": [],
+  "missingZhCn": [],
+  "staleEnUs": [],
+  "staleZhCn": [],
+  "preservedExistingZhCount": 100,
+  "collisionCount": 0
+}

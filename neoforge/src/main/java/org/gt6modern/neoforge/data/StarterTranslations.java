@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+import org.gt6modern.neoforge.data.generated.GeneratedBulkMaterialPresentation;
 
 /** Deterministic starter translation catalogs derived from domain registrations. */
 public final class StarterTranslations {
@@ -356,6 +357,11 @@ public final class StarterTranslations {
     }
 
     private static String displayName(MaterialFormRegistration registration, String locale) {
+        String key = translationKey(registration);
+        var generated = GeneratedBulkMaterialPresentation.translation(locale, key);
+        if (generated.isPresent()) {
+            return generated.get();
+        }
         String material = registration.variant().material().id().value().path();
         String form = registration.variant().form().id().value().path();
         return switch (locale) {

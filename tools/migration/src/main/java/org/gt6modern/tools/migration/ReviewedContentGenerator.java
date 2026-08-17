@@ -1,0 +1,1015 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.tools.migration;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** Generates modern content only from an explicitly reviewed Phase 12 batch. */
+public final class ReviewedContentGenerator {
+    public static final int SCHEMA_VERSION = 1;
+    private static final String APPROVED = "APPROVED_FOR_GENERATION";
+    private static final Set<String> STARTER_MATERIALS = Set.of(
+        "bronze", "copper", "gold", "iron", "tin"
+    );
+    private static final Set<String> ALLOWED_FORMS = Set.of(
+        "dust", "small_dust", "tiny_dust", "ingot", "nugget"
+    );
+    private static final Set<String> ALLOWED_TAGS = Set.of(
+        "METAL", "DUST_FORMS", "INGOT_FORMS", "MOLTEN", "MORTAR_GRINDABLE",
+        "FURNACE_SMELTABLE", "NEVER_FURNACE", "SOFT", "MAGNETIC_PASSIVE",
+        "SOLDERING_MATERIAL"
+    );
+    private static final Set<String> ALLOWED_TEXTURE_SETS = Set.of(
+        "METALLIC", "COPPER", "SHINY"
+    );
+    private static final Pattern ID = Pattern.compile("[a-z0-9_]+(?:/[a-z0-9_]+)*");
+    private static final Pattern SYMBOL = Pattern.compile("[A-Z][a-z]?");
+    private static final Pattern PLACEHOLDER = Pattern.compile("%\\d+\\$[a-zA-Z]");
+    private static final Gson GSON = new GsonBuilder()
+        .setPrettyPrinting()
+        .disableHtmlEscaping()
+        .create();
+
+    private ReviewedContentGenerator() {
+    }
+
+    public static void main(String[] args) throws Exception {
+        Cli cli = Cli.parse(args);
+        GeneratedFiles generated = generate(cli.repoRoot(), cli.batch());
+        if (cli.operation().equals("generate")) {
+            generated.writeTo(cli.repoRoot());
+            System.out.printf(
+                Locale.ROOT,
+                "Generated reviewed Phase 12 content (%s).%n",
+                generated.digest()
+            );
+        } else {
+            generated.verifyAgainst(cli.repoRoot());
+            System.out.printf(
+                Locale.ROOT,
+                "Verified reviewed Phase 12 content (%s).%n",
+                generated.digest()
+            );
+        }
+    }
+
+    public static GeneratedFiles generate(Path repoRoot, Path batchPath) throws IOException {
+        Path root = repoRoot.toAbsolutePath().normalize();
+        Path reviewed = batchPath.toAbsolutePath().normalize();
+        if (!reviewed.startsWith(root)
+                || (!Files.isRegularFile(reviewed) && !Files.isDirectory(reviewed))) {
+            throw new IllegalArgumentException(
+                "Reviewed batch input must be a file or directory inside the repository"
+            );
+        }
+        List<Batch> batches = Batch.loadAll(reviewed);
+        Batch batch = Batch.combine(batches);
+        JsonObject inventory = loadObject(root.resolve("migration/generated/legacy-inventory.json"));
+        Set<String> inventoryKeys = inventoryKeys(inventory);
+        validate(batches, batch, inventory, inventoryKeys);
+
+        Map<String, String> existingEn = loadStringCatalog(
+            root.resolve("neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json")
+        );
+        Map<String, String> existingZh = loadStringCatalog(
+            root.resolve("neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json")
+        );
+        Map<String, String> additionalLocale = loadStringCatalog(
+            root.resolve("neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json")
+        );
+        JsonObject baseLegacyMappings = loadObject(
+            root.resolve("localization/mappings/legacy_gt6_keys.json")
+        );
+
+        ContentCatalog content = contentCatalog(batch, existingEn, existingZh);
+        Map<String, String> files = new LinkedHashMap<>();
+        files.put(
+            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java",
+            generateMaterialsJava(batch)
+        );
+        files.put(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/GeneratedReviewedProcessingRecipes.java",
+            generateRecipesJava(batch)
+        );
+        files.put(
+            "neoforge/src/main/java/org/gt6modern/neoforge/data/generated/GeneratedBulkMaterialPresentation.java",
+            generatePresentationJava(batch, content)
+        );
+        files.put(
+            "migration/generated/bulk-material-forms.json",
+            json(formsReport(batch))
+        );
+        files.put(
+            "migration/generated/bulk-content-catalog.json",
+            json(content.catalog())
+        );
+        files.put(
+            "migration/generated/bulk-translation-diff.json",
+            json(translationDiff(batch, content, existingEn, existingZh))
+        );
+        JsonObject communityMapping = communityMapping(batch, content);
+        files.put(
+            "localization/mappings/generated_bulk_gt6_keys.json",
+            json(communityMapping)
+        );
+        files.put(
+            "migration/generated/community-translation-reconciliation.json",
+            json(communityReconciliation(batch, content, baseLegacyMappings, existingEn, existingZh))
+        );
+        files.put(
+            "migration/generated/localization-qa.json",
+            json(localizationQa(batch, content, existingEn, existingZh, additionalLocale))
+        );
+
+        String payloadDigest = digest(files);
+        JsonObject manifest = new JsonObject();
+        manifest.addProperty("schemaVersion", SCHEMA_VERSION);
+        manifest.addProperty("batchId", batch.batchId());
+        manifest.addProperty("batchCount", batch.sourceBatchIds().size());
+        manifest.add("batchIds", stringArray(batch.sourceBatchIds()));
+        manifest.addProperty("legacyCommit", batch.legacyCommit());
+        manifest.addProperty("materialCount", batch.materials().size());
+        manifest.addProperty("formVariantCount", batch.materials().size() * batch.forms().size());
+        manifest.addProperty("recipeCount", batch.recipes().size());
+        manifest.addProperty("translationKeyCount", content.entries().size());
+        manifest.addProperty("payloadDigest", payloadDigest);
+        manifest.addProperty("reviewBoundary", "Only APPROVED_FOR_GENERATION mappings are emitted");
+        files.put("migration/generated/reviewed-content-manifest.json", json(manifest));
+        return new GeneratedFiles(files);
+    }
+
+    private static void validate(
+        List<Batch> batches,
+        Batch batch,
+        JsonObject inventory,
+        Set<String> inventoryKeys
+    ) {
+        Set<String> batchIds = new HashSet<>();
+        for (Batch reviewed : batches) {
+            if (!reviewed.reviewStatus().equals(APPROVED)) {
+                throw new IllegalArgumentException(
+                    "Batch is not approved for generation: " + reviewed.batchId()
+                );
+            }
+            if (!reviewed.legacyCommit().equals(inventory.get("legacyCommit").getAsString())) {
+                throw new IllegalArgumentException(
+                    "Batch and T120 inventory commits differ: " + reviewed.batchId()
+                );
+            }
+            if (!batchIds.add(reviewed.batchId())) {
+                throw new IllegalArgumentException("Duplicate reviewed batch ID: " + reviewed.batchId());
+            }
+            if (reviewed.materials().size() < 20 || reviewed.materials().size() > 50) {
+                throw new IllegalArgumentException(
+                    "A material review batch must contain 20-50 entries: " + reviewed.batchId()
+                );
+            }
+            if (!new LinkedHashSet<>(reviewed.forms()).equals(ALLOWED_FORMS)
+                    || reviewed.forms().size() != ALLOWED_FORMS.size()) {
+                throw new IllegalArgumentException(
+                    "Batch must review exactly the current five item forms: " + reviewed.batchId()
+                );
+            }
+        }
+
+        Set<String> ids = new HashSet<>(STARTER_MATERIALS);
+        Set<String> symbols = new HashSet<>();
+        Set<String> materialSourceKeys = new HashSet<>();
+        for (MaterialDef material : batch.materials()) {
+            requireInventoryKey(material.sourceEntryKey(), "materials/", inventoryKeys);
+            if (!materialSourceKeys.add(material.sourceEntryKey())) {
+                throw new IllegalArgumentException(
+                    "Duplicate reviewed material source key: " + material.sourceEntryKey()
+                );
+            }
+            if (!ID.matcher(material.modernId()).matches() || material.modernId().contains("/")) {
+                throw new IllegalArgumentException("Invalid material ID: " + material.modernId());
+            }
+            if (!ids.add(material.modernId())) {
+                throw new IllegalArgumentException("Duplicate/colliding material ID: " + material.modernId());
+            }
+            if (!SYMBOL.matcher(material.symbol()).matches() || !symbols.add(material.symbol())) {
+                throw new IllegalArgumentException("Invalid/duplicate element symbol: " + material.symbol());
+            }
+            if (material.protons() <= 0 || material.neutrons() < 0
+                    || material.meltingPointKelvin() <= 0
+                    || material.boilingPointKelvin() <= material.meltingPointKelvin()) {
+                throw new IllegalArgumentException("Invalid element values: " + material.modernId());
+            }
+            if (material.rgba().size() != 4
+                    || material.rgba().stream().anyMatch(channel -> channel < 0 || channel > 255)) {
+                throw new IllegalArgumentException("Invalid RGBA: " + material.modernId());
+            }
+            if (!ALLOWED_TAGS.containsAll(material.tags())
+                    || !material.tags().containsAll(Set.of("METAL", "DUST_FORMS", "INGOT_FORMS"))) {
+                throw new IllegalArgumentException("Invalid/incomplete material tags: " + material.modernId());
+            }
+            if (!ALLOWED_TEXTURE_SETS.contains(material.textureSet())) {
+                throw new IllegalArgumentException("Invalid texture set: " + material.textureSet());
+            }
+            if (material.enUs().isBlank() || material.zhCn().isBlank()
+                    || material.legacyTranslationStem().isBlank()) {
+                throw new IllegalArgumentException("Missing reviewed names: " + material.modernId());
+            }
+        }
+
+        Set<String> recipeIds = new HashSet<>();
+        for (RecipeDef recipe : batch.recipes()) {
+            requireInventoryKey(recipe.sourceEntryKey(), "recipes/", inventoryKeys);
+            if (!ID.matcher(recipe.modernId()).matches() || !recipeIds.add(recipe.modernId())) {
+                throw new IllegalArgumentException("Invalid/duplicate recipe ID: " + recipe.modernId());
+            }
+            if (!recipe.recipeMap().equals("crusher") || recipe.outputs().isEmpty()
+                    || recipe.durationTicks() <= 0 || recipe.kineticUnitsPerTick() <= 0) {
+                throw new IllegalArgumentException("Unsupported reviewed recipe: " + recipe.modernId());
+            }
+            validateStack(recipe.input(), ids);
+            recipe.outputs().forEach(stack -> validateStack(stack, ids));
+        }
+    }
+
+    private static void validateStack(StackDef stack, Set<String> materials) {
+        if (!materials.contains(stack.material()) || stack.count() <= 0
+                || !Set.of("ore", "crushed", "dust", "small_dust", "tiny_dust", "ingot", "nugget")
+                    .contains(stack.form())) {
+            throw new IllegalArgumentException("Invalid recipe stack: " + stack);
+        }
+    }
+
+    private static void requireInventoryKey(String key, String prefix, Set<String> inventoryKeys) {
+        if (!key.startsWith(prefix) || !inventoryKeys.contains(key)) {
+            throw new IllegalArgumentException("Reviewed source key is absent from T120: " + key);
+        }
+    }
+
+    private static Set<String> inventoryKeys(JsonObject inventory) {
+        Set<String> keys = new HashSet<>();
+        inventory.getAsJsonObject("categories").entrySet().forEach(category ->
+            category.getValue().getAsJsonArray().forEach(entry ->
+                keys.add(entry.getAsJsonObject().get("entryKey").getAsString())
+            )
+        );
+        return keys;
+    }
+
+    private static String generateMaterialsJava(Batch batch) {
+        StringBuilder source = new StringBuilder("""
+            // SPDX-License-Identifier: LGPL-3.0-or-later
+            // Generated by ReviewedContentGenerator from approved migration/reviewed batches.
+            package org.gt6modern.core.material.generated;
+
+            import java.util.List;
+            import java.util.Set;
+            import org.gt6modern.core.material.ElementStats;
+            import org.gt6modern.core.material.Material;
+            import org.gt6modern.core.material.MaterialId;
+            import org.gt6modern.core.material.MaterialTags;
+            import org.gt6modern.core.material.RgbaColor;
+            import org.gt6modern.core.material.ThermalProperties;
+
+            public final class GeneratedBulkMaterials {
+                private GeneratedBulkMaterials() {
+                }
+
+                public static List<Material> values() {
+                    return List.of(
+            """);
+        for (int index = 0; index < batch.materials().size(); index++) {
+            MaterialDef material = batch.materials().get(index);
+            source.append("            Material.element(\n")
+                .append("                MaterialId.gt6Modern(\"").append(material.modernId()).append("\"),\n")
+                .append("                new ElementStats(\"").append(material.symbol()).append("\", ")
+                .append(material.protons()).append(", ").append(material.neutrons()).append("),\n")
+                .append("                new ThermalProperties(").append(material.meltingPointKelvin())
+                .append(", ").append(material.boilingPointKelvin()).append("),\n")
+                .append("                new RgbaColor(").append(joinIntegers(material.rgba())).append("),\n")
+                .append("                Set.of(")
+                .append(material.tags().stream().map(tag -> "MaterialTags." + tag)
+                    .sorted().reduce((left, right) -> left + ", " + right).orElseThrow())
+                .append(")\n            )")
+                .append(index + 1 == batch.materials().size() ? "\n" : ",\n");
+        }
+        source.append("""
+                    );
+                }
+            }
+            """);
+        return source.toString();
+    }
+
+    private static String generateRecipesJava(Batch batch) {
+        StringBuilder source = new StringBuilder("""
+            // SPDX-License-Identifier: LGPL-3.0-or-later
+            // Generated by ReviewedContentGenerator from approved migration/reviewed batches.
+            package org.gt6modern.core.recipe.generated;
+
+            import java.util.List;
+            import org.gt6modern.core.form.MaterialFormId;
+            import org.gt6modern.core.form.MaterialFormRegistry;
+            import org.gt6modern.core.form.MaterialFormStack;
+            import org.gt6modern.core.form.MaterialFormVariant;
+            import org.gt6modern.core.form.StarterMaterialForms;
+            import org.gt6modern.core.material.MaterialId;
+            import org.gt6modern.core.material.MaterialRegistry;
+            import org.gt6modern.core.material.StarterMaterials;
+            import org.gt6modern.core.recipe.KineticPowerRequirement;
+            import org.gt6modern.core.recipe.ProcessingRecipe;
+            import org.gt6modern.core.recipe.RecipeId;
+            import org.gt6modern.core.recipe.StarterRecipeMaps;
+
+            public final class GeneratedReviewedProcessingRecipes {
+                private GeneratedReviewedProcessingRecipes() {
+                }
+
+                public static List<ProcessingRecipe> all() {
+                    MaterialRegistry materials = StarterMaterials.createRegistry();
+                    MaterialFormRegistry forms = StarterMaterialForms.createRegistry();
+                    return List.of(
+            """);
+        for (int index = 0; index < batch.recipes().size(); index++) {
+            RecipeDef recipe = batch.recipes().get(index);
+            source.append("            new ProcessingRecipe(\n")
+                .append("                RecipeId.gt6Modern(\"").append(recipe.modernId()).append("\"),\n")
+                .append("                StarterRecipeMaps.CRUSHER,\n")
+                .append("                ").append(stackJava(recipe.input())).append(",\n")
+                .append("                List.of(")
+                .append(recipe.outputs().stream().map(ReviewedContentGenerator::stackJava)
+                    .reduce((left, right) -> left + ", " + right).orElseThrow())
+                .append("),\n")
+                .append("                ").append(recipe.durationTicks()).append(",\n")
+                .append("                new KineticPowerRequirement(")
+                .append(recipe.kineticUnitsPerTick()).append(")\n            )")
+                .append(index + 1 == batch.recipes().size() ? "\n" : ",\n");
+        }
+        source.append("""
+                    );
+                }
+
+                private static MaterialFormStack stack(
+                    MaterialRegistry materials,
+                    MaterialFormRegistry forms,
+                    String material,
+                    String form,
+                    long count
+                ) {
+                    return new MaterialFormStack(
+                        new MaterialFormVariant(
+                            materials.require(MaterialId.gt6Modern(material)),
+                            forms.require(MaterialFormId.gt6Modern(form))
+                        ),
+                        count
+                    );
+                }
+            }
+            """);
+        return source.toString();
+    }
+
+    private static String stackJava(StackDef stack) {
+        return "stack(materials, forms, \"" + stack.material() + "\", \""
+            + stack.form() + "\", " + stack.count() + ")";
+    }
+
+    private static String generatePresentationJava(Batch batch, ContentCatalog content) {
+        StringBuilder source = new StringBuilder("""
+            // SPDX-License-Identifier: LGPL-3.0-or-later
+            // Generated by ReviewedContentGenerator from approved migration/reviewed batches.
+            package org.gt6modern.neoforge.data.generated;
+
+            import java.util.Map;
+            import java.util.Optional;
+            import org.gt6modern.neoforge.data.StaticMaterialTextureSet;
+
+            public final class GeneratedBulkMaterialPresentation {
+                private static final Map<String, StaticMaterialTextureSet> TEXTURE_SETS = Map.ofEntries(
+            """);
+        for (int index = 0; index < batch.materials().size(); index++) {
+            MaterialDef material = batch.materials().get(index);
+            source.append("        Map.entry(\"").append(material.modernId()).append("\", StaticMaterialTextureSet.")
+                .append(material.textureSet()).append(")")
+                .append(index + 1 == batch.materials().size() ? "\n" : ",\n");
+        }
+        source.append("""
+                );
+                private static final Map<String, String> EN_US = Map.ofEntries(
+            """);
+        appendTranslationEntries(source, content.entries(), true);
+        source.append("""
+                );
+                private static final Map<String, String> ZH_CN = Map.ofEntries(
+            """);
+        appendTranslationEntries(source, content.entries(), false);
+        source.append("""
+                );
+
+                private GeneratedBulkMaterialPresentation() {
+                }
+
+                public static Map<String, StaticMaterialTextureSet> textureSets() {
+                    return TEXTURE_SETS;
+                }
+
+                public static Optional<String> translation(String locale, String key) {
+                    return Optional.ofNullable(switch (locale) {
+                        case "en_us" -> EN_US.get(key);
+                        case "zh_cn" -> ZH_CN.get(key);
+                        default -> null;
+                    });
+                }
+            }
+            """);
+        return source.toString();
+    }
+
+    private static void appendTranslationEntries(
+        StringBuilder source,
+        List<ContentEntry> entries,
+        boolean english
+    ) {
+        for (int index = 0; index < entries.size(); index++) {
+            ContentEntry entry = entries.get(index);
+            source.append("        Map.entry(\"").append(entry.key()).append("\", \"")
+                .append(javaString(english ? entry.enUs() : entry.zhCn())).append("\")")
+                .append(index + 1 == entries.size() ? "\n" : ",\n");
+        }
+    }
+
+    private static JsonObject formsReport(Batch batch) {
+        JsonObject report = new JsonObject();
+        report.addProperty("schemaVersion", SCHEMA_VERSION);
+        report.addProperty("batchId", batch.batchId());
+        report.addProperty("materialCount", batch.materials().size());
+        JsonArray variants = new JsonArray();
+        for (MaterialDef material : batch.materials()) {
+            for (String form : batch.forms().stream().sorted().toList()) {
+                JsonObject variant = new JsonObject();
+                variant.addProperty("material", "gt6modern:" + material.modernId());
+                variant.addProperty("form", "gt6modern:" + form);
+                variant.addProperty("itemId", "gt6modern:" + material.modernId() + "_" + form);
+                variant.addProperty("capability", form.contains("dust") ? "DUST_FORMS" : "INGOT_FORMS");
+                variants.add(variant);
+            }
+        }
+        report.addProperty("variantCount", variants.size());
+        report.add("variants", variants);
+        return report;
+    }
+
+    private static ContentCatalog contentCatalog(
+        Batch batch,
+        Map<String, String> existingEn,
+        Map<String, String> existingZh
+    ) {
+        List<ContentEntry> entries = new ArrayList<>();
+        Set<String> keys = new HashSet<>();
+        for (MaterialDef material : batch.materials()) {
+            for (String form : batch.forms()) {
+                String key = "item.gt6modern." + material.modernId() + "_" + form;
+                if (!keys.add(key)) {
+                    throw new IllegalArgumentException("Translation key collision: " + key);
+                }
+                String reviewedEn = englishFormName(material.enUs(), form);
+                String reviewedZh = chineseFormName(material.zhCn(), form);
+                String en = existingEn.getOrDefault(key, reviewedEn);
+                String zh = existingZh.getOrDefault(key, reviewedZh);
+                entries.add(new ContentEntry(
+                    key,
+                    en,
+                    zh,
+                    legacyTranslationKey(material.legacyTranslationStem(), form),
+                    existingEn.containsKey(key) ? "existing" : "reviewed_batch",
+                    existingZh.containsKey(key) ? "existing" : "reviewed_batch"
+                ));
+            }
+        }
+        entries.sort(Comparator.comparing(ContentEntry::key));
+        JsonObject catalog = new JsonObject();
+        catalog.addProperty("schemaVersion", SCHEMA_VERSION);
+        catalog.addProperty("batchId", batch.batchId());
+        catalog.addProperty("keyCount", entries.size());
+        JsonArray rows = new JsonArray();
+        entries.forEach(entry -> rows.add(GSON.toJsonTree(entry)));
+        catalog.add("entries", rows);
+        return new ContentCatalog(entries, catalog);
+    }
+
+    private static JsonObject translationDiff(
+        Batch batch,
+        ContentCatalog content,
+        Map<String, String> existingEn,
+        Map<String, String> existingZh
+    ) {
+        Set<String> expected = content.entries().stream().map(ContentEntry::key)
+            .collect(java.util.stream.Collectors.toCollection(TreeSet::new));
+        JsonObject report = new JsonObject();
+        report.addProperty("schemaVersion", SCHEMA_VERSION);
+        report.addProperty("batchId", batch.batchId());
+        report.add("missingEnUs", stringArray(expected.stream().filter(key -> !existingEn.containsKey(key)).toList()));
+        report.add("missingZhCn", stringArray(expected.stream().filter(key -> !existingZh.containsKey(key)).toList()));
+        report.add("staleEnUs", stringArray(staleBatchKeys(batch, existingEn.keySet(), expected)));
+        report.add("staleZhCn", stringArray(staleBatchKeys(batch, existingZh.keySet(), expected)));
+        report.addProperty(
+            "preservedExistingZhCount",
+            content.entries().stream().filter(entry -> entry.zhSource().equals("existing")).count()
+        );
+        report.addProperty("collisionCount", 0);
+        return report;
+    }
+
+    private static List<String> staleBatchKeys(Batch batch, Set<String> actual, Set<String> expected) {
+        Set<String> stale = new TreeSet<>();
+        for (MaterialDef material : batch.materials()) {
+            String prefix = "item.gt6modern." + material.modernId() + "_";
+            actual.stream().filter(key -> key.startsWith(prefix) && !expected.contains(key))
+                .forEach(stale::add);
+        }
+        return List.copyOf(stale);
+    }
+
+    private static JsonObject communityMapping(Batch batch, ContentCatalog content) {
+        JsonObject root = new JsonObject();
+        root.addProperty("schemaVersion", SCHEMA_VERSION);
+        root.addProperty("batchId", batch.batchId());
+        root.addProperty("reviewStatus", batch.reviewStatus());
+        root.addProperty("source", "TeamNED mapping extension; source values remain external");
+        JsonObject mappings = new JsonObject();
+        content.entries().forEach(entry -> {
+            JsonArray targets = new JsonArray();
+            targets.add(entry.key());
+            mappings.add(entry.legacyKey(), targets);
+        });
+        root.add("mappings", mappings);
+        return root;
+    }
+
+    private static JsonObject communityReconciliation(
+        Batch batch,
+        ContentCatalog content,
+        JsonObject baseMappings,
+        Map<String, String> existingEn,
+        Map<String, String> existingZh
+    ) {
+        JsonObject report = new JsonObject();
+        report.addProperty("schemaVersion", SCHEMA_VERSION);
+        report.addProperty("batchId", batch.batchId());
+        report.addProperty("communitySourceAvailable", false);
+        report.addProperty(
+            "communitySourceBoundary",
+            "Pinned CC-BY-NC-SA source is not bundled; reviewed key remaps are generated without values"
+        );
+        report.add("exactMatches", new JsonArray());
+        JsonArray remaps = new JsonArray();
+        content.entries().forEach(entry -> {
+            JsonObject remap = new JsonObject();
+            remap.addProperty("legacyKey", entry.legacyKey());
+            remap.addProperty("modernKey", entry.key());
+            remap.addProperty("reviewStatus", batch.reviewStatus());
+            remaps.add(remap);
+        });
+        report.add("reviewedRemaps", remaps);
+        report.add("manualReviewQueue", new JsonArray());
+        report.add("missingTranslations", stringArray(content.entries().stream()
+            .filter(entry -> entry.enUs().isBlank() || entry.zhCn().isBlank())
+            .map(ContentEntry::key).toList()));
+
+        Set<String> canonical = new HashSet<>(existingEn.keySet());
+        canonical.addAll(content.entries().stream().map(ContentEntry::key).toList());
+        Set<String> staleTargets = new TreeSet<>();
+        JsonObject mappings = baseMappings.getAsJsonObject("mappings");
+        mappings.entrySet().forEach(mapping -> mapping.getValue().getAsJsonArray().forEach(target -> {
+            if (!canonical.contains(target.getAsString())) {
+                staleTargets.add(mapping.getKey() + " -> " + target.getAsString());
+            }
+        }));
+        report.add("staleLegacyEntries", stringArray(staleTargets));
+
+        JsonObject terminology = new JsonObject();
+        terminology.addProperty("materialCount", batch.materials().size());
+        terminology.addProperty("checkedKeyCount", content.entries().size());
+        terminology.addProperty("issueCount", content.entries().stream().filter(entry ->
+            entry.enUs().isBlank() || entry.zhCn().isBlank()).count());
+        terminology.add("issues", new JsonArray());
+        report.add("terminologyConsistency", terminology);
+        report.addProperty("canonicalZhValuesAvailable", existingZh.size());
+        return report;
+    }
+
+    private static JsonObject localizationQa(
+        Batch batch,
+        ContentCatalog content,
+        Map<String, String> en,
+        Map<String, String> zh,
+        Map<String, String> additional
+    ) {
+        JsonObject report = new JsonObject();
+        report.addProperty("schemaVersion", SCHEMA_VERSION);
+        report.addProperty("batchId", batch.batchId());
+        Set<String> enKeys = new TreeSet<>(en.keySet());
+        Set<String> zhKeys = new TreeSet<>(zh.keySet());
+        Set<String> missingZh = new TreeSet<>(enKeys);
+        missingZh.removeAll(zhKeys);
+        Set<String> staleZh = new TreeSet<>(zhKeys);
+        staleZh.removeAll(enKeys);
+        report.add("missingZhCn", stringArray(missingZh));
+        report.add("staleZhCn", stringArray(staleZh));
+
+        JsonArray placeholderIssues = new JsonArray();
+        Set<String> shared = new TreeSet<>(enKeys);
+        shared.retainAll(zhKeys);
+        for (String key : shared) {
+            if (!placeholders(en.get(key)).equals(placeholders(zh.get(key)))) {
+                placeholderIssues.add(key);
+            }
+        }
+        report.add("placeholderIssues", placeholderIssues);
+        Set<String> expectedBulk = content.entries().stream().map(ContentEntry::key)
+            .collect(java.util.stream.Collectors.toCollection(TreeSet::new));
+        report.add("missingBulkEnUs", stringArray(expectedBulk.stream().filter(key -> !en.containsKey(key)).toList()));
+        report.add("missingBulkZhCn", stringArray(expectedBulk.stream().filter(key -> !zh.containsKey(key)).toList()));
+
+        JsonObject locales = new JsonObject();
+        locales.add("en_us", localeStats(en, en.size(), true));
+        locales.add("zh_cn", localeStats(zh, en.size(), zhKeys.equals(enKeys)));
+        locales.add("en_ud", localeStats(additional, en.size(), false));
+        report.add("locales", locales);
+        report.addProperty(
+            "additionalLocaleBoundary",
+            "en_ud is a structurally distinct resource-only test locale and is intentionally partial"
+        );
+        return report;
+    }
+
+    private static JsonObject localeStats(Map<String, String> catalog, int canonicalCount, boolean complete) {
+        JsonObject stats = new JsonObject();
+        stats.addProperty("keyCount", catalog.size());
+        stats.addProperty("canonicalKeyCount", canonicalCount);
+        stats.addProperty("complete", complete);
+        stats.addProperty("utf8", true);
+        return stats;
+    }
+
+    private static List<String> placeholders(String value) {
+        List<String> placeholders = new ArrayList<>();
+        Matcher matcher = PLACEHOLDER.matcher(value);
+        while (matcher.find()) {
+            placeholders.add(matcher.group());
+        }
+        return placeholders;
+    }
+
+    private static String englishFormName(String material, String form) {
+        return switch (form) {
+            case "dust" -> material + " Dust";
+            case "small_dust" -> "Small Pile of " + material + " Dust";
+            case "tiny_dust" -> "Tiny Pile of " + material + " Dust";
+            case "ingot" -> material + " Ingot";
+            case "nugget" -> material + " Nugget";
+            default -> throw new IllegalArgumentException("Unsupported reviewed form: " + form);
+        };
+    }
+
+    private static String chineseFormName(String material, String form) {
+        return switch (form) {
+            case "dust" -> material + "粉";
+            case "small_dust" -> "小堆" + material + "粉";
+            case "tiny_dust" -> "微小堆" + material + "粉";
+            case "ingot" -> material + "锭";
+            case "nugget" -> material + "粒";
+            default -> throw new IllegalArgumentException("Unsupported reviewed form: " + form);
+        };
+    }
+
+    private static String legacyTranslationKey(String stem, String form) {
+        String prefix = switch (form) {
+            case "dust" -> "dust";
+            case "small_dust" -> "dustSmall";
+            case "tiny_dust" -> "dustTiny";
+            case "ingot" -> "ingot";
+            case "nugget" -> "nugget";
+            default -> throw new IllegalArgumentException("Unsupported reviewed form: " + form);
+        };
+        return "oredict." + prefix + stem;
+    }
+
+    public record GeneratedFiles(Map<String, String> files) {
+        public GeneratedFiles {
+            files = Map.copyOf(files);
+        }
+
+        public void writeTo(Path root) throws IOException {
+            for (Map.Entry<String, String> file : files.entrySet()) {
+                Path target = root.resolve(file.getKey());
+                Files.createDirectories(target.getParent());
+                Files.writeString(target, file.getValue(), StandardCharsets.UTF_8);
+            }
+        }
+
+        public void verifyAgainst(Path root) throws IOException {
+            for (Map.Entry<String, String> file : files.entrySet()) {
+                Path target = root.resolve(file.getKey());
+                if (!Files.isRegularFile(target)
+                        || !Files.readString(target, StandardCharsets.UTF_8).equals(file.getValue())) {
+                    throw new IllegalStateException(
+                        "Stale reviewed generated file: " + target
+                            + " (run :migration-tools:generateReviewedContent)"
+                    );
+                }
+            }
+        }
+
+        public String digest() {
+            return ReviewedContentGenerator.digest(files);
+        }
+    }
+
+    private record MaterialDef(
+        String sourceEntryKey,
+        String modernId,
+        String legacyName,
+        String legacyTranslationStem,
+        String enUs,
+        String zhCn,
+        String symbol,
+        int protons,
+        int neutrons,
+        long meltingPointKelvin,
+        long boilingPointKelvin,
+        List<Integer> rgba,
+        Set<String> tags,
+        String textureSet
+    ) {
+    }
+
+    private record StackDef(String material, String form, long count) {
+    }
+
+    private record RecipeDef(
+        String sourceEntryKey,
+        String modernId,
+        String recipeMap,
+        StackDef input,
+        List<StackDef> outputs,
+        long durationTicks,
+        long kineticUnitsPerTick
+    ) {
+    }
+
+    private record ContentEntry(
+        String key,
+        String enUs,
+        String zhCn,
+        String legacyKey,
+        String enSource,
+        String zhSource
+    ) {
+    }
+
+    private record ContentCatalog(List<ContentEntry> entries, JsonObject catalog) {
+    }
+
+    private record Batch(
+        String batchId,
+        String legacyCommit,
+        String reviewStatus,
+        List<String> forms,
+        List<MaterialDef> materials,
+        List<RecipeDef> recipes,
+        List<String> sourceBatchIds
+    ) {
+        private static List<Batch> loadAll(Path input) throws IOException {
+            if (Files.isRegularFile(input)) {
+                return List.of(load(input));
+            }
+            List<Path> files;
+            try (var paths = Files.list(input)) {
+                files = paths.filter(Files::isRegularFile)
+                    .filter(path -> path.getFileName().toString().endsWith(".json"))
+                    .sorted(Comparator.comparing(path -> path.getFileName().toString()))
+                    .toList();
+            }
+            if (files.isEmpty()) {
+                throw new IllegalArgumentException("Reviewed batch directory contains no JSON files");
+            }
+            List<Batch> batches = new ArrayList<>();
+            for (Path file : files) {
+                batches.add(load(file));
+            }
+            return List.copyOf(batches);
+        }
+
+        private static Batch combine(List<Batch> batches) {
+            if (batches.isEmpty()) {
+                throw new IllegalArgumentException("At least one reviewed batch is required");
+            }
+            List<String> batchIds = batches.stream().map(Batch::batchId).sorted().toList();
+            List<MaterialDef> materials = batches.stream().flatMap(batch -> batch.materials().stream())
+                .sorted(Comparator.comparing(MaterialDef::modernId)).toList();
+            List<RecipeDef> recipes = batches.stream().flatMap(batch -> batch.recipes().stream())
+                .sorted(Comparator.comparing(RecipeDef::modernId)).toList();
+            Batch first = batches.getFirst();
+            return new Batch(
+                String.join("+", batchIds),
+                first.legacyCommit(),
+                APPROVED,
+                first.forms(),
+                materials,
+                recipes,
+                batchIds
+            );
+        }
+
+        private static Batch load(Path path) throws IOException {
+            JsonObject root = loadObject(path);
+            if (root.get("schemaVersion").getAsInt() != SCHEMA_VERSION) {
+                throw new IllegalArgumentException("Unsupported reviewed batch schema");
+            }
+            List<String> forms = strings(root.getAsJsonArray("forms"));
+            List<MaterialDef> materials = new ArrayList<>();
+            for (JsonElement element : root.getAsJsonArray("materials")) {
+                JsonObject material = element.getAsJsonObject();
+                materials.add(new MaterialDef(
+                    string(material, "sourceEntryKey"),
+                    string(material, "modernId"),
+                    string(material, "legacyName"),
+                    string(material, "legacyTranslationStem"),
+                    string(material, "enUs"),
+                    string(material, "zhCn"),
+                    string(material, "symbol"),
+                    integer(material, "protons"),
+                    integer(material, "neutrons"),
+                    number(material, "meltingPointKelvin"),
+                    number(material, "boilingPointKelvin"),
+                    integers(material.getAsJsonArray("rgba")),
+                    Set.copyOf(strings(material.getAsJsonArray("tags"))),
+                    string(material, "textureSet")
+                ));
+            }
+            materials.sort(Comparator.comparing(MaterialDef::modernId));
+            List<RecipeDef> recipes = new ArrayList<>();
+            for (JsonElement element : root.getAsJsonArray("recipes")) {
+                JsonObject recipe = element.getAsJsonObject();
+                List<StackDef> outputs = new ArrayList<>();
+                recipe.getAsJsonArray("outputs").forEach(output ->
+                    outputs.add(stack(output.getAsJsonObject()))
+                );
+                recipes.add(new RecipeDef(
+                    string(recipe, "sourceEntryKey"),
+                    string(recipe, "modernId"),
+                    string(recipe, "recipeMap"),
+                    stack(recipe.getAsJsonObject("input")),
+                    List.copyOf(outputs),
+                    number(recipe, "durationTicks"),
+                    number(recipe, "kineticUnitsPerTick")
+                ));
+            }
+            recipes.sort(Comparator.comparing(RecipeDef::modernId));
+            return new Batch(
+                string(root, "batchId"),
+                string(root, "legacyCommit"),
+                string(root, "reviewStatus"),
+                List.copyOf(forms),
+                List.copyOf(materials),
+                List.copyOf(recipes),
+                List.of(string(root, "batchId"))
+            );
+        }
+
+        private static StackDef stack(JsonObject object) {
+            return new StackDef(
+                string(object, "material"),
+                string(object, "form"),
+                number(object, "count")
+            );
+        }
+    }
+
+    private record Cli(String operation, Path repoRoot, Path batch) {
+        private static Cli parse(String[] args) {
+            if (args.length != 5 || (!args[0].equals("generate") && !args[0].equals("verify"))) {
+                throw new IllegalArgumentException(
+                    "Usage: generate|verify --repo-root PATH --batch PATH"
+                );
+            }
+            Map<String, String> values = new HashMap<>();
+            for (int index = 1; index < args.length; index += 2) {
+                values.put(args[index], args[index + 1]);
+            }
+            if (!values.keySet().equals(Set.of("--repo-root", "--batch"))) {
+                throw new IllegalArgumentException("Expected --repo-root and --batch");
+            }
+            return new Cli(args[0], Path.of(values.get("--repo-root")), Path.of(values.get("--batch")));
+        }
+    }
+
+    private static JsonObject loadObject(Path path) throws IOException {
+        if (!Files.isRegularFile(path)) {
+            throw new IllegalArgumentException("Missing required JSON: " + path);
+        }
+        JsonElement parsed = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8));
+        if (!parsed.isJsonObject()) {
+            throw new IllegalArgumentException("JSON root must be an object: " + path);
+        }
+        return parsed.getAsJsonObject();
+    }
+
+    private static Map<String, String> loadStringCatalog(Path path) throws IOException {
+        JsonObject object = loadObject(path);
+        Map<String, String> result = new TreeMap<>();
+        object.entrySet().forEach(entry -> {
+            if (!entry.getValue().isJsonPrimitive()
+                    || !entry.getValue().getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException("Catalog value must be a string: " + path + ":" + entry.getKey());
+            }
+            result.put(entry.getKey(), entry.getValue().getAsString());
+        });
+        return result;
+    }
+
+    private static String string(JsonObject object, String key) {
+        if (!object.has(key) || !object.get(key).isJsonPrimitive()) {
+            throw new IllegalArgumentException("Missing string field: " + key);
+        }
+        return object.get(key).getAsString();
+    }
+
+    private static int integer(JsonObject object, String key) {
+        return Math.toIntExact(number(object, key));
+    }
+
+    private static long number(JsonObject object, String key) {
+        if (!object.has(key) || !object.get(key).isJsonPrimitive()) {
+            throw new IllegalArgumentException("Missing numeric field: " + key);
+        }
+        return object.get(key).getAsLong();
+    }
+
+    private static List<String> strings(JsonArray array) {
+        List<String> values = new ArrayList<>();
+        array.forEach(value -> values.add(value.getAsString()));
+        return List.copyOf(values);
+    }
+
+    private static List<Integer> integers(JsonArray array) {
+        List<Integer> values = new ArrayList<>();
+        array.forEach(value -> values.add(value.getAsInt()));
+        return List.copyOf(values);
+    }
+
+    private static String joinIntegers(List<Integer> values) {
+        return values.stream().map(String::valueOf)
+            .reduce((left, right) -> left + ", " + right).orElseThrow();
+    }
+
+    private static JsonArray stringArray(java.util.Collection<String> values) {
+        JsonArray array = new JsonArray();
+        values.stream().sorted().forEach(array::add);
+        return array;
+    }
+
+    private static String json(JsonObject object) {
+        return GSON.toJson(object) + "\n";
+    }
+
+    private static String javaString(String value) {
+        return value.replace("\\", "\\\\").replace("\"", "\\\"")
+            .replace("\r", "\\r").replace("\n", "\\n");
+    }
+
+    private static String digest(Map<String, String> files) {
+        StringBuilder joined = new StringBuilder();
+        files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry ->
+            joined.append(entry.getKey()).append('\0').append(entry.getValue()).append('\0')
+        );
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256")
+                .digest(joined.toString().getBytes(StandardCharsets.UTF_8));
+            return java.util.HexFormat.of().formatHex(hash);
+        } catch (NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("SHA-256 is unavailable", exception);
+        }
+    }
+}

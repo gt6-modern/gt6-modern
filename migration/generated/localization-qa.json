@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "missingZhCn": [],
+  "staleZhCn": [],
+  "placeholderIssues": [],
+  "missingBulkEnUs": [],
+  "missingBulkZhCn": [],
+  "locales": {
+    "en_us": {
+      "keyCount": 190,
+      "canonicalKeyCount": 190,
+      "complete": true,
+      "utf8": true
+    },
+    "zh_cn": {
+      "keyCount": 190,
+      "canonicalKeyCount": 190,
+      "complete": true,
+      "utf8": true
+    },
+    "en_ud": {
+      "keyCount": 3,
+      "canonicalKeyCount": 190,
+      "complete": false,
+      "utf8": true
+    }
+  },
+  "additionalLocaleBoundary": "en_ud is a structurally distinct resource-only test locale and is intentionally partial"
+}

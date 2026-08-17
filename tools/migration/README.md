@@ -29,3 +29,21 @@ The checked-in T120 snapshot contains 5,886 candidates. All 5,886 require
 review. Known Copper, dust, Crusher, Steam Engine, steam, Shutter and large
 Copper-vein sentinels make parser drift fail closed. `check` also regenerates
 the report in memory and rejects any stale tracked output.
+
+## T121–T126 reviewed content
+
+The reviewed generator never reads an `UNREVIEWED` row as executable content.
+It reads the sorted approved JSON batches under `migration/reviewed`, enforces
+the 20–50 material limit per file, cross-checks every cited `entryKey` against
+the pinned T120 snapshot, and merges batches only after global collision
+validation:
+
+```bash
+./gradlew :migration-tools:generateReviewedContent
+./gradlew :migration-tools:verifyReviewedContent
+```
+
+The first batch emits 20 pure-core materials, 100 valid material/form items,
+four already-reviewed Crusher definitions, presentation mappings and the
+translation/content QA reports documented in `docs/BULK_MIGRATION.md`.
+Generation is deterministic and exact verification is part of root `check`.

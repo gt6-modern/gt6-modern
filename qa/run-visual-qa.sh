@@ -530,6 +530,58 @@ assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+320+310' 'blue'
 assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+620+310' 'green'
 assert_dominant_color '19-t112-steam-energy-bands.png' '30x30+925+310' 'red'
 
+# T127's first reviewed batch is presented through the same real material-item
+# pipeline as the starter set. Put one ingot for every new material into the
+# actual survival inventory, prove all 20 server-owned registry IDs, and capture
+# the client inventory plus both ends of the reviewed batch. This is a visual
+# smoke test; the generated model/tag/language tests remain the exhaustive
+# oracle for all 100 form variants.
+t127_ingot_ids=(
+    'gt6modern:aluminium_ingot'
+    'gt6modern:antimony_ingot'
+    'gt6modern:bismuth_ingot'
+    'gt6modern:chromium_ingot'
+    'gt6modern:cobalt_ingot'
+    'gt6modern:iridium_ingot'
+    'gt6modern:lead_ingot'
+    'gt6modern:lithium_ingot'
+    'gt6modern:magnesium_ingot'
+    'gt6modern:manganese_ingot'
+    'gt6modern:molybdenum_ingot'
+    'gt6modern:neodymium_ingot'
+    'gt6modern:nickel_ingot'
+    'gt6modern:osmium_ingot'
+    'gt6modern:palladium_ingot'
+    'gt6modern:platinum_ingot'
+    'gt6modern:silver_ingot'
+    'gt6modern:titanium_ingot'
+    'gt6modern:tungsten_ingot'
+    'gt6modern:zinc_ingot'
+)
+rcon 'clear VisualQA' >/dev/null
+for slot in "${!t127_ingot_ids[@]}"; do
+    rcon "item replace entity VisualQA inventory.$slot with ${t127_ingot_ids[$slot]}" \
+        >/dev/null
+done
+t127_inventory_state="$(rcon 'data get entity VisualQA Inventory')"
+printf '%s\n' "$t127_inventory_state" \
+    > "$report_directory/t127-bulk-material-inventory.txt"
+for item_id in "${t127_ingot_ids[@]}"; do
+    [[ $t127_inventory_state == *"$item_id"* ]] \
+        || fail "T127 bulk material slot is not server-owned item $item_id: $t127_inventory_state"
+done
+rcon 'gamemode survival VisualQA' >/dev/null
+xdotool windowactivate --sync "$window_id"
+xdotool key --window "$window_id" e
+sleep 2
+xdotool mousemove --window "$window_id" 100 100
+capture '20-t127-bulk-metals-inventory.png'
+xdotool mousemove --window "$window_id" 495 370
+capture '21-t127-aluminium-ingot-tooltip.png'
+xdotool mousemove --window "$window_id" 531 442
+capture '22-t127-zinc-ingot-tooltip.png'
+xdotool key --window "$window_id" e
+
 stop_client_gracefully
 
 if grep -Eqi \
@@ -570,4 +622,6 @@ printf 't111_machine_facing=passed\n' >> "$report_directory/summary.txt"
 printf 't111_crusher_visual_states=passed\n' >> "$report_directory/summary.txt"
 printf 't111_engine_visual_states=passed\n' >> "$report_directory/summary.txt"
 printf 't112_dynamic_energy_bands=passed\n' >> "$report_directory/summary.txt"
+printf 't127_bulk_material_item_ids=passed\n' >> "$report_directory/summary.txt"
+printf 't127_bulk_material_inventory_visual=passed\n' >> "$report_directory/summary.txt"
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

@@ -12,6 +12,7 @@ import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.neoforge.data.generated.GeneratedBulkMaterialPresentation;
 
 /**
  * Presentation-only mapping from stable material identities to legacy shape
@@ -35,13 +36,8 @@ public final class StarterMaterialTextureCatalog {
         }
     }
 
-    private static final Map<MaterialId, StaticMaterialTextureSet> TEXTURE_SETS = Map.of(
-        StarterMaterials.IRON_ID, StaticMaterialTextureSet.METALLIC,
-        StarterMaterials.COPPER_ID, StaticMaterialTextureSet.COPPER,
-        StarterMaterials.GOLD_ID, StaticMaterialTextureSet.SHINY,
-        StarterMaterials.TIN_ID, StaticMaterialTextureSet.COPPER,
-        StarterMaterials.BRONZE_ID, StaticMaterialTextureSet.COPPER
-    );
+    private static final Map<MaterialId, StaticMaterialTextureSet> TEXTURE_SETS =
+        buildTextureSets();
     private static final Map<MaterialId, Profile> PROFILES = buildProfiles();
 
     private StarterMaterialTextureCatalog() {
@@ -124,6 +120,22 @@ public final class StarterMaterialTextureCatalog {
             );
         }
         return java.util.Collections.unmodifiableMap(profiles);
+    }
+
+    private static Map<MaterialId, StaticMaterialTextureSet> buildTextureSets() {
+        Map<MaterialId, StaticMaterialTextureSet> textureSets = new LinkedHashMap<>();
+        textureSets.put(StarterMaterials.IRON_ID, StaticMaterialTextureSet.METALLIC);
+        textureSets.put(StarterMaterials.COPPER_ID, StaticMaterialTextureSet.COPPER);
+        textureSets.put(StarterMaterials.GOLD_ID, StaticMaterialTextureSet.SHINY);
+        textureSets.put(StarterMaterials.TIN_ID, StaticMaterialTextureSet.COPPER);
+        textureSets.put(StarterMaterials.BRONZE_ID, StaticMaterialTextureSet.COPPER);
+        GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
+            MaterialId id = MaterialId.gt6Modern(path);
+            if (textureSets.putIfAbsent(id, textureSet) != null) {
+                throw new IllegalStateException("Duplicate material texture set: " + id);
+            }
+        });
+        return java.util.Collections.unmodifiableMap(textureSets);
     }
 
     private static int argb(RgbaColor color) {

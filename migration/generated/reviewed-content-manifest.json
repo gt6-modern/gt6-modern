@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "batchCount": 1,
+  "batchIds": [
+    "batch-001-metals"
+  ],
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "materialCount": 20,
+  "formVariantCount": 100,
+  "recipeCount": 4,
+  "translationKeyCount": 100,
+  "payloadDigest": "35e5c0bc80d07d5e0d6b5cb635c09b2b54dc7cf4ca5e24077b9c2768452d46cd",
+  "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
+}

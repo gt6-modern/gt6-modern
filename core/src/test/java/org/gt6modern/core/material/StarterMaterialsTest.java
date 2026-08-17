@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.stream.Stream;
+import org.gt6modern.core.material.generated.GeneratedBulkMaterials;
 import org.junit.jupiter.api.Test;
 
 class StarterMaterialsTest {
@@ -50,15 +52,18 @@ class StarterMaterialsTest {
     void starterRegistryIsCompleteAndDeterministic() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
-        assertEquals(5, registry.size());
+        assertEquals(25, registry.size());
         assertEquals(
-            List.of(
-                StarterMaterials.BRONZE,
-                StarterMaterials.COPPER,
-                StarterMaterials.GOLD,
-                StarterMaterials.IRON,
-                StarterMaterials.TIN
-            ),
+            Stream.concat(
+                Stream.of(
+                    StarterMaterials.BRONZE,
+                    StarterMaterials.COPPER,
+                    StarterMaterials.GOLD,
+                    StarterMaterials.IRON,
+                    StarterMaterials.TIN
+                ),
+                GeneratedBulkMaterials.values().stream()
+            ).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
             registry.values()
         );
         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));

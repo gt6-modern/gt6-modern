@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(33, entries.size());
-        assertEquals(33, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(133, entries.size());
+        assertEquals(133, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -32,6 +32,8 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:iron_dust"));
         assertTrue(hasId(entries, "gt6modern:gold_crushed"));
         assertTrue(hasId(entries, "gt6modern:bronze_ingot"));
+        assertTrue(hasId(entries, "gt6modern:tungsten_ingot"));
+        assertTrue(hasId(entries, "gt6modern:aluminium_tiny_dust"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
         assertThrows(UnsupportedOperationException.class, entries::clear);

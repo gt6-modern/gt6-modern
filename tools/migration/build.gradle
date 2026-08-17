@@ -45,12 +45,37 @@ def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
         '--output', inventoryOutput.asFile.absolutePath
 }
 
+def reviewedBatches = rootProject.layout.projectDirectory.dir('migration/reviewed')
+
+tasks.register('generateReviewedContent', JavaExec) {
+    group = 'migration'
+    description = 'Generates reviewed T121-T126 content, sources and QA reports.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.ReviewedContentGenerator'
+    args 'generate',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--batch', reviewedBatches.asFile.absolutePath
+}
+
+def verifyReviewedContent = tasks.register('verifyReviewedContent', JavaExec) {
+    group = 'verification'
+    description = 'Verifies reviewed T121-T126 generated content is current.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.ReviewedContentGenerator'
+    args 'verify',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--batch', reviewedBatches.asFile.absolutePath
+}
+
 tasks.named('test', Test) {
     useJUnitPlatform()
+    systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory
+    dependsOn verifyLegacyInventory, verifyReviewedContent
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -18,7 +18,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(33, Gt6Items.materialFormItems().size());
+        assertEquals(133, Gt6Items.materialFormItems().size());
         assertEquals(8, Gt6Items.oreBlockItems().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),

@@ -1,0 +1,807 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "keyCount": 100,
+  "entries": [
+    {
+      "key": "item.gt6modern.aluminium_dust",
+      "enUs": "Aluminium Dust",
+      "zhCn": "铝粉",
+      "legacyKey": "oredict.dustAluminium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.aluminium_ingot",
+      "enUs": "Aluminium Ingot",
+      "zhCn": "铝锭",
+      "legacyKey": "oredict.ingotAluminium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.aluminium_nugget",
+      "enUs": "Aluminium Nugget",
+      "zhCn": "铝粒",
+      "legacyKey": "oredict.nuggetAluminium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.aluminium_small_dust",
+      "enUs": "Small Pile of Aluminium Dust",
+      "zhCn": "小堆铝粉",
+      "legacyKey": "oredict.dustSmallAluminium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.aluminium_tiny_dust",
+      "enUs": "Tiny Pile of Aluminium Dust",
+      "zhCn": "微小堆铝粉",
+      "legacyKey": "oredict.dustTinyAluminium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.antimony_dust",
+      "enUs": "Antimony Dust",
+      "zhCn": "锑粉",
+      "legacyKey": "oredict.dustAntimony",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.antimony_ingot",
+      "enUs": "Antimony Ingot",
+      "zhCn": "锑锭",
+      "legacyKey": "oredict.ingotAntimony",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.antimony_nugget",
+      "enUs": "Antimony Nugget",
+      "zhCn": "锑粒",
+      "legacyKey": "oredict.nuggetAntimony",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.antimony_small_dust",
+      "enUs": "Small Pile of Antimony Dust",
+      "zhCn": "小堆锑粉",
+      "legacyKey": "oredict.dustSmallAntimony",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.antimony_tiny_dust",
+      "enUs": "Tiny Pile of Antimony Dust",
+      "zhCn": "微小堆锑粉",
+      "legacyKey": "oredict.dustTinyAntimony",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.bismuth_dust",
+      "enUs": "Bismuth Dust",
+      "zhCn": "铋粉",
+      "legacyKey": "oredict.dustBismuth",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.bismuth_ingot",
+      "enUs": "Bismuth Ingot",
+      "zhCn": "铋锭",
+      "legacyKey": "oredict.ingotBismuth",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.bismuth_nugget",
+      "enUs": "Bismuth Nugget",
+      "zhCn": "铋粒",
+      "legacyKey": "oredict.nuggetBismuth",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.bismuth_small_dust",
+      "enUs": "Small Pile of Bismuth Dust",
+      "zhCn": "小堆铋粉",
+      "legacyKey": "oredict.dustSmallBismuth",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.bismuth_tiny_dust",
+      "enUs": "Tiny Pile of Bismuth Dust",
+      "zhCn": "微小堆铋粉",
+      "legacyKey": "oredict.dustTinyBismuth",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.chromium_dust",
+      "enUs": "Chromium Dust",
+      "zhCn": "铬粉",
+      "legacyKey": "oredict.dustChromium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.chromium_ingot",
+      "enUs": "Chromium Ingot",
+      "zhCn": "铬锭",
+      "legacyKey": "oredict.ingotChromium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.chromium_nugget",
+      "enUs": "Chromium Nugget",
+      "zhCn": "铬粒",
+      "legacyKey": "oredict.nuggetChromium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.chromium_small_dust",
+      "enUs": "Small Pile of Chromium Dust",
+      "zhCn": "小堆铬粉",
+      "legacyKey": "oredict.dustSmallChromium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.chromium_tiny_dust",
+      "enUs": "Tiny Pile of Chromium Dust",
+      "zhCn": "微小堆铬粉",
+      "legacyKey": "oredict.dustTinyChromium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.cobalt_dust",
+      "enUs": "Cobalt Dust",
+      "zhCn": "钴粉",
+      "legacyKey": "oredict.dustCobalt",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.cobalt_ingot",
+      "enUs": "Cobalt Ingot",
+      "zhCn": "钴锭",
+      "legacyKey": "oredict.ingotCobalt",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.cobalt_nugget",
+      "enUs": "Cobalt Nugget",
+      "zhCn": "钴粒",
+      "legacyKey": "oredict.nuggetCobalt",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.cobalt_small_dust",
+      "enUs": "Small Pile of Cobalt Dust",
+      "zhCn": "小堆钴粉",
+      "legacyKey": "oredict.dustSmallCobalt",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.cobalt_tiny_dust",
+      "enUs": "Tiny Pile of Cobalt Dust",
+      "zhCn": "微小堆钴粉",
+      "legacyKey": "oredict.dustTinyCobalt",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.iridium_dust",
+      "enUs": "Iridium Dust",
+      "zhCn": "铱粉",
+      "legacyKey": "oredict.dustIridium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.iridium_ingot",
+      "enUs": "Iridium Ingot",
+      "zhCn": "铱锭",
+      "legacyKey": "oredict.ingotIridium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.iridium_nugget",
+      "enUs": "Iridium Nugget",
+      "zhCn": "铱粒",
+      "legacyKey": "oredict.nuggetIridium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.iridium_small_dust",
+      "enUs": "Small Pile of Iridium Dust",
+      "zhCn": "小堆铱粉",
+      "legacyKey": "oredict.dustSmallIridium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.iridium_tiny_dust",
+      "enUs": "Tiny Pile of Iridium Dust",
+      "zhCn": "微小堆铱粉",
+      "legacyKey": "oredict.dustTinyIridium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lead_dust",
+      "enUs": "Lead Dust",
+      "zhCn": "铅粉",
+      "legacyKey": "oredict.dustLead",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lead_ingot",
+      "enUs": "Lead Ingot",
+      "zhCn": "铅锭",
+      "legacyKey": "oredict.ingotLead",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lead_nugget",
+      "enUs": "Lead Nugget",
+      "zhCn": "铅粒",
+      "legacyKey": "oredict.nuggetLead",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lead_small_dust",
+      "enUs": "Small Pile of Lead Dust",
+      "zhCn": "小堆铅粉",
+      "legacyKey": "oredict.dustSmallLead",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lead_tiny_dust",
+      "enUs": "Tiny Pile of Lead Dust",
+      "zhCn": "微小堆铅粉",
+      "legacyKey": "oredict.dustTinyLead",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lithium_dust",
+      "enUs": "Lithium Dust",
+      "zhCn": "锂粉",
+      "legacyKey": "oredict.dustLithium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lithium_ingot",
+      "enUs": "Lithium Ingot",
+      "zhCn": "锂锭",
+      "legacyKey": "oredict.ingotLithium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lithium_nugget",
+      "enUs": "Lithium Nugget",
+      "zhCn": "锂粒",
+      "legacyKey": "oredict.nuggetLithium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lithium_small_dust",
+      "enUs": "Small Pile of Lithium Dust",
+      "zhCn": "小堆锂粉",
+      "legacyKey": "oredict.dustSmallLithium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.lithium_tiny_dust",
+      "enUs": "Tiny Pile of Lithium Dust",
+      "zhCn": "微小堆锂粉",
+      "legacyKey": "oredict.dustTinyLithium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.magnesium_dust",
+      "enUs": "Magnesium Dust",
+      "zhCn": "镁粉",
+      "legacyKey": "oredict.dustMagnesium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.magnesium_ingot",
+      "enUs": "Magnesium Ingot",
+      "zhCn": "镁锭",
+      "legacyKey": "oredict.ingotMagnesium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.magnesium_nugget",
+      "enUs": "Magnesium Nugget",
+      "zhCn": "镁粒",
+      "legacyKey": "oredict.nuggetMagnesium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.magnesium_small_dust",
+      "enUs": "Small Pile of Magnesium Dust",
+      "zhCn": "小堆镁粉",
+      "legacyKey": "oredict.dustSmallMagnesium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.magnesium_tiny_dust",
+      "enUs": "Tiny Pile of Magnesium Dust",
+      "zhCn": "微小堆镁粉",
+      "legacyKey": "oredict.dustTinyMagnesium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.manganese_dust",
+      "enUs": "Manganese Dust",
+      "zhCn": "锰粉",
+      "legacyKey": "oredict.dustManganese",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.manganese_ingot",
+      "enUs": "Manganese Ingot",
+      "zhCn": "锰锭",
+      "legacyKey": "oredict.ingotManganese",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.manganese_nugget",
+      "enUs": "Manganese Nugget",
+      "zhCn": "锰粒",
+      "legacyKey": "oredict.nuggetManganese",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.manganese_small_dust",
+      "enUs": "Small Pile of Manganese Dust",
+      "zhCn": "小堆锰粉",
+      "legacyKey": "oredict.dustSmallManganese",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.manganese_tiny_dust",
+      "enUs": "Tiny Pile of Manganese Dust",
+      "zhCn": "微小堆锰粉",
+      "legacyKey": "oredict.dustTinyManganese",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.molybdenum_dust",
+      "enUs": "Molybdenum Dust",
+      "zhCn": "钼粉",
+      "legacyKey": "oredict.dustMolybdenum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.molybdenum_ingot",
+      "enUs": "Molybdenum Ingot",
+      "zhCn": "钼锭",
+      "legacyKey": "oredict.ingotMolybdenum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.molybdenum_nugget",
+      "enUs": "Molybdenum Nugget",
+      "zhCn": "钼粒",
+      "legacyKey": "oredict.nuggetMolybdenum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.molybdenum_small_dust",
+      "enUs": "Small Pile of Molybdenum Dust",
+      "zhCn": "小堆钼粉",
+      "legacyKey": "oredict.dustSmallMolybdenum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.molybdenum_tiny_dust",
+      "enUs": "Tiny Pile of Molybdenum Dust",
+      "zhCn": "微小堆钼粉",
+      "legacyKey": "oredict.dustTinyMolybdenum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.neodymium_dust",
+      "enUs": "Neodymium Dust",
+      "zhCn": "钕粉",
+      "legacyKey": "oredict.dustNeodymium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.neodymium_ingot",
+      "enUs": "Neodymium Ingot",
+      "zhCn": "钕锭",
+      "legacyKey": "oredict.ingotNeodymium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.neodymium_nugget",
+      "enUs": "Neodymium Nugget",
+      "zhCn": "钕粒",
+      "legacyKey": "oredict.nuggetNeodymium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.neodymium_small_dust",
+      "enUs": "Small Pile of Neodymium Dust",
+      "zhCn": "小堆钕粉",
+      "legacyKey": "oredict.dustSmallNeodymium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.neodymium_tiny_dust",
+      "enUs": "Tiny Pile of Neodymium Dust",
+      "zhCn": "微小堆钕粉",
+      "legacyKey": "oredict.dustTinyNeodymium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.nickel_dust",
+      "enUs": "Nickel Dust",
+      "zhCn": "镍粉",
+      "legacyKey": "oredict.dustNickel",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.nickel_ingot",
+      "enUs": "Nickel Ingot",
+      "zhCn": "镍锭",
+      "legacyKey": "oredict.ingotNickel",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.nickel_nugget",
+      "enUs": "Nickel Nugget",
+      "zhCn": "镍粒",
+      "legacyKey": "oredict.nuggetNickel",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.nickel_small_dust",
+      "enUs": "Small Pile of Nickel Dust",
+      "zhCn": "小堆镍粉",
+      "legacyKey": "oredict.dustSmallNickel",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.nickel_tiny_dust",
+      "enUs": "Tiny Pile of Nickel Dust",
+      "zhCn": "微小堆镍粉",
+      "legacyKey": "oredict.dustTinyNickel",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.osmium_dust",
+      "enUs": "Osmium Dust",
+      "zhCn": "锇粉",
+      "legacyKey": "oredict.dustOsmium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.osmium_ingot",
+      "enUs": "Osmium Ingot",
+      "zhCn": "锇锭",
+      "legacyKey": "oredict.ingotOsmium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.osmium_nugget",
+      "enUs": "Osmium Nugget",
+      "zhCn": "锇粒",
+      "legacyKey": "oredict.nuggetOsmium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.osmium_small_dust",
+      "enUs": "Small Pile of Osmium Dust",
+      "zhCn": "小堆锇粉",
+      "legacyKey": "oredict.dustSmallOsmium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.osmium_tiny_dust",
+      "enUs": "Tiny Pile of Osmium Dust",
+      "zhCn": "微小堆锇粉",
+      "legacyKey": "oredict.dustTinyOsmium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.palladium_dust",
+      "enUs": "Palladium Dust",
+      "zhCn": "钯粉",
+      "legacyKey": "oredict.dustPalladium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.palladium_ingot",
+      "enUs": "Palladium Ingot",
+      "zhCn": "钯锭",
+      "legacyKey": "oredict.ingotPalladium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.palladium_nugget",
+      "enUs": "Palladium Nugget",
+      "zhCn": "钯粒",
+      "legacyKey": "oredict.nuggetPalladium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.palladium_small_dust",
+      "enUs": "Small Pile of Palladium Dust",
+      "zhCn": "小堆钯粉",
+      "legacyKey": "oredict.dustSmallPalladium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.palladium_tiny_dust",
+      "enUs": "Tiny Pile of Palladium Dust",
+      "zhCn": "微小堆钯粉",
+      "legacyKey": "oredict.dustTinyPalladium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.platinum_dust",
+      "enUs": "Platinum Dust",
+      "zhCn": "铂粉",
+      "legacyKey": "oredict.dustPlatinum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.platinum_ingot",
+      "enUs": "Platinum Ingot",
+      "zhCn": "铂锭",
+      "legacyKey": "oredict.ingotPlatinum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.platinum_nugget",
+      "enUs": "Platinum Nugget",
+      "zhCn": "铂粒",
+      "legacyKey": "oredict.nuggetPlatinum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.platinum_small_dust",
+      "enUs": "Small Pile of Platinum Dust",
+      "zhCn": "小堆铂粉",
+      "legacyKey": "oredict.dustSmallPlatinum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.platinum_tiny_dust",
+      "enUs": "Tiny Pile of Platinum Dust",
+      "zhCn": "微小堆铂粉",
+      "legacyKey": "oredict.dustTinyPlatinum",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.silver_dust",
+      "enUs": "Silver Dust",
+      "zhCn": "银粉",
+      "legacyKey": "oredict.dustSilver",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.silver_ingot",
+      "enUs": "Silver Ingot",
+      "zhCn": "银锭",
+      "legacyKey": "oredict.ingotSilver",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.silver_nugget",
+      "enUs": "Silver Nugget",
+      "zhCn": "银粒",
+      "legacyKey": "oredict.nuggetSilver",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.silver_small_dust",
+      "enUs": "Small Pile of Silver Dust",
+      "zhCn": "小堆银粉",
+      "legacyKey": "oredict.dustSmallSilver",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.silver_tiny_dust",
+      "enUs": "Tiny Pile of Silver Dust",
+      "zhCn": "微小堆银粉",
+      "legacyKey": "oredict.dustTinySilver",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.titanium_dust",
+      "enUs": "Titanium Dust",
+      "zhCn": "钛粉",
+      "legacyKey": "oredict.dustTitanium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.titanium_ingot",
+      "enUs": "Titanium Ingot",
+      "zhCn": "钛锭",
+      "legacyKey": "oredict.ingotTitanium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.titanium_nugget",
+      "enUs": "Titanium Nugget",
+      "zhCn": "钛粒",
+      "legacyKey": "oredict.nuggetTitanium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.titanium_small_dust",
+      "enUs": "Small Pile of Titanium Dust",
+      "zhCn": "小堆钛粉",
+      "legacyKey": "oredict.dustSmallTitanium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.titanium_tiny_dust",
+      "enUs": "Tiny Pile of Titanium Dust",
+      "zhCn": "微小堆钛粉",
+      "legacyKey": "oredict.dustTinyTitanium",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.tungsten_dust",
+      "enUs": "Tungsten Dust",
+      "zhCn": "钨粉",
+      "legacyKey": "oredict.dustTungsten",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.tungsten_ingot",
+      "enUs": "Tungsten Ingot",
+      "zhCn": "钨锭",
+      "legacyKey": "oredict.ingotTungsten",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.tungsten_nugget",
+      "enUs": "Tungsten Nugget",
+      "zhCn": "钨粒",
+      "legacyKey": "oredict.nuggetTungsten",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.tungsten_small_dust",
+      "enUs": "Small Pile of Tungsten Dust",
+      "zhCn": "小堆钨粉",
+      "legacyKey": "oredict.dustSmallTungsten",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.tungsten_tiny_dust",
+      "enUs": "Tiny Pile of Tungsten Dust",
+      "zhCn": "微小堆钨粉",
+      "legacyKey": "oredict.dustTinyTungsten",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.zinc_dust",
+      "enUs": "Zinc Dust",
+      "zhCn": "锌粉",
+      "legacyKey": "oredict.dustZinc",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.zinc_ingot",
+      "enUs": "Zinc Ingot",
+      "zhCn": "锌锭",
+      "legacyKey": "oredict.ingotZinc",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.zinc_nugget",
+      "enUs": "Zinc Nugget",
+      "zhCn": "锌粒",
+      "legacyKey": "oredict.nuggetZinc",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.zinc_small_dust",
+      "enUs": "Small Pile of Zinc Dust",
+      "zhCn": "小堆锌粉",
+      "legacyKey": "oredict.dustSmallZinc",
+      "enSource": "existing",
+      "zhSource": "existing"
+    },
+    {
+      "key": "item.gt6modern.zinc_tiny_dust",
+      "enUs": "Tiny Pile of Zinc Dust",
+      "zhCn": "微小堆锌粉",
+      "legacyKey": "oredict.dustTinyZinc",
+      "enSource": "existing",
+      "zhSource": "existing"
+    }
+  ]
+}

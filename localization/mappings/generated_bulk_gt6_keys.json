@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "source": "TeamNED mapping extension; source values remain external",
+  "mappings": {
+    "oredict.dustAluminium": [
+      "item.gt6modern.aluminium_dust"
+    ],
+    "oredict.ingotAluminium": [
+      "item.gt6modern.aluminium_ingot"
+    ],
+    "oredict.nuggetAluminium": [
+      "item.gt6modern.aluminium_nugget"
+    ],
+    "oredict.dustSmallAluminium": [
+      "item.gt6modern.aluminium_small_dust"
+    ],
+    "oredict.dustTinyAluminium": [
+      "item.gt6modern.aluminium_tiny_dust"
+    ],
+    "oredict.dustAntimony": [
+      "item.gt6modern.antimony_dust"
+    ],
+    "oredict.ingotAntimony": [
+      "item.gt6modern.antimony_ingot"
+    ],
+    "oredict.nuggetAntimony": [
+      "item.gt6modern.antimony_nugget"
+    ],
+    "oredict.dustSmallAntimony": [
+      "item.gt6modern.antimony_small_dust"
+    ],
+    "oredict.dustTinyAntimony": [
+      "item.gt6modern.antimony_tiny_dust"
+    ],
+    "oredict.dustBismuth": [
+      "item.gt6modern.bismuth_dust"
+    ],
+    "oredict.ingotBismuth": [
+      "item.gt6modern.bismuth_ingot"
+    ],
+    "oredict.nuggetBismuth": [
+      "item.gt6modern.bismuth_nugget"
+    ],
+    "oredict.dustSmallBismuth": [
+      "item.gt6modern.bismuth_small_dust"
+    ],
+    "oredict.dustTinyBismuth": [
+      "item.gt6modern.bismuth_tiny_dust"
+    ],
+    "oredict.dustChromium": [
+      "item.gt6modern.chromium_dust"
+    ],
+    "oredict.ingotChromium": [
+      "item.gt6modern.chromium_ingot"
+    ],
+    "oredict.nuggetChromium": [
+      "item.gt6modern.chromium_nugget"
+    ],
+    "oredict.dustSmallChromium": [
+      "item.gt6modern.chromium_small_dust"
+    ],
+    "oredict.dustTinyChromium": [
+      "item.gt6modern.chromium_tiny_dust"
+    ],
+    "oredict.dustCobalt": [
+      "item.gt6modern.cobalt_dust"
+    ],
+    "oredict.ingotCobalt": [
+      "item.gt6modern.cobalt_ingot"
+    ],
+    "oredict.nuggetCobalt": [
+      "item.gt6modern.cobalt_nugget"
+    ],
+    "oredict.dustSmallCobalt": [
+      "item.gt6modern.cobalt_small_dust"
+    ],
+    "oredict.dustTinyCobalt": [
+      "item.gt6modern.cobalt_tiny_dust"
+    ],
+    "oredict.dustIridium": [
+      "item.gt6modern.iridium_dust"
+    ],
+    "oredict.ingotIridium": [
+      "item.gt6modern.iridium_ingot"
+    ],
+    "oredict.nuggetIridium": [
+      "item.gt6modern.iridium_nugget"
+    ],
+    "oredict.dustSmallIridium": [
+      "item.gt6modern.iridium_small_dust"
+    ],
+    "oredict.dustTinyIridium": [
+      "item.gt6modern.iridium_tiny_dust"
+    ],
+    "oredict.dustLead": [
+      "item.gt6modern.lead_dust"
+    ],
+    "oredict.ingotLead": [
+      "item.gt6modern.lead_ingot"
+    ],
+    "oredict.nuggetLead": [
+      "item.gt6modern.lead_nugget"
+    ],
+    "oredict.dustSmallLead": [
+      "item.gt6modern.lead_small_dust"
+    ],
+    "oredict.dustTinyLead": [
+      "item.gt6modern.lead_tiny_dust"
+    ],
+    "oredict.dustLithium": [
+      "item.gt6modern.lithium_dust"
+    ],
+    "oredict.ingotLithium": [
+      "item.gt6modern.lithium_ingot"
+    ],
+    "oredict.nuggetLithium": [
+      "item.gt6modern.lithium_nugget"
+    ],
+    "oredict.dustSmallLithium": [
+      "item.gt6modern.lithium_small_dust"
+    ],
+    "oredict.dustTinyLithium": [
+      "item.gt6modern.lithium_tiny_dust"
+    ],
+    "oredict.dustMagnesium": [
+      "item.gt6modern.magnesium_dust"
+    ],
+    "oredict.ingotMagnesium": [
+      "item.gt6modern.magnesium_ingot"
+    ],
+    "oredict.nuggetMagnesium": [
+      "item.gt6modern.magnesium_nugget"
+    ],
+    "oredict.dustSmallMagnesium": [
+      "item.gt6modern.magnesium_small_dust"
+    ],
+    "oredict.dustTinyMagnesium": [
+      "item.gt6modern.magnesium_tiny_dust"
+    ],
+    "oredict.dustManganese": [
+      "item.gt6modern.manganese_dust"
+    ],
+    "oredict.ingotManganese": [
+      "item.gt6modern.manganese_ingot"
+    ],
+    "oredict.nuggetManganese": [
+      "item.gt6modern.manganese_nugget"
+    ],
+    "oredict.dustSmallManganese": [
+      "item.gt6modern.manganese_small_dust"
+    ],
+    "oredict.dustTinyManganese": [
+      "item.gt6modern.manganese_tiny_dust"
+    ],
+    "oredict.dustMolybdenum": [
+      "item.gt6modern.molybdenum_dust"
+    ],
+    "oredict.ingotMolybdenum": [
+      "item.gt6modern.molybdenum_ingot"
+    ],
+    "oredict.nuggetMolybdenum": [
+      "item.gt6modern.molybdenum_nugget"
+    ],
+    "oredict.dustSmallMolybdenum": [
+      "item.gt6modern.molybdenum_small_dust"
+    ],
+    "oredict.dustTinyMolybdenum": [
+      "item.gt6modern.molybdenum_tiny_dust"
+    ],
+    "oredict.dustNeodymium": [
+      "item.gt6modern.neodymium_dust"
+    ],
+    "oredict.ingotNeodymium": [
+      "item.gt6modern.neodymium_ingot"
+    ],
+    "oredict.nuggetNeodymium": [
+      "item.gt6modern.neodymium_nugget"
+    ],
+    "oredict.dustSmallNeodymium": [
+      "item.gt6modern.neodymium_small_dust"
+    ],
+    "oredict.dustTinyNeodymium": [
+      "item.gt6modern.neodymium_tiny_dust"
+    ],
+    "oredict.dustNickel": [
+      "item.gt6modern.nickel_dust"
+    ],
+    "oredict.ingotNickel": [
+      "item.gt6modern.nickel_ingot"
+    ],
+    "oredict.nuggetNickel": [
+      "item.gt6modern.nickel_nugget"
+    ],
+    "oredict.dustSmallNickel": [
+      "item.gt6modern.nickel_small_dust"
+    ],
+    "oredict.dustTinyNickel": [
+      "item.gt6modern.nickel_tiny_dust"
+    ],
+    "oredict.dustOsmium": [
+      "item.gt6modern.osmium_dust"
+    ],
+    "oredict.ingotOsmium": [
+      "item.gt6modern.osmium_ingot"
+    ],
+    "oredict.nuggetOsmium": [
+      "item.gt6modern.osmium_nugget"
+    ],
+    "oredict.dustSmallOsmium": [
+      "item.gt6modern.osmium_small_dust"
+    ],
+    "oredict.dustTinyOsmium": [
+      "item.gt6modern.osmium_tiny_dust"
+    ],
+    "oredict.dustPalladium": [
+      "item.gt6modern.palladium_dust"
+    ],
+    "oredict.ingotPalladium": [
+      "item.gt6modern.palladium_ingot"
+    ],
+    "oredict.nuggetPalladium": [
+      "item.gt6modern.palladium_nugget"
+    ],
+    "oredict.dustSmallPalladium": [
+      "item.gt6modern.palladium_small_dust"
+    ],
+    "oredict.dustTinyPalladium": [
+      "item.gt6modern.palladium_tiny_dust"
+    ],
+    "oredict.dustPlatinum": [
+      "item.gt6modern.platinum_dust"
+    ],
+    "oredict.ingotPlatinum": [
+      "item.gt6modern.platinum_ingot"
+    ],
+    "oredict.nuggetPlatinum": [
+      "item.gt6modern.platinum_nugget"
+    ],
+    "oredict.dustSmallPlatinum": [
+      "item.gt6modern.platinum_small_dust"
+    ],
+    "oredict.dustTinyPlatinum": [
+      "item.gt6modern.platinum_tiny_dust"
+    ],
+    "oredict.dustSilver": [
+      "item.gt6modern.silver_dust"
+    ],
+    "oredict.ingotSilver": [
+      "item.gt6modern.silver_ingot"
+    ],
+    "oredict.nuggetSilver": [
+      "item.gt6modern.silver_nugget"
+    ],
+    "oredict.dustSmallSilver": [
+      "item.gt6modern.silver_small_dust"
+    ],
+    "oredict.dustTinySilver": [
+      "item.gt6modern.silver_tiny_dust"
+    ],
+    "oredict.dustTitanium": [
+      "item.gt6modern.titanium_dust"
+    ],
+    "oredict.ingotTitanium": [
+      "item.gt6modern.titanium_ingot"
+    ],
+    "oredict.nuggetTitanium": [
+      "item.gt6modern.titanium_nugget"
+    ],
+    "oredict.dustSmallTitanium": [
+      "item.gt6modern.titanium_small_dust"
+    ],
+    "oredict.dustTinyTitanium": [
+      "item.gt6modern.titanium_tiny_dust"
+    ],
+    "oredict.dustTungsten": [
+      "item.gt6modern.tungsten_dust"
+    ],
+    "oredict.ingotTungsten": [
+      "item.gt6modern.tungsten_ingot"
+    ],
+    "oredict.nuggetTungsten": [
+      "item.gt6modern.tungsten_nugget"
+    ],
+    "oredict.dustSmallTungsten": [
+      "item.gt6modern.tungsten_small_dust"
+    ],
+    "oredict.dustTinyTungsten": [
+      "item.gt6modern.tungsten_tiny_dust"
+    ],
+    "oredict.dustZinc": [
+      "item.gt6modern.zinc_dust"
+    ],
+    "oredict.ingotZinc": [
+      "item.gt6modern.zinc_ingot"
+    ],
+    "oredict.nuggetZinc": [
+      "item.gt6modern.zinc_nugget"
+    ],
+    "oredict.dustSmallZinc": [
+      "item.gt6modern.zinc_small_dust"
+    ],
+    "oredict.dustTinyZinc": [
+      "item.gt6modern.zinc_tiny_dust"
+    ]
+  }
+}

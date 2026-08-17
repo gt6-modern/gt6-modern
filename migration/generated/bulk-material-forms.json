@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals",
+  "materialCount": 20,
+  "variantCount": 100,
+  "variants": [
+    {
+      "material": "gt6modern:aluminium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:aluminium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:aluminium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:aluminium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:aluminium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:aluminium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:aluminium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:aluminium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:aluminium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:aluminium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:antimony",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:antimony_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:antimony",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:antimony_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:antimony",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:antimony_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:antimony",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:antimony_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:antimony",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:antimony_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:bismuth",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:bismuth_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:bismuth",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:bismuth_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:bismuth",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:bismuth_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:bismuth",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:bismuth_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:bismuth",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:bismuth_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:chromium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:chromium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:chromium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:chromium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:chromium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:chromium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:chromium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:chromium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:chromium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:chromium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:cobalt",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:cobalt_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:cobalt",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:cobalt_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:cobalt",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:cobalt_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:cobalt",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:cobalt_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:cobalt",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:cobalt_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:iridium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:iridium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:iridium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:iridium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:iridium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:iridium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:iridium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:iridium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:iridium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:iridium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lead",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:lead_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lead",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:lead_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:lead",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:lead_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:lead",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:lead_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lead",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:lead_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lithium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:lithium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lithium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:lithium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:lithium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:lithium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:lithium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:lithium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:lithium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:lithium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:magnesium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:magnesium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:magnesium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:magnesium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:magnesium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:magnesium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:magnesium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:magnesium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:magnesium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:magnesium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:manganese",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:manganese_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:manganese",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:manganese_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:manganese",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:manganese_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:manganese",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:manganese_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:manganese",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:manganese_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:molybdenum",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:molybdenum_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:molybdenum",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:molybdenum_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:molybdenum",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:molybdenum_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:molybdenum",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:molybdenum_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:molybdenum",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:molybdenum_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:neodymium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:neodymium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:neodymium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:neodymium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:neodymium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:neodymium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:neodymium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:neodymium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:neodymium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:neodymium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:nickel",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:nickel_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:nickel",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:nickel_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:nickel",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:nickel_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:nickel",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:nickel_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:nickel",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:nickel_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:osmium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:osmium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:osmium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:osmium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:osmium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:osmium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:osmium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:osmium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:osmium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:osmium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:palladium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:palladium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:palladium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:palladium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:palladium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:palladium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:palladium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:palladium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:palladium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:palladium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:platinum",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:platinum_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:platinum",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:platinum_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:platinum",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:platinum_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:platinum",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:platinum_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:platinum",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:platinum_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:silver",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:silver_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:silver",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:silver_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:silver",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:silver_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:silver",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:silver_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:silver",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:silver_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:titanium",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:titanium_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:titanium",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:titanium_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:titanium",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:titanium_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:titanium",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:titanium_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:titanium",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:titanium_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:tungsten",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:tungsten_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:tungsten",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:tungsten_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:tungsten",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:tungsten_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:tungsten",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:tungsten_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:tungsten",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:tungsten_tiny_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:zinc",
+      "form": "gt6modern:dust",
+      "itemId": "gt6modern:zinc_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:zinc",
+      "form": "gt6modern:ingot",
+      "itemId": "gt6modern:zinc_ingot",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:zinc",
+      "form": "gt6modern:nugget",
+      "itemId": "gt6modern:zinc_nugget",
+      "capability": "INGOT_FORMS"
+    },
+    {
+      "material": "gt6modern:zinc",
+      "form": "gt6modern:small_dust",
+      "itemId": "gt6modern:zinc_small_dust",
+      "capability": "DUST_FORMS"
+    },
+    {
+      "material": "gt6modern:zinc",
+      "form": "gt6modern:tiny_dust",
+      "itemId": "gt6modern:zinc_tiny_dust",
+      "capability": "DUST_FORMS"
+    }
+  ]
+}
