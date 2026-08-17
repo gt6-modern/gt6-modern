@@ -78,7 +78,8 @@ class LegacyInventoryGeneratorTest {
         Path root = temporaryDirectory.resolve("legacy");
         write(root, "src/main/java/gregapi/data/MT.java", """
             class MT {
-              static Object copper() { return noblemetal(290, "Copper", "Cu"); }
+              // public static final OreDictMaterial Fake = noblemetal(999, "Fake", "Fk");
+              public static final OreDictMaterial Cu = noblemetal(290, "Copper", "Cu");
             }
             """);
         write(root, "src/main/java/gregapi/data/OP.java", """

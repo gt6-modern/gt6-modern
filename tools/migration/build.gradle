@@ -48,6 +48,24 @@ def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
 def reviewedBatches = rootProject.layout.projectDirectory.dir('migration/reviewed')
 def semanticResolutions = rootProject.layout.projectDirectory.dir('migration/resolutions')
 
+tasks.register('generateMaterialCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the complete T127A material identity/property/alias catalog.'
+    dependsOn classes, generateLegacyInventory
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyMaterialCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyMaterialCatalog = tasks.register('verifyMaterialCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127A material catalog and resolution batch.'
+    dependsOn classes, verifyLegacyInventory
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyMaterialCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateReviewedContent', JavaExec) {
     group = 'migration'
     description = 'Generates reviewed T121-T126 content, sources and QA reports.'
@@ -109,7 +127,7 @@ tasks.named('test', Test) {
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory, verifyReviewedContent, verifySemanticCoverage
+    dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog, verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

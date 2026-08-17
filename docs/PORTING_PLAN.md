@@ -1289,13 +1289,16 @@ Do not automatically trust generated output; validate.
 Implemented under D062/D068 as the independent Java 21 `migration-tools`
 module. The first seven-category snapshot contained 5,886 candidates, but the
 full-surface audit showed that it omitted standalone items, blocks, registered
-MultiTile variants, entities, energy/transport types and assets. Schema 2 now
-contains 28,680 deterministic candidates across 13 categories, plus a stable
-provenance map and summary. Every candidate is `UNREVIEWED` even when syntax
-extraction is exact. Source-relative paths, one-based lines, whole-file SHA-256
-and bounded evidence make each row auditable. Cross-category sentinels,
-duplicate-key/source validation, unit tests and exact tracked-output
-regeneration are wired into `check`.
+MultiTile variants, entities, energy/transport types and assets. D070 then
+made Java scanning comment-aware and replaced the material regex with real
+field-declaration parsing, removing commented drafts while adding computed and
+symbolic identities. Schema 2 now contains 29,028 deterministic candidates
+across 13 categories, plus a stable provenance map and summary. Raw discovery
+still starts `UNREVIEWED`; reviewed resolution files remain separate.
+Source-relative paths, one-based lines, whole-file SHA-256 and bounded evidence
+make each row auditable. Cross-category sentinels, duplicate-key/source
+validation, unit tests and exact tracked-output regeneration are wired into
+`check`.
 
 ## T121 — Material migration generator
 
@@ -1390,6 +1393,15 @@ for Phase 13; obsolete or impossible identities require an explicit decision.
 
 Batch 001's 20 metals are a completed pipeline trial, not completion of T127A.
 
+Completed under D070. The comment-aware declaration parser removes commented
+drafts and discovers numeric, symbolic, computed-name and 266 generated
+synthetic-element identities. The deterministic catalog resolves all 1,497
+live declarations (1,373 `MIGRATED`, 124 `PHASE_13_COMPAT`), 160 aliases and
+382 factory profiles with zero unmapped or ambiguous identities. Pure-core TSV
+resources expose the exact factory arguments, chained property expressions and
+helper profiles without registering forms. T127B remains responsible for
+capability-derived item/block/form registration and obtainability.
+
 ## T127B — Complete forms, items and blocks
 
 Migrate every valid material/form combination plus all GT6-owned standalone
@@ -1454,7 +1466,7 @@ automated resource checks must cover the complete registry.
 
 ## T128 — Semantic inventory closure
 
-Produce a deterministic de-duplicated coverage ledger for all 28,680 T120
+Produce a deterministic de-duplicated coverage ledger for all 29,028 T120
 candidates. Every candidate must resolve to exactly one of:
 
 - `MIGRATED` — implemented and linked to tests;
@@ -1473,9 +1485,9 @@ The fail-closed ledger infrastructure is implemented under D069. Normal
 `check` verifies that the tracked ledger exactly matches the inventory and
 reviewed resolution batches without claiming completeness. The separate
 `verifyPhase12Coverage` task is the T129 exit gate. Its current honest baseline
-is zero terminal entries, 20 `PARTIALLY_MIGRATED` batch-001 material entries
-and 28,660 `UNREVIEWED` entries; partial work is visible but does not count as
-completion.
+after T127A is 1,497 terminal material entries, zero partial entries and 27,531
+`UNREVIEWED` entries. Material identity closure is visible but does not count as
+Phase 12 completion.
 
 ## T129 — Phase 12 full-content exit gate
 

@@ -59,6 +59,12 @@ executing legacy code. T127's first batch registers 20 reviewed metals through
 the existing material/form adapter, proving the path without widening forms,
 recipes, energy families or machine scope.
 
+T127A adds a second pure-core, read-only material catalog boundary. It contains
+all 1,497 live `MT.java` material declarations, exact factory arguments,
+chained property expressions, 382 factory profiles and internal aliases. It
+does not register a Cartesian product of items. T127B consumes those reviewed
+capabilities when deciding which material/form objects really exist.
+
 ## 3. Why not compile the legacy source?
 
 Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.

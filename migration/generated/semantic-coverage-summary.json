@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "inventoryEntryCount": 28680,
-  "terminalEntryCount": 0,
-  "partiallyMigratedEntryCount": 20,
-  "unreviewedEntryCount": 28660,
-  "pendingEntryCount": 28680,
+  "inventoryEntryCount": 29028,
+  "terminalEntryCount": 1497,
+  "partiallyMigratedEntryCount": 0,
+  "unreviewedEntryCount": 27531,
+  "pendingEntryCount": 27531,
   "complete": false,
-  "coverageBasisPoints": 0,
-  "reviewedBasisPoints": 6,
+  "coverageBasisPoints": 515,
+  "reviewedBasisPoints": 515,
   "resolutionCounts": {
-    "UNREVIEWED": 28660,
-    "PARTIALLY_MIGRATED": 20,
+    "UNREVIEWED": 27531,
+    "PARTIALLY_MIGRATED": 0,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
-    "MIGRATED": 0,
+    "MIGRATED": 1373,
     "MODERN_REPLACEMENT": 0,
-    "PHASE_13_COMPAT": 0
+    "PHASE_13_COMPAT": 124
   },
   "categories": {
     "materials": {
-      "inventory": 1115,
-      "terminal": 0,
-      "partiallyMigrated": 20,
-      "unreviewed": 1095,
+      "inventory": 1497,
+      "terminal": 1497,
+      "partiallyMigrated": 0,
+      "unreviewed": 0,
       "resolutionCounts": {
-        "UNREVIEWED": 1095,
-        "PARTIALLY_MIGRATED": 20,
+        "UNREVIEWED": 0,
+        "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
-        "MIGRATED": 0,
+        "MIGRATED": 1373,
         "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 0
+        "PHASE_13_COMPAT": 124
       }
     },
     "prefixes_forms": {
@@ -50,12 +50,12 @@
       }
     },
     "recipes": {
-      "inventory": 3187,
+      "inventory": 3169,
       "terminal": 0,
       "partiallyMigrated": 0,
-      "unreviewed": 3187,
+      "unreviewed": 3169,
       "resolutionCounts": {
-        "UNREVIEWED": 3187,
+        "UNREVIEWED": 3169,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
@@ -140,12 +140,12 @@
       }
     },
     "blocks": {
-      "inventory": 171,
+      "inventory": 167,
       "terminal": 0,
       "partiallyMigrated": 0,
-      "unreviewed": 171,
+      "unreviewed": 167,
       "resolutionCounts": {
-        "UNREVIEWED": 171,
+        "UNREVIEWED": 167,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
@@ -155,12 +155,12 @@
       }
     },
     "multitile_registrations": {
-      "inventory": 1366,
+      "inventory": 1354,
       "terminal": 0,
       "partiallyMigrated": 0,
-      "unreviewed": 1366,
+      "unreviewed": 1354,
       "resolutionCounts": {
-        "UNREVIEWED": 1366,
+        "UNREVIEWED": 1354,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,

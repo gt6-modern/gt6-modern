@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "identityCount": 1497,
+  "aliasResolutionCount": 160,
+  "factoryProfileCount": 382,
+  "familyCounts": {
+    "ALLOY": 147,
+    "ELEMENT": 400,
+    "GAS": 36,
+    "GEM": 117,
+    "GENERIC": 70,
+    "LIQUID": 59,
+    "MINERAL": 259,
+    "ORGANIC": 62,
+    "ROCK": 92,
+    "TECHNICAL": 131,
+    "WOOD": 124
+  },
+  "ownershipCounts": {
+    "GT6_OWNED": 1366,
+    "PHASE_13_COMPATIBILITY": 124,
+    "TECHNICAL": 7
+  },
+  "resolutionCounts": {
+    "MIGRATED": 1373,
+    "PHASE_13_COMPAT": 124
+  },
+  "unmappedInventoryCount": 0,
+  "ambiguousIdentityCount": 0,
+  "unresolvedInternalAliasCount": 0
+}

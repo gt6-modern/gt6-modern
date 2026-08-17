@@ -30,7 +30,7 @@ import java.util.stream.Stream;
  */
 public final class LegacyInventoryGenerator {
     public static final int SCHEMA_VERSION = 2;
-    public static final String EXTRACTOR_VERSION = "t120-v2-full-surface";
+    public static final String EXTRACTOR_VERSION = "t120-v3-comment-aware-material-declarations";
     public static final String REVIEW_STATE = "UNREVIEWED";
     public static final String TRUST_NOTICE =
         "Generated candidates are not approved migration definitions; inspect their source evidence.";
@@ -53,9 +53,6 @@ public final class LegacyInventoryGenerator {
         "entities",
         "energy_transport",
         "assets"
-    );
-    private static final Pattern MATERIAL = Pattern.compile(
-        "\\b([a-z][A-Za-z0-9_]*)\\s*\\(\\s*(-?\\d+)\\s*,\\s*\"([^\"]+)\""
     );
     private static final Pattern PREFIX = Pattern.compile(
         "\\b([A-Za-z][A-Za-z0-9_]*)\\s*=\\s*(create|unused)\\s*\\(\\s*\"([^\"]+)\""
@@ -215,21 +212,19 @@ public final class LegacyInventoryGenerator {
 
         private void scanMaterials() throws IOException {
             Path file = required("src/main/java/gregapi/data/MT.java");
-            scanLines(file, (line, text) -> {
-                Matcher matcher = MATERIAL.matcher(text);
-                while (matcher.find()) {
-                    add(
-                        "materials",
-                        matcher.group(2),
-                        "material-call:" + matcher.group(1),
-                        matcher.group(3),
-                        "EXACT_SYNTAX",
-                        file,
-                        line,
-                        text
-                    );
-                }
-            });
+            for (LegacyMaterialParser.ParsedMaterial material
+                    : LegacyMaterialParser.parse(file).materials()) {
+                add(
+                    "materials",
+                    material.legacyId(),
+                    "material-call:" + material.factory(),
+                    material.oreDictionaryName(),
+                    "EXACT_DECLARATION",
+                    file,
+                    material.line(),
+                    material.sourceLine()
+                );
+            }
         }
 
         private void scanPrefixes() throws IOException {
@@ -776,7 +771,8 @@ public final class LegacyInventoryGenerator {
         }
 
         private void scanLines(Path file, LineConsumer consumer) throws IOException {
-            List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+            String source = Files.readString(file, StandardCharsets.UTF_8);
+            List<String> lines = JavaSourceSanitizer.stripComments(source).lines().toList();
             for (int index = 0; index < lines.size(); index++) {
                 consumer.accept(index + 1, lines.get(index));
             }

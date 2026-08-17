@@ -6,24 +6,25 @@ syntax match is never equivalent to a modern design decision.
 ## T120 discovery boundary
 
 The `migration-tools` module scans the read-only GT6 reference at
-`3703e40308c8c030763fd6297dea8b210d2a77b1`. Its first snapshot contains:
+`3703e40308c8c030763fd6297dea8b210d2a77b1`. The current comment-aware
+declaration snapshot contains:
 
 | Category | Candidates |
 |---|---:|
-| Materials | 1,115 |
+| Materials | 1,497 |
 | Prefixes/forms | 452 |
-| Recipes and recipe maps | 3,187 |
+| Recipes and recipe maps | 3,169 |
 | Machine classes | 255 |
 | Fluid aliases | 453 |
 | Cover classes/registrations | 78 |
 | Worldgen classes/registrations | 346 |
 | Standalone item registrations/classes | 1,032 |
-| Block registrations/classes | 171 |
-| MultiTile registrations | 1,366 |
+| Block registrations/classes | 167 |
+| MultiTile registrations | 1,354 |
 | Entities | 4 |
 | Energy/transport types | 82 |
 | Asset files | 20,139 |
-| Total | 28,680 |
+| Total | 29,028 |
 
 These counts describe syntax candidates, not unique gameplay objects and not
 completed content. Recipe registration calls and some cover registrations are
@@ -46,7 +47,7 @@ files and aggregate digest.
 ## T121–T126 reviewed generation boundary
 
 `migration/reviewed/batch-001-metals.json` is the first executable review
-input. It is deliberately separate from the 28,680-row discovery inventory.
+input. It is deliberately separate from the 29,028-row discovery inventory.
 The generator reads every sorted JSON batch in that directory, preserves each
 20–50-material review boundary, then performs global ID/key collision checks
 before emitting one accumulated runtime catalog. A later batch therefore adds
@@ -95,7 +96,7 @@ Phase 12 or authorize Phase 13.
 
 ## T128 semantic closure ledger
 
-The discovery inventory is alias-heavy syntax, not 28,680 independent runtime
+The discovery inventory is alias-heavy syntax, not 29,028 independent runtime
 objects. A second deterministic ledger must nevertheless resolve every source
 entry to `MIGRATED`, `CANONICAL_ALIAS`, `MODERN_REPLACEMENT`,
 `PHASE_13_COMPAT` or `INTENTIONAL_DROP`. The latter four states require a
@@ -104,9 +105,13 @@ canonical target or cited decision as applicable. No `UNREVIEWED` or
 
 During migration, `PARTIALLY_MIGRATED` records a tested slice whose complete
 source semantics are not yet covered. It requires a modern target and test
-evidence, remains pending and fails T129. Batch 001's 20 material identities
-currently use this state because their five item forms do not yet cover each
-legacy material's full capabilities and processing behavior.
+evidence, remains pending and fails T129.
+
+T127A now resolves all 1,497 material declarations: 1,373 GT6-owned/technical
+identities are cataloged as `MIGRATED`, and 124 `MT.UNUSED` compatibility
+identities are explicitly `PHASE_13_COMPAT`. The catalog separately preserves
+160 alias resolutions and 382 factory profiles. This completes material
+identity/property discovery, not T127B form/item/block registration.
 
 `generateSemanticCoverage` writes the tracked ledger and per-category summary.
 `verifySemanticCoverage` is part of normal `check`; it proves deterministic
