@@ -1,9 +1,9 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "entryCount": 5886,
+  "entryCount": 28680,
   "approvedEntryCount": 0,
-  "reviewRequiredEntryCount": 5886,
+  "reviewRequiredEntryCount": 28680,
   "categoryCounts": {
     "materials": 1115,
     "prefixes_forms": 452,
@@ -11,7 +11,13 @@
     "machines": 255,
     "fluids": 453,
     "covers": 78,
-    "worldgen": 346
+    "worldgen": 346,
+    "items": 1032,
+    "blocks": 171,
+    "multitile_registrations": 1366,
+    "entities": 4,
+    "energy_transport": 82,
+    "assets": 20139
   },
   "validation": "sentinels-present; unique-entry-keys; source-lines-bounded",
   "trust": "Generated candidates are not approved migration definitions; inspect their source evidence."

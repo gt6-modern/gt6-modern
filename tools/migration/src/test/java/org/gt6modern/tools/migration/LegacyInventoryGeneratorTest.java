@@ -31,7 +31,7 @@ class LegacyInventoryGeneratorTest {
         var inventory = JsonParser.parseString(first.files().get("legacy-inventory.json"))
             .getAsJsonObject();
         assertEquals(COMMIT, inventory.get("legacyCommit").getAsString());
-        assertEquals(12, inventory.get("entryCount").getAsInt());
+        assertEquals(24, inventory.get("entryCount").getAsInt());
         inventory.getAsJsonObject("categories").entrySet().forEach(category -> {
             assertTrue(category.getValue().getAsJsonArray().size() > 0, category.getKey());
             category.getValue().getAsJsonArray().forEach(entry ->
@@ -44,7 +44,7 @@ class LegacyInventoryGeneratorTest {
         var summary = JsonParser.parseString(first.files().get("legacy-inventory-summary.json"))
             .getAsJsonObject();
         assertEquals(0, summary.get("approvedEntryCount").getAsInt());
-        assertEquals(12, summary.get("reviewRequiredEntryCount").getAsInt());
+        assertEquals(24, summary.get("reviewRequiredEntryCount").getAsInt());
     }
 
     @Test
@@ -130,6 +130,39 @@ class LegacyInventoryGeneratorTest {
             root,
             "src/main/java/gregtech/old/Loader_Old.java",
             "class Loader_Old {}\n"
+        );
+        write(root, "src/main/java/gregtech/items/MultiItemTest.java", """
+            public class MultiItemTest {
+              Object item = addItem(7, "Test Part", "fixture");
+            }
+            """);
+        write(root, "src/main/java/gregtech/blocks/BlockTest.java", "public class BlockTest {}\n");
+        write(root, "src/main/java/gregtech/entities/EntityTest.java", "public class EntityTest {}\n");
+        write(
+            root,
+            "src/main/java/gregapi/tileentity/energy/ITileEntityEnergy.java",
+            "public interface ITileEntityEnergy {}\n"
+        );
+        write(
+            root,
+            "src/main/java/gregapi/tileentity/connectors/ITileEntityConnector.java",
+            "public interface ITileEntityConnector {}\n"
+        );
+        write(
+            root,
+            "src/main/java/gregtech/tileentity/energy/MultiTileEntityEnergyTest.java",
+            "public class MultiTileEntityEnergyTest {}\n"
+        );
+        write(root, "src/main/java/gregtech/loaders/a/Loader_Blocks.java", """
+            class Loader_Blocks {
+              Object block = new BlockTest("gt.block.test");
+              void register() { aRegistry.add("Test Machine", "Machines", 42, test); }
+            }
+            """);
+        write(
+            root,
+            "src/main/resources/assets/gregtech/textures/items/test.png",
+            "fixture-resource"
         );
         return root;
     }

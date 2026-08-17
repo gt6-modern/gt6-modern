@@ -29,8 +29,8 @@ import java.util.stream.Stream;
  * This is deliberately a syntax inventory rather than a source-to-source port.
  */
 public final class LegacyInventoryGenerator {
-    public static final int SCHEMA_VERSION = 1;
-    public static final String EXTRACTOR_VERSION = "t120-v1";
+    public static final int SCHEMA_VERSION = 2;
+    public static final String EXTRACTOR_VERSION = "t120-v2-full-surface";
     public static final String REVIEW_STATE = "UNREVIEWED";
     public static final String TRUST_NOTICE =
         "Generated candidates are not approved migration definitions; inspect their source evidence.";
@@ -46,7 +46,13 @@ public final class LegacyInventoryGenerator {
         "machines",
         "fluids",
         "covers",
-        "worldgen"
+        "worldgen",
+        "items",
+        "blocks",
+        "multitile_registrations",
+        "entities",
+        "energy_transport",
+        "assets"
     );
     private static final Pattern MATERIAL = Pattern.compile(
         "\\b([a-z][A-Za-z0-9_]*)\\s*\\(\\s*(-?\\d+)\\s*,\\s*\"([^\"]+)\""
@@ -72,6 +78,18 @@ public final class LegacyInventoryGenerator {
     );
     private static final Pattern WORLDGEN_REGISTRATION = Pattern.compile(
         "new\\s+(Worldgen[A-Za-z0-9_]+)\\s*\\(\\s*\"([^\"]+)\""
+    );
+    private static final Pattern PUBLIC_TYPE = Pattern.compile(
+        "\\bpublic\\s+(abstract\\s+)?(class|interface|enum)\\s+([A-Za-z][A-Za-z0-9_]*)"
+    );
+    private static final Pattern ITEM_REGISTRATION = Pattern.compile(
+        "\\baddItem\\s*\\(\\s*([^,\\r\\n]+)\\s*,\\s*\"([^\"]+)\""
+    );
+    private static final Pattern BLOCK_REGISTRATION = Pattern.compile(
+        "new\\s+(Block[A-Za-z0-9_]+)\\s*\\([^\"\\r\\n]*\"(gt\\.block\\.[^\"]+)\""
+    );
+    private static final Pattern MULTITILE_REGISTRATION = Pattern.compile(
+        "\\baRegistry\\.add\\s*\\("
     );
 
     private LegacyInventoryGenerator() {
@@ -110,6 +128,12 @@ public final class LegacyInventoryGenerator {
         builder.scanFluids();
         builder.scanCovers();
         builder.scanWorldgen();
+        builder.scanItems();
+        builder.scanBlocks();
+        builder.scanMultiTileRegistrations();
+        builder.scanEntities();
+        builder.scanEnergyAndTransport();
+        builder.scanAssets();
         return builder.finish();
     }
 
@@ -386,6 +410,155 @@ public final class LegacyInventoryGenerator {
             }
         }
 
+        private void scanItems() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregtech/items")) {
+                scanLines(file, (line, text) -> {
+                    Matcher type = PUBLIC_TYPE.matcher(text);
+                    while (type.find()) {
+                        add(
+                            "items",
+                            type.group(3),
+                            "item-" + type.group(2),
+                            type.group(3),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                    Matcher registration = ITEM_REGISTRATION.matcher(text);
+                    while (registration.find()) {
+                        add(
+                            "items",
+                            relative(file) + ":" + line + ":" + registration.group(1).strip(),
+                            "multi-item-registration",
+                            registration.group(2),
+                            "HEURISTIC_REVIEW_REQUIRED",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanBlocks() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregtech/blocks")) {
+                scanLines(file, (line, text) -> {
+                    Matcher type = PUBLIC_TYPE.matcher(text);
+                    while (type.find()) {
+                        add(
+                            "blocks",
+                            type.group(3),
+                            "block-" + type.group(2),
+                            type.group(3),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+            for (Path file : javaFiles("src/main/java/gregtech/loaders")) {
+                scanLines(file, (line, text) -> {
+                    Matcher registration = BLOCK_REGISTRATION.matcher(text);
+                    while (registration.find()) {
+                        add(
+                            "blocks",
+                            registration.group(2),
+                            "block-registration:" + registration.group(1),
+                            registration.group(2),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanMultiTileRegistrations() throws IOException {
+            for (Path file : javaFiles("src/main/java/gregtech/loaders")) {
+                scanLines(file, (line, text) -> {
+                    Matcher registration = MULTITILE_REGISTRATION.matcher(text);
+                    while (registration.find()) {
+                        String label = firstQuotedText(text, "MultiTile registration");
+                        add(
+                            "multitile_registrations",
+                            relative(file) + ":" + line + ":c" + (registration.start() + 1),
+                            "multitile-registration-call",
+                            label,
+                            "HEURISTIC_REVIEW_REQUIRED",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanEntities() throws IOException {
+            scanPublicTypes("entities", "entity", "src/main/java/gregtech/entities");
+        }
+
+        private void scanEnergyAndTransport() throws IOException {
+            scanPublicTypes(
+                "energy_transport",
+                "energy-transport",
+                "src/main/java/gregapi/tileentity/energy",
+                "src/main/java/gregapi/tileentity/connectors",
+                "src/main/java/gregtech/tileentity/energy"
+            );
+        }
+
+        private void scanPublicTypes(String category, String kindPrefix, String... directories)
+            throws IOException {
+            for (Path file : javaFiles(directories)) {
+                scanLines(file, (line, text) -> {
+                    Matcher type = PUBLIC_TYPE.matcher(text);
+                    while (type.find()) {
+                        add(
+                            category,
+                            type.group(3),
+                            kindPrefix + "-" + type.group(2),
+                            type.group(3),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+        }
+
+        private void scanAssets() throws IOException {
+            Path directory = root.resolve("src/main/resources/assets/gregtech").normalize();
+            if (!directory.startsWith(root) || !Files.isDirectory(directory)) {
+                throw new IllegalArgumentException("Missing required legacy asset directory");
+            }
+            List<Path> files;
+            try (Stream<Path> walk = Files.walk(directory)) {
+                files = walk.filter(Files::isRegularFile)
+                    .sorted(Comparator.comparing(this::relative))
+                    .toList();
+            }
+            for (Path file : files) {
+                String path = relative(file);
+                addResource(
+                    "assets",
+                    path.substring("src/main/resources/assets/gregtech/".length()),
+                    "asset-file",
+                    file.getFileName().toString(),
+                    file
+                );
+            }
+        }
+
         private GeneratedFiles finish() {
             Comparator<Entry> order = Comparator.comparing(Entry::legacyId)
                 .thenComparing(entry -> entry.source().path())
@@ -464,6 +637,20 @@ public final class LegacyInventoryGenerator {
             requireSentinel("fluids", entry -> entry.legacyId().equals("steam"), "steam fluid alias");
             requireSentinel("covers", entry -> entry.legacyId().equals("CoverShutter"), "Shutter cover class");
             requireSentinel("worldgen", entry -> entry.legacyId().equals("ore.large.copper"), "Copper vein");
+            requireSentinel("items", entry -> entry.kind().equals("multi-item-registration"), "item registration");
+            requireSentinel("blocks", entry -> entry.kind().startsWith("block-"), "block content");
+            requireSentinel(
+                "multitile_registrations",
+                entry -> entry.kind().equals("multitile-registration-call"),
+                "MultiTile registration"
+            );
+            requireSentinel("entities", entry -> entry.kind().startsWith("entity-"), "entity content");
+            requireSentinel(
+                "energy_transport",
+                entry -> entry.kind().startsWith("energy-transport-"),
+                "energy/transport content"
+            );
+            requireSentinel("assets", entry -> entry.kind().equals("asset-file"), "asset content");
 
             Set<String> keys = new HashSet<>();
             for (Entry entry : categories.values().stream().flatMap(List::stream).toList()) {
@@ -523,6 +710,44 @@ public final class LegacyInventoryGenerator {
                 REVIEW_STATE,
                 source
             ));
+        }
+
+        private void addResource(
+            String category,
+            String legacyId,
+            String kind,
+            String label,
+            Path file
+        ) throws IOException {
+            String path = relative(file);
+            String entryKey = category + "/" + slug(legacyId) + "-" + sha256(
+                category + "\0" + legacyId + "\0" + kind + "\0" + path + "\0" + 1
+            ).substring(0, 16);
+            SourceRef source = new SourceRef(
+                path,
+                1,
+                fileHashes.computeIfAbsent(file, InventoryBuilder::fileSha256),
+                "resource-file size=" + Files.size(file) + " path=" + path
+            );
+            categories.get(category).add(new Entry(
+                entryKey,
+                category,
+                legacyId,
+                kind,
+                label,
+                "EXACT_PATH",
+                REVIEW_STATE,
+                source
+            ));
+        }
+
+        private static String firstQuotedText(String text, String fallback) {
+            int start = text.indexOf('"');
+            if (start < 0) {
+                return fallback;
+            }
+            int end = text.indexOf('"', start + 1);
+            return end > start ? text.substring(start + 1, end) : fallback;
         }
 
         private Path required(String relative) {
