@@ -378,6 +378,17 @@ proper names retain the canonical English name until T127H terminology review
 rather than using an unreviewed machine translation. IDs and persisted
 component values remain language-neutral.
 
+## T127C generated fluid catalog
+
+The complete fluid registry adds one fluid-type key and one bucket key for each
+of 681 GT6-owned identities. Together with the existing item/block catalog,
+`en_us` and `zh_cn` now contain 5,066 keys each with identical placeholder
+signatures. Canonical legacy English names remain the fallback. Common starter
+terms retain reviewed Chinese; the remaining technical fluid names use an
+explicit `GT6流体：<canonical name>` placeholder until T127H terminology review.
+Registry IDs, aliases, tags, temperatures and container conversions never use
+translated values.
+
 ## Release policy
 
 ### Alpha

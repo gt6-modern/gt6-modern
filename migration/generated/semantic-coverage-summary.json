@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 1949,
+  "terminalEntryCount": 2402,
   "partiallyMigratedEntryCount": 1290,
-  "unreviewedEntryCount": 25880,
-  "pendingEntryCount": 27170,
+  "unreviewedEntryCount": 25427,
+  "pendingEntryCount": 26717,
   "complete": false,
-  "coverageBasisPoints": 669,
-  "reviewedBasisPoints": 1112,
+  "coverageBasisPoints": 824,
+  "reviewedBasisPoints": 1267,
   "resolutionCounts": {
-    "UNREVIEWED": 25880,
+    "UNREVIEWED": 25427,
     "PARTIALLY_MIGRATED": 1290,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
-    "MIGRATED": 1825,
-    "MODERN_REPLACEMENT": 0,
-    "PHASE_13_COMPAT": 124
+    "MIGRATED": 2160,
+    "MODERN_REPLACEMENT": 2,
+    "PHASE_13_COMPAT": 240
   },
   "categories": {
     "materials": {
@@ -81,17 +81,17 @@
     },
     "fluids": {
       "inventory": 453,
-      "terminal": 0,
+      "terminal": 453,
       "partiallyMigrated": 0,
-      "unreviewed": 453,
+      "unreviewed": 0,
       "resolutionCounts": {
-        "UNREVIEWED": 453,
+        "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
-        "MIGRATED": 0,
-        "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 0
+        "MIGRATED": 335,
+        "MODERN_REPLACEMENT": 2,
+        "PHASE_13_COMPAT": 116
       }
     },
     "covers": {

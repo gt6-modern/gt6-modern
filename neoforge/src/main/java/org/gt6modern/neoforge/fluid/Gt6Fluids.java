@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 package org.gt6modern.neoforge.fluid;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
@@ -11,55 +16,33 @@ import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.gt6modern.core.Gt6ModernCore;
-import org.gt6modern.core.fluid.FluidDefinition;
-import org.gt6modern.core.fluid.StarterFluidDefinitions;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidCatalogEntry;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidPhase;
+import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
-/** Platform registrations for the deliberately narrow Phase 6 fluid catalog. */
+/** Complete T127C GT6-owned fluid registration surface. */
 public final class Gt6Fluids {
     public static final DeferredRegister<FluidType> FLUID_TYPES =
         DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, Gt6ModernCore.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS =
         DeferredRegister.create(BuiltInRegistries.FLUID, Gt6ModernCore.MOD_ID);
+    private static final CompleteFluidCatalog CATALOG = CompleteFluidCatalog.loadDefault();
+    private static final Map<FluidId, RegisteredFluid> REGISTRATIONS = registerCatalog();
 
-    private static final RegisteredFluid STEAM_REGISTRATION = register(
-        StarterFluidDefinitions.STEAM,
-        -100,
-        200,
-        () -> Gt6Items.STEAM_BUCKET.get()
-    );
-    private static final RegisteredFluid DISTILLED_WATER_REGISTRATION = register(
-        StarterFluidDefinitions.DISTILLED_WATER,
-        1_000,
-        1_000,
-        () -> Gt6Items.DISTILLED_WATER_BUCKET.get()
-    );
-    private static final RegisteredFluid MOLTEN_COPPER_REGISTRATION = register(
-        StarterFluidDefinitions.MOLTEN_COPPER,
-        3_000,
-        6_000,
-        () -> Gt6Items.MOLTEN_COPPER_BUCKET.get()
-    );
-    private static final RegisteredFluid MOLTEN_TIN_REGISTRATION = register(
-        StarterFluidDefinitions.MOLTEN_TIN,
-        3_000,
-        6_000,
-        () -> Gt6Items.MOLTEN_TIN_BUCKET.get()
-    );
-    private static final RegisteredFluid MOLTEN_BRONZE_REGISTRATION = register(
-        StarterFluidDefinitions.MOLTEN_BRONZE,
-        3_000,
-        6_000,
-        () -> Gt6Items.MOLTEN_BRONZE_BUCKET.get()
-    );
-
-    public static final Supplier<FluidType> STEAM_TYPE = STEAM_REGISTRATION.type();
-    public static final Supplier<Fluid> STEAM = STEAM_REGISTRATION.source();
-    public static final Supplier<Fluid> FLOWING_STEAM = STEAM_REGISTRATION.flowing();
-    public static final Supplier<Fluid> DISTILLED_WATER = DISTILLED_WATER_REGISTRATION.source();
-    public static final Supplier<Fluid> MOLTEN_COPPER = MOLTEN_COPPER_REGISTRATION.source();
-    public static final Supplier<Fluid> MOLTEN_TIN = MOLTEN_TIN_REGISTRATION.source();
-    public static final Supplier<Fluid> MOLTEN_BRONZE = MOLTEN_BRONZE_REGISTRATION.source();
+    public static final Supplier<FluidType> STEAM_TYPE = registration(StarterFluids.STEAM).type();
+    public static final Supplier<Fluid> STEAM = registration(StarterFluids.STEAM).source();
+    public static final Supplier<Fluid> FLOWING_STEAM = registration(StarterFluids.STEAM).flowing();
+    public static final Supplier<Fluid> DISTILLED_WATER =
+        registration(StarterFluids.DISTILLED_WATER).source();
+    public static final Supplier<Fluid> MOLTEN_COPPER =
+        registration(StarterFluids.MOLTEN_COPPER).source();
+    public static final Supplier<Fluid> MOLTEN_TIN =
+        registration(StarterFluids.MOLTEN_TIN).source();
+    public static final Supplier<Fluid> MOLTEN_BRONZE =
+        registration(StarterFluids.MOLTEN_BRONZE).source();
 
     private Gt6Fluids() {
     }
@@ -69,35 +52,55 @@ public final class Gt6Fluids {
         FLUIDS.register(modEventBus);
     }
 
-    private static RegisteredFluid register(
-        FluidDefinition definition,
-        int density,
-        int viscosity,
-        Supplier<? extends Item> bucket
-    ) {
-        return new RegisteredFluid(definition, density, viscosity, bucket);
+    public static CompleteFluidCatalog catalog() {
+        return CATALOG;
+    }
+
+    public static Map<FluidId, Supplier<Fluid>> sourceFluids() {
+        LinkedHashMap<FluidId, Supplier<Fluid>> result = new LinkedHashMap<>();
+        REGISTRATIONS.forEach((id, registration) -> result.put(id, registration.source()));
+        return Collections.unmodifiableMap(result);
+    }
+
+    public static Supplier<Fluid> source(FluidId id) {
+        return registration(id).source();
+    }
+
+    public static Optional<FluidId> idOf(Fluid fluid) {
+        return REGISTRATIONS.entrySet().stream()
+            .filter(entry -> entry.getValue().source().get().isSame(fluid))
+            .map(Map.Entry::getKey)
+            .findFirst();
+    }
+
+    private static Map<FluidId, RegisteredFluid> registerCatalog() {
+        LinkedHashMap<FluidId, RegisteredFluid> result = new LinkedHashMap<>();
+        for (FluidCatalogEntry entry : CATALOG.entries()) {
+            RegisteredFluid registration = new RegisteredFluid(entry);
+            if (result.putIfAbsent(entry.id(), registration) != null) {
+                throw new IllegalStateException("Duplicate complete fluid registration: " + entry.id());
+            }
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    private static RegisteredFluid registration(FluidId id) {
+        RegisteredFluid registration = REGISTRATIONS.get(id);
+        if (registration == null) {
+            throw new IllegalArgumentException("Unknown GT6-owned fluid: " + id);
+        }
+        return registration;
     }
 
     private static final class RegisteredFluid {
-        private final FluidDefinition definition;
-        private final int density;
-        private final int viscosity;
-        private final Supplier<? extends Item> bucket;
+        private final FluidCatalogEntry entry;
         private final Supplier<FluidType> type;
         private final Supplier<Fluid> source;
         private final Supplier<Fluid> flowing;
 
-        private RegisteredFluid(
-            FluidDefinition definition,
-            int density,
-            int viscosity,
-            Supplier<? extends Item> bucket
-        ) {
-            this.definition = definition;
-            this.density = density;
-            this.viscosity = viscosity;
-            this.bucket = bucket;
-            String path = definition.id().value().path();
+        private RegisteredFluid(FluidCatalogEntry entry) {
+            this.entry = entry;
+            String path = entry.id().value().path();
             type = FLUID_TYPES.register(path, this::createType);
             source = FLUIDS.register(path, () -> new BaseFlowingFluid.Source(properties()));
             flowing = FLUIDS.register(
@@ -108,11 +111,12 @@ public final class Gt6Fluids {
 
         private FluidType createType() {
             FluidType.Properties properties = FluidType.Properties.create()
-                .descriptionId("fluid_type.gt6modern." + definition.id().value().path())
-                .density(density)
-                .temperature(Math.toIntExact(definition.temperatureKelvin()))
-                .viscosity(viscosity);
-            if (definition == StarterFluidDefinitions.STEAM) {
+                .descriptionId("fluid_type.gt6modern." + entry.id().value().path())
+                .density(entry.density())
+                .temperature(Math.toIntExact(entry.temperatureKelvin()))
+                .viscosity(entry.viscosity())
+                .lightLevel(entry.luminosity());
+            if (entry.phase() == FluidPhase.GAS || entry.phase() == FluidPhase.PLASMA) {
                 properties.canDrown(false)
                     .canSwim(false)
                     .canPushEntity(false)
@@ -124,22 +128,26 @@ public final class Gt6Fluids {
 
         private BaseFlowingFluid.Properties properties() {
             return new BaseFlowingFluid.Properties(type, source, flowing)
-                .bucket(bucket)
+                .bucket(this::bucket)
                 .slopeFindDistance(1)
                 .levelDecreasePerBlock(1)
-                .tickRate(5);
+                .tickRate(entry.phase() == FluidPhase.GAS ? 2 : 5);
         }
 
-        private Supplier<FluidType> type() {
-            return type;
+        private Item bucket() {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID,
+                entry.id().value().path() + "_bucket"
+            );
+            Supplier<? extends Item> item = Gt6Items.fluidBuckets().get(id);
+            if (item == null) {
+                throw new IllegalStateException("Missing bucket registration for " + entry.id());
+            }
+            return item.get();
         }
 
-        private Supplier<Fluid> source() {
-            return source;
-        }
-
-        private Supplier<Fluid> flowing() {
-            return flowing;
-        }
+        private Supplier<FluidType> type() { return type; }
+        private Supplier<Fluid> source() { return source; }
+        private Supplier<Fluid> flowing() { return flowing; }
     }
 }

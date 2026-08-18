@@ -93,8 +93,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(3_714, coverage.get("canonical_keys").getAsInt());
-        assertEquals(3_714, coverage.get("translated_keys").getAsInt());
+        assertEquals(5_066, coverage.get("canonical_keys").getAsInt());
+        assertEquals(5_066, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
@@ -336,19 +336,22 @@ class GeneratedStarterResourcesTest {
 
     @Test
     void everyFluidBucketHasAClientInventoryModel() throws IOException {
-        for (String bucket : new String[] {
-            "steam_bucket",
-            "distilled_water_bucket",
-            "molten_copper_bucket",
-            "molten_tin_bucket",
-            "molten_bronze_bucket"
-        }) {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        for (var entry : org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault().entries()) {
+            String path = entry.id().value().path();
+            String bucket = path + "_bucket";
             JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
             assertEquals("minecraft:item/generated", model.get("parent").getAsString());
             assertEquals(
                 "minecraft:item/bucket",
                 model.getAsJsonObject("textures").get("layer0").getAsString()
             );
+            assertTrue(enUs.has("fluid_type.gt6modern." + path));
+            assertTrue(zhCn.has("fluid_type.gt6modern." + path));
+            assertTrue(enUs.has("item.gt6modern." + bucket));
+            assertTrue(zhCn.has("item.gt6modern." + bucket));
+            assertTagContains("fluid", "catalog/all", "gt6modern:" + path);
         }
     }
 

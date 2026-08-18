@@ -75,6 +75,16 @@ prefix container plus material metadata, without persisting numeric ordinals.
 Standalone legacy metadata entries receive stable individual modern IDs so
 models, tags, language and later behavioral replacements remain auditable.
 
+T127C follows the same generated-but-runtime-independent boundary. The
+`migration-tools` parser expands pinned fluid factories, explicit loader calls,
+dye loops, aliases and fixed bottle identities into a checked-in TSV resource.
+Pure `core` loads that resource as stable semantic values and owns exact
+all-or-nothing fixed-container conversion results. `neoforge` alone creates
+FluidTypes, fluid registry objects, buckets, tags, localization and item
+capabilities. Exact legacy registration names take precedence over colliding old
+aliases, so the separately registered `ethanol` identity is not silently folded
+into `bioethanol`.
+
 ## 3. Why not compile the legacy source?
 
 Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.

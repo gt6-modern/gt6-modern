@@ -8,27 +8,16 @@ import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.fluid.StarterFluids;
 
-/** Converts the approved semantic fluid subset to and from live NeoForge stacks. */
+/** Converts the complete semantic T127C fluid catalog to and from NeoForge stacks. */
 public final class FluidStackAdapter {
     public Optional<FluidVolume> toCore(FluidStack stack) {
-        if (stack.isEmpty()) {
-            return Optional.empty();
-        }
+        if (stack.isEmpty()) return Optional.empty();
         FluidId fluidId;
         if (Fluids.WATER.isSame(stack.getFluid())) {
             fluidId = StarterFluids.WATER;
-        } else if (Gt6Fluids.STEAM.get().isSame(stack.getFluid())) {
-            fluidId = StarterFluids.STEAM;
-        } else if (Gt6Fluids.DISTILLED_WATER.get().isSame(stack.getFluid())) {
-            fluidId = StarterFluids.DISTILLED_WATER;
-        } else if (Gt6Fluids.MOLTEN_COPPER.get().isSame(stack.getFluid())) {
-            fluidId = StarterFluids.MOLTEN_COPPER;
-        } else if (Gt6Fluids.MOLTEN_TIN.get().isSame(stack.getFluid())) {
-            fluidId = StarterFluids.MOLTEN_TIN;
-        } else if (Gt6Fluids.MOLTEN_BRONZE.get().isSame(stack.getFluid())) {
-            fluidId = StarterFluids.MOLTEN_BRONZE;
         } else {
-            return Optional.empty();
+            fluidId = Gt6Fluids.idOf(stack.getFluid()).orElse(null);
+            if (fluidId == null) return Optional.empty();
         }
         return Optional.of(new FluidVolume(fluidId, stack.getAmount()));
     }
@@ -38,21 +27,6 @@ public final class FluidStackAdapter {
         if (volume.fluidId().equals(StarterFluids.WATER)) {
             return new FluidStack(Fluids.WATER, amount);
         }
-        if (volume.fluidId().equals(StarterFluids.STEAM)) {
-            return new FluidStack(Gt6Fluids.STEAM.get(), amount);
-        }
-        if (volume.fluidId().equals(StarterFluids.DISTILLED_WATER)) {
-            return new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), amount);
-        }
-        if (volume.fluidId().equals(StarterFluids.MOLTEN_COPPER)) {
-            return new FluidStack(Gt6Fluids.MOLTEN_COPPER.get(), amount);
-        }
-        if (volume.fluidId().equals(StarterFluids.MOLTEN_TIN)) {
-            return new FluidStack(Gt6Fluids.MOLTEN_TIN.get(), amount);
-        }
-        if (volume.fluidId().equals(StarterFluids.MOLTEN_BRONZE)) {
-            return new FluidStack(Gt6Fluids.MOLTEN_BRONZE.get(), amount);
-        }
-        throw new IllegalArgumentException("Unsupported platform fluid: " + volume.fluidId());
+        return new FluidStack(Gt6Fluids.source(volume.fluidId()).get(), amount);
     }
 }

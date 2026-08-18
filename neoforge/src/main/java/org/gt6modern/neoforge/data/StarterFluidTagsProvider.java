@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidPhase;
 import org.gt6modern.neoforge.tag.Gt6FluidTags;
 
 /** Generates the local semantic and conventional common tags for Phase 6 fluids. */
@@ -25,6 +27,13 @@ public final class StarterFluidTagsProvider extends TagsProvider<Fluid> {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        CompleteFluidCatalog.loadDefault().entries().forEach(entry -> {
+            ResourceKey<Fluid> key = key(entry.id().value().path());
+            tag(Gt6FluidTags.ALL).add(key);
+            if (entry.phase() == FluidPhase.LIQUID) tag(Gt6FluidTags.LIQUID).add(key);
+            if (entry.phase() == FluidPhase.GAS) tag(Gt6FluidTags.GAS).add(key);
+            if (entry.phase() == FluidPhase.PLASMA) tag(Gt6FluidTags.PLASMA).add(key);
+        });
         tag(Gt6FluidTags.STEAM).add(key("steam"));
         tag(Gt6FluidTags.DISTILLED_WATER).add(key("distilled_water"));
         tag(Gt6FluidTags.MOLTEN_METAL).add(

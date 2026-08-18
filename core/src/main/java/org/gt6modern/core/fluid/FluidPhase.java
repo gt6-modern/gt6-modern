@@ -4,5 +4,7 @@ package org.gt6modern.core.fluid;
 /** Broad thermodynamic phase needed by the current fluid-processing model. */
 public enum FluidPhase {
     LIQUID,
-    GAS
+    GAS,
+    PLASMA,
+    SOLID
 }

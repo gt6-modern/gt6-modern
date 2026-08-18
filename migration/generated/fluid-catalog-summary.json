@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "ownedFluidCount": 681,
+  "fixedContainerCount": 152,
+  "aliasCandidateCount": 453,
+  "phaseCounts": {
+    "GAS": 42,
+    "LIQUID": 637,
+    "PLASMA": 2
+  },
+  "aliasResolutionCounts": {
+    "MIGRATED": 335,
+    "MODERN_REPLACEMENT": 2,
+    "PHASE_13_COMPAT": 116
+  },
+  "minimumTemperatureKelvin": 1,
+  "maximumTemperatureKelvin": 10000,
+  "catalogSha256": "0aa2cf024521e33431483a131e4b89fa1645cdc9e8d84b48a74283fa42de42e5"
+}

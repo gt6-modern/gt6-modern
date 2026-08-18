@@ -4,7 +4,6 @@ package org.gt6modern.neoforge.fluid;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.util.List;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.gt6modern.core.fluid.FluidId;
@@ -17,17 +16,23 @@ class FluidStackAdapterTest {
 
     @Test
     void everyApprovedFluidRoundTripsByStableIdentityAndAmount() {
-        List<FluidId> ids = List.of(
-            StarterFluids.WATER,
-            StarterFluids.STEAM,
-            StarterFluids.DISTILLED_WATER,
-            StarterFluids.MOLTEN_COPPER,
-            StarterFluids.MOLTEN_TIN,
-            StarterFluids.MOLTEN_BRONZE
-        );
+        java.util.List<FluidId> ids = new java.util.ArrayList<>();
+        ids.add(StarterFluids.WATER);
+        ids.addAll(Gt6Fluids.catalog().entries().stream().map(entry -> entry.id()).toList());
         for (FluidId id : ids) {
             FluidVolume expected = new FluidVolume(id, 37);
             assertEquals(expected, adapter.toCore(adapter.toPlatform(expected)).orElseThrow());
+        }
+    }
+
+    @Test
+    void everyOwnedFluidTypePreservesPhysicalCatalogProperties() {
+        for (var entry : Gt6Fluids.catalog().entries()) {
+            var type = Gt6Fluids.source(entry.id()).get().getFluidType();
+            assertEquals(entry.temperatureKelvin(), type.getTemperature());
+            assertEquals(entry.density(), type.getDensity());
+            assertEquals(entry.viscosity(), type.getViscosity());
+            assertEquals(entry.luminosity(), type.getLightLevel());
         }
     }
 

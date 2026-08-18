@@ -155,13 +155,7 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.STATELESS_ATTACHMENT,
             ATTACHMENT_RATIONALE
         ));
-        for (ResourceLocation bucketId : List.of(
-            Gt6Items.STEAM_BUCKET_ID,
-            Gt6Items.DISTILLED_WATER_BUCKET_ID,
-            Gt6Items.MOLTEN_COPPER_BUCKET_ID,
-            Gt6Items.MOLTEN_TIN_BUCKET_ID,
-            Gt6Items.MOLTEN_BRONZE_BUCKET_ID
-        )) {
+        for (ResourceLocation bucketId : Gt6Items.fluidBuckets().keySet()) {
             declarations.add(new ItemStateDeclaration(
                 bucketId,
                 ItemStateOwnership.VANILLA_FLUID_CONTAINER,

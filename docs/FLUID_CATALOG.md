@@ -1,4 +1,22 @@
-# Phase 6 fluid catalog
+# Fluid catalog
+
+## T127C complete catalog
+
+T127C supersedes the earlier runtime scope limit with 681 GT6-owned identities:
+637 liquids, 42 gases and 2 plasmas. The generated catalog now owns exact
+legacy state, material-unit amount, temperature (including recursively resolved
+material references), density, viscosity, luminosity, tags, aliases and source
+provenance. NeoForge maps those properties to the complete registered fluid,
+type and bucket surface. All 152 fixed 250 mB `MultiItemBottles` identities have
+conservation-tested full/empty item capabilities. See D072 and
+`T127C_COMPLETE_FLUID_REPORT_2026-08-18.zh_CN.md` for the current audit.
+
+The following section records the original Phase 6 vertical slice and remains
+useful as provenance for its first recipe/machine consumers. Its four-fluid
+scope limit and provisional adapter density/viscosity values are historical;
+the generated T127C catalog is authoritative for current runtime properties.
+
+## Phase 6 starter slice
 
 Phase 6 adds only the four identities required by an inspected machine output
 and one real GT6 alloy recipe. Water and steam remain the T050 identities.

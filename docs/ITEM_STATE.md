@@ -14,9 +14,9 @@ inventory, active recipes, fluids, topology or energy into the item. A later
 machine-retention feature would be a separate gameplay decision with explicit
 loss/duplication tests, not an automatic serialization shortcut.
 
-## T071 audit, extended by T103, T127 and T127B
+## T071 audit, extended by T103 and T127A–T127C
 
-The current 1,975 items are classified as follows:
+The current 2,651 items are classified as follows:
 
 | Category | Count | State owner |
 |---|---:|---|
@@ -25,11 +25,11 @@ The current 1,975 items are classified as follows:
 | Machine BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
 | Transport BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
 | Side-attachment items | 5 | Configuration/state begins only on a placed host side |
-| Full fluid buckets | 5 | Vanilla bucket item identity |
+| Full fluid buckets | 681 | Vanilla bucket item identity |
 | Capability-derived form containers | 326 | Persistent namespaced material Data Component; form remains registry identity |
 | Standalone durable tools/armour | 503 | Vanilla durability/equipment components |
 | Standalone books | 31 | Vanilla book-component family |
-| Standalone bottles/cans | 275 | Vanilla container-component family; fluid semantics finish in T127C |
+| Standalone bottles/cans | 275 | Vanilla container-component family; 152 fixed bottles expose exact fluid capabilities |
 | Stateless standalone items | 588 | Registry identity plus vanilla stack count |
 | Standalone BlockItems | 101 | Registry identity; placed subsystem state remains block-owned |
 
@@ -40,6 +40,10 @@ their owner; all other items remain assigned to vanilla or external owners.
 The 119 placeable forms copy it into schema-1 BlockEntity state and preserve it
 through pick/drop. `Gt6ItemStateAudit` enumerates every runtime item and fails
 startup if the registry/component boundary diverges from these declarations.
+T127C adds 676 buckets beyond the five-fluid starter set and completes 152
+fixed bottles through item fluid capabilities. Their selected contents are
+represented by the resulting registry item identity, so neither path needs a
+second custom Data Component.
 
 When a real item-owned use case arrives, its component must have a stable ID,
 validated codec, network codec only when client presentation requires it,

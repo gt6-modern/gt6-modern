@@ -12,8 +12,15 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FixedFluidContainerDefinition;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.fluid.EmptyFixedFluidContainerHandler;
+import org.gt6modern.neoforge.fluid.FixedFluidContainerHandler;
 import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
@@ -27,6 +34,8 @@ import org.gt6modern.neoforge.item.MaterialFormItem;
 public final class Gt6Items {
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
+    private static final CompleteFluidCatalog COMPLETE_FLUID_CATALOG =
+        CompleteFluidCatalog.loadDefault();
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_FORM_ITEMS =
         registerCatalogFormItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_STANDALONE_ITEMS =
@@ -39,6 +48,8 @@ public final class Gt6Items {
         registerDeepslateOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> FLUID_BUCKETS =
+        registerFluidBuckets();
     public static final Supplier<? extends Item> KINETIC_CRUSHER =
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             Gt6Blocks.KINETIC_CRUSHER_ID.getPath(),
@@ -107,39 +118,26 @@ public final class Gt6Items {
         );
     public static final ResourceLocation STEAM_BUCKET_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "steam_bucket");
-    public static final Supplier<? extends Item> STEAM_BUCKET = Gt6Registries.ITEMS.register(
-        STEAM_BUCKET_ID.getPath(),
-        () -> new BucketItem(
-            Gt6Fluids.STEAM.get(),
-            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
-        )
-    );
+    public static final Supplier<? extends Item> STEAM_BUCKET = fluidBucket(STEAM_BUCKET_ID);
     public static final ResourceLocation DISTILLED_WATER_BUCKET_ID = bucketId("distilled_water");
-    public static final Supplier<? extends Item> DISTILLED_WATER_BUCKET = bucket(
-        DISTILLED_WATER_BUCKET_ID,
-        Gt6Fluids.DISTILLED_WATER
-    );
+    public static final Supplier<? extends Item> DISTILLED_WATER_BUCKET =
+        fluidBucket(DISTILLED_WATER_BUCKET_ID);
     public static final ResourceLocation MOLTEN_COPPER_BUCKET_ID = bucketId("molten_copper");
-    public static final Supplier<? extends Item> MOLTEN_COPPER_BUCKET = bucket(
-        MOLTEN_COPPER_BUCKET_ID,
-        Gt6Fluids.MOLTEN_COPPER
-    );
+    public static final Supplier<? extends Item> MOLTEN_COPPER_BUCKET =
+        fluidBucket(MOLTEN_COPPER_BUCKET_ID);
     public static final ResourceLocation MOLTEN_TIN_BUCKET_ID = bucketId("molten_tin");
-    public static final Supplier<? extends Item> MOLTEN_TIN_BUCKET = bucket(
-        MOLTEN_TIN_BUCKET_ID,
-        Gt6Fluids.MOLTEN_TIN
-    );
+    public static final Supplier<? extends Item> MOLTEN_TIN_BUCKET =
+        fluidBucket(MOLTEN_TIN_BUCKET_ID);
     public static final ResourceLocation MOLTEN_BRONZE_BUCKET_ID = bucketId("molten_bronze");
-    public static final Supplier<? extends Item> MOLTEN_BRONZE_BUCKET = bucket(
-        MOLTEN_BRONZE_BUCKET_ID,
-        Gt6Fluids.MOLTEN_BRONZE
-    );
+    public static final Supplier<? extends Item> MOLTEN_BRONZE_BUCKET =
+        fluidBucket(MOLTEN_BRONZE_BUCKET_ID);
 
     private Gt6Items() {
     }
 
     static void bootstrap(IEventBus modEventBus) {
         modEventBus.addListener(Gt6Items::onCommonSetup);
+        modEventBus.addListener(Gt6Items::registerFluidContainerCapabilities);
     }
 
     public static Map<ResourceLocation, Supplier<? extends Item>> materialFormItems() {
@@ -160,6 +158,10 @@ public final class Gt6Items {
 
     public static Map<ResourceLocation, Supplier<? extends Item>> catalogBlockItems() {
         return CATALOG_BLOCK_ITEMS;
+    }
+
+    public static Map<ResourceLocation, Supplier<? extends Item>> fluidBuckets() {
+        return FLUID_BUCKETS;
     }
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogFormItems() {
@@ -213,6 +215,16 @@ public final class Gt6Items {
                 new Item.Properties().durability(128)
             );
         }
+        FixedFluidContainerDefinition fixedContainer = COMPLETE_FLUID_CATALOG.fixedContainer(
+            org.gt6modern.core.registry.NamespacedId.parse(
+                Gt6ModernCore.MOD_ID + ":" + entry.registryPath()
+            )
+        ).orElse(null);
+        if (fixedContainer != null) {
+            return new Item(new Item.Properties()
+                .craftRemainder(Items.GLASS_BOTTLE)
+                .stacksTo(1));
+        }
         Item.Properties properties = new Item.Properties();
         if (entry.stateOwnership().equals("VANILLA_DURABILITY")) {
             properties.durability(256);
@@ -220,6 +232,24 @@ public final class Gt6Items {
             properties.stacksTo(entry.stackSize());
         }
         return new Item(properties);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerFluidBuckets() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        COMPLETE_FLUID_CATALOG.entries().forEach(entry -> {
+            ResourceLocation id = bucketId(entry.id().value().path());
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
+                id.getPath(),
+                () -> new BucketItem(
+                    Gt6Fluids.source(entry.id()).get(),
+                    new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
+                )
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate fluid BucketItem: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
     }
 
     private static ArmorItem.Type armorType(String legacyIdentity) {
@@ -310,15 +340,46 @@ public final class Gt6Items {
         });
     }
 
+    private static void registerFluidContainerCapabilities(RegisterCapabilitiesEvent event) {
+        COMPLETE_FLUID_CATALOG.fixedContainers().forEach(definition -> {
+            ResourceLocation itemId = ResourceLocation.parse(definition.fullItemId().toString());
+            Supplier<? extends Item> item = CATALOG_STANDALONE_ITEMS.get(itemId);
+            if (item == null) {
+                throw new IllegalStateException("Missing fixed-container item: " + itemId);
+            }
+            event.registerItem(
+                Capabilities.FluidHandler.ITEM,
+                (stack, ignored) -> new FixedFluidContainerHandler(
+                    stack,
+                    definition,
+                    new FluidStack(
+                        Gt6Fluids.source(definition.contents().fluidId()).get(),
+                        Math.toIntExact(definition.contents().amountMb())
+                    )
+                ),
+                item.get()
+            );
+        });
+        event.registerItem(
+            Capabilities.FluidHandler.ITEM,
+            (stack, ignored) -> new EmptyFixedFluidContainerHandler(
+                stack, COMPLETE_FLUID_CATALOG.fixedContainers()
+            ),
+            Items.GLASS_BOTTLE
+        );
+    }
+
     private static void validateRuntimeRegistry() {
         if (CATALOG_FORM_ITEMS.size() != 326
                 || CATALOG_STANDALONE_ITEMS.size() != 1_397
-                || CATALOG_BLOCK_ITEMS.size() != 101) {
+                || CATALOG_BLOCK_ITEMS.size() != 101
+                || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()) {
             throw new IllegalStateException("Incomplete catalog Item registration");
         }
         validateItems(CATALOG_FORM_ITEMS);
         validateItems(CATALOG_STANDALONE_ITEMS);
         validateItems(CATALOG_BLOCK_ITEMS);
+        validateItems(FLUID_BUCKETS);
         for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
                 : MATERIAL_FORM_ITEMS.entrySet()) {
             ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
@@ -396,17 +457,10 @@ public final class Gt6Items {
         return ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, path);
     }
 
-    private static Supplier<? extends Item> bucket(
-        ResourceLocation id,
-        Supplier<net.minecraft.world.level.material.Fluid> fluid
-    ) {
-        return Gt6Registries.ITEMS.register(
-            id.getPath(),
-            () -> new BucketItem(
-                fluid.get(),
-                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
-            )
-        );
+    private static Supplier<? extends Item> fluidBucket(ResourceLocation id) {
+        Supplier<? extends Item> item = FLUID_BUCKETS.get(id);
+        if (item == null) throw new IllegalStateException("Missing fluid bucket: " + id);
+        return item;
     }
 
     private static void validateBucket(

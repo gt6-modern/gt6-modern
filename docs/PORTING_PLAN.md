@@ -1429,6 +1429,17 @@ Migrate every GT6-owned liquid, gas, plasma and container identity used by the
 base progression. Resolve aliases and preserve temperature/state/container
 semantics. Fluid/item conversions must be conservation tested.
 
+Completed under D072. A deterministic generator resolves 681 GT6-owned runtime
+fluids (637 liquids, 42 gases and 2 plasmas), all 453 legacy `FL` alias
+candidates and 152 fixed `MultiItemBottles` containers from the pinned source.
+Pure core owns phase, amount-per-material-unit, temperature, density, viscosity,
+luminosity, tags, provenance and exact all-or-nothing container conversions.
+NeoForge registers the complete fluid/type/bucket surface, phase tags, bilingual
+keys and reversible item capabilities for both full bottles and empty glass
+bottles. Exhaustive tests prove every fixed-container fill/drain round trip and
+quantity conservation. The semantic ledger now has 2,402 terminal, 1,290
+partial and 25,427 unreviewed entries; Phase 12 therefore remains open.
+
 ## T127D — Energy, transport and covers required by the complete machine set
 
 Implement the remaining RU, HU and EU families without collapsing them into
@@ -1498,9 +1509,9 @@ The fail-closed ledger infrastructure is implemented under D069. Normal
 `check` verifies that the tracked ledger exactly matches the inventory and
 reviewed resolution batches without claiming completeness. The separate
 `verifyPhase12Coverage` task is the T129 exit gate. Its current honest baseline
-after T127B is 1,949 terminal entries, 1,290 partial entries and 25,880
-`UNREVIEWED` entries. Material/form identity closure is visible but does not
-count as Phase 12 completion.
+after T127C is 2,402 terminal entries, 1,290 partial entries and 25,427
+`UNREVIEWED` entries. Material/form/fluid identity closure is visible but does
+not count as Phase 12 completion.
 
 ## T129 — Phase 12 full-content exit gate
 

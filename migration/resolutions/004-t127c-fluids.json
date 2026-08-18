@@ -1,0 +1,4076 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t127c-complete-fluid-aliases",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "fluids/aerotheum-36ad0b29629dcae3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:aerotheum",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/air-8e7663c57867af18",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:air",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/applesmoothie-931851fd70ea1ed9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:applesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/applevinegar-26f456bdcb9f6e34",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:applevinegar",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/apricotsmoothie-76f690d668f60a14",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:apricotsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/argon-83402f739e98346e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:argon",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/bananasmoothie-4f5feafb42e3e205",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:bananasmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/bawls-c3b9c5ae9453b26f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:bawls",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/bbqsauce-5a0208efa37e87d6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:bbqsauce",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/beer-171eb772ac022e38",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:beer",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/beetjuice-28015ab81e7960cb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:beetjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beerale-b3a59412ca346f76",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beercorn-2a3ae09a49867c46",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beerlager-fbbab3f06da77ccc",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beerrye-bdd30434cfd31571",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beerstout-831f30fd77d62496",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.beerwheat-340d4fb7fdf2cb4b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandyapple-085fd07fd706566b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandyapricot-07c1b71b1da4b72f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandycherry-2d24a5a2db2eb13a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandycitrus-b60dd144642b61ff",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandyelderberry-b90b3cb89879167a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandyfruit-ec4958ba7cd842f9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandygrape-87aa2671d5b563f3",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandypear-f60d489aa4ad6092",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.brandyplum-c6185b12570b1686",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.ciderapple-645772bcdf962739",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_ciderapple",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.ciderpeach-482cac561108df04",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.ciderpear-622cc2b2e14f1fb9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juice-e6b7b3e98db9e0ec",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceapple-a98c600590ec8a61",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceapple",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceapricot-1ad8f9a3fefc1e11",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceapricot",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicebanana-9d436bb7efc6e865",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicebanana",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicecarrot-856056dbe9974d59",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicecarrot",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicecherry-419a81e983e2b628",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicecherry",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicecranberry-5593b2703beea07c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicecranberry",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceelderberry-661af17d70130357",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceelderberry",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicegrapefruit-c710d2bfee059040",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicegrapefruit",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicelemon-5b21cac739c97190",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicelemon",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicelime-a9af1fd9140a7782",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicelime",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceolive-1236d7530a789ba0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceolive",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceorange-f77c7d0de865aac6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceorange",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicepeach-c874ba008af657b1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicepeach",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicepear-72990787d03f5260",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicepear",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicepineapple-85af51eb63b6f9dd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicepineapple",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceplum-642f70921c96ce7d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceplum",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juiceredgrape-ce1893a3edb5be6c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juiceredgrape",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicetomato-9b525ac6896c2dff",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicetomato",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.juicewhitegrape-64feb2006a5fd7b5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_juicewhitegrape",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueuralmond-863e4d806d7a175c",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueuranise-dc266798a85e5093",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurbanana-2106b5a134659462",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurblackberry-9fb489bbc8e1f1b6",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurblackcurrant-6263efd9497bfa17",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurcherry-c03e724c52d90193",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurchocolate-e3bb5f220c2cc9dd",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurcinnamon-871a285760b8869e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurcoffee-0f2ee80300b2186f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurhazelnut-20e6e435b75f182a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurherbal-4769cf4958f8047b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurlemon-a69de4dbad47cd63",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurmelon-818a9f2191ea86d3",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurmint-e7135658e1f208b2",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurorange-4516c7e9faadaf1f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurpeach-a99359d24aaacbe7",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liqueurraspberry-79ffd76a5dc3f21d",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorapple-51e4d420aa877d5e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorapricot-24b6922ab29f3516",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorcherry-87231eccc68b7fda",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorelderberry-b992d4180f7ce342",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorfruit-c24851bc311d054c",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.liquorpear-ce7370258f23d050",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.mashcorn-fb27b0085f0e41eb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_mashcorn",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.mashgrain-51b185ed1e917ae2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_mashgrain",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.mashrye-f467eb34ead85194",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_mashrye",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.mashwheat-7b671090acf5aaf8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_mashwheat",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.rumdark-4a053f62e6cae794",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_rumdark",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.rumwhite-e92de74903b3e2c8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_rumwhite",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.spiritgin-0ea4fe0746335997",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.spiritneutral-08519a78af08b203",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.spiritsugarcane-81cd0a165a7b5050",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.tequila-b722fa6b2c495475",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.vodka-35a823ec83c6541e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_vodka",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.whiskey-169277359a9d6178",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.whiskeycorn-4cafc80bca86ee5f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.whiskeyrye-977606d19a7095d4",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.whiskeywheat-44bc8240790adbec",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_whiskeywheat",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.wineagave-404e5816923395ae",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.wineapricot-8aa18dbf3cba0dfd",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winebanana-b0bf6b1c3d398994",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winecarrot-41fc4cf812b8ae42",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winecherry-34e05787e177149a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winecitrus-72f06ad6558bed56",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winecranberry-d9727d37483c5fb9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.wineelderberry-d25372ac55cdd476",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winefortified-389af972535c220f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winepineapple-f7fe8bca4c967b55",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_winepineapple",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.wineplum-31a5dfeff890bea9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winered-06ac1130bf2b77ba",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_winered",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winesparkling-959fe2ceeaabdbc5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winetomato-595befbb89916d5f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/binnie.winewhite-58d8f1c8cc732638",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:binnie_winewhite",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/biodiesel-e98ce80bc7ee6a11",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/bioethanol-9d47b55242fca496",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:bioethanol",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/biofuel-5776ff4abf819e4b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/biomass-5491e16f01949ba4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:biomass",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/blackberryjuice-adc3f14ce43a1a7c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:blackberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/blackberrysmoothie-847b9dafd80dd6e3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:blackberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/blaze-27876786e7e3e2a1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:blaze",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/blood-bb1587a0200a7da2",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/blueberryjuice-f40da05a51a1f5e8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:blueberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/blueberrysmoothie-db4eb6c57ba30c9c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:blueberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/boilingwater-d08e95a26a2193d5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/brine-eeefc640adcc7dad",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/butane-7d9ebcccc8da1fba",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:butane",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cactusfruitjuice-2e96f9f1b49d5d5a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/cactuswater-cd95e5966d48ef43",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:cactuswater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/canevinegar-d1b2f9e4462f7c8a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:canevinegar",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/canolaoil-620ad40ef33bf11f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/carbondioxide-e68e5c9c8f4c3b01",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:carbon_dioxide",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/chargedmatter-6873fb0b62a751d2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:chargedmatter",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cherrysmoothie-27696f19c26b31e9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:cherrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/chillysauce-c43bc19050e9752e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:chillysauce",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/chocolatecream-171265c843c2a883",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:chocolatecream",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/coconutcream-d2b0b37c90825bdb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:coconutcream",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/coconutmilk-7dc3f25dd46e6a93",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:coconutmilk",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/coconutsmoothie-8937f604e7b0b196",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:coconutsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cold_water-b3930b406fde324e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/concrete-0a8f782b00ca79d7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:concrete",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cranberrysmoothie-816827a4e34db9b3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:cranberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/creosote-42182c61add5d457",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:creosote",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cryotheum-d4997d496c1fddf1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:cryotheum",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/cucumberjuice-94185d98106af7e5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/currantjuice-84f4c4b8a10e856b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:currantjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/currantsmoothie-14ace6752cb7d665",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:currantsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/darkbeer-43ef4bcd81da4b1d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:darkbeer",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/datejuice-20f0946b01c1caa7",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/deuterium-fb2929c72aef672d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:deuterium",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/diesel-8d4d2a54a0cce666",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:diesel",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/dragonbreath-0839d9a70f222bb5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:dragonbreath",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/elderberrysmoothie-6ced0bcfbc51bbe8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:elderberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ender-08cda306be47fd58",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/enderair-ef8597776f9897b1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:enderair",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/endergoo-777336a5543fa00f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/error-d0acb915bc33ccd7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:error",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ethylene-09521f537432d0c1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ethylene",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fieryblood-811a3dd2b336a6c7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fieryblood",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fierytears-0a9e885804d0ad94",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fierytears",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/figjuice-9b6a93fe5d32104c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:figjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/figsmoothie-dbef2a93c70e9ca2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:figsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fishoil-169959469a1fd7c1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fish_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fluidrubbertreesap-dc0131d9ff237c31",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/for.honey-6af62423f58b077c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:for_honey",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fruitsmoothie-21e7425917b7c772",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fruitsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/fuel-ea0815d8cf285b39",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fuel",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/gas_natural_gas-74430f233bcd244d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:gas_natural_gas",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/glass-57ca3d138b34e36a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:glass",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/glenmckenner-98b9029d74111d13",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:glenmckenner",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/glowstone-9b474b423df6d52e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/glue-b2250802add0c88a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:glue",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/gooseberryjuice-a4870ac0d33a3d60",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:gooseberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/gooseberrysmoothie-e308fee2db609c9f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:gooseberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grapefruitsmoothie-65f9919039d38911",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grapefruitsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grapejuice-334e3e67ee530d2b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grapejuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grapesmoothie-3a86f0a6fa261d09",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grapesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grc.applecider0-c8e90a9caf39de2c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grc_applecider0",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grc.grapewine0-397f1c99807698ae",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grc_grapewine0",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grc.honey-6f828fef288a6345",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grc_honey",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grccore.saltwater-06a0abfdbd05625e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/grcmilk.cream-8d231450033da7a5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grcmilk_cream",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/grcmilk.milk-a476c6c82f8ef80d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:grcmilk_milk",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/heavyoil-548a341cbb742a16",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/helium-3-d8277d9cc30639bf",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/helium-a63c5f2b12d46e15",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:helium",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hellderberryjuice-87a86c81160a5655",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hellderberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hempoil-7416abfc9a28c398",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hemp_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/holywater-82020b0a66077e33",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:holy_water",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/honey-d4914b0ad00b14ec",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:honey",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/honeydew-076b8431bada5f86",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:honeydew",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hopsmash-c20b6486451a77e6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hopsmash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hot_water-fe80f6802870acc4",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/hotcarbondioxide-bcba1fc7fbd3213a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotcarbondioxide",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotcrude-ab356ec96805a120",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/hotfryingoil-489a1a750eca8b9d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotfryingoil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotheavywater-54320d1ecf2d5f5a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotheavywater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hothelium-5c2cc6cc2a1dfe12",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hothelium",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotmoltenlicl-ab6d59c746732383",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotmoltenlicl",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotmoltensodium-134e9f98768f88f1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotmoltensodium",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotmoltentin-a8b4ce6bc39003c2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotmoltentin",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hotsemiheavywater-5b3cdad1d6fd2992",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hotsemiheavywater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hottritiatedwater-b036507add3a1375",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hottritiatedwater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/hydrogen-5d42e681a393fe75",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:hydrogen",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2biomass-32ac374d144e62e1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2biomass",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2constructionfoam-3cc49f769ce1c084",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2constructionfoam",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2coolant-e25427d170612d3c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2coolant",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2distilledwater-1c889fa55ef47a0d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:distilled_water",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2hotcoolant-d8d8c089c75c9c3a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2hotcoolant",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2hotwater-bfd3da2f66a5162f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/ic2pahoehoelava-3181184bb79bbf1b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2pahoehoelava",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ic2steam-de21a3839aa27271",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/ic2superheatedsteam-86e69704790c8fd9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/ic2uumatter-d574d8a094b307e0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ic2uumatter",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ice-dac993089f8758e1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/icetea-eece1a0acf3dc700",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:icetea",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/indigo-e2c012b99b2a2512",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:indigo",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/juice-9ce18b346ef01e29",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:juice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/kerosine-92c97c12f35191f6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:kerosine",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ketchup-ef313468efebaa74",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ketchup",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/kiwijuice-2c185c49c78c8669",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:kiwijuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/kiwismoothie-b2c59fd428332b75",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:kiwismoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/latex-5992f92b5200af57",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:latex",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/lava-1ee2f16db3d59d58",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "minecraft:lava",
+      "decision": "D072",
+      "evidence": "Vanilla Minecraft owns this base fluid identity; the T127C adapter uses the cited modern registry fluid.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/lemonsmoothie-64e1fea49cb6e8d7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:lemonsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/lightoil-f910031a7291cea3",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/limesmoothie-9ccee96872b756cd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:limesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/limoncello-9a0c835d0dbd3bcb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:limoncello",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/linoil-068a31d241df99ac",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:lin_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/liquid_extra_heavy_oil-76a19b15ad52d678",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:liquid_extra_heavy_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/liquid_heavy_oil-44c9348c94df4e9a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:liquid_heavy_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/liquid_light_oil-ae32e7494914a465",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:liquid_light_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/liquid_medium_oil-1553829d377c6db9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:liquid_medium_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/liquidmethane-3ebef9275f590a2e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/liquidnitrogen-bac03d03747a5acc",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/liquidoxygen-c2b7aa61e511b7bd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:liquidoxygen",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/lpg-83c3e802d987423e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/lubricant-d1b5a89c9c360ef9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:lubricant",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mana-17d1e5ed280f5537",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/mangojuice-be44835b7851d76c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mangojuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mangosmoothie-502834e518d6a831",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mangosmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/maplesap-4194084fe9f8fc48",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:maplesap",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/maplesyrup-8489518ea95b5836",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:maplesyrup",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mayo-1d600cfd6ca48783",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mayo",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mead-13500d5779d7f656",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mead",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/medicine.heal-8d798625f5a0204c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:medicine_heal",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/medicine.laxative-6e5e472b423dc080",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:medicine_laxative",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/melonjuice-bd89645d8c0ed7ae",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:melonjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/melonsmoothie-a5032acc6f89a055",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:melonsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/methane-7add8dc2c0892ae6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:methane",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/milk-b5b7f3d4a7768e95",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:milk",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mineralsoda-b8c7fae4d6e8bd55",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mineralsoda",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mobessence-d7d606840c55ce8b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/molten.brass-d99944a9fa3ce6a6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:molten_brass",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/molten.calcite-c25394690d0693c7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:molten_calcite",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/molten.enderpearl-94e93f1d0170e8a8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:molten_ender_pearl",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/molten.redstone-1aec8b03a638041d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:molten_redstone",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/molten.zinc-fd125b959cdb0aa8",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:molten_zinc",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/mushroomsoup-72cedc2f151793f5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:mushroomsoup",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/myst.ink.black-9bfc009feaa6dfb0",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/neon-5155926da5cb3afd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:neon",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/netherair-b8a3273168d022d9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:netherair",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/neutralmatter-ae7d58ea6cfdd52e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:neutralmatter",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/nitrogen-007e52af021f2c05",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nitrogen",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/nutella-c305bfd32a4bd038",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nutella",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/nutoil-f36534b1993edb85",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nut_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/oil-fd2a19da2392d182",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/onionjuice-24f091fed7b33181",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/ooze-dfe7343fd421ef5d",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/orangesmoothie-b24e07f3fe1dafd1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:orangesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/oxygen-68be1a11db3cd1d5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:oxygen",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/papayajuice-99fc5f2c1d076dd1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:papayajuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/papayasmoothie-cb254e07f59ebf43",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:papayasmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/peachsmoothie-bc791971696e5ec4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:peachsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/peanutbutter-b3ebccc729488405",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:peanutbutter",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pearsmoothie-0becfe1a39b07e8a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pearsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/persimmonjuice-08e356d3fa613dd9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:persimmonjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/persimmonsmoothie-7c558751c0872869",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:persimmonsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/petrol-922110513e961475",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:petrol",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/petrotheum-b2c39d6d1c368cda",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:petrotheum",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pina.colada-d11c5fea09a4fc65",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pina_colada",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pineapplesmoothie-e883164898fe8f2a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pineapplesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pinkslime-9d5316d6b4b342a7",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/plantoil-796c1b4458574a2b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/plumsmoothie-f95e5a84c288c74e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:plumsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/poison-83247d53e6c1881b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/pomegranatejuice-a56b20263bf2a3aa",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pomegranatejuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pomegranatesmoothie-21f7d6acd95b11c3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pomegranatesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potatojuice-724b8e2083f3858b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potatojuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.alcopops-e8c2bf8aea64320f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_alcopops",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.ambrosia-4b1955120ab30a7d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_ambrosia",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.awkward-31a3f1443132e9cf",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_awkward",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.cavejohnsonsgrenadejuice-8278565bc9406fc4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_cavejohnsonsgrenadejuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage-e970179d5a6a3730",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage.lingering-04bd590982c85b5a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage.splash-f986b9d6b908bfe4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage.strong-11a05b65cd4dc856",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage.strong.lingering-000b4b52404c9326",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.damage.strong.splash-c2718436ecfa5f0e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_damage_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.diablosauce-5700351acd2f557f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_diablosauce",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.diablosauce.strong-fdb5fbb262da3931",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_diablosauce_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.diabolosauce-6b7451c8c3288206",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_diabolosauce",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.dragonblood-4dc04e7fbcc22f74",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_dragonblood",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.dressing-9226a2cf90aa2c97",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_dressing",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance-4066c627515b2717",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance.lingering-4d2b592083a4bf86",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance.long-1809d63ca1d58900",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance.long.lingering-57863cf6a905e12d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance.long.splash-cdb55a65e5fc5f44",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.fireresistance.splash-5f3e1e7c8d3f8da3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_fireresistance_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health-0cf33ff244ac70ae",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health.lingering-31a768e28dff2eef",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health.splash-a919c7d0f733445d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health.strong-9d4cd5673ba6ca4c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health.strong.lingering-eafacf915da1f04e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.health.strong.splash-fb0e4de3b7b3397b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_health_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.hotsauce-7a885df57b26b836",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_hotsauce",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility-da1a10239128255c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility.lingering-d33fa257f7ddbb11",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility.long-0f6fe6bdb854c946",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility.long.lingering-2f2456572cc83246",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility.long.splash-44b2910c1e208b65",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.invisibility.splash-055f2a95744e0bba",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_invisibility_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump-e8b95dfbcf8bcf51",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump.lingering-141c94f88e92cac2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump.splash-232e1dc1add1e94a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump.strong-5a9026658d537677",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump.strong.lingering-94ece4abda11457e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.jump.strong.splash-74d191e020fa4c94",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_jump_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.lemonade-96ef0d659a7487da",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_lemonade",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.leninade-729f0cd3600c67cb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_leninade",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.mineralwater-4bb9a6bfae7bea56",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_mineralwater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.mundane-cd0bfab4b6e06c07",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_mundane",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision-2fb67db414397d6d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision.lingering-ed7981c95d2cc8a5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision.long-8144acd31985592d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision.long.lingering-0c94e37c066629e0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision.long.splash-db2acc59d8e2b99b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.nightvision.splash-6810d4d4d7b221f2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_nightvision_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison-910e6923fb99d576",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.lingering-79338f258e7553fd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.long-dae913941b53fa86",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.long.lingering-d23d0a5870e38d22",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.long.splash-abfaebb36b1b210a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.splash-c59ae9ecee355f88",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.strong-9d343e46ef97e8c2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.strong.lingering-b13a94edbbd4978d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.poison.strong.splash-b2642e82db856dcc",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_poison_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen-9ad1cbaa83d3b31d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.lingering-38f66ae32ed84aa9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.long-81797dd040e1ebe3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.long.lingering-01afd6965dc9184f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.long.splash-f3074797810ad9ff",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.splash-dd097366953397f9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.strong-225287fba8201fde",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.strong.lingering-4a03621a44c54897",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.regen.strong.splash-29b72dd0f8b57b6b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_regen_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.sake-b34133b0cacb0929",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_sake",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness-ef06869f6243c2c3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness.lingering-cba1c1638173446e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness.long-fa97273be9cf23de",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness.long.lingering-dcf54511f1cb1165",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness.long.splash-25ed8104c2e3bc28",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.slowness.splash-6c3f9d1809d6bfef",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_slowness_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed-cbeff2d590481075",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.lingering-d787b30f004e3715",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.long-983be27e6ec67d0d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.long.lingering-3e96f34e139e5268",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.long.splash-7f1fe6a4812a7ed9",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.splash-752d437eccbd0cb1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.strong-7bf0b06b7ed7b9d1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.strong.lingering-a67dfed72bec0aba",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.speed.strong.splash-7315134eee59bbf6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_speed_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength-08edaedfd2230b0e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.lingering-22f5f7f188ed4ebe",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.long-621baff32535ea59",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.long.lingering-e01616880afbddb1",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.long.splash-0a1eae7726efc728",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.splash-63a3a46908d7b542",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.strong-21935979144c2e0c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_strong",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.strong.lingering-0adf2a6e990b0891",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_strong_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.strength.strong.splash-55dd3feec397dadd",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_strength_strong_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.tainted-cdc9d780a60656a0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_tainted",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.thick-a9a95248435d211e",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_thick",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing-88f2c4111e79f879",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing.lingering-75ecec823896415d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing.long-c689eca614e801ed",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing.long.lingering-a84c260010516889",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing.long.splash-150cae9541e3a4fc",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.waterbreathing.splash-b2240e2f7e23a035",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_waterbreathing_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness-2f523c1e718af70b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness.lingering-de48e7adac3f137b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness.long-a8d60f8b9dca7086",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness_long",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness.long.lingering-2c75aae15fbbb375",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness_long_lingering",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness.long.splash-c21388903da828a2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness_long_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/potion.weakness.splash-31509fce1e3d9aa0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:potion_weakness_splash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/propane-4ab5c8cd0598e34d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:propane",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/propylene-ff31b38e404805f4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:propylene",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pumpkinjuice-c52e0d0af5f974e4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pumpkinjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/purelava-70fa7a5078ba8159",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/purpledrink-d0545430acd9402a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:purpledrink",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/purplegrapesmoothie-0dc68bda2edc4387",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:purplegrapesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/pyrotheum-bd3e76fa89994df4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:pyrotheum",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/rainbowsap-10a2948d25a61098",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:rainbowsap",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/raspberryjuice-04ce814835951844",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:raspberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/raspberrysmoothie-1c36ccb73554f87f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:raspberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/rc-ethanol-ba0c3d04fc123186",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/rc-heavy-water-da3fddfed7fd4a8a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/rc-jet-fuel-bd714a4a3bca1ad2",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/rc-liquid-oxygen-b55c2d0966f5c74e",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/rc-lubricant-362f1ed94b16aad5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/rc-oxygen-3e94a5995c190163",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/redgrapesmoothie-02f216f16e6c2c4b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:redgrapesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/redstone-b0883021cef8509f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/reedwater-2c6a7f63ab337051",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:reedwater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/resin-f6d66d23c0a53be5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/ricardosanchez-fc6cbb198446fc92",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ricardosanchez",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ricevinegar-bee99f6532e64cf6",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ricevinegar",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/ricewater-555a3413515c1438",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:ricewater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/riverwater-b75ce8cc1e02c28d",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:riverwater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/rottendrink-f5fa22a33e606e65",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:rottendrink",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/royaljelly-770f4383921c19e5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:royaljelly",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/saltwater-9b2c39fb8c141800",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:saltwater",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/sap-fe15f9a2d95b2604",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/seawater-799bbbef4d5899c2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:sea_water",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/seedoil-04ebf5b558a889a7",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:seed_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/sewage-3bb9c913a38d7bde",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/short.mead-760f9663ec5f6d42",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:short_mead",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/slime-d6115eecadc4657b",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:slime",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/slime.blue-6979d6e18014dc00",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/sludge-aaff20391465c8b5",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/sluicejuice-ac27fcf3408b9ad5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:sluicejuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/soda-a029c3c5f7bde7be",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:soda",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/soulsandoil-0f9a1fd925fd7d15",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:soulsandoil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/soymilk-1bbb0a6b76bd7bad",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:soymilk",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/spectral_dew-0618c6fd183dcdfc",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:spectral_dew",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/spoiledmilk-4e8564ffbb146039",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:spoiledmilk",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/spruceresin-3627f835c09982f6",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/squidink-e2b01f6d91dcc10c",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:squidink",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/stagnantwater-0a042b31512feddf",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/starfruitjuice-82c06b0ae4a89088",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starfruitjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/starfruitsmoothie-15f05e68114e0ec4",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starfruitsmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/steam-b663b1659d112bfb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:steam",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/strawberryjuice-9f6a34bd5e7a082f",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:strawberryjuice",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/strawberrysmoothie-f8544dff933d5565",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:strawberrysmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/sunfloweroil-91f260f0da84db96",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:sunflower_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/swampwater-6b74bc96755310eb",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/sweettea-dbb2a84bca693e85",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:sweettea",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/tar-6010661e9ccceedd",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/tea-146019f3bdf69842",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:tea",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/thoriumsalt-192c271dc84ba8e3",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:thoriumsalt",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/tritium-3b8ec34829826092",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:tritium",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/tropicswater-604cbed55ec4822a",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/turpentine-7416d995163e8e21",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/vinegar-c22cbf1802889650",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:vinegar",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/volcanic_lava_fluid-94f366cfbfb8559c",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/water-484866f6d54750d1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "minecraft:water",
+      "decision": "D072",
+      "evidence": "Vanilla Minecraft owns this base fluid identity; the T127C adapter uses the cited modern registry fluid.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/waterdirty-b0672e50015d65e2",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:water_dirty",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/watergeothermal-7ab393c0da53acb0",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:watergeothermal",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/whaleoil-adc467da9e749a5a",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:whale_oil",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/wheathopsmash-ad2e885aaf7448fb",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:wheathopsmash",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/whitegrapesmoothie-f6a66c43466295d5",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:whitegrapesmoothie",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/wine-f13a546a46b34b60",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:wine",
+      "evidence": "The legacy FL alias resolves to a pinned GT6-owned runtime fluid with preserved phase, temperature, unit amount and container semantics in the T127C catalog.",
+      "testEvidence": [
+        "LegacyFluidCatalogGeneratorTest",
+        "CompleteFluidCatalogTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "fluids/xp-18f5558c1c036f74",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    },
+    {
+      "sourceEntryKey": "fluids/xpjuice-b3fa247d53bb5410",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "The pinned GT6 loader does not create this name; it is an optional foreign-mod/common-registry alias isolated for Phase 13."
+    }
+  ]
+}

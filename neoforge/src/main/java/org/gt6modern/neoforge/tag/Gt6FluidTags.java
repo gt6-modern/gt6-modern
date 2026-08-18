@@ -8,6 +8,10 @@ import net.minecraft.world.level.material.Fluid;
 
 /** Stable data-pack tag identities for the current GT6 Modern fluid batch. */
 public final class Gt6FluidTags {
+    public static final TagKey<Fluid> ALL = local("catalog/all");
+    public static final TagKey<Fluid> LIQUID = local("catalog/liquid");
+    public static final TagKey<Fluid> GAS = local("catalog/gas");
+    public static final TagKey<Fluid> PLASMA = local("catalog/plasma");
     public static final TagKey<Fluid> STEAM = local("steam");
     public static final TagKey<Fluid> DISTILLED_WATER = local("distilled_water");
     public static final TagKey<Fluid> MOLTEN_METAL = local("molten_metal");

@@ -75,12 +75,31 @@ tasks.register('generateFormContentCatalog', JavaExec) {
     args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateFluidCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the complete T127C fluid, alias and fixed-container catalog.'
+    dependsOn classes, generateFormContentCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127B form, item and block catalog.'
     dependsOn classes, verifyMaterialCatalog
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+
+def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127C fluid, alias and fixed-container catalog.'
+    dependsOn classes, verifyFormContentCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
@@ -146,7 +165,7 @@ tasks.named('test', Test) {
 
 tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
-        verifyFormContentCatalog, verifySemanticCoverage
+        verifyFormContentCatalog, verifyFluidCatalog, verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

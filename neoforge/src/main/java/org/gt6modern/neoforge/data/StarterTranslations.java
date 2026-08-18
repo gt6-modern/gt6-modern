@@ -11,6 +11,7 @@ import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.content.FormCatalogEntry;
 import org.gt6modern.core.material.MaterialCatalog;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 
 /** Deterministic starter translation catalogs derived from domain registrations. */
@@ -72,6 +73,15 @@ public final class StarterTranslations {
             "block.gt6modern." + entry.registryPath(),
             locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs()
         ));
+        CompleteFluidCatalog.loadDefault().entries().forEach(entry -> {
+            String path = entry.id().value().path();
+            String name = locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs();
+            translations.put("fluid_type.gt6modern." + path, name);
+            translations.put(
+                "item.gt6modern." + path + "_bucket",
+                locale.equals(ZH_CN) ? name + "桶" : name + " Bucket"
+            );
+        });
     }
 
     private static String englishFormPattern(FormCatalogEntry form) {

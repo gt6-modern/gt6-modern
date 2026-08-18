@@ -543,8 +543,10 @@ public final class ReviewedContentGenerator {
     private static List<String> staleBatchKeys(Batch batch, Set<String> actual, Set<String> expected) {
         Set<String> stale = new TreeSet<>();
         for (MaterialDef material : batch.materials()) {
-            String prefix = "item.gt6modern." + material.modernId() + "_";
-            actual.stream().filter(key -> key.startsWith(prefix) && !expected.contains(key))
+            Set<String> ownedKeys = batch.forms().stream()
+                .map(form -> "item.gt6modern." + material.modernId() + "_" + form)
+                .collect(java.util.stream.Collectors.toSet());
+            actual.stream().filter(key -> ownedKeys.contains(key) && !expected.contains(key))
                 .forEach(stale::add);
         }
         return List.copyOf(stale);

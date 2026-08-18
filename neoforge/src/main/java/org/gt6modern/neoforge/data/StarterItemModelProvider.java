@@ -26,12 +26,7 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         catalog.standaloneItems().forEach(entry -> withExistingParent(
             entry.registryPath(), mcLoc("item/generated")
         ).texture("layer0", standaloneTexture(entry.family(), entry.legacyIdentity())));
-        withExistingParent(Gt6Items.STEAM_BUCKET_ID.getPath(), mcLoc("item/generated"))
-            .texture("layer0", mcLoc("item/bucket"));
-        bucketModel(Gt6Items.DISTILLED_WATER_BUCKET_ID);
-        bucketModel(Gt6Items.MOLTEN_COPPER_BUCKET_ID);
-        bucketModel(Gt6Items.MOLTEN_TIN_BUCKET_ID);
-        bucketModel(Gt6Items.MOLTEN_BRONZE_BUCKET_ID);
+        Gt6Items.fluidBuckets().keySet().forEach(this::bucketModel);
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
