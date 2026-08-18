@@ -28,6 +28,7 @@ import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 
 /** One-slot, one-stack-per-second medium Brass item-pipe endpoint and router. */
 public final class BrassItemPipeBlockEntity extends BlockEntity
@@ -78,6 +79,13 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     @Override
     public SideAttachmentComponent attachments() {
         return attachments;
+    }
+
+    @Override
+    public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        return SideAttachmentHost.super.supportsAttachment(requirement)
+            || requirement == AttachmentHostRequirement.ITEM
+            || requirement == AttachmentHostRequirement.ITEM_PIPE;
     }
 
     @Override

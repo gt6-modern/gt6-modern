@@ -6,8 +6,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 import org.gt6modern.core.Gt6ModernCore;
 
-/** Custom family-specific capabilities; KU is intentionally not Forge Energy. */
+/** Custom native GT packet capabilities; none convert through Forge Energy. */
 public final class Gt6EnergyCapabilities {
+    public static final BlockCapability<Gt6EnergyHandler, Direction> NATIVE_PACKET_ENERGY =
+        BlockCapability.createSided(
+            ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "native_packet_energy"),
+            Gt6EnergyHandler.class
+        );
     public static final BlockCapability<KineticEnergyHandler, Direction> KINETIC =
         BlockCapability.createSided(
             ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "kinetic_push"),

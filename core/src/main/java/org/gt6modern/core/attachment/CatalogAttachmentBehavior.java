@@ -1,0 +1,199 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.attachment;
+
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import org.gt6modern.core.registry.NamespacedId;
+
+/** Generic behavior shell for catalog covers; hosts invoke {@link #evaluate} each tick. */
+public final class CatalogAttachmentBehavior implements AttachmentBehavior {
+    private static final NamespacedId MODE_CHANGED = new NamespacedId(
+        "gt6modern", "cover/catalog_mode_changed"
+    );
+    private static final String INVERTED = "inverted";
+    private static final String OUTWARD = "outward";
+    private static final String SIGNAL = "signal";
+    private static final String MODE = "mode";
+    private static final String SLOT = "slot";
+    private final AttachmentCatalogEntry definition;
+
+    public CatalogAttachmentBehavior(AttachmentCatalogEntry definition) {
+        this.definition = Objects.requireNonNull(definition, "definition");
+    }
+
+    public AttachmentCatalogEntry definition() { return definition; }
+    @Override public AttachmentId id() { return definition.id(); }
+
+    @Override
+    public SideAttachment defaultAttachment() {
+        return new SideAttachment(
+            id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
+            new AttachmentFields(Map.of(SIGNAL, "0", MODE, "0", SLOT, "-1"))
+        );
+    }
+
+    @Override
+    public SideAttachment validate(SideAttachment attachment) {
+        if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2
+                || attachment.state().values().size() != 3) {
+            throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+        }
+        binary(attachment.configuration().require(INVERTED));
+        binary(attachment.configuration().require(OUTWARD));
+        int signal = Integer.parseInt(attachment.state().require(SIGNAL));
+        if (signal < 0 || signal > 15) throw new IllegalArgumentException("Invalid cover signal");
+        int mode = Integer.parseInt(attachment.state().require(MODE));
+        int slot = Integer.parseInt(attachment.state().require(SLOT));
+        if (mode < 0 || mode > 15 || slot < -32_768 || slot > 32_767) {
+            throw new IllegalArgumentException("Invalid catalog cover mode/slot");
+        }
+        return attachment;
+    }
+
+    public AttachmentEvaluation evaluate(SideAttachment attachment, AttachmentMetrics metrics) {
+        validate(attachment);
+        return CatalogAttachmentRuntime.evaluate(
+            definition, metrics.withSelectedMode(mode(attachment)),
+            binary(attachment.configuration().require(INVERTED)),
+            binary(attachment.configuration().require(OUTWARD))
+        );
+    }
+
+    public int mode(SideAttachment attachment) {
+        return Integer.parseInt(validate(attachment).state().require(MODE));
+    }
+
+    public int slot(SideAttachment attachment) {
+        return Integer.parseInt(validate(attachment).state().require(SLOT));
+    }
+
+    public SideAttachment withOutward(SideAttachment attachment, boolean outward) {
+        return validate(attachment).withConfiguration(
+            attachment.configuration().with(OUTWARD, outward ? "1" : "0")
+        );
+    }
+
+    public boolean inverted(SideAttachment attachment) {
+        return binary(validate(attachment).configuration().require(INVERTED));
+    }
+
+    public boolean outward(SideAttachment attachment) {
+        return binary(validate(attachment).configuration().require(OUTWARD));
+    }
+
+    @Override
+    public AttachmentInteractionResult interact(
+        AttachmentSide side,
+        SideAttachment attachment,
+        AttachmentInteraction interaction
+    ) {
+        validate(attachment);
+        if (interaction.action() != AttachmentInteractionAction.USE) {
+            return AttachmentInteractionResult.ignored(attachment);
+        }
+        if (definition.legacyClass().equals("CoverCrafting")) {
+            return AttachmentInteractionResult.handled(attachment, new NamespacedId(
+                "gt6modern", "cover/open_crafting"
+            ));
+        }
+        if (definition.legacyClass().equals("CoverSelectorManual")
+                || definition.legacyClass().equals("CoverSelectorButtonPanel")) {
+            int next = definition.legacyClass().equals("CoverSelectorButtonPanel")
+                ? Math.clamp(interaction.faceU() / 4 + (interaction.faceV() / 4) * 4, 0, 15)
+                : clickedMode(mode(attachment), interaction.faceU(), interaction.faceV());
+            return AttachmentInteractionResult.handled(
+                attachment.withState(attachment.state().with(MODE, Integer.toString(next))),
+                MODE_CHANGED
+            );
+        }
+        String field = interaction.sneaking() ? INVERTED : OUTWARD;
+        boolean next = !binary(attachment.configuration().require(field));
+        return AttachmentInteractionResult.handled(
+            attachment.withConfiguration(attachment.configuration().with(
+                field, next ? "1" : "0"
+            )),
+            MODE_CHANGED
+        );
+    }
+
+    public SideAttachment applyEvaluation(SideAttachment attachment, AttachmentEvaluation evaluation) {
+        validate(attachment);
+        AttachmentFields state = attachment.state()
+            .with(SIGNAL, Integer.toString(evaluation.redstoneSignal()))
+            .with(MODE, Integer.toString(evaluation.selectedMode()));
+        return attachment.withState(state);
+    }
+
+    @Override
+    public AttachmentAccessPolicy accessPolicy(
+        AttachmentSide side,
+        SideAttachment attachment,
+        AttachmentHostState hostState
+    ) {
+        validate(attachment);
+        boolean outward = outward(attachment);
+        if (definition.legacyClass().equals("CoverRetrieverItem")) {
+            return new AttachmentAccessPolicy(true, false, false, true, true);
+        }
+        if (definition.legacyClass().equals("CoverPressureValve")
+                || definition.kind() == AttachmentKind.LOGISTICS_BUS
+                || definition.kind() == AttachmentKind.LOGISTICS_DISPLAY) {
+            return new AttachmentAccessPolicy(false, true, true, true, true);
+        }
+        if (definition.kind() == AttachmentKind.ITEM_MOVER) {
+            return new AttachmentAccessPolicy(
+                true, !outward, outward, true, true
+            );
+        }
+        if (definition.kind() == AttachmentKind.FLUID_MOVER) {
+            return new AttachmentAccessPolicy(
+                true, true, true, !outward, outward
+            );
+        }
+        return AttachmentAccessPolicy.ALLOW_ALL;
+    }
+
+    @Override
+    public Optional<Boolean> controlledHostStopped(
+        AttachmentSide side,
+        SideAttachment attachment,
+        int incomingSignal
+    ) {
+        validate(attachment);
+        if (definition.kind() != AttachmentKind.CONTROLLER) return Optional.empty();
+        if (!definition.legacyClass().equals("CoverControllerRedstone")) {
+            return Optional.empty();
+        }
+        boolean powered = incomingSignal > 0;
+        boolean runsWhenInputOff = binary(attachment.configuration().require(INVERTED));
+        return Optional.of(powered == runsWhenInputOff);
+    }
+
+    @Override
+    public AttachmentFields visualState(SideAttachment attachment) {
+        SideAttachment checked = validate(attachment);
+        return new AttachmentFields(Map.of(
+            SIGNAL, checked.state().require(SIGNAL),
+            MODE, checked.state().require(MODE)
+        ));
+    }
+
+    private static int clickedMode(int current, int faceU, int faceV) {
+        if (faceV >= 1 && faceV <= 4) {
+            if (faceU >= 1 && faceU <= 4) return current == 0 ? 15 : current - 1;
+            if (faceU >= 12 && faceU <= 15) return current == 15 ? 0 : current + 1;
+        }
+        if (faceV >= 9 && faceV <= 12 && faceU >= 2 && faceU <= 14) {
+            int bit = faceU <= 5 ? 8 : faceU <= 8 ? 4 : faceU <= 11 ? 2 : 1;
+            return current ^ bit;
+        }
+        return current;
+    }
+
+    private static boolean binary(String value) {
+        if (value.equals("0")) return false;
+        if (value.equals("1")) return true;
+        throw new IllegalArgumentException("Cover boolean must be 0 or 1: " + value);
+    }
+}

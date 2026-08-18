@@ -42,6 +42,12 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::kineticHandler
         );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.KINETIC_CRUSHER.get(),
+            CrusherBlockEntity::nativeEnergyHandler
+        );
         event.setNonProxyable(Gt6EnergyCapabilities.KINETIC);
+        event.setNonProxyable(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY);
     }
 }

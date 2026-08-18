@@ -34,12 +34,28 @@ class TransportConnectionGeometryTest {
 
     @Test
     void allConnectionMasksAreValidCachedShapes() {
-        for (int mask = 0; mask < 64; mask++) {
-            assertTrue(!TransportConnectionGeometry.shape(mask).isEmpty());
+        for (int diameter = 1; diameter <= 16; diameter++) {
+            for (int mask = 0; mask < 64; mask++) {
+                assertTrue(!TransportConnectionGeometry.shape(mask, diameter).isEmpty());
+            }
         }
         assertThrows(
             IllegalArgumentException.class,
             () -> TransportConnectionGeometry.shape(64)
         );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> TransportConnectionGeometry.shape(0, 0)
+        );
+    }
+
+    @Test
+    void catalogDiametersProduceExactCenteredBounds() {
+        var twoPixel = TransportConnectionGeometry.shape(0, 2).bounds();
+        assertEquals(7.0 / 16.0, twoPixel.minX);
+        assertEquals(9.0 / 16.0, twoPixel.maxX);
+        var full = TransportConnectionGeometry.shape(0, 16).bounds();
+        assertEquals(0.0, full.minX);
+        assertEquals(1.0, full.maxX);
     }
 }

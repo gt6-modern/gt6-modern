@@ -164,6 +164,14 @@ public final class StarterTranslations {
     private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
         switch (locale) {
             case EN_US -> {
+                translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s Rotational Axle");
+                translations.put("transport.gt6modern.electric_wire", "%1$s %2$s Electric Wire");
+                translations.put("transport.gt6modern.electric_cable", "%1$s %2$s Electric Cable");
+                translations.put("transport.gt6modern.item_pipe", "%1$s %2$s Item Pipe");
+                translations.put("transport.gt6modern.fluid_pipe", "%1$s %2$s Fluid Pipe");
+                translations.put("transport.gt6modern.redstone_wire", "%1$s %2$s Redstone Wire");
+                translations.put("transport.gt6modern.laser_wire", "%1$s %2$s Laser Wire");
+                translations.put("transport.gt6modern.logistics_wire", "%1$s %2$s Logistics Wire");
                 translations.put("block.gt6modern.brass_item_pipe", "Brass Item Pipe");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
@@ -226,6 +234,22 @@ public final class StarterTranslations {
                 translations.put(
                     "message.gt6modern.cover.shutter.removed",
                     "Shutter Cover removed."
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.attached",
+                    "GT6 cover attached."
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.removed",
+                    "GT6 cover removed."
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.mode_outward",
+                    "Cover direction: out of host."
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.mode_inward",
+                    "Cover direction: into host."
                 );
                 translations.put(
                     "message.gt6modern.cover.cover_controller.work_input_on",
@@ -322,6 +346,14 @@ public final class StarterTranslations {
                 );
             }
             case ZH_CN -> {
+                translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s 旋转轴");
+                translations.put("transport.gt6modern.electric_wire", "%1$s %2$s 电线");
+                translations.put("transport.gt6modern.electric_cable", "%1$s %2$s 电缆");
+                translations.put("transport.gt6modern.item_pipe", "%1$s %2$s 物品管道");
+                translations.put("transport.gt6modern.fluid_pipe", "%1$s %2$s 流体管道");
+                translations.put("transport.gt6modern.redstone_wire", "%1$s %2$s 红石线");
+                translations.put("transport.gt6modern.laser_wire", "%1$s %2$s 激光线");
+                translations.put("transport.gt6modern.logistics_wire", "%1$s %2$s 物流线");
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
                 translations.put("fluid_type.gt6modern.distilled_water", "蒸馏水");
@@ -392,6 +424,22 @@ public final class StarterTranslations {
                 translations.put(
                     "message.gt6modern.cover.shutter.removed",
                     "已拆下百叶阀覆板。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.attached",
+                    "已安装 GT6 覆板。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.removed",
+                    "已拆下 GT6 覆板。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.mode_outward",
+                    "覆板方向：从宿主向外。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.catalog.mode_inward",
+                    "覆板方向：向宿主内部。"
                 );
                 translations.put(
                     "message.gt6modern.cover.cover_controller.work_input_on",

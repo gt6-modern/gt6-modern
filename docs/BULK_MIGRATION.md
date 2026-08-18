@@ -91,6 +91,14 @@ transport families and RU/HU/EU are introduced when a real machine batch first
 requires them, but every base-GT6 dependency must be present before the T129
 Phase 12 exit gate.
 
+T127D closes that shared dependency layer before the machine expansion:
+four native energy families, 1,096 loader-expanded transport definitions and
+83 attachment definitions are now cataloged and tested. All 78 cover discovery
+entries are terminal. Energy/transport discovery has zero unreviewed entries:
+19 are migrated, nine optional Flux endpoints are Phase 13 compatibility and
+54 machine-bearing classes remain partial until their actual T127E machines
+exist. This is dependency closure, not Phase 12 completion.
+
 The 20-material batch 001 is a proven pipeline trial. It does not complete
 Phase 12 or authorize Phase 13.
 
@@ -122,6 +130,10 @@ transport, recipe or world behavior belongs to T127C-G.
 `verifySemanticCoverage` is part of normal `check`; it proves deterministic
 current accounting. `verifyPhase12Coverage` additionally requires zero partial
 and zero unreviewed entries and is expected to fail until full migration ends.
+
+After T127D the ledger contains 2,520 terminal, 1,344 partial and 25,255
+unreviewed entries (aggregate digest
+`aebf1e782e38eb7c648872e8a0e577eabb3c2b60f2a3ba13f051980893c8cae0`).
 
 ## T129 completion rule
 

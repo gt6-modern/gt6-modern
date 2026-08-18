@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.transport;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
+import org.gt6modern.core.energy.EnergyConductionResult;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.transport.NativeTransportRuntime;
+import org.gt6modern.core.transport.TransportCatalogEntry;
+import org.gt6modern.core.transport.TransportFamilyId;
+import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.core.transport.TransportMediumProperties;
+import org.gt6modern.core.transport.TransportReservation;
+import org.gt6modern.core.transport.TransportType;
+import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.attachment.SideAttachmentHost;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+/** Persistent server-authoritative node for every data-driven transport definition. */
+public final class CatalogTransportBlockEntity extends BlockEntity
+        implements TypedTransportNodeHost, SideAttachmentHost, Gt6TransportHandler {
+    private static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final String TRANSPORT_DATA = "gt6modern_transport";
+    private static final String SCHEMA_VERSION = "schema_version";
+    private static final String LEGACY_ID = "legacy_id";
+    private static final String REDSTONE_SIGNAL = "redstone_signal";
+    private static final String ATTACHMENTS = "gt6modern_attachments";
+    private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
+
+    private final TransportCatalogEntry definition;
+    private final NativeTransportRuntime runtime;
+    private final TransportType transportType;
+    private final SideAttachmentComponent attachments = new SideAttachmentComponent(
+        Gt6Attachments.REGISTRY, this::attachmentChanged
+    );
+
+    public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
+        super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
+        if (!(state.getBlock() instanceof CatalogTransportBlock block)) {
+            throw new IllegalArgumentException("Catalog transport entity requires its catalog block");
+        }
+        definition = block.definition();
+        runtime = new NativeTransportRuntime(definition);
+        transportType = new TransportType(
+            definition.id(), family(definition.kind()), definition.materialId()
+        );
+    }
+
+    @Override public TransportCatalogEntry definition() { return definition; }
+    @Override public TransportType transportType() { return transportType; }
+    @Override public SideAttachmentComponent attachments() { return attachments; }
+    public Gt6TransportHandler transportHandler(Direction side) { return this; }
+
+    @Override
+    public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        if (SideAttachmentHost.super.supportsAttachment(requirement)) return true;
+        return switch (requirement) {
+            case FLUID -> definition.kind() == TransportKind.FLUID_PIPE;
+            case ITEM -> definition.kind() == TransportKind.ITEM_PIPE;
+            case ITEM_PIPE -> definition.kind() == TransportKind.ITEM_PIPE;
+            case LOGISTICS -> definition.kind() == TransportKind.LOGISTICS_WIRE;
+            case REDSTONE_WIRE -> definition.kind() == TransportKind.REDSTONE_WIRE;
+            default -> false;
+        };
+    }
+
+    @Override
+    public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
+        return side != null
+            && attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
+                .allowsConnection()
+            && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
+    }
+
+    @Override public TransportReservation reserve(long offeredUnits, boolean simulate) {
+        return runtime.reserve(offeredUnits, simulate);
+    }
+    @Override public boolean accepts(TransportMediumProperties medium) {
+        return runtime.accepts(medium);
+    }
+    @Override public EnergyConductionResult transferEnergy(EnergyPacket packet, boolean simulate) {
+        return runtime.transferEnergy(packet, simulate);
+    }
+    @Override public int redstoneSignal() { return runtime.redstoneSignal(); }
+    @Override public void setRedstoneSignal(int signal) {
+        int before = runtime.redstoneSignal();
+        runtime.setRedstoneSignal(signal);
+        if (before != signal) attachmentChanged();
+    }
+
+    public static void serverTick(
+        Level level, BlockPos pos, BlockState state, CatalogTransportBlockEntity entity
+    ) {
+        entity.runtime.beginTick();
+        entity.attachments.refreshHostState(side -> {
+            Direction direction = AttachmentDirections.direction(side);
+            return level.getSignal(pos.relative(direction), direction);
+        });
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CompoundTag data = new CompoundTag();
+        data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
+        data.putInt(LEGACY_ID, definition.legacyId());
+        data.putInt(REDSTONE_SIGNAL, runtime.redstoneSignal());
+        tag.put(TRANSPORT_DATA, data);
+        tag.put(ATTACHMENTS, attachments.savePersistent());
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)) {
+            CompoundTag data = tag.getCompound(TRANSPORT_DATA);
+            if (!data.contains(SCHEMA_VERSION, Tag.TAG_INT)
+                    || data.getInt(SCHEMA_VERSION) != PERSISTENCE_SCHEMA_VERSION
+                    || !data.contains(LEGACY_ID, Tag.TAG_INT)
+                    || data.getInt(LEGACY_ID) != definition.legacyId()
+                    || !data.contains(REDSTONE_SIGNAL, Tag.TAG_INT)) {
+                throw new IllegalArgumentException("Incompatible catalog transport state");
+            }
+            if (definition.kind() == TransportKind.REDSTONE_WIRE) {
+                runtime.setRedstoneSignal(data.getInt(REDSTONE_SIGNAL));
+            } else if (data.getInt(REDSTONE_SIGNAL) != 0) {
+                throw new IllegalArgumentException("Non-redstone transport saved a signal");
+            }
+        }
+        if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
+            attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
+        }
+        applyAttachmentVisuals(tag);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        applyAttachmentVisuals(tag);
+    }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    private void applyAttachmentVisuals(CompoundTag tag) {
+        if (!tag.contains(ATTACHMENT_VISUALS, Tag.TAG_COMPOUND)) return;
+        if (attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS))
+                && level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private void attachmentChanged() {
+        setChanged();
+        if (level == null || level.isClientSide) return;
+        CatalogTransportBlock.refreshConnections(level, getBlockPos(), getBlockState());
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        level.updateNeighborsAt(getBlockPos(), state.getBlock());
+    }
+
+    private static TransportFamilyId family(TransportKind kind) {
+        String path = switch (kind) {
+            case ELECTRIC_WIRE, ELECTRIC_CABLE -> "electricity";
+            case ROTATIONAL_AXLE -> "kinetic_rotation";
+            case ITEM_PIPE -> "item_pipe";
+            case FLUID_PIPE -> "fluid_pipe";
+            case REDSTONE_WIRE -> "redstone_wire";
+            case LASER_WIRE -> "laser_wire";
+            case LOGISTICS_WIRE -> "logistics_wire";
+        };
+        return TransportFamilyId.gt6Modern(path);
+    }
+}

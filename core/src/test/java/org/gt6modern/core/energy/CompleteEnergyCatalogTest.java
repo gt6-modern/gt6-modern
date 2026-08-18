@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.energy;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+
+class CompleteEnergyCatalogTest {
+    @Test
+    void loadsFourDistinctNativeGtFamilies() {
+        CompleteEnergyCatalog catalog = CompleteEnergyCatalog.loadDefault();
+
+        assertEquals(4, catalog.entries().size());
+        assertEquals(Set.of("EU", "RU", "KU", "HU"), catalog.entries().stream()
+            .map(EnergyFamilyDefinition::legacySymbol).collect(Collectors.toSet()));
+
+        EnergyFamilyDefinition eu = catalog.require(StarterEnergyTypes.ELECTRICITY);
+        assertEquals(EnergySizeMeaning.VOLTAGE, eu.sizeMeaning());
+        assertEquals(EnergyAmountMeaning.AMPERAGE, eu.amountMeaning());
+        assertTrue(eu.negativeSizeAllowed());
+        assertTrue(eu.exploding());
+        assertFalse(eu.kinetic());
+
+        EnergyFamilyDefinition ru = catalog.require(StarterEnergyTypes.KINETIC_ROTATION);
+        assertEquals(EnergySizeMeaning.ROTATION_SPEED, ru.sizeMeaning());
+        assertTrue(ru.kinetic());
+
+        EnergyFamilyDefinition hu = catalog.require(StarterEnergyTypes.HEAT);
+        assertTrue(hu.sizeIrrelevant());
+        assertFalse(hu.negativeSizeAllowed());
+    }
+}

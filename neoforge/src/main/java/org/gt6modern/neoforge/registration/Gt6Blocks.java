@@ -17,6 +17,8 @@ import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlock;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlock;
+import org.gt6modern.neoforge.transport.CatalogTransportBlock;
+import org.gt6modern.core.transport.CompleteTransportCatalog;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
@@ -25,6 +27,10 @@ import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
 public final class Gt6Blocks {
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
+    private static final CompleteTransportCatalog COMPLETE_TRANSPORT_CATALOG =
+        CompleteTransportCatalog.loadDefault();
+    private static final Map<ResourceLocation, Supplier<Block>> CATALOG_TRANSPORT_BLOCKS =
+        registerCatalogTransportBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> CATALOG_FORM_BLOCKS =
         registerCatalogFormBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> CATALOG_STANDALONE_BLOCKS =
@@ -97,6 +103,10 @@ public final class Gt6Blocks {
         return CATALOG_STANDALONE_BLOCKS;
     }
 
+    public static Map<ResourceLocation, Supplier<Block>> catalogTransportBlocks() {
+        return CATALOG_TRANSPORT_BLOCKS;
+    }
+
     public static java.util.List<ResourceLocation> selfDroppingBlockIds() {
         java.util.List<ResourceLocation> ids = new java.util.ArrayList<>(ORE_BLOCKS.keySet());
         ids.add(KINETIC_CRUSHER_ID);
@@ -104,6 +114,7 @@ public final class Gt6Blocks {
         ids.add(BRONZE_FLUID_PIPE_ID);
         ids.add(BRASS_ITEM_PIPE_ID);
         ids.addAll(CATALOG_STANDALONE_BLOCKS.keySet());
+        ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
     }
@@ -128,6 +139,29 @@ public final class Gt6Blocks {
                     throw new IllegalStateException("Duplicate catalog form Block: " + id);
                 }
             });
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerCatalogTransportBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        COMPLETE_TRANSPORT_CATALOG.entries().forEach(definition -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                definition.id().namespace(), definition.id().path()
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.register(
+                id.getPath(),
+                () -> new CatalogTransportBlock(
+                    definition,
+                    BlockBehaviour.Properties.of()
+                        .strength(2.0F, 6.0F)
+                        .sound(SoundType.METAL)
+                        .noOcclusion()
+                )
+            );
+            if (blocks.putIfAbsent(id, block) != null) {
+                throw new IllegalStateException("Duplicate catalog transport Block: " + id);
+            }
+        });
         return Collections.unmodifiableMap(blocks);
     }
 
@@ -183,6 +217,15 @@ public final class Gt6Blocks {
         }
         validateCatalogBlocks(CATALOG_FORM_BLOCKS);
         validateCatalogBlocks(CATALOG_STANDALONE_BLOCKS);
+        if (CATALOG_TRANSPORT_BLOCKS.size() != 1_096) {
+            throw new IllegalStateException("Incomplete catalog transport Block registration");
+        }
+        validateCatalogBlocks(CATALOG_TRANSPORT_BLOCKS);
+        CATALOG_TRANSPORT_BLOCKS.forEach((id, block) -> {
+            if (block.get().asItem() != Gt6Items.catalogTransportItems().get(id).get()) {
+                throw new IllegalStateException("Catalog transport BlockItem mismatch: " + id);
+            }
+        });
         if (ORE_BLOCKS.size() != 8) {
             throw new IllegalStateException(
                 "Expected eight host-aware starter ore Blocks, found " + ORE_BLOCKS.size()

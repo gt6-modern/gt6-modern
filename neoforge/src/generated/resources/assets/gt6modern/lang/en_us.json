@@ -5036,6 +5036,10 @@
   "material.gt6modern.zirconium": "Zirconium",
   "message.gt6modern.bootstrap.parameterized": "%1$s processed %2$s.",
   "message.gt6modern.bootstrap.ready": "GT6 Modern language resources are active.",
+  "message.gt6modern.cover.catalog.attached": "GT6 cover attached.",
+  "message.gt6modern.cover.catalog.mode_inward": "Cover direction: into host.",
+  "message.gt6modern.cover.catalog.mode_outward": "Cover direction: out of host.",
+  "message.gt6modern.cover.catalog.removed": "GT6 cover removed.",
   "message.gt6modern.cover.cover_controller.attached": "Cover Controller attached.",
   "message.gt6modern.cover.cover_controller.removed": "Cover Controller removed.",
   "message.gt6modern.cover.cover_controller.work_input_off": "Attachments work when redstone input is OFF.",
@@ -5064,5 +5068,13 @@
   "message.gt6modern.steam_engine.cannot_accept_steam": "The steam engine cannot accept steam right now.",
   "message.gt6modern.steam_engine.rear_input_only": "Steam can only enter through the rear face.",
   "message.gt6modern.steam_engine.resumed": "Steam engine resumed.",
-  "message.gt6modern.steam_engine.stopped": "Steam engine stopped."
+  "message.gt6modern.steam_engine.stopped": "Steam engine stopped.",
+  "transport.gt6modern.electric_cable": "%1$s %2$s Electric Cable",
+  "transport.gt6modern.electric_wire": "%1$s %2$s Electric Wire",
+  "transport.gt6modern.fluid_pipe": "%1$s %2$s Fluid Pipe",
+  "transport.gt6modern.item_pipe": "%1$s %2$s Item Pipe",
+  "transport.gt6modern.laser_wire": "%1$s %2$s Laser Wire",
+  "transport.gt6modern.logistics_wire": "%1$s %2$s Logistics Wire",
+  "transport.gt6modern.redstone_wire": "%1$s %2$s Redstone Wire",
+  "transport.gt6modern.rotational_axle": "%1$s %2$s Rotational Axle"
 }

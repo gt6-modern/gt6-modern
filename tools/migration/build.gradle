@@ -84,6 +84,15 @@ tasks.register('generateFluidCatalog', JavaExec) {
     args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateEnergyTransportCoverCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the complete T127D energy, transport and cover catalog.'
+    dependsOn classes, generateFluidCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyEnergyTransportCoverCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127B form, item and block catalog.'
@@ -100,6 +109,15 @@ def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
     dependsOn classes, verifyFormContentCatalog
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyEnergyTransportCoverCatalog = tasks.register('verifyEnergyTransportCoverCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127D energy, transport and cover catalog.'
+    dependsOn classes, verifyFluidCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyEnergyTransportCoverCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
@@ -165,7 +183,8 @@ tasks.named('test', Test) {
 
 tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
-        verifyFormContentCatalog, verifyFluidCatalog, verifySemanticCoverage
+        verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
+        verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

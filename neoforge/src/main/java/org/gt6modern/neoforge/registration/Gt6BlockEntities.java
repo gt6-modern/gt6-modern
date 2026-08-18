@@ -12,9 +12,20 @@ import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
+import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<CatalogTransportBlockEntity>>
+        CATALOG_TRANSPORT = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "catalog_transport",
+            () -> new BlockEntityType<>(
+                CatalogTransportBlockEntity::new,
+                Set.copyOf(Gt6Blocks.catalogTransportBlocks().values().stream()
+                    .map(Supplier::get).toList()),
+                null
+            )
+        );
     public static final Supplier<BlockEntityType<CatalogMaterialFormBlockEntity>>
         CATALOG_MATERIAL_FORM = Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "catalog_material_form",
@@ -71,6 +82,11 @@ public final class Gt6BlockEntities {
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "catalog_transport"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_TRANSPORT.get()))) {
+                throw new IllegalStateException("Catalog transport BlockEntity registry mismatch");
+            }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "catalog_material_form"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_MATERIAL_FORM.get()))) {

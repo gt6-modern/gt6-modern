@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.core.transport;
+
+import java.util.Objects;
+import java.util.Optional;
+import org.gt6modern.core.energy.EnergyConductionResult;
+import org.gt6modern.core.energy.EnergyConductor;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.EnergyTypeId;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+
+/** Pure-core runtime limits shared by every one of the 1,096 transport definitions. */
+public final class NativeTransportRuntime {
+    private final TransportCatalogEntry definition;
+    private final EnergyConductor energyConductor;
+    private long usedUnitsThisTick;
+    private int redstoneSignal;
+
+    public NativeTransportRuntime(TransportCatalogEntry definition) {
+        this.definition = Objects.requireNonNull(definition, "definition");
+        EnergyTypeId family = energyFamily(definition.kind()).orElse(null);
+        energyConductor = family == null ? null : new EnergyConductor(
+            family, definition.maximumPacketSize(), definition.bandwidth(),
+            definition.perSegmentLoss()
+        );
+    }
+
+    public TransportCatalogEntry definition() { return definition; }
+
+    public TransportReservation reserve(long offeredUnits, boolean simulate) {
+        if (offeredUnits <= 0) {
+            throw new IllegalArgumentException("Offered transport units must be positive");
+        }
+        long limit = switch (definition.kind()) {
+            case ITEM_PIPE, FLUID_PIPE -> definition.capacity();
+            default -> 0;
+        };
+        if (limit == 0) return new TransportReservation(0, usedUnitsThisTick);
+        long accepted = Math.min(offeredUnits, Math.max(0, limit - usedUnitsThisTick));
+        if (!simulate) usedUnitsThisTick = Math.addExact(usedUnitsThisTick, accepted);
+        return new TransportReservation(
+            accepted, simulate ? usedUnitsThisTick : usedUnitsThisTick
+        );
+    }
+
+    public boolean accepts(TransportMediumProperties medium) {
+        Objects.requireNonNull(medium, "medium");
+        if (definition.kind() != TransportKind.FLUID_PIPE) return false;
+        if (definition.maximumTemperature() > 0
+                && medium.temperatureKelvin() > definition.maximumTemperature()) return false;
+        if (medium.gas() && !definition.hasFlag("GAS_PROOF")) return false;
+        if (medium.acid() && !definition.hasFlag("ACID_PROOF")) return false;
+        if (medium.plasma() && !definition.hasFlag("PLASMA_PROOF")) return false;
+        return !medium.magic() || definition.hasFlag("MAGIC_PROOF");
+    }
+
+    public EnergyConductionResult transferEnergy(EnergyPacket packet, boolean simulate) {
+        if (energyConductor == null) {
+            throw new IllegalStateException("Not an energy conductor: " + definition.id());
+        }
+        return energyConductor.transfer(packet, simulate);
+    }
+
+    public void setRedstoneSignal(int signal) {
+        if (definition.kind() != TransportKind.REDSTONE_WIRE || signal < 0 || signal > 15) {
+            throw new IllegalArgumentException("Invalid redstone transport signal");
+        }
+        redstoneSignal = signal;
+    }
+
+    public int redstoneSignal() { return redstoneSignal; }
+    public long usedUnitsThisTick() { return usedUnitsThisTick; }
+
+    public void beginTick() {
+        usedUnitsThisTick = 0;
+        if (energyConductor != null) energyConductor.beginTick();
+    }
+
+    public static Optional<EnergyTypeId> energyFamily(TransportKind kind) {
+        return switch (kind) {
+            case ROTATIONAL_AXLE -> Optional.of(StarterEnergyTypes.KINETIC_ROTATION);
+            case ELECTRIC_WIRE, ELECTRIC_CABLE -> Optional.of(StarterEnergyTypes.ELECTRICITY);
+            default -> Optional.empty();
+        };
+    }
+}

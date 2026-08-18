@@ -25,6 +25,7 @@ import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
+import org.gt6modern.core.transport.CompleteTransportCatalog;
 
 class GeneratedStarterResourcesTest {
     @Test
@@ -93,10 +94,39 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(5_066, coverage.get("canonical_keys").getAsInt());
-        assertEquals(5_066, coverage.get("translated_keys").getAsInt());
+        assertEquals(5_078, coverage.get("canonical_keys").getAsInt());
+        assertEquals(5_078, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void everyT127dTransportHasBlockItemModelAndSelfDropResources() throws IOException {
+        CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();
+        assertEquals(1_096, catalog.entries().size());
+        for (var entry : catalog.entries()) {
+            String path = entry.id().path();
+            String blockModelId = "gt6modern:block/" + path;
+            JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + path + ".json");
+            JsonObject blockModel = loadJson("/assets/gt6modern/models/block/" + path + ".json");
+            JsonObject itemModel = loadJson(
+                "/assets/gt6modern/models/item/" + path + ".json"
+            );
+            JsonObject loot = loadJson("/data/gt6modern/loot_table/blocks/" + path + ".json");
+            assertEquals(
+                blockModelId,
+                blockstate.getAsJsonObject("variants").getAsJsonObject("")
+                    .get("model").getAsString()
+            );
+            assertEquals("minecraft:block/cube_all", blockModel.get("parent").getAsString());
+            assertEquals(blockModelId, itemModel.get("parent").getAsString());
+            assertEquals(
+                entry.id().toString(),
+                loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                    .getAsJsonArray("entries").get(0).getAsJsonObject()
+                    .get("name").getAsString()
+            );
+        }
     }
 
     @Test

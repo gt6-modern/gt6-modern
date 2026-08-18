@@ -2,6 +2,11 @@
 package org.gt6modern.neoforge.attachment;
 
 import org.gt6modern.core.attachment.AttachmentRegistry;
+import org.gt6modern.core.attachment.AttachmentBehavior;
+import org.gt6modern.core.attachment.AttachmentCatalogEntry;
+import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
+import org.gt6modern.core.attachment.CompleteAttachmentCatalog;
 import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
 import org.gt6modern.core.attachment.covers.ItemFilterCoverBehavior;
@@ -10,6 +15,8 @@ import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
 
 /** The deterministic registry of attachment behaviors implemented by this content slice. */
 public final class Gt6Attachments {
+    public static final CompleteAttachmentCatalog CATALOG =
+        CompleteAttachmentCatalog.loadDefault();
     public static final RedstoneEmitterCoverBehavior REDSTONE_EMITTER =
         new RedstoneEmitterCoverBehavior();
     public static final ItemFilterCoverBehavior ITEM_FILTER = new ItemFilterCoverBehavior();
@@ -24,11 +31,17 @@ public final class Gt6Attachments {
 
     private static AttachmentRegistry createRegistry() {
         AttachmentRegistry registry = new AttachmentRegistry();
-        registry.register(REDSTONE_EMITTER);
-        registry.register(ITEM_FILTER);
-        registry.register(FLUID_FILTER);
-        registry.register(COVER_CONTROLLER);
-        registry.register(SHUTTER);
+        CATALOG.entries().forEach(entry -> registry.register(behavior(entry)));
         return registry;
+    }
+
+    private static AttachmentBehavior behavior(AttachmentCatalogEntry entry) {
+        AttachmentId id = entry.id();
+        if (RedstoneEmitterCoverBehavior.ID.equals(id)) return REDSTONE_EMITTER;
+        if (ItemFilterCoverBehavior.ID.equals(id)) return ITEM_FILTER;
+        if (FluidFilterCoverBehavior.ID.equals(id)) return FLUID_FILTER;
+        if (CoverControllerBehavior.ID.equals(id)) return COVER_CONTROLLER;
+        if (ShutterCoverBehavior.ID.equals(id)) return SHUTTER;
+        return new CatalogAttachmentBehavior(entry);
     }
 }

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 4,
+  "resolutionBatchCount": 5,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -70981,7 +70981,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachment.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentcontroller-d0c134598d54f298",
@@ -70990,7 +70998,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentController.java",
       "sourceLine": 32,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentdetector-b4964a6726e820bd",
@@ -70999,7 +71015,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentDetector.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentdisplay-a09c206491a0b6d9",
@@ -71008,7 +71032,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentDisplay.java",
       "sourceLine": 29,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentlogistics-b60e1aec5452823b",
@@ -71017,7 +71049,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentLogistics.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentlogisticsdisplay-6d75ccd40bd3f4b5",
@@ -71026,7 +71066,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentLogisticsDisplay.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentscale-79d92c760fc542b6",
@@ -71035,7 +71083,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentScale.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmentselector-5df65b88d0481326",
@@ -71044,7 +71100,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentSelector.java",
       "sourceLine": 29,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverattachmenttorch-fb0b9aad304238bf",
@@ -71053,7 +71117,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverAttachmentTorch.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/abstractcoverdefault-316591c62e1cbabd",
@@ -71062,7 +71134,15 @@
       "kind": "abstract-cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/AbstractCoverDefault.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverasphalt-803cbb8a94986eb4",
@@ -71071,7 +71151,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverAsphalt.java",
       "sourceLine": 32,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollerauto-103d33780bc6b8f1",
@@ -71080,7 +71168,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerAuto.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollerautoredstone-8ff056b0c2941af5",
@@ -71089,7 +71185,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerAutoRedstone.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollerautotimer-ab4042ba2848a9a6",
@@ -71098,7 +71202,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerAutoTimer.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollercovers-bf07725023ac893e",
@@ -71107,7 +71219,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerCovers.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollerdisplay-365ce5c2e15208d7",
@@ -71116,7 +71236,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerDisplay.java",
       "sourceLine": 43,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercontrollerredstone-434d5309fc1055bb",
@@ -71125,7 +71253,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverControllerRedstone.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverconveyor-46fcf6fcaca884c6",
@@ -71134,7 +71270,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverConveyor.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covercrafting-607de8d4845d67d5",
@@ -71143,7 +71287,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverCrafting.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdetectorrunningactively-00657c58a0b434c6",
@@ -71152,7 +71304,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDetectorRunningActively.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdetectorrunningpassively-c2715e88edb8b2d9",
@@ -71161,7 +71321,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDetectorRunningPassively.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdetectorrunningpossible-a6f825359e278fa5",
@@ -71170,7 +71338,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDetectorRunningPossible.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdetectorrunningsuccessfully-1e10137ef060d749",
@@ -71179,7 +71355,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDetectorRunningSuccessfully.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdisplayenergy-1f464c2cfe79f679",
@@ -71188,7 +71372,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDisplayEnergy.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverdrain-c9fce27b640cfb72",
@@ -71197,7 +71389,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverDrain.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverfilterfluid-312f9176424c3381",
@@ -71206,7 +71406,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverFilterFluid.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverfilteritem-b8b6a9732546bdc6",
@@ -71215,7 +71423,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverFilterItem.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsdisplaycpucontrol-42e7cfbdd32e910e",
@@ -71224,7 +71440,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsDisplayCPUControl.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsdisplaycpuconversion-7c275d7fa97227d5",
@@ -71233,7 +71457,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsDisplayCPUConversion.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsdisplaycpulogic-8bc657c736ae133b",
@@ -71242,7 +71474,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsDisplayCPULogic.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsdisplaycpustorage-218d08bfa72aad6c",
@@ -71251,7 +71491,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsDisplayCPUStorage.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsfluidexport-dd59ccc55c4f673f",
@@ -71260,7 +71508,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsFluidExport.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsfluidimport-8cb80765083af40a",
@@ -71269,7 +71525,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsFluidImport.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsfluidstorage-f9528faa4e87d6a8",
@@ -71278,7 +71542,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsFluidStorage.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsgenericdump-f90ad2c8ced366f8",
@@ -71287,7 +71559,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsGenericDump.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsgenericexport-5f8d11c54e52ffd3",
@@ -71296,7 +71576,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsGenericExport.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsgenericimport-e11ad0a3e1b8c9ac",
@@ -71305,7 +71593,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsGenericImport.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsgenericstorage-6cd18720db66a833",
@@ -71314,7 +71610,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsGenericStorage.java",
       "sourceLine": 29,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsitemexport-38ac6b6b09e4aac4",
@@ -71323,7 +71627,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsItemExport.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsitemimport-1d9c4023d7740b16",
@@ -71332,7 +71644,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsItemImport.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverlogisticsitemstorage-27e2aeb7b7353126",
@@ -71341,7 +71661,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverLogisticsItemStorage.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverpressurevalve-b6c672fd1b5d64a2",
@@ -71350,7 +71678,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverPressureValve.java",
       "sourceLine": 43,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverpump-39d0b46dbdc6629b",
@@ -71359,7 +71695,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverPump.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverredstoneconductorin-10d53c2f5aa97138",
@@ -71368,7 +71712,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRedstoneConductorIN.java",
       "sourceLine": 30,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverredstoneconductorout-3299195dfc513d1b",
@@ -71377,7 +71729,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRedstoneConductorOUT.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverredstoneemitter-6b915664cdae70be",
@@ -71386,7 +71746,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRedstoneEmitter.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverredstonerepeater-6f0c65ac17386e5e",
@@ -71395,7 +71763,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRedstoneRepeater.java",
       "sourceLine": 30,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverredstonetorch-cf00f6e715e5df08",
@@ -71404,7 +71780,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRedstoneTorch.java",
       "sourceLine": 30,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverretrieveritem-b7a3acfa9f13b3f3",
@@ -71413,7 +71797,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRetrieverItem.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverrobotarm-2954ddd70df00b23",
@@ -71422,7 +71814,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverRobotArm.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverscaleenergy-f7e995bf511ef6cb",
@@ -71431,7 +71831,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverScaleEnergy.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverscaleprogress-f98bc77f2a236b81",
@@ -71440,7 +71848,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverScaleProgress.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverselectorbuttonpanel-97d401a3a705c433",
@@ -71449,7 +71865,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverSelectorButtonPanel.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverselectormanual-127740a871575d13",
@@ -71458,7 +71882,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverSelectorManual.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverselectorredstone-91c2861d91170b6d",
@@ -71467,7 +71899,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverSelectorRedstone.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/coverselectortag-975634e383a78058",
@@ -71476,7 +71916,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverSelectorTag.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covershutter-e3c3e8e584cc38d7",
@@ -71485,7 +71933,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverShutter.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covertexturecanvas-e19ff446eaafb875",
@@ -71494,7 +71950,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverTextureCanvas.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covertexturemulti-7b9250ddf78c1c5b",
@@ -71503,7 +71967,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverTextureMulti.java",
       "sourceLine": 43,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covertexturesimple-d23d788d59bbd269",
@@ -71512,7 +71984,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverTextureSimple.java",
       "sourceLine": 37,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/covervent-a1c5e6a9b1bf2d37",
@@ -71521,7 +72001,15 @@
       "kind": "cover-class",
       "sourcePath": "src/main/java/gregapi/cover/covers/CoverVent.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2047-c8f8da758c567326",
@@ -71530,7 +72018,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2047,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2051-6d106c6498bd6f84",
@@ -71539,7 +72035,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2051,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2055-f66070967420f00b",
@@ -71548,7 +72052,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2055,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2061-d40e8b23228ff7b5",
@@ -71557,7 +72069,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2061,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2063-6666e458dbbb7887",
@@ -71566,7 +72086,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2063,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2070-029cf1d66067709d",
@@ -71575,7 +72103,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2070,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2072-3a0e1cd7d414c1af",
@@ -71584,7 +72120,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2072,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2079-f16e547e8aa40f3f",
@@ -71593,7 +72137,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2079,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_multitileentities.java-2081-ef3dbdb898bfa148",
@@ -71602,7 +72154,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 2081,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-106-884db2fd60c04a1b",
@@ -71611,7 +72171,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 106,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-214-6c8262a8a73c2d43",
@@ -71620,7 +72188,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 214,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-233-5a1e3a00b97edd42",
@@ -71629,7 +72205,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 233,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-85-64dbc762dc99c2e9",
@@ -71638,7 +72222,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 85,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-88-88398f775d0d70ea",
@@ -71647,7 +72239,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 88,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-91-78caadff8b5614d2",
@@ -71656,7 +72256,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 91,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-94-08904f8685eb9ecd",
@@ -71665,7 +72273,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 94,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "covers/src-main-java-gregtech-loaders-b-loader_oreprocessing.java-97-5cee5cf8b5966086",
@@ -71674,7 +72290,15 @@
       "kind": "cover-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_OreProcessing.java",
       "sourceLine": 97,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_attachment_catalog",
+      "decision": "",
+      "evidence": "The concrete/abstract cover hook or registration is represented by the complete data-driven attachment catalog and its deterministic runtime evaluation.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteAttachmentCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "worldgen/worldgenaetherrocks-21bf913efdc659d8",
@@ -100822,7 +101446,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1663,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1664-c3-64dc681e4dfdf543",
@@ -100831,7 +101463,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1664,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1665-c3-1d5cfa5ef6e25d7d",
@@ -100840,7 +101480,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1665,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1666-c3-51b56c3ccb0ed7e9",
@@ -100849,7 +101497,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1666,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1667-c3-4d0d238df2332ae8",
@@ -102055,7 +102711,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1815,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1819-c3-bdaf881941b0a080",
@@ -102064,7 +102728,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1819,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-181-c33-67b622f361d14e02",
@@ -102109,7 +102781,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1895,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1896-c58-b5d4aa20a1053889",
@@ -102118,7 +102798,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1896,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1898-c58-8042cb79cd9c156d",
@@ -102127,7 +102815,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1898,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1899-c58-eb5aebe40c007ea4",
@@ -102136,7 +102832,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1899,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1901-c58-edc7046d7073be83",
@@ -102145,7 +102849,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1901,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1902-c58-a92553a540d44fcd",
@@ -102154,7 +102866,15 @@
       "kind": "multitile-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
       "sourceLine": 1902,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:complete_transport_catalog",
+      "decision": "",
+      "evidence": "The exact direct connector registration is expanded into a stable catalog definition with its material, limits, geometry and pinned source line.",
+      "testEvidence": [
+        "LegacyEnergyTransportCoverCatalogGeneratorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1955-c31-3a129cb3274c1ff5",
@@ -108949,7 +109669,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/EnergyCompat.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityconnector-55753285d2796159",
@@ -108958,7 +109683,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/ITileEntityConnector.java",
       "sourceLine": 30,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergy-a29f5979eb3f8d99",
@@ -108967,7 +109701,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergy.java",
       "sourceLine": 44,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergydatacapacitor-2b1c4fe35dd7f4bd",
@@ -108976,7 +109719,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergyDataCapacitor.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergydataconductor-855d74cec634bba2",
@@ -108985,7 +109737,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergyDataConductor.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergyelectricityacceptor-43ef352c62b7c5fb",
@@ -108994,7 +109755,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergyElectricityAcceptor.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergyelectricityemitter-6cdbc6b8fbfa100a",
@@ -109003,7 +109773,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergyElectricityEmitter.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityenergyfluxhandler-ce88b2a58b0611ad",
@@ -109012,7 +109791,12 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/ITileEntityEnergyFluxHandler.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityitempipe-141bd8fc54209cd0",
@@ -109021,7 +109805,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/ITileEntityItemPipe.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/itileentityredstonewire-7a6cb0173c329870",
@@ -109030,7 +109823,16 @@
       "kind": "energy-transport-interface",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/ITileEntityRedstoneWire.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityaxle-9eb46633fb1266e3",
@@ -109039,7 +109841,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityAxle.java",
       "sourceLine": 55,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitybatterybox-4771ff1db51604a9",
@@ -109048,7 +109859,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityBatteryBox.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_battery_box",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitybatteryboxlarge-d813f0c1e8d2abb3",
@@ -109057,7 +109876,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityBatteryBoxLarge.java",
       "sourceLine": 29,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_battery_box_large",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityboilertank-f24bde3b1cc2c08b",
@@ -109066,7 +109893,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityBoilerTank.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_boiler_tank",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitycoolerelectric-02799b4a9885ab74",
@@ -109075,7 +109910,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityCoolerElectric.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_cooler_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitycoolerflux-afaa642a18b26b12",
@@ -109084,7 +109927,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityCoolerFlux.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitycrystalcharger-8bdf1df1e3844e00",
@@ -109093,7 +109941,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityCrystalCharger.java",
       "sourceLine": 31,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_crystal_charger",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitycrystalchargerlarge-eaf1b4f3921ea5f0",
@@ -109102,7 +109958,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityCrystalChargerLarge.java",
       "sourceLine": 29,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_crystal_charger_large",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitydynamoelectric-d032465eaa9a37e1",
@@ -109111,7 +109975,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityDynamoElectric.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_dynamo_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitydynamoflux-661d2010b52698af",
@@ -109120,7 +109992,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityDynamoFlux.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityengineelectric-1c7d57ec663b0b03",
@@ -109129,7 +110006,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityEngineElectric.java",
       "sourceLine": 51,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_engine_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityengineflux-cb6f392522d8d59a",
@@ -109138,7 +110023,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityEngineFlux.java",
       "sourceLine": 50,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityenginerotation-ad53c73f951b4c9c",
@@ -109147,7 +110037,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityEngineRotation.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_engine_rotation",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityenginesteam-b10f95f1521542f1",
@@ -109156,7 +110054,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityEngineSteam.java",
       "sourceLine": 54,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_engine_steam",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygearbox-1e8e0d63b95d799c",
@@ -109165,7 +110071,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/transformers/MultiTileEntityGearBox.java",
       "sourceLine": 58,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_gear_box",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorbrick-ef3bf271fda7cddd",
@@ -109174,7 +110088,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorBrick.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_brick",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorfluidbed-c40c30974ea81e02",
@@ -109183,7 +110105,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorFluidBed.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_fluid_bed",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorgas-ab2aacd3f0125290",
@@ -109192,7 +110122,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorGas.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_gas",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorhotfluid-e400b594d6c65b9c",
@@ -109201,7 +110139,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorHotFluid.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_hot_fluid",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorliquid-b0f895d900346780",
@@ -109210,7 +110156,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorLiquid.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_liquid",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratormetal-946a9a108dd18784",
@@ -109219,7 +110173,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorMetal.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_metal",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitygeneratorsolid-0b915c9c3218798b",
@@ -109228,7 +110190,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityGeneratorSolid.java",
       "sourceLine": 53,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_generator_solid",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityheaterelectric-b69b845fb5d94535",
@@ -109237,7 +110207,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityHeaterElectric.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_heater_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityheaterflux-5fedd25e2b6a3395",
@@ -109246,7 +110224,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityHeaterFlux.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserabsorberelectric-da7b6409b25d44fb",
@@ -109255,7 +110238,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityLaserAbsorberElectric.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_laser_absorber_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserbuildcraft-ecbf88dbd8c614af",
@@ -109264,7 +110255,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityLaserBuildcraft.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_laser_buildcraft",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserelectric-13f2467e756fb941",
@@ -109273,7 +110272,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityLaserElectric.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_laser_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserflux-3cb70315a852a44e",
@@ -109282,7 +110289,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityLaserFlux.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylongdistancetransformer-aeb3e7af83ec7ab4",
@@ -109291,7 +110303,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/transformers/MultiTileEntityLongDistanceTransformer.java",
       "sourceLine": 58,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_long_distance_transformer",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymagicfieldabsorber-27ff50b95000aece",
@@ -109300,7 +110320,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityMagicFieldAbsorber.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_magic_field_absorber",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymagnetelectric-46940873437f790a",
@@ -109309,7 +110337,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityMagnetElectric.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_magnet_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymagnetflux-79da3bdf2e291a45",
@@ -109318,7 +110354,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityMagnetFlux.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymotorelectric-4bbb81131e40004e",
@@ -109327,7 +110368,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityMotorElectric.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_motor_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymotorflux-f4e53cf9df51d173",
@@ -109336,7 +110385,12 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityMotorFlux.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D073",
+      "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13.",
+      "testEvidence": [],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymotorliquid-734afaf609a76f33",
@@ -109345,7 +110399,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntityMotorLiquid.java",
       "sourceLine": 62,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_motor_liquid",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitypipefluid-d362116db63ff210",
@@ -109354,7 +110416,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java",
       "sourceLine": 73,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitypipeitem-8ec0997aa565e568",
@@ -109363,7 +110434,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeItem.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityquantumenergizerlaser-181042fbf0d64a24",
@@ -109372,7 +110452,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityQuantumEnergizerLaser.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_quantum_energizer_laser",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorcore-1b0e59047c7db7f4",
@@ -109381,7 +110469,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorCore.java",
       "sourceLine": 56,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_core",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorcore1x1-933b099ccaad1825",
@@ -109390,7 +110486,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorCore1x1.java",
       "sourceLine": 47,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_core1x1",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorcore2x2-b9edafa08ee2cab3",
@@ -109399,7 +110503,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorCore2x2.java",
       "sourceLine": 48,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_core2x2",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodabsorber-115df880c0f64462",
@@ -109408,7 +110520,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodAbsorber.java",
       "sourceLine": 32,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_absorber",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodbase-f0da462f48b7e6b4",
@@ -109417,7 +110537,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodBase.java",
       "sourceLine": 47,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_base",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodbreeder-26fd48a199b360a8",
@@ -109426,7 +110554,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodBreeder.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_breeder",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorroddepleted-c406a7737e9b3699",
@@ -109435,7 +110571,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodDepleted.java",
       "sourceLine": 30,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_depleted",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodmoderator-c8f85e5f46ff314d",
@@ -109444,7 +110588,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodModerator.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_moderator",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodnuclear-22194aa1cdf7dab8",
@@ -109453,7 +110605,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodNuclear.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_nuclear",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodproduct-ada578da3a2cdfec",
@@ -109462,7 +110622,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodProduct.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_product",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityreactorrodreflector-80a1eb5cf25ebf38",
@@ -109471,7 +110639,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/reactors/MultiTileEntityReactorRodReflector.java",
       "sourceLine": 32,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_reactor_rod_reflector",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitysolarpanelelectric-e746c5a44bf3b826",
@@ -109480,7 +110656,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/generators/MultiTileEntitySolarPanelElectric.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_solar_panel_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitytransformerelectric-5bb000ac819f7ecd",
@@ -109489,7 +110673,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/transformers/MultiTileEntityTransformerElectric.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_transformer_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitytransformerrotation-5f4cb06f72080f77",
@@ -109498,7 +110690,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/transformers/MultiTileEntityTransformerRotation.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_transformer_rotation",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityturbinesteam-b8ac764027782127",
@@ -109507,7 +110707,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityTurbineSteam.java",
       "sourceLine": 48,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_turbine_steam",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywirebundledelectric-9afd783527537a1b",
@@ -109516,7 +110724,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireBundledElectric.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_wire_bundled_electric",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywireelectric-6981ffea204cc4cb",
@@ -109525,7 +110741,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireElectric.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywirelaser-7c976aa7bb9be09b",
@@ -109534,7 +110759,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireLaser.java",
       "sourceLine": 48,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywirelogistics-9043e4fbe620c26a",
@@ -109543,7 +110777,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireLogistics.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywireredstone-6e908708836eb310",
@@ -109552,7 +110795,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireRedstone.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitywireredstoneinsulated-b0cde687e3a286e8",
@@ -109561,7 +110813,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityWireRedstoneInsulated.java",
       "sourceLine": 52,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityzpmdechargereu-4d339bf88922ba57",
@@ -109570,7 +110831,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityZPMDechargerEU.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_zpm_decharger_eu",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityzpmdechargerqu-6dca4dd7c911aa70",
@@ -109579,7 +110848,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregtech/tileentity/energy/storage/MultiTileEntityZPMDechargerQU.java",
       "sourceLine": 35,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:multi_tile_entity_zpm_decharger_qu",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase08battery-894c36b3d3f50cc2",
@@ -109588,7 +110865,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase08Battery.java",
       "sourceLine": 54,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base08_battery",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase09connector-842dfea935ae98a1",
@@ -109597,7 +110882,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/TileEntityBase09Connector.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase09powercell-3b4786d38396c1c5",
@@ -109606,7 +110900,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase09PowerCell.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base09_power_cell",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase10connectorrendered-333e93a030b119fb",
@@ -109615,7 +110917,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/TileEntityBase10ConnectorRendered.java",
       "sourceLine": 55,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase10energybatbox-a55933d5a2972496",
@@ -109624,7 +110935,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase10EnergyBatBox.java",
       "sourceLine": 50,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base10_energy_bat_box",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase10energyconverter-6ca1dc7c0859b24e",
@@ -109633,7 +110952,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase10EnergyConverter.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base10_energy_converter",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase11bidirectional-0a10dbff96466065",
@@ -109642,7 +110969,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase11Bidirectional.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base11_bidirectional",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase11bipolar-8b8df0b3894350be",
@@ -109651,7 +110986,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase11Bipolar.java",
       "sourceLine": 33,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base11_bipolar",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase11connectorstraight-aadf13126be79d8c",
@@ -109660,7 +111003,16 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/connectors/TileEntityBase11ConnectorStraight.java",
       "sourceLine": 34,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:energy_transport_boundary",
+      "decision": "",
+      "evidence": "The native packet/connector contract is represented by family-qualified packet handlers, bounded conductor state and the complete transport catalog without legacy numeric identity.",
+      "testEvidence": [
+        "PacketEnergyBufferTest",
+        "EnergyConductorTest",
+        "CompleteTransportCatalogTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase11motor-f39b42b4eff55850",
@@ -109669,7 +111021,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase11Motor.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base11_motor",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "energy_transport/tileentitybase11twotypes-ed2685591ab4d099",
@@ -109678,7 +111038,15 @@
       "kind": "energy-transport-class",
       "sourcePath": "src/main/java/gregapi/tileentity/energy/TileEntityBase11Twotypes.java",
       "sourceLine": 37,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "T127E:tile_entity_base11_twotypes",
+      "decision": "",
+      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
+      "testEvidence": [
+        "CompleteEnergyCatalogTest",
+        "PacketEnergyBufferTest"
+      ],
+      "reviewSource": "t127d-energy-transport-covers"
     },
     {
       "sourceEntryKey": "assets/textures-armor-hazard_biochemgas-0.png-bd180452be632593",

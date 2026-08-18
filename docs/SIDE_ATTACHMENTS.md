@@ -132,6 +132,37 @@ accessible on its own face. D047 uses the exact CC0 Cover Controller and Shutter
 item icons plus the controller base/circuit and Shutter normal/inverted surface
 textures from the pinned GT6 repository.
 
+## T127D complete catalog and runtime roles
+
+The complete pinned cover surface is no longer represented by only the first
+five items. Deterministic generation expands 51 concrete legacy Cover classes
+and their parameterized registrations into 83 attachment definitions, 77 of
+which are backed by already cataloged standalone items. The families are:
+
+- boolean and proportional sensors;
+- controllers, selectors and displays;
+- item/fluid filters, shutters and pressure gates;
+- pumps, drains, vents, conveyors, robot arms and retrievers;
+- redstone, crafting, logistics and passive/decorative attachments.
+
+`CatalogAttachmentRuntime` gives every definition an explicit action, signal,
+mode and cadence instead of falling through to a generic no-op. It preserves
+the legacy 0–15 proportional endpoints, controller predicates, once-per-second
+phases, configured in/out direction and parameterized mover limits.
+`CatalogAttachmentBehavior` keeps interaction state and access policy in pure
+core. Host requirements distinguish fluid, item, item-pipe, redstone-wire,
+logistics, running-state, switchable-mode and energy-capacitor contracts and
+fail closed on incompatible hosts.
+
+NeoForge loads the full registry, maps item-backed definitions through the
+complete standalone item catalog and installs them server-authoritatively on
+catalog transport BlockEntities. The original Redstone Emitter, two Filters,
+Cover Controller and Shutter retain their specialized behaviors and exact
+audited art. Generic catalog attachments use parameterized bilingual feedback
+and temporary resource-driven presentation until T127H. Machine-specific
+metrics and effects are supplied by the actual machine hosts in T127E; their
+absence is not hidden as completed machine behavior.
+
 ## Legacy reference
 
 The pinned reference uses `CoverData` as six parallel ID/meta/value/visual/NBT
@@ -139,4 +170,4 @@ arrays and dispatches `ICover` hooks for connection, item, fluid, redstone,
 ticks and interactions. The modern model preserves the six-side ownership and
 behavior hooks, but replaces numeric item IDs, array positions and mutable
 parallel arrays with stable namespaced identities and immutable values. See
-D042-D046 and `docs/LEGACY_MAPPING.md`.
+D042-D046, D073 and `docs/LEGACY_MAPPING.md`.

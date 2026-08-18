@@ -389,6 +389,18 @@ explicit `GT6流体：<canonical name>` placeholder until T127H terminology revi
 Registry IDs, aliases, tags, temperatures and container conversions never use
 translated values.
 
+## T127D generated transport and attachment names
+
+The 1,096 transport BlockItems do not add 1,096 hard-coded display strings.
+Their item class combines stable catalog material/variant arguments with one
+of eight complete parameterized family keys under `transport.gt6modern.*`.
+Four generic attachment install/remove/mode messages likewise use complete
+sentences rather than concatenated fragments. `en_us` and `zh_cn` now contain
+5,078 keys each with identical placeholder signatures and zero missing/extra
+keys. Stable transport, attachment, material and legacy numeric identities
+remain language-neutral. Final terminology and non-placeholder visual naming
+review remains T127H.
+
 ## Release policy
 
 ### Alpha

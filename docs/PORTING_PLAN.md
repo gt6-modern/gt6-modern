@@ -1449,6 +1449,17 @@ T095+ remains demand-ordered: these systems are added in reviewable batches
 when their first real machine needs them, but none required by the complete
 machine catalog may remain missing at the Phase 12 exit gate.
 
+Completed on 2026-08-18 under D073. The deterministic pinned-source catalog
+contains four distinct native packet families, 1,096 expanded transport
+definitions and 83 attachment definitions. Every transport has a stable
+Block/BlockItem/BlockEntity plus generated world resources; every attachment
+has an explicit runtime role and host contract. Source entries whose remaining
+behavior is the machine itself stay `PARTIALLY_MIGRATED` for T127E, while nine
+Flux-only adapters are explicitly Phase 13 compatibility. Phase 12 remains
+open until T127E-T129 close machines, recipes, world content and presentation.
+Final evidence is recorded in
+`docs/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`.
+
 ## T127E — Complete machine and multiblock catalog
 
 Migrate every GT6-owned machine, generator, storage device and multiblock with
@@ -1509,9 +1520,9 @@ The fail-closed ledger infrastructure is implemented under D069. Normal
 `check` verifies that the tracked ledger exactly matches the inventory and
 reviewed resolution batches without claiming completeness. The separate
 `verifyPhase12Coverage` task is the T129 exit gate. Its current honest baseline
-after T127C is 2,402 terminal entries, 1,290 partial entries and 25,427
-`UNREVIEWED` entries. Material/form/fluid identity closure is visible but does
-not count as Phase 12 completion.
+after T127D is 2,520 terminal entries, 1,344 partial entries and 25,255
+`UNREVIEWED` entries. Material/form/fluid plus shared energy/transport/cover
+closure is visible but does not count as Phase 12 completion.
 
 ## T129 — Phase 12 full-content exit gate
 

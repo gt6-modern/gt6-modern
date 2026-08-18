@@ -250,6 +250,14 @@ public final class LegacyFluidCatalogGenerator {
         return result.stream().sorted(Comparator.comparing(MaterialInfo::modernId)).toList();
     }
 
+    static Map<String, Long> resolvedMaterialMeltingPoints(JsonObject catalog) {
+        Map<String, Long> result = new LinkedHashMap<>();
+        for (MaterialInfo material : materials(catalog)) {
+            result.put(material.modernId(), material.thermal().melting());
+        }
+        return Map.copyOf(result);
+    }
+
     private static Thermal resolveThermal(
         MaterialDraft draft,
         Map<String, MaterialDraft> materials,

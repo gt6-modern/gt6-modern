@@ -27,6 +27,7 @@ import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 
 /** World identity and family connection policy for the medium Bronze fluid pipe. */
 public final class BronzeFluidPipeBlockEntity extends BlockEntity
@@ -70,6 +71,12 @@ public final class BronzeFluidPipeBlockEntity extends BlockEntity
     @Override
     public SideAttachmentComponent attachments() {
         return attachments;
+    }
+
+    @Override
+    public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        return SideAttachmentHost.super.supportsAttachment(requirement)
+            || requirement == AttachmentHostRequirement.FLUID;
     }
 
     @Override

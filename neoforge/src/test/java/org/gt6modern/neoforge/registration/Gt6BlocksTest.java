@@ -54,17 +54,61 @@ class Gt6BlocksTest {
     }
 
     @Test
+    void catalogTransportSentinelHasSeparateBlockAndItemModels() throws Exception {
+        assertResourceContains(
+            "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
+            "\"model\": \"gt6modern:block/transport/electric_cable/28066\""
+        );
+        assertResourceContains(
+            "assets/gt6modern/models/block/transport/electric_cable/28066.json",
+            "\"all\": \"minecraft:block/iron_block\""
+        );
+        assertResourceContains(
+            "assets/gt6modern/models/item/transport/electric_cable/28066.json",
+            "\"parent\": \"gt6modern:block/transport/electric_cable/28066\""
+        );
+        assertResourceContains(
+            "data/gt6modern/loot_table/blocks/transport/electric_cable/28066.json",
+            "\"name\": \"gt6modern:transport/electric_cable/28066\""
+        );
+    }
+
+    @Test
     void kineticCrusherHasAStableWorldIdentity() {
         assertEquals("kinetic_crusher", Gt6Blocks.KINETIC_CRUSHER_ID.getPath());
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(113, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(1_209, Gt6Blocks.selfDroppingBlockIds().size());
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
+        assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
+        assertEquals(
+            "transport/electric_cable/28066",
+            Gt6Blocks.catalogTransportBlocks().keySet().stream()
+                .filter(id -> id.getPath().endsWith("/28066"))
+                .findFirst().orElseThrow().getPath()
+        );
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Blocks.selfDroppingBlockIds().clear()
         );
+        assertThrows(
+            UnsupportedOperationException.class,
+            Gt6Blocks.catalogTransportBlocks()::clear
+        );
+    }
+
+    private void assertResourceContains(String resource, String expected) throws Exception {
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(resource)) {
+            if (input == null) {
+                throw new AssertionError("Missing generated resource: " + resource);
+            }
+            String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
+            org.junit.jupiter.api.Assertions.assertTrue(
+                json.contains(expected),
+                () -> resource + " does not contain " + expected
+            );
+        }
     }
 }

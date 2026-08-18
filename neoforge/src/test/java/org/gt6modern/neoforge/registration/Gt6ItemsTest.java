@@ -23,6 +23,7 @@ class Gt6ItemsTest {
         assertEquals(326, Gt6Items.catalogFormItems().size());
         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
         assertEquals(101, Gt6Items.catalogBlockItems().size());
+        assertEquals(1_096, Gt6Items.catalogTransportItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
@@ -96,6 +97,10 @@ class Gt6ItemsTest {
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Items.fluidBuckets().clear()
+        );
+        assertThrows(
+            UnsupportedOperationException.class,
+            () -> Gt6Items.catalogTransportItems().clear()
         );
     }
 

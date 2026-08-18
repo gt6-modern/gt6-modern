@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gt6modern:block/transport/redstone_wire/27500"
+    }
+  }
+}

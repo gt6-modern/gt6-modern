@@ -7,6 +7,7 @@ import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 
@@ -26,6 +27,9 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         catalog.standaloneItems().forEach(entry -> withExistingParent(
             entry.registryPath(), mcLoc("item/generated")
         ).texture("layer0", standaloneTexture(entry.family(), entry.legacyIdentity())));
+        Gt6Blocks.catalogTransportBlocks().keySet().forEach(id -> withExistingParent(
+            "item/" + id.getPath(), modLoc("block/" + id.getPath())
+        ));
         Gt6Items.fluidBuckets().keySet().forEach(this::bucketModel);
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),

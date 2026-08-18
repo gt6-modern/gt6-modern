@@ -3,6 +3,8 @@ package org.gt6modern.neoforge.attachment;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -16,10 +18,13 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.gt6modern.core.attachment.AttachmentBehavior;
+import org.gt6modern.core.attachment.AttachmentCatalogEntry;
+import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentId;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.SideAttachment;
+import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
 import org.gt6modern.core.attachment.covers.CoverControllerMode;
@@ -90,7 +95,13 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.SUCCESS;
         }
         if (!level.isClientSide) {
-            component.install(side, behavior.defaultAttachment());
+            SideAttachment initial = behavior.defaultAttachment();
+            if (behavior instanceof CatalogAttachmentBehavior catalogBehavior
+                    && (blockEntity instanceof BrassItemPipeBlockEntity
+                        || blockEntity instanceof BronzeFluidPipeBlockEntity)) {
+                initial = catalogBehavior.withOutward(initial, false);
+            }
+            component.install(side, initial);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
@@ -278,6 +289,14 @@ public final class SideAttachmentInteractions {
                         ? "message.gt6modern.cover.shutter.mode_normal"
                         : "message.gt6modern.cover.shutter.mode_inverted"
                 );
+            } else if (Gt6Attachments.REGISTRY.require(result.attachment().id())
+                    instanceof CatalogAttachmentBehavior catalogBehavior) {
+                message(
+                    player,
+                    catalogBehavior.outward(result.attachment())
+                        ? "message.gt6modern.cover.catalog.mode_outward"
+                        : "message.gt6modern.cover.catalog.mode_inward"
+                );
             }
         }
         return InteractionResult.SUCCESS;
@@ -309,7 +328,7 @@ public final class SideAttachmentInteractions {
             : 0;
     }
 
-    private static AttachmentBehavior behaviorForItem(ItemStack stack) {
+    static AttachmentBehavior behaviorForItem(ItemStack stack) {
         if (stack.is(Gt6Items.REDSTONE_EMITTER_COVER.get())) {
             return Gt6Attachments.REDSTONE_EMITTER;
         }
@@ -325,19 +344,18 @@ public final class SideAttachmentInteractions {
         if (stack.is(Gt6Items.SHUTTER_COVER.get())) {
             return Gt6Attachments.SHUTTER;
         }
-        return null;
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        AttachmentCatalogEntry definition = Gt6Attachments.CATALOG.byItem(
+            NamespacedId.parse(itemId.toString())
+        ).orElse(null);
+        return definition == null ? null : Gt6Attachments.REGISTRY.require(definition.id());
     }
 
     private static boolean compatibleHost(AttachmentId id, BlockEntity blockEntity) {
-        if (ItemFilterCoverBehavior.ID.equals(id)) {
-            return blockEntity instanceof BrassItemPipeBlockEntity;
-        }
-        if (FluidFilterCoverBehavior.ID.equals(id)) {
-            return blockEntity instanceof BronzeFluidPipeBlockEntity;
-        }
-        return RedstoneEmitterCoverBehavior.ID.equals(id)
-            || CoverControllerBehavior.ID.equals(id)
-            || ShutterCoverBehavior.ID.equals(id);
+        if (!(blockEntity instanceof SideAttachmentHost host)) return false;
+        return Gt6Attachments.CATALOG.get(id)
+            .map(definition -> host.supportsAttachment(definition.hostRequirement()))
+            .orElse(false);
     }
 
     private static boolean isFilter(AttachmentId id) {
@@ -367,7 +385,19 @@ public final class SideAttachmentInteractions {
         } else if (ShutterCoverBehavior.ID.equals(id)) {
             item = Gt6Items.SHUTTER_COVER.get();
         } else {
-            throw new IllegalArgumentException("No item for attachment: " + id);
+            NamespacedId itemId = Gt6Attachments.CATALOG.get(id)
+                .flatMap(AttachmentCatalogEntry::itemId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                    "No item for attachment: " + id
+                ));
+            ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
+                itemId.namespace(), itemId.path()
+            );
+            var supplier = Gt6Items.catalogStandaloneItems().get(location);
+            if (supplier == null) {
+                throw new IllegalArgumentException("Unregistered attachment item: " + itemId);
+            }
+            item = supplier.get();
         }
         return new ItemStack(item);
     }
@@ -381,8 +411,19 @@ public final class SideAttachmentInteractions {
     }
 
     private static String coverMessage(AttachmentId id, String action) {
+        if (!isSpecialized(id)) {
+            return "message.gt6modern.cover.catalog." + action;
+        }
         return "message.gt6modern.cover." + id.value().path().replace("_cover", "")
             + '.' + action;
+    }
+
+    private static boolean isSpecialized(AttachmentId id) {
+        return RedstoneEmitterCoverBehavior.ID.equals(id)
+            || ItemFilterCoverBehavior.ID.equals(id)
+            || FluidFilterCoverBehavior.ID.equals(id)
+            || CoverControllerBehavior.ID.equals(id)
+            || ShutterCoverBehavior.ID.equals(id);
     }
 
     private static SideAttachmentHost host(Level level, BlockPos pos) {

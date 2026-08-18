@@ -36,6 +36,8 @@ import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
 import org.gt6modern.neoforge.energy.KineticEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.KineticEnergyHandler;
 import org.gt6modern.neoforge.energy.KineticEnergyNbt;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.energy.KineticPacketEnergyAdapter;
 
 /** Server-authoritative platform owner for the first Crusher state machine. */
 public final class CrusherBlockEntity extends BlockEntity implements MenuProvider {
@@ -52,6 +54,8 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
     private final KineticEnergyBuffer kineticEnergy = new KineticEnergyBuffer(16, 32, 64, 64);
     private final KineticEnergyHandler kineticHandler =
         new KineticEnergyCapabilityAdapter(kineticEnergy, this::setChanged);
+    private final Gt6EnergyHandler nativeEnergyHandler =
+        new KineticPacketEnergyAdapter(kineticEnergy, this::setChanged);
     private final ContainerData menuData = new ContainerData() {
         @Override
         public int get(int index) {
@@ -145,6 +149,12 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         }
         Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
         return side == facing.getOpposite() ? kineticHandler : null;
+    }
+
+    public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (side == null) return null;
+        Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+        return side == facing.getOpposite() ? nativeEnergyHandler : null;
     }
 
     public static void serverTick(

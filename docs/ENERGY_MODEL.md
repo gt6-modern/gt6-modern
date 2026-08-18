@@ -52,9 +52,9 @@ Minecraft `Direction` remains a NeoForge concern and never enters core.
 |---|---|---|---|---|---|---|
 | Steam | `TD.Energy.STEAM` | unused, always 1 | litres of steam per tick | positive | boilers, steam engines/turbines | represented as fluid for T050/T051 |
 | Kinetic push | `TD.Energy.KU` / `KINETIC_PUSH` | push (+) or pull (-) impulse | packet/power count | both signs valid; alternating for basic machines | Bronze Steam Engine, Crusher | implemented and tested in T053 |
-| Rotation | `TD.Energy.RU` / `KINETIC_ROTATION` | speed; clockwise (+), counter-clockwise (-) from receiver perspective | power | both signs valid | turbines, motors, rotational machines/axles | documented, not implemented |
-| Heat | `TD.Energy.HU` / `HEAT` | unused, always 1 | heat/temperature amount | positive in the first slice | burning boxes, boilers, furnaces | documented, not implemented |
-| Electricity | `TD.Energy.EU` / `ELECTRICITY` | voltage | amperage | legacy list permits negative, normal transfer is positive | later electrical machines | out of current scope |
+| Rotation | `TD.Energy.RU` / `KINETIC_ROTATION` | speed; clockwise (+), counter-clockwise (-) from receiver perspective | power | both signs valid | turbines, motors, rotational machines/axles | native packet family and 52 axles implemented in T127D |
+| Heat | `TD.Energy.HU` / `HEAT` | unused, always 1 | heat/temperature amount | positive | burning boxes, boilers, furnaces | native size-irrelevant packet family implemented in T127D |
+| Electricity | `TD.Energy.EU` / `ELECTRICITY` | voltage | amperage | legacy list permits negative, normal transfer is positive | electrical machines, wires/cables | native packet family plus 480 wires/150 cables implemented in T127D |
 
 The semantic claims in this table come directly from the comments on the
 corresponding `TD.Energy` fields. Membership claims come from
@@ -158,7 +158,7 @@ adjacent machine interaction for operation 2. An emitter can lose its offered ou
 when no compatible receiver consumes the packet; this is an explicit legacy
 loss path, not duplication.
 
-## RU — kinetic rotation (documented boundary)
+## RU — kinetic rotation
 
 `TD.Energy.KINETIC_ROTATION` defines RU size as signed rotation speed and amount
 as power. Its sign is described from the receiver's perspective. RU belongs to
@@ -169,24 +169,37 @@ Known users inspected for this boundary include steam turbines configured in
 `NBT_ENERGY_EMITTED = TD.Energy.RU`, plus
 `gregapi/tileentity/connectors/MultiTileEntityAxle.transferRotations`.
 
-RU is not an alias for KU. It will receive a separate family policy when a
-rotational machine or axle becomes the selected progression need.
+RU is not an alias for KU. T127D adds its own catalog definition, whole-packet
+receiver policy, native capability and 52 axle definitions. Axles preserve
+signed speed, packet/power bandwidth and overload reporting. The inspected
+16 RU/t molten Bronze Mixer requirement therefore cannot execute through a KU
+or EU receiver. Actual motors, turbines, Mixer consumption and resulting world
+damage belong to their T127E machine implementations.
 
-T062 introduces the stable `gt6modern:kinetic_rotation` identity only so the
-inspected 16 RU/t molten Bronze Mixer recipe can state its real requirement.
-It adds no RU buffer, capability or transfer behavior; therefore the recipe
-cannot accidentally execute on the existing KU-powered Crusher path.
-
-## HU — heat (documented boundary)
+## HU — heat
 
 `TD.Energy.HEAT` defines HU with irrelevant size (normally 1) and amount as
 heat/temperature. `MultiTileEntityBoilerTank` accepts HU and converts water to
 steam; its registration uses `NBT_OUTPUT_SU`, while `CS.EU_PER_WATER = 80` and
 `CS.STEAM_PER_WATER = 160` define the global water/steam relation.
 
-HU is neither steam nor KU and is not routed through the T053 kinetic
-capability. Boiler heat storage, temperature, calcification and failure require
-their own inspected slice before implementation.
+HU is neither steam nor KU. T127D implements it as a distinct native family
+whose packet size is normalized to one and whose amount is heat. Negative HU
+size is rejected and no fluid or Forge Energy conversion occurs. Boiler heat
+storage, temperature, calcification and failure are machine-owned behavior and
+remain T127E rather than gaps in the family contract.
+
+## EU — electricity
+
+`TD.Energy.ELECTRICITY` defines packet size as voltage and packet amount as
+amperage. It belongs to the negative-allowed and exploding sets. T127D keeps
+that identity separate from FE and expands the pinned loader helpers into 480
+bare electric wires and 150 insulated cables. Each conductor has its own
+maximum voltage, per-tick amperage bandwidth and per-segment voltage loss;
+loss preserves the packet sign, and exceeding voltage or amperage produces an
+explicit overload result for the world owner. Whole packets are never split to
+fit capacity. Electric machine behavior, shock/fire/explosion consequences and
+optional external-energy adapters remain T127E/Phase 13 as appropriate.
 
 ## Transfer direction and world adapter rules
 
@@ -200,6 +213,9 @@ their own inspected slice before implementation.
 - T053 exposes a custom sided BlockCapability for KU. It does not reuse
   `Capabilities.EnergyStorage`, because FE cannot encode KU sign/phase or GT6
   packet bounds.
+- T127D adds `Gt6EnergyHandler`, the native family-qualified capability used by
+  EU, RU, KU and HU. The prior KU capability is an adapter, not a second energy
+  model.
 - The server owns injection, storage, processing and output. Client state is a
   read-only presentation mirror.
 
@@ -249,9 +265,10 @@ The current implementation does not promise conversion of 1.7.10 NBT.
 - legacy overcharge damage and explosions;
 - pressure/overfill/vent behavior of steam engines and boilers;
 - full closed-loop distilled-water use beyond the registered/buffered output;
-- RU axle topology and receiver-relative sign;
+- machine-specific EU/RU/HU production, consumption and conversion;
+- overcharge/overspeed shock, fire, explosion and structural consequences;
 - HU temperature, boiler calcification and material limits;
-- EU voltage/amperage and external compatibility.
+- optional FE/Flux and other external compatibility adapters.
 
 Each item requires a selected gameplay task and exact legacy inspection before
 implementation.

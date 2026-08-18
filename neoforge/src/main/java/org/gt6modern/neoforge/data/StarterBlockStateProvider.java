@@ -26,6 +26,9 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
         ));
+        Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
+            block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
+        ));
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             staticMaterialOre(family.stoneId(), Gt6Blocks.oreBlocks().get(family.stoneId()).get());
             staticMaterialOre(

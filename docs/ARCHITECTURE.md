@@ -401,6 +401,17 @@ empty KU and piston phase respectively. A project-original Steam Bucket item
 provides a manual/creative fluid-container path without making steam a generic
 FE store.
 
+T127D completes the native base-family boundary. `CompleteEnergyCatalog`
+loads generated definitions for EU, RU, KU and HU without converting between
+them. `PacketEnergyBuffer` accepts only whole family-qualified packets,
+preserves the last physical sign and persists schema-1 semantic state;
+overvoltage/overspeed is reported explicitly for the owning world machine to
+handle. `EnergyConductor` applies a medium's exact packet-size ceiling,
+per-tick packet bandwidth and per-segment signed loss. NeoForge exposes this
+contract through `Gt6EnergyHandler`; the earlier KU capability remains a
+compatibility facade over the same native packet semantics. Optional FE/Flux
+translation is intentionally outside the base API and belongs to Phase 13.
+
 GT6 has gameplay semantics around multiple physical/energy concepts. Port them incrementally after inspecting the exact legacy subsystem.
 
 For each energy family, document:
@@ -532,6 +543,25 @@ connection/item/fluid policy boundary. Existing filters also preserve their
 legacy stopped check. The flag has a versioned persistent sub-envelope and an
 independently revisioned minimal client projection, while every state change
 recomputes only local connection faces. See D046.
+
+T127D scales both boundaries from representative slices to the complete
+loader-expanded catalog. Pure core owns 1,096 immutable transport definitions
+and a `NativeTransportRuntime` with per-tick reservations, transactional
+item/fluid reservation limits, resolved pipe temperature/proof checks, EU/RU
+conductors and redstone state.
+NeoForge registers one stable Block/BlockItem/BlockEntity for every definition;
+the BlockEntity owns versioned state, local six-face connection properties,
+the native capability and the existing side-attachment component. No catalog
+load performs a world scan or rebuilds whole networks per tick.
+
+The same task expands the cover registry to 83 definitions representing all 51
+concrete legacy Cover classes and 77 item-backed variants. Exact scale,
+detector, controller, selector, pump/conveyor/retriever, pressure, logistics,
+redstone and passive/decorative roles are selected by immutable catalog data.
+Host requirements fail closed, and the five already specialized covers retain
+their richer implementations. Minecraft interaction, NBT, capabilities and
+generated placeholder models remain in `neoforge`; all formulas, cadence and
+action selection remain in `core`. See D073.
 
 ## 11. Persistence policy
 

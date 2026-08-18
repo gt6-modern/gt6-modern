@@ -11,6 +11,7 @@ import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.data.Gt6DataGenerators;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.Gt6MachineCapabilities;
+import org.gt6modern.neoforge.transport.Gt6TransportCapabilities;
 import org.gt6modern.neoforge.tag.Gt6ItemTags;
 import org.gt6modern.neoforge.worldgen.Gt6Worldgen;
 
@@ -40,6 +41,7 @@ public final class Gt6Registries {
         Gt6Menus.bootstrap();
         Gt6Items.bootstrap(modEventBus);
         Gt6MachineCapabilities.bootstrap(modEventBus);
+        Gt6TransportCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
         Gt6DataGenerators.bootstrap(modEventBus);
         ITEMS.register(modEventBus);

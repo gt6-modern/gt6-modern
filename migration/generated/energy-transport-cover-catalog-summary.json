@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "energyFamilyCount": 4,
+  "transportDefinitionCount": 1096,
+  "transportKinds": {
+    "ELECTRIC_CABLE": 150,
+    "ELECTRIC_WIRE": 480,
+    "FLUID_PIPE": 280,
+    "ITEM_PIPE": 126,
+    "LASER_WIRE": 1,
+    "LOGISTICS_WIRE": 1,
+    "REDSTONE_WIRE": 6,
+    "ROTATIONAL_AXLE": 52
+  },
+  "attachmentDefinitionCount": 83,
+  "itemBackedAttachmentCount": 77,
+  "attachmentKinds": {
+    "BOOLEAN_SENSOR": 4,
+    "CONTROLLER": 10,
+    "CRAFTING": 1,
+    "DECORATIVE": 5,
+    "DISPLAY": 1,
+    "FILTER": 2,
+    "FLUID_MOVER": 10,
+    "GATE": 2,
+    "ITEM_MOVER": 21,
+    "LOGISTICS_BUS": 10,
+    "LOGISTICS_DISPLAY": 4,
+    "REDSTONE": 5,
+    "SCALE_SENSOR": 2,
+    "SELECTOR": 4,
+    "WORLD_FLUID": 2
+  }
+}
