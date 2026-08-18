@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "entryCount": 29028,
+  "entryCount": 29119,
   "approvedEntryCount": 0,
-  "reviewRequiredEntryCount": 29028,
+  "reviewRequiredEntryCount": 29119,
   "categoryCounts": {
     "materials": 1497,
     "prefixes_forms": 452,
@@ -12,7 +12,7 @@
     "fluids": 453,
     "covers": 78,
     "worldgen": 346,
-    "items": 1032,
+    "items": 1123,
     "blocks": 167,
     "multitile_registrations": 1354,
     "entities": 4,

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
-  "extractorVersion": "t120-v3-comment-aware-material-declarations",
+  "extractorVersion": "t127b-v4-loader-tool-and-armour-registrations",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "trust": "Generated candidates are not approved migration definitions; inspect their source evidence.",
-  "entryCount": 29028,
+  "entryCount": 29119,
   "categories": {
     "materials": [
       {
@@ -95343,6 +95343,1371 @@
           "line": 40,
           "fileSha256": "8f3c8022ac4c0d018db6e7628208b0467efd920e26e984e9060d08f9c3a782f1",
           "evidence": "public class MultiItemTechnological extends MultiItemRandomWithCompat {"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.axe-81849c58af2dd546",
+        "category": "items",
+        "legacyId": "ToolsGT.AXE",
+        "kind": "standalone-tool-registration",
+        "label": "Axe",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 120,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.AXE , \"Axe\" , \"Faster on Logs. Chops down whole Trees.\" , new GT_Tool_Axe() .setMaterialAmount(toolHeadAxe .mAmount), OreDictToolNames.axe , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_axe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.bending_cylinder-76b95d11d7803e2e",
+        "category": "items",
+        "legacyId": "ToolsGT.BENDING_CYLINDER",
+        "kind": "standalone-tool-registration",
+        "label": "Bending Cylinder",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 145,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.BENDING_CYLINDER , \"Bending Cylinder\" , \"\" , new GT_Tool_BendingCylinder() .setMaterialAmount(6*U ), OreDictToolNames.bendingcylinder , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METALLUM , 4) );"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.bending_cylinder_small-6e9cb2472eaf4577",
+        "category": "items",
+        "legacyId": "ToolsGT.BENDING_CYLINDER_SMALL",
+        "kind": "standalone-tool-registration",
+        "label": "Small Bending Cylinder",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 146,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.BENDING_CYLINDER_SMALL , \"Small Bending Cylinder\" , \"\" , new GT_Tool_BendingCylinderSmall() .setMaterialAmount(3*U ), OreDictToolNames.bendingcylindersmall , TC.stack(TC.INSTRUMENTUM , 1), TC.stack(TC.METALLUM , 2) );"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.branchcutter-5613ed01a7ffbd00",
+        "category": "items",
+        "legacyId": "ToolsGT.BRANCHCUTTER",
+        "kind": "standalone-tool-registration",
+        "label": "Branch Cutter",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 133,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.BRANCHCUTTER , \"Branch Cutter\" , \"\" , new GT_Tool_BranchCutter() .setMaterialAmount(5*U ), OreDictToolNames.branchcutter , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.HERBA , 2) ), TOOL_grafter);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.builderwand-b750526d3ff7e4e0",
+        "category": "items",
+        "legacyId": "ToolsGT.BUILDERWAND",
+        "kind": "standalone-tool-registration",
+        "label": "Builder Wand",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 153,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.BUILDERWAND , \"Builder Wand\" , \"\" , new GT_Tool_Builderwand() .setMaterialAmount(toolHeadBuilderwand .mAmount) , TC.stack(TC.INSTRUMENTUM , 1), TC.stack(TC.ORDO , 1), TC.stack(TC.PRAECANTIO , 1) );"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.butcheryknife-43ec2a53bf43c4be",
+        "category": "items",
+        "legacyId": "ToolsGT.BUTCHERYKNIFE",
+        "kind": "standalone-tool-registration",
+        "label": "Butchery Knife",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 136,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.BUTCHERYKNIFE , \"Butchery Knife\" , \"Has a slow Attack Rate\" , new GT_Tool_ButcheryKnife() .setMaterialAmount(4*U ), OreDictToolNames.blade , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.CORPUS , 4) ), TOOL_knife);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.buzzsaw_lv-e43c1d0837eb3d5b",
+        "category": "items",
+        "legacyId": "ToolsGT.BUZZSAW_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Buzzsaw (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 167,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.BUZZSAW_LV , \"Buzzsaw (LV)\" , \"Not suitable for harvesting Blocks\" , new GT_Tool_BuzzSaw_LV() .setMaterialAmount(toolHeadBuzzSaw .mAmount), OreDictToolNames.saw , TC.stack(TC.MACHINA , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_saw);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.carbine-1a416f98878a79d6",
+        "category": "items",
+        "legacyId": "ToolsGT.CARBINE",
+        "kind": "standalone-tool-registration",
+        "label": "Carbine",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 199,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.CARBINE, APRIL_FOOLS?\"Medium Crossbow\":\"Carbine\", \"Single Shot, Big Damage\" , new GT_Tool_Carbine().setMaterialAmount(U9*19), TC.stack(TC.TELUM, 7), TC.stack(TC.FABRICO, 4), TC.stack(TC.IGNIS, 4));"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.chainsaw_hv-3c31cc913d208a89",
+        "category": "items",
+        "legacyId": "ToolsGT.CHAINSAW_HV",
+        "kind": "standalone-tool-registration",
+        "label": "Chainsaw (HV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 161,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CHAINSAW_HV , \"Chainsaw (HV)\" , \"Can also harvest Ice\" , new GT_Tool_Chainsaw_HV() .setMaterialAmount(toolHeadChainsaw .mAmount), OreDictToolNames.saw , TC.stack(TC.MACHINA , 2), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_saw);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.chainsaw_lv-da1d776d20a6ef85",
+        "category": "items",
+        "legacyId": "ToolsGT.CHAINSAW_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Chainsaw (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 159,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CHAINSAW_LV , \"Chainsaw (LV)\" , \"Can also harvest Ice\" , new GT_Tool_Chainsaw_LV() .setMaterialAmount(toolHeadChainsaw .mAmount), OreDictToolNames.saw , TC.stack(TC.MACHINA , 2), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_saw);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.chainsaw_mv-b51c7d237904e80d",
+        "category": "items",
+        "legacyId": "ToolsGT.CHAINSAW_MV",
+        "kind": "standalone-tool-registration",
+        "label": "Chainsaw (MV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 160,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CHAINSAW_MV , \"Chainsaw (MV)\" , \"Can also harvest Ice\" , new GT_Tool_Chainsaw_MV() .setMaterialAmount(toolHeadChainsaw .mAmount), OreDictToolNames.saw , TC.stack(TC.MACHINA , 2), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_saw);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.chisel-68827930c4d944e7",
+        "category": "items",
+        "legacyId": "ToolsGT.CHISEL",
+        "kind": "standalone-tool-registration",
+        "label": "Chisel",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 142,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CHISEL , \"Chisel\" , \"Be slow/careful with it on Servers because Ping!\" , new GT_Tool_Chisel() .setMaterialAmount(toolHeadChisel .mAmount), OreDictToolNames.chisel , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.PERMUTATIO , 1), TC.stack(TC.PERDITIO , 1) ), TOOL_chisel);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.club-c8602ecf3d1f4f9d",
+        "category": "items",
+        "legacyId": "ToolsGT.CLUB",
+        "kind": "standalone-tool-registration",
+        "label": "Club",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 130,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CLUB , \"Club\" , \"A blunt primitive Weapon and Rock Crusher\" , new GT_Tool_Club() .setMaterialAmount(6*U ) , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.HUMANUS , 2), TC.stack(TC.STRONTIO , 2) ), TOOL_hammer);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.construction_pick-e71051e9a3513a8d",
+        "category": "items",
+        "legacyId": "ToolsGT.CONSTRUCTION_PICK",
+        "kind": "standalone-tool-registration",
+        "label": "Construction Pick",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 147,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CONSTRUCTION_PICK , \"Construction Pick\" , \"Good for Bricks and alike, terrible for mining\" , new GT_Tool_PickaxeConstruction() .setMaterialAmount(toolHeadConstructionPickaxe .mAmount), OreDictToolNames.pickaxe , TC.stack(TC.INSTRUMENTUM , 3), TC.stack(TC.PERFODIO , 3) ), TO"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.crowbar-8114cbca349ba0a6",
+        "category": "items",
+        "legacyId": "ToolsGT.CROWBAR",
+        "kind": "standalone-tool-registration",
+        "label": "Crowbar",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 128,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.CROWBAR , \"Crowbar\" , \"Harvests anything that cannot be harvested otherwise\", new GT_Tool_Crowbar() .setMaterialAmount(3*U2 ), OreDictToolNames.crowbar , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.TELUM , 2) ), TOOL_crowbar);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.double_axe-2b219ce7d3decfae",
+        "category": "items",
+        "legacyId": "ToolsGT.DOUBLE_AXE",
+        "kind": "standalone-tool-registration",
+        "label": "Double Axe",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 121,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.DOUBLE_AXE , \"Double Axe\" , \"Chops down whole Trees and has a slow Attack Rate\" , new GT_Tool_AxeDouble() .setMaterialAmount(toolHeadAxeDouble .mAmount), OreDictToolNames.axe , TC.stack(TC.INSTRUMENTUM , 3), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_axe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.drill_lv-c3e3c7419f0a7bb3",
+        "category": "items",
+        "legacyId": "ToolsGT.DRILL_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Hand Drill (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 169,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.DRILL_LV , \"Hand Drill (LV)\" , \"\" , new GT_Tool_Drill_LV() .setMaterialAmount(stick .mAmount), OreDictToolNames.drill, OreDictToolNames.handdrill , TC.stack(TC.MACHINA , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.PERFODIO , 1) ), TOOL_drill);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.file-e7d1f91512a6a425",
+        "category": "items",
+        "legacyId": "ToolsGT.FILE",
+        "kind": "standalone-tool-registration",
+        "label": "File",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 127,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.FILE , \"File\" , \"Harvests Iron Bars and similar faster\" , new GT_Tool_File() .setMaterialAmount(toolHeadFile .mAmount), OreDictToolNames.file , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ORDO , 2) ), TOOL_file);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.flint_and_tinder-a3d3ab953e736f3b",
+        "category": "items",
+        "legacyId": "ToolsGT.FLINT_AND_TINDER",
+        "kind": "standalone-tool-registration",
+        "label": "Flint and Tinder",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 143,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.FLINT_AND_TINDER , \"Flint and Tinder\" , \"\" , new GT_Tool_FlintAndTinder() .setMaterialAmount(0 ), OreDictToolNames.flintandtinder, OD.craftingFirestarter , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.IGNIS , 2) ), TOOL_igniter);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.gem_pick-25bf78ee3f673b71",
+        "category": "items",
+        "legacyId": "ToolsGT.GEM_PICK",
+        "kind": "standalone-tool-registration",
+        "label": "Gem tipped Pickaxe",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 151,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.GEM_PICK , \"Gem tipped Pickaxe\" , \"Half of the Durability of a full Gem Pick\" , new GT_Tool_PickaxeGem() .setMaterialAmount(toolHeadPickaxeGem .mAmount), OreDictToolNames.pickaxe , TC.stack(TC.INSTRUMENTUM , 3), TC.stack(TC.PERFODIO , 3) ), TOOL_pickaxe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.hand_drill-d7d587280409385e",
+        "category": "items",
+        "legacyId": "ToolsGT.HAND_DRILL",
+        "kind": "standalone-tool-registration",
+        "label": "Hand Drill",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 152,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.HAND_DRILL , \"Hand Drill\" , \"\" , new GT_Tool_HandDrill() .setMaterialAmount(toolHeadArrow.mAmount+2*bolt .mAmount), OreDictToolNames.handdrill , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.PERFODIO , 1) ), TOOL_drill);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.hardhammer-3e3e258c27ab858c",
+        "category": "items",
+        "legacyId": "ToolsGT.HARDHAMMER",
+        "kind": "standalone-tool-registration",
+        "label": "Hammer",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 124,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.HARDHAMMER , \"Hammer\" , \"Crushes Ores instead of harvesting them\" , new GT_Tool_HardHammer() .setMaterialAmount(toolHeadHammer .mAmount), OreDictToolNames.hammer , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ORDO , 2) ), TOOL_hammer);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.hoe-366d49b6251e913c",
+        "category": "items",
+        "legacyId": "ToolsGT.HOE",
+        "kind": "standalone-tool-registration",
+        "label": "Hoe",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 122,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.HOE , \"Hoe\" , \"\" , new GT_Tool_Hoe() .setMaterialAmount(toolHeadHoe .mAmount), OreDictToolNames.hoe , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.MESSIS , 2) ), TOOL_hoe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.jackhammer_hv_no_ores-4936c3bc9064cd72",
+        "category": "items",
+        "legacyId": "ToolsGT.JACKHAMMER_HV_No_Ores",
+        "kind": "standalone-tool-registration",
+        "label": "JackHammer (HV, No Ores Mode)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 166,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.JACKHAMMER_HV_No_Ores , \"JackHammer (HV, No Ores Mode)\" , \"Doesn't break Ore Blocks, except Layer Ores\" , new GT_Tool_JackHammer_HV_No_Ores(ToolsGT.JACKHAMMER_HV_Normal).setMaterialAmount(3*U2 ), OreDictToolNames.jackhammer , TC.stack(TC.MACHINA , 2), TC.stack(TC.PERFODIO ,"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.jackhammer_hv_normal-1d82b9490af83767",
+        "category": "items",
+        "legacyId": "ToolsGT.JACKHAMMER_HV_Normal",
+        "kind": "standalone-tool-registration",
+        "label": "JackHammer (HV, Normal Mode)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 165,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.JACKHAMMER_HV_Normal , \"JackHammer (HV, Normal Mode)\" , \"Breaks Rocks into pieces\" , new GT_Tool_JackHammer_HV_Normal(ToolsGT.JACKHAMMER_HV_No_Ores).setMaterialAmount(3*U2 ), OreDictToolNames.jackhammer , TC.stack(TC.MACHINA , 2), TC.stack(TC.PERFODIO , 2), TC.stack(TC.PERD"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.knife-7843faeeacac45ff",
+        "category": "items",
+        "legacyId": "ToolsGT.KNIFE",
+        "kind": "standalone-tool-registration",
+        "label": "Knife",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 135,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.KNIFE , \"Knife\" , \"\" , new GT_Tool_Knife() .setMaterialAmount(1*U ), OreDictToolNames.blade, OreDictToolNames.knife, OreDictToolNames.hac_cuttingboard , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.TELUM , 2), TC.stack(TC.CORPUS , 2) ), TOOL_knife);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.magnifying_glass-4f08722379591e75",
+        "category": "items",
+        "legacyId": "ToolsGT.MAGNIFYING_GLASS",
+        "kind": "standalone-tool-registration",
+        "label": "Magnifying Glass",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 148,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MAGNIFYING_GLASS , \"Magnifying Glass\" , \"Crafted with a Stick and a Lens\" , new GT_Tool_MagnifyingGlass() .setMaterialAmount(lens .mAmount), OreDictToolNames.magnifyingglass , TC.stack(TC.INSTRUMENTUM , 1), TC.stack(TC.SENSUS , 2) ), TOOL_magnifyingglass);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.miningdrill_hv-2e66480f0ce937d9",
+        "category": "items",
+        "legacyId": "ToolsGT.MININGDRILL_HV",
+        "kind": "standalone-tool-registration",
+        "label": "Mining Drill (HV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 158,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MININGDRILL_HV , \"Mining Drill (HV)\" , \"\" , new GT_Tool_MiningDrill_HV() .setMaterialAmount(toolHeadDrill .mAmount), OreDictToolNames.miningdrill , TC.stack(TC.MACHINA , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_pickaxe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.miningdrill_lv-cd9e46b80080a350",
+        "category": "items",
+        "legacyId": "ToolsGT.MININGDRILL_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Mining Drill (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 156,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MININGDRILL_LV , \"Mining Drill (LV)\" , \"\" , new GT_Tool_MiningDrill_LV() .setMaterialAmount(toolHeadDrill .mAmount), OreDictToolNames.miningdrill , TC.stack(TC.MACHINA , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_pickaxe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.miningdrill_mv-0706d6c8347923ae",
+        "category": "items",
+        "legacyId": "ToolsGT.MININGDRILL_MV",
+        "kind": "standalone-tool-registration",
+        "label": "Mining Drill (MV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 157,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MININGDRILL_MV , \"Mining Drill (MV)\" , \"\" , new GT_Tool_MiningDrill_MV() .setMaterialAmount(toolHeadDrill .mAmount), OreDictToolNames.miningdrill , TC.stack(TC.MACHINA , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_pickaxe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.mixer_lv-890c15c6cb10254c",
+        "category": "items",
+        "legacyId": "ToolsGT.MIXER_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Hand Mixer (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 170,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MIXER_LV , \"Hand Mixer (LV)\" , \"Doesn't consume exhaustion in the Mixing Bowls\" , new GT_Tool_Mixer_LV() .setMaterialAmount(3*U2 ), OreDictToolNames.mixer , TC.stack(TC.MACHINA , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.PERMUTATIO , 1) ), TOOL_mixer);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.monkey_wrench-4a9dc9576321fe7b",
+        "category": "items",
+        "legacyId": "ToolsGT.MONKEY_WRENCH",
+        "kind": "standalone-tool-registration",
+        "label": "Monkey Wrench",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 144,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MONKEY_WRENCH , \"Monkey Wrench\" , \"Hold Leftclick to dismantle Machines\" , new GT_Tool_MonkeyWrench() .setMaterialAmount(4*U ), OreDictToolNames.monkeywrench, OreDictToolNames.wrench , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.MACHINA , 2), TC.stack(TC.ORDO , 2) ), TOOL_mo"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.monkey_wrench_hv-b64ef870fb47b31f",
+        "category": "items",
+        "legacyId": "ToolsGT.MONKEY_WRENCH_HV",
+        "kind": "standalone-tool-registration",
+        "label": "Monkey Wrench (HV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 173,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MONKEY_WRENCH_HV , \"Monkey Wrench (HV)\" , \"Sneak Rightclick to switch to Wrench\" , new GT_Tool_MonkeyWrench_HV(ToolsGT.WRENCH_HV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.monkeywrench, OreDictToolNames.wrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.monkey_wrench_lv-ad11f66017e16e14",
+        "category": "items",
+        "legacyId": "ToolsGT.MONKEY_WRENCH_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Monkey Wrench (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 171,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MONKEY_WRENCH_LV , \"Monkey Wrench (LV)\" , \"Sneak Rightclick to switch to Wrench\" , new GT_Tool_MonkeyWrench_LV(ToolsGT.WRENCH_LV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.monkeywrench, OreDictToolNames.wrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.monkey_wrench_mv-6ebce89349f9d086",
+        "category": "items",
+        "legacyId": "ToolsGT.MONKEY_WRENCH_MV",
+        "kind": "standalone-tool-registration",
+        "label": "Monkey Wrench (MV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 172,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.MONKEY_WRENCH_MV , \"Monkey Wrench (MV)\" , \"Sneak Rightclick to switch to Wrench\" , new GT_Tool_MonkeyWrench_MV(ToolsGT.WRENCH_MV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.monkeywrench, OreDictToolNames.wrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pickaxe-d37aa497f1ceaa36",
+        "category": "items",
+        "legacyId": "ToolsGT.PICKAXE",
+        "kind": "standalone-tool-registration",
+        "label": "Pickaxe",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 117,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.PICKAXE , \"Pickaxe\" , \"\" , new GT_Tool_Pickaxe() .setMaterialAmount(toolHeadPickaxe .mAmount), OreDictToolNames.pickaxe , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_pickaxe);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pincers-720ad89517a1e801",
+        "category": "items",
+        "legacyId": "ToolsGT.PINCERS",
+        "kind": "standalone-tool-registration",
+        "label": "Pincers",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 150,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.PINCERS , \"Pincers\" , \"\" , new GT_Tool_Pincers() .setMaterialAmount(U*2+screw.mAmount+2*stick .mAmount), OreDictToolNames.pincers , TC.stack(TC.INSTRUMENTUM , 4), TC.stack(TC.FABRICO , 2) ), TOOL_pincers);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pistol-24bb9cc683e57807",
+        "category": "items",
+        "legacyId": "ToolsGT.PISTOL",
+        "kind": "standalone-tool-registration",
+        "label": "Pistol",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 198,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.PISTOL , APRIL_FOOLS?\"Small Crossbow\" :\"Pistol\" , \"Single Shot, Moderate Damage\", new GT_Tool_Pistol ().setMaterialAmount(U9*19), TC.stack(TC.TELUM, 6), TC.stack(TC.FABRICO, 3), TC.stack(TC.IGNIS, 3));"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.plow-c0731697fa8f9193",
+        "category": "items",
+        "legacyId": "ToolsGT.PLOW",
+        "kind": "standalone-tool-registration",
+        "label": "Plow",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 139,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.PLOW , \"Plow\" , \"Used to get rid of Snow\" , new GT_Tool_Plow() .setMaterialAmount(toolHeadPlow .mAmount), OreDictToolNames.plow , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.GELUM , 2) ), TOOL_plow);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.plunger-f42a5ad00ca01cf0",
+        "category": "items",
+        "legacyId": "ToolsGT.PLUNGER",
+        "kind": "standalone-tool-registration",
+        "label": "Plunger",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 140,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.PLUNGER , \"Plunger\" , \"Not as good at cleaning Pipes as flaming Flowers\" , new GT_Tool_Plunger() .setMaterialAmount(0 ), OreDictToolNames.plunger , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.VACUOS , 2), TC.stack(TC.ITER , 2) ), TOOL_plunger);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_chisel-0ecd0014a84f1ae8",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_CHISEL",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Chisel)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 183,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_CHISEL , \"Pocket Multitool (Chisel)\" , \"Be slow/careful with it on Servers because Ping!\" , new GT_Tool_Pocket_Chisel(ToolsGT.POCKET_MULTITOOL) .setMaterialAmount(199*U18 ), OreDictToolNames.chisel , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(T"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_file-174d785e50ffd658",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_FILE",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (File)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 179,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_FILE , \"Pocket Multitool (File)\" , \"Harvests Iron Bars and similar faster\" , new GT_Tool_Pocket_File(ToolsGT.POCKET_SCREWDRIVER) .setMaterialAmount(199*U18 ), OreDictToolNames.file , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(TC.ORDO , 3) ), TO"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_knife-4fe6ff2953dcb741",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_KNIFE",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Knife)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 177,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_KNIFE , \"Pocket Multitool (Knife)\" , \"\" , new GT_Tool_Pocket_Knife(ToolsGT.POCKET_SAW) .setMaterialAmount(199*U18 ), OreDictToolNames.blade, OreDictToolNames.knife, OreDictToolNames.hac_cuttingboard , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack("
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_multitool-dfd5266fff9ec8e8",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_MULTITOOL",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 176,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_MULTITOOL , \"Pocket Multitool\" , \"7 useful Tools in one!\" , new GT_Tool_Pocket_Multitool(ToolsGT.POCKET_KNIFE) .setMaterialAmount(199*U18 ) , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(TC.ORDO , 3) );"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_saw-cbf048197ed60d8c",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_SAW",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Saw)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 178,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_SAW , \"Pocket Multitool (Saw)\" , \"Faster on Planks. Slower on Logs. Can harvest Ice.\" , new GT_Tool_Pocket_Saw(ToolsGT.POCKET_FILE) .setMaterialAmount(199*U18 ), OreDictToolNames.saw , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(TC.ORDO , 3) ), "
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_scissors-4e4454608c8df750",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_SCISSORS",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Scissors)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 182,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_SCISSORS , \"Pocket Multitool (Scissors)\" , \"Don't run around while holding them!\" , new GT_Tool_Pocket_Scissors(ToolsGT.POCKET_CHISEL) .setMaterialAmount(199*U18 ), OreDictToolNames.scissors, OreDictToolNames.shears , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRIC"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_screwdriver-913c0de577e36331",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_SCREWDRIVER",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Screwdriver)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 180,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_SCREWDRIVER , \"Pocket Multitool (Screwdriver)\" , \"\" , new GT_Tool_Pocket_Screwdriver(ToolsGT.POCKET_WIRECUTTER) .setMaterialAmount(199*U18 ), OreDictToolNames.screwdriver , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(TC.ORDO , 3) ), TOOL_screwdr"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.pocket_wirecutter-32fd9492d1fbc174",
+        "category": "items",
+        "legacyId": "ToolsGT.POCKET_WIRECUTTER",
+        "kind": "standalone-tool-registration",
+        "label": "Pocket Multitool (Wire Cutter)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 181,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.POCKET_WIRECUTTER , \"Pocket Multitool (Wire Cutter)\" , \"Harvests Cables and Wires faster\" , new GT_Tool_Pocket_Cutter(ToolsGT.POCKET_SCISSORS) .setMaterialAmount(199*U18 ), OreDictToolNames.wirecutter , TC.stack(TC.INSTRUMENTUM , 6), TC.stack(TC.FABRICO , 3), TC.stack(TC.OR"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.rifle-25410cd22216837f",
+        "category": "items",
+        "legacyId": "ToolsGT.RIFLE",
+        "kind": "standalone-tool-registration",
+        "label": "Rifle",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 200,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.RIFLE , APRIL_FOOLS?\"Big Crossbow\" :\"Rifle\" , \"Single Shot, Massive Damage\" , new GT_Tool_Rifle ().setMaterialAmount(U9*28), TC.stack(TC.TELUM, 8), TC.stack(TC.FABRICO, 5), TC.stack(TC.IGNIS, 5));"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.rolling_pin-3a9db1cb104113bd",
+        "category": "items",
+        "legacyId": "ToolsGT.ROLLING_PIN",
+        "kind": "standalone-tool-registration",
+        "label": "Rolling Pin",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 141,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.sMetaTool.addTool(ToolsGT.ROLLING_PIN , \"Rolling Pin\" , \"\" , new GT_Tool_RollingPin() .setMaterialAmount(2*U ), OreDictToolNames.rollingpin , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.LIMUS , 4) );"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.saw-f9d818ba6963ada7",
+        "category": "items",
+        "legacyId": "ToolsGT.SAW",
+        "kind": "standalone-tool-registration",
+        "label": "Saw",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 123,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SAW , \"Saw\" , \"Faster on Planks. Slower on Logs. Can harvest Ice.\" , new GT_Tool_Saw() .setMaterialAmount(toolHeadSaw .mAmount), OreDictToolNames.saw , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.ARBOR , 2) ), TOOL_saw);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.scissors-114ca38eeb64549d",
+        "category": "items",
+        "legacyId": "ToolsGT.SCISSORS",
+        "kind": "standalone-tool-registration",
+        "label": "Scissors",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 149,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SCISSORS , \"Scissors\" , \"Don't run around while holding them!\" , new GT_Tool_Scissors() .setMaterialAmount(U*2+screw.mAmount+2*ring .mAmount), OreDictToolNames.scissors, OreDictToolNames.shears , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.TELUM , 2), TC.stack(TC.PANNUS , 2)"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.scoop-398328723ac24ec3",
+        "category": "items",
+        "legacyId": "ToolsGT.SCOOP",
+        "kind": "standalone-tool-registration",
+        "label": "Scoop",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 132,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SCOOP , \"Scoop\" , \"\" , new GT_Tool_Scoop() .setMaterialAmount(3*U ), OreDictToolNames.scoop , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.BESTIA , 2), TC.stack(TC.PANNUS , 2) ), TOOL_scoop);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.screwdriver-cb3fcc9628e67a33",
+        "category": "items",
+        "legacyId": "ToolsGT.SCREWDRIVER",
+        "kind": "standalone-tool-registration",
+        "label": "Screwdriver",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 129,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SCREWDRIVER , \"Screwdriver\" , \"\" , new GT_Tool_Screwdriver() .setMaterialAmount(toolHeadScrewdriver .mAmount), OreDictToolNames.screwdriver , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ORDO , 2) ), TOOL_screwdriver);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.screwdriver_lv-74582347625a5e57",
+        "category": "items",
+        "legacyId": "ToolsGT.SCREWDRIVER_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Screwdriver (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 168,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SCREWDRIVER_LV , \"Screwdriver (LV)\" , \"\" , new GT_Tool_Screwdriver_LV() .setMaterialAmount(toolHeadScrewdriver .mAmount), OreDictToolNames.screwdriver , TC.stack(TC.MACHINA , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ORDO , 2) ), TOOL_screwdriver);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.sense-a7c487d07eaa47e5",
+        "category": "items",
+        "legacyId": "ToolsGT.SENSE",
+        "kind": "standalone-tool-registration",
+        "label": "Sense",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 138,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SENSE , \"Sense\" , \"Because a Scythe doesn't make Sense\" , new GT_Tool_Sense() .setMaterialAmount(toolHeadSense .mAmount), OreDictToolNames.blade , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.METO , 2), TC.stack(TC.HERBA , 2), TC.stack(TC.MORTUUS , 2)), TOOL_sense);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.shovel-29c3bdf94977f72b",
+        "category": "items",
+        "legacyId": "ToolsGT.SHOVEL",
+        "kind": "standalone-tool-registration",
+        "label": "Shovel",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 118,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SHOVEL , \"Shovel\" , \"\" , new GT_Tool_Shovel() .setMaterialAmount(toolHeadShovel .mAmount), OreDictToolNames.shovel , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_shovel);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.softhammer-0f5f1cbbecf2896c",
+        "category": "items",
+        "legacyId": "ToolsGT.SOFTHAMMER",
+        "kind": "standalone-tool-registration",
+        "label": "Soft Hammer",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 125,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SOFTHAMMER , \"Soft Hammer\" , \"Can rotate vanilla-ish things and toggle Lamps/Rails\", new GT_Tool_SoftHammer() .setMaterialAmount(toolHeadHammer .mAmount), OreDictToolNames.softhammer , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.LIMUS , 4) ), TOOL_softhammer);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.spade-44b1b7459d5c01a8",
+        "category": "items",
+        "legacyId": "ToolsGT.SPADE",
+        "kind": "standalone-tool-registration",
+        "label": "Spade",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 119,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SPADE , \"Spade\" , \"for Snow, Grass, Mycelium, Podzol, Mud and Clay\" , new GT_Tool_Spade() .setMaterialAmount(toolHeadSpade .mAmount), OreDictToolNames.shovel , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.PERFODIO , 4) ), TOOL_shovel);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.sword-de8f2f0054c0c3af",
+        "category": "items",
+        "legacyId": "ToolsGT.SWORD",
+        "kind": "standalone-tool-registration",
+        "label": "Sword",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 116,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.SWORD , \"Sword\" , \"\" , new GT_Tool_Sword() .setMaterialAmount(toolHeadSword .mAmount), OreDictToolNames.sword, OreDictToolNames.blade , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.TELUM , 4) ), TOOL_sword);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.trimmer_lv-baca94e0a68e47f4",
+        "category": "items",
+        "legacyId": "ToolsGT.TRIMMER_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Trimmer (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 174,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.TRIMMER_LV , \"Trimmer (LV)\" , \"\" , new GT_Tool_Trimmer_LV() .setMaterialAmount(2*toolHeadSword .mAmount), OreDictToolNames.branchcutter , TC.stack(TC.MACHINA , 2), TC.stack(TC.METO , 2), TC.stack(TC.HERBA , 2) ), TOOL_grafter);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.universalspade-263eb6cb10897e98",
+        "category": "items",
+        "legacyId": "ToolsGT.UNIVERSALSPADE",
+        "kind": "standalone-tool-registration",
+        "label": "Universal Spade",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 134,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.UNIVERSALSPADE , \"Universal Spade\" , \"\" , new GT_Tool_UniversalSpade() .setMaterialAmount(toolHeadUniversalSpade .mAmount), OreDictToolNames.blade, OreDictToolNames.shovel, OreDictToolNames.crowbar, OreDictToolNames.saw , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.TELUM , 1"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.wirecutter-9ff438136deeea7e",
+        "category": "items",
+        "legacyId": "ToolsGT.WIRECUTTER",
+        "kind": "standalone-tool-registration",
+        "label": "Wire Cutter",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 131,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.WIRECUTTER , \"Wire Cutter\" , \"Harvests Cables and Wires faster\" , new GT_Tool_WireCutter() .setMaterialAmount(4*U ), OreDictToolNames.wirecutter , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.FABRICO , 2), TC.stack(TC.ORDO , 2) ), TOOL_cutter);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.wrench-f2abde72caec32c2",
+        "category": "items",
+        "legacyId": "ToolsGT.WRENCH",
+        "kind": "standalone-tool-registration",
+        "label": "Wrench",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 126,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.WRENCH , \"Wrench\" , \"Hold Leftclick to dismantle Machines\" , new GT_Tool_Wrench() .setMaterialAmount(4*U ), OreDictToolNames.wrench , TC.stack(TC.INSTRUMENTUM , 2), TC.stack(TC.MACHINA , 2), TC.stack(TC.ORDO , 2) ), TOOL_wrench);"
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.wrench_hv-a4e3a32af2fae96e",
+        "category": "items",
+        "legacyId": "ToolsGT.WRENCH_HV",
+        "kind": "standalone-tool-registration",
+        "label": "Wrench (HV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 164,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.WRENCH_HV , \"Wrench (HV)\" , \"Sneak Rightclick to switch to Monkey Wrench\" , new GT_Tool_Wrench_HV(ToolsGT.MONKEY_WRENCH_HV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.wrench, OreDictToolNames.monkeywrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO , 2) "
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.wrench_lv-066fab038185b070",
+        "category": "items",
+        "legacyId": "ToolsGT.WRENCH_LV",
+        "kind": "standalone-tool-registration",
+        "label": "Wrench (LV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 162,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.WRENCH_LV , \"Wrench (LV)\" , \"Sneak Rightclick to switch to Monkey Wrench\" , new GT_Tool_Wrench_LV(ToolsGT.MONKEY_WRENCH_LV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.wrench, OreDictToolNames.monkeywrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO , 2) "
+        }
+      },
+      {
+        "entryKey": "items/toolsgt.wrench_mv-2fcd3299e637f830",
+        "category": "items",
+        "legacyId": "ToolsGT.WRENCH_MV",
+        "kind": "standalone-tool-registration",
+        "label": "Wrench (MV)",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 163,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ToolsGT.add(ToolsGT.sMetaTool.addTool(ToolsGT.WRENCH_MV , \"Wrench (MV)\" , \"Sneak Rightclick to switch to Monkey Wrench\" , new GT_Tool_Wrench_MV(ToolsGT.MONKEY_WRENCH_MV) .setMaterialAmount(toolHeadWrench .mAmount), OreDictToolNames.wrench, OreDictToolNames.monkeywrench , TC.stack(TC.MACHINA , 4), TC.stack(TC.ORDO , 2) "
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.biochemgas.boots-70200e738e85ef9b",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.biochemgas.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Biochemical Gas Hazard Suit Boots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 91,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_BIOCHEMGAS [3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.biochemgas.boots\", \"Biochemical Gas Hazard Suit Boots\", \"Full Set protects against Chemicals and Gases\" , \"hazard_biochemgas\", 3, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"RlR\", \"RqR\" , 'R', plate.dat(ANY.Rubber));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.biochemgas.chest-fa567d56cf48e63c",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.biochemgas.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Biochemical Gas Hazard Suit Shirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 89,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_BIOCHEMGAS [1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.biochemgas.chest\", \"Biochemical Gas Hazard Suit Shirt\", \"Full Set protects against Chemicals and Gases\" , \"hazard_biochemgas\", 1, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"RqR\", \"RRR\", \"RRR\", 'R', plate.dat(ANY.Rubber));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.biochemgas.head-bf6b801621bdfa00",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.biochemgas.head",
+        "kind": "standalone-armour-registration",
+        "label": "Biochemical Gas Hazard Suit Mask",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 88,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_BIOCHEMGAS [0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.biochemgas.head\" , \"Biochemical Gas Hazard Suit Mask\" , \"Full Set protects against Chemicals and Gases\" , \"hazard_biochemgas\", 0, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"RRR\", \"RGR\", \"q l\", 'R', plate.dat(ANY.Rubber), 'G', Blocks.glass_pan"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.biochemgas.legs-40ea272a29adeee8",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.biochemgas.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Biochemical Gas Hazard Suit Pants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 90,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_BIOCHEMGAS [2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.biochemgas.legs\" , \"Biochemical Gas Hazard Suit Pants\", \"Full Set protects against Chemicals and Gases\" , \"hazard_biochemgas\", 2, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"RRR\", \"RqR\", \"RlR\", 'R', plate.dat(ANY.Rubber));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.frost.boots-c54f23a1b5b5780f",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.frost.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Frost Protection Suit Boots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 76,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_FROST .add(ArmorsGT.HAZMAT_FROST [3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.frost.boots\" , \"Frost Protection Suit Boots\" , \"Full Set protects against Cold\" , \"hazard_frost\" , 3, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"AlA\", \"AqA\" , 'A', plate.dat(MT.Asbestos)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.frost.chest-293ba4d6fd5754b9",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.frost.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Frost Protection Suit Shirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 74,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_FROST .add(ArmorsGT.HAZMAT_FROST [1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.frost.chest\" , \"Frost Protection Suit Shirt\" , \"Full Set protects against Cold\" , \"hazard_frost\" , 1, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"AqA\", \"AAA\", \"AAA\", 'A', plate.dat(MT.Asbestos)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.frost.head-eb5bde8f4e802b20",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.frost.head",
+        "kind": "standalone-armour-registration",
+        "label": "Frost Protection Suit Mask",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 73,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_FROST .add(ArmorsGT.HAZMAT_FROST [0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.frost.head\" , \"Frost Protection Suit Mask\" , \"Full Set protects against Cold\" , \"hazard_frost\" , 0, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"AAA\", \"AGA\", \"q l\", 'A', plate.dat(MT.Asbestos), 'G', ST.make(Blocks.stained"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.frost.legs-b13561c00d9386b2",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.frost.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Frost Protection Suit Pants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 75,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_FROST .add(ArmorsGT.HAZMAT_FROST [2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.frost.legs\" , \"Frost Protection Suit Pants\" , \"Full Set protects against Cold\" , \"hazard_frost\" , 2, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"AAA\", \"AqA\", \"AlA\", 'A', plate.dat(MT.Asbestos)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.heat.boots-ebbc3ab8f3e914b0",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.heat.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Heat Protection Suit Boots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 81,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_HEAT .add(ArmorsGT.HAZMAT_HEAT [3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.heat.boots\" , \"Heat Protection Suit Boots\" , \"Full Set protects against Heat\" , \"hazard_heat\" , 3, new int[] {1, 1, 1, 1}, 128, 8, 0, T, F, \"FlF\", \"FxF\" , 'F', foil.dat(MT.Al)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.heat.chest-1937bf08092e849a",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.heat.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Heat Protection Suit Shirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 79,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_HEAT .add(ArmorsGT.HAZMAT_HEAT [1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.heat.chest\" , \"Heat Protection Suit Shirt\" , \"Full Set protects against Heat\" , \"hazard_heat\" , 1, new int[] {1, 1, 1, 1}, 128, 8, 0, T, F, \"FxF\", \"FFF\", \"FFF\", 'F', foil.dat(MT.Al)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.heat.head-ece7e1760429a402",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.heat.head",
+        "kind": "standalone-armour-registration",
+        "label": "Heat Protection Suit Mask",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 78,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_HEAT .add(ArmorsGT.HAZMAT_HEAT [0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.heat.head\" , \"Heat Protection Suit Mask\" , \"Full Set protects against Heat\" , \"hazard_heat\" , 0, new int[] {1, 1, 1, 1}, 128, 8, 0, T, F, \"FFF\", \"FGF\", \"x l\", 'F', foil.dat(MT.Al), 'G', ST.make(Blocks.stained_glass_pane,"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.heat.legs-8273e99c0d41a88f",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.heat.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Heat Protection Suit Pants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 80,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_HEAT .add(ArmorsGT.HAZMAT_HEAT [2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.heat.legs\" , \"Heat Protection Suit Pants\" , \"Full Set protects against Heat\" , \"hazard_heat\" , 2, new int[] {1, 1, 1, 1}, 128, 8, 0, T, F, \"FFF\", \"FxF\", \"FlF\", 'F', foil.dat(MT.Al)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.insect.boots-0ee774ceebdb0c43",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.insect.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Bumbleboots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 71,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_INSECTS .add(ArmorsGT.HAZMAT_INSECTS [3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.insect.boots\" , \"Bumbleboots\" , \"Full Set protects against any Insects\" , \"hazard_insects\" , 3, new int[] {1, 1, 1, 1}, 128, 8, 0, F, T, \"RlR\", \"RqR\" , 'R', foil.dat(ANY.Rubber)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.insect.chest-da648d747af9111c",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.insect.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Bumbleshirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 69,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_INSECTS .add(ArmorsGT.HAZMAT_INSECTS [1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.insect.chest\" , \"Bumbleshirt\" , \"Full Set protects against any Insects\" , \"hazard_insects\" , 1, new int[] {1, 1, 1, 1}, 128, 8, 0, F, T, \"RqR\", \"RRR\", \"RRR\", 'R', foil.dat(ANY.Rubber)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.insect.head-f85e77555d1e1700",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.insect.head",
+        "kind": "standalone-armour-registration",
+        "label": "Bumblehead",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 68,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_INSECTS .add(ArmorsGT.HAZMAT_INSECTS [0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.insect.head\" , \"Bumblehead\" , \"Full Set protects against any Insects\" , \"hazard_insects\" , 0, new int[] {1, 1, 1, 1}, 128, 8, 0, F, T, \"RRR\", \"RGR\", \"q l\", 'R', foil.dat(ANY.Rubber), 'G', ST.make(Blocks.stained_gla"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.insect.legs-4b7e616a12f41657",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.insect.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Bumblepants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 70,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_INSECTS .add(ArmorsGT.HAZMAT_INSECTS [2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.insect.legs\" , \"Bumblepants\" , \"Full Set protects against any Insects\" , \"hazard_insects\" , 2, new int[] {1, 1, 1, 1}, 128, 8, 0, F, T, \"RRR\", \"RqR\", \"RlR\", 'R', foil.dat(ANY.Rubber)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.radiation.boots-599cb540e4a6cd26",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.radiation.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Radiation Hazard Suit Boots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 86,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_RADIOACTIVE.add(ArmorsGT.HAZMAT_RADIOACTIVE[3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.radiation.boots\" , \"Radiation Hazard Suit Boots\" , \"Full Set protects against Radiation\" , \"hazard_radiation\" , 3, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"LlL\", \"LxL\" , 'L', plate.dat(MT.Pb)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.radiation.chest-fed7ded673e78c1e",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.radiation.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Radiation Hazard Suit Shirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 84,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_RADIOACTIVE.add(ArmorsGT.HAZMAT_RADIOACTIVE[1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.radiation.chest\" , \"Radiation Hazard Suit Shirt\" , \"Full Set protects against Radiation\" , \"hazard_radiation\" , 1, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"LxL\", \"LLL\", \"LLL\", 'L', plate.dat(MT.Pb)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.radiation.head-0eb5abf00d0aa7a0",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.radiation.head",
+        "kind": "standalone-armour-registration",
+        "label": "Radiation Hazard Suit Mask",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 83,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_RADIOACTIVE.add(ArmorsGT.HAZMAT_RADIOACTIVE[0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.radiation.head\" , \"Radiation Hazard Suit Mask\" , \"Full Set protects against Radiation\" , \"hazard_radiation\" , 0, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"LLL\", \"LGL\", \"x l\", 'L', plate.dat(MT.Pb), 'G', Block"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.radiation.legs-d7eea7c89dc20636",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.radiation.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Radiation Hazard Suit Pants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 85,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMATS_RADIOACTIVE.add(ArmorsGT.HAZMAT_RADIOACTIVE[2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.radiation.legs\" , \"Radiation Hazard Suit Pants\" , \"Full Set protects against Radiation\" , \"hazard_radiation\" , 2, new int[] {1, 1, 1, 1}, 128, 8, 0, F, F, \"LLL\", \"LxL\", \"LlL\", 'L', plate.dat(MT.Pb)));"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.universal.boots-c25d52eadcb7af5e",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.universal.boots",
+        "kind": "standalone-armour-registration",
+        "label": "Universal Hazard Suit Boots",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 96,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_UNIVERSAL [3] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.universal.boots\" , \"Universal Hazard Suit Boots\" , \"Full Set protects against Hazards\" , \"hazard_universal\" , 3, new int[] {1, 1, 1, 1}, 128, 8, 0, T, T, \"AlB\", \"CqD\", \"ExF\", 'A', ST.make(ArmorsGT.HAZMAT_BIOCHEMGAS[3], 1, 0), 'B', ST.make(Arm"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.universal.chest-b4abc114ec59a580",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.universal.chest",
+        "kind": "standalone-armour-registration",
+        "label": "Universal Hazard Suit Shirt",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 94,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_UNIVERSAL [1] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.universal.chest\" , \"Universal Hazard Suit Shirt\" , \"Full Set protects against Hazards\" , \"hazard_universal\" , 1, new int[] {1, 1, 1, 1}, 128, 8, 0, T, T, \"AlB\", \"CqD\", \"ExF\", 'A', ST.make(ArmorsGT.HAZMAT_BIOCHEMGAS[1], 1, 0), 'B', ST.make(Arm"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.universal.head-540fef06f0a4fb28",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.universal.head",
+        "kind": "standalone-armour-registration",
+        "label": "Universal Hazard Suit Mask",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 93,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_UNIVERSAL [0] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.universal.head\" , \"Universal Hazard Suit Mask\" , \"Full Set protects against Hazards\" , \"hazard_universal\" , 0, new int[] {1, 1, 1, 1}, 128, 8, 0, T, T, \"AlB\", \"CqD\", \"ExF\", 'A', ST.make(ArmorsGT.HAZMAT_BIOCHEMGAS[0], 1, 0), 'B', ST.make(Armor"
+        }
+      },
+      {
+        "entryKey": "items/gt.armor.hazmat.universal.legs-4eaa6b433b80ec31",
+        "category": "items",
+        "legacyId": "gt.armor.hazmat.universal.legs",
+        "kind": "standalone-armour-registration",
+        "label": "Universal Hazard Suit Pants",
+        "confidence": "EXACT_SYNTAX",
+        "reviewState": "UNREVIEWED",
+        "source": {
+          "path": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+          "line": 95,
+          "fileSha256": "b2f2faa05b3468e8b9392d616e3d9e452b14f3a4bfa7caf75fb11575909d7d9e",
+          "evidence": "ArmorsGT.HAZMAT_UNIVERSAL [2] = new ItemArmorBase(MD.GT.mID, \"gt.armor.hazmat.universal.legs\" , \"Universal Hazard Suit Pants\" , \"Full Set protects against Hazards\" , \"hazard_universal\" , 2, new int[] {1, 1, 1, 1}, 128, 8, 0, T, T, \"AlB\", \"CqD\", \"ExF\", 'A', ST.make(ArmorsGT.HAZMAT_BIOCHEMGAS[2], 1, 0), 'B', ST.make(Armo"
         }
       },
       {

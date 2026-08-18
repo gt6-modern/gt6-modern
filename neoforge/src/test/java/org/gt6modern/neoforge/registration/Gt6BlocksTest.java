@@ -59,7 +59,9 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(12, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(113, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
+        assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Blocks.selfDroppingBlockIds().clear()

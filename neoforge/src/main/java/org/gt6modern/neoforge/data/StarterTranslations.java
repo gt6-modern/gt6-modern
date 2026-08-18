@@ -7,6 +7,11 @@ import java.util.TreeMap;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 import org.gt6modern.neoforge.data.generated.GeneratedBulkMaterialPresentation;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.ContentKind;
+import org.gt6modern.core.content.FormCatalogEntry;
+import org.gt6modern.core.material.MaterialCatalog;
+import org.gt6modern.neoforge.item.MaterialFormItem;
 
 /** Deterministic starter translation catalogs derived from domain registrations. */
 public final class StarterTranslations {
@@ -25,7 +30,119 @@ public final class StarterTranslations {
                 displayName(registration, locale)
             );
         }
+        addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addCompleteCatalogTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        CompleteContentCatalog content = CompleteContentCatalog.loadDefault();
+        MaterialCatalog materials = MaterialCatalog.loadDefault();
+        content.variants().keySet().forEach(materialId -> {
+            String english = materials.get(materialId).orElseThrow().oreDictionaryName();
+            translations.put(
+                MaterialFormItem.materialTranslationKey(materialId),
+                locale.equals(ZH_CN) ? chineseMaterialName(materialId.value().path(), english) : english
+            );
+        });
+        content.activeForms().forEach(form -> {
+            translations.put(
+                "form.gt6modern." + form.path(),
+                locale.equals(ZH_CN) ? chineseFormPattern(form) : englishFormPattern(form)
+            );
+            String domain = form.kind() == ContentKind.BLOCK ? "block" : "item";
+            translations.put(
+                domain + ".gt6modern." + form.registryPath(),
+                locale.equals(ZH_CN)
+                    ? "未指定材料的GT6形态：" + title(form.path())
+                    : "Unconfigured GT6 form: " + title(form.path())
+            );
+        });
+        translations.put(
+            "item.gt6modern.invalid_material_form",
+            locale.equals(ZH_CN) ? "无效的材料/形态组合" : "Invalid material/form combination"
+        );
+        content.standaloneItems().forEach(entry -> translations.put(
+            "item.gt6modern." + entry.registryPath(),
+            locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs()
+        ));
+        content.standaloneBlocks().forEach(entry -> translations.put(
+            "block.gt6modern." + entry.registryPath(),
+            locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs()
+        ));
+    }
+
+    private static String englishFormPattern(FormCatalogEntry form) {
+        String pattern = (form.preMaterial() + "%1$s" + form.postMaterial()).strip();
+        return pattern.equals("%1$s") ? "%1$s " + title(form.path()) : pattern;
+    }
+
+    private static String chineseFormPattern(FormCatalogEntry form) {
+        return "%1$s·" + chineseFormName(form.path());
+    }
+
+    private static String chineseFormName(String path) {
+        String lower = path.toLowerCase(java.util.Locale.ROOT);
+        if (lower.contains("dust")) return "粉";
+        if (lower.contains("ingot")) return "锭";
+        if (lower.contains("nugget")) return "粒";
+        if (lower.contains("plate")) return "板";
+        if (lower.contains("gear")) return "齿轮";
+        if (lower.contains("wire")) return "线材";
+        if (lower.contains("cable")) return "电缆";
+        if (lower.contains("pipe")) return "管道";
+        if (lower.contains("ore")) return "矿石";
+        if (lower.contains("crushed")) return "粉碎矿";
+        if (lower.contains("gem")) return "宝石";
+        if (lower.contains("tool_head")) return "工具头";
+        if (lower.contains("armor")) return "护甲部件";
+        if (lower.contains("block")) return "方块";
+        if (lower.contains("stick") || lower.contains("rod")) return "杆";
+        if (lower.contains("bolt")) return "螺栓";
+        if (lower.contains("screw")) return "螺丝";
+        if (lower.contains("spring")) return "弹簧";
+        if (lower.contains("ring")) return "环";
+        if (lower.contains("foil")) return "箔";
+        if (lower.contains("rotor")) return "转子";
+        if (lower.contains("lens")) return "透镜";
+        return "形态（" + title(path) + "）";
+    }
+
+    private static String chineseMaterialName(String path, String fallback) {
+        return switch (path) {
+            case "copper" -> "铜";
+            case "iron" -> "铁";
+            case "gold" -> "金";
+            case "tin" -> "锡";
+            case "bronze" -> "青铜";
+            case "silver" -> "银";
+            case "lead" -> "铅";
+            case "zinc" -> "锌";
+            case "nickel" -> "镍";
+            case "aluminium" -> "铝";
+            case "tungsten" -> "钨";
+            case "titanium" -> "钛";
+            case "platinum" -> "铂";
+            case "water" -> "水";
+            case "steam" -> "蒸汽";
+            case "wood" -> "木材";
+            case "stone" -> "石头";
+            case "diamond" -> "钻石";
+            case "emerald" -> "绿宝石";
+            default -> fallback;
+        };
+    }
+
+    private static String title(String path) {
+        StringBuilder result = new StringBuilder();
+        for (String part : path.split("_")) {
+            if (part.isEmpty()) continue;
+            if (!result.isEmpty()) result.append(' ');
+            result.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return result.toString();
     }
 
     public static String translationKey(MaterialFormRegistration registration) {

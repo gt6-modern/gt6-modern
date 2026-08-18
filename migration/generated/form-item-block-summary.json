@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "formDefinitionCount": 452,
+  "activeFormCount": 326,
+  "unusedFormCount": 126,
+  "materialFormVariantCount": 78655,
+  "standaloneItemCount": 1397,
+  "standaloneBlockCount": 101,
+  "variantKindCounts": {
+    "ARMOR": 2515,
+    "BLOCK": 10048,
+    "ITEM": 43830,
+    "TOOL": 22262
+  },
+  "standaloneFamilyCounts": {
+    "ARMOR": 24,
+    "BOOK": 31,
+    "BOTTLE": 218,
+    "CAN": 57,
+    "FOOD": 266,
+    "RANDOM_TOOL": 412,
+    "TECH_COMPONENT": 322,
+    "TOOL": 67
+  },
+  "blockFamilyCounts": {
+    "BUILDING": 22,
+    "FLUID": 9,
+    "ORE": 3,
+    "TRANSPORT": 33,
+    "WORLD_CONTENT": 34
+  }
+}

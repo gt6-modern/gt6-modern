@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test;
 
 class Gt6ItemStateAuditTest {
     @Test
-    void everyCurrentItemHasAnExplicitNonItemOwnedStateDecision() {
+    void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(151, Gt6ItemStateAudit.declarations().size());
-        assertFalse(Gt6ItemStateAudit.declarations().stream().anyMatch(
+        assertEquals(1_975, Gt6ItemStateAudit.declarations().size());
+        assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
 
@@ -30,6 +30,12 @@ class Gt6ItemStateAuditTest {
         assertEquals(5, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(2, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
+        assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
+        assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
+        assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
+        assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        assertEquals(101, counts.get(ItemStateOwnership.STATELESS_BLOCK));
     }
 
     @Test

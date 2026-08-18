@@ -14,9 +14,9 @@ inventory, active recipes, fluids, topology or energy into the item. A later
 machine-retention feature would be a separate gameplay decision with explicit
 loss/duplication tests, not an automatic serialization shortcut.
 
-## T071 audit, extended by T103 and T127
+## T071 audit, extended by T103, T127 and T127B
 
-The current 151 items are classified as follows:
+The current 1,975 items are classified as follows:
 
 | Category | Count | State owner |
 |---|---:|---|
@@ -26,12 +26,20 @@ The current 151 items are classified as follows:
 | Transport BlockItems | 2 | Placed `BlockEntity`; dropped item is stateless |
 | Side-attachment items | 5 | Configuration/state begins only on a placed host side |
 | Full fluid buckets | 5 | Vanilla bucket item identity |
+| Capability-derived form containers | 326 | Persistent namespaced material Data Component; form remains registry identity |
+| Standalone durable tools/armour | 503 | Vanilla durability/equipment components |
+| Standalone books | 31 | Vanilla book-component family |
+| Standalone bottles/cans | 275 | Vanilla container-component family; fluid semantics finish in T127C |
+| Stateless standalone items | 588 | Registry identity plus vanilla stack count |
+| Standalone BlockItems | 101 | Registry identity; placed subsystem state remains block-owned |
 
-No current item owns custom durable state, so T071 intentionally registers zero
-`gt6modern` Data Component types. `Gt6ItemStateAudit` enumerates every current
-item, verifies complete runtime coverage and fails startup if custom component
-registration and ownership declarations disagree. This keeps the decision
-auditable without inventing state merely to exercise an API.
+T127B introduces the first justified custom component,
+`gt6modern:material_id`. It is a validated namespaced string with persistent
+and network codecs. Exactly the 326 form containers declare that component as
+their owner; all other items remain assigned to vanilla or external owners.
+The 119 placeable forms copy it into schema-1 BlockEntity state and preserve it
+through pick/drop. `Gt6ItemStateAudit` enumerates every runtime item and fails
+startup if the registry/component boundary diverges from these declarations.
 
 When a real item-owned use case arrives, its component must have a stable ID,
 validated codec, network codec only when client presentation requires it,

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gt6modern:block/form_crate_gt_raw"
+    }
+  }
+}

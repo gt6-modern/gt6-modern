@@ -17,9 +17,18 @@ import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlock;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlock;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.ContentKind;
+import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    private static final CompleteContentCatalog COMPLETE_CATALOG =
+        CompleteContentCatalog.loadDefault();
+    private static final Map<ResourceLocation, Supplier<Block>> CATALOG_FORM_BLOCKS =
+        registerCatalogFormBlocks();
+    private static final Map<ResourceLocation, Supplier<Block>> CATALOG_STANDALONE_BLOCKS =
+        registerCatalogStandaloneBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> ORE_BLOCKS =
         registerOreBlocks();
     public static final ResourceLocation KINETIC_CRUSHER_ID =
@@ -80,14 +89,63 @@ public final class Gt6Blocks {
         return ORE_BLOCKS;
     }
 
+    public static Map<ResourceLocation, Supplier<Block>> catalogFormBlocks() {
+        return CATALOG_FORM_BLOCKS;
+    }
+
+    public static Map<ResourceLocation, Supplier<Block>> catalogStandaloneBlocks() {
+        return CATALOG_STANDALONE_BLOCKS;
+    }
+
     public static java.util.List<ResourceLocation> selfDroppingBlockIds() {
         java.util.List<ResourceLocation> ids = new java.util.ArrayList<>(ORE_BLOCKS.keySet());
         ids.add(KINETIC_CRUSHER_ID);
         ids.add(BRONZE_STEAM_ENGINE_ID);
         ids.add(BRONZE_FLUID_PIPE_ID);
         ids.add(BRASS_ITEM_PIPE_ID);
+        ids.addAll(CATALOG_STANDALONE_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerCatalogFormBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        COMPLETE_CATALOG.activeForms().stream()
+            .filter(form -> form.kind() == ContentKind.BLOCK)
+            .forEach(form -> {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, form.registryPath()
+                );
+                Supplier<Block> block = Gt6Registries.BLOCKS.register(
+                    id.getPath(),
+                    () -> new CatalogMaterialFormBlock(
+                        BlockBehaviour.Properties.of()
+                            .strength(3.0F, 6.0F)
+                            .sound(SoundType.METAL)
+                    )
+                );
+                if (blocks.putIfAbsent(id, block) != null) {
+                    throw new IllegalStateException("Duplicate catalog form Block: " + id);
+                }
+            });
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerCatalogStandaloneBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        COMPLETE_CATALOG.standaloneBlocks().forEach(entry -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
+                id.getPath(),
+                BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
+            );
+            if (blocks.putIfAbsent(id, block) != null) {
+                throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(blocks);
     }
 
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
@@ -120,6 +178,11 @@ public final class Gt6Blocks {
     }
 
     private static void validateRuntimeRegistry() {
+        if (CATALOG_FORM_BLOCKS.size() != 119 || CATALOG_STANDALONE_BLOCKS.size() != 101) {
+            throw new IllegalStateException("Incomplete catalog Block registration");
+        }
+        validateCatalogBlocks(CATALOG_FORM_BLOCKS);
+        validateCatalogBlocks(CATALOG_STANDALONE_BLOCKS);
         if (ORE_BLOCKS.size() != 8) {
             throw new IllegalStateException(
                 "Expected eight host-aware starter ore Blocks, found " + ORE_BLOCKS.size()
@@ -171,5 +234,13 @@ public final class Gt6Blocks {
         if (BRASS_ITEM_PIPE.get().asItem() != Gt6Items.BRASS_ITEM_PIPE.get()) {
             throw new IllegalStateException("Brass Item Pipe BlockItem registry mismatch");
         }
+    }
+
+    private static void validateCatalogBlocks(Map<ResourceLocation, Supplier<Block>> blocks) {
+        blocks.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException("Catalog Block registry mismatch: " + id);
+            }
+        });
     }
 }

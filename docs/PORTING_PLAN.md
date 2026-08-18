@@ -1292,7 +1292,9 @@ full-surface audit showed that it omitted standalone items, blocks, registered
 MultiTile variants, entities, energy/transport types and assets. D070 then
 made Java scanning comment-aware and replaced the material regex with real
 field-declaration parsing, removing commented drafts while adding computed and
-symbolic identities. Schema 2 now contains 29,028 deterministic candidates
+symbolic identities. T127B additionally found 67 live meta-tool and 24 armour
+registrations that were not represented by class/`addItem` scanning. Schema 2
+now contains 29,119 deterministic candidates
 across 13 categories, plus a stable provenance map and summary. Raw discovery
 still starts `UNREVIEWED`; reviewed resolution files remain separate.
 Source-relative paths, one-based lines, whole-file SHA-256 and bounded evidence
@@ -1410,6 +1412,17 @@ must follow reviewed material capabilities rather than a Cartesian product.
 Every registered object needs an obtainability classification, model, tags,
 localization and item-state ownership audit.
 
+Completed under D071. Exact pinned `OP` conditions, material factory/property
+capabilities and force/disable lists produce 78,655 valid variants across 326
+active forms without a Cartesian registry expansion. One component-backed
+container per form preserves the legacy prefix-container model; 119 placeable
+forms persist material through a versioned BlockEntity. The complete standalone
+surface registers 1,397 items (including 67 tools and 24 armour pieces) and 101
+blocks. Datagen and exhaustive tests cover model, tags, `en_us`/`zh_cn`,
+obtainability and all 1,975 runtime item-state declarations. Entries whose
+fluid, transport, recipe or world behavior belongs to T127C-G remain visibly
+partial in the semantic ledger rather than receiving a false terminal claim.
+
 ## T127C — Complete fluid catalog
 
 Migrate every GT6-owned liquid, gas, plasma and container identity used by the
@@ -1466,7 +1479,7 @@ automated resource checks must cover the complete registry.
 
 ## T128 — Semantic inventory closure
 
-Produce a deterministic de-duplicated coverage ledger for all 29,028 T120
+Produce a deterministic de-duplicated coverage ledger for all 29,119 T120
 candidates. Every candidate must resolve to exactly one of:
 
 - `MIGRATED` — implemented and linked to tests;
@@ -1485,9 +1498,9 @@ The fail-closed ledger infrastructure is implemented under D069. Normal
 `check` verifies that the tracked ledger exactly matches the inventory and
 reviewed resolution batches without claiming completeness. The separate
 `verifyPhase12Coverage` task is the T129 exit gate. Its current honest baseline
-after T127A is 1,497 terminal material entries, zero partial entries and 27,531
-`UNREVIEWED` entries. Material identity closure is visible but does not count as
-Phase 12 completion.
+after T127B is 1,949 terminal entries, 1,290 partial entries and 25,880
+`UNREVIEWED` entries. Material/form identity closure is visible but does not
+count as Phase 12 completion.
 
 ## T129 — Phase 12 full-content exit gate
 

@@ -31,7 +31,7 @@ class LegacyInventoryGeneratorTest {
         var inventory = JsonParser.parseString(first.files().get("legacy-inventory.json"))
             .getAsJsonObject();
         assertEquals(COMMIT, inventory.get("legacyCommit").getAsString());
-        assertEquals(24, inventory.get("entryCount").getAsInt());
+        assertEquals(26, inventory.get("entryCount").getAsInt());
         inventory.getAsJsonObject("categories").entrySet().forEach(category -> {
             assertTrue(category.getValue().getAsJsonArray().size() > 0, category.getKey());
             category.getValue().getAsJsonArray().forEach(entry ->
@@ -44,7 +44,7 @@ class LegacyInventoryGeneratorTest {
         var summary = JsonParser.parseString(first.files().get("legacy-inventory-summary.json"))
             .getAsJsonObject();
         assertEquals(0, summary.get("approvedEntryCount").getAsInt());
-        assertEquals(24, summary.get("reviewRequiredEntryCount").getAsInt());
+        assertEquals(26, summary.get("reviewRequiredEntryCount").getAsInt());
     }
 
     @Test
@@ -158,6 +158,12 @@ class LegacyInventoryGeneratorTest {
             class Loader_Blocks {
               Object block = new BlockTest("gt.block.test");
               void register() { aRegistry.add("Test Machine", "Machines", 42, test); }
+            }
+            """);
+        write(root, "src/main/java/gregtech/loaders/a/Loader_Tools.java", """
+            class Loader_Tools {
+              Object armor = new ItemArmorBase(MD.GT.mID, "gt.armor.test.head", "Test Hood");
+              Object tool = ToolsGT.sMetaTool.addTool(ToolsGT.HAMMER, "Hammer", "fixture");
             }
             """);
         write(

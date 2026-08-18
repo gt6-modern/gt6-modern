@@ -23,6 +23,12 @@ public final class Gt6ItemStateAudit {
         "Placed topology and future contents remain BlockEntity-owned.";
     private static final String ATTACHMENT_RATIONALE =
         "Configuration and signal state begin only after placement on a BlockEntity side.";
+    private static final String CATALOG_FORM_RATIONALE =
+        "The registry owns form identity; a persistent namespaced Data Component owns material identity.";
+    private static final String CATALOG_STANDALONE_RATIONALE =
+        "Standalone identity is the registry key; only the declared vanilla component family may vary.";
+    private static final String CATALOG_BLOCK_RATIONALE =
+        "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -64,6 +70,37 @@ public final class Gt6ItemStateAudit {
                 id,
                 ItemStateOwnership.STATELESS_MATERIAL_FORM,
                 MATERIAL_RATIONALE
+            )
+        ));
+        Gt6Items.catalogFormItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.MATERIAL_COMPONENT,
+                CATALOG_FORM_RATIONALE
+            )
+        ));
+        java.util.Map<String, ItemStateOwnership> catalogOwnership = java.util.Map.of(
+            "VANILLA_DURABILITY", ItemStateOwnership.VANILLA_DURABILITY,
+            "VANILLA_BOOK_COMPONENT", ItemStateOwnership.VANILLA_BOOK_COMPONENT,
+            "VANILLA_CONTAINER_COMPONENT", ItemStateOwnership.VANILLA_CONTAINER_COMPONENT,
+            "STATELESS_STANDALONE", ItemStateOwnership.STATELESS_STANDALONE
+        );
+        org.gt6modern.core.content.CompleteContentCatalog.loadDefault().standaloneItems()
+            .forEach(entry -> declarations.add(new ItemStateDeclaration(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, entry.registryPath()
+                ),
+                java.util.Objects.requireNonNull(
+                    catalogOwnership.get(entry.stateOwnership()),
+                    "Unknown catalog item ownership: " + entry.stateOwnership()
+                ),
+                CATALOG_STANDALONE_RATIONALE
+            )));
+        Gt6Items.catalogBlockItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_BLOCK,
+                CATALOG_BLOCK_RATIONALE
             )
         ));
         Gt6Items.oreBlockItems().keySet().stream()

@@ -108,6 +108,10 @@ public final class SideAttachmentInteractions {
         SideAttachmentComponent component,
         SideAttachment installed
     ) {
+        if (stack.isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
         if (stack.is(Items.SHEARS)
             && (RedstoneEmitterCoverBehavior.ID.equals(installed.id())
                 || isFilter(installed.id()))) {

@@ -23,6 +23,8 @@ import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.ContentKind;
 
 class GeneratedStarterResourcesTest {
     @Test
@@ -91,10 +93,73 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(190, coverage.get("canonical_keys").getAsInt());
-        assertEquals(190, coverage.get("translated_keys").getAsInt());
+        assertEquals(3_714, coverage.get("canonical_keys").getAsInt());
+        assertEquals(3_714, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void everyT127bRegistrationHasModelTagsLocalizationAndObtainability() throws IOException {
+        CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+
+        for (var form : catalog.activeForms()) {
+            String id = "gt6modern:" + form.registryPath();
+            assertNotNull(loadJson("/assets/gt6modern/models/item/" + form.registryPath() + ".json"));
+            assertTagContains("item", "forms/" + form.path(), id);
+            assertTrue(enUs.has("form.gt6modern." + form.path()));
+            assertTrue(zhCn.has("form.gt6modern." + form.path()));
+            String domain = form.kind() == ContentKind.BLOCK ? "block" : "item";
+            assertTrue(enUs.has(domain + ".gt6modern." + form.registryPath()));
+            assertTrue(zhCn.has(domain + ".gt6modern." + form.registryPath()));
+            if (form.kind() == ContentKind.BLOCK) {
+                assertNotNull(loadJson("/assets/gt6modern/blockstates/" + form.registryPath() + ".json"));
+                assertNotNull(loadJson("/assets/gt6modern/models/block/" + form.registryPath() + ".json"));
+                assertTagContains("block", "forms/" + form.path(), id);
+            }
+        }
+        for (var item : catalog.standaloneItems()) {
+            String id = "gt6modern:" + item.registryPath();
+            assertNotNull(loadJson("/assets/gt6modern/models/item/" + item.registryPath() + ".json"));
+            assertTagContains("item", tagPath(item.commonTag()), id);
+            assertTrue(enUs.has("item.gt6modern." + item.registryPath()));
+            assertTrue(zhCn.has("item.gt6modern." + item.registryPath()));
+            assertTrue(java.util.Set.of("DEFERRED_RECIPE", "HIDDEN").contains(item.obtainability()));
+        }
+        for (var block : catalog.standaloneBlocks()) {
+            String id = "gt6modern:" + block.registryPath();
+            assertNotNull(loadJson("/assets/gt6modern/models/item/" + block.registryPath() + ".json"));
+            assertNotNull(loadJson("/assets/gt6modern/models/block/" + block.registryPath() + ".json"));
+            assertNotNull(loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json"));
+            assertNotNull(loadJson("/data/gt6modern/loot_table/blocks/" + block.registryPath() + ".json"));
+            assertTagContains("item", tagPath(block.commonTag()), id);
+            assertTagContains(
+                "block", "blocks/" + block.family().toLowerCase(java.util.Locale.ROOT), id
+            );
+            assertTrue(enUs.has("block.gt6modern." + block.registryPath()));
+            assertTrue(zhCn.has("block.gt6modern." + block.registryPath()));
+            assertTrue(java.util.Set.of("DEFERRED_RECIPE", "T127C", "T127D")
+                .contains(block.obtainability()));
+        }
+        for (var materialId : catalog.variants().keySet()) {
+            String key = "material." + materialId.value().namespace() + "."
+                + materialId.value().path().replace('/', '.');
+            assertTrue(enUs.has(key));
+            assertTrue(zhCn.has(key));
+        }
+    }
+
+    private static String tagPath(String encodedTag) {
+        return encodedTag.substring(encodedTag.indexOf(':') + 1);
+    }
+
+    private static void assertTagContains(String registry, String path, String expected)
+            throws IOException {
+        JsonObject tag = loadJson("/data/gt6modern/tags/" + registry + "/" + path + ".json");
+        assertTrue(tag.getAsJsonArray("values").asList().stream()
+            .anyMatch(value -> value.getAsString().equals(expected)), expected + " not in " + path);
     }
 
     @Test

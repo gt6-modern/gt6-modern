@@ -65,6 +65,16 @@ chained property expressions, 382 factory profiles and internal aliases. It
 does not register a Cartesian product of items. T127B consumes those reviewed
 capabilities when deciding which material/form objects really exist.
 
+T127B keeps that decision in `CompleteContentCatalog`: 452 reviewed form
+definitions and 78,655 valid material/form variants are pure Java data. The
+NeoForge registry does not mirror the variant table. It owns one container per
+active form and stores the selected namespaced material in a Data Component.
+Placeable form containers move the same identity into a versioned BlockEntity
+and copy it back to pick/drop stacks. This is the modern equivalent of GT6's
+prefix container plus material metadata, without persisting numeric ordinals.
+Standalone legacy metadata entries receive stable individual modern IDs so
+models, tags, language and later behavioral replacements remain auditable.
+
 ## 3. Why not compile the legacy source?
 
 Minecraft 1.7.10 and Minecraft 1.21.1 differ across essentially every platform-facing area: registration, blocks/items, block entities, rendering, world generation, networking, item state, resources, data packs, fluids and mod APIs.

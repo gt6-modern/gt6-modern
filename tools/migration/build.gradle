@@ -66,6 +66,24 @@ def verifyMaterialCatalog = tasks.register('verifyMaterialCatalog', JavaExec) {
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateFormContentCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the complete T127B form, item and block catalog.'
+    dependsOn classes, generateMaterialCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127B form, item and block catalog.'
+    dependsOn classes, verifyMaterialCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateReviewedContent', JavaExec) {
     group = 'migration'
     description = 'Generates reviewed T121-T126 content, sources and QA reports.'
@@ -127,7 +145,8 @@ tasks.named('test', Test) {
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog, verifySemanticCoverage
+    dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
+        verifyFormContentCatalog, verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

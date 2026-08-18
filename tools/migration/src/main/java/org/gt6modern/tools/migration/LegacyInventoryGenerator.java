@@ -30,7 +30,7 @@ import java.util.stream.Stream;
  */
 public final class LegacyInventoryGenerator {
     public static final int SCHEMA_VERSION = 2;
-    public static final String EXTRACTOR_VERSION = "t120-v3-comment-aware-material-declarations";
+    public static final String EXTRACTOR_VERSION = "t127b-v4-loader-tool-and-armour-registrations";
     public static final String REVIEW_STATE = "UNREVIEWED";
     public static final String TRUST_NOTICE =
         "Generated candidates are not approved migration definitions; inspect their source evidence.";
@@ -81,6 +81,12 @@ public final class LegacyInventoryGenerator {
     );
     private static final Pattern ITEM_REGISTRATION = Pattern.compile(
         "\\baddItem\\s*\\(\\s*([^,\\r\\n]+)\\s*,\\s*\"([^\"]+)\""
+    );
+    private static final Pattern TOOL_REGISTRATION = Pattern.compile(
+        "sMetaTool\\.addTool\\s*\\(\\s*ToolsGT\\.([A-Za-z0-9_]+)\\s*,\\s*(?:[A-Z_]+\\s*\\?\\s*\"[^\"]+\"\\s*:\\s*)?\"([^\"]+)\""
+    );
+    private static final Pattern ARMOUR_REGISTRATION = Pattern.compile(
+        "new\\s+ItemArmorBase\\s*\\(\\s*MD\\.GT\\.mID\\s*,\\s*\"([^\"]+)\"\\s*,\\s*\"([^\"]+)\""
     );
     private static final Pattern BLOCK_REGISTRATION = Pattern.compile(
         "new\\s+(Block[A-Za-z0-9_]+)\\s*\\([^\"\\r\\n]*\"(gt\\.block\\.[^\"]+)\""
@@ -429,6 +435,36 @@ public final class LegacyInventoryGenerator {
                             "multi-item-registration",
                             registration.group(2),
                             "HEURISTIC_REVIEW_REQUIRED",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                });
+            }
+            for (Path file : javaFiles("src/main/java/gregtech/loaders")) {
+                scanLines(file, (line, text) -> {
+                    Matcher tool = TOOL_REGISTRATION.matcher(text);
+                    while (tool.find()) {
+                        add(
+                            "items",
+                            "ToolsGT." + tool.group(1),
+                            "standalone-tool-registration",
+                            tool.group(2),
+                            "EXACT_SYNTAX",
+                            file,
+                            line,
+                            text
+                        );
+                    }
+                    Matcher armour = ARMOUR_REGISTRATION.matcher(text);
+                    while (armour.find()) {
+                        add(
+                            "items",
+                            armour.group(1),
+                            "standalone-armour-registration",
+                            armour.group(2),
+                            "EXACT_SYNTAX",
                             file,
                             line,
                             text

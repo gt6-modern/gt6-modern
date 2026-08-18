@@ -591,6 +591,14 @@ then
     fail 'Client reported a missing GT6 Modern model or texture'
 fi
 
+if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
+    [[ -f $GT6_VISUAL_SERVER_LOG ]] \
+        || fail "Configured server log does not exist: $GT6_VISUAL_SERVER_LOG"
+    if grep -Fq 'at TRANSFORMER/gt6modern' "$GT6_VISUAL_SERVER_LOG"; then
+        fail 'Server reported a stack trace through GT6 Modern code'
+    fi
+fi
+
 printf 'status=passed\n' > "$report_directory/summary.txt"
 if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
     printf 'compatibility_pack=%s\n' "$(basename -- "$GT6_VISUAL_MRPACK")" \
@@ -624,4 +632,7 @@ printf 't111_engine_visual_states=passed\n' >> "$report_directory/summary.txt"
 printf 't112_dynamic_energy_bands=passed\n' >> "$report_directory/summary.txt"
 printf 't127_bulk_material_item_ids=passed\n' >> "$report_directory/summary.txt"
 printf 't127_bulk_material_inventory_visual=passed\n' >> "$report_directory/summary.txt"
+if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
+    printf 'server_gt6_stack_trace_scan=passed\n' >> "$report_directory/summary.txt"
+fi
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

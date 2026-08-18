@@ -367,6 +367,17 @@ Translation packs must preserve keys and placeholder signatures. They must not
 use translated values as IDs or assume that every player connected to a server
 uses the same locale.
 
+## T127B generated catalog
+
+The complete form/item/block registry adds translation keys structurally:
+1,373 material display identities, 326 parameterized form names, 1,397
+standalone items and 101 blocks. `en_us` and `zh_cn` both contain all 3,714
+current keys and use identical placeholder signatures. Common Chinese
+material/form terms are reviewed directly; uncommon chemistry and legacy
+proper names retain the canonical English name until T127H terminology review
+rather than using an unreviewed machine translation. IDs and persisted
+component values remain language-neutral.
+
 ## Release policy
 
 ### Alpha

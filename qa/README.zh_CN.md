@@ -103,6 +103,10 @@ bash qa/run-acceptance.sh
 截图来自 Xvfb 中真实运行的 1280×720 NeoForge 客户端，连接状态同时由
 RCON 读取服务器方块状态断言，不把后期绘制的示意图当作运行证据。
 
+若运行环境能读取隔离服务器日志，可设置 `GT6_VISUAL_SERVER_LOG` 指向该次
+运行的 `latest.log`。图形验收会额外拒绝任何进入 GT6 Modern 代码的服务端
+异常栈，避免出现“画面检查通过，但服务端交互实际报错”的假阳性。
+
 脚本失败时返回非零退出码，因此以后可以直接接入本地定时任务或 GitHub Actions，但当前不依赖 GitHub Actions。
 
 ## Phase 11 / T110 当前图形场景

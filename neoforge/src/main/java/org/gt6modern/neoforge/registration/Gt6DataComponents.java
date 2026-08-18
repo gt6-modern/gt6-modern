@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: LGPL-3.0-or-later
+package org.gt6modern.neoforge.registration;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
+import org.gt6modern.core.material.MaterialId;
+
+/** Stable namespaced semantic state carried by catalog-backed ItemStacks. */
+public final class Gt6DataComponents {
+    public static final Codec<String> MATERIAL_ID_CODEC = Codec.STRING.comapFlatMap(
+        Gt6DataComponents::validateMaterialId,
+        Function.identity()
+    );
+
+    public static final Supplier<DataComponentType<String>> MATERIAL_ID =
+        Gt6Registries.DATA_COMPONENT_TYPES.register(
+            "material_id",
+            () -> DataComponentType.<String>builder()
+                .persistent(MATERIAL_ID_CODEC)
+                .networkSynchronized(ByteBufCodecs.STRING_UTF8)
+                .build()
+        );
+
+    private Gt6DataComponents() {
+    }
+
+    static void bootstrap() {
+        // Forces class initialization before the deferred register is attached.
+    }
+
+    private static DataResult<String> validateMaterialId(String value) {
+        try {
+            MaterialId.parse(value);
+            return DataResult.success(value);
+        } catch (IllegalArgumentException exception) {
+            return DataResult.error(() -> "Invalid GT6 material id: " + value);
+        }
+    }
+}

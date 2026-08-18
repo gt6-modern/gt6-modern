@@ -1,0 +1,28 @@
+{
+  "values": [
+    "gt6modern:standalone_armor_hazmat_biochemgas_boots",
+    "gt6modern:standalone_armor_hazmat_biochemgas_chest",
+    "gt6modern:standalone_armor_hazmat_biochemgas_head",
+    "gt6modern:standalone_armor_hazmat_biochemgas_legs",
+    "gt6modern:standalone_armor_hazmat_frost_boots",
+    "gt6modern:standalone_armor_hazmat_frost_chest",
+    "gt6modern:standalone_armor_hazmat_frost_head",
+    "gt6modern:standalone_armor_hazmat_frost_legs",
+    "gt6modern:standalone_armor_hazmat_heat_boots",
+    "gt6modern:standalone_armor_hazmat_heat_chest",
+    "gt6modern:standalone_armor_hazmat_heat_head",
+    "gt6modern:standalone_armor_hazmat_heat_legs",
+    "gt6modern:standalone_armor_hazmat_insect_boots",
+    "gt6modern:standalone_armor_hazmat_insect_chest",
+    "gt6modern:standalone_armor_hazmat_insect_head",
+    "gt6modern:standalone_armor_hazmat_insect_legs",
+    "gt6modern:standalone_armor_hazmat_radiation_boots",
+    "gt6modern:standalone_armor_hazmat_radiation_chest",
+    "gt6modern:standalone_armor_hazmat_radiation_head",
+    "gt6modern:standalone_armor_hazmat_radiation_legs",
+    "gt6modern:standalone_armor_hazmat_universal_boots",
+    "gt6modern:standalone_armor_hazmat_universal_chest",
+    "gt6modern:standalone_armor_hazmat_universal_head",
+    "gt6modern:standalone_armor_hazmat_universal_legs"
+  ]
+}

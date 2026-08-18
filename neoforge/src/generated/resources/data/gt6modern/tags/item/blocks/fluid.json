@@ -1,0 +1,13 @@
+{
+  "values": [
+    "gt6modern:fluid_gas_natural",
+    "gt6modern:fluid_oil_extraheavy",
+    "gt6modern:fluid_oil_heavy",
+    "gt6modern:fluid_oil_light",
+    "gt6modern:fluid_oil_medium",
+    "gt6modern:fluid_water_geothermal",
+    "gt6modern:ocean",
+    "gt6modern:river",
+    "gt6modern:river_adv"
+  ]
+}

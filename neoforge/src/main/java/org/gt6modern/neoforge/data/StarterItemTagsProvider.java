@@ -16,6 +16,8 @@ import org.gt6modern.neoforge.tag.MaterialFormItemTag;
 import org.gt6modern.neoforge.tag.MaterialFormTagNames;
 import org.gt6modern.neoforge.tag.StarterMaterialFormTags;
 import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Generates common Item tags for each approved starter material/form identity. */
 public final class StarterItemTagsProvider extends TagsProvider<Item> {
@@ -29,6 +31,24 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
+        catalog.activeForms().forEach(form -> {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, form.registryPath()
+            );
+            tag(net.minecraft.tags.TagKey.create(
+                Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "forms/" + form.path()
+                )
+            )).add(ResourceKey.create(Registries.ITEM, id));
+        });
+        catalog.standaloneItems().forEach(entry -> addCatalogTag(
+            entry.commonTag(), entry.registryPath()
+        ));
+        catalog.standaloneBlocks().forEach(entry -> addCatalogTag(
+            entry.commonTag(), entry.registryPath()
+        ));
         for (MaterialFormItemTag entry : StarterMaterialFormTags.entries()) {
             tag(entry.tag()).add(
                 ResourceKey.create(Registries.ITEM, entry.registration().itemId())
@@ -40,5 +60,20 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 StarterMaterialForms.ORE
             ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
         }
+    }
+
+    private void addCatalogTag(String encodedTag, String itemPath) {
+        int separator = encodedTag.indexOf(':');
+        var tagId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+            encodedTag.substring(0, separator), encodedTag.substring(separator + 1)
+        );
+        tag(net.minecraft.tags.TagKey.create(Registries.ITEM, tagId)).add(
+            ResourceKey.create(
+                Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, itemPath
+                )
+            )
+        );
     }
 }

@@ -8,6 +8,12 @@ public enum ItemStateOwnership {
     STATELESS_TRANSPORT_BLOCK(false),
     STATELESS_ATTACHMENT(false),
     VANILLA_FLUID_CONTAINER(false),
+    MATERIAL_COMPONENT(true),
+    VANILLA_DURABILITY(false),
+    VANILLA_BOOK_COMPONENT(false),
+    VANILLA_CONTAINER_COMPONENT(false),
+    STATELESS_STANDALONE(false),
+    STATELESS_BLOCK(false),
     ITEM_OWNED(true);
 
     private final boolean customDataComponentRequired;

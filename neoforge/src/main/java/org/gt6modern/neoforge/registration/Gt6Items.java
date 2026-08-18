@@ -15,9 +15,24 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterials;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.ContentKind;
+import org.gt6modern.core.content.StandaloneItemCatalogEntry;
+import org.gt6modern.neoforge.item.MaterialFormBlockItem;
+import org.gt6modern.neoforge.item.MaterialFormItem;
 
 /** Generated deferred Item registrations for the approved starter material/form plan. */
 public final class Gt6Items {
+    private static final CompleteContentCatalog COMPLETE_CATALOG =
+        CompleteContentCatalog.loadDefault();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_FORM_ITEMS =
+        registerCatalogFormItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_STANDALONE_ITEMS =
+        registerCatalogStandaloneItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_BLOCK_ITEMS =
+        registerCatalogBlockItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> MATERIAL_FORM_ITEMS =
         registerMaterialFormItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> DEEPSLATE_ORE_ITEMS =
@@ -135,6 +150,99 @@ public final class Gt6Items {
         return ORE_BLOCK_ITEMS;
     }
 
+    public static Map<ResourceLocation, Supplier<? extends Item>> catalogFormItems() {
+        return CATALOG_FORM_ITEMS;
+    }
+
+    public static Map<ResourceLocation, Supplier<? extends Item>> catalogStandaloneItems() {
+        return CATALOG_STANDALONE_ITEMS;
+    }
+
+    public static Map<ResourceLocation, Supplier<? extends Item>> catalogBlockItems() {
+        return CATALOG_BLOCK_ITEMS;
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogFormItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        COMPLETE_CATALOG.activeForms().forEach(form -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, form.registryPath()
+            );
+            Supplier<? extends Item> item;
+            if (form.kind() == ContentKind.BLOCK) {
+                item = Gt6Registries.ITEMS.register(
+                    id.getPath(),
+                    () -> new MaterialFormBlockItem(
+                        Gt6Blocks.catalogFormBlocks().get(id).get(), form, new Item.Properties()
+                    )
+                );
+            } else {
+                item = Gt6Registries.ITEMS.register(
+                    id.getPath(),
+                    () -> new MaterialFormItem(form, new Item.Properties())
+                );
+            }
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate catalog form Item: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogStandaloneItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        COMPLETE_CATALOG.standaloneItems().forEach(entry -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()
+            );
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
+                id.getPath(), () -> standaloneItem(entry)
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate catalog standalone Item: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Item standaloneItem(StandaloneItemCatalogEntry entry) {
+        if (entry.family().equals("ARMOR")) {
+            return new ArmorItem(
+                ArmorMaterials.LEATHER,
+                armorType(entry.legacyIdentity()),
+                new Item.Properties().durability(128)
+            );
+        }
+        Item.Properties properties = new Item.Properties();
+        if (entry.stateOwnership().equals("VANILLA_DURABILITY")) {
+            properties.durability(256);
+        } else {
+            properties.stacksTo(entry.stackSize());
+        }
+        return new Item(properties);
+    }
+
+    private static ArmorItem.Type armorType(String legacyIdentity) {
+        if (legacyIdentity.endsWith(".head")) return ArmorItem.Type.HELMET;
+        if (legacyIdentity.endsWith(".chest")) return ArmorItem.Type.CHESTPLATE;
+        if (legacyIdentity.endsWith(".legs")) return ArmorItem.Type.LEGGINGS;
+        if (legacyIdentity.endsWith(".boots")) return ArmorItem.Type.BOOTS;
+        throw new IllegalArgumentException("Unknown legacy armor slot: " + legacyIdentity);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogBlockItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), block, new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate catalog BlockItem: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
     private static Map<ResourceLocation, Supplier<? extends Item>> registerMaterialFormItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (MaterialFormRegistration registration
@@ -203,6 +311,14 @@ public final class Gt6Items {
     }
 
     private static void validateRuntimeRegistry() {
+        if (CATALOG_FORM_ITEMS.size() != 326
+                || CATALOG_STANDALONE_ITEMS.size() != 1_397
+                || CATALOG_BLOCK_ITEMS.size() != 101) {
+            throw new IllegalStateException("Incomplete catalog Item registration");
+        }
+        validateItems(CATALOG_FORM_ITEMS);
+        validateItems(CATALOG_STANDALONE_ITEMS);
+        validateItems(CATALOG_BLOCK_ITEMS);
         for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
                 : MATERIAL_FORM_ITEMS.entrySet()) {
             ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
@@ -261,6 +377,12 @@ public final class Gt6Items {
         validateBucket(MOLTEN_COPPER_BUCKET_ID, MOLTEN_COPPER_BUCKET);
         validateBucket(MOLTEN_TIN_BUCKET_ID, MOLTEN_TIN_BUCKET);
         validateBucket(MOLTEN_BRONZE_BUCKET_ID, MOLTEN_BRONZE_BUCKET);
+    }
+
+    private static void validateItems(
+        Map<ResourceLocation, Supplier<? extends Item>> items
+    ) {
+        items.forEach(Gt6Items::validateItem);
     }
 
     private static ResourceLocation bucketId(String fluidPath) {

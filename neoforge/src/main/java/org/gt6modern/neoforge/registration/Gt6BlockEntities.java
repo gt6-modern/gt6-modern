@@ -11,9 +11,20 @@ import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
+import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<CatalogMaterialFormBlockEntity>>
+        CATALOG_MATERIAL_FORM = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "catalog_material_form",
+            () -> new BlockEntityType<>(
+                CatalogMaterialFormBlockEntity::new,
+                Set.copyOf(Gt6Blocks.catalogFormBlocks().values().stream()
+                    .map(Supplier::get).toList()),
+                null
+            )
+        );
     public static final Supplier<BlockEntityType<CrusherBlockEntity>> KINETIC_CRUSHER =
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             Gt6Blocks.KINETIC_CRUSHER_ID.getPath(),
@@ -60,6 +71,11 @@ public final class Gt6BlockEntities {
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "catalog_material_form"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_MATERIAL_FORM.get()))) {
+                throw new IllegalStateException("Catalog material-form BlockEntity registry mismatch");
+            }
             if (!Gt6Blocks.KINETIC_CRUSHER_ID.equals(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(KINETIC_CRUSHER.get())
             )) {
