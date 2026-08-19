@@ -818,7 +818,7 @@ Do not record routine implementation details.
 - **Date:** 2026-08-20
 - **Task:** Project licensing
 - **Context:** GT6 Modern's modern implementation is project-original code. The pinned GregTech 6 tree remains a read-only behavioral reference under LGPL-3.0-or-later, while imported assets and translations retain their separately recorded terms.
-- **Decision:** License all project-original GT6 Modern source code and generated source under `AGPL-3.0-or-later`. Publish the AGPLv3 text as root `LICENSE`, retain the corresponding GPLv3 and LGPLv3 texts as `LICENSE.GPL-3.0` and `LICENSE.LESSER` for upstream provenance, and do not relabel any separately licensed third-party material.
+- **Decision:** License all project-original GT6 Modern source code and generated source under `AGPL-3.0-or-later`. Publish the AGPLv3 text as root `LICENSE` and do not bundle copies of third-party license texts: upstream GT6's GPL/LGPL and asset texts remain only in the pinned read-only `legacy-reference/` submodule. Do not relabel any separately licensed third-party material.
 - **Legacy behavior:** No gameplay or data behavior changes.
 - **Intentional differences:** This supersedes the earlier LGPL project-metadata baseline without changing the license of the pinned upstream reference or imported assets.
 - **Evidence:** Gradle mod metadata, repository documentation and every project-original Java SPDX header identify `AGPL-3.0-or-later`; `legacy-reference/` remains untouched.
