@@ -16,10 +16,11 @@
 - 固定旧版参考：`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
 - GT6 Modern 项目许可证：`AGPL-3.0-or-later`
 - 只读 GT6 上游参考许可证：`LGPL-3.0-or-later`
-- 本地项目：`C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`
+- 本地项目：`E:\src\gt6-modern`（历史会话工作区 `C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`）
 - 当前分支：`main`
-- 当前 HEAD：`4f5159fe1c94bbb400afddcee68957a828e41e64`（`Complete T127D energy transport and covers`）
-- 本文生成时工作树在新增 `HANDOFF.md` 前是干净的
+- 当前 HEAD：`1fa7c98`（`Remove bundled third-party license texts (root LICENSE is AGPL only)`）
+- `legacy-reference` 子模块已本地初始化（只读参考），检出 pin `3703e403` 与文档一致
+- 工作树干净，仅剩未跟踪构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`）
 
 必须首先阅读根目录 `AGENTS.md`。它要求一次只完成一个任务、完整验证、更新文档、提交，然后停止在下一任务之前。
 
@@ -47,6 +48,11 @@
 - `33c18da` — T127B：完整形态、物品和方块身份目录；
 - `7c99ad0` — T127C：完整基础流体、别名和固定容器目录；
 - `4f5159f` — T127D：公共能源、运输和覆板地基。
+
+### 2026-08-20 会话：许可证整理 + 子模块初始化
+
+- `1fa7c98` — 删除捆绑的第三方许可证文本（`LICENSE.GPL-3.0`、`LICENSE.LESSER`、`LICENSES/CC0-1.0.txt`、`LICENSES/CC-BY-NC-4.0.txt`），根目录只剩 `LICENSE`（AGPL-3.0）；同步更新 README、THIRD_PARTY_NOTICES、D074、T002、PARITY_MATRIX 共 5 处引用。
+- 本地执行 `git submodule update --init --recursive` 初始化 `legacy-reference`（只读参考），确认检出 `3703e40308c8c030763fd6297dea8b210d2a77b1`（Fixed #159），旧版 `src/` 源码树可直接在本机 `rg` 查证。
 
 T127D 当前成果：
 
@@ -86,6 +92,8 @@ T127D 当前成果：
 - 55 秒 Xvfb 无界面客户端资源加载；
 - 测试 JAR SHA-256：`21fcae3f42dc527248d2ea27212db474b11dd9ad66f3c1bba0a1def1d39a47d4`。
 
+2026-08-20 的许可证整理只改动文档并删除文本文件，未重跑完整验收；下一次完整验收（T127E）一并覆盖。
+
 ## What Worked
 
 ### 工作方式
@@ -96,6 +104,12 @@ T127D 当前成果：
 4. 先生成确定性目录和审核分辨批次，再让运行时加载目录；不要直接把 T120 原始候选变成注册。
 5. 每个机器/网络批次都加入无复制/无意外丢失、保存重载、区块生命周期和服务器权威测试。
 6. 完整执行单元测试、构建、Datagen、专服和客户端验收，然后更新 `DECISIONS.md`、`LEGACY_MAPPING.md`、`PARITY_MATRIX.md` 及任务报告。
+
+### 许可证整理（2026-08-20）
+
+1. 项目自有代码确认全部 `AGPL-3.0-or-later`：根 `LICENSE` 为 AGPLv3 全文，`gradle.properties` 的 `mod_license` 注入 `neoforge.mods.toml`，409/409 Java 文件 SPDX 头一致。
+2. 第三方许可证文本全部指向只读子模块自带文件（`legacy-reference/LICENSE`、`LICENSE.assets`、`COPYING.assets`、`LICENSE.logos`、`COPYING.logos`），根目录不再捆绑任何副本。
+3. 删除文本的同时逐处同步文档引用（README、THIRD_PARTY_NOTICES、DECISIONS D074、PORTING_PLAN T002、PARITY_MATRIX），grep 确认零残留。
 
 ### 远端编译环境
 
@@ -141,6 +155,8 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 - 不要把原版/旧版高度统一平移到负 Y。世界生成在 T127G 必须按每种矿脉重新划分浅层、深层和跨层特征。
 - 不要禁用原版熔炉或改原版普通掉落来强迫 GT6 加工链。已决定用机器效率、副产物、批处理和能耗优势吸引玩家。
 - 不要开始 Phase 13 或增加硬依赖式 JEI/EMI/Jade/FE 兼容，直到 T129 通过。
+- 本仓库没有配置 git 身份（`user.name`/`user.email` 均为空），直接 `git commit` 报 `Author identity unknown`。提交需带 `-c user.name=Codex -c user.email=codex@local.invalid`（沿用历史提交身份）。
+- CC BY-NC 文本已随整理删除。将来若导入 GT6 logo 或衍生资产，必须先恢复该文本并走 `docs/ASSET_PROVENANCE.md` 导入政策第 6 条（需项目所有者决策）。
 
 ## Next Steps
 
@@ -150,7 +166,7 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 
 建议执行顺序：
 
-1. 再次确认 `git status --short` 和 HEAD `4f5159f`；阅读 `AGENTS.md`、T127E 计划、D073 及当前映射/相等性文档。
+1. 再次确认 `git status --short` 和 HEAD `1fa7c98`；阅读 `AGENTS.md`、T127E 计划、D073 及当前映射/相等性文档。`legacy-reference` 已本地初始化，可直接 `rg` 查证旧版符号。
 2. 从 T120 清单和固定旧版源码建立完整机器/多方块审计，至少覆盖当前 `machines` 类别 255 条、`multitile_registrations` 的相关未关闭项，以及 T127D 留给 T127E 的 54 条能源/运输部分迁移项。
 3. 按真实行为族分组机器：库存、流体槽、能源输入输出、加工状态、发电/转换、存储、单方块和多方块。每一来源项必须有明确现代目标或有证据的终态决策。
 4. 先设计确定性机器目录和审核分辨批次，再注册运行时。机器身份、能力和参数放入目录；不要生成一套复制粘贴类层次。
