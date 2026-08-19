@@ -16,8 +16,9 @@ whenever legacy code, data, translations or assets are migrated.
 
 GregTech 6 code is licensed under the GNU Lesser General Public License,
 version 3 or, at the recipient's option, any later version
-(`LGPL-3.0-or-later`). The corresponding license texts are shipped as
-`LICENSE.GPL-3.0` and `LICENSE.LESSER`.
+(`LGPL-3.0-or-later`). The pinned upstream repository carries its own
+license texts under the read-only `legacy-reference/` submodule; GT6 Modern
+does not bundle copies of upstream license texts.
 
 GT6 Modern's project-original code is separately distributed under
 `AGPL-3.0-or-later`; see the root `LICENSE`. This does not change the license
@@ -27,10 +28,13 @@ or notices of the pinned upstream reference or any separately licensed asset.
 
 Upstream assets are not covered by the code license:
 
-- Assets are dedicated under CC0 1.0 unless upstream states otherwise. The
-  legal text is shipped as `LICENSES/CC0-1.0.txt`.
-- The GregTech logo and derivatives are licensed under CC BY-NC 4.0. The
-  legal text is shipped as `LICENSES/CC-BY-NC-4.0.txt`.
+- Assets are dedicated under CC0 1.0 unless upstream states otherwise
+  (`LICENSE.assets` / `COPYING.assets` in `legacy-reference/`).
+- The GregTech logo and derivatives are licensed under CC BY-NC 4.0
+  (`LICENSE.logos` / `COPYING.logos` in `legacy-reference/`).
+
+No upstream license texts are bundled in this repository; they remain in the
+pinned read-only `legacy-reference/` submodule.
 
 No GregTech 6 asset, logo or logo derivative is included in GT6 Modern as of
 T002. Initial development uses project-original or clearly marked placeholder

@@ -170,8 +170,10 @@ Make future migration legally traceable.
 ### Implement
 
 - License project-original GT6 Modern code under AGPL-3.0-or-later.
-- Preserve/ship the applicable GPL/LGPL texts and notices for the pinned GT6
-  reference and any incorporated upstream-derived material.
+- Preserve the applicable GPL/LGPL texts and notices for the pinned GT6
+  reference; upstream license texts remain in the read-only
+  `legacy-reference/` submodule (D074: this repository bundles only the
+  AGPL text as root `LICENSE`).
 - Add `THIRD_PARTY_NOTICES.md`.
 - Add an asset provenance table.
 - Record:

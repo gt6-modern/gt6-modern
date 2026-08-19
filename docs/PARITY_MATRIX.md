@@ -15,7 +15,7 @@ Statuses:
 | Continuous integration | `PLATFORM_PORT` | M0 | T003: GitHub Actions workflow committed; equivalent Java 21 commands pass, first hosted run pending repository publication |
 | Optimized modpack compatibility | `TESTED` | M0+ | D035: pinned Optimized FPS 3.1.23/NeoForge 21.1.230, verified downloads, real 24-mod graphical client load, server join and machine interactions |
 | Legacy reference pinning | `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
-| License/provenance tracking | `TESTED` | M0 | T002: LGPL code texts, third-party notice and empty audited asset inventory established |
+| License/provenance tracking | `TESTED` | M0 | T002/D074: AGPL-3.0-or-later project license, third-party notice and audited asset inventory established; upstream texts stay in the pinned reference |
 | Core architecture guard | `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
 | Localization architecture | `TESTED` | M0 | T005: the same translatable Component resolves through `en_us`/`zh_cn`; resource-only third locale and dedicated-server startup validated |
 | English catalog (`en_us`) | `TESTED` | M0→ | T005 bootstrap canonical fallback/catalog is packaged and validated |
