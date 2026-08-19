@@ -1,0 +1,172 @@
+# GT6 Modern Handoff
+
+更新时间：2026-08-20
+
+## Goal
+
+把 GregTech 6 从 Minecraft 1.7.10 以“行为迁移、架构现代化”的方式完整迁移到 Minecraft 1.21.1 + NeoForge + Java 21。
+
+最终目标不是只实现少量代表性机器，而是在 Phase 12 内完成全部 GT6 基础内容：材料、形态、物品、方块、流体、机器、多方块、配方、进度链、能源、运输、覆板、世界生成、美术和中英文文本；之后由 T128 逐项关闭语义清单，并让 T129 的完整出口门禁通过。Phase 13 只处理可选外部模组兼容，不能用来延后 GT6 自有基础内容。
+
+固定基线：
+
+- Minecraft 1.21.1
+- NeoForge 21.1 系列（不要在无关任务中升级）
+- Java 21
+- 固定旧版参考：`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+- 本地项目：`C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`
+- 当前分支：`main`
+- 当前 HEAD：`4f5159fe1c94bbb400afddcee68957a828e41e64`（`Complete T127D energy transport and covers`）
+- 本文生成时工作树在新增 `HANDOFF.md` 前是干净的
+
+必须首先阅读根目录 `AGENTS.md`。它要求一次只完成一个任务、完整验证、更新文档、提交，然后停止在下一任务之前。
+
+## Current Progress
+
+### 已完成的基础和纵向切片
+
+此前 Phase 0–11 已建立并验证：
+
+- Java 21/NeoForge 多模块工程以及 `core`/`neoforge` 边界；
+- 固定只读 `legacy-reference`；
+- 基础材料、形态、配方、蒸汽机、动能粉碎机、KU 能源链；
+- 流体、真实物品/流体管路、覆板、多人服务器权威和保存重启；
+- GT6 自有铜/铁/金/锡矿块和首批确定性大矿脉；
+- 中文文本、机器方向/状态模型、能量状态视觉和自动图形验证；
+- T120 旧版候选清单、T128 语义账本基础设施和 T129 失败关闭门禁。
+
+这些纵向切片证明架构和验收方法可行，不代表全部 GT6 内容已迁移。
+
+### Phase 12 已完成部分
+
+按顺序完成并提交：
+
+- `b9f925d` — T127A：完整材料语义目录；
+- `33c18da` — T127B：完整形态、物品和方块身份目录；
+- `7c99ad0` — T127C：完整基础流体、别名和固定容器目录；
+- `4f5159f` — T127D：公共能源、运输和覆板地基。
+
+T127D 当前成果：
+
+- EU、RU、KU、HU 四个互不折叠的原生能源家族；
+- 1,096 个运输定义和真实 Block/BlockItem/BlockEntity 注册；
+- 52 个 RU 转轴、480 条 EU 裸线、150 条 EU 线缆、126 种物品管、280 种流体管、6 条红石线、1 条激光线、1 条物流线；
+- 83 个覆板/侧挂件定义，77 个有物品入口，覆盖全部 51 个具体旧版 Cover 类；
+- 280/280 种流体管都有正数耐温上限；
+- 1,096 个运输物品模型位于正确的 `models/item/transport/...` 路径；
+- 完整报告：`docs/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`。
+
+### 当前诚实账本
+
+`migration/generated/semantic-coverage-summary.json` 当前记录：
+
+- 总候选：29,119；
+- 终态：2,520；
+- 部分迁移：1,344；
+- 未审核：25,255；
+- 待关闭：26,599；
+- `complete: false`；
+- 聚合摘要：`aebf1e782e38eb7c648872e8a0e577eabb3c2b60f2a3ba13f051980893c8cae0`。
+
+重要：8.65% 是候选账本覆盖率，不是可直接解释为游戏完成度的百分比。
+
+### 最后一次完整验证
+
+最后完整验收于 2026-08-18 通过：
+
+- `./gradlew test build`；
+- Core 143 个测试；
+- NeoForge 164 个测试；
+- 两次确定性 Datagen；
+- `bash qa/run-acceptance.sh`；
+- 真实专用服务器首次启动、RCON 场景、保存重启；
+- 蒸汽、KU、物品管、流体管、覆板和过滤器世界场景；
+- 55 秒 Xvfb 无界面客户端资源加载；
+- 测试 JAR SHA-256：`21fcae3f42dc527248d2ea27212db474b11dd9ad66f3c1bba0a1def1d39a47d4`。
+
+## What Worked
+
+### 工作方式
+
+1. 每个任务先读 `AGENTS.md`、`docs/PORTING_PLAN.md` 的当前任务，以及相关的架构、决策、映射、相等性和本地化文档。
+2. 用 `rg` 搜索固定旧版源码，先确认旧符号和行为，再实现；不要凭记忆猜测。
+3. 把无 Minecraft 类型的行为放在 `core`，把注册、NBT、能力、BlockEntity、菜单、网络和资源生成放在 `neoforge`。
+4. 先生成确定性目录和审核分辨批次，再让运行时加载目录；不要直接把 T120 原始候选变成注册。
+5. 每个机器/网络批次都加入无复制/无意外丢失、保存重载、区块生命周期和服务器权威测试。
+6. 完整执行单元测试、构建、Datagen、专服和客户端验收，然后更新 `DECISIONS.md`、`LEGACY_MAPPING.md`、`PARITY_MATRIX.md` 及任务报告。
+
+### 远端编译环境
+
+本机不适合承担完整 Java/NeoForge 构建，继续使用远端 Ubuntu Docker 构建器：
+
+- 主机：`192.168.88.9`
+- SSH 用户：`danyi`
+- 远端项目：`/home/danyi/gt6-modern`
+- 构建器目录：`/home/danyi/gt6-modern-builder`
+- 容器：`gt6-modern-builder`
+- Gradle 缓存卷：`gt6-modern-gradle-cache`
+- 最后确认限制：16 CPU、32 GiB
+- 最后确认重启策略：`unless-stopped`
+- 不暴露构建端口
+
+密码不写入本文、仓库、脚本或提交。需要登录时由用户在新会话中另行授权。若使用临时 SSH 公钥，结束后必须同时删除本地私钥和远端 `authorized_keys` 条目。
+
+同步本地改动到 `/home/danyi/gt6-modern` 后，可在容器内运行：
+
+```bash
+sudo docker exec gt6-modern-builder ./gradlew test build --console=plain
+sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
+```
+
+构建前不要对远端目录执行 `git reset --hard` 或清理命令；先只读检查，避免覆盖未同步改动。
+
+### 自动验收
+
+- `qa/run-acceptance.sh` 使用 `neoforge/build/acceptance` 隔离目录，不读写日常测试世界。
+- 用户的正式测试端口是 25575；自动验收不要占用 25565 或 25575。
+- `qa/run-visual-qa.sh` 用于图形截图和像素/状态断言。
+- Datagen 应连续运行两次并比较聚合哈希；完成后必须确认跟踪资源没有陈旧文件。
+
+## What Didn't Work
+
+- 不要把“目录已完整”说成“所有具体行为已完整”。T127B 的许多物品/方块仍是 `PARTIALLY_MIGRATED`；T127D 的通用运输运行时是限制和事务预留层，只有青铜流体管和黄铜物品管已有端到端物理路由基准。全部机器端点必须在 T127E 逐个接入并测试。
+- 不要再使用旧的节点数或 `65/76` 算法宣告项目接近完成。只有 T128/T129 语义门禁可以宣告 Phase 12 完成。
+- 不要一次 Gradle 调用同时请求 `generateEnergyTransportCoverCatalog` 和对应 `verify...`，任务图没有强制生成先于验证，可能先执行验证而报告陈旧文件。生成和验证使用两个独立调用。
+- 不要依赖 `Set.copyOf` 的迭代顺序生成 JSON。跨 JVM 可能产生不同字段数组顺序；序列化前显式排序。
+- NeoForge 模型生成器遇到含 `/` 的注册路径时不会自动补 `item/`。运输物品模型必须显式使用 `item/transport/...`，客户端实际读取路径必须进入测试。
+- 新增大量翻译后，`verifyReviewedContent` 可能提示 `community-translation-reconciliation.json` 陈旧。先运行 `:migration-tools:generateReviewedContent`，同步全部生成输出，再单独验证。
+- 不要仅凭单元测试宣告客户端资源正确。T127D 的错误物品模型路径只有 55 秒真实客户端加载发现。
+- 不要把原版/旧版高度统一平移到负 Y。世界生成在 T127G 必须按每种矿脉重新划分浅层、深层和跨层特征。
+- 不要禁用原版熔炉或改原版普通掉落来强迫 GT6 加工链。已决定用机器效率、副产物、批处理和能耗优势吸引玩家。
+- 不要开始 Phase 13 或增加硬依赖式 JEI/EMI/Jade/FE 兼容，直到 T129 通过。
+
+## Next Steps
+
+### 当前唯一任务：T127E — Complete machine and multiblock catalog
+
+目标是迁移全部 GT6 自有机器、发电机、储能设备和多方块结构，不接受只做少量代表性机器后宣告完成。
+
+建议执行顺序：
+
+1. 再次确认 `git status --short` 和 HEAD `4f5159f`；阅读 `AGENTS.md`、T127E 计划、D073 及当前映射/相等性文档。
+2. 从 T120 清单和固定旧版源码建立完整机器/多方块审计，至少覆盖当前 `machines` 类别 255 条、`multitile_registrations` 的相关未关闭项，以及 T127D 留给 T127E 的 54 条能源/运输部分迁移项。
+3. 按真实行为族分组机器：库存、流体槽、能源输入输出、加工状态、发电/转换、存储、单方块和多方块。每一来源项必须有明确现代目标或有证据的终态决策。
+4. 先设计确定性机器目录和审核分辨批次，再注册运行时。机器身份、能力和参数放入目录；不要生成一套复制粘贴类层次。
+5. `core` 实现机器状态机、能量/流体/物品守恒、配方消费者边界和多方块验证；`neoforge` 实现 Block/Item/BlockEntity、能力、菜单/屏幕、网络、NBT、区块和服务器权威。
+6. 把 T127D 的 EU/RU/KU/HU、运输和覆板端点接入每个真实机器族。通用运输预留不等于完成，必须加入世界级生产者/消费者传输测试。
+7. 每个机器族至少验证：错误输入不吞物、输出阻塞不丢失、能量不足暂停、保存/重载不重复、区块卸载/重载、多人快速交互、未来 schema 失败关闭。
+8. 只在出现真实消费者后抽取共享 GUI/状态抽象；不要预先搭建无消费者的“大而全”框架。
+9. T127F 才负责完整配方和进度图，但 T127E 必须提供所有机器所需的真实配方消费接口和最小可验证数据，不得用空壳机器冒充完成。
+10. 重新生成机器分辨批次和语义账本，确保机器相关 `UNREVIEWED`/`PARTIALLY_MIGRATED` 按实际证据推进，绝不能只改数字。
+11. 连续执行两次 Datagen、`./gradlew test`、`./gradlew build`、专服保存重启、适用的世界场景和图形客户端验证。
+12. 更新决策、旧版映射、相等性矩阵、本地化及 T127E 中文报告；创建单独提交，然后按 `AGENTS.md` 停在 T127F 之前。
+
+### T127E 之后仍必须完成
+
+- T127F：全部基础合成、机器配方和完整生存进度链；
+- T127G：其余大矿脉、小矿、基岩矿、流体泉、岩层、岩石、植物、树木、战利品等世界内容；
+- T127H：完整非 Logo 美术、模型、动画、声音、来源记录和中英文文本；
+- T128：29,119 条语义清单逐项终态关闭；
+- T129：零 `UNREVIEWED`、零 `PARTIALLY_MIGRATED` 的完整 Phase 12 出口验收。
+
+完成 T129 前，不能宣告“全部迁移完成”。
