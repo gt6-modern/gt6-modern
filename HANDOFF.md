@@ -14,6 +14,8 @@
 - NeoForge 21.1 系列（不要在无关任务中升级）
 - Java 21
 - 固定旧版参考：`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+- GT6 Modern 项目许可证：`AGPL-3.0-or-later`
+- 只读 GT6 上游参考许可证：`LGPL-3.0-or-later`
 - 本地项目：`C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`
 - 当前分支：`main`
 - 当前 HEAD：`4f5159fe1c94bbb400afddcee68957a828e41e64`（`Complete T127D energy transport and covers`）

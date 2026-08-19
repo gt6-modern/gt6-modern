@@ -17,7 +17,11 @@ whenever legacy code, data, translations or assets are migrated.
 GregTech 6 code is licensed under the GNU Lesser General Public License,
 version 3 or, at the recipient's option, any later version
 (`LGPL-3.0-or-later`). The corresponding license texts are shipped as
-`LICENSE` and `LICENSE.LESSER`.
+`LICENSE.GPL-3.0` and `LICENSE.LESSER`.
+
+GT6 Modern's project-original code is separately distributed under
+`AGPL-3.0-or-later`; see the root `LICENSE`. This does not change the license
+or notices of the pinned upstream reference or any separately licensed asset.
 
 ### Assets
 

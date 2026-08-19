@@ -169,11 +169,14 @@ Make future migration legally traceable.
 
 ### Implement
 
-- Preserve/ship the applicable LGPL-3.0-or-later license for derived GT6 code.
+- License project-original GT6 Modern code under AGPL-3.0-or-later.
+- Preserve/ship the applicable GPL/LGPL texts and notices for the pinned GT6
+  reference and any incorporated upstream-derived material.
 - Add `THIRD_PARTY_NOTICES.md`.
 - Add an asset provenance table.
 - Record:
-  - GT6 code: LGPL-3.0-or-later;
+  - GT6 Modern project-original code: AGPL-3.0-or-later;
+  - upstream GT6 code: LGPL-3.0-or-later;
   - most upstream assets: CC0 1.0;
   - logo-bearing/derived logo assets: CC BY-NC 4.0.
 - Add policy for source provenance in `LEGACY_MAPPING.md`.

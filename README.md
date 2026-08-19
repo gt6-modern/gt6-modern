@@ -71,7 +71,10 @@ registration belong to Phase 2.
 
 ## License and provenance
 
-GT6-derived code is licensed under `LGPL-3.0-or-later`; see `LICENSE`,
-`LICENSE.LESSER` and `THIRD_PARTY_NOTICES.md`. Assets use separate terms and
-must be recorded in `docs/ASSET_PROVENANCE.md` before import. No legacy asset
-or GregTech logo is included at the T002 baseline.
+GT6 Modern's project-original code is licensed under `AGPL-3.0-or-later`; see
+`LICENSE`. The pinned GregTech 6 reference remains under
+`LGPL-3.0-or-later`; its corresponding GPL and LGPL texts are shipped as
+`LICENSE.GPL-3.0` and `LICENSE.LESSER`, with details in
+`THIRD_PARTY_NOTICES.md`. Assets use separate terms and must be recorded in
+`docs/ASSET_PROVENANCE.md` before import. No legacy asset or GregTech logo is
+included at the T002 baseline.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.transport;
 
 /** Hazards of a fluid offered to one catalog pipe. */

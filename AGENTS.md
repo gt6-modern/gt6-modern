@@ -16,6 +16,7 @@ The legacy GT6 source tree is a read-only behavioral specification. Do **not** c
 - Legacy reference repository: `GregTech6/gregtech6`
 - Legacy reference commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
 - Legacy source license: LGPL-3.0-or-later
+- GT6 Modern project license: AGPL-3.0-or-later
 - Most legacy assets: CC0 1.0
 - Assets containing the GregTech logo or derivatives: CC BY-NC 4.0
 

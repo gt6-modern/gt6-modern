@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen.audit;
 
 /** Inclusive chunk bounds plus the signed half-open build-height interval. */

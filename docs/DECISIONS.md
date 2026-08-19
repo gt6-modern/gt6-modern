@@ -124,7 +124,7 @@ Do not record routine implementation details.
 - **Status:** Accepted
 - **Date:** 2026-08-17
 - **Task:** T025
-- **Context:** TeamNED's established GT6 Simplified Chinese catalog is useful migration input, but the selected v6.14.21 source is CC BY-NC-SA 4.0 while the base mod is LGPL-3.0-or-later.
+- **Context:** TeamNED's established GT6 Simplified Chinese catalog is useful migration input, but the selected v6.14.21 source is CC BY-NC-SA 4.0, upstream GT6 is LGPL-3.0-or-later, and GT6 Modern's project-original code is AGPL-3.0-or-later.
 - **Decision:** Pin and verify the exact TeamNED input, maintain reviewed key mappings, and generate a partial standard `zh_cn.json` plus audit report only when a user supplies that source. Do not bundle the source or migrated values in the base mod.
 - **Legacy behavior:** GT6 loaded one client-side Forge Configuration file and aliased every registered key with `.name`; the importer accepts that syntax and alias while the running modern mod uses normal resource catalogs.
 - **Consequences:** Established terminology can be reused in a separately licensed resource pack without imposing NonCommercial/ShareAlike terms on the base distribution. The project-original bundled `zh_cn` stays complete.
@@ -811,3 +811,14 @@ Do not record routine implementation details.
 - **Legacy behavior:** Preserve family identity, signed packet size, whole-packet amount, EU voltage loss/amperage bandwidth, RU rotation direction, HU size irrelevance, overcharge reporting, axle/wire/cable limits, item/fluid capacity and proof flags, cover cadence/direction, exact 0–15 scale formulas, controller predicates and host requirements.
 - **Intentional differences:** Namespaced IDs and generated immutable catalogs replace numeric MultiTile IDs and mutable registration tables. Versioned semantic state replaces raw legacy NBT. Generic resource-driven iron models are temporary T127H presentation, not a gameplay identity. The platform exposes GT6's native packet capability instead of declaring Forge Energy equivalence; optional adapters may translate only at isolated Phase 13 boundaries.
 - **Evidence:** Deterministic generation produces four energy families, 1,096 transport definitions and 83 attachment definitions (77 item-backed, 51 concrete classes). Core tests cover whole-packet storage/persistence, signed loss, bandwidth/overload, bounded transactional item/fluid reservations, resolved pipe temperature limits, proof flags, every catalog tuple and every concrete attachment runtime role. NeoForge tests cover native capability/NBT, all registrations, item-state ownership, host compatibility and all 1,096 blockstate/block-model/item-model/loot resource sets. The existing Bronze/Brass transport scenarios remain the physical routing proof until T127E supplies every concrete machine endpoint. The final build, dedicated-server restart, headless-client smoke and semantic-ledger counts are recorded in `docs/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`.
+
+### D074 — Project-original code is AGPL-3.0-or-later
+
+- **Status:** Accepted
+- **Date:** 2026-08-20
+- **Task:** Project licensing
+- **Context:** GT6 Modern's modern implementation is project-original code. The pinned GregTech 6 tree remains a read-only behavioral reference under LGPL-3.0-or-later, while imported assets and translations retain their separately recorded terms.
+- **Decision:** License all project-original GT6 Modern source code and generated source under `AGPL-3.0-or-later`. Publish the AGPLv3 text as root `LICENSE`, retain the corresponding GPLv3 and LGPLv3 texts as `LICENSE.GPL-3.0` and `LICENSE.LESSER` for upstream provenance, and do not relabel any separately licensed third-party material.
+- **Legacy behavior:** No gameplay or data behavior changes.
+- **Intentional differences:** This supersedes the earlier LGPL project-metadata baseline without changing the license of the pinned upstream reference or imported assets.
+- **Evidence:** Gradle mod metadata, repository documentation and every project-original Java SPDX header identify `AGPL-3.0-or-later`; `legacy-reference/` remains untouched.

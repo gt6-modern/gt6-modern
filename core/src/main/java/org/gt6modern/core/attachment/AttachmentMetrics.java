@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-or-later
+// SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.attachment;
 
 /** Host values made available to deterministic cover evaluation without platform types. */

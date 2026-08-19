@@ -15,10 +15,11 @@ symbol inspected. A mapping entry must state whether the result is adapted
 code, a clean reimplementation of observed behavior, generated data or an
 intentional difference.
 
-When legacy code is adapted, keep the new file under
-`LGPL-3.0-or-later`, retain an SPDX identifier, and record the upstream path
-and symbol in this file. Do not describe code as independently original when
-its expression was derived from the legacy source.
+GT6 Modern clean-room implementations of observed behavior use the project
+license, `AGPL-3.0-or-later`, retain an SPDX identifier, and record the
+inspected upstream path and symbol in this file. Any source expression copied
+or adapted from upstream must retain its applicable upstream license and
+notice instead of being relabeled as project-original.
 
 Assets and translations are tracked separately in
 `docs/ASSET_PROVENANCE.md`; the upstream code license must never be assumed to
