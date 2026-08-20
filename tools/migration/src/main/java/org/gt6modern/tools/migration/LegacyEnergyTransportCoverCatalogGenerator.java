@@ -84,7 +84,7 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
 
     public static void main(String[] args) throws Exception {
         Cli cli = Cli.parse(args);
-        GeneratedFiles generated = generate(cli.repoRoot());
+        GeneratedFiles generated = generate(cli.repoRoot(), cli.legacyRoot());
         if (cli.operation().equals("generate")) {
             generated.writeTo(cli.repoRoot());
             System.out.printf(Locale.ROOT, "Generated T127D catalogs (%s).%n", generated.digest());
@@ -94,8 +94,9 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         }
     }
 
-    static GeneratedFiles generate(Path repoRoot) throws IOException {
+    static GeneratedFiles generate(Path repoRoot, Path legacyRoot) throws IOException {
         Path root = repoRoot.toAbsolutePath().normalize();
+        Path legacy = legacyRoot.toAbsolutePath().normalize();
         JsonObject inventory = object(root.resolve("migration/generated/legacy-inventory.json"));
         JsonObject materialCatalog = object(root.resolve("migration/generated/material-catalog.json"));
         JsonObject contentCatalog = object(root.resolve(
@@ -105,13 +106,13 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         if (!legacyCommit.equals(text(materialCatalog, "legacyCommit"))) {
             throw new IllegalArgumentException("T120 and T127A legacy commits differ");
         }
-        verifyPinnedEnergyVocabulary(root);
+        verifyPinnedEnergyVocabulary(legacy);
 
         Map<String, String> materialIds = materialIds(materialCatalog);
         Map<String, Long> materialMeltingPoints =
             LegacyFluidCatalogGenerator.resolvedMaterialMeltingPoints(materialCatalog);
         List<String> loaderLines = Files.readAllLines(
-            root.resolve("legacy-reference").resolve(LEGACY_LOADER),
+            legacy.resolve(LEGACY_LOADER),
             StandardCharsets.UTF_8
         );
         List<EnergyInfo> energies = energies();
@@ -136,9 +137,9 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         return new GeneratedFiles(files);
     }
 
-    private static void verifyPinnedEnergyVocabulary(Path root) throws IOException {
+    private static void verifyPinnedEnergyVocabulary(Path legacy) throws IOException {
         String td = Files.readString(
-            root.resolve("legacy-reference/src/main/java/gregapi/data/TD.java"),
+            legacy.resolve("src/main/java/gregapi/data/TD.java"),
             StandardCharsets.UTF_8
         );
         List<String> required = List.of(
@@ -842,7 +843,7 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
     }
 
     private static String json(JsonObject value) {
-        return GSON.toJson(value) + System.lineSeparator();
+        return GSON.toJson(value) + "\n";
     }
 
     private record EnergyInfo(
@@ -935,13 +936,16 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         }
     }
 
-    private record Cli(String operation, Path repoRoot) {
+    private record Cli(String operation, Path repoRoot, Path legacyRoot) {
         private static Cli parse(String[] args) {
-            if (args.length != 3 || (!args[0].equals("generate") && !args[0].equals("verify"))
-                    || !args[1].equals("--repo-root")) {
-                throw new IllegalArgumentException("Usage: generate|verify --repo-root PATH");
+            if (args.length != 5 || (!args[0].equals("generate") && !args[0].equals("verify"))
+                    || !args[1].equals("--repo-root") || !args[3].equals("--legacy-root")) {
+                throw new IllegalArgumentException(
+                    "Usage: generate|verify --repo-root PATH --legacy-root PATH"
+                );
             }
-            return new Cli(args[0], Path.of(args[2]).toAbsolutePath().normalize());
+            return new Cli(args[0], Path.of(args[2]).toAbsolutePath().normalize(),
+                Path.of(args[4]).toAbsolutePath().normalize());
         }
     }
 }

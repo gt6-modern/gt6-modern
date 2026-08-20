@@ -9,7 +9,8 @@ manually.
 - GitHub-hosted Ubuntu 24.04 runner.
 - Eclipse Temurin Java 21.
 - Checked-in Gradle wrapper.
-- Read-only recursive initialization of `legacy-reference`.
+- `:migration-tools:materializeLegacyReference` fetches the pinned
+  `GregTech6/gregtech6` commit into the Gradle cache on demand (no submodule).
 - Read-only repository token permissions.
 - Gradle's basic GitHub Actions cache provider and automatic wrapper JAR
   validation.

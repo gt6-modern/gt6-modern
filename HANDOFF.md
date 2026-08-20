@@ -19,7 +19,7 @@
 - 本地项目：`E:\src\gt6-modern`（历史会话工作区 `C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`）
 - 当前分支：`main`
 - 当前 HEAD：`1fa7c98`（`Remove bundled third-party license texts (root LICENSE is AGPL only)`）
-- `legacy-reference` 子模块已本地初始化（只读参考），检出 pin `3703e403` 与文档一致
+- 旧版参考不再以子模块形式存在（D075）：`:migration-tools:materializeLegacyReference` 按需拉取 pin `3703e403` 到 `~/.gradle/caches/gt6-legacy/`（本机已验证）
 - 工作树干净，仅剩未跟踪构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`）
 
 必须首先阅读根目录 `AGENTS.md`。它要求一次只完成一个任务、完整验证、更新文档、提交，然后停止在下一任务之前。
@@ -31,7 +31,7 @@
 此前 Phase 0–11 已建立并验证：
 
 - Java 21/NeoForge 多模块工程以及 `core`/`neoforge` 边界；
-- 固定只读 `legacy-reference`；
+- 固定只读旧版参考（按需物化到 Gradle 缓存，D075）；
 - 基础材料、形态、配方、蒸汽机、动能粉碎机、KU 能源链；
 - 流体、真实物品/流体管路、覆板、多人服务器权威和保存重启；
 - GT6 自有铜/铁/金/锡矿块和首批确定性大矿脉；
@@ -52,7 +52,7 @@
 ### 2026-08-20 会话：许可证整理 + 子模块初始化
 
 - `1fa7c98` — 删除捆绑的第三方许可证文本（`LICENSE.GPL-3.0`、`LICENSE.LESSER`、`LICENSES/CC0-1.0.txt`、`LICENSES/CC-BY-NC-4.0.txt`），根目录只剩 `LICENSE`（AGPL-3.0）；同步更新 README、THIRD_PARTY_NOTICES、D074、T002、PARITY_MATRIX 共 5 处引用。
-- 本地执行 `git submodule update --init --recursive` 初始化 `legacy-reference`（只读参考），确认检出 `3703e40308c8c030763fd6297dea8b210d2a77b1`（Fixed #159），旧版 `src/` 源码树可直接在本机 `rg` 查证。
+- 旧版参考改为按需物化（D075）：运行 `./gradlew :migration-tools:materializeLegacyReference` 后，缓存位于 `~/.gradle/caches/gt6-legacy/3703e40308c8c030763fd6297dea8b210d2a77b1`，HEAD 即 pin `3703e40308c8c030763fd6297dea8b210d2a77b1`（Fixed #159），旧版 `src/` 源码树可直接在本机 `rg` 查证。
 
 T127D 当前成果：
 
@@ -108,7 +108,7 @@ T127D 当前成果：
 ### 许可证整理（2026-08-20）
 
 1. 项目自有代码确认全部 `AGPL-3.0-or-later`：根 `LICENSE` 为 AGPLv3 全文，`gradle.properties` 的 `mod_license` 注入 `neoforge.mods.toml`，409/409 Java 文件 SPDX 头一致。
-2. 第三方许可证文本全部指向只读子模块自带文件（`legacy-reference/LICENSE`、`LICENSE.assets`、`COPYING.assets`、`LICENSE.logos`、`COPYING.logos`），根目录不再捆绑任何副本。
+2. 第三方许可证文本全部指向上游仓库/按需物化缓存（`LICENSE`、`LICENSE.assets`、`COPYING.assets`、`LICENSE.logos`、`COPYING.logos`），根目录不再捆绑任何副本。
 3. 删除文本的同时逐处同步文档引用（README、THIRD_PARTY_NOTICES、DECISIONS D074、PORTING_PLAN T002、PARITY_MATRIX），grep 确认零残留。
 
 ### 远端编译环境
@@ -166,7 +166,7 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 
 建议执行顺序：
 
-1. 再次确认 `git status --short` 和 HEAD `1fa7c98`；阅读 `AGENTS.md`、T127E 计划、D073 及当前映射/相等性文档。`legacy-reference` 已本地初始化，可直接 `rg` 查证旧版符号。
+1. 再次确认 `git status --short` 和 HEAD；阅读 `AGENTS.md`、T127E 计划、D073 及当前映射/相等性文档。旧版参考已物化到 `~/.gradle/caches/gt6-legacy/`，可直接 `rg` 查证旧版符号。
 2. 从 T120 清单和固定旧版源码建立完整机器/多方块审计，至少覆盖当前 `machines` 类别 255 条、`multitile_registrations` 的相关未关闭项，以及 T127D 留给 T127E 的 54 条能源/运输部分迁移项。
 3. 按真实行为族分组机器：库存、流体槽、能源输入输出、加工状态、发电/转换、存储、单方块和多方块。每一来源项必须有明确现代目标或有证据的终态决策。
 4. 先设计确定性机器目录和审核分辨批次，再注册运行时。机器身份、能力和参数放入目录；不要生成一套复制粘贴类层次。

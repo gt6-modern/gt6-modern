@@ -11,7 +11,6 @@
 *.yaml text eol=lf
 *.sh text eol=lf
 *.pl text eol=lf
-.gitmodules text eol=lf
 gradlew text eol=lf
 *.bat text eol=crlf
 *.jar binary

@@ -1,4 +1,0 @@
-[submodule "legacy-reference"]
-	path = legacy-reference
-	url = https://github.com/GregTech6/gregtech6.git
-	shallow = true

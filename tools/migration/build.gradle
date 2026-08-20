@@ -1,5 +1,77 @@
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.OutputDirectory
+
 plugins {
     id 'application'
+}
+
+abstract class MaterializeLegacyReferenceTask extends DefaultTask {
+    @Input
+    abstract Property<String> getRepositoryUrl()
+
+    @Input
+    abstract Property<String> getCommit()
+
+    @OutputDirectory
+    abstract DirectoryProperty getDestinationDirectory()
+
+    @TaskAction
+    void materialize() {
+        String commit = commit.get()
+        File destination = destinationDirectory.get().asFile
+        File marker = new File(destination, '.materialized-' + commit)
+        if (marker.isFile()) {
+            logger.lifecycle('Legacy reference already materialized at {}', destination)
+            return
+        }
+        if (destination.exists()) {
+            deleteRecursively(destination)
+        }
+        destination.mkdirs()
+        runGit(destination, 'init', '-q')
+        runGit(destination, 'config', 'core.autocrlf', 'false')
+        runGit(destination, 'remote', 'add', 'origin', repositoryUrl.get())
+        int shallow = runGitAllowFailure(destination, 'fetch', '--depth', '1', 'origin', commit)
+        if (shallow != 0) {
+            logger.lifecycle('Shallow fetch of pinned commit failed; falling back to full fetch')
+            runGit(destination, 'fetch', 'origin')
+        }
+        runGit(destination, 'checkout', '-q', '-f', 'FETCH_HEAD')
+        marker.write('')
+        logger.lifecycle('Materialized legacy reference {} at {}', commit, destination)
+    }
+
+    private void runGit(File dir, String... args) {
+        int exit = runGitAllowFailure(dir, args)
+        if (exit != 0) {
+            throw new GradleException("git ${args.join(' ')} failed in ${dir}")
+        }
+    }
+
+    private int runGitAllowFailure(File dir, String... args) {
+        List<String> command = ['git'] + (args as List<String>)
+        Process process = new ProcessBuilder(command)
+            .directory(dir)
+            .redirectErrorStream(true)
+            .start()
+        String output = process.inputStream.text
+        int exit = process.waitFor()
+        if (exit != 0) {
+            logger.lifecycle("git ${args.join(' ')} exited ${exit}: ${output.trim()}")
+        }
+        return exit
+    }
+
+    private void deleteRecursively(File file) {
+        if (file.isDirectory()) {
+            File[] children = file.listFiles()
+            if (children != null) {
+                children.each { deleteRecursively(it) }
+            }
+        }
+        file.delete()
+    }
 }
 
 java {
@@ -18,17 +90,34 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-def legacyRoot = rootProject.layout.projectDirectory.dir('legacy-reference')
+def legacyCommit = providers.gradleProperty('legacy_reference_commit')
+def legacyRepositoryUrl = providers.gradleProperty('legacy_reference_url')
+    .orElse('https://github.com/GregTech6/gregtech6.git')
+def legacyCacheRoot = gradle.gradleUserHomeDir.toPath()
+    .resolve('caches').resolve('gt6-legacy')
+def legacyCacheDir = legacyCacheRoot.resolve(legacyCommit.get()).toFile()
+
+def materializeLegacyReference = tasks.register(
+    'materializeLegacyReference',
+    MaterializeLegacyReferenceTask
+) {
+    group = 'migration'
+    description = 'Materializes the pinned legacy GT6 snapshot into the Gradle cache.'
+    repositoryUrl.set(legacyRepositoryUrl)
+    commit.set(legacyCommit)
+    destinationDirectory.set(legacyCacheDir)
+}
+
 def inventoryOutput = rootProject.layout.projectDirectory.dir('migration/generated')
 
 tasks.register('generateLegacyInventory', JavaExec) {
     group = 'migration'
     description = 'Generates the deterministic T120 legacy candidate inventory.'
-    dependsOn classes
+    dependsOn classes, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'generate',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath,
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -36,11 +125,11 @@ tasks.register('generateLegacyInventory', JavaExec) {
 def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
     group = 'verification'
     description = 'Verifies tracked T120 inventory files are deterministic and current.'
-    dependsOn classes
+    dependsOn classes, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'verify',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath,
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -51,74 +140,82 @@ def semanticResolutions = rootProject.layout.projectDirectory.dir('migration/res
 tasks.register('generateMaterialCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127A material identity/property/alias catalog.'
-    dependsOn classes, generateLegacyInventory
+    dependsOn classes, generateLegacyInventory, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyMaterialCatalogGenerator'
-    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 def verifyMaterialCatalog = tasks.register('verifyMaterialCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127A material catalog and resolution batch.'
-    dependsOn classes, verifyLegacyInventory
+    dependsOn classes, verifyLegacyInventory, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyMaterialCatalogGenerator'
-    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 tasks.register('generateFormContentCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127B form, item and block catalog.'
-    dependsOn classes, generateMaterialCatalog
+    dependsOn classes, generateMaterialCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
-    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 tasks.register('generateFluidCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127C fluid, alias and fixed-container catalog.'
-    dependsOn classes, generateFormContentCatalog
+    dependsOn classes, generateFormContentCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
-    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 tasks.register('generateEnergyTransportCoverCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127D energy, transport and cover catalog.'
-    dependsOn classes, generateFluidCatalog
+    dependsOn classes, generateFluidCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyEnergyTransportCoverCatalogGenerator'
-    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127B form, item and block catalog.'
-    dependsOn classes, verifyMaterialCatalog
+    dependsOn classes, verifyMaterialCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
-    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 
 def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127C fluid, alias and fixed-container catalog.'
-    dependsOn classes, verifyFormContentCatalog
+    dependsOn classes, verifyFormContentCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
-    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 def verifyEnergyTransportCoverCatalog = tasks.register('verifyEnergyTransportCoverCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127D energy, transport and cover catalog.'
-    dependsOn classes, verifyFluidCatalog
+    dependsOn classes, verifyFluidCatalog, materializeLegacyReference
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyEnergyTransportCoverCatalogGenerator'
-    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', legacyCacheDir.absolutePath
 }
 
 tasks.register('generateReviewedContent', JavaExec) {
@@ -179,6 +276,8 @@ tasks.register('verifyPhase12Coverage', JavaExec) {
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
+    systemProperty 'gt6modern.legacyRoot', legacyCacheDir.absolutePath
+    dependsOn materializeLegacyReference
 }
 
 tasks.named('check') {

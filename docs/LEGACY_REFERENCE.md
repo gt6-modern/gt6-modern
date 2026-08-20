@@ -9,61 +9,54 @@ modern source tree.
 | Field | Value |
 |---|---|
 | Repository | `https://github.com/GregTech6/gregtech6.git` |
-| Path | `legacy-reference/` |
 | Commit | `3703e40308c8c030763fd6297dea8b210d2a77b1` |
 | Upstream branch at pin time | `master` |
 | Commit subject | `Fixed #159` |
+| Gradle properties | `legacy_reference_commit` / `legacy_reference_url` |
 
 The commit hash, rather than the branch name, is authoritative. Upstream
 branch movement must not silently change the project reference.
 
-## Initialize after cloning
+## On-demand materialization (D075)
 
-If the modern repository was cloned without submodules, run from its root:
+The pinned snapshot is **not vendored** in this repository and is **not a Git
+submodule**. The `:migration-tools:materializeLegacyReference` Gradle task
+fetches the pinned commit on first use into the Gradle cache and reuses it
+afterwards:
+
+- Cache location: `<gradle-user-home>/caches/gt6-legacy/<commit>/`
+  (for example `~/.gradle/caches/gt6-legacy/3703e40…`).
+- The checkout is configured with `core.autocrlf=false` so file bytes are
+  identical on every platform, keeping generated evidence hashes stable.
+- The task is a dependency of every `generate*` / `verify*` migration task
+  and of `:migration-tools:test`, so normal local and CI builds obtain the
+  reference automatically; no manual clone step is required.
+
+Manual materialization (optional):
 
 ```bash
-git submodule update --init --recursive
+./gradlew :migration-tools:materializeLegacyReference
 ```
 
-Alternatively, initialize it as part of a new clone:
+To inspect the materialized tree:
 
 ```bash
-git clone --recurse-submodules <gt6-modern-repository-url>
+CACHE="$HOME/.gradle/caches/gt6-legacy/3703e40308c8c030763fd6297dea8b210d2a77b1"
+git -C "$CACHE" rev-parse HEAD   # must print the pinned commit
 ```
-
-The submodule is configured as shallow because the pinned commit is the only
-revision required for normal behavioral comparison. Fetch additional legacy
-history only when a later task explicitly requires it.
 
 ## Verify the exact reference
 
-Linux/macOS shell:
-
-```bash
-expected=3703e40308c8c030763fd6297dea8b210d2a77b1
-actual=$(git -C legacy-reference rev-parse HEAD)
-test "$actual" = "$expected"
-git submodule status legacy-reference
-```
-
-PowerShell:
-
-```powershell
-$expected = "3703e40308c8c030763fd6297dea8b210d2a77b1"
-$actual = git -C legacy-reference rev-parse HEAD
-if ($actual -ne $expected) { throw "Legacy reference mismatch: $actual" }
-git submodule status legacy-reference
-```
-
-A matching initialized submodule is shown with a leading space before the
-commit. A leading `-` means it is not initialized; a leading `+` means its
-working tree is at a different commit.
+The generators verify the pinned commit themselves: `generateLegacyInventory`
+and `verifyLegacyInventory` fail unless the scanned tree reports the exact
+`legacy_reference_commit` (recorded in the generated inventory and in every
+downstream catalog), so drift is detected by the normal build.
 
 ## Read-only rules
 
-- Do not edit or commit inside `legacy-reference/`.
-- Do not run the legacy Gradle wrapper as part of the modern build.
-- Do not add `legacy-reference/` to a Gradle source set or project include.
+- Never edit or commit inside the materialized cache; treat it as disposable.
+- Never run the legacy Gradle wrapper as part of the modern build.
+- Never add the cache directory to a Gradle source set or project include.
 - Inspect only the exact files and symbols required by the active porting task.
 - Record inspected symbols and migration classifications in
   `docs/LEGACY_MAPPING.md` when a task ports behavior.
@@ -72,11 +65,19 @@ working tree is at a different commit.
 
 ## Build isolation
 
-The root `settings.gradle` includes only `core` and `neoforge`.
-`legacy-reference/` is therefore outside every modern source set. Run modern
-validation only from the GT6 Modern repository root:
+`settings.gradle` includes only `core`, `neoforge`, `localization-tools`
+and `migration-tools`. The materialized legacy tree lives outside the
+repository and outside every modern source set. Run modern validation only
+from the GT6 Modern repository root:
 
 ```bash
 ./gradlew test
 ./gradlew build
 ```
+
+## License texts
+
+The upstream repository carries its own license texts (`LICENSE`,
+`LICENSE.assets` / `COPYING.assets`, `LICENSE.logos` / `COPYING.logos`).
+GT6 Modern does not bundle copies of those texts; they are available in the
+upstream repository and in the on-demand materialized cache.

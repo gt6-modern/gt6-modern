@@ -90,7 +90,8 @@ producer/consumer family receives its world transfer tests.
 
 ## Legacy reference
 
-The inspected reference is pinned under `legacy-reference`:
+The inspected reference is the pinned GregTech6 snapshot (materialized on
+demand into the Gradle cache, D075):
 
 - `ITileEntityConnector` and `TileEntityBase09Connector` for explicit,
   reciprocal connection state;

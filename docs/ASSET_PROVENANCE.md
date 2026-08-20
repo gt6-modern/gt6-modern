@@ -84,7 +84,8 @@ gameplay state.
 |---|---|---|---|---|
 | User-generated external resource pack `assets/gt6modern/lang/zh_cn.json` | TeamNED `gregtech6-chinese-translation`, `lang/oredict/zh_cn.lang` | tag `v6.14.21`, commit `f2cd5fbe52edb14f8e0bc9abc0d8cf21c95a80f8`, SHA-256 `5c95621d5358fa8e0876ed3ef5138aea3676705da78ab1879fcba47e7833eee8` | CC BY-NC-SA 4.0; TeamNED credits Team Amamiya for the original file | T025/D011: source is accepted only as user-supplied migration input; neither it nor migrated values are bundled in the base mod |
 
-The pinned GT6 license files are available under `legacy-reference/`:
+The pinned GT6 license files are available in the upstream repository and in
+the on-demand materialized legacy cache (D075):
 
 - `LICENSE.assets` and `COPYING.assets`: CC0 1.0 default asset terms.
 - `LICENSE.logos` and `COPYING.logos`: CC BY-NC 4.0 logo terms.

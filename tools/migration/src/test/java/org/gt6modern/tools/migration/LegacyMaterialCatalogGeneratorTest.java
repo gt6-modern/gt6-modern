@@ -15,8 +15,9 @@ class LegacyMaterialCatalogGeneratorTest {
     @Test
     void completeCatalogIsDeterministicAndCoversEveryMaterialCandidate() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        var first = LegacyMaterialCatalogGenerator.generate(root);
-        var second = LegacyMaterialCatalogGenerator.generate(root);
+        Path legacyRoot = Path.of(System.getProperty("gt6modern.legacyRoot"));
+        var first = LegacyMaterialCatalogGenerator.generate(root, legacyRoot);
+        var second = LegacyMaterialCatalogGenerator.generate(root, legacyRoot);
 
         assertEquals(first.files(), second.files());
         JsonObject inventory = JsonParser.parseString(first.files().get(

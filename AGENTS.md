@@ -14,7 +14,7 @@ The legacy GT6 source tree is a read-only behavioral specification. Do **not** c
 - Mod loader/API: **NeoForge, 1.21.1 line**
 - Java: **21**
 - Legacy reference repository: `GregTech6/gregtech6`
-- Legacy reference commit: `3703e40308c8c030763fd6297dea8b210d2a77b1`
+- Legacy reference commit: `3703e40308c8c030763fd6297dea8b210d2a77b1` (fetched on demand into the Gradle cache by `:migration-tools:materializeLegacyReference`; not a submodule)
 - Legacy source license: LGPL-3.0-or-later
 - GT6 Modern project license: AGPL-3.0-or-later
 - Most legacy assets: CC0 1.0
@@ -40,7 +40,7 @@ The repository is divided conceptually into:
 
 - `core`: pure Java 21 domain/gameplay logic.
 - `neoforge`: Minecraft/NeoForge platform integration.
-- `legacy-reference`: read-only pinned GT6 source, excluded from compilation.
+- pinned legacy GT6 source: read-only behavioral reference, materialized on demand into the Gradle cache (`~/.gradle/caches/gt6-legacy/<commit>`), excluded from compilation; see `docs/LEGACY_REFERENCE.md`.
 - optional compatibility packages/modules later.
 
 ### `core` MUST NOT import

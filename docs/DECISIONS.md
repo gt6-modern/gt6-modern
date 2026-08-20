@@ -822,3 +822,38 @@ Do not record routine implementation details.
 - **Legacy behavior:** No gameplay or data behavior changes.
 - **Intentional differences:** This supersedes the earlier LGPL project-metadata baseline without changing the license of the pinned upstream reference or imported assets.
 - **Evidence:** Gradle mod metadata, repository documentation and every project-original Java SPDX header identify `AGPL-3.0-or-later`; `legacy-reference/` remains untouched.
+
+### D075 — Legacy reference is materialized on demand, not vendored
+
+- **Status:** Accepted
+- **Date:** 2026-08-20
+- **Task:** Build/CI infrastructure (follow-up to T001/T002)
+- **Context:** The pinned GT6 source was previously vendored as the
+  `legacy-reference` Git submodule. That caused CI to fail in
+  `gradle/actions/setup-gradle` wrapper-JAR validation (the legacy tree
+  carries its own `gradle-wrapper.jar` with an unknown hash), forced every
+  clone to carry the full third-party source tree, and blurred the boundary
+  between the AGPL modern repository and the LGPL upstream.
+- **Decision:** Remove the `legacy-reference` submodule and the
+  `.gitmodules` file. Keep the pin as data (`legacy_reference_commit`,
+  `legacy_reference_url` in `gradle.properties`) and add
+  `:migration-tools:materializeLegacyReference`, which fetches the exact
+  commit once into `<gradle-user-home>/caches/gt6-legacy/<commit>`
+  (`core.autocrlf=false` so evidence hashes are platform-stable) and is a
+  dependency of every migration generate/verify task and of
+  `:migration-tools:test`. The CI workflow no longer checks out submodules,
+  which also fixes the wrapper-JAR validation failure.
+- **Legacy behavior:** No gameplay or data behavior changes; generated
+  catalogs keep the same legacy commit and evidence hashes.
+- **Intentional differences:** This supersedes the T001 submodule mechanism
+  and the D074 wording that placed upstream license texts "only in the
+  `legacy-reference/` submodule"; upstream texts now live in the upstream
+  repository and the on-demand cache. D074's licensing conclusion is
+  unchanged. `LegacyEnergyTransportCoverCatalogGenerator.json` now uses
+  `"\n"` instead of `System.lineSeparator()` so generated files are
+  byte-identical on Windows and Linux.
+- **Evidence:** `:migration-tools:check` passes locally (all seven verify
+  gates plus tests) with the materialized cache and without any submodule;
+  generated file diffs are empty except the deterministic
+  `reviewed-content-manifest.json` payload digest refresh (pre-existing
+  staleness from the AGPL header sweep, not caused by this change).

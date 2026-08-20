@@ -132,17 +132,13 @@ Make the exact GT6 source used for behavioral comparison reproducible.
 
 ### Implement
 
-Preferred option:
-
-```text
-legacy-reference/
-```
-
-as a git submodule pinned to:
-
-`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
-
-Alternative: a documented read-only sibling/reference checkout if project constraints make a submodule undesirable.
+Adopted option (D075): the pinned snapshot is **not** vendored. The commit
+`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` is recorded in
+`gradle.properties` (`legacy_reference_commit`) and materialized on demand
+into the Gradle cache by `:migration-tools:materializeLegacyReference`
+(`~/.gradle/caches/gt6-legacy/<commit>`). This supersedes the original
+submodule plan because the vendored submodule tripped CI wrapper-JAR
+validation and made every clone carry the full third-party source tree.
 
 ### Requirements
 
@@ -171,9 +167,9 @@ Make future migration legally traceable.
 
 - License project-original GT6 Modern code under AGPL-3.0-or-later.
 - Preserve the applicable GPL/LGPL texts and notices for the pinned GT6
-  reference; upstream license texts remain in the read-only
-  `legacy-reference/` submodule (D074: this repository bundles only the
-  AGPL text as root `LICENSE`).
+  reference; upstream license texts remain in the upstream repository and the
+  on-demand materialized cache, not in this repository (D074/D075: this
+  repository bundles only the AGPL text as root `LICENSE`).
 - Add `THIRD_PARTY_NOTICES.md`.
 - Add an asset provenance table.
 - Record:

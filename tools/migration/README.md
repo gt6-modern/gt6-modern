@@ -3,6 +3,11 @@
 This Java 21 module turns the pinned legacy source into review queues. It does
 not compile legacy code and does not approve or register any generated entry.
 
+The pinned source is fetched on demand into the Gradle cache by the
+`materializeLegacyReference` task (see `docs/LEGACY_REFERENCE.md`, D075).
+Every `generate*`/ `verify*` task and the module tests depend on it, so no
+manual clone step is required.
+
 ## T120 inventory
 
 From the repository root:
@@ -12,8 +17,9 @@ From the repository root:
 ./gradlew :migration-tools:verifyLegacyInventory
 ```
 
-The generator scans the exact commit declared by `legacy_reference_commit` and
-writes three deterministic files under `migration/generated/`:
+The generator scans the exact commit declared by `legacy_reference_commit`
+(from the materialized cache) and writes three deterministic files under
+`migration/generated/`:
 
 - `legacy-inventory.json`: candidates grouped into materials, prefixes/forms,
   recipes, machines, fluids, covers, worldgen, standalone items, blocks,

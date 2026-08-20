@@ -45,7 +45,7 @@ public final class LegacyMaterialCatalogGenerator {
 
     public static void main(String[] args) throws Exception {
         Cli cli = Cli.parse(args);
-        GeneratedFiles generated = generate(cli.repoRoot());
+        GeneratedFiles generated = generate(cli.repoRoot(), cli.legacyRoot());
         if (cli.operation().equals("generate")) {
             generated.writeTo(cli.repoRoot());
             System.out.printf(Locale.ROOT, "Generated T127A material catalog (%s).%n", generated.digest());
@@ -55,13 +55,14 @@ public final class LegacyMaterialCatalogGenerator {
         }
     }
 
-    static GeneratedFiles generate(Path repoRoot) throws IOException {
+    static GeneratedFiles generate(Path repoRoot, Path legacyRoot) throws IOException {
         Path root = repoRoot.toAbsolutePath().normalize();
+        Path legacy = legacyRoot.toAbsolutePath().normalize();
         JsonObject inventory = loadObject(root.resolve("migration/generated/legacy-inventory.json"));
         String legacyCommit = requiredString(inventory, "legacyCommit");
         List<InventoryMaterial> inventoryMaterials = inventoryMaterials(inventory);
         LegacyMaterialParser.ParsedCatalog parsed = LegacyMaterialParser.parse(
-            root.resolve("legacy-reference/src/main/java/gregapi/data/MT.java")
+            legacy.resolve("src/main/java/gregapi/data/MT.java")
         );
         Map<String, InventoryMaterial> inventoryByMatch = new LinkedHashMap<>();
         for (InventoryMaterial material : inventoryMaterials) {
@@ -577,13 +578,15 @@ public final class LegacyMaterialCatalogGenerator {
     ) {
     }
 
-    private record Cli(String operation, Path repoRoot) {
+    private record Cli(String operation, Path repoRoot, Path legacyRoot) {
         private static Cli parse(String[] args) {
-            if (args.length != 3 || (!args[0].equals("generate") && !args[0].equals("verify"))
-                    || !args[1].equals("--repo-root")) {
-                throw new IllegalArgumentException("Usage: generate|verify --repo-root PATH");
+            if (args.length != 5 || (!args[0].equals("generate") && !args[0].equals("verify"))
+                    || !args[1].equals("--repo-root") || !args[3].equals("--legacy-root")) {
+                throw new IllegalArgumentException(
+                    "Usage: generate|verify --repo-root PATH --legacy-root PATH"
+                );
             }
-            return new Cli(args[0], Path.of(args[2]));
+            return new Cli(args[0], Path.of(args[2]), Path.of(args[4]));
         }
     }
 }

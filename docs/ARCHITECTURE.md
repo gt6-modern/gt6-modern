@@ -12,9 +12,10 @@ The guiding rule:
 
 ```text
 ┌──────────────────────────────────────────────┐
-│ legacy-reference                             │
 │ GregTech6/gregtech6 @ pinned commit          │
 │ READ ONLY — behavioral specification         │
+│ materialized on demand into the Gradle cache │
+│ (not vendored; not a submodule, D075)        │
 └──────────────────────┬───────────────────────┘
                        │ inspect / compare
                        ▼
@@ -46,10 +47,12 @@ The guiding rule:
 ```
 
 Phase 12 adds `migration-tools` beside the runtime modules. It may read the
-pinned `legacy-reference` and emit review reports, but neither `core` nor
-`neoforge` depends on it. T120 output is syntax inventory with provenance and
-an explicit `UNREVIEWED` state. Later generators may consume only separate
-reviewed mappings, never the raw inventory as executable content.
+pinned legacy snapshot (materialized on demand into the Gradle cache by
+`:migration-tools:materializeLegacyReference`, D075) and emit review
+reports, but neither `core` nor `neoforge` depends on it. T120 output is
+syntax inventory with provenance and an explicit `UNREVIEWED` state. Later
+generators may consume only separate reviewed mappings, never the raw
+inventory as executable content.
 
 T121–T126 implement that second gate. A reviewed batch cites stable T120 source
 keys and generates checked-in pure-core definitions plus platform presentation

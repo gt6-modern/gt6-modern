@@ -15,8 +15,9 @@ class LegacyFluidCatalogGeneratorTest {
     @Test
     void completeCatalogExpandsOwnedCreationAndResolvesEveryAlias() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        var first = LegacyFluidCatalogGenerator.generate(root);
-        var second = LegacyFluidCatalogGenerator.generate(root);
+        Path legacyRoot = Path.of(System.getProperty("gt6modern.legacyRoot"));
+        var first = LegacyFluidCatalogGenerator.generate(root, legacyRoot);
+        var second = LegacyFluidCatalogGenerator.generate(root, legacyRoot);
 
         assertEquals(first.files(), second.files());
         JsonObject summary = JsonParser.parseString(first.files().get(

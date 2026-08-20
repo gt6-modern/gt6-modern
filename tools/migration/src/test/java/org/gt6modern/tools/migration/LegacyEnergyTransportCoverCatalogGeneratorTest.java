@@ -17,8 +17,9 @@ class LegacyEnergyTransportCoverCatalogGeneratorTest {
     @Test
     void completeCatalogIsDeterministicAndHasExactExpandedCounts() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        var first = LegacyEnergyTransportCoverCatalogGenerator.generate(root);
-        var second = LegacyEnergyTransportCoverCatalogGenerator.generate(root);
+        Path legacyRoot = Path.of(System.getProperty("gt6modern.legacyRoot"));
+        var first = LegacyEnergyTransportCoverCatalogGenerator.generate(root, legacyRoot);
+        var second = LegacyEnergyTransportCoverCatalogGenerator.generate(root, legacyRoot);
         assertEquals(first.files(), second.files());
 
         JsonObject summary = JsonParser.parseString(first.files().get(

@@ -15,8 +15,9 @@ class LegacyFormContentCatalogGeneratorTest {
     @Test
     void completeCatalogIsDeterministicAndCapabilityDerived() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        var first = LegacyFormContentCatalogGenerator.generate(root);
-        var second = LegacyFormContentCatalogGenerator.generate(root);
+        Path legacyRoot = Path.of(System.getProperty("gt6modern.legacyRoot"));
+        var first = LegacyFormContentCatalogGenerator.generate(root, legacyRoot);
+        var second = LegacyFormContentCatalogGenerator.generate(root, legacyRoot);
 
         assertEquals(first.files(), second.files());
         JsonObject summary = JsonParser.parseString(first.files().get(

@@ -38,16 +38,16 @@ in `docs/CI.md`.
 
 ## Legacy behavioral reference
 
-The read-only GT6 source used for behavioral comparison is pinned as the
-`legacy-reference` Git submodule. Initialize it after cloning with:
+The read-only GT6 source used for behavioral comparison is pinned by commit
+(`legacy_reference_commit` in `gradle.properties`) and is fetched on demand
+into the Gradle cache by `:migration-tools:materializeLegacyReference`; it is
+not vendored and is not a Git submodule. No manual clone step is needed for
+normal builds — the migration generate/verify tasks and tests depend on the
+materialization task automatically.
 
-```bash
-git submodule update --init --recursive
-```
-
-The exact repository, commit, verification commands and read-only rules are
-recorded in `docs/LEGACY_REFERENCE.md`. The legacy tree is not part of the
-modern Gradle build.
+The exact repository, commit, cache location and read-only rules are recorded
+in `docs/LEGACY_REFERENCE.md`. The legacy tree never enters the modern Gradle
+build.
 
 ## Execution plan
 
@@ -73,8 +73,8 @@ registration belong to Phase 2.
 
 GT6 Modern's project-original code is licensed under `AGPL-3.0-or-later`; see
 `LICENSE`. The pinned GregTech 6 reference remains under
-`LGPL-3.0-or-later` and carries its own license texts in the read-only
-`legacy-reference/` submodule; GT6 Modern does not bundle copies of upstream
-license texts. Third-party licensing details are in
+`LGPL-3.0-or-later` and keeps its own license texts in the upstream
+repository / on-demand materialized cache; GT6 Modern does not bundle copies
+of upstream license texts. Third-party licensing details are in
 `THIRD_PARTY_NOTICES.md`. Assets use separate terms and must be recorded in
 `docs/ASSET_PROVENANCE.md` before import.

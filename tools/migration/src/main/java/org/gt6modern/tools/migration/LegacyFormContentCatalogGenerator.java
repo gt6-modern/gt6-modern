@@ -52,7 +52,7 @@ public final class LegacyFormContentCatalogGenerator {
 
     public static void main(String[] args) throws Exception {
         Cli cli = Cli.parse(args);
-        GeneratedFiles generated = generate(cli.repoRoot());
+        GeneratedFiles generated = generate(cli.repoRoot(), cli.legacyRoot());
         if (cli.operation().equals("generate")) {
             generated.writeTo(cli.repoRoot());
             System.out.printf(
@@ -70,8 +70,9 @@ public final class LegacyFormContentCatalogGenerator {
         }
     }
 
-    static GeneratedFiles generate(Path repoRoot) throws IOException {
+    static GeneratedFiles generate(Path repoRoot, Path legacyRoot) throws IOException {
         Path root = repoRoot.toAbsolutePath().normalize();
+        Path legacy = legacyRoot.toAbsolutePath().normalize();
         JsonObject inventory = loadObject(root.resolve(
             "migration/generated/legacy-inventory.json"
         ));
@@ -92,7 +93,7 @@ public final class LegacyFormContentCatalogGenerator {
 
         JsonArray prefixCandidates = inventory.getAsJsonObject("categories")
             .getAsJsonArray("prefixes_forms");
-        Path opPath = root.resolve("legacy-reference/src/main/java/gregapi/data/OP.java");
+        Path opPath = legacy.resolve("src/main/java/gregapi/data/OP.java");
         List<FormInfo> forms = forms(prefixCandidates, opPath);
         Map<String, Set<String>> forced = materialExceptions(
             opPath,
@@ -1404,13 +1405,15 @@ public final class LegacyFormContentCatalogGenerator {
     ) {
     }
 
-    private record Cli(String operation, Path repoRoot) {
+    private record Cli(String operation, Path repoRoot, Path legacyRoot) {
         private static Cli parse(String[] args) {
-            if (args.length != 3 || (!args[0].equals("generate") && !args[0].equals("verify"))
-                    || !args[1].equals("--repo-root")) {
-                throw new IllegalArgumentException("Usage: generate|verify --repo-root PATH");
+            if (args.length != 5 || (!args[0].equals("generate") && !args[0].equals("verify"))
+                    || !args[1].equals("--repo-root") || !args[3].equals("--legacy-root")) {
+                throw new IllegalArgumentException(
+                    "Usage: generate|verify --repo-root PATH --legacy-root PATH"
+                );
             }
-            return new Cli(args[0], Path.of(args[2]));
+            return new Cli(args[0], Path.of(args[2]), Path.of(args[4]));
         }
     }
 }
