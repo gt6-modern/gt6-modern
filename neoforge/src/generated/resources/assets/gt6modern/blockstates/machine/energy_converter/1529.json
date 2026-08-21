@@ -1,7 +1,7 @@
 {
-  "variants": [
-    {
+  "variants": {
+    "": {
       "model": "gt6modern:block/machine/energy_converter/1529"
     }
-  ]
+  }
 }

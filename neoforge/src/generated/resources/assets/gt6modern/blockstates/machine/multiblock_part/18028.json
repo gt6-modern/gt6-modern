@@ -1,7 +1,7 @@
 {
-  "variants": [
-    {
+  "variants": {
+    "": {
       "model": "gt6modern:block/machine/multiblock_part/18028"
     }
-  ]
+  }
 }

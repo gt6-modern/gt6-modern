@@ -68,10 +68,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static JsonObject blockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
-        JsonArray variants = new JsonArray();
-        JsonObject north = new JsonObject();
-        north.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
-        variants.add(north);
+        JsonObject variants = new JsonObject();
+        JsonObject variant = new JsonObject();
+        variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+        variants.add("", variant); // default variant applies to every FACING state
         root.add("variants", variants);
         return root;
     }

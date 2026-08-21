@@ -1,7 +1,7 @@
 {
-  "variants": [
-    {
+  "variants": {
+    "": {
       "model": "gt6modern:block/machine/gear_box/24863"
     }
-  ]
+  }
 }

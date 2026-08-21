@@ -1,7 +1,7 @@
 {
-  "variants": [
-    {
+  "variants": {
+    "": {
       "model": "gt6modern:block/machine/multiblock_processor/17105"
     }
-  ]
+  }
 }
