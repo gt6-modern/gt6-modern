@@ -47,6 +47,76 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::nativeEnergyHandler
         );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BOILER_TANK
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.STEAM_ENGINE
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.ENERGY_CONVERTER
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BATTERY_BOX
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.CRYSTAL_CHARGER
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.LASER_CHAIN
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.GEAR_BOX
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.NUCLEAR_REACTOR
+            ),
+            MachineBlockEntity::nativeEnergyHandler
+        );
         event.setNonProxyable(Gt6EnergyCapabilities.KINETIC);
         event.setNonProxyable(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY);
     }

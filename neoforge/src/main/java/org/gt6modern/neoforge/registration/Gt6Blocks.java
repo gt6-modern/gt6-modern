@@ -15,6 +15,10 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
+import org.gt6modern.neoforge.machine.MachineBlock;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlock;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
@@ -37,6 +41,8 @@ public final class Gt6Blocks {
         registerCatalogStandaloneBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> ORE_BLOCKS =
         registerOreBlocks();
+    private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
+        registerMachineBlocks();
     public static final ResourceLocation KINETIC_CRUSHER_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "kinetic_crusher");
     public static final Supplier<CrusherBlock> KINETIC_CRUSHER =
@@ -115,8 +121,63 @@ public final class Gt6Blocks {
         ids.add(BRASS_ITEM_PIPE_ID);
         ids.addAll(CATALOG_STANDALONE_BLOCKS.keySet());
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
+        ids.addAll(MACHINE_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
+    }
+
+    public static Map<ResourceLocation, Supplier<Block>> machineBlocks() {
+        return MACHINE_BLOCKS;
+    }
+
+    public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
+        Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.computeIfAbsent(
+                entry.family(), ignored -> new java.util.ArrayList<>()
+            ).add(id);
+        }
+        Map<MachineFamily, java.util.List<ResourceLocation>> immutable = new LinkedHashMap<>();
+        result.forEach((family, ids) -> immutable.put(family, java.util.List.copyOf(ids)));
+        return Collections.unmodifiableMap(immutable);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerMachineBlocks() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.register(
+                id.getPath(),
+                () -> new MachineBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL),
+                    entry
+                )
+            );
+            if (blocks.putIfAbsent(id, block) != null) {
+                throw new IllegalStateException("Duplicate machine Block: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static float parseFloat(String value, float fallback) {
+        if (value == null || value.isBlank()) return fallback;
+        try {
+            return Float.parseFloat(value);
+        } catch (NumberFormatException ignored) {
+            return fallback;
+        }
     }
 
     private static Map<ResourceLocation, Supplier<Block>> registerCatalogFormBlocks() {

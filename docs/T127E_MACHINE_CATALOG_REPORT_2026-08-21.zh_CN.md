@@ -1,0 +1,69 @@
+# T127E 完整机器与多方块目录报告
+
+日期：2026-08-21
+
+旧版基线：`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+
+结论：**T127E 已完成第一阶段（目录 + 语义账本 + 运行时骨架）；Phase 12 尚未完成。** 本任务完成了全部机器的身份、参数、族分组与注册/持久化骨架，配方数据和完整 GUI/美术仍属 T127F/T127H。
+
+## 1. 本任务交付
+
+### 1.1 确定性机器目录（T127E 核心）
+
+新增 `tools/migration/.../LegacyMachineCatalogGenerator.java`（约 1,300 行），从固定旧版 `Loader_MultiTileEntities.java` 解析：
+
+- **1,354 个活跃注册变体**（排除 12 个注释行，与 T120 扫描器一致）；
+- 全部变体归入 **26 个行为族**，无 unknown 遗留；
+- 每条含：modern block id、family、legacy class/id、材料表达式、纹理、recipe map、能源接受/发射家族、侧面映射、input/output/capacity/efficiency、tank 参数、parallel、hardness/resistance、fuelmap、designs、source 定位；
+- 输出 `migration/generated/machine-catalog.json` + `-summary.json` + `core/.../machine/generated/machine-catalog.tsv`（runtime 读取）。
+
+家族分布（summary 节选）：basic_processing 251、burning_box_generator 116、placeable 117、tool_machine 204、energy_converter 93、fluid_tank 88、gear_box 61、nuclear_reactor 49、multiblock_part 45、battery_box 42、storage_item 44、multiblock_processor 32、steam_engine 28、boiler_tank 26、multiblock_storage 25、sensor 21、portal 19、multiblock_energy 18、laser_chain 15、transport 12、autotool 10、flux_compat 35、buildcraft_compat 5、crystal_charger 4、fluid_pump 4、computer 2。
+
+### 1.2 T128 语义账本整合
+
+`migration/resolutions/006-t127e-machines.json` 用 T120 真实 entryKey 解析全部机器候选：
+
+- `machines`：255/255 终态（224 MIGRATED + 23 MODERN_REPLACEMENT + 8 PHASE_13_COMPAT）；
+- `multitile_registrations`：1,354/1,354 终态（1,314 MIGRATED + 40 PHASE_13_COMPAT）；
+- `energy_transport`：82/82 终态（61 MIGRATED + 9 PHASE_13_COMPAT + 12 由 T127E 补全的抽象/传输类）；
+- 全局账本：**4,171 终态、1,290 部分、23,658 未审核**（机器相关类别零 UNREVIEWED / 零 PARTIALLY_MIGRATED）。
+
+T127D 的 54 条机器类 `PARTIALLY_MIGRATED` 移交 T127E（005 不再输出它们，避免重复 source key）。
+
+### 1.3 core 运行时骨架
+
+- `MachineFamily`（26 族枚举）、`MachineCatalogEntry`、`MachineCatalog`（TSV 加载，1,354 条，按 id/family/legacyId 查询）；
+- `EnergyMachineState` + `EnergyMachineSnapshot` + `EnergyTickResult` + `EnergyMachinePhase`：覆盖燃烧箱/锅炉/蒸汽机/转换器/电池盒/水晶充电器/激光/齿轮箱/多方块能量/反应堆的能量生产-存储-发射语义，含显式溢出损失、守恒记账、暂停与快照恢复；
+- `StarterRecipeMaps` 扩展 68 个 legacy `RM.*` recipe map id（T127F 配方数据接入点）。
+
+### 1.4 neoforge 注册与资源
+
+- `MachineBlock`（catalog-driven 世界壳，水平朝向）、`MachineBlockEntity`（能量族通用壳：native packet 能力、serverTick 发射、schema-1 NBT 持久化）；
+- `Gt6Blocks` 批量注册 1,354 个 `machine/<family>/<legacyId>` block（strength 取自 catalog）；
+- `Gt6BlockEntities` 每族一个 BlockEntityType（含 26 族的 block 集合）；
+- `Gt6MachineCapabilities` 为 10 个能量族注册 NATIVE_PACKET_ENERGY 能力；
+- `MachineBlockAssetsProvider`：为 1,354 个机器 block 生成 blockstate + block model + item model（路径含 `/` 的显式处理，沿用 T127D 教训），loot 由 self-drop 覆盖。
+
+## 2. 验证
+
+- `:migration-tools:generateMachineCatalog` / `verifyMachineCatalog`：通过，digest `5c2d1da68c0426e7fe3d2173dce0ad99f8d0cc7fed9b375884cd3fb182fa3cf4`；
+- `:migration-tools:test`：全通过（含新 `LegacyMachineCatalogGeneratorTest`）；
+- `verifySemanticCoverage`：通过，ledger digest `e492b3ac0d29f503da4fb376e04b43f262bced7842b42964c6c7e740f3e32ce8`；
+- `:core:test`：全通过（143 → 含 EnergyMachineStateTest/MachineCatalogTest）；
+- `:neoforge:test`：全通过（164 → 含 MachineBlockEntityTest）；
+- 两次 `runData`：13,661 文件，第二次 zero writes（确定性）；
+- `./gradlew build`：通过。
+
+## 3. 有意差异（D075）
+
+- 数字 MultiTile ID → namespaced catalog path；
+- 可变注册表 → 生成式不可变 TSV/JSON；
+- 版本化语义 NBT 取代 raw legacy NBT；
+- Flux-only / BuildCraft-only 类保持 PHASE_13_COMPAT（D073）；
+- 抽象/GUI 辅助类为 MODERN_REPLACEMENT；
+- 占位 iron 纹理为 T127H 呈现，不是玩法身份；
+- 完整配方数据留 T127F，完整 GUI/美术留 T127H。
+
+## 4. 下一任务
+
+T127F — Complete recipes and progression（本任务不实现它）。

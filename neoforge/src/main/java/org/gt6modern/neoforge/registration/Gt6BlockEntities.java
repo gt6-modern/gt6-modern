@@ -1,14 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.registration;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
+import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
@@ -72,6 +76,42 @@ public final class Gt6BlockEntities {
                 null
             )
         );
+
+    private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
+        FAMILY_TYPES = registerFamilyTypes();
+
+    public static BlockEntityType<MachineBlockEntity> familyType(MachineFamily family) {
+        Supplier<BlockEntityType<MachineBlockEntity>> supplier = FAMILY_TYPES.get(family);
+        return supplier == null ? null : supplier.get();
+    }
+
+    private static Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
+        registerFamilyTypes() {
+        Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>> result =
+            new java.util.LinkedHashMap<>();
+        for (MachineFamily family : MachineFamily.values()) {
+            java.util.List<net.minecraft.resources.ResourceLocation> ids =
+                Gt6Blocks.machineBlockIdsByFamily().get(family);
+            if (ids == null || ids.isEmpty()) continue;
+            String path = "machine_" + family.name().toLowerCase(java.util.Locale.ROOT);
+            Supplier<BlockEntityType<MachineBlockEntity>> type = Gt6Registries.BLOCK_ENTITY_TYPES
+                .register(path, () -> new BlockEntityType<>(
+                    MachineBlockEntity::new,
+                    familyBlocks(ids),
+                    null
+                ));
+            result.put(family, type);
+        }
+        return java.util.Collections.unmodifiableMap(result);
+    }
+
+    private static Set<Block> familyBlocks(
+        java.util.List<net.minecraft.resources.ResourceLocation> ids
+    ) {
+        Set<Block> blocks = new java.util.LinkedHashSet<>();
+        ids.forEach(id -> blocks.add(Gt6Blocks.machineBlocks().get(id).get()));
+        return blocks;
+    }
 
     private Gt6BlockEntities() {
     }

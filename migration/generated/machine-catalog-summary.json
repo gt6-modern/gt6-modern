@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "machineDefinitionCount": 1354,
+  "families": {
+    "autotool": 10,
+    "basic_processing": 247,
+    "battery_box": 42,
+    "boiler_tank": 26,
+    "buildcraft_compat": 5,
+    "burning_box_generator": 108,
+    "computer": 2,
+    "crystal_charger": 4,
+    "energy_converter": 93,
+    "fluid_pump": 4,
+    "fluid_tank": 88,
+    "flux_compat": 35,
+    "gear_box": 61,
+    "laser_chain": 15,
+    "multiblock_energy": 18,
+    "multiblock_part": 45,
+    "multiblock_processor": 32,
+    "multiblock_storage": 25,
+    "nuclear_reactor": 49,
+    "placeable": 117,
+    "portal": 19,
+    "sensor": 21,
+    "steam_engine": 28,
+    "storage_item": 44,
+    "tool_machine": 204,
+    "transport": 12
+  },
+  "resolutions": {
+    "MIGRATED": 1314,
+    "PHASE_13_COMPAT": 40
+  },
+  "recipeMappedMachineCount": 321,
+  "energyAcceptedMachineCount": 517,
+  "energyEmittedMachineCount": 304
+}

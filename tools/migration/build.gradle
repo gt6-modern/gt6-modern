@@ -143,6 +143,24 @@ def verifyReviewedContent = tasks.register('verifyReviewedContent', JavaExec) {
         '--batch', reviewedBatches.asFile.absolutePath
 }
 
+tasks.register('generateMachineCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the complete T127E machine and multiblock catalog.'
+    dependsOn classes, generateEnergyTransportCoverCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyMachineCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyMachineCatalog = tasks.register('verifyMachineCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127E machine catalog is current.'
+    dependsOn classes, verifyEnergyTransportCoverCatalog
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyMachineCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateSemanticCoverage', JavaExec) {
     group = 'migration'
     description = 'Generates the fail-closed T128 semantic coverage ledger.'
@@ -184,7 +202,7 @@ tasks.named('test', Test) {
 tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
-        verifySemanticCoverage
+        verifyMachineCatalog, verifySemanticCoverage
 }
 
 tasks.withType(JavaCompile).configureEach {

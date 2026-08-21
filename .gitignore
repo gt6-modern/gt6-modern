@@ -3,6 +3,8 @@
 *.iml
 out/
 **/build/
+**/bin/
 **/run/
 **/run-*/
 **/src/generated/resources/.cache/
+.vscode

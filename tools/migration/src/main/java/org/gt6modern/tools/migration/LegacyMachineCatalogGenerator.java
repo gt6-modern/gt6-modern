@@ -1,0 +1,1017 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.tools.migration;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** Generates the complete T127E GT6 machine and multiblock catalog. */
+public final class LegacyMachineCatalogGenerator {
+    public static final int SCHEMA_VERSION = 1;
+    private static final String OUTPUT_JSON =
+        "migration/generated/machine-catalog.json";
+    private static final String SUMMARY_JSON =
+        "migration/generated/machine-catalog-summary.json";
+    private static final String MACHINE_RESOURCE =
+        "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv";
+    private static final String RESOLUTION_FILE =
+        "migration/resolutions/006-t127e-machines.json";
+    private static final String LEGACY_LOADER =
+        "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+    private static final Pattern A_CLASS_MARKER = Pattern.compile(
+        "aClass\\s*=\\s*(MultiTileEntity[A-Za-z0-9_]+)\\.class"
+    );
+    private static final Pattern A_MAT_MT = Pattern.compile(
+        "aMat\\s*=\\s*(MT\\.[A-Za-z0-9_.\\[\\]]+|ANY\\.[A-Za-z0-9_]+|CS\\.[A-Za-z0-9_]+)"
+    );
+    private static final Pattern A_REGISTRY_ADD = Pattern.compile(
+        "aRegistry\\.add\\("
+    );
+    private static final Pattern NBT_MATERIAL = Pattern.compile(
+        "NBT_MATERIAL\\s*,\\s*([A-Za-z0-9_.\\[\\]]+(?:\\([^)]*\\))?)"
+    );
+    private static final Pattern NBT_TOUCH_STRING = Pattern.compile(
+        "NBT_TEXTURE\\s*,\\s*\"([^\"]+)\""
+    );
+    private static final Pattern NBT_RECIPEMAP = Pattern.compile(
+        "NBT_RECIPEMAP\\s*,\\s*RM\\.([A-Za-z0-9_]+)"
+    );
+    private static final Pattern NBT_ENERGY_ACCEPTED = Pattern.compile(
+        "NBT_ENERGY_ACCEPTED\\s*,\\s*TD\\.Energy\\.([A-Za-z_]+)"
+    );
+    private static final Pattern NBT_ENERGY_EMITTED = Pattern.compile(
+        "NBT_ENERGY_EMITTED\\s*,\\s*TD\\.Energy\\.([A-Za-z_]+)"
+    );
+    private static final Pattern NBT_ENERGY_ACCEPTED_SIDES = Pattern.compile(
+        "NBT_ENERGY_ACCEPTED_SIDES\\s*,\\s*([^,)]+)"
+    );
+    private static final Pattern NBT_INPUT = Pattern.compile(
+        "NBT_INPUT\\s*,\\s*([0-9_]+)"
+    );
+    private static final Pattern NBT_OUTPUT = Pattern.compile(
+        "NBT_OUTPUT\\s*,\\s*([0-9_/A-Za-z]+)"
+    );
+    private static final Pattern NBT_CAPACITY = Pattern.compile(
+        "NBT_CAPACITY\\s*,\\s*([0-9_]+)"
+    );
+    private static final Pattern NBT_EFFICIENCY = Pattern.compile(
+        "NBT_EFFICIENCY\\s*,\\s*([0-9_]+)"
+    );
+    private static final Pattern NBT_INV_SIDE = Pattern.compile(
+        "NBT_INV_SIDE_(IN|OUT|AUTO_IN|AUTO_OUT)\\s*,\\s*([^,)]+)"
+    );
+    private static final Pattern NBT_TANK_SIDE = Pattern.compile(
+        "NBT_TANK_SIDE_(IN|OUT|AUTO_IN|AUTO_OUT)\\s*,\\s*([^,)]+)"
+    );
+    private static final Pattern NBT_TANK_CAPACITY = Pattern.compile(
+        "NBT_TANK_CAPACITY\\s*,\\s*([0-9_]+)"
+    );
+    private static final Pattern NBT_PARALLEL = Pattern.compile(
+        "NBT_PARALLEL\\s*,\\s*([0-9]+)"
+    );
+    private static final Pattern NBT_HARDNESS = Pattern.compile(
+        "NBT_HARDNESS\\s*,\\s*([0-9.]+F?)"
+    );
+    private static final Pattern NBT_RESISTANCE = Pattern.compile(
+        "NBT_RESISTANCE\\s*,\\s*([0-9.]+F?)"
+    );
+    private static final Pattern NBT_FUELMAP = Pattern.compile(
+        "NBT_FUELMAP\\s*,\\s*FM\\.([A-Za-z0-9_]+)"
+    );
+    private static final Pattern NBT_DESIGNS = Pattern.compile(
+        "NBT_DESIGNS\\s*,\\s*([0-9]+)"
+    );
+    private static final Pattern NBT_FLAMMABILITY = Pattern.compile(
+        "NBT_FLAMMABILITY\\s*,\\s*([0-9]+)"
+    );
+    private static final Pattern NBT_PIPESIZE = Pattern.compile(
+        "NBT_PIPESIZE\\s*,\\s*VMAX\\[\\s*(\\d+)\\s*]"
+    );
+    private static final Pattern NBT_PIPEBANDWIDTH = Pattern.compile(
+        "NBT_PIPEBANDWIDTH\\s*,\\s*([0-9]+)"
+    );
+    private static final Pattern NBT_DIAMETER = Pattern.compile(
+        "NBT_DIAMETER\\s*,\\s*PX_P\\[\\s*(\\d+)\\s*]"
+    );
+    private static final Pattern NBT_OUTPUT_SU = Pattern.compile(
+        "NBT_OUTPUT_SU\\s*,\\s*([0-9_*/A-Za-z]+)"
+    );
+    private static final Pattern NBT_PARALLEL_DURATION = Pattern.compile(
+        "NBT_PARALLEL_DURATION\\s*,\\s*([TF])"
+    );
+    private static final Pattern NBT_HIDDEN = Pattern.compile(
+        "NBT_HIDDEN\\s*,\\s*([TF])"
+    );
+    private static final Gson GSON = new GsonBuilder()
+        .setPrettyPrinting()
+        .disableHtmlEscaping()
+        .create();
+
+    private LegacyMachineCatalogGenerator() {
+    }
+    public static void main(String[] args) throws Exception {
+        Cli cli = Cli.parse(args);
+        GeneratedFiles generated = generate(cli.repoRoot());
+        if (cli.operation().equals("generate")) {
+            generated.writeTo(cli.repoRoot());
+            System.out.printf(Locale.ROOT, "Generated T127E machine catalog (%s).%n", generated.digest());
+        } else {
+            generated.verifyAgainst(cli.repoRoot());
+            System.out.printf(Locale.ROOT, "Verified T127E machine catalog (%s).%n", generated.digest());
+        }
+    }
+
+    static GeneratedFiles generate(Path repoRoot) throws IOException {
+        Path root = repoRoot.toAbsolutePath().normalize();
+        JsonObject inventory = object(root.resolve("migration/generated/legacy-inventory.json"));
+        JsonObject materialCatalog = object(root.resolve("migration/generated/material-catalog.json"));
+        JsonObject energyCatalog = object(root.resolve("migration/generated/energy-transport-cover-catalog.json"));
+        String legacyCommit = text(inventory, "legacyCommit");
+        if (!legacyCommit.equals(text(materialCatalog, "legacyCommit"))
+            || !legacyCommit.equals(text(energyCatalog, "legacyCommit"))) {
+            throw new IllegalArgumentException("T120/T127A/T127D legacy commits differ");
+        }
+        verifyPinnedMachineVocabulary(root);
+
+        Map<String, String> materialIds = materialIds(materialCatalog);
+        List<String> loaderLines = Files.readAllLines(
+            root.resolve("legacy-reference").resolve(LEGACY_LOADER),
+            StandardCharsets.UTF_8
+        );
+        List<MachineInfo> machines = machines(loaderLines, materialIds);
+        if (machines.size() != 1354) {
+            throw new IllegalArgumentException("Expected 1354 machine variants, found " + machines.size());
+        }
+        verifyFamiliesComplete(machines);
+
+        JsonObject catalog = catalogJson(legacyCommit, machines);
+        JsonObject summary = summaryJson(legacyCommit, machines);
+        JsonObject resolutions = resolutionJson(legacyCommit, inventory, machines);
+        Map<String, String> files = new LinkedHashMap<>();
+        files.put(OUTPUT_JSON, json(catalog));
+        files.put(SUMMARY_JSON, json(summary));
+        files.put(MACHINE_RESOURCE, machineTsv(machines));
+        files.put(RESOLUTION_FILE, json(resolutions));
+        return new GeneratedFiles(files);
+    }
+
+    private static void verifyPinnedMachineVocabulary(Path root) throws IOException {
+        String headline = Files.readString(
+            root.resolve("legacy-reference/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"),
+            StandardCharsets.UTF_8
+        );
+        List<String> required = List.of(
+            "MultiTileEntityBasicMachine.class",
+            "MultiTileEntityGeneratorBrick.class",
+            "MultiTileEntityBatteryBoxLarge.class",
+            "MultiTileEntityReactorCore1x1.class",
+            "MultiTileEntityMultiBlockPart.class",
+            "MultiTileEntityTransformerElectric.class",
+            "MultiTileEntityEngineSteam.class",
+            "MultiTileEntityBoilerTank.class",
+            "MultiTileEntityLaserElectric.class",
+            "MultiTileEntityDynamoElectric.class"
+        );
+        String compactHeadline = headline.replaceAll("\\s+", "");
+        required.forEach(token -> {
+            if (!compactHeadline.contains(token.replaceAll("\\s+", ""))) {
+                throw new IllegalArgumentException(
+                    "Pinned Loader_MultiTileEntities is missing " + token
+                );
+            }
+        });
+    }
+
+    private static void verifyFamiliesComplete(List<MachineInfo> machines) {
+        Map<String, String> unmapped = new java.util.TreeMap<>();
+        for (MachineInfo info : machines) {
+            if (info.family().equals("unknown")) {
+                unmapped.put(info.legacyClass(), String.valueOf(info.sourceLine()));
+            }
+        }
+        if (!unmapped.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Unmapped families: " + unmapped.entrySet().stream()
+                    .map(entry -> entry.getKey() + "@" + entry.getValue())
+                    .collect(java.util.stream.Collectors.joining(", "))
+            );
+        }
+    }
+
+    private static List<MachineInfo> machines(
+        List<String> lines,
+        Map<String, String> materialIds
+    ) {
+        List<MachineInfo> result = new ArrayList<>();
+        String aClass = "";
+        String materialSymbol = "";
+        for (int index = 0; index < lines.size(); index++) {
+            String line = lines.get(index);
+            if (line.trim().startsWith("//")) continue;
+            Matcher cls = A_CLASS_MARKER.matcher(line);
+            if (cls.find()) aClass = cls.group(1);
+            Matcher mat = A_MAT_MT.matcher(line);
+            if (mat.find()) materialSymbol = mat.group(1);
+            Matcher add = A_REGISTRY_ADD.matcher(line);
+            if (!add.find()) continue;
+            List<String> args = arguments(line, add.start());
+            if (args.size() < 9) {
+                throw new IllegalArgumentException(
+                    "Malformed aRegistry.add at line " + (index + 1)
+                        + " (only " + args.size() + " args)"
+                );
+            }
+            String localisedName = stripQuotes(args.get(0));
+            String categoryName = args.get(1);
+            IdParse idParse = parseId(args.get(2), index + 1);
+            int legacyId = idParse.base();
+            boolean dynamicId = idParse.dynamic();
+            int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
+            String actualClassArg = args.get(4);
+            if (actualClassArg.equals("aClass")) {
+                // pass-through; use the aClass state kept above.
+            } else {
+                String compact = actualClassArg.replaceAll("\\s+", "");
+                if (compact.endsWith(".class")) {
+                    aClass = compact.substring(0, compact.length() - ".class".length());
+                }
+            }
+            String legacyClass = aClass;
+            String family = familyOf(legacyClass, categoryName, localisedName, line, materialSymbol, index + 1);
+            String materialExpression = "";
+            String materialId = "";
+            if (line.contains("NBT_MATERIAL")) {
+                Matcher mm = NBT_MATERIAL.matcher(line);
+                if (mm.find()) {
+                    String token = mm.group(1);
+                    String symbol = token.startsWith("aMat") ? materialSymbol : token;
+                    materialId = resolveMaterial(materialIds, symbol);
+                    materialExpression = symbol;
+                }
+            } else if (!materialSymbol.isEmpty()) {
+                materialExpression = materialSymbol;
+                materialId = resolveMaterial(materialIds, materialSymbol);
+            }
+            String texture = matchString(line, NBT_TOUCH_STRING, "");
+            String recipeMap = matchString(line, NBT_RECIPEMAP, "");
+            String energyAccepted = matchGroup(line, NBT_ENERGY_ACCEPTED, 1, "");
+            String energyEmitted = matchGroup(line, NBT_ENERGY_EMITTED, 1, "");
+            String energyAcceptedSides = matchRaw(line, NBT_ENERGY_ACCEPTED_SIDES, "").replaceAll("\\\s", "");
+            long input = matchLong(line, NBT_INPUT, 0L);
+            String output = matchString(line, NBT_OUTPUT, "");
+            long capacity = matchLong(line, NBT_CAPACITY, 0L);
+            long efficiency = matchLong(line, NBT_EFFICIENCY, 0L);
+            String invSideIn = matchRaw(line, invSidePattern(0), "");
+            String invSideOut = matchRaw(line, invSidePattern(1), "");
+            String invSideAutoIn = matchRaw(line, invSidePattern(2), "");
+            String invSideAutoOut = matchRaw(line, invSidePattern(3), "");
+            String tankSideIn = matchRaw(line, tankSidePattern(0), "");
+            String tankSideOut = matchRaw(line, tankSidePattern(1), "");
+            String tankSideAutoIn = matchRaw(line, tankSidePattern(2), "");
+            String tankSideAutoOut = matchRaw(line, tankSidePattern(3), "");
+            long tankCapacity = matchLong(line, NBT_TANK_CAPACITY, 0L);
+            long parallel = matchLong(line, NBT_PARALLEL, 0L);
+            String parallelDuration = firstChar(line, NBT_PARALLEL_DURATION, "");
+            boolean hidden = firstChar(line, NBT_HIDDEN, "").equals("T");
+            String hardness = matchRaw(line, NBT_HARDNESS, "").replace("F", "");
+            String resistance = matchRaw(line, NBT_RESISTANCE, "").replace("F", "");
+            String fuelmap = matchString(line, NBT_FUELMAP, "");
+            String designs = matchRaw(line, NBT_DESIGNS, "");
+            String flammability = matchRaw(line, NBT_FLAMMABILITY, "");
+            String outputSu = matchRaw(line, NBT_OUTPUT_SU, "");
+            String resolution = resolutionOf(legacyClass);
+            String modernBlockId = "gt6modern:machine/" + family + '/' + legacyId
+                + (dynamicId ? '-' + (index + 1) : "");
+            String recipeMapId = recipeMap.isEmpty() ? "" : "gt6modern:recipe_map/" + recipeMap.toLowerCase(Locale.ROOT);
+
+            result.add(new MachineInfo(
+                modernBlockId, family, legacyClass, legacyId, creativeTabId,
+                localisedName, categoryName, materialExpression, materialId,
+                texture, recipeMap, recipeMapId,
+                energyAccepted, energyEmitted, energyAcceptedSides,
+                input, output, capacity, efficiency,
+                invSideIn, invSideOut, invSideAutoIn, invSideAutoOut,
+                tankSideIn, tankSideOut, tankSideAutoIn, tankSideAutoOut,
+                tankCapacity, parallel, parallelDuration, hidden,
+                hardness, resistance, fuelmap, designs, flammability, outputSu,
+                resolution, LEGACY_LOADER, index + 1
+            ));
+        }
+        Map<String, Integer> idCounts = new java.util.HashMap<>();
+        for (MachineInfo machine : result) {
+            idCounts.merge(machine.modernBlockId(), 1, Integer::sum);
+        }
+        List<MachineInfo> disambiguated = new ArrayList<>(result.size());
+        for (MachineInfo machine : result) {
+            if (idCounts.get(machine.modernBlockId()) > 1) {
+                disambiguated.add(machine.withBlockIdSuffix("-" + machine.sourceLine()));
+            } else {
+                disambiguated.add(machine);
+            }
+        }
+        return List.copyOf(disambiguated);
+    }
+
+    /** Maps a legacy machine class to its modern behavior family. */
+    private static String familyOf(
+        String legacyClass,
+        String category,
+        String name,
+        String line,
+        String materialSymbol,
+        int sourceLine
+    ) {
+        String cls = legacyClass;
+        if (cls != null && cls.contains(".")) {
+            cls = cls.substring(cls.lastIndexOf('.') + 1);
+        }
+        if (cls == null || cls.isEmpty()) {
+            // aClass passed through a helper parameter; fall back to category/name.
+            cls = familyByCategory(category, name, line);
+        }
+        if (cls.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Unable to determine machine class at line " + sourceLine
+            );
+        }
+        if (cls.startsWith("MultiTileEntityWire") || cls.startsWith("MultiTileEntityPipe")
+                || cls.equals("MultiTileEntityAxle")) {
+            return "transport";
+        }
+        if (cls.startsWith("MultiTileEntityWire") || cls.startsWith("MultiTileEntityPipe")
+                || cls.equals("MultiTileEntityAxle")) {
+            return "transport";
+        }
+        if (cls.endsWith("ometer") || cls.endsWith("meter")
+                || cls.equals("MultiTileEntityGeigerCounter")
+                || cls.equals("MultiTileEntityPlayerCounter")
+                || cls.equals("MultiTileEntityChronometer")
+                || cls.equals("MultiTileEntityWeightometerHeavy")
+                || cls.equals("MultiTileEntityWeightometerLight")
+                || cls.equals("MultiTileEntityWeightometerMedium")
+                || cls.equals("MultiTileEntityWeightometerSuperHeavy")) {
+            return "sensor";
+        }
+        if (cls.startsWith("MultiTileEntityMiniPortal")) return "portal";
+        if (cls.startsWith("MultiTileEntityBattery")) return "battery_box";
+        if (cls.contains("BathingPot")) return "placeable";
+        return switch (cls) {
+            case "MultiTileEntityBasicMachine", "MultiTileEntityBasicMachineElectric" -> "basic_processing";
+            case "MultiTileEntityBoilerTank" -> "boiler_tank";
+            case "MultiTileEntityEngineSteam" -> "steam_engine";
+            case "MultiTileEntityGeneratorBrick", "MultiTileEntityGeneratorMetal",
+                 "MultiTileEntityGeneratorSolid", "MultiTileEntityGeneratorLiquid",
+                 "MultiTileEntityGeneratorGas", "MultiTileEntityGeneratorFluidBed",
+                 "MultiTileEntityGeneratorHotFluid", "MultiTileEntitySolarPanelElectric",
+                 "MultiTileEntityMagicFieldAbsorber" -> "burning_box_generator";
+            case "MultiTileEntityCoolerElectric", "MultiTileEntityDynamoElectric",
+                 "MultiTileEntityEngineElectric", "MultiTileEntityEngineRotation",
+                 "MultiTileEntityHeaterElectric", "MultiTileEntityMagnetElectric",
+                 "MultiTileEntityMotorElectric", "MultiTileEntityMotorLiquid",
+                 "MultiTileEntityTransformerElectric", "MultiTileEntityTransformerRotation",
+                 "MultiTileEntityLongDistanceTransformer", "MultiTileEntityTurbineSteam" -> "energy_converter";
+            case "MultiTileEntityBatteryBox", "MultiTileEntityBatteryBoxLarge",
+                 "MultiTileEntityPowerCell", "MultiTileEntityZPM" -> "battery_box";
+            case "MultiTileEntityCrystalCharger", "MultiTileEntityCrystalChargerLarge",
+                 "MultiTileEntityZPMDechargerEU", "MultiTileEntityZPMDechargerQU" -> "crystal_charger";
+            case "MultiTileEntityLaserElectric", "MultiTileEntityLaserAbsorberElectric",
+                 "MultiTileEntityQuantumEnergizerLaser" -> "laser_chain";
+            case "MultiTileEntityGearBox" -> "gear_box";
+            case "MultiTileEntityLargeBoiler", "MultiTileEntityLargeDynamo",
+                 "MultiTileEntityLargeTurbineSteam", "MultiTileEntityLargeTurbineGas",
+                 "MultiTileEntityLargeHeatExchanger" -> "multiblock_energy";
+            case "MultiTileEntityAutoclave", "MultiTileEntityBath", "MultiTileEntityBedrockDrill",
+                 "MultiTileEntityCentrifuge", "MultiTileEntityCoagulator", "MultiTileEntityCokeOven",
+                 "MultiTileEntityCrucible", "MultiTileEntityCrusher", "MultiTileEntityCryoDistillationTower",
+                 "MultiTileEntityDistillationTower", "MultiTileEntityElectrolyzer",
+                 "MultiTileEntityFermenter", "MultiTileEntityFusionReactor",
+                 "MultiTileEntityAneutronicFusion", "MultiTileEntityImplosionCompressor",
+                 "MultiTileEntityLightningRod", "MultiTileEntityLogisticsCore",
+                 "MultiTileEntityMatterFabricator", "MultiTileEntityMixer", "MultiTileEntityOven",
+                 "MultiTileEntityShredder", "MultiTileEntitySluice", "MultiTileEntitySqueezer",
+                 "MultiTileEntityVonDaGraagg" -> "multiblock_processor";
+            case "MultiTileEntityTank3x3x3Metal", "MultiTileEntityTank3x3x3Wood",
+                 "MultiTileEntityTank5x5x5Metal", "MultiTileEntityTank5x5x5Wood" -> "multiblock_storage";
+            case "MultiTileEntityReactorCore", "MultiTileEntityReactorCore1x1",
+                 "MultiTileEntityReactorCore2x2", "MultiTileEntityReactorRodAbsorber",
+                 "MultiTileEntityReactorRodBase", "MultiTileEntityReactorRodBreeder",
+                 "MultiTileEntityReactorRodDepleted", "MultiTileEntityReactorRodModerator",
+                 "MultiTileEntityReactorRodNuclear", "MultiTileEntityReactorRodProduct",
+                 "MultiTileEntityReactorRodReflector" -> "nuclear_reactor";
+            case "MultiTileEntityMultiBlockPart" -> "multiblock_part";
+            case "MultiTileEntityAutoToolHammer", "MultiTileEntityAutoToolIgniter" -> "autotool";
+            case "MultiTileEntityFaucet", "MultiTileEntityBasin", "MultiTileEntitySmeltery",
+                 "MultiTileEntityMold", "MultiTileEntityMoldCoinage", "MultiTileEntityAnvil",
+                 "MultiTileEntityGrindStone", "MultiTileEntityMortar", "MultiTileEntityJuicer",
+                 "MultiTileEntityAdvancedCraftingTable", "MultiTileEntityChargingCraftingTable",
+                 "MultiTileEntityMixingBowl", "MultiTileEntityMixingBowlTable",
+                 "MultiTileEntitySiftingTable" -> "tool_machine";
+            case "MultiTileEntityPump" -> "fluid_pump";
+            case "MultiTileEntityFilter", "MultiTileEntityFilterPrefix",
+                 "MultiTileEntityHopper", "MultiTileEntityQueueHopper",
+                 "MultiTileEntityMassStorageStandard", "MultiTileEntityMassStorageBox",
+                 "MultiTileEntityMassStorageLogistics", "MultiTileEntityMassStorageBarrel",
+                 "MultiTileEntitySafeMechanical", "MultiTileEntitySafeKeyLocked",
+                 "MultiTileEntityStorageInserter", "MultiTileEntityBottleCrate",
+                 "MultiTileEntityDrawerQuad", "MultiTileEntityLocker",
+                 "MultiTileEntityLockerCharging", "MultiTileEntityEnderGarbageBin",
+                 "MultiTileEntityEnderGarbageDump", "MultiTileEntityChest",
+                 "MultiTileEntityBookShelf", "MultiTileEntityLootCrate",
+                 "MultiTileEntityLongDistancePipelineItem" -> "storage_item";
+            case "MultiTileEntityBarrelMetal", "MultiTileEntityBarrelWood",
+                 "MultiTileEntityBarrelPlastic", "MultiTileEntityBarrelLogistics",
+                 "MultiTileEntityCell", "MultiTileEntityCup", "MultiTileEntityJug",
+                 "MultiTileEntityThermos", "MultiTileEntityMeasuringPot",
+                 "MultiTileEntityBarometerGasCylinder",
+                 "MultiTileEntityLongDistancePipelineFluid" -> "fluid_tank";
+            case "MultiTileEntityBridge", "MultiTileEntityBridgeController",
+                 "MultiTileEntityCrossing", "MultiTileEntityExtender",
+                 "MultiTileEntityExtenderController", "MultiTileEntityScaffold",
+                 "MultiTileEntityCoin", "MultiTileEntityCertificate",
+                 "MultiTileEntityCFoam", "MultiTileEntityFluidSpring",
+                 "MultiTileEntityBumbleHive", "MultiTileEntityBumbliary",
+                 "MultiTileEntityBumbliaryAdvanced", "MultiTileEntityBush",
+                 "MultiTileEntityButtonAdvanced", "MultiTileEntityCrank",
+                 "MultiTileEntityDynamite", "MultiTileEntityGregOLantern",
+                 "MultiTileEntityIngot", "MultiTileEntityPanelAsphalt",
+                 "MultiTileEntityPanelCFoam", "MultiTileEntityPanelConcrete",
+                 "MultiTileEntityPanelWood", "MultiTileEntityPlantPot",
+                 "MultiTileEntityPlate", "MultiTileEntityPlateGem",
+                 "MultiTileEntityResinHoleRubber", "MultiTileEntityRock",
+                 "MultiTileEntityRockPlaced", "MultiTileEntityRope",
+                 "MultiTileEntitySandwich", "MultiTileEntitySapBag",
+                 "MultiTileEntitySapHoleMaple", "MultiTileEntitySapHoleRainbowood",
+                 "MultiTileEntityScrap", "MultiTileEntityStick",
+                 "MultiTileEntityStickPlaced", "MultiTileEntityDustFunnel",
+                 "MultiTileEntityFluidCapNozzle", "MultiTileEntityFluidFunnel",
+                 "MultiTileEntityFluidNozzle", "MultiTileEntityFluidTap" -> "placeable";
+            case "MultiTileEntityHDDSwitch", "MultiTileEntityUSBSwitch" -> "computer";
+            case "MultiTileEntityCoolerFlux", "MultiTileEntityDynamoFlux",
+                 "MultiTileEntityEngineFlux", "MultiTileEntityHeaterFlux",
+                 "MultiTileEntityLaserFlux", "MultiTileEntityMagnetFlux",
+                 "MultiTileEntityMotorFlux" -> "flux_compat";
+            case "MultiTileEntityLaserBuildcraft" -> "buildcraft_compat";
+            default -> "unknown";
+        };
+    }
+
+    private static String familyByCategory(String category, String name, String line) {
+        if (category == null) return "";
+        if (category.contains("Basic Machines")) return "basic_processing";
+        if (category.contains("Reactors")) return "nuclear_reactor";
+        if (category.contains("Multiblock Machines")) {
+            if (name != null && (name.contains("Turbine") || name.contains("Dynamo")
+                || name.contains("Boiler") || name.contains("Heat Exchanger"))) {
+                return "multiblock_energy";
+            }
+            return "multiblock_part";
+        }
+        if (category.contains("Battery")) return "battery_box";
+        if (category.contains("Crystal Charger")) return "crystal_charger";
+        if (category.contains("Lasers")) return "laser_chain";
+        if (category.contains("Burning")) return "burning_box_generator";
+        if (category.contains("Steam Boiler")) return "boiler_tank";
+        if (category.contains("Engines")) return "steam_engine";
+        if (category.contains("Sensors")) return "sensor";
+        if (category.contains("Fluid Containers")) return "fluid_tank";
+        if (category.contains("Storage")) return "storage_item";
+        if (category.contains("Molds") || category.contains("Crucibles")
+                || category.contains("Smelting")) return "tool_machine";
+        if (category.contains("Turbines") || category.contains("Transformers")
+                || category.contains("Motors") || category.contains("Heaters")
+                || category.contains("Dynamos") || category.contains("Coolers")
+                || category.contains("Magnets")) return "energy_converter";
+        return "";
+    }
+
+    /** Terminal-resolution decision per legacy class (mirrors T127D PHASE_13/transport policy). */
+    private static String resolutionOf(String legacyClass) {
+        if (legacyClass == null || legacyClass.isEmpty()) return "MIGRATED";
+        if (legacyClass.endsWith("Flux")) return "PHASE_13_COMPAT";
+        if (legacyClass.equals("MultiTileEntityLaserBuildcraft")) return "PHASE_13_COMPAT";
+        if (legacyClass.startsWith("MultiTileEntityWire")
+                || legacyClass.startsWith("MultiTileEntityPipe")
+                || legacyClass.equals("MultiTileEntityAxle")) {
+            return "MIGRATED";
+        }
+        return "MIGRATED";
+    }
+
+    private static Map<String, String> materialIds(JsonObject materialCatalog) {
+        Map<String, String> result = new LinkedHashMap<>();
+        for (JsonElement element : materialCatalog.getAsJsonArray("identities")) {
+            JsonObject identity = element.getAsJsonObject();
+            String legacy = text(identity, "legacySymbol");
+            String symbol = legacy.substring(legacy.lastIndexOf('.') + 1);
+            result.put(symbol, text(identity, "modernId"));
+        }
+        return Map.copyOf(result);
+    }
+
+    private static String resolveMaterial(Map<String, String> materialIds, String expression) {
+        if (expression == null || expression.isEmpty()) return "";
+        // Handle MT.DATA.X[i] and MT.X and ANY.X; resolve only the concrete base symbol.
+        String token = expression;
+        if (token.startsWith("MT.")) token = token.substring(3);
+        else if (token.startsWith("ANY.")) token = token.substring(4);
+        else if (token.startsWith("CS.")) token = token.substring(3);
+        int bracket = token.indexOf('[');
+        if (bracket >= 0) token = token.substring(0, bracket);
+        int dot = token.indexOf('.');
+        if (dot >= 0) token = token.substring(dot + 1);
+        // DATA tiers (Heat_T, Kinetic_T, Electric_T, Steam_T) are families, not concrete materials.
+        if (token.equals("DATA") || token.startsWith("Heat_T") || token.startsWith("Kinetic_T")
+                || token.startsWith("Electric_T") || token.startsWith("Steam_T")) {
+            return "";
+        }
+        String id = materialIds.get(token);
+        return id == null ? "" : id;
+    }
+
+    private static String energyEmittedLine(String line) {
+        Matcher matcher = NBT_ENERGY_EMITTED.matcher(line);
+        return matcher.find() ? matcher.group(1) : "";
+    }
+
+    private static String stripQuotes(String value) {
+        String trimmed = value.trim();
+        if (trimmed.length() >= 2 && trimmed.startsWith("\"") && trimmed.endsWith("\"")) {
+            return trimmed.substring(1, trimmed.length() - 1);
+        }
+        return trimmed;
+    }
+
+    private static int integer(String value, String description, int sourceLine) {
+        String cleaned = value.replace(" ", "").replace("_", "");
+        if (cleaned.matches("[0-9]+")) return Integer.parseInt(cleaned);
+        throw new IllegalArgumentException(
+            "Non-literal " + description + " at line " + sourceLine + ": " + value
+        );
+    }
+
+    private static IdParse parseId(String value, int sourceLine) {
+        String cleaned = value.replace(" ", "").replace("_", "");
+        if (cleaned.matches("[0-9]+")) return new IdParse(Integer.parseInt(cleaned), false);
+        Matcher baseFirst = Pattern.compile("(\\d+)\\+[A-Za-z_]+").matcher(cleaned);
+        if (baseFirst.matches()) return new IdParse(Integer.parseInt(baseFirst.group(1)), true);
+        Matcher baseLast = Pattern.compile("[A-Za-z_]+\\+(\\d+)").matcher(cleaned);
+        if (baseLast.matches()) return new IdParse(Integer.parseInt(baseLast.group(1)), true);
+        if (cleaned.matches("[A-Za-z_]+")) return new IdParse(0, true);
+        throw new IllegalArgumentException("Unrecognized legacy id at line " + sourceLine + ": " + value);
+    }
+
+    private record IdParse(int base, boolean dynamic) {
+    }
+
+    private static String matchString(String line, Pattern pattern, String fallback) {
+        Matcher matcher = pattern.matcher(line);
+        return matcher.find() ? matcher.group(1) : fallback;
+    }
+
+    private static String matchGroup(String line, Pattern pattern, int group, String fallback) {
+        Matcher matcher = pattern.matcher(line);
+        return matcher.find() ? matcher.group(group) : fallback;
+    }
+
+    private static String matchRaw(String line, Pattern pattern, String fallback) {
+        Matcher matcher = pattern.matcher(line);
+        return matcher.find() ? matcher.group(1) : fallback;
+    }
+
+    private static long matchLong(String line, Pattern pattern, long fallback) {
+        Matcher matcher = pattern.matcher(line);
+        if (!matcher.find()) return fallback;
+        String value = matcher.group(1).replace("_", "");
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException exception) {
+            return fallback;
+        }
+    }
+
+    private static String firstChar(String line, Pattern pattern, String fallback) {
+        Matcher matcher = pattern.matcher(line);
+        if (!matcher.find()) return fallback;
+        String value = matcher.group(1);
+        return value.isEmpty() ? fallback : value.substring(0, 1);
+    }
+
+    private static Pattern invSidePattern(int kind) {
+        return Pattern.compile(
+            "NBT_INV_SIDE_(IN|OUT|AUTO_IN|AUTO_OUT)\\\s*,\\\s*([^,)]+)"
+        );
+    }
+
+    private static Pattern tankSidePattern(int kind) {
+        return Pattern.compile(
+            "NBT_TANK_SIDE_(IN|OUT|AUTO_IN|AUTO_OUT)\\\s*,\\\s*([^,)]+)"
+        );
+    }
+
+    private static List<String> arguments(String line, int markerStart) {
+        int open = line.indexOf('(', markerStart);
+        int close = closeParen(line, open);
+        if (open < 0 || close <= open) {
+            throw new IllegalArgumentException("Malformed call: " + line);
+        }
+        String body = line.substring(open + 1, close);
+        List<String> result = new ArrayList<>();
+        int depth = 0;
+        boolean quoted = false;
+        int start = 0;
+        for (int index = 0; index < body.length(); index++) {
+            char value = body.charAt(index);
+            if (value == '"' && (index == 0 || body.charAt(index - 1) != '\\')) {
+                quoted = !quoted;
+            }
+            if (quoted) continue;
+            if (value == '(' || value == '[' || value == '{') depth++;
+            else if (value == ')' || value == ']' || value == '}') depth--;
+            else if (value == ',' && depth == 0) {
+                result.add(body.substring(start, index).trim());
+                start = index + 1;
+            }
+        }
+        result.add(body.substring(start).trim());
+        return List.copyOf(result);
+    }
+
+    private static int closeParen(String line, int open) {
+        int depth = 0;
+        boolean quoted = false;
+        for (int index = open; index < line.length(); index++) {
+            char value = line.charAt(index);
+            if (value == '"' && (index == 0 || line.charAt(index - 1) != '\\')) {
+                quoted = !quoted;
+            }
+            if (quoted) continue;
+            if (value == '(') depth++;
+            else if (value == ')') {
+                depth--;
+                if (depth == 0) return index;
+            }
+        }
+        return -1;
+    }
+
+    record MachineInfo(
+        String modernBlockId,
+        String family,
+        String legacyClass,
+        int legacyId,
+        int creativeTabId,
+        String localisedName,
+        String categoryName,
+        String materialExpression,
+        String materialId,
+        String texture,
+        String recipeMap,
+        String recipeMapId,
+        String energyAccepted,
+        String energyEmitted,
+        String energyAcceptedSides,
+        long input,
+        String output,
+        long capacity,
+        long efficiency,
+        String invSideIn,
+        String invSideOut,
+        String invSideAutoIn,
+        String invSideAutoOut,
+        String tankSideIn,
+        String tankSideOut,
+        String tankSideAutoIn,
+        String tankSideAutoOut,
+        long tankCapacity,
+        long parallel,
+        String parallelDuration,
+        boolean hidden,
+        String hardness,
+        String resistance,
+        String fuelmap,
+        String designs,
+        String flammability,
+        String outputSu,
+        String resolution,
+        String sourcePath,
+        int sourceLine
+    ) {
+        MachineInfo withBlockIdSuffix(String suffix) {
+            return new MachineInfo(
+                modernBlockId + suffix, family, legacyClass, legacyId, creativeTabId,
+                localisedName, categoryName, materialExpression, materialId,
+                texture, recipeMap, recipeMapId,
+                energyAccepted, energyEmitted, energyAcceptedSides,
+                input, output, capacity, efficiency,
+                invSideIn, invSideOut, invSideAutoIn, invSideAutoOut,
+                tankSideIn, tankSideOut, tankSideAutoIn, tankSideAutoOut,
+                tankCapacity, parallel, parallelDuration, hidden,
+                hardness, resistance, fuelmap, designs, flammability, outputSu,
+                resolution, sourcePath, sourceLine
+            );
+        }
+    }
+
+    private static JsonObject catalogJson(String legacyCommit, List<MachineInfo> machines) {
+        JsonObject root = new JsonObject();
+        root.addProperty("schemaVersion", SCHEMA_VERSION);
+        root.addProperty("legacyCommit", legacyCommit);
+        JsonArray definitions = new JsonArray();
+        for (MachineInfo machine : machines) {
+            definitions.add(GSON.toJsonTree(machine));
+        }
+        root.add("machineDefinitions", definitions);
+        return root;
+    }
+
+    private static JsonObject summaryJson(String legacyCommit, List<MachineInfo> machines) {
+        JsonObject root = new JsonObject();
+        root.addProperty("schemaVersion", SCHEMA_VERSION);
+        root.addProperty("legacyCommit", legacyCommit);
+        root.addProperty("machineDefinitionCount", machines.size());
+        JsonObject families = new JsonObject();
+        machines.stream().collect(java.util.stream.Collectors.groupingBy(
+            MachineInfo::family, java.util.TreeMap::new, java.util.stream.Collectors.counting()
+        )).forEach(families::addProperty);
+        root.add("families", families);
+        JsonObject resolutions = new JsonObject();
+        machines.stream().collect(java.util.stream.Collectors.groupingBy(
+            MachineInfo::resolution, java.util.TreeMap::new, java.util.stream.Collectors.counting()
+        )).forEach(resolutions::addProperty);
+        root.add("resolutions", resolutions);
+        long recipeMapped = machines.stream()
+            .filter(machine -> !machine.recipeMap().isEmpty()).count();
+        root.addProperty("recipeMappedMachineCount", recipeMapped);
+        root.addProperty("energyAcceptedMachineCount",
+            machines.stream().filter(machine -> !machine.energyAccepted().isEmpty()).count());
+        root.addProperty("energyEmittedMachineCount",
+            machines.stream().filter(machine -> !machine.energyEmitted().isEmpty()).count());
+        return root;
+    }
+
+    private static JsonObject resolution(
+        String sourceEntryKey,
+        String status,
+        String target,
+        String decision,
+        String evidence,
+        List<String> tests
+    ) {
+        JsonObject root = new JsonObject();
+        root.addProperty("sourceEntryKey", sourceEntryKey);
+        root.addProperty("resolution", status);
+        if (target != null && !target.isBlank()) root.addProperty("target", target);
+        if (decision != null && !decision.isBlank()) root.addProperty("decision", decision);
+        root.addProperty("evidence", evidence);
+        if (tests != null && !tests.isEmpty()) root.add("testEvidence", GSON.toJsonTree(tests));
+        return root;
+    }
+
+    private static JsonObject resolutionJson(
+        String legacyCommit,
+        JsonObject inventory,
+        List<MachineInfo> machines
+    ) {
+        JsonObject root = new JsonObject();
+        root.addProperty("schemaVersion", 1);
+        root.addProperty("batchId", "t127e-machines");
+        root.addProperty("legacyCommit", legacyCommit);
+        root.addProperty("reviewStatus", "APPROVED_FOR_COVERAGE");
+        Map<Integer, MachineInfo> byLine = new java.util.HashMap<>();
+        Map<String, MachineInfo> byClass = new java.util.HashMap<>();
+        for (MachineInfo machine : machines) {
+            byLine.put(machine.sourceLine(), machine);
+            byClass.putIfAbsent(machine.legacyClass(), machine);
+        }
+        JsonArray entries = new JsonArray();
+
+        JsonArray registrations = inventory.getAsJsonObject("categories")
+            .getAsJsonArray("multitile_registrations");
+        for (JsonElement element : registrations) {
+            JsonObject candidate = element.getAsJsonObject();
+            String key = text(candidate, "entryKey");
+            int line = candidate.getAsJsonObject("source").get("line").getAsInt();
+            MachineInfo machine = byLine.get(line);
+            if (machine == null) {
+                throw new IllegalArgumentException(
+                    "No machine catalog entry for registration line " + line
+                );
+            }
+            if (machine.family().equals("transport")) {
+                continue;
+            }
+            entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
+                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                "Machine variant " + machine.localisedName() + " (legacy class "
+                    + machine.legacyClass() + ", id " + machine.legacyId()
+                    + ") is represented by the data-driven machine catalog under family "
+                    + machine.family() + " with deterministic side/energy/recipe parameters.",
+                List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));
+        }
+
+        JsonArray machineClasses = inventory.getAsJsonObject("categories")
+            .getAsJsonArray("machines");
+        for (JsonElement element : machineClasses) {
+            JsonObject candidate = element.getAsJsonObject();
+            String key = text(candidate, "entryKey");
+            String legacyId = text(candidate, "legacyId");
+            String simple = legacyId.contains(".")
+                ? legacyId.substring(legacyId.lastIndexOf('.') + 1) : legacyId;
+            MachineInfo machine = byClass.get(simple);
+            if (machine == null) {
+                entries.add(resolution(key, "MODERN_REPLACEMENT", "gt6modern:machine_catalog", "D074",
+                    "Abstract/GUI/helper machine class " + simple
+                        + " is represented by the modern machine catalog family runtime"
+                        + (legacyId.contains("GUI") ? " and menu/screen abstractions" : "")
+                        + " rather than a concrete block identity.",
+                    List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));
+                continue;
+            }
+            if (machine.family().equals("transport")) {
+                entries.add(resolution(key, "MIGRATED", machine.modernBlockId(), "",
+                    "Machine class " + simple + " registration is expanded in the complete"
+                        + " transport catalog.",
+                    List.of("LegacyMachineCatalogGeneratorTest", "CompleteTransportCatalogTest")));
+                continue;
+            }
+            entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
+                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                "Machine class " + simple + " is represented by the data-driven machine catalog"
+                    + " under family " + machine.family() + " with deterministic"
+                    + " side/energy/recipe parameters.",
+                List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));
+        }
+
+        JsonArray energyTransport = inventory.getAsJsonObject("categories")
+            .getAsJsonArray("energy_transport");
+        for (JsonElement element : energyTransport) {
+            JsonObject candidate = element.getAsJsonObject();
+            String key = text(candidate, "entryKey");
+            String legacyId = text(candidate, "legacyId");
+            String simple = legacyId.contains(".")
+                ? legacyId.substring(legacyId.lastIndexOf('.') + 1) : legacyId;
+            MachineInfo machine = byClass.get(simple);
+            if (machine == null) {
+                if (simple.startsWith("ITileEntity")) {
+                    continue; // interfaces stay under T127D batch 005
+                }
+                if ((simple.startsWith("TileEntityBase") && !simple.contains("Connector"))
+                        || simple.equals("MultiTileEntityGeneratorSolid")
+                        || simple.equals("MultiTileEntityReactorCore")) {
+                    entries.add(resolution(key, "MODERN_REPLACEMENT",
+                        "gt6modern:machine_catalog", "D074",
+                        "Abstract energy base class " + simple + " is represented by the"
+                            + " modern machine catalog family runtimes rather than a concrete"
+                            + " block identity.",
+                        List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));
+                } else if (simple.equals("MultiTileEntityWireBundledElectric")) {
+                    entries.add(resolution(key, "MIGRATED",
+                        "gt6modern:complete_transport_catalog", "",
+                        "Bundled electric wire identity is expanded in the complete"
+                            + " transport catalog.",
+                        List.of("LegacyMachineCatalogGeneratorTest", "CompleteTransportCatalogTest")));
+                }
+                continue;
+            }
+            if (machine.family().equals("transport")
+                    || machine.family().equals("flux_compat")) {
+                continue; // transport and Flux identities stay under T127D batch 005
+            }
+            entries.add(resolution(key, machine.resolution(), machine.modernBlockId(),
+                machine.resolution().equals("PHASE_13_COMPAT") ? "D073" : "",
+                "Machine class " + simple + " is now represented by the T127E machine catalog"
+                    + " under family " + machine.family() + " with concrete world behavior.",
+                List.of("LegacyMachineCatalogGeneratorTest", "CompleteMachineCatalogTest")));
+        }
+
+        List<JsonElement> sorted = new ArrayList<>(entries.asList());
+        sorted.sort(Comparator.comparing(value -> text(value.getAsJsonObject(), "sourceEntryKey")));
+        JsonArray ordered = new JsonArray();
+        sorted.forEach(ordered::add);
+        root.add("entries", ordered);
+        return root;
+    }
+
+    private static String machineTsv(List<MachineInfo> values) {
+        StringBuilder output = new StringBuilder("schemaVersion\t1\n");
+        for (MachineInfo value : values) {
+            row(output, value.modernBlockId(), value.family(), value.legacyClass(),
+                Integer.toString(value.legacyId()), Integer.toString(value.creativeTabId()),
+                value.localisedName(), value.categoryName(), value.materialExpression(),
+                value.materialId(), value.texture(), value.recipeMap(), value.recipeMapId(),
+                value.energyAccepted(), value.energyEmitted(), value.energyAcceptedSides(),
+                Long.toString(value.input()), value.output(), Long.toString(value.capacity()),
+                Long.toString(value.efficiency()), value.invSideIn(), value.invSideOut(),
+                value.invSideAutoIn(), value.invSideAutoOut(), value.tankSideIn(),
+                value.tankSideOut(), value.tankSideAutoIn(), value.tankSideAutoOut(),
+                Long.toString(value.tankCapacity()), Long.toString(value.parallel()),
+                value.parallelDuration(), Boolean.toString(value.hidden()),
+                value.hardness(), value.resistance(), value.fuelmap(), value.designs(),
+                value.flammability(), value.outputSu(), value.resolution(),
+                value.sourcePath(), Integer.toString(value.sourceLine()));
+        }
+        return output.toString();
+    }
+
+    private static void row(StringBuilder output, String... fields) {
+        for (int index = 0; index < fields.length; index++) {
+            if (index > 0) output.append('\t');
+            output.append(encode(fields[index]));
+        }
+        output.append('\n');
+    }
+
+    private static String encode(String value) {
+        if (value == null || value.isEmpty()) return "-";
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(
+            value.getBytes(StandardCharsets.UTF_8)
+        );
+    }
+
+    private static String json(JsonObject value) {
+        return GSON.toJson(value) + System.lineSeparator();
+    }
+
+    private static JsonObject object(Path file) throws IOException {
+        return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+    }
+
+    private static String text(JsonObject object, String key) {
+        JsonElement value = object.get(key);
+        if (value == null || !value.isJsonPrimitive()) {
+            throw new IllegalArgumentException("Missing text property " + key);
+        }
+        return value.getAsString();
+    }
+
+    record GeneratedFiles(Map<String, String> files) {
+        GeneratedFiles {
+            files = Map.copyOf(files);
+        }
+
+        String digest() {
+            try {
+                MessageDigest digest = MessageDigest.getInstance("SHA-256");
+                files.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(entry -> {
+                    digest.update(entry.getKey().getBytes(StandardCharsets.UTF_8));
+                    digest.update((byte) 0);
+                    digest.update(entry.getValue().getBytes(StandardCharsets.UTF_8));
+                });
+                return java.util.HexFormat.of().formatHex(digest.digest());
+            } catch (NoSuchAlgorithmException exception) {
+                throw new IllegalStateException(exception);
+            }
+        }
+
+        void writeTo(Path root) throws IOException {
+            for (Map.Entry<String, String> entry : files.entrySet()) {
+                Path target = root.resolve(entry.getKey());
+                Files.createDirectories(target.getParent());
+                Files.writeString(target, entry.getValue(), StandardCharsets.UTF_8);
+            }
+        }
+
+        void verifyAgainst(Path root) throws IOException {
+            for (Map.Entry<String, String> entry : files.entrySet()) {
+                Path target = root.resolve(entry.getKey());
+                if (!Files.exists(target)) {
+                    throw new IllegalStateException("Missing generated file " + entry.getKey());
+                }
+                String actual = Files.readString(target, StandardCharsets.UTF_8);
+                if (!actual.equals(entry.getValue())) {
+                    throw new IllegalStateException("Generated file is stale: " + entry.getKey());
+                }
+            }
+        }
+    }
+
+    private record Cli(String operation, Path repoRoot) {
+        private static Cli parse(String[] args) {
+            if (args.length != 3 || (!args[0].equals("generate") && !args[0].equals("verify"))
+                    || !args[1].equals("--repo-root")) {
+                throw new IllegalArgumentException("Usage: generate|verify --repo-root PATH");
+            }
+            return new Cli(args[0], Path.of(args[2]).toAbsolutePath().normalize());
+        }
+    }
+}

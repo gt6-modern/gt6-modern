@@ -620,11 +620,9 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
                     List.of("PacketEnergyBufferTest", "EnergyConductorTest", "CompleteTransportCatalogTest")
                 ));
             } else {
-                entries.add(resolution(
-                    key, "PARTIALLY_MIGRATED", "T127E:" + snake(legacyId), "",
-                    "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-                    List.of("CompleteEnergyCatalogTest", "PacketEnergyBufferTest")
-                ));
+                // Machine-bearing energy classes are resolved by T127E (batch 006) once their
+                // concrete machine catalog exists; T127D itself no longer emits PARTIALLY_MIGRATED
+                // entries for them to avoid duplicate T120 source keys across batches.
             }
         }
         for (JsonElement element : categories.getAsJsonArray("multitile_registrations")) {

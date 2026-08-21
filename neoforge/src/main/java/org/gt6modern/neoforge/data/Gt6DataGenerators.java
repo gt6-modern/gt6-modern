@@ -49,6 +49,10 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeClient(),
+            new MachineBlockAssetsProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
             new TransportConnectionModelProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(

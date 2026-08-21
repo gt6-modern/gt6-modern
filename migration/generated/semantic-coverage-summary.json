@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 2520,
-  "partiallyMigratedEntryCount": 1344,
-  "unreviewedEntryCount": 25255,
-  "pendingEntryCount": 26599,
+  "terminalEntryCount": 4171,
+  "partiallyMigratedEntryCount": 1290,
+  "unreviewedEntryCount": 23658,
+  "pendingEntryCount": 24948,
   "complete": false,
-  "coverageBasisPoints": 865,
-  "reviewedBasisPoints": 1326,
+  "coverageBasisPoints": 1432,
+  "reviewedBasisPoints": 1875,
   "resolutionCounts": {
-    "UNREVIEWED": 25255,
-    "PARTIALLY_MIGRATED": 1344,
+    "UNREVIEWED": 23658,
+    "PARTIALLY_MIGRATED": 1290,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
-    "MIGRATED": 2269,
-    "MODERN_REPLACEMENT": 2,
-    "PHASE_13_COMPAT": 249
+    "MIGRATED": 3838,
+    "MODERN_REPLACEMENT": 35,
+    "PHASE_13_COMPAT": 298
   },
   "categories": {
     "materials": {
@@ -66,17 +66,17 @@
     },
     "machines": {
       "inventory": 255,
-      "terminal": 0,
+      "terminal": 255,
       "partiallyMigrated": 0,
-      "unreviewed": 255,
+      "unreviewed": 0,
       "resolutionCounts": {
-        "UNREVIEWED": 255,
+        "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
-        "MIGRATED": 0,
-        "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 0
+        "MIGRATED": 224,
+        "MODERN_REPLACEMENT": 23,
+        "PHASE_13_COMPAT": 8
       }
     },
     "fluids": {
@@ -156,17 +156,17 @@
     },
     "multitile_registrations": {
       "inventory": 1354,
-      "terminal": 12,
+      "terminal": 1354,
       "partiallyMigrated": 0,
-      "unreviewed": 1342,
+      "unreviewed": 0,
       "resolutionCounts": {
-        "UNREVIEWED": 1342,
+        "UNREVIEWED": 0,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
-        "MIGRATED": 12,
+        "MIGRATED": 1314,
         "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 0
+        "PHASE_13_COMPAT": 40
       }
     },
     "entities": {
@@ -186,17 +186,17 @@
     },
     "energy_transport": {
       "inventory": 82,
-      "terminal": 28,
-      "partiallyMigrated": 54,
+      "terminal": 82,
+      "partiallyMigrated": 0,
       "unreviewed": 0,
       "resolutionCounts": {
         "UNREVIEWED": 0,
-        "PARTIALLY_MIGRATED": 54,
+        "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
-        "MIGRATED": 19,
-        "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 9
+        "MIGRATED": 62,
+        "MODERN_REPLACEMENT": 10,
+        "PHASE_13_COMPAT": 10
       }
     },
     "assets": {

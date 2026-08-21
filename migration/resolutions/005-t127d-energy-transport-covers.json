@@ -896,80 +896,10 @@
       ]
     },
     {
-      "sourceEntryKey": "energy_transport/multitileentitybatterybox-4771ff1db51604a9",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_battery_box",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitybatteryboxlarge-d813f0c1e8d2abb3",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_battery_box_large",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityboilertank-f24bde3b1cc2c08b",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_boiler_tank",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitycoolerelectric-02799b4a9885ab74",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_cooler_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/multitileentitycoolerflux-afaa642a18b26b12",
       "resolution": "PHASE_13_COMPAT",
       "decision": "D073",
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitycrystalcharger-8bdf1df1e3844e00",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_crystal_charger",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitycrystalchargerlarge-eaf1b4f3921ea5f0",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_crystal_charger_large",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitydynamoelectric-d032465eaa9a37e1",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_dynamo_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitydynamoflux-661d2010b52698af",
@@ -978,130 +908,10 @@
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
     },
     {
-      "sourceEntryKey": "energy_transport/multitileentityengineelectric-1c7d57ec663b0b03",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_engine_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/multitileentityengineflux-cb6f392522d8d59a",
       "resolution": "PHASE_13_COMPAT",
       "decision": "D073",
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityenginerotation-ad53c73f951b4c9c",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_engine_rotation",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityenginesteam-b10f95f1521542f1",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_engine_steam",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygearbox-1e8e0d63b95d799c",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_gear_box",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorbrick-ef3bf271fda7cddd",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_brick",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorfluidbed-c40c30974ea81e02",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_fluid_bed",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorgas-ab2aacd3f0125290",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_gas",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorhotfluid-e400b594d6c65b9c",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_hot_fluid",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorliquid-b0f895d900346780",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_liquid",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratormetal-946a9a108dd18784",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_metal",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitygeneratorsolid-0b915c9c3218798b",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_generator_solid",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityheaterelectric-b69b845fb5d94535",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_heater_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
     },
     {
       "sourceEntryKey": "energy_transport/multitileentityheaterflux-5fedd25e2b6a3395",
@@ -1110,70 +920,10 @@
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
     },
     {
-      "sourceEntryKey": "energy_transport/multitileentitylaserabsorberelectric-da7b6409b25d44fb",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_laser_absorber_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitylaserbuildcraft-ecbf88dbd8c614af",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_laser_buildcraft",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitylaserelectric-13f2467e756fb941",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_laser_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/multitileentitylaserflux-3cb70315a852a44e",
       "resolution": "PHASE_13_COMPAT",
       "decision": "D073",
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitylongdistancetransformer-aeb3e7af83ec7ab4",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_long_distance_transformer",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitymagicfieldabsorber-27ff50b95000aece",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_magic_field_absorber",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitymagnetelectric-46940873437f790a",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_magnet_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitymagnetflux-79da3bdf2e291a45",
@@ -1182,30 +932,10 @@
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
     },
     {
-      "sourceEntryKey": "energy_transport/multitileentitymotorelectric-4bbb81131e40004e",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_motor_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/multitileentitymotorflux-f4e53cf9df51d173",
       "resolution": "PHASE_13_COMPAT",
       "decision": "D073",
       "evidence": "The class exists only to bridge foreign IC2/RF/BuildCraft-style APIs; native GT6 packets remain independent and the foreign bridge is isolated to Phase 13."
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitymotorliquid-734afaf609a76f33",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_motor_liquid",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitypipefluid-d362116db63ff210",
@@ -1227,176 +957,6 @@
         "PacketEnergyBufferTest",
         "EnergyConductorTest",
         "CompleteTransportCatalogTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityquantumenergizerlaser-181042fbf0d64a24",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_quantum_energizer_laser",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorcore-1b0e59047c7db7f4",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_core",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorcore1x1-933b099ccaad1825",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_core1x1",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorcore2x2-b9edafa08ee2cab3",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_core2x2",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodabsorber-115df880c0f64462",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_absorber",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodbase-f0da462f48b7e6b4",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_base",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodbreeder-26fd48a199b360a8",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_breeder",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorroddepleted-c406a7737e9b3699",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_depleted",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodmoderator-c8f85e5f46ff314d",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_moderator",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodnuclear-22194aa1cdf7dab8",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_nuclear",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodproduct-ada578da3a2cdfec",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_product",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityreactorrodreflector-80a1eb5cf25ebf38",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_reactor_rod_reflector",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitysolarpanelelectric-e746c5a44bf3b826",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_solar_panel_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitytransformerelectric-5bb000ac819f7ecd",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_transformer_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitytransformerrotation-5f4cb06f72080f77",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_transformer_rotation",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityturbinesteam-b8ac764027782127",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_turbine_steam",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentitywirebundledelectric-9afd783527537a1b",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_wire_bundled_electric",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
       ]
     },
     {
@@ -1455,36 +1015,6 @@
       ]
     },
     {
-      "sourceEntryKey": "energy_transport/multitileentityzpmdechargereu-4d339bf88922ba57",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_zpm_decharger_eu",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/multitileentityzpmdechargerqu-6dca4dd7c911aa70",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:multi_tile_entity_zpm_decharger_qu",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase08battery-894c36b3d3f50cc2",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base08_battery",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/tileentitybase09connector-842dfea935ae98a1",
       "resolution": "MIGRATED",
       "target": "gt6modern:energy_transport_boundary",
@@ -1493,16 +1023,6 @@
         "PacketEnergyBufferTest",
         "EnergyConductorTest",
         "CompleteTransportCatalogTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase09powercell-3b4786d38396c1c5",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base09_power_cell",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
       ]
     },
     {
@@ -1517,46 +1037,6 @@
       ]
     },
     {
-      "sourceEntryKey": "energy_transport/tileentitybase10energybatbox-a55933d5a2972496",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base10_energy_bat_box",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase10energyconverter-6ca1dc7c0859b24e",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base10_energy_converter",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase11bidirectional-0a10dbff96466065",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base11_bidirectional",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase11bipolar-8b8df0b3894350be",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base11_bipolar",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
       "sourceEntryKey": "energy_transport/tileentitybase11connectorstraight-aadf13126be79d8c",
       "resolution": "MIGRATED",
       "target": "gt6modern:energy_transport_boundary",
@@ -1565,26 +1045,6 @@
         "PacketEnergyBufferTest",
         "EnergyConductorTest",
         "CompleteTransportCatalogTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase11motor-f39b42b4eff55850",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base11_motor",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "energy_transport/tileentitybase11twotypes-ed2685591ab4d099",
-      "resolution": "PARTIALLY_MIGRATED",
-      "target": "T127E:tile_entity_base11_twotypes",
-      "evidence": "T127D supplies the exact native energy family and connector boundary used by this machine class; its inventories, conversion/process state and world behavior belong to T127E.",
-      "testEvidence": [
-        "CompleteEnergyCatalogTest",
-        "PacketEnergyBufferTest"
       ]
     },
     {

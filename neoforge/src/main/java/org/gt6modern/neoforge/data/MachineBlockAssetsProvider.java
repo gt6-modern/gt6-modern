@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.DataProvider;
+import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+/**
+ * Catalog-driven blockstate/block-model/item-model generation for every T127E machine
+ * block, including the '/' paths inside the registry id (e.g. machine/autotool/15001).
+ */
+public final class MachineBlockAssetsProvider implements DataProvider {
+    private static final String PLACEHOLDER_TEXTURE = "minecraft:block/iron_block";
+
+    private final PackOutput output;
+
+    public MachineBlockAssetsProvider(PackOutput output) {
+        this.output = output;
+    }
+
+    @Override
+    public CompletableFuture<?> run(CachedOutput cache) {
+        List<CompletableFuture<?>> writes = new ArrayList<>();
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            String path = id.getPath(); // e.g. machine/autotool/15001
+            writes.add(DataProvider.saveStable(
+                cache,
+                blockstateJson(id),
+                output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                    .resolve("blockstates").resolve(path + ".json")
+            ));
+            writes.add(DataProvider.saveStable(
+                cache,
+                cubeAllJson(),
+                output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                    .resolve("models/block").resolve(path + ".json")
+            ));
+            writes.add(DataProvider.saveStable(
+                cache,
+                itemJson(id),
+                output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                    .resolve("models/item").resolve(path + ".json")
+            ));
+        }
+        return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    @Override
+    public String getName() {
+        return "Machine block assets: " + Gt6ModernCore.MOD_ID;
+    }
+
+    private static JsonObject blockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonArray variants = new JsonArray();
+        JsonObject north = new JsonObject();
+        north.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+        variants.add(north);
+        root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject cubeAllJson() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", PLACEHOLDER_TEXTURE);
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
+        root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject itemJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive(
+            Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
+        ));
+        return root;
+    }
+}

@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+/** Catalog-driven world shell for every T127E machine variant. */
+public final class MachineBlock extends BaseEntityBlock {
+    public static final MapCodec<MachineBlock> CODEC = simpleCodec(MachineBlock::new);
+    private final NamespacedId machineId;
+    private final MachineCatalogEntry entry;
+
+    public MachineBlock(BlockBehaviour.Properties properties) {
+        super(properties);
+        this.machineId = null;
+        this.entry = null;
+        registerDefaultState(
+            stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
+        );
+    }
+
+    public MachineBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
+        super(properties);
+        this.machineId = entry.id();
+        this.entry = entry;
+        registerDefaultState(
+            stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
+        );
+    }
+
+    public NamespacedId machineId() {
+        return machineId;
+    }
+
+    public MachineCatalogEntry entry() {
+        return entry;
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(
+            HorizontalDirectionalBlock.FACING,
+            context.getHorizontalDirection().getOpposite()
+        );
+    }
+
+    @Override
+    protected void createBlockStateDefinition(
+        StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
+    ) {
+        builder.add(HorizontalDirectionalBlock.FACING);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return entry == null ? null : new MachineBlockEntity(pos, state, machineId);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+        Level level,
+        BlockState state,
+        BlockEntityType<T> type
+    ) {
+        if (level.isClientSide || entry == null) return null;
+        BlockEntityType<?> familyType = Gt6BlockEntities.familyType(entry.family());
+        if (familyType == null || familyType != type) return null;
+        return (BlockEntityTicker<T>) (BlockEntityTicker<?>) (
+            net.minecraft.world.level.Level tickLevel,
+            BlockPos tickPos,
+            BlockState tickState,
+            BlockEntity tickEntity
+        ) -> MachineBlockEntity.serverTick(
+            tickLevel, tickPos, tickState, (MachineBlockEntity) tickEntity
+        );
+    }
+}
