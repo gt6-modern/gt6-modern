@@ -57,7 +57,9 @@
 - core：`MachineFamily`/`MachineCatalog`/`MachineCatalogEntry` + `EnergyMachineState`（守恒/显式溢出损失/暂停/快照）+ `StarterRecipeMaps` 扩至 68 个 recipe map。
 - neoforge：`MachineBlock`/`MachineBlockEntity`（能量族壳、native packet 能力、schema-1 NBT）、每族 BlockEntityType、`MachineBlockAssetsProvider` 生成 1,354 机器 block 的 blockstate/model（loot 由 self-drop）。
 - 验证：`check`/全模块 `test`/`build` 通过；两次 `runData`（13,661 文件，第二次 zero writes）；T127D digest 因 54 条移交变化（`7e7b6fb7`）。
-- 未做：远端容器专服/客户端验收（需要 SSH 授权）、`qa/run-acceptance.sh`、完整 GUI（T127F/H）、multiblock 形成校验、basic_processing 全族物品/流体能力接入。
+- 完整自动验收（WSL Docker 容器）通过：`qa/run-acceptance.sh` 全绿（build/datagen/专服世界场景 Phase5-9+保存重启/xvfb 客户端）；Core 151、NeoForge 167 测试；JAR SHA-256 `7febe4d769db7be01925517fc7c56bc9ff1bda659c1e25b9d884ed9778210250`。
+- 重要：远端构建器 `192.168.88.9` 不可达（用户确认"那是别处的"）；改用本机 WSL Docker（`eclipse-temurin:21-jdk` 容器 `gt6-acceptance`）执行验收。容器内验收跑 `/acceptance-ws` 副本（避开 Windows 挂载的 build 目录删除锁问题），Gradle 缓存 `GRADLE_USER_HOME=/root/.gradle-fresh`，`acceptance-ws` 的 JSON/TSV 需先 `sed -i 's/\r$//'` 归一化行尾（Windows CRLF vs Linux LF）。
+- 未做：完整 GUI（T127F/H）、multiblock 形成校验、basic_processing 全族物品/流体能力接入。
 
 ### 2026-08-20 会话：许可证整理 + 子模块初始化
 

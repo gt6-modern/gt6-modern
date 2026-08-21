@@ -49,10 +49,12 @@ T127D 的 54 条机器类 `PARTIALLY_MIGRATED` 移交 T127E（005 不再输出�
 - `:migration-tools:generateMachineCatalog` / `verifyMachineCatalog`：通过，digest `5c2d1da68c0426e7fe3d2173dce0ad99f8d0cc7fed9b375884cd3fb182fa3cf4`；
 - `:migration-tools:test`：全通过（含新 `LegacyMachineCatalogGeneratorTest`）；
 - `verifySemanticCoverage`：通过，ledger digest `e492b3ac0d29f503da4fb376e04b43f262bced7842b42964c6c7e740f3e32ce8`；
-- `:core:test`：全通过（143 → 含 EnergyMachineStateTest/MachineCatalogTest）；
-- `:neoforge:test`：全通过（164 → 含 MachineBlockEntityTest）；
+- `:core:test`：全通过（含 EnergyMachineStateTest/MachineCatalogTest）；
+- `:neoforge:test`：全通过（含 MachineBlockEntityTest）；
 - 两次 `runData`：13,661 文件，第二次 zero writes（确定性）；
-- `./gradlew build`：通过。
+- `./gradlew build`：通过；
+- 修复：机器 blockstate 的 `variants` 由数组改为 object（提交 `613f3c0`），真实客户端加载验证通过；
+- **完整自动验收（WSL Docker 容器 `eclipse-temurin:21-jdk`，`qa/run-acceptance.sh`）：全部通过** —— 构建/单元测试通过、Datagen 一致性通过、真实专用服务器世界测试通过（Phase 5 能量链、Phase 6 流体、Phase 8 传输、Phase 9 红石/过滤/覆板 + 保存重启）、无界面客户端资源加载通过；Core 151 测试、NeoForge 167 测试；测试 JAR SHA-256 `7febe4d769db7be01925517fc7c56bc9ff1bda659c1e25b9d884ed9778210250`。
 
 ## 3. 有意差异（D075）
 
