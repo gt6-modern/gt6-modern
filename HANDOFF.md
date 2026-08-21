@@ -49,6 +49,16 @@
 - `7c99ad0` — T127C：完整基础流体、别名和固定容器目录；
 - `4f5159f` — T127D：公共能源、运输和覆板地基。
 
+### 2026-08-21 会话：T127E 完整机器与多方块目录（第一阶段完成）
+
+- 提交 `316b4a6` — `Complete T127E machine and multiblock catalog`（含 `.gitignore` 的 `**/bin/` 清理）。
+- 新增 `LegacyMachineCatalogGenerator`：从固定旧版 loader 解析 **1,354 个活跃机器注册变体**，归入 26 个行为族（无 unknown），输出 `machine-catalog.json` + `-summary.json` + core TSV + `resolutions/006-t127e-machines.json`。
+- T128 语义账本：`machines` 255/255、`multitile_registrations` 1,354/1,354、`energy_transport` 82/82 全部终态（全局 4,171 终态 / 1,290 部分 / 23,658 未审核）；T127D 的 54 条机器类 PARTIALLY_MIGRATED 移交 T127E。
+- core：`MachineFamily`/`MachineCatalog`/`MachineCatalogEntry` + `EnergyMachineState`（守恒/显式溢出损失/暂停/快照）+ `StarterRecipeMaps` 扩至 68 个 recipe map。
+- neoforge：`MachineBlock`/`MachineBlockEntity`（能量族壳、native packet 能力、schema-1 NBT）、每族 BlockEntityType、`MachineBlockAssetsProvider` 生成 1,354 机器 block 的 blockstate/model（loot 由 self-drop）。
+- 验证：`check`/全模块 `test`/`build` 通过；两次 `runData`（13,661 文件，第二次 zero writes）；T127D digest 因 54 条移交变化（`7e7b6fb7`）。
+- 未做：远端容器专服/客户端验收（需要 SSH 授权）、`qa/run-acceptance.sh`、完整 GUI（T127F/H）、multiblock 形成校验、basic_processing 全族物品/流体能力接入。
+
 ### 2026-08-20 会话：许可证整理 + 子模块初始化
 
 - `1fa7c98` — 删除捆绑的第三方许可证文本（`LICENSE.GPL-3.0`、`LICENSE.LESSER`、`LICENSES/CC0-1.0.txt`、`LICENSES/CC-BY-NC-4.0.txt`），根目录只剩 `LICENSE`（AGPL-3.0）；同步更新 README、THIRD_PARTY_NOTICES、D074、T002、PARITY_MATRIX 共 5 处引用。
@@ -160,7 +170,7 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 
 ## Next Steps
 
-### 当前唯一任务：T127E — Complete machine and multiblock catalog
+### 当前唯一任务：T127F — Complete recipes and progression
 
 目标是迁移全部 GT6 自有机器、发电机、储能设备和多方块结构，不接受只做少量代表性机器后宣告完成。
 
