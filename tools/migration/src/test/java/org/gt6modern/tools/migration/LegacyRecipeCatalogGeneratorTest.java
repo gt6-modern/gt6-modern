@@ -32,6 +32,9 @@ class LegacyRecipeCatalogGeneratorTest {
                 RM.Smelter.addRecipe0(T, 16, 16, FL.make("molten.copper", 1),
                     FL.make("molten.annealedcopper", 1), ZL_IS);
                 RM.Canner.addFakeRecipe(T, 16, 16, NI);
+                for (FluidStack tDye : DYE_FLUIDS[1]) RM.Bath.addRecipe1(T, 0, 16, ST.make(Blocks.grass, 1, W), FL.mul(tDye, 1, 24, T), NF, ST.make(BlocksGT.Grass, 1, 0));
+                GameRegistry.addRecipe(new AdvancedCraftingTool(), new Object[] {a, b});
+                RM.Crusher.addRecipe(T, ST.array(tInput), tOutput, NI, ZL_LONG, ZL_FS, ZL_FS, 64, 16, 0);
             }
         }
         """;
@@ -39,7 +42,7 @@ class LegacyRecipeCatalogGeneratorTest {
     @Test
     void commentCallsAreIgnoredAndMultiLineCallsAreJoined() {
         List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
-        assertEquals(6, entries.size(), "commented and fake calls must not produce entries");
+        assertEquals(9, entries.size(), "commented and fake calls must not produce entries");
         LegacyRecipeCatalogGenerator.RecipeEntry mortar = entries.get(0);
         assertEquals("src/main/java/gregtech/loaders/c/Loader_Sample.java", mortar.sourcePath());
         assertEquals(4, mortar.sourceLine());
@@ -90,6 +93,45 @@ class LegacyRecipeCatalogGeneratorTest {
         assertEquals("extended", passThrough.family());
         assertNull(passThrough.eut());
         assertEquals(128L, passThrough.duration());
+    }
+
+    @Test
+    void braceLessLoopBodiesAreLoopContext() {
+        List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
+        // Mirrors Loader_Recipes_Other.java L467: for (...) RM.Bath.addRecipe1(...);
+        LegacyRecipeCatalogGenerator.RecipeEntry bath = entries.get(6);
+        assertEquals("Bath", bath.mapSymbol());
+        assertEquals("unresolved", bath.status());
+        assertEquals("loop-context", bath.reason(),
+            "brace-less single-statement loop body must classify as loop-context");
+    }
+
+    @Test
+    void nonRmRawReceiverIsUnknownWithoutSignatureFields() {
+        List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
+        // Vanilla GameRegistry.addRecipe: not an RM map — must not inherit the
+        // raw template (flags.optimize shows argument 0, eut from index 8...).
+        LegacyRecipeCatalogGenerator.RecipeEntry vanilla = entries.get(7);
+        assertEquals("GameRegistry", vanilla.receiver());
+        assertEquals("", vanilla.mapSymbol());
+        assertEquals("unresolved", vanilla.status());
+        assertEquals("non-rm-receiver", vanilla.reason());
+        assertEquals("unknown", vanilla.family());
+        assertNull(vanilla.eut());
+        assertNull(vanilla.duration());
+        assertNull(vanilla.specialValue());
+        assertTrue(vanilla.flags().get("optimize").isJsonNull(),
+            "non-RM receiver must not extract signature flags");
+
+        // RM raw addRecipe still gets the raw template.
+        LegacyRecipeCatalogGenerator.RecipeEntry rmRaw = entries.get(8);
+        assertEquals("Crusher", rmRaw.mapSymbol());
+        assertEquals("raw", rmRaw.family());
+        assertEquals(64L, rmRaw.duration());
+        assertEquals(16L, rmRaw.eut());
+        assertEquals(0L, rmRaw.specialValue());
+        assertEquals("unresolved", rmRaw.status());
+        assertEquals("dynamic-argument", rmRaw.reason());
     }
 
     @Test

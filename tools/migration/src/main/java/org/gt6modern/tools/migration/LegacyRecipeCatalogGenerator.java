@@ -206,7 +206,13 @@ public final class LegacyRecipeCatalogGenerator {
             else break;
         }
         String family;
-        if (method.equals("addRecipe")) {
+        if (method.equals("addRecipe") && !rmReceiver) {
+            // The raw 11-argument template is an RM RecipeMap signature. Calls on
+            // other receivers (GameRegistry vanilla crafting, ArcFurnaceRecipe, ...)
+            // must not be forced through it: their argument positions are unrelated,
+            // so they stay "unknown" and no signature fields are extracted.
+            family = "unknown";
+        } else if (method.equals("addRecipe")) {
             family = "raw";
         } else if (leadingBooleans >= 5) {
             family = "extended";
@@ -449,6 +455,10 @@ public final class LegacyRecipeCatalogGenerator {
 
     /**
      * Returns [start, end) offset ranges that sit inside a for/while/do body.
+     *
+     * <p>Covers both braced bodies ({@code for(...) { ... }}) and brace-less
+     * single-statement bodies ({@code for(...) stmt;}) — the latter ends at the
+     * first top-level {@code ;} after the loop head.
      */
     static List<int[]> loopRegions(String source) {
         List<int[]> regions = new ArrayList<>();
@@ -456,16 +466,17 @@ public final class LegacyRecipeCatalogGenerator {
         int loopDepth = 0;
         int regionStart = -1;
         boolean pendingLoop = false;
-        boolean escaped = false;
+        // Set after a for/while header whose next non-space char is not '{':
+        // the body is the single statement up to the next top-level ';'.
+        int statementBodyStart = -1;
+        int escaped = -1;
         for (int index = 0; index < source.length(); index++) {
             char current = source.charAt(index);
-            char next = index + 1 < source.length() ? source.charAt(index + 1) : '\0';
-            if (escaped) {
-                escaped = false;
+            if (index == escaped) {
                 continue;
             }
             if (current == '\\') {
-                escaped = true;
+                escaped = index + 1;
                 continue;
             }
             if (current == '"') {
@@ -474,6 +485,19 @@ public final class LegacyRecipeCatalogGenerator {
             }
             if (current == '\'') {
                 index = Math.min(source.length() - 1, index + 2);
+                continue;
+            }
+            if (statementBodyStart >= 0) {
+                // Tracking a brace-less loop body: it ends at the first ';'
+                // outside any nested parentheses (e.g. the call's own argument
+                // list). Nested blocks inside the statement (if/for) are
+                // approximated conservatively: a ';' anywhere ahead still ends
+                // the region, which is safe because a call starting inside the
+                // statement is what matters.
+                if (current == ';') {
+                    regions.add(new int[] {statementBodyStart, index + 1});
+                    statementBodyStart = -1;
+                }
                 continue;
             }
             if (Character.isLetter(current)) {
@@ -493,8 +517,16 @@ public final class LegacyRecipeCatalogGenerator {
                     }
                     while (cursor < source.length()
                             && Character.isWhitespace(source.charAt(cursor))) cursor++;
-                    pendingLoop = cursor < source.length()
-                            && source.charAt(cursor) == '{';
+                    if (cursor < source.length() && source.charAt(cursor) == '{') {
+                        pendingLoop = true;
+                    } else if (cursor < source.length() && word.equals("do")) {
+                        // do-while without braces or with braces both handled below.
+                        pendingLoop = false;
+                        statementBodyStart = cursor;
+                    } else if (cursor < source.length()) {
+                        // Brace-less single-statement body.
+                        statementBodyStart = cursor;
+                    }
                 }
                 index = end - 1;
                 continue;

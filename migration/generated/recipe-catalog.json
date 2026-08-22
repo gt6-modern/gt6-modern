@@ -10,12 +10,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(MAGNIFYING_GLASS , lens , typemin(1), MT.Glass)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(MAGNIFYING_GLASS , lens , typemin(1), MT.Glass)",
@@ -31,12 +29,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(HARDHAMMER , toolHeadHammer , new Nor(WOOD, BOUNCY, STRETCHY))"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(HARDHAMMER , toolHeadHammer , new Nor(WOOD, BOUNCY, STRETCHY))",
@@ -52,12 +48,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SOFTHAMMER , toolHeadHammer , new Or (WOOD, BOUNCY, STRETCHY), MT.Rubber)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SOFTHAMMER , toolHeadHammer , new Or (WOOD, BOUNCY, STRETCHY), MT.Rubber)",
@@ -73,12 +67,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SWORD , toolHeadSword )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SWORD , toolHeadSword )",
@@ -94,12 +86,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(BUILDERWAND , toolHeadBuilderwand , MT.YellowSapphire)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(BUILDERWAND , toolHeadBuilderwand , MT.YellowSapphire)",
@@ -115,12 +105,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(CONSTRUCTION_PICK, toolHeadConstructionPickaxe)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(CONSTRUCTION_PICK, toolHeadConstructionPickaxe)",
@@ -136,12 +124,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(GEM_PICK , toolHeadPickaxeGem , MT.Amber)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(GEM_PICK , toolHeadPickaxeGem , MT.Amber)",
@@ -157,12 +143,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(PICKAXE , toolHeadPickaxe , MT.Bronze)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(PICKAXE , toolHeadPickaxe , MT.Bronze)",
@@ -178,12 +162,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SHOVEL , toolHeadShovel , MT.Bronze)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SHOVEL , toolHeadShovel , MT.Bronze)",
@@ -199,12 +181,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SPADE , toolHeadSpade )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SPADE , toolHeadSpade )",
@@ -220,12 +200,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(AXE , toolHeadAxe , MT.Bronze)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(AXE , toolHeadAxe , MT.Bronze)",
@@ -241,12 +219,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(DOUBLE_AXE , toolHeadAxeDouble )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(DOUBLE_AXE , toolHeadAxeDouble )",
@@ -262,12 +238,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(HOE , toolHeadHoe , MT.WOODS.Birch)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(HOE , toolHeadHoe , MT.WOODS.Birch)",
@@ -283,12 +257,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SENSE , toolHeadSense )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SENSE , toolHeadSense )",
@@ -304,12 +276,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(PLOW , toolHeadPlow , MT.WOODS.Spruce)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(PLOW , toolHeadPlow , MT.WOODS.Spruce)",
@@ -325,12 +295,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(FILE , toolHeadFile , MT.Pb)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(FILE , toolHeadFile , MT.Pb)",
@@ -346,12 +314,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(CHISEL , toolHeadChisel , MT.Pb)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(CHISEL , toolHeadChisel , MT.Pb)",
@@ -367,12 +333,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SCREWDRIVER , toolHeadScrewdriver )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SCREWDRIVER , toolHeadScrewdriver )",
@@ -388,12 +352,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingTool(SAW , toolHeadSaw )"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingTool(SAW , toolHeadSaw )",
@@ -12484,13 +12446,10 @@
       },
       "receiver": "mTargetRecipeMap",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "specialValue": 0,
-      "flags": {
-        "optimize": "T"
-      },
+      "flags": {},
       "args": [
         {
           "text": "T",
@@ -15731,7 +15690,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 0,
       "duration": 2048,
       "flags": {
@@ -15802,7 +15761,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 0,
       "duration": 2048,
       "flags": {
@@ -15873,7 +15832,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 0,
       "duration": 2048,
       "flags": {
@@ -15962,7 +15921,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 0,
       "duration": 2048,
       "flags": {
@@ -16051,7 +16010,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 240,
       "flags": {
@@ -17529,7 +17488,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 160,
       "flags": {
@@ -22473,7 +22432,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 256,
       "flags": {
@@ -23220,7 +23179,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -23498,7 +23457,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 144,
       "flags": {
@@ -26989,7 +26948,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 6144,
       "flags": {
@@ -28298,7 +28257,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 3840,
       "flags": {
@@ -31688,7 +31647,7 @@
       "method": "addRecipe0",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -32274,7 +32233,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -32543,7 +32502,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -32611,7 +32570,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 512,
       "flags": {
@@ -34388,7 +34347,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -34656,7 +34615,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -34723,7 +34682,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 512,
       "flags": {
@@ -36292,7 +36251,7 @@
       "method": "addRecipe0",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 64,
       "duration": 64,
       "flags": {
@@ -41202,7 +41161,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 1000,
       "flags": {
@@ -42667,7 +42626,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -42910,7 +42869,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -43153,7 +43112,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -43396,7 +43355,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -43639,7 +43598,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -43882,7 +43841,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -46335,7 +46294,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -46630,7 +46589,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -46689,7 +46648,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -48068,7 +48027,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -68450,7 +68409,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -74945,7 +74904,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 128,
       "flags": {
@@ -75012,7 +74971,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 64,
       "flags": {
@@ -79904,7 +79863,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -82647,7 +82606,7 @@
       "method": "addRecipe0",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -82764,7 +82723,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "flags": {
         "optimize": "T"
@@ -83216,13 +83175,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Steel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Steel , 1)",
@@ -83282,13 +83238,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Steel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Steel , 1)",
@@ -83348,13 +83301,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Steel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Steel , 1)",
@@ -83414,13 +83364,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Steel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Steel , 1)",
@@ -83480,13 +83427,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.MeteoricSteel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.MeteoricSteel , 1)",
@@ -83546,13 +83490,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.MeteoricSteel , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.MeteoricSteel , 1)",
@@ -83612,13 +83553,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.chunkGt.mat(MT.Netherite , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.chunkGt.mat(MT.Netherite , 1)",
@@ -83674,13 +83612,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.chunkGt.mat(MT.Netherite , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.chunkGt.mat(MT.Netherite , 1)",
@@ -83736,13 +83671,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.chunkGt.mat(MT.Netherite , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.chunkGt.mat(MT.Netherite , 1)",
@@ -83798,13 +83730,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.chunkGt.mat(MT.Netherite , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.chunkGt.mat(MT.Netherite , 1)",
@@ -83860,13 +83789,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Constantan , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Constantan , 2)",
@@ -83922,13 +83848,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Constantan , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Constantan , 2)",
@@ -83984,13 +83907,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Constantan , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Constantan , 2)",
@@ -84046,13 +83966,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Constantan , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Constantan , 2)",
@@ -84108,13 +84025,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Electrum , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Electrum , 2)",
@@ -84170,13 +84084,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Electrum , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Electrum , 2)",
@@ -84232,13 +84143,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Electrum , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Electrum , 2)",
@@ -84294,13 +84202,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Electrum , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Electrum , 2)",
@@ -84356,13 +84261,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.TinAlloy , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.TinAlloy , 2)",
@@ -84418,13 +84320,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.TinAlloy , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.TinAlloy , 2)",
@@ -84480,13 +84379,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.TinAlloy , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.TinAlloy , 2)",
@@ -84542,13 +84438,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.TinAlloy , 2)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.TinAlloy , 2)",
@@ -84604,13 +84497,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.PurpleAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.PurpleAlloy , 1)",
@@ -84666,13 +84556,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.PurpleAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.PurpleAlloy , 1)",
@@ -84728,13 +84615,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.PurpleAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.PurpleAlloy , 1)",
@@ -84790,13 +84674,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.PurpleAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.PurpleAlloy , 1)",
@@ -84852,13 +84733,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Invar , 3)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Invar , 3)",
@@ -84924,13 +84802,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Invar , 3)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Invar , 3)",
@@ -84996,13 +84871,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Bronze , 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Bronze , 4)",
@@ -85078,13 +84950,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Bronze , 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Bronze , 4)",
@@ -85160,13 +85029,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Brass , 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Brass , 4)",
@@ -85242,13 +85108,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.Brass , 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.Brass , 4)",
@@ -85324,13 +85187,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.RedAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.RedAlloy , 1)",
@@ -85416,13 +85276,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.RedAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.RedAlloy , 1)",
@@ -85508,13 +85365,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.BlueAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.BlueAlloy , 1)",
@@ -85600,13 +85454,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.BlueAlloy , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.BlueAlloy , 1)",
@@ -85692,13 +85543,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.ElectrotineAlloy, 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.ElectrotineAlloy, 1)",
@@ -85784,13 +85632,10 @@
       },
       "receiver": "ArcFurnaceRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "outputChance": 512,
-      "flags": {
-        "optimize": "OP.ingot.mat(MT.ElectrotineAlloy, 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.ingot.mat(MT.ElectrotineAlloy, 1)",
@@ -85876,12 +85721,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "ST.make(Blocks.gravel , 1, 0)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "ST.make(Blocks.gravel , 1, 0)",
@@ -85915,12 +85758,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "ST.make(Blocks.sand , 1, 0)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "ST.make(Blocks.sand , 1, 0)",
@@ -85954,12 +85795,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "ST.make(Items.flint , 2, 0)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "ST.make(Items.flint , 2, 0)",
@@ -85993,12 +85832,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dust .mat(MT.Glowstone, 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dust .mat(MT.Glowstone, 4)",
@@ -86033,12 +85870,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "IL.Dye_Bonemeal .get(4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "IL.Dye_Bonemeal .get(4)",
@@ -86072,12 +85907,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.blockDust.mat(MT.Glass , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.blockDust.mat(MT.Glass , 1)",
@@ -86108,12 +85941,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dust .mat(MT.Glass , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dust .mat(MT.Glass , 1)",
@@ -86144,12 +85975,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.blockDust.mat(MT.Obsidian , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.blockDust.mat(MT.Obsidian , 1)",
@@ -86185,12 +86014,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dust .mat(tMat , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dust .mat(tMat , 1)",
@@ -86226,12 +86053,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dust .mat(tMat , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dust .mat(tMat , 1)",
@@ -86267,12 +86092,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dustTiny .mat(tMat , 4)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dustTiny .mat(tMat , 4)",
@@ -86308,12 +86131,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "ST.make(Items.string , 4, 0)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "ST.make(Items.string , 4, 0)",
@@ -86347,12 +86168,10 @@
       },
       "receiver": "CrusherRecipe",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "OP.dust.mat(tMat , 1)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "OP.dust.mat(tMat , 1)",
@@ -86703,12 +86522,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(oreRaw , gem , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(oreRaw , gem , 1, F)",
@@ -86724,12 +86541,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(oreRaw , rawOreChunk , 3, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(oreRaw , rawOreChunk , 3, F)",
@@ -86745,12 +86560,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushed , crushedTiny , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushed , crushedTiny , 9, F)",
@@ -86766,12 +86579,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushed , gemFlawed , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushed , gemFlawed , 1, F)",
@@ -86787,12 +86598,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushedPurified , crushedPurifiedTiny , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushedPurified , crushedPurifiedTiny , 9, F)",
@@ -86808,12 +86617,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushedPurified , gemFlawed , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushedPurified , gemFlawed , 1, F)",
@@ -86829,12 +86636,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushedCentrifuged , crushedCentrifugedTiny , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushedCentrifuged , crushedCentrifugedTiny , 9, F)",
@@ -86850,12 +86655,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(crushedCentrifuged , gemFlawed , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(crushedCentrifuged , gemFlawed , 1, F)",
@@ -86871,12 +86674,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(ingot , nugget , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(ingot , nugget , 9, F)",
@@ -86892,12 +86693,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(ingot , chunkGt , 4, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(ingot , chunkGt , 4, F)",
@@ -86913,12 +86712,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(billet , nugget , 6, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(billet , nugget , 6, F)",
@@ -86934,12 +86731,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(dust , dustTiny , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(dust , dustTiny , 9, F)",
@@ -86955,12 +86750,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(dust , dustSmall , 4, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(dust , dustSmall , 4, F)",
@@ -86976,12 +86769,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(dustTiny , dustDiv72 , 8, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(dustTiny , dustDiv72 , 8, F)",
@@ -86997,12 +86788,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(dustSmall , dustDiv72 ,18, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(dustSmall , dustDiv72 ,18, F)",
@@ -87018,12 +86807,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockRaw , oreRaw , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockRaw , oreRaw , 9, F)",
@@ -87039,12 +86826,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockDust , dust , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockDust , dust , 9, F)",
@@ -87060,12 +86845,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockDust , dustSmall ,36, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockDust , dustSmall ,36, F)",
@@ -87081,12 +86864,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockIngot , ingot , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockIngot , ingot , 9, F)",
@@ -87102,12 +86883,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockIngot , chunkGt ,36, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockIngot , chunkGt ,36, F)",
@@ -87123,12 +86902,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockGem , gem , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockGem , gem , 9, F)",
@@ -87144,12 +86921,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockPlate , plate , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockPlate , plate , 9, F)",
@@ -87165,12 +86940,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(blockPlateGem , plateGem , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(blockPlateGem , plateGem , 9, F)",
@@ -87186,12 +86959,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(rawOreChunk , 3, oreRaw , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(rawOreChunk , 3, oreRaw , 1, F)",
@@ -87207,12 +86978,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(crushedTiny , 9, crushed , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(crushedTiny , 9, crushed , 1, F)",
@@ -87228,12 +86997,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(crushedPurifiedTiny , 9, crushedPurified , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(crushedPurifiedTiny , 9, crushedPurified , 1, F)",
@@ -87249,12 +87016,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(crushedCentrifugedTiny , 9, crushedCentrifuged , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(crushedCentrifugedTiny , 9, crushedCentrifuged , 1, F)",
@@ -87270,12 +87035,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 2, billet , 3, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 2, billet , 3, F)",
@@ -87291,12 +87054,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 3, nugget ,27, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 3, nugget ,27, F)",
@@ -87312,12 +87073,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 4, billet , 6, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 4, billet , 6, F)",
@@ -87333,12 +87092,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 5, nugget ,45, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 5, nugget ,45, F)",
@@ -87354,12 +87111,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 6, billet , 9, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 6, billet , 9, F)",
@@ -87375,12 +87130,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 7, nugget ,63, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 7, nugget ,63, F)",
@@ -87396,12 +87149,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 8, billet ,12, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 8, billet ,12, F)",
@@ -87417,12 +87168,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(ingot , 9, blockIngot , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(ingot , 9, blockIngot , 1, F)",
@@ -87438,12 +87187,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 2, nugget ,12, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 2, nugget ,12, F)",
@@ -87459,12 +87206,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 3, ingot , 2, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 3, ingot , 2, F)",
@@ -87480,12 +87225,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 4, nugget ,24, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 4, nugget ,24, F)",
@@ -87501,12 +87244,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 5, nugget ,30, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 5, nugget ,30, F)",
@@ -87522,12 +87263,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 6, ingot , 4, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 6, ingot , 4, F)",
@@ -87543,12 +87282,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 7, nugget ,42, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 7, nugget ,42, F)",
@@ -87564,12 +87301,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 8, nugget ,48, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 8, nugget ,48, F)",
@@ -87585,12 +87320,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(billet , 9, ingot , 6, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(billet , 9, ingot , 6, F)",
@@ -87606,12 +87339,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(chunkGt , 4, ingot , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(chunkGt , 4, ingot , 1, F)",
@@ -87627,12 +87358,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(chunkGt , 8, billet , 3, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(chunkGt , 8, billet , 3, F)",
@@ -87648,12 +87377,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(nugget , 6, billet , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(nugget , 6, billet , 1, F)",
@@ -87669,12 +87396,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(nugget , 9, ingot , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(nugget , 9, ingot , 1, F)",
@@ -87690,12 +87415,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(dustDiv72 , 8, dustTiny , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(dustDiv72 , 8, dustTiny , 1, F)",
@@ -87711,12 +87434,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(dustTiny , 9, dust , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(dustTiny , 9, dust , 1, F)",
@@ -87732,12 +87453,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(dustSmall , 4, dust , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(dustSmall , 4, dust , 1, F)",
@@ -87753,12 +87472,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(dustSmall , 8, dust , 2, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(dustSmall , 8, dust , 2, F)",
@@ -87774,12 +87491,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(oreRaw , 9, blockRaw , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(oreRaw , 9, blockRaw , 1, F)",
@@ -87795,12 +87510,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(dust , 9, blockDust , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(dust , 9, blockDust , 1, F)",
@@ -87816,12 +87529,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(gem , 9, blockGem , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(gem , 9, blockGem , 1, F)",
@@ -87837,12 +87548,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plate , 9, blockPlate , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plate , 9, blockPlate , 1, F)",
@@ -87858,12 +87567,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plateGem , 9, blockPlateGem , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plateGem , 9, blockPlateGem , 1, F)",
@@ -87879,12 +87586,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plateTiny , 5, casingSmall , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plateTiny , 5, casingSmall , 1, F)",
@@ -87900,12 +87605,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plateTiny , 9, casingSmall , 2, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plateTiny , 9, casingSmall , 2, F)",
@@ -87921,12 +87624,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plateGemTiny , 5, casingSmall , 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plateGemTiny , 5, casingSmall , 1, F)",
@@ -87942,12 +87643,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(plateGemTiny , 9, casingSmall , 2, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(plateGemTiny , 9, casingSmall , 2, F)",
@@ -87963,12 +87662,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(tPrefix, oreRaw, 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(tPrefix, oreRaw, 1, F)",
@@ -87984,12 +87681,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(tPrefix, oreRaw, 2, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(tPrefix, oreRaw, 2, F)",
@@ -88005,12 +87700,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCraftingXToY(wireGt[tSmall-1], tAmount, wireGt[tBig-1], 1, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCraftingXToY(wireGt[tSmall-1], tAmount, wireGt[tBig-1], 1, F)",
@@ -88026,12 +87719,10 @@
       },
       "receiver": "GameRegistry",
       "method": "addRecipe",
-      "signatureFamily": "raw",
+      "signatureFamily": "unknown",
       "status": "unresolved",
       "unresolvedReason": "non-rm-receiver",
-      "flags": {
-        "optimize": "new AdvancedCrafting1ToY(wireGt[tBig-1], wireGt[tSmall-1], tAmount, F)"
-      },
+      "flags": {},
       "args": [
         {
           "text": "new AdvancedCrafting1ToY(wireGt[tBig-1], wireGt[tSmall-1], tAmount, F)",
@@ -88930,7 +88621,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -89167,7 +88858,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -89470,7 +89161,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -89773,7 +89464,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -90076,7 +89767,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -90379,7 +90070,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -90882,7 +90573,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -98830,7 +98521,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 256,
       "flags": {
@@ -116020,7 +115711,7 @@
       "method": "addRecipe1",
       "signatureFamily": "extended",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 144,
       "flags": {
@@ -116184,7 +115875,7 @@
       "method": "addRecipe1",
       "signatureFamily": "extended",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -116926,7 +116617,7 @@
       "method": "addRecipe2",
       "signatureFamily": "extended",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -117442,7 +117133,7 @@
       "method": "addRecipe2",
       "signatureFamily": "extended",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -121680,7 +121371,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 256,
       "flags": {
@@ -121930,7 +121621,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 256,
       "duration": 64,
       "flags": {
@@ -121988,7 +121679,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 256,
       "duration": 64,
       "flags": {
@@ -122046,7 +121737,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 256,
       "duration": 64,
       "flags": {
@@ -122162,7 +121853,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 64,
       "flags": {
@@ -122865,7 +122556,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -123107,7 +122798,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -123233,7 +122924,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -123359,7 +123050,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -123816,7 +123507,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -123884,7 +123575,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 36,
       "flags": {
@@ -123952,7 +123643,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 144,
       "flags": {
@@ -124020,7 +123711,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 144,
       "flags": {
@@ -124083,7 +123774,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124146,7 +123837,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124283,7 +123974,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124350,7 +124041,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124417,7 +124108,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124484,7 +124175,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124551,7 +124242,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124618,7 +124309,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124685,7 +124376,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124752,7 +124443,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124819,7 +124510,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124886,7 +124577,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -124953,7 +124644,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -125020,7 +124711,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -125087,7 +124778,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -126939,7 +126630,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127006,7 +126697,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127073,7 +126764,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127140,7 +126831,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127207,7 +126898,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127274,7 +126965,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -127689,7 +127380,7 @@
       "method": "addRecipe0",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -127743,7 +127434,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -127802,7 +127493,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 64,
       "flags": {
@@ -127927,7 +127618,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "loop-context",
+      "unresolvedReason": "dynamic-argument",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -131306,7 +130997,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 72000,
       "flags": {
@@ -132988,7 +132679,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 64,
       "flags": {
@@ -144622,7 +144313,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -144880,7 +144571,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -144944,7 +144635,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -145138,7 +144829,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -145332,7 +145023,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -145525,7 +145216,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -145717,7 +145408,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -145910,7 +145601,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -146103,7 +145794,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -146297,7 +145988,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -146491,7 +146182,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -151101,7 +150792,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -154477,7 +154168,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -157917,7 +157608,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 48,
       "flags": {
@@ -168338,7 +168029,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 32,
       "duration": 1000,
       "flags": {
@@ -168401,7 +168092,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 64,
       "duration": 1000,
       "flags": {
@@ -168464,7 +168155,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -178288,7 +177979,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 0,
       "duration": 16,
       "flags": {
@@ -178351,7 +178042,7 @@
       "method": "addRecipe2",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 64,
       "duration": 128,
       "flags": {
@@ -179001,7 +178692,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 256,
       "flags": {
@@ -184627,7 +184318,7 @@
       "method": "addRecipe1",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {
@@ -185066,7 +184757,7 @@
       "method": "addRecipe0",
       "signatureFamily": "simple",
       "status": "unresolved",
-      "unresolvedReason": "dynamic-argument",
+      "unresolvedReason": "loop-context",
       "euPerTick": 16,
       "duration": 16,
       "flags": {

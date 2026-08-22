@@ -13,8 +13,8 @@
     "unresolved": 1889
   },
   "unresolvedReasons": {
-    "dynamic-argument": 1350,
-    "loop-context": 288,
+    "dynamic-argument": 1268,
+    "loop-context": 370,
     "non-rm-receiver": 251
   },
   "unresolvedByFile": {
@@ -42,8 +42,9 @@
   },
   "bySignatureFamily": {
     "extended": 194,
-    "raw": 137,
-    "simple": 2529
+    "raw": 2,
+    "simple": 2529,
+    "unknown": 135
   },
   "byMapSymbol": {
     "Assembler": 9,
