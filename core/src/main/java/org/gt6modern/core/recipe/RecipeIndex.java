@@ -12,11 +12,20 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
+import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormId;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.material.MaterialId;
 
-/** Immutable, deterministic processing-recipe index keyed by map, material and form. */
+/**
+ * Immutable, deterministic processing-recipe index keyed by map, material and form.
+ *
+ * <p>Matching supports the generalized model: multi item inputs (including 0-count template
+ * inputs that must be present but are not consumed) and fluid inputs. Candidates are always
+ * returned in ascending stable recipe-ID order regardless of registration order.</p>
+ */
 public final class RecipeIndex {
     private static final Comparator<ProcessingRecipe> RECIPE_ORDER =
         Comparator.comparing(ProcessingRecipe::id);
@@ -53,27 +62,90 @@ public final class RecipeIndex {
     }
 
     /**
-     * Finds the lowest stable recipe ID in the matching input bucket that has enough items and KU/t.
+     * Finds the lowest stable recipe ID matching the single available input and kinetic power.
+     * Recipes that need additional consumed item inputs or any fluid input cannot match.
      */
     public Optional<ProcessingRecipe> find(
         RecipeMapId recipeMapId,
         MaterialFormStack availableInput,
         long availableKineticPowerPerTick
     ) {
-        Objects.requireNonNull(recipeMapId, "recipeMapId");
         Objects.requireNonNull(availableInput, "availableInput");
-        if (availableKineticPowerPerTick < 0) {
-            throw new IllegalArgumentException("Available kinetic power must not be negative");
+        return find(recipeMapId, List.of(availableInput), List.of(), availableKineticPowerPerTick);
+    }
+
+    /**
+     * Deterministic generalized lookup: the first recipe (by stable ID) whose consumed item
+     * inputs, template item inputs, fluid inputs and per-tick power are all satisfied.
+     */
+    public Optional<ProcessingRecipe> find(
+        RecipeMapId recipeMapId,
+        List<MaterialFormStack> availableInputs,
+        List<FluidVolume> availableFluids,
+        long availableUnitsPerTick
+    ) {
+        Objects.requireNonNull(recipeMapId, "recipeMapId");
+        Objects.requireNonNull(availableInputs, "availableInputs");
+        Objects.requireNonNull(availableFluids, "availableFluids");
+        if (availableUnitsPerTick < 0) {
+            throw new IllegalArgumentException("Available power must not be negative");
+        }
+        for (MaterialFormStack availableInput : availableInputs) {
+            Objects.requireNonNull(availableInput, "availableInputs element");
+        }
+        for (FluidVolume availableFluid : availableFluids) {
+            Objects.requireNonNull(availableFluid, "availableFluids element");
         }
 
-        List<ProcessingRecipe> candidates = recipesByInput.getOrDefault(
-            InputKey.of(recipeMapId, availableInput),
-            List.of()
-        );
+        // Gather candidates from every bucket a available variant could key on, deduplicated
+        // and ordered by stable recipe ID.
+        Set<ProcessingRecipe> candidates = new TreeSet<>(RECIPE_ORDER);
+        for (MaterialFormStack availableInput : availableInputs) {
+            candidates.addAll(recipesByInput.getOrDefault(
+                InputKey.of(recipeMapId, availableInput),
+                List.of()
+            ));
+        }
         return candidates.stream()
-            .filter(recipe -> availableInput.itemCount() >= recipe.input().itemCount())
-            .filter(recipe -> availableKineticPowerPerTick >= recipe.requiredPower().unitsPerTick())
+            .filter(recipe -> matchesItems(recipe, availableInputs))
+            .filter(recipe -> matchesFluids(recipe, availableFluids))
+            .filter(recipe -> availableUnitsPerTick >= recipe.requiredPower().unitsPerTick())
             .findFirst();
+    }
+
+    /** Consumed inputs need sufficient counts; template inputs only need presence. */
+    private static boolean matchesItems(ProcessingRecipe recipe, List<MaterialFormStack> available) {
+        for (RecipeItemInput required : recipe.itemInputs()) {
+            long availableCount = countOf(available, required.variant());
+            if (required.isConsumed()) {
+                if (availableCount < required.itemCount()) {
+                    return false;
+                }
+            } else if (availableCount < 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean matchesFluids(ProcessingRecipe recipe, List<FluidVolume> available) {
+        for (FluidVolume required : recipe.fluidInputs()) {
+            long availableAmount = available.stream()
+                .filter(volume -> volume.fluidId().equals(required.fluidId()))
+                .mapToLong(FluidVolume::amountMb)
+                .sum();
+            if (availableAmount < required.amountMb()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static long countOf(List<MaterialFormStack> available, MaterialFormVariant variant) {
+        return available.stream()
+            .filter(stack -> stack.variant().equals(variant))
+            .mapToLong(MaterialFormStack::itemCount)
+            .sum();
     }
 
     public int size() {

@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialForm;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
@@ -113,6 +116,161 @@ class RecipeIndexTest {
             () -> new RecipeIndex(List.of(recipe, recipe))
         );
         assertEquals("Duplicate recipe ID: gt6modern:crusher/iron", failure.getMessage());
+    }
+
+    @Test
+    void templateInputMatchesWhenPresentButIsNotConsumed() {
+        MaterialFormVariant copperOre = new MaterialFormVariant(
+            StarterMaterials.COPPER, StarterMaterialForms.ORE
+        );
+        ProcessingRecipe withTemplate = ProcessingRecipe.generalized(
+            RecipeId.gt6Modern("crusher/template"),
+            StarterRecipeMaps.CRUSHER,
+            List.of(
+                new RecipeItemInput(ironOreVariant(), 1),
+                new RecipeItemInput(copperOre, 0)
+            ),
+            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
+            List.of(),
+            List.of(),
+            128,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+            0,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
+        RecipeIndex index = new RecipeIndex(List.of(withTemplate));
+
+        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
+        MaterialFormStack oneCopper = stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 1);
+        MaterialFormStack twoCopper = stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 2);
+
+        // Template absent -> no match even though the consumed input suffices.
+        assertTrue(index.find(StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16).isEmpty());
+        // Template present -> match; only one copper is needed for presence, none consumed.
+        assertEquals(withTemplate, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre, oneCopper), List.of(), 16
+        ).orElseThrow());
+        assertEquals(withTemplate, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre, twoCopper), List.of(), 16
+        ).orElseThrow());
+        // Consumed primary still enforces its count.
+        assertTrue(index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre, oneCopper), List.of(), 16
+        ).isPresent());
+    }
+
+    @Test
+    void multiConsumedInputsRequireEveryVariant() {
+        ProcessingRecipe dual = ProcessingRecipe.generalized(
+            RecipeId.gt6Modern("crusher/dual"),
+            StarterRecipeMaps.CRUSHER,
+            List.of(
+                new RecipeItemInput(ironOreVariant(), 1),
+                new RecipeItemInput(new MaterialFormVariant(
+                    StarterMaterials.COPPER, StarterMaterialForms.ORE), 2)
+            ),
+            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
+            List.of(),
+            List.of(),
+            128,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+            0,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
+        RecipeIndex index = new RecipeIndex(List.of(dual));
+
+        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
+        // Missing copper, or too little copper -> no match.
+        assertTrue(index.find(StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16).isEmpty());
+        assertTrue(index.find(
+            StarterRecipeMaps.CRUSHER,
+            List.of(ironOre, stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 1)),
+            List.of(),
+            16
+        ).isEmpty());
+        // Both inputs sufficient -> match.
+        assertEquals(dual, index.find(
+            StarterRecipeMaps.CRUSHER,
+            List.of(ironOre, stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 2)),
+            List.of(),
+            16
+        ).orElseThrow());
+    }
+
+    @Test
+    void fluidInputsGateGeneralizedMatching() {
+        ProcessingRecipe steamed = ProcessingRecipe.generalized(
+            RecipeId.gt6Modern("crusher/steamed"),
+            StarterRecipeMaps.CRUSHER,
+            List.of(new RecipeItemInput(ironOreVariant(), 1)),
+            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
+            List.of(new FluidVolume(StarterFluids.STEAM, 100)),
+            List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
+            128,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+            0,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
+        RecipeIndex index = new RecipeIndex(List.of(steamed));
+
+        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
+        // The legacy single-input lookup can never satisfy a fluid-requiring recipe.
+        assertTrue(index.find(StarterRecipeMaps.CRUSHER, ironOre, 16).isEmpty());
+        // Insufficient fluid -> no match.
+        assertTrue(index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre),
+            List.of(new FluidVolume(StarterFluids.STEAM, 99)), 16
+        ).isEmpty());
+        // Sufficient fluid -> match.
+        assertEquals(steamed, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre),
+            List.of(new FluidVolume(StarterFluids.STEAM, 100)), 16
+        ).orElseThrow());
+        // Split fluid sources of the same identity add up.
+        assertEquals(steamed, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(ironOre),
+            List.of(new FluidVolume(StarterFluids.STEAM, 40), new FluidVolume(StarterFluids.STEAM, 60)),
+            16
+        ).orElseThrow());
+    }
+
+    @Test
+    void generalizedCandidatesStayDeterministicAcrossRegistrationOrder() {
+        ProcessingRecipe zRecipe = generalized("crusher/z_gen", 16);
+        ProcessingRecipe aRecipe = generalized("crusher/a_gen", 8);
+
+        RecipeIndex forward = new RecipeIndex(List.of(zRecipe, aRecipe));
+        RecipeIndex reverse = new RecipeIndex(List.of(aRecipe, zRecipe));
+
+        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
+        for (RecipeIndex index : List.of(forward, reverse)) {
+            assertEquals(aRecipe, index.find(
+                StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16
+            ).orElseThrow());
+        }
+    }
+
+    private static MaterialFormVariant ironOreVariant() {
+        return new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE);
+    }
+
+    private static ProcessingRecipe generalized(String path, long power) {
+        return ProcessingRecipe.generalized(
+            RecipeId.gt6Modern(path),
+            StarterRecipeMaps.CRUSHER,
+            List.of(new RecipeItemInput(ironOreVariant(), 1)),
+            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
+            List.of(),
+            List.of(),
+            128,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, power),
+            0,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
     }
 
     private static ProcessingRecipe recipe(
