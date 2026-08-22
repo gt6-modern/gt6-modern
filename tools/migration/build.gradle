@@ -197,6 +197,24 @@ def verifyVanillaRecipeChanges = tasks.register('verifyVanillaRecipeChanges', Ja
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateProgressionReport', JavaExec) {
+    group = 'migration'
+    description = 'Generates the T127F batch F offline progression reachability report.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.ProgressionReachabilityChecker'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyProgressionReport = tasks.register('verifyProgressionReport', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T127F progression reachability report is current.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.ProgressionReachabilityChecker'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateSemanticCoverage', JavaExec) {
     group = 'migration'
     description = 'Generates the fail-closed T128 semantic coverage ledger.'
@@ -239,6 +257,7 @@ tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
+        verifyProgressionReport,
         verifySemanticCoverage
 }
 

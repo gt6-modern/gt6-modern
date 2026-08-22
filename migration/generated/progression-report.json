@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "generatedBy": "ProgressionReachabilityChecker",
+  "migratedRecipeTotal": 40,
+  "reachableRecipeCount": 4,
+  "unreachableRecipeCount": 36,
+  "assumptions": {
+    "initialItems": {
+      "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
+      "item:gold/ore": "StarterOverworldOreVeins starter/gold vein (mineable with vanilla tools)",
+      "item:iron/ore": "StarterOverworldOreVeins starter/iron vein (mineable with vanilla tools)",
+      "item:tin/ore": "StarterOverworldOreVeins starter/tin vein (mineable with vanilla tools)"
+    },
+    "initialFluids": "none: every catalog fluid needs a machine or recipe the migrated set does not provide; granting vanilla water would be a platform assumption and no reviewed recipe consumes plain water (D080 kept those rows arbitrated)",
+    "chancePolicy": "item outputs with chance 0/10000 never contribute to the closure; positive chances do (a repeatable machine makes any positive chance a guaranteed long-run source)",
+    "templateInputPolicy": "item inputs with count 0 (D082 reserved template slots) are ignored; only count > 0 inputs are required",
+    "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only"
+  },
+  "unreachableBlockingInputCounts": {
+    "no-producer": 68,
+    "unreachable-producers": 8
+  },
+  "deadEndCount": 4,
+  "cycleCount": 0,
+  "recipes": {
+    "crusher/copper_ore": {
+      "batch": "batch-002-ore-processing",
+      "recipeMap": "crusher",
+      "reachable": true,
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-137",
+      "unlockedNodes": [
+        "item:copper/crushed"
+      ]
+    },
+    "crusher/gold_ore": {
+      "batch": "batch-002-ore-processing",
+      "recipeMap": "crusher",
+      "reachable": true,
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-137",
+      "unlockedNodes": [
+        "item:gold/crushed"
+      ]
+    },
+    "crusher/iron_ore": {
+      "batch": "batch-002-ore-processing",
+      "recipeMap": "crusher",
+      "reachable": true,
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-81",
+      "unlockedNodes": [
+        "item:iron/dust"
+      ]
+    },
+    "crusher/tin_ore": {
+      "batch": "batch-002-ore-processing",
+      "recipeMap": "crusher",
+      "reachable": true,
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-137",
+      "unlockedNodes": [
+        "item:tin/crushed"
+      ]
+    },
+    "smelter/molten_copper_to_annealed_copper": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "smelter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java L34",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_copper",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "smelter/molten_iron_to_wrought_iron": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "smelter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java L35",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_iron",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/glyceryl": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L151",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:glycerol",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:nitric_acid",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/nitric_acid"
+          ]
+        },
+        {
+          "input": "fluid:gt6modern:sulfuric_acid",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/hydrogen_fluoride": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L155",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:hydrogen",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "steam_cracking/butane",
+            "steam_cracking/propane"
+          ]
+        },
+        {
+          "input": "fluid:gt6modern:fluorine",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/hydrosulfuric_acid": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L156",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:hydrogen",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "steam_cracking/butane",
+            "steam_cracking/propane"
+          ]
+        },
+        {
+          "input": "fluid:gt6modern:molten_sulfur",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/nitric_acid": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L157",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:nitrogen_dioxide",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/nitrogen_dioxide"
+          ]
+        },
+        {
+          "input": "fluid:gt6modern:hydrogen_peroxide",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/disulfuric_acid": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L158",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:sulfur_trioxide",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:sulfuric_acid",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/nitro_fuel": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L266",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:fuel",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:glyceryl",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/glyceryl"
+          ]
+        }
+      ]
+    },
+    "mixer/aqua_regia": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L267",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:nitric_acid",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/nitric_acid"
+          ]
+        },
+        {
+          "input": "fluid:gt6modern:hydrochloric_acid",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/helium_neon": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L268",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:helium",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:neon",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "steam_cracking/propane": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "steam_cracking",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L368",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:propane",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "steam_cracking/butane": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "steam_cracking",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L369",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:butane",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "centrifuge/watergeothermal": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "centrifuge",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L471",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:watergeothermal",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "centrifuge/semiheavy_water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "centrifuge",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L476",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:semiheavy_water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "centrifuge/watergeothermal"
+          ]
+        }
+      ]
+    },
+    "centrifuge/heavy_water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "centrifuge",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L477",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:heavy_water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "centrifuge/semiheavy_water",
+            "centrifuge/watergeothermal"
+          ]
+        }
+      ]
+    },
+    "drying/spectral_dew": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "drying",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L526",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:spectral_dew",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "drying/potion_mineralwater": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "drying",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L527",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_mineralwater",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "drying/watergeothermal": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "drying",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L528",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:watergeothermal",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/nitrogen_dioxide": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L154",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:nitrogen_monoxide",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:oxygen",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/uranium_from_uf4": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L179",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_calcium",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:molten_uranium_tetrafluoride",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/uranium_238_from_u238f4": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L180",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_calcium",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:molten_uranium_238_tetrafluoride",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/uranium_235_from_u235f4": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L181",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_calcium",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:molten_uranium_235_tetrafluoride",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "centrifuge/uf6_enrichment": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "centrifuge",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L182",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:uranium_hexafluoride",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L274",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_small_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L275",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_tiny_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L276",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/tiny_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L277",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_small_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L278",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_koh_tiny_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L279",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/tiny_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:potassium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L280",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_small_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L281",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_tiny_dust": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L282",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/tiny_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L283",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_small_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L284",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/small_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "autoclave/bauxite_sodium_hydroxide_tiny_dust_double": {
+      "batch": "batch-004-autoclave-bauxite",
+      "recipeMap": "autoclave",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L285",
+      "blockingInputs": [
+        {
+          "input": "item:bauxite/tiny_dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "item:sodium_hydroxide/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/molten_bronze": {
+      "batch": "core-starter",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "core/src/main/java/org/gt6modern/core/recipe/StarterFluidProcessingRecipes.java (MOLTEN_BRONZE, hand-written starter; values locked by ChemFluidRecipeBatchTest)",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:molten_copper",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:molten_tin",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    }
+  },
+  "deadEnds": {
+    "item:copper/crushed": [
+      "crusher/copper_ore"
+    ],
+    "item:gold/crushed": [
+      "crusher/gold_ore"
+    ],
+    "item:iron/dust": [
+      "crusher/iron_ore"
+    ],
+    "item:tin/crushed": [
+      "crusher/tin_ore"
+    ]
+  },
+  "cycles": []
+}

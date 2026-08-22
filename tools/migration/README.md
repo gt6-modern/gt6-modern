@@ -53,6 +53,22 @@ four already-reviewed Crusher definitions, presentation mappings and the
 translation/content QA reports documented in `docs/BULK_MIGRATION.md`.
 Generation is deterministic and exact verification is part of root `check`.
 
+## T127F progression reachability
+
+The offline progression checker computes whether each migrated recipe is
+reachable from an explicit world-generation initial set and writes the
+deterministic `migration/generated/progression-report.json` (per-recipe
+blocking reasons, dead ends, dependency cycles):
+
+```bash
+./gradlew :migration-tools:generateProgressionReport
+./gradlew :migration-tools:verifyProgressionReport
+```
+
+The initial-obtainable assumptions (starter ore-vein items, no fluids,
+chance/template-input policies) are recorded inside the report itself and
+locked by `ProgressionReachabilityCheckerTest`.
+
 ## T128 semantic coverage
 
 Reviewed terminal resolutions live under `migration/resolutions`. Generate or

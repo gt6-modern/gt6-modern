@@ -1,6 +1,23 @@
 # GT6 Modern Handoff
 
-更新时间：2026-08-21
+更新时间：2026-08-23
+
+## 2026-08-23 会话：T127F 全六批完成（子 agent 驱动，批 F 收口）
+
+- T127F 配方迁移收口：40 条运行时配方（4 Crusher + 23 化学流体 + 12 Autoclave generalized + 1 Bronze starter），1,709 条调用点穷尽仲裁（账本 007/008/009，migratable-not-yet-selected 均为 0），vanilla 改写清单 delete 82 / modify 38 / add 91（D084）。
+- 批 F 新增 `ProgressionReachabilityChecker`（tools/migration，离线闭包，确定性 tracked report `migration/generated/progression-report.json`，接入 check）：40 条中 4 可达（Crusher）/ 36 不可达（no-producer 主因，化学切片内有真实 unreachable-producer 依赖链）/ 4 死端 / 0 环。
+- 收口报告：`docs/T127F_RECIPES_REPORT_2026-08-23.zh_CN.md`；新决策 D085（Food/Potions 304+352 调用点延后至 T127H）、D086（R1 动态域 705 行延后至规则 DSL 批，账本计数为工作面证据）。
+- 本批 HEAD：批 F 收口提交（2cf7fb6 之后，见 `git log`）；SDD 账本 `.superpowers/sdd/T127F-recipes-plan/progress.md`。遗留 Minor 清单汇总于收口报告 §6。
+- **T127G 前置**：无硬阻塞。建议随 T127G 材料批评估煤系材料（Coal/CoalCoke/Lignite 系）入目录——解锁 CokeOven 39 行静态迁移（收口报告 §4.1）；世界生成本体从 4/41 大矿脉继续。
+
+## 2026-08-22 会话：T127F 启动（子 agent 驱动）
+
+- 提交 `453eec5`（能量壳加固+机器物品/创造栏/翻译）与 `05c8e2c`（物品管连接 GameTest + T127F 勘察报告）；本机 `gradle test build` 全绿后提交。
+- DSH 升级检查：本机 0.1.1-rc.2 = npm 最新，无需升级。
+- T127F 勘察报告：`docs/T127F_RECCE_2026-08-22.zh_CN.md`（旧配方体系符号、规模、6 批建议、风险 R1-R7）。
+- T127F 计划：`docs/PLANS/T127F-recipes-plan.md`（6 批 A-F）；SDD 账本：`.superpowers/sdd/T127F-recipes-plan/progress.md`。
+- 批 A（core 值模型扩展）提交 `70100a7`（DONE，审查中）；批 B 简报已备：`task-2-brief.md`。
+- 本机构建备注：wrapper 被沙箱拒写用户目录，直连 `C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat`，或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp`。
 
 ## Goal
 
