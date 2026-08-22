@@ -158,7 +158,24 @@ foreach ($k in $domainKeys) {
     $c = $catalog[$catalogKey]
     $text = ($c.args | ForEach-Object { $_.text }) -join ' | '
     $compact = $text -replace '\s', ''
-    if ($c.status -ne 'resolved') {
+
+    # Task-6 review Important-2 (batch C Pyrotheum precedent): the CokeOven
+    # coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815) is
+    # fully constant, but the batch B extractor flags every bare-prefix
+    # `nugget.mat(MT.Coal, 9)` literal as a dynamic argument. Rescue rows
+    # whose every dynamic argument is a known-prefix .mat(MT.X, n) literal
+    # and whose receiver is RM.CokeOven into the static blocker pipeline.
+    $constantPrefixPattern = '^\s*([a-z][A-Za-z0-9_]*)\s*\.mat\s*\(\s*MT\.[A-Za-z_][A-Za-z0-9_.]*\s*,\s*[0-9]+\s*\)\s*$'
+    $allKnownPrefixes = $coreForms + $pendingFormTokens
+    $rescuedStatic = $false
+    if ($c.status -eq 'unresolved' -and $c.unresolvedReason -eq 'dynamic-argument' -and $c.receiver -eq 'RM.CokeOven') {
+        $trulyDynamic = @($c.args | Where-Object { $_.dynamic -eq $true } | Where-Object {
+            $m = [regex]::Match($_.text, $constantPrefixPattern)
+            -not ($m.Success -and $allKnownPrefixes -contains $m.Groups[1].Value)
+        })
+        if ($trulyDynamic.Count -eq 0) { $rescuedStatic = $true }
+    }
+    if ($c.status -ne 'resolved' -and -not $rescuedStatic) {
         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/dynamic-handler' `
             "Call site $legacyRef is not statically resolvable (catalog unresolvedReason=$($c.unresolvedReason)); GT6 expands this family at runtime, deferred to the rule-DSL batch (R1)." `
             @('LegacyRecipeCatalogGeneratorTest')
@@ -228,6 +245,9 @@ foreach ($k in $domainKeys) {
     if ($blockItems)         { $blockerParts += 'consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches' }
     if ($missingFluids.Count){ $blockerParts += "fluid(s) without a T127C catalog binding: $($missingFluids -join ', ')" }
     $blockers = $blockerParts -join '; '
+    if ($rescuedStatic) {
+        $blockers += '. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog]'
+    }
 
     if ($blockForms.Count) {
         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/form-pending' `
@@ -274,7 +294,7 @@ $out = [ordered]@{
     reviewedBatch = $null
     catalog = 'migration/generated/recipe-catalog.json'
     generatedBy = 'tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1'
-    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because 1.21.1 smelting JSON results cannot carry data components, so component-backed gt6modern:form_* items cannot be targeted (D083). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084).'
+    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because vanilla smelting ingredients cannot filter the component-backed single-item gt6modern:form_* ids by MATERIAL_ID (input-side blocker; D083 correction — the result side does support components since 1.20.5). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084). Task-6 review Important-2: the fully constant CokeOven coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815, 39 rows) was initially misclassified as dynamic-handler because the batch B extractor flags bare-prefix .mat(MT.X, n) literals as dynamic arguments; following the batch C Pyrotheum precedent these rows are rescued into the static blocker pipeline (coal-family material/form blockers; Creosote and Oil fluids resolve in the T127C catalog), making this family the cleanest first migration candidate once the coal-family materials join the catalog. An estimated ~165 further fully-constant rows (Nanofab/Massfab/Mixer-alloy/etc.) match the same rescue pattern and stay for a follow-up batch.'
     decisionSummary = $summary
     entries = $sorted
 }

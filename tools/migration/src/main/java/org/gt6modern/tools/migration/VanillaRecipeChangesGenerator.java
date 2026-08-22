@@ -35,7 +35,9 @@ import java.util.TreeMap;
  * <p>Out of scope by design (recorded in the manifest {@code scopeNote}):
  * crafting recipes whose output is a GT material-form item (those belong to
  * the future crafting-migration batch) and the vanilla furnace mirror (its
- * modern carrier is blocked by component-backed item identity, see D083).</p>
+ * modern carrier is blocked on the ingredient side: vanilla smelting
+ * ingredients cannot filter component-backed form item ids by MATERIAL_ID,
+ * see D083 and the correction therein).</p>
  */
 public final class VanillaRecipeChangesGenerator {
     private static final String OUTPUT_JSON = "migration/generated/vanilla-recipe-changes.json";
@@ -295,15 +297,19 @@ public final class VanillaRecipeChangesGenerator {
                 + " rewriting is implemented in GT6 Modern (D084; datapack-era landing deferred to the"
                 + " implementation batch). GT material-form-output crafting recipes without DEL_OTHER"
                 + " flags are out of scope (future crafting batch), as is the vanilla furnace mirror"
-                + " (blocked by component-backed item identity, D083).");
+                + " (blocked on the ingredient side: vanilla smelting ingredients cannot filter"
+                + " component-backed form item ids by MATERIAL_ID, D083).");
         manifest.addProperty(
             "furnaceMirrorPolicy",
             "Loader_Recipes_Furnace.java mirrors the vanilla FurnaceRecipes tables, deletes every"
                 + " recipe whose input and output both resolve through the OreDict and re-adds proper"
                 + " GT smelting via the Listener_Furnace_Smelting OreDict listener (L143-L170) plus the"
-                + " ANY.Clay direct additions (L132-L140). The modern mirror stays deferred: 1.21.1"
-                + " smelting JSON results cannot carry data components, so component-backed"
-                + " gt6modern:form_* items cannot be targeted (D083).");
+                + " ANY.Clay direct additions (L132-L140). The modern mirror stays deferred on the"
+                + " INPUT side: 1.21.1 smelting ingredients cannot filter by data component value, so"
+                + " the component-backed single-item gt6modern:form_* ids cannot be routed per"
+                + " material (copper dust would smelt into any material's ingot). The result side"
+                + " supports components since 1.20.5 (ItemStack codec components field) and is NOT a"
+                + " blocker (D083 correction).");
         JsonObject counts = new JsonObject();
         counts.addProperty("delete", deletes.size());
         counts.addProperty("modify", modifies.size());

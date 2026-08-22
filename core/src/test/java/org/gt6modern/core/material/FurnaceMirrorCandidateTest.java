@@ -15,10 +15,13 @@ import org.junit.jupiter.api.Test;
  * <p>Legacy GT6 mirrors the vanilla furnace table and re-adds proper smelting
  * through {@code Listener_Furnace_Smelting} (L143-L170): every material with
  * {@code TD.Processing.FURNACE} gets dust-family -> ingot entries. The modern
- * mirror itself stays deferred (D083: 1.21.1 smelting JSON results cannot
- * carry data components, so component-backed {@code gt6modern:form_*} items
- * cannot be targeted); this test locks the candidate set the future mirror
- * batch will consume, so catalog drift cannot silently change it.</p>
+ * mirror itself stays deferred (D083, corrected): the blocker is the INPUT
+ * side — 1.21.1 vanilla smelting ingredients cannot filter by data component
+ * value, so the component-backed single-item {@code gt6modern:form_dust}/
+ * {@code form_ingot} ids cannot be routed per material; the result side has
+ * supported components since 1.20.5 and is not the blocker. This test locks
+ * the candidate set the future mirror batch will consume, so catalog drift
+ * cannot silently change it.</p>
  */
 class FurnaceMirrorCandidateTest {
     private static List<String> furnaceMirrorCandidates() {

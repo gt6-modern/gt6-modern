@@ -42,11 +42,15 @@ class DeformationVanillaResolutionLedgerTest {
         );
         // All 998 T120 call sites of the four domain files are arbitrated.
         assertEquals(998, actual.values().stream().mapToInt(Integer::intValue).sum());
-        assertEquals(479, actual.get("T127F-E/dynamic-handler").intValue());
+        // Task-6 review Important-2: the fully constant CokeOven coal family
+        // (L775-L815, 39 rows) is rescued from the extractor's dynamic-argument
+        // flag into the static blocker pipeline: dynamic 479 -> 440,
+        // form 131 -> 155, material 38 -> 53.
+        assertEquals(440, actual.get("T127F-E/dynamic-handler").intValue());
         assertEquals(192, actual.get("T127F-E/no-catalog-extraction").intValue());
-        assertEquals(131, actual.get("T127F-E/form-pending").intValue());
+        assertEquals(155, actual.get("T127F-E/form-pending").intValue());
         assertEquals(137, actual.get("T127F-E/item-symbol-pending").intValue());
-        assertEquals(38, actual.get("T127F-E/material-pending").intValue());
+        assertEquals(53, actual.get("T127F-E/material-pending").intValue());
         assertEquals(20, actual.get("T127F-E/circuit-selector-pending").intValue());
         assertEquals(1, actual.get("T127F-E/fluid-not-in-catalog-pending").intValue());
         // Nothing may sit in the free-migratable bucket: every row must carry
@@ -99,6 +103,52 @@ class DeformationVanillaResolutionLedgerTest {
             "T127F-E/dynamic-handler",
             decisionOf(ledger, "loader_recipes_furnace.java-71-")
         );
+        // Task-6 review Important-2: the constant CokeOven coal rows are
+        // rescued static rows, not R1 — material-pending with Coal/CoalCoke
+        // blockers (nugget 9 Coal -> ingot CoalCoke, Creosote U2), while the
+        // gem/block-prefix rows land form-pending.
+        assertEquals(
+            "T127F-E/material-pending",
+            decisionOf(ledger, "loader_recipes_other.java-776-")
+        );
+        String evidence776 = evidenceOf(ledger, "loader_recipes_other.java-776-");
+        assertTrue(evidence776.contains("Coal"), evidence776);
+        assertTrue(evidence776.contains("Rescued static row"), evidence776);
+        assertEquals(
+            "T127F-E/form-pending",
+            decisionOf(ledger, "loader_recipes_other.java-775-")
+        );
+    }
+
+    @Test
+    void rescuedCokeOvenFamilyIsLocked() throws IOException {
+        JsonObject ledger = loadLedger();
+        int rescued = 0;
+        int formPending = 0;
+        int materialPending = 0;
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject entry = element.getAsJsonObject();
+            if (!entry.get("evidence").getAsString().contains("Rescued static row")) {
+                continue;
+            }
+            rescued++;
+            assertTrue(entry.get("sourceEntryKey").getAsString().contains("loader_recipes_other.java"));
+            int line = Integer.parseInt(entry.get("sourceEntryKey").getAsString()
+                .replaceFirst(".*\\.java-(\\d+)-c\\d+.*", "$1"));
+            assertTrue(line >= 775 && line <= 815, "CokeOven family range: " + line);
+            if (entry.get("decision").getAsString().equals("T127F-E/form-pending")) {
+                formPending++;
+            } else if (entry.get("decision").getAsString().equals("T127F-E/material-pending")) {
+                materialPending++;
+            }
+        }
+        // Coal L775-789 + Lignite L791-805 + Oilshale L807-815 = 39 rows:
+        // 24 form-pending (gem/chunkGt/billet/oreRaw/block* prefixes) and
+        // 15 material-pending (core-form rows blocked on Coal/CoalCoke/
+        // Lignite/LigniteCoke/Oilshale/Asphalt; Creosote/Oil resolve).
+        assertEquals(39, rescued);
+        assertEquals(24, formPending);
+        assertEquals(15, materialPending);
     }
 
     @Test
@@ -114,6 +164,10 @@ class DeformationVanillaResolutionLedgerTest {
         assertTrue(note.contains("D083"));
         assertTrue(note.contains("D084"));
         assertTrue(note.contains("vanilla-recipe-changes.json"));
+        // Task-6 review corrections are recorded in the ledger itself.
+        assertTrue(note.contains("Important-2"));
+        assertTrue(note.contains("CokeOven"));
+        assertTrue(note.contains("ingredient"));
         assertEquals("T127F-batch-E", ledger.get("taskId").getAsString());
     }
 
