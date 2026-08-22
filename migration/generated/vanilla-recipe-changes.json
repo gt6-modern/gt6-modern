@@ -1,0 +1,2961 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "generatedBy": "VanillaRecipeChangesGenerator",
+  "scopeNote": "Inventory of legacy GT6 vanilla crafting-table rewrites (CR.remove / DEL_OTHER*-flagged CR.shaped|shapeless replacements / vanilla-output CR additions) in the pinned legacy loaders. This manifest is a machine-readable migration input only: no runtime recipe rewriting is implemented in GT6 Modern (D084; datapack-era landing deferred to the implementation batch). GT material-form-output crafting recipes without DEL_OTHER flags are out of scope (future crafting batch), as is the vanilla furnace mirror (blocked by component-backed item identity, D083).",
+  "furnaceMirrorPolicy": "Loader_Recipes_Furnace.java mirrors the vanilla FurnaceRecipes tables, deletes every recipe whose input and output both resolve through the OreDict and re-adds proper GT smelting via the Listener_Furnace_Smelting OreDict listener (L143-L170) plus the ANY.Clay direct additions (L132-L140). The modern mirror stays deferred: 1.21.1 smelting JSON results cannot carry data components, so component-backed gt6modern:form_* items cannot be targeted (D083).",
+  "categoryCounts": {
+    "delete": 82,
+    "modify": 38,
+    "add": 91
+  },
+  "callsPerFile": {
+    "Loader_Recipes_Food.java": 2,
+    "Loader_Recipes_OreDict.java": 2,
+    "Loader_Recipes_Other.java": 43,
+    "Loader_Recipes_Temporary.java": 3,
+    "Loader_Recipes_Vanilla.java": 155,
+    "Loader_Recipes_Woods.java": 6
+  },
+  "outOfScopeGtOutputCraftingCalls": 336,
+  "changes": {
+    "delete": [
+      {
+        "changeId": "delete/loader_recipes_food.java/651",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLine": 651,
+        "grid": [
+          "ST.make(Items.water_bucket, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:water_bucket"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_food.java/652",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLine": 652,
+        "grid": [
+          "ST.make(Items.milk_bucket, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "unmapped:Items.milk_bucket"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_oredict.java/215",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_OreDict.java",
+        "legacyLine": 215,
+        "grid": [
+          "ST.make(ST.item_(aEvent.mStack), 1, i)"
+        ],
+        "dynamicSlots": [
+          0
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_oredict.java/225",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_OreDict.java",
+        "legacyLine": 225,
+        "grid": [
+          "aEvent.mStack"
+        ],
+        "dynamicSlots": [
+          0
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/44",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 44,
+        "grid": [
+          "aEvent.mStack"
+        ],
+        "dynamicSlots": [
+          0
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/354",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 354,
+        "grid": [
+          "dust.mat(MT.S, 1)",
+          "x",
+          "x",
+          "x",
+          "ST.make(Items.coal, 1, 0)",
+          "x",
+          "x",
+          "x",
+          "x"
+        ],
+        "dynamicSlots": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/355",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 355,
+        "grid": [
+          "x",
+          "x",
+          "x",
+          "x",
+          "ST.make(Items.coal, 1, 1)",
+          "x",
+          "x",
+          "x",
+          "x"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/356",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 356,
+        "grid": [
+          "dust.mat(MT.KNO3, 1)",
+          "y",
+          "x",
+          "dust.mat(MT.Charcoal, 1)"
+        ],
+        "dynamicSlots": [
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/357",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 357,
+        "grid": [
+          "x",
+          "y",
+          "ST.make(Items.coal, 1, 0)"
+        ],
+        "dynamicSlots": [
+          0,
+          1
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/358",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 358,
+        "grid": [
+          "x",
+          "y",
+          "ST.make(Items.coal, 1, 1)"
+        ],
+        "dynamicSlots": [
+          0,
+          1
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/359",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 359,
+        "grid": [
+          "y",
+          "x",
+          "y",
+          "y",
+          "ST.make(Items.coal, 1, 1)",
+          "y",
+          "y",
+          "y",
+          "y"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/360",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 360,
+        "grid": [
+          "y",
+          "y",
+          "y",
+          "y",
+          "ST.make(Items.coal, 1, 1)",
+          "y",
+          "y",
+          "y",
+          "y"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/361",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 361,
+        "grid": [
+          "y",
+          "y",
+          "x",
+          "dust.mat(MT.Coal, 1)"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/362",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 362,
+        "grid": [
+          "ST.make(Items.quartz, 1, 0)",
+          "ST.make(Items.coal, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:quartz",
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/363",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 363,
+        "grid": [
+          "ST.make(Items.quartz, 1, 0)",
+          "ST.make(Items.coal, 1, 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:quartz",
+          "minecraft:coal"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/364",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 364,
+        "grid": [
+          "NI",
+          "ST.make(Items.coal, 1, 0)",
+          "NI",
+          "x",
+          "ST.make(Items.iron_ingot, 1, 0)",
+          "x",
+          "NI",
+          "x",
+          "NI"
+        ],
+        "dynamicSlots": [
+          3,
+          5,
+          7
+        ],
+        "vanillaItems": [
+          "minecraft:coal",
+          "minecraft:iron_ingot"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/365",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 365,
+        "grid": [
+          "NI",
+          "NI",
+          "NI",
+          "NI",
+          "y",
+          "NI",
+          "NI",
+          "y",
+          "NI"
+        ],
+        "dynamicSlots": [
+          4,
+          7
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/366",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 366,
+        "grid": [
+          "NI",
+          "NI",
+          "NI",
+          "NI",
+          "ingot.mat(MT.Al, 1)",
+          "NI",
+          "NI",
+          "y",
+          "NI"
+        ],
+        "dynamicSlots": [
+          7
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/367",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 367,
+        "grid": [
+          "NI",
+          "NI",
+          "NI",
+          "NI",
+          "ingot.mat(MT.Steel, 1)",
+          "NI",
+          "NI",
+          "y",
+          "NI"
+        ],
+        "dynamicSlots": [
+          7
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/368",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 368,
+        "grid": [
+          "x",
+          "x",
+          "x",
+          "x",
+          "ingot.mat(MT.W, 1)",
+          "x",
+          "x",
+          "x",
+          "x"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/369",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 369,
+        "grid": [
+          "ingot.mat(MT.Cu, 1)",
+          "x",
+          "x",
+          "ingot.mat(MT.Sn, 1)"
+        ],
+        "dynamicSlots": [
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/370",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 370,
+        "grid": [
+          "dust.mat(MT.Cu, 1)",
+          "x",
+          "x",
+          "dust.mat(MT.Sn, 1)"
+        ],
+        "dynamicSlots": [
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/371",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 371,
+        "grid": [
+          "x",
+          "y",
+          "x",
+          "y",
+          "x",
+          "y",
+          "x",
+          "y",
+          "x"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/372",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 372,
+        "grid": [
+          "x",
+          "x",
+          "x",
+          "dust.mat(MT.Zn, 1)"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/373",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 373,
+        "grid": [
+          "x",
+          "dust.mat(MT.Ni, 1)"
+        ],
+        "dynamicSlots": [
+          0
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/374",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 374,
+        "grid": [
+          "dust.mat(MT.Fe, 1)",
+          "x",
+          "y"
+        ],
+        "dynamicSlots": [
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/375",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 375,
+        "grid": [
+          "dust.mat(MT.Cu , 1)",
+          "dust.mat(MT.Sn , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/376",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 376,
+        "grid": [
+          "dust.mat(MT.Cu , 1)",
+          "dust.mat(MT.Zn , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/377",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 377,
+        "grid": [
+          "dust.mat(MT.Cu , 1)",
+          "dust.mat(MT.Redstone , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/378",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 378,
+        "grid": [
+          "dust.mat(MT.Fe , 1)",
+          "dust.mat(MT.Coal , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/379",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 379,
+        "grid": [
+          "dust.mat(MT.Fe , 1)",
+          "dust.mat(MT.Charcoal , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/380",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 380,
+        "grid": [
+          "dust.mat(MT.Fe , 1)",
+          "dust.mat(MT.Mn , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/381",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 381,
+        "grid": [
+          "dust.mat(MT.Fe , 1)",
+          "dust.mat(MT.Bronze , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/382",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 382,
+        "grid": [
+          "dust.mat(MT.Au , 1)",
+          "dust.mat(MT.Bronze , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/383",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 383,
+        "grid": [
+          "dust.mat(MT.Au , 1)",
+          "dust.mat(MT.Ag , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/384",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 384,
+        "grid": [
+          "dust.mat(MT.Au , 1)",
+          "dust.mat(MT.Fe , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/385",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 385,
+        "grid": [
+          "dust.mat(MT.Infuscolium, 1)",
+          "dust.mat(MT.DeepIron , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/386",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 386,
+        "grid": [
+          "dust.mat(MT.ShadowIron , 1)",
+          "dust.mat(MT.Lemurite , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/387",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 387,
+        "grid": [
+          "dust.mat(MT.Alduorite , 1)",
+          "dust.mat(MT.Ceruclase , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/388",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 388,
+        "grid": [
+          "dust.mat(MT.Mithril , 1)",
+          "dust.mat(MT.Rubracium , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/389",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 389,
+        "grid": [
+          "dust.mat(MT.Pt , 1)",
+          "dust.mat(MT.Orichalcum, 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/390",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 390,
+        "grid": [
+          "dust.mat(MT.Eximite , 1)",
+          "dust.mat(MT.Meutoite , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/391",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 391,
+        "grid": [
+          "dust.mat(MT.Adamantine , 1)",
+          "dust.mat(MT.Atl , 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/392",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 392,
+        "grid": [
+          "dust.mat(MT.Prometheum , 1)",
+          "dust.mat(MT.Kalendrite, 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/393",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 393,
+        "grid": [
+          "dust.mat(MT.Clay, 1)",
+          "x",
+          "dust.mat(MT.PotassiumFeldspar, 1)",
+          "dust.mat(MT.SiO2, 1)"
+        ],
+        "dynamicSlots": [
+          1
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_other.java/394",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 394,
+        "grid": [
+          "dust.mat(MT.Redstone, 1)",
+          "dust.mat(MT.Nikolite, 1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_temporary.java/228",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
+        "legacyLine": 228,
+        "grid": [
+          "IL.NeLi_Reed.get(1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_temporary.java/229",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
+        "legacyLine": 229,
+        "grid": [
+          "IL.NeLi_Reed.get(1)",
+          "IL.NeLi_Reed.get(1)",
+          "IL.NeLi_Reed.get(1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/43",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 43,
+        "grid": [
+          "ST.make(Items.reeds, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:sugar_cane"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/44",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 44,
+        "grid": [
+          "ST.make(Items.reeds, 1, 0)",
+          "ST.make(Items.reeds, 1, 0)",
+          "ST.make(Items.reeds, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:sugar_cane"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/45",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 45,
+        "grid": [
+          "ST.make(Blocks.cobblestone, 1, 0)",
+          "ST.make(Items.quartz, 1, 0)",
+          "NI",
+          "ST.make(Items.quartz, 1, 0)",
+          "ST.make(Blocks.cobblestone, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:cobblestone",
+          "minecraft:quartz"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/46",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 46,
+        "grid": [
+          "ST.make(Blocks.glass, 1, 0)",
+          "NI",
+          "ST.make(Blocks.glass, 1, 0)",
+          "NI",
+          "ST.make(Blocks.glass, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:glass"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/47",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 47,
+        "grid": [
+          "ST.make(Items.blaze_rod, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:blaze_rod"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/48",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 48,
+        "grid": [
+          "ST.make(Items.bone, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:bone"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/49",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 49,
+        "grid": [
+          "IL.WiMo_Thick_Bone.get(1)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/90",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 90,
+        "grid": [
+          "tMat",
+          "tMat",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null"
+        ],
+        "dynamicSlots": [
+          0,
+          1
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/104",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 104,
+        "grid": [
+          "tMat",
+          "null",
+          "tMat",
+          "tMat",
+          "null",
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat"
+        ],
+        "dynamicSlots": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/107",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 107,
+        "grid": [
+          "tMat",
+          "null",
+          "tMat",
+          "tMat",
+          "ST.make(Blocks.chest, 1, 0)",
+          "tMat",
+          "null",
+          "tMat",
+          "null"
+        ],
+        "dynamicSlots": [
+          0,
+          2,
+          3,
+          5,
+          7
+        ],
+        "vanillaItems": [
+          "minecraft:chest"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/110",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 110,
+        "grid": [
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "null",
+          "null",
+          "null"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/119",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 119,
+        "grid": [
+          "tMat",
+          "tMat",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null",
+          "null"
+        ],
+        "dynamicSlots": [
+          0,
+          1
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/123",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 123,
+        "grid": [
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "tMat",
+          "null",
+          "null",
+          "null"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/142",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 142,
+        "legacyContext": "Making sure Nether Quartz Blocks cannot be made using OreDict Nether Quartz to ensure Compat with Mods that have different Quartzes.",
+        "grid": [
+          "ST.make(Items.quartz, 1, 0)",
+          "ST.make(Items.quartz, 1, 0)",
+          "NI",
+          "ST.make(Items.quartz, 1, 0)",
+          "ST.make(Items.quartz, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:quartz"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/148",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 148,
+        "legacyContext": "Making sure Glowstone Blocks cannot be made using OreDict Glowstone to ensure Compat with Mods that have different Glowstones.",
+        "grid": [
+          "ST.make(Items.glowstone_dust, 1, 0)",
+          "ST.make(Items.glowstone_dust, 1, 0)",
+          "NI",
+          "ST.make(Items.glowstone_dust, 1, 0)",
+          "ST.make(Items.glowstone_dust, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:glowstone_dust"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/275",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 275,
+        "grid": [
+          "ST.make(Items.coal, 1, 0)",
+          "NI",
+          "NI",
+          "ST.make(Items.stick, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:coal",
+          "minecraft:stick"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/276",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 276,
+        "grid": [
+          "ST.make(Items.coal, 1, 1)",
+          "NI",
+          "NI",
+          "ST.make(Items.stick, 1, 0)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:coal",
+          "minecraft:stick"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/489",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 489,
+        "grid": [
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1, 4)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/490",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 490,
+        "grid": [
+          "ST.make(Items.dye, 1, 2)",
+          "ST.make(Items.dye, 1, 4)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/491",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 491,
+        "grid": [
+          "ST.make(Items.dye, 1, 5)",
+          "ST.make(Items.dye, 1, 9)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/492",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 492,
+        "grid": [
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1,11)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/493",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 493,
+        "grid": [
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/494",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 494,
+        "grid": [
+          "ST.make(Items.dye, 1, 2)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/495",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 495,
+        "grid": [
+          "ST.make(Items.dye, 1, 4)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/496",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 496,
+        "grid": [
+          "ST.make(Items.dye, 1, 8)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/497",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 497,
+        "grid": [
+          "ST.make(Items.dye, 1, 0)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/498",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 498,
+        "grid": [
+          "ST.make(Items.dye, 1, 0)",
+          "ST.make(Items.dye, 1, 0)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/499",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 499,
+        "grid": [
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1, 4)",
+          "ST.make(Items.dye, 1, 9)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_vanilla.java/500",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 500,
+        "grid": [
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1, 1)",
+          "ST.make(Items.dye, 1, 4)",
+          "ST.make(Items.dye, 1,15)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [
+          "minecraft:white_dye"
+        ],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_woods.java/182",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 182,
+        "grid": [
+          "ST.validMeta(1, aEntry.mLog)"
+        ],
+        "dynamicSlots": [],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_woods.java/242",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 242,
+        "grid": [
+          "aPlank",
+          "NI",
+          "NI",
+          "aPlank"
+        ],
+        "dynamicSlots": [
+          0,
+          3
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_woods.java/281",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 281,
+        "grid": [
+          "NI",
+          "NI",
+          "aPlank",
+          "NI",
+          "aPlank",
+          "aPlank",
+          "aPlank",
+          "aPlank",
+          "aPlank"
+        ],
+        "dynamicSlots": [
+          2,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_woods.java/282",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 282,
+        "grid": [
+          "aPlank",
+          "NI",
+          "NI",
+          "aPlank",
+          "aPlank",
+          "NI",
+          "aPlank",
+          "aPlank",
+          "aPlank"
+        ],
+        "dynamicSlots": [
+          0,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      },
+      {
+        "changeId": "delete/loader_recipes_woods.java/299",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 299,
+        "grid": [
+          "aPlank",
+          "aPlank",
+          "aPlank"
+        ],
+        "dynamicSlots": [
+          0,
+          1,
+          2
+        ],
+        "vanillaItems": [],
+        "inferredVanillaRecipeIds": []
+      }
+    ],
+    "modify": [
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/79",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 79,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.bucket, 1, 0)",
+        "outputVanillaItem": "minecraft:bucket",
+        "inferredVanillaRecipeIds": [
+          "minecraft:bucket"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/81",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 81,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.bucket, 1, 0)",
+        "outputVanillaItem": "minecraft:bucket",
+        "inferredVanillaRecipeIds": [
+          "minecraft:bucket"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/84",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 84,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.anvil, 1, 0)",
+        "outputVanillaItem": "minecraft:anvil",
+        "inferredVanillaRecipeIds": [
+          "minecraft:anvil"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/86",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 86,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.anvil, 1, 0)",
+        "outputVanillaItem": "minecraft:anvil",
+        "inferredVanillaRecipeIds": [
+          "minecraft:anvil"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/91",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 91,
+        "recipeKind": "shaped",
+        "outputText": "tStack",
+        "unmappedLegacyItem": "tStack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/94",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 94,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.compass, 1, 0)",
+        "outputVanillaItem": "minecraft:compass",
+        "inferredVanillaRecipeIds": [
+          "minecraft:compass"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/96",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 96,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.compass, 1, 0)",
+        "outputVanillaItem": "minecraft:compass",
+        "inferredVanillaRecipeIds": [
+          "minecraft:compass"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/99",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 99,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.iron_door, 1, 0)",
+        "outputVanillaItem": "minecraft:iron_door",
+        "inferredVanillaRecipeIds": [
+          "minecraft:iron_door"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/101",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 101,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.iron_door, 1, 0)",
+        "outputVanillaItem": "minecraft:iron_door",
+        "inferredVanillaRecipeIds": [
+          "minecraft:iron_door"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/105",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 105,
+        "recipeKind": "shaped",
+        "outputText": "tStack",
+        "unmappedLegacyItem": "tStack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/108",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 108,
+        "recipeKind": "shaped",
+        "outputText": "tStack",
+        "unmappedLegacyItem": "tStack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/114",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 114,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.clock, 1, 0)",
+        "outputVanillaItem": "minecraft:clock",
+        "inferredVanillaRecipeIds": [
+          "minecraft:clock"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/116",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 116,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.clock, 1, 0)",
+        "outputVanillaItem": "minecraft:clock",
+        "inferredVanillaRecipeIds": [
+          "minecraft:clock"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/120",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 120,
+        "recipeKind": "shaped",
+        "outputText": "tStack",
+        "unmappedLegacyItem": "tStack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/124",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 124,
+        "recipeKind": "shaped",
+        "outputText": "tStack",
+        "unmappedLegacyItem": "tStack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/384",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 384,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.lever , 1, 0)",
+        "outputVanillaItem": "minecraft:lever",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/385",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 385,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.lever , 1, 0)",
+        "outputVanillaItem": "minecraft:lever",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/386",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 386,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.lever , 1, 0)",
+        "outputVanillaItem": "minecraft:lever",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/387",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 387,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.redstone_torch , 1, 0)",
+        "outputVanillaItem": "minecraft:redstone_torch",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/390",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 390,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.repeater , 1, 0)",
+        "unmappedLegacyItem": "Items.repeater",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/394",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 394,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.comparator , 1, 0)",
+        "unmappedLegacyItem": "Items.comparator",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/397",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 397,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.piston , 1, 0)",
+        "outputVanillaItem": "minecraft:piston",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/398",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 398,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.sticky_piston , 1, 0)",
+        "outputVanillaItem": "minecraft:sticky_piston",
+        "inferredVanillaRecipeIds": [
+          "minecraft:sticky_piston"
+        ],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/400",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 400,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.dropper , 1, 0)",
+        "unmappedLegacyItem": "Blocks.dropper",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/401",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 401,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.dispenser , 1, 0)",
+        "outputVanillaItem": "minecraft:dispenser",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/404",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 404,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.noteblock , 1, 0)",
+        "outputVanillaItem": "minecraft:note_block",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/405",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 405,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.redstone_lamp , 1, 0)",
+        "outputVanillaItem": "minecraft:redstone_lamp",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/411",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 411,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.minecart , 1, 0)",
+        "outputVanillaItem": "minecraft:minecart",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/413",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 413,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.chest_minecart , 1, 0)",
+        "unmappedLegacyItem": "Items.chest_minecart",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/414",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 414,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.furnace_minecart , 1, 0)",
+        "unmappedLegacyItem": "Items.furnace_minecart",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/415",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 415,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.hopper_minecart , 1, 0)",
+        "unmappedLegacyItem": "Items.hopper_minecart",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/416",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 416,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.tnt_minecart , 1, 0)",
+        "unmappedLegacyItem": "Items.tnt_minecart",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/461",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 461,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.chainmail_helmet , 1, 0)",
+        "unmappedLegacyItem": "Items.chainmail_helmet",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/462",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 462,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.chainmail_chestplate , 1, 0)",
+        "unmappedLegacyItem": "Items.chainmail_chestplate",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/463",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 463,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.chainmail_leggings , 1, 0)",
+        "unmappedLegacyItem": "Items.chainmail_leggings",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/464",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 464,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.chainmail_boots , 1, 0)",
+        "unmappedLegacyItem": "Items.chainmail_boots",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/487",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 487,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.speckled_melon, 1, 0)",
+        "unmappedLegacyItem": "Items.speckled_melon",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      },
+      {
+        "changeId": "shaped/loader_recipes_woods.java/132",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
+        "legacyLine": 132,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.bowl, 1, 0)",
+        "outputVanillaItem": "minecraft:bowl",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [
+          "DEL_OTHER_SHAPED_RECIPES"
+        ],
+        "changeKind": "modify"
+      }
+    ],
+    "add": [
+      {
+        "changeId": "shaped/loader_recipes_other.java/400",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLine": 400,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_slab , 9, 2)",
+        "outputVanillaItem": "minecraft:stone_block_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_temporary.java/230",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
+        "legacyLine": 230,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.paper, 1, 0)",
+        "outputVanillaItem": "minecraft:paper",
+        "inferredVanillaRecipeIds": [
+          "minecraft:paper"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/52",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 52,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.paper, 1, 0)",
+        "outputVanillaItem": "minecraft:paper",
+        "inferredVanillaRecipeIds": [
+          "minecraft:paper"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/53",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 53,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.book, 1, 0)",
+        "outputVanillaItem": "minecraft:book",
+        "inferredVanillaRecipeIds": [
+          "minecraft:book"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/55",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 55,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.furnace, 1, 0)",
+        "outputVanillaItem": "minecraft:furnace",
+        "inferredVanillaRecipeIds": [
+          "minecraft:furnace"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/56",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 56,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.furnace, 1, 0)",
+        "outputVanillaItem": "minecraft:furnace",
+        "inferredVanillaRecipeIds": [
+          "minecraft:furnace"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/57",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 57,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.furnace, 1, 0)",
+        "outputVanillaItem": "minecraft:furnace",
+        "inferredVanillaRecipeIds": [
+          "minecraft:furnace"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/59",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 59,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.glass_bottle, 3, 0)",
+        "outputVanillaItem": "minecraft:glass_bottle",
+        "inferredVanillaRecipeIds": [
+          "minecraft:glass_bottle"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/70",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 70,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.enchanting_table, 1, 0)",
+        "outputVanillaItem": "minecraft:enchanting_table",
+        "inferredVanillaRecipeIds": [
+          "minecraft:enchanting_table"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/76",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 76,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.ender_chest, 1, 0)",
+        "outputVanillaItem": "minecraft:ender_chest",
+        "inferredVanillaRecipeIds": [
+          "minecraft:ender_chest"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/111",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 111,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.iron_bars, 8, 0)",
+        "outputVanillaItem": "minecraft:iron_bars",
+        "inferredVanillaRecipeIds": [
+          "minecraft:iron_bars"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/127",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 127,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.wooden_pressure_plate, 1, 0)",
+        "outputVanillaItem": "minecraft:oak_pressure_plate",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/128",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 128,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_button, 2, 0)",
+        "outputVanillaItem": "minecraft:stone_button",
+        "inferredVanillaRecipeIds": [
+          "minecraft:stone_button"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/129",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 129,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_button, 2, 0)",
+        "outputVanillaItem": "minecraft:stone_button",
+        "inferredVanillaRecipeIds": [
+          "minecraft:stone_button"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/130",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 130,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_pressure_plate, 1, 0)",
+        "outputVanillaItem": "minecraft:stone_pressure_plate",
+        "inferredVanillaRecipeIds": [
+          "minecraft:stone_pressure_plate"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/131",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 131,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_pressure_plate, 1, 0)",
+        "outputVanillaItem": "minecraft:stone_pressure_plate",
+        "inferredVanillaRecipeIds": [
+          "minecraft:stone_pressure_plate"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/143",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 143,
+        "legacyContext": "Making sure Nether Quartz Blocks cannot be made using OreDict Nether Quartz to ensure Compat with Mods that have different Quartzes.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.quartz_block , 1, 0)",
+        "outputVanillaItem": "minecraft:quartz_block",
+        "inferredVanillaRecipeIds": [
+          "minecraft:quartz_block"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/144",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 144,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.quartz_stairs , 1, 0)",
+        "outputVanillaItem": "minecraft:quartz_stairs",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/145",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 145,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_slab , 1, 7)",
+        "outputVanillaItem": "minecraft:stone_block_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/149",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 149,
+        "legacyContext": "Making sure Glowstone Blocks cannot be made using OreDict Glowstone to ensure Compat with Mods that have different Glowstones.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.glowstone , 1, 0)",
+        "outputVanillaItem": "minecraft:glowstone",
+        "inferredVanillaRecipeIds": [
+          "minecraft:glowstone"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/155",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 155,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.netherrack , 1, 0)",
+        "outputVanillaItem": "minecraft:netherrack",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/156",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 156,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.end_stone , 1, 0)",
+        "outputVanillaItem": "minecraft:end_stone",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/157",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 157,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.cobblestone , 1, 0)",
+        "outputVanillaItem": "minecraft:cobblestone",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/158",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 158,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_stairs , 1, 0)",
+        "outputVanillaItem": "minecraft:cobblestone_stairs",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/159",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 159,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_slab , 1, 3)",
+        "outputVanillaItem": "minecraft:stone_block_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/160",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 160,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_stairs , 4, 0)",
+        "outputVanillaItem": "minecraft:cobblestone_stairs",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/161",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 161,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_slab , 4, 3)",
+        "outputVanillaItem": "minecraft:stone_block_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/164",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 164,
+        "legacyContext": "Hammering and Filing Stones into different Stones.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.gravel , 1, 0)",
+        "outputVanillaItem": "minecraft:gravel",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/165",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 165,
+        "legacyContext": "Hammering and Filing Stones into different Stones.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.cobblestone , 1, 0)",
+        "outputVanillaItem": "minecraft:cobblestone",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/166",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 166,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stonebrick , 1, 2)",
+        "outputVanillaItem": "minecraft:stone_bricks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/167",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 167,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stonebrick , 1, 3)",
+        "outputVanillaItem": "minecraft:stone_bricks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/170",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 170,
+        "legacyContext": "Slab Stacking back to full Blocks.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.double_stone_slab , 1, 0)",
+        "unmappedLegacyItem": "Blocks.double_stone_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/171",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 171,
+        "legacyContext": "Slab Stacking back to full Blocks.",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.cobblestone , 1, 0)",
+        "outputVanillaItem": "minecraft:cobblestone",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/172",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 172,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.brick_block , 1, 0)",
+        "outputVanillaItem": "minecraft:bricks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/173",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 173,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stonebrick , 1, 0)",
+        "outputVanillaItem": "minecraft:stone_bricks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/174",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 174,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.nether_brick , 1, 0)",
+        "outputVanillaItem": "minecraft:nether_bricks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/175",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 175,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.quartz_block , 1, 0)",
+        "outputVanillaItem": "minecraft:quartz_block",
+        "inferredVanillaRecipeIds": [
+          "minecraft:quartz_block"
+        ],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/176",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 176,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.double_stone_slab , 1, 8)",
+        "unmappedLegacyItem": "Blocks.double_stone_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/177",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 177,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 0)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/178",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 178,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 1)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/179",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 179,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 2)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/180",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 180,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 3)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/181",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 181,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 4)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/182",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 182,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 5)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/183",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 183,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 6)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/184",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 184,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.planks , 1, 7)",
+        "outputVanillaItem": "minecraft:oak_planks",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/187",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 187,
+        "legacyContext": "Other Slab Stuff",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stone_slab , 1, 4)",
+        "outputVanillaItem": "minecraft:stone_block_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/188",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 188,
+        "legacyContext": "Other Slab Stuff",
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Blocks.double_stone_slab , 1, 8)",
+        "unmappedLegacyItem": "Blocks.double_stone_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/189",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 189,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Blocks.double_stone_slab , 1, 0)",
+        "unmappedLegacyItem": "Blocks.double_stone_slab",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/342",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 342,
+        "legacyContext": "Charcoal Brick-ification",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.coal, 1, 1)",
+        "outputVanillaItem": "minecraft:coal",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/348",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 348,
+        "legacyContext": "Coal Brick-ification",
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.coal, 1, 0)",
+        "outputVanillaItem": "minecraft:coal",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/374",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 374,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.leather , 1, 0)",
+        "unmappedLegacyItem": "Items.leather",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/375",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 375,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.leather , 2, 0)",
+        "unmappedLegacyItem": "Items.leather",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/376",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 376,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.leather , 2, 0)",
+        "unmappedLegacyItem": "Items.leather",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/377",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 377,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.leather , 1, 0)",
+        "unmappedLegacyItem": "Items.leather",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/378",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 378,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.leather , 1, 0)",
+        "unmappedLegacyItem": "Items.leather",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/380",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 380,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.lead , 1, 0)",
+        "unmappedLegacyItem": "Items.lead",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/381",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 381,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.lead , 1, 0)",
+        "unmappedLegacyItem": "Items.lead",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/382",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 382,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.lead , 1, 0)",
+        "unmappedLegacyItem": "Items.lead",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/388",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 388,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.redstone_torch , 1, 0)",
+        "outputVanillaItem": "minecraft:redstone_torch",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/389",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 389,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.redstone_torch , 2, 0)",
+        "outputVanillaItem": "minecraft:redstone_torch",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/391",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 391,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.repeater , 1, 0)",
+        "unmappedLegacyItem": "Items.repeater",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/392",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 392,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.repeater , 1, 0)",
+        "unmappedLegacyItem": "Items.repeater",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/393",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 393,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.repeater , 1, 0)",
+        "unmappedLegacyItem": "Items.repeater",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/395",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 395,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.comparator , 1, 0)",
+        "unmappedLegacyItem": "Items.comparator",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/396",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 396,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.daylight_detector , 1, 0)",
+        "unmappedLegacyItem": "Blocks.daylight_detector",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/399",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 399,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.bow , 1, 0)",
+        "unmappedLegacyItem": "Items.bow",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/402",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 402,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.dispenser , 1, 0)",
+        "outputVanillaItem": "minecraft:dispenser",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/403",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 403,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.dispenser , 1, 0)",
+        "outputVanillaItem": "minecraft:dispenser",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/406",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 406,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Items.name_tag , 1, 0)",
+        "unmappedLegacyItem": "Items.name_tag",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/408",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 408,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.tnt , 1, 0)",
+        "outputVanillaItem": "minecraft:tnt",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/409",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 409,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.tnt , 9, 0)",
+        "outputVanillaItem": "minecraft:tnt",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/467",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 467,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Blocks.wool, 1, i)",
+        "outputVanillaItem": "minecraft:white_wool",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/475",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 475,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.arrow, 1, 0)",
+        "unmappedLegacyItem": "Items.arrow",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/476",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 476,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.arrow, 2, 0)",
+        "unmappedLegacyItem": "Items.arrow",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/477",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 477,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.arrow, 3, 0)",
+        "unmappedLegacyItem": "Items.arrow",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/478",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 478,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.arrow, 4, 0)",
+        "unmappedLegacyItem": "Items.arrow",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/486",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 486,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.stained_glass, 8, 0)",
+        "outputVanillaItem": "minecraft:white_stained_glass",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/502",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 502,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Purple )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/503",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 503,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Cyan )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/504",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 504,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Pink )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/505",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 505,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Lime )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/506",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 506,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_LightBlue )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/507",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 507,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Magenta )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/508",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 508,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Orange )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/509",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 509,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_Gray )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/510",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 510,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 2, DYE_INDEX_LightGray )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/511",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 511,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 3, DYE_INDEX_LightGray )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/512",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 512,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 3, DYE_INDEX_Magenta )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shapeless/loader_recipes_vanilla.java/513",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 513,
+        "recipeKind": "shapeless",
+        "outputText": "ST.make(Items.dye, 4, DYE_INDEX_Magenta )",
+        "outputVanillaItem": "minecraft:white_dye",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      },
+      {
+        "changeId": "shaped/loader_recipes_vanilla.java/720",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLine": 720,
+        "recipeKind": "shaped",
+        "outputText": "ST.make(Blocks.wool, 1, i)",
+        "outputVanillaItem": "minecraft:white_wool",
+        "inferredVanillaRecipeIds": [],
+        "deleteFlags": [],
+        "changeKind": "add"
+      }
+    ]
+  }
+}

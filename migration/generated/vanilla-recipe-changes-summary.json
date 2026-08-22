@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "delete": 82,
+  "modify": 38,
+  "add": 91,
+  "callsPerFile": {
+    "Loader_Recipes_Food.java": 2,
+    "Loader_Recipes_OreDict.java": 2,
+    "Loader_Recipes_Other.java": 43,
+    "Loader_Recipes_Temporary.java": 3,
+    "Loader_Recipes_Vanilla.java": 155,
+    "Loader_Recipes_Woods.java": 6
+  },
+  "outOfScopeGtOutputCraftingCalls": 336
+}
