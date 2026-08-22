@@ -4,9 +4,9 @@ package org.gt6modern.neoforge.recipe;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidDefinition;
 import org.gt6modern.core.fluid.FluidId;
-import org.gt6modern.core.fluid.StarterFluidDefinitions;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.registry.DomainRegistry;
 
@@ -16,7 +16,7 @@ public final class FluidProcessingRecipeJson {
     }
 
     public static FluidProcessingRecipe decode(ResourceLocation id, JsonElement json) {
-        return decode(id, json, StarterFluidDefinitions.createRegistry());
+        return decode(id, json, CompleteFluidCatalog.loadDefault().registry());
     }
 
     static FluidProcessingRecipe decode(

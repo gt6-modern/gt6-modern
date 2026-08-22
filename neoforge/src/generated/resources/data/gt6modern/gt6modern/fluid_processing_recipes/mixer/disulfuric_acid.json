@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 176,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 4000,
+      "fluid": "gt6modern:sulfur_trioxide"
+    },
+    {
+      "amount_mb": 7000,
+      "fluid": "gt6modern:sulfuric_acid"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 11000,
+      "fluid": "gt6modern:disulfuric_acid"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer",
+  "selector": 0
+}

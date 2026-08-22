@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 64,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 5000,
+      "fluid": "gt6modern:nitric_acid"
+    },
+    {
+      "amount_mb": 8000,
+      "fluid": "gt6modern:hydrochloric_acid"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 13000,
+      "fluid": "gt6modern:aqua_regia"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer",
+  "selector": 0
+}

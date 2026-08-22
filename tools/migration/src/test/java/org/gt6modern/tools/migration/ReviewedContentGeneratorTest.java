@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -33,19 +34,29 @@ class ReviewedContentGeneratorTest {
             first.files().get("migration/generated/reviewed-content-manifest.json")
         ).getAsJsonObject();
         assertEquals(20, manifest.get("materialCount").getAsInt());
-        assertEquals(2, manifest.get("batchCount").getAsInt());
+        assertEquals(3, manifest.get("batchCount").getAsInt());
         assertEquals("batch-001-metals", manifest.getAsJsonArray("batchIds").get(0).getAsString());
         assertEquals(
             "batch-002-ore-processing",
             manifest.getAsJsonArray("batchIds").get(1).getAsString()
+        );
+        assertEquals(
+            "batch-003-chem-fluids",
+            manifest.getAsJsonArray("batchIds").get(2).getAsString()
         );
         assertEquals(1, manifest.getAsJsonArray("recipeBatchIds").size());
         assertEquals(
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
+        assertEquals(1, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(
+            "batch-003-chem-fluids",
+            manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
+        );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
+        assertEquals(18, manifest.get("fluidRecipeCount").getAsInt());
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
             first.files().get("migration/generated/bulk-translation-diff.json")
@@ -238,6 +249,85 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(root, reviewed)
         );
         assertTrue(exception.getMessage().contains("legacy provenance"));
+    }
+
+    @Test
+    void fluidRecipeBatchCarriesLockedFluidRecipesAndProvenance() throws IOException {
+        Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
+        Path root = temporaryDirectory.resolve("fluid-batch-repository");
+        for (String relative : List.of(
+            "migration/generated/legacy-inventory.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json",
+            "neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json",
+            "localization/mappings/legacy_gt6_keys.json",
+            "migration/reviewed/batch-001-metals.json",
+            "migration/reviewed/batch-002-ore-processing.json",
+            "migration/reviewed/batch-003-chem-fluids.json"
+        )) {
+            copyRequiredInput(sourceRoot, root, relative);
+        }
+
+        Path reviewed = root.resolve("migration/reviewed");
+        var first = ReviewedContentGenerator.generate(root, reviewed);
+        var second = ReviewedContentGenerator.generate(root, reviewed);
+        assertEquals(first.files(), second.files());
+        assertEquals(
+            first.files().get(
+                "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                    + "GeneratedReviewedFluidProcessingRecipes.java"
+            ),
+            second.files().get(
+                "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                    + "GeneratedReviewedFluidProcessingRecipes.java"
+            )
+        );
+        String fluidRecipesJava = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedFluidProcessingRecipes.java"
+        );
+        assertTrue(fluidRecipesJava.contains("RecipeId.gt6Modern(\"mixer/aqua_regia\")"));
+        assertTrue(fluidRecipesJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:nitric_acid\"), 5000)"));
+        assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.STEAM_CRACKING"));
+        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.ELECTRICITY, 64"));
+
+        // A fluid recipe without legacy provenance is rejected, never guessed.
+        JsonObject batch = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        batch.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject().remove("legacyProvenance");
+        batch.addProperty("batchId", "batch-004-broken-fluid");
+        Files.writeString(
+            reviewed.resolve("batch-004-broken-fluid.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(exception.getMessage().contains("legacy provenance"));
+
+        // A non-gt6modern fluid identity is rejected.
+        Files.delete(reviewed.resolve("batch-004-broken-fluid.json"));
+        JsonObject batch2 = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        batch2.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject()
+            .getAsJsonArray("fluidInputs").get(0).getAsJsonObject()
+            .addProperty("fluid", "minecraft:water");
+        batch2.addProperty("batchId", "batch-005-broken-fluid-id");
+        Files.writeString(
+            reviewed.resolve("batch-005-broken-fluid-id.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch2) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException fluidException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(fluidException.getMessage().contains("gt6modern identity"));
     }
 
     private static void copyRequiredInput(Path sourceRoot, Path targetRoot, String relative)

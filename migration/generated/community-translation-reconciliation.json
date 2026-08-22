@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids",
   "communitySourceAvailable": false,
   "communitySourceBoundary": "Pinned CC-BY-NC-SA source is not bundled; reviewed key remaps are generated without values",
   "exactMatches": [],

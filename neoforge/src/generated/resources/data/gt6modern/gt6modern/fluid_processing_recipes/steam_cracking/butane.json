@@ -1,0 +1,35 @@
+{
+  "duration_ticks": 64,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 1000,
+      "fluid": "gt6modern:steam"
+    },
+    {
+      "amount_mb": 100,
+      "fluid": "gt6modern:butane"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 5,
+      "fluid": "gt6modern:hydrogen"
+    },
+    {
+      "amount_mb": 9,
+      "fluid": "gt6modern:methane"
+    },
+    {
+      "amount_mb": 78,
+      "fluid": "gt6modern:ethylene"
+    },
+    {
+      "amount_mb": 3,
+      "fluid": "gt6modern:propylene"
+    }
+  ],
+  "recipe_map": "gt6modern:steam_cracking",
+  "selector": 0
+}

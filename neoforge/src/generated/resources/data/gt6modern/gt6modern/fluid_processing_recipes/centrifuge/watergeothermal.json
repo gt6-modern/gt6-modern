@@ -1,0 +1,27 @@
+{
+  "duration_ticks": 64,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 64,
+  "fluid_inputs": [
+    {
+      "amount_mb": 50000,
+      "fluid": "gt6modern:watergeothermal"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 100,
+      "fluid": "gt6modern:semiheavy_water"
+    },
+    {
+      "amount_mb": 10,
+      "fluid": "gt6modern:heavy_water"
+    },
+    {
+      "amount_mb": 1,
+      "fluid": "gt6modern:tritiated_water"
+    }
+  ],
+  "recipe_map": "gt6modern:centrifuge",
+  "selector": 0
+}

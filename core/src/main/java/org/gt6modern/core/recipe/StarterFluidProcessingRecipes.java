@@ -5,8 +5,9 @@ import java.util.List;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.fluid.StarterFluids;
+import org.gt6modern.core.recipe.generated.GeneratedReviewedFluidProcessingRecipes;
 
-/** The first provenance-audited GT6 fluid-only recipe. */
+/** The provenance-audited GT6 fluid-only recipe set (starter slice + reviewed chem batches). */
 public final class StarterFluidProcessingRecipes {
     public static final FluidProcessingRecipe MOLTEN_BRONZE = new FluidProcessingRecipe(
         RecipeId.gt6Modern("mixer/molten_bronze"),
@@ -25,6 +26,9 @@ public final class StarterFluidProcessingRecipes {
     }
 
     public static List<FluidProcessingRecipe> all() {
-        return List.of(MOLTEN_BRONZE);
+        return java.util.stream.Stream.concat(
+            java.util.stream.Stream.of(MOLTEN_BRONZE),
+            GeneratedReviewedFluidProcessingRecipes.all().stream()
+        ).toList();
     }
 }

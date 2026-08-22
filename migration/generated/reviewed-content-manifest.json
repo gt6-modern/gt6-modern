@@ -1,19 +1,24 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing",
-  "batchCount": 2,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids",
+  "batchCount": 3,
   "batchIds": [
     "batch-001-metals",
-    "batch-002-ore-processing"
+    "batch-002-ore-processing",
+    "batch-003-chem-fluids"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
   "formVariantCount": 100,
   "recipeCount": 4,
+  "fluidRecipeCount": 18,
   "translationKeyCount": 100,
-  "payloadDigest": "ed5a9577dcabb2ba52b24d1bc68ade3e0ebd31beb91e0a9fdd3f50fa2a4128a0",
+  "payloadDigest": "63dcf729d78d13bc9b35376af3784456b1ff77c22c8a3b90968c4292f354813c",
   "recipeBatchIds": [
     "batch-002-ore-processing"
+  ],
+  "fluidRecipeBatchIds": [
+    "batch-003-chem-fluids"
   ],
   "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
 }

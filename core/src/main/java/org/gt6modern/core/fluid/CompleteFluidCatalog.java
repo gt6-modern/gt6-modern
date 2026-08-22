@@ -77,6 +77,14 @@ public final class CompleteFluidCatalog {
     }
 
     public static CompleteFluidCatalog loadDefault() {
+        return DefaultHolder.INSTANCE;
+    }
+
+    private static final class DefaultHolder {
+        private static final CompleteFluidCatalog INSTANCE = loadFromResource();
+    }
+
+    private static CompleteFluidCatalog loadFromResource() {
         InputStream input = CompleteFluidCatalog.class.getResourceAsStream(RESOURCE);
         if (input == null) {
             throw new IllegalStateException("Missing generated fluid catalog: " + RESOURCE);
@@ -139,6 +147,16 @@ public final class CompleteFluidCatalog {
 
     public Optional<FixedFluidContainerDefinition> fixedContainer(NamespacedId itemId) {
         return Optional.ofNullable(containersByItem.get(Objects.requireNonNull(itemId, "itemId")));
+    }
+
+    /** Deterministic registry view of every cataloged fluid definition. */
+    public org.gt6modern.core.registry.DomainRegistry<FluidId, FluidDefinition> registry() {
+        org.gt6modern.core.registry.DomainRegistry<FluidId, FluidDefinition> registry =
+            new org.gt6modern.core.registry.DomainRegistry<>(FluidDefinition::id);
+        for (FluidCatalogEntry entry : entries) {
+            registry.register(entry.definition());
+        }
+        return registry;
     }
 
     private static FluidCatalogEntry parseFluid(String[] fields) {

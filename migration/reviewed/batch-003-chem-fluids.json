@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-003-chem-fluids",
+  "kind": "fluid-processing-recipes",
+  "domain": "Chemistry/fluid domain first slice: fluid-only recipes of Loader_Recipes_Chem.java + Loader_Recipes_Alloys.java (Smelter/Mixer/SteamCracking/Centrifuge/Drying)",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "fluidResolution": {
+    "basis": "D080: FL.make/FL.<const>.make(N) resolve to the T127C fluid catalog by legacy name with N taken verbatim in mB; MT.<X>.liquid/gas/fluid(amount, roundUp) resolve by material liquid/gas identity (fluid-catalog materialId + phase, ambient-state .fluid decided per D080 arbitration) with mB = material-unit fraction * amountPerMaterialUnitMb under the legacy UT.Code.units rounding flag.",
+    "fluidBindings": [
+      {"legacyExpression": "FL.make(\"molten.copper\", 1)", "fluid": "gt6modern:molten_copper"},
+      {"legacyExpression": "FL.make(\"molten.annealedcopper\", 1)", "fluid": "gt6modern:molten_annealed_copper"},
+      {"legacyExpression": "FL.make(\"molten.iron\", 1)", "fluid": "gt6modern:molten_iron"},
+      {"legacyExpression": "FL.make(\"molten.wroughtiron\", 1)", "fluid": "gt6modern:molten_wrought_iron"},
+      {"legacyExpression": "MT.Glycerol.fluid(U*14, T)", "fluid": "gt6modern:glycerol"},
+      {"legacyExpression": "MT.Glyceryl.fluid(U10, T)", "fluid": "gt6modern:glyceryl"},
+      {"legacyExpression": "MT.H.gas(U, T)", "fluid": "gt6modern:hydrogen"},
+      {"legacyExpression": "MT.F.gas(U, T)", "fluid": "gt6modern:fluorine"},
+      {"legacyExpression": "MT.S.liquid(U2, T)", "fluid": "gt6modern:molten_sulfur"},
+      {"legacyExpression": "MT.HF.gas(U*2, F)", "fluid": "gt6modern:hydrogen_fluoride"},
+      {"legacyExpression": "MT.H2S.gas(U2*3, F)", "fluid": "gt6modern:hydrosulfuric_acid"},
+      {"legacyExpression": "MT.NO2.gas(U*6, T)", "fluid": "gt6modern:nitrogen_dioxide"},
+      {"legacyExpression": "MT.H2O2.liquid(U*4, T)", "fluid": "gt6modern:hydrogen_peroxide"},
+      {"legacyExpression": "MT.HNO3.liquid(U*10, F)", "fluid": "gt6modern:nitric_acid"},
+      {"legacyExpression": "MT.SO3.gas(U*4, T)", "fluid": "gt6modern:sulfur_trioxide"},
+      {"legacyExpression": "MT.H2SO4.liquid(U*7, T)", "fluid": "gt6modern:sulfuric_acid"},
+      {"legacyExpression": "MT.H2S2O7.liquid(U*11, F)", "fluid": "gt6modern:disulfuric_acid"},
+      {"legacyExpression": "MT.Fuel.liquid(2*U5, T)", "fluid": "gt6modern:fuel"},
+      {"legacyExpression": "MT.NitroFuel.liquid(U2, F)", "fluid": "gt6modern:nitro_fuel"},
+      {"legacyExpression": "MT.HCl.fluid(U*8, T)", "fluid": "gt6modern:hydrochloric_acid"},
+      {"legacyExpression": "MT.AquaRegia.fluid(U*13, F)", "fluid": "gt6modern:aqua_regia"},
+      {"legacyExpression": "MT.He.gas(U200, T)", "fluid": "gt6modern:helium"},
+      {"legacyExpression": "MT.Ne.gas(U200, T)", "fluid": "gt6modern:neon"},
+      {"legacyExpression": "MT.HeNe.gas(U100, F)", "fluid": "gt6modern:helium_neon"},
+      {"legacyExpression": "FL.Steam.make(1000)", "fluid": "gt6modern:steam"},
+      {"legacyExpression": "FL.Propane.make(100)", "fluid": "gt6modern:propane"},
+      {"legacyExpression": "FL.Butane.make(100)", "fluid": "gt6modern:butane"},
+      {"legacyExpression": "FL.Hydrogen.make(N)", "fluid": "gt6modern:hydrogen"},
+      {"legacyExpression": "FL.Methane.make(N)", "fluid": "gt6modern:methane"},
+      {"legacyExpression": "FL.Ethylene.make(N)", "fluid": "gt6modern:ethylene"},
+      {"legacyExpression": "FL.Propylene.make(N)", "fluid": "gt6modern:propylene"},
+      {"legacyExpression": "FL.Water_Geothermal.make(N)", "fluid": "gt6modern:watergeothermal"},
+      {"legacyExpression": "MT.HDO.liquid(N, F)", "fluid": "gt6modern:semiheavy_water"},
+      {"legacyExpression": "MT.D2O.liquid(N, F)", "fluid": "gt6modern:heavy_water"},
+      {"legacyExpression": "MT.T2O.liquid(N, F)", "fluid": "gt6modern:tritiated_water"},
+      {"legacyExpression": "FL.SpDew.make(10)", "fluid": "gt6modern:spectral_dew"},
+      {"legacyExpression": "FL.MnWtr.make(10)", "fluid": "gt6modern:potion_mineralwater"},
+      {"legacyExpression": "FL.DistW.make(N)", "fluid": "gt6modern:distilled_water"}
+    ]
+  },
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_alloys.java-34-c13-addrecipe0-b5ecfb460cf41420",
+      "modernId": "smelter/molten_copper_to_annealed_copper",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:molten_copper", "amountMb": 1}],
+      "fluidOutputs": [{"fluid": "gt6modern:molten_annealed_copper", "amountMb": 1}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make amounts (1 mB molten Copper -> 1 mB molten Annealed Copper, the Smelter annealing pass), 16 ticks, legacy EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java",
+        "legacyLines": "34",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_alloys.java-35-c13-addrecipe0-fb37b66e8dcc86d9",
+      "modernId": "smelter/molten_iron_to_wrought_iron",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:molten_iron", "amountMb": 1}],
+      "fluidOutputs": [{"fluid": "gt6modern:molten_wrought_iron", "amountMb": 1}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make amounts (1 mB molten Iron -> 1 mB molten Wrought Iron), 16 ticks, legacy EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java",
+        "legacyLines": "35",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-151-c19-addrecipe0-1da3515cd46a02b0",
+      "modernId": "mixer/glyceryl",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:glycerol", "amountMb": 14000},
+        {"fluid": "gt6modern:nitric_acid", "amountMb": 15000},
+        {"fluid": "gt6modern:sulfuric_acid", "amountMb": 21000}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:glyceryl", "amountMb": 20000},
+        {"fluid": "gt6modern:sulfur_dioxide", "amountMb": 6000}
+      ],
+      "durationTicks": 800,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: nitroglycerin synthesis, material-unit amounts (14/15/21 U in -> 20 U glyceryl + 6 U SO2 out; legacy comment also charges 18 U water + 1 U oxygen implicitly) at 1000 mB per unit, 800 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "151",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-155-c19-addrecipe0-e21673a004b30445",
+      "modernId": "mixer/hydrogen_fluoride",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:hydrogen", "amountMb": 1000},
+        {"fluid": "gt6modern:fluorine", "amountMb": 1000}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:hydrogen_fluoride", "amountMb": 2000}],
+      "durationTicks": 32,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: H2 + F2 -> 2 HF, 1 U each input and 2 U output at 1000 mB per unit, 32 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "155",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-156-c19-addrecipe0-d796623ee95246f8",
+      "modernId": "mixer/hydrosulfuric_acid",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:hydrogen", "amountMb": 1000},
+        {"fluid": "gt6modern:molten_sulfur", "amountMb": 500}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:hydrosulfuric_acid", "amountMb": 1500}],
+      "durationTicks": 24,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 2 H2 + S -> 2 H2S with material-unit amounts (1 U H2, U2 molten Sulfur, 1.5 U H2S at 1000 mB per unit), 24 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "156",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-157-c19-addrecipe0-0ffc79774fbfb3a8",
+      "modernId": "mixer/nitric_acid",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:nitrogen_dioxide", "amountMb": 6000},
+        {"fluid": "gt6modern:hydrogen_peroxide", "amountMb": 4000}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:nitric_acid", "amountMb": 10000}],
+      "durationTicks": 160,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 6 NO2 + 4 H2O2 -> 10 HNO3 material-unit amounts at 1000 mB per unit, 160 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "157",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-158-c19-addrecipe0-b89c2383d5a59ee7",
+      "modernId": "mixer/disulfuric_acid",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:sulfur_trioxide", "amountMb": 4000},
+        {"fluid": "gt6modern:sulfuric_acid", "amountMb": 7000}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:disulfuric_acid", "amountMb": 11000}],
+      "durationTicks": 176,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 4 SO3 + 7 H2SO4 -> 11 H2S2O7 material-unit amounts at 1000 mB per unit, 176 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "158",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-266-c19-addrecipe0-fda47930dcecd92c",
+      "modernId": "mixer/nitro_fuel",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:fuel", "amountMb": 400},
+        {"fluid": "gt6modern:glyceryl", "amountMb": 100}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:nitro_fuel", "amountMb": 200}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 2*U5 Fuel (400 mB) + U10 Glyceryl (100 mB) -> U2 NitroFuel (200 mB); the legacy mass imbalance is intentional (blast-fuel mix), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "266",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-267-c19-addrecipe0-08f0754103a71a13",
+      "modernId": "mixer/aqua_regia",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:nitric_acid", "amountMb": 5000},
+        {"fluid": "gt6modern:hydrochloric_acid", "amountMb": 8000}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:aqua_regia", "amountMb": 13000}],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 5 U HNO3 + 8 U HCl (ambient-state HCl is the gas per D080 phase arbitration) -> 13 U aqua regia at 1000 mB per unit, 64 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "267",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-268-c19-addrecipe0-c352f18eebc4cd08",
+      "modernId": "mixer/helium_neon",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:helium", "amountMb": 5},
+        {"fluid": "gt6modern:neon", "amountMb": 5}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:helium_neon", "amountMb": 10}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: U200 He (5 mB) + U200 Ne (5 mB) -> U100 HeNe (10 mB) helium-neon laser mix, 16 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "268",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-368-c23-addrecipe0-4c5fdd666ae14267",
+      "modernId": "steam_cracking/propane",
+      "recipeMap": "steam_cracking",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:steam", "amountMb": 1000},
+        {"fluid": "gt6modern:propane", "amountMb": 100}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:hydrogen", "amountMb": 2},
+        {"fluid": "gt6modern:methane", "amountMb": 27},
+        {"fluid": "gt6modern:ethylene", "amountMb": 42},
+        {"fluid": "gt6modern:propylene", "amountMb": 19}
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make mB amounts for propane steam cracking (1000 steam + 100 propane -> 2 H2 + 27 CH4 + 42 C2H4 + 19 C3H6), 64 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "368",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.SteamCracking)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-369-c23-addrecipe0-963d625c4381e0c7",
+      "modernId": "steam_cracking/butane",
+      "recipeMap": "steam_cracking",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:steam", "amountMb": 1000},
+        {"fluid": "gt6modern:butane", "amountMb": 100}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:hydrogen", "amountMb": 5},
+        {"fluid": "gt6modern:methane", "amountMb": 9},
+        {"fluid": "gt6modern:ethylene", "amountMb": 78},
+        {"fluid": "gt6modern:propylene", "amountMb": 3}
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make mB amounts for butane steam cracking (1000 steam + 100 butane -> 5 H2 + 9 CH4 + 78 C2H4 + 3 C3H6), 64 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "369",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.SteamCracking)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-471-c19-addrecipe0-2bc1daa64f369885",
+      "modernId": "centrifuge/watergeothermal",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:watergeothermal", "amountMb": 50000}],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:semiheavy_water", "amountMb": 100},
+        {"fluid": "gt6modern:heavy_water", "amountMb": 10},
+        {"fluid": "gt6modern:tritiated_water", "amountMb": 1}
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 64,
+      "legacyProvenance": {
+        "reviewBasis": "D080: geothermal water isotope separation (50000 mB -> U10 HDO 100 mB + U100 D2O 10 mB + U1000 T2O 1 mB), 64 ticks, EUt 64 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "471",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-476-c19-addrecipe0-03000029db95e2cf",
+      "modernId": "centrifuge/semiheavy_water",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:semiheavy_water", "amountMb": 1000}],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:heavy_water", "amountMb": 100},
+        {"fluid": "gt6modern:tritiated_water", "amountMb": 10}
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 64,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 1 U semiheavy water -> U10 heavy water (100 mB) + U100 tritiated water (10 mB) isotope enrichment, 64 ticks, EUt 64 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "476",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-477-c19-addrecipe0-d2c0dd36e6c692b9",
+      "modernId": "centrifuge/heavy_water",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:heavy_water", "amountMb": 1000}],
+      "fluidOutputs": [{"fluid": "gt6modern:tritiated_water", "amountMb": 100}],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 64,
+      "legacyProvenance": {
+        "reviewBasis": "D080: 1 U heavy water -> U10 tritiated water (100 mB) isotope enrichment, 64 ticks, EUt 64 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "477",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-526-c19-addrecipe0-ac2b4a0ecb49a625",
+      "modernId": "drying/spectral_dew",
+      "recipeMap": "drying",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:spectral_dew", "amountMb": 10}],
+      "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 8}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make mB amounts (10 mB spectral dew -> 8 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "526",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-527-c19-addrecipe0-f74ed0071d86fcf3",
+      "modernId": "drying/potion_mineralwater",
+      "recipeMap": "drying",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:potion_mineralwater", "amountMb": 10}],
+      "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 8}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make mB amounts (10 mB mineral water potion -> 8 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "527",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-528-c19-addrecipe0-91c1688de016c172",
+      "modernId": "drying/watergeothermal",
+      "recipeMap": "drying",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:watergeothermal", "amountMb": 25}],
+      "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 20}],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080: verbatim FL.make mB amounts (25 mB geothermal water -> 20 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "528",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    }
+  ]
+}
