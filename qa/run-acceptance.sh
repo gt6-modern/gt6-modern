@@ -271,6 +271,11 @@ start_acceptance_server "$report_directory/server-first.log"
 grep -Fq 'Loaded 24 GT6 Modern fluid processing recipes' \
     "$report_directory/server-first.log" \
     || fail 'Dedicated server did not load exactly 24 fluid processing recipes'
+# T127F batch D2: four starter Crusher recipes plus the twelve reviewed generalized
+# Autoclave bauxite recipes (batch-004, D082) load through the processing listener.
+grep -Fq 'Loaded 16 GT6 Modern processing recipes' \
+    "$report_directory/server-first.log" \
+    || fail 'Dedicated server did not load exactly 16 processing recipes'
 source "$script_directory/scenarios/phase6_fluids.sh"
 source "$script_directory/scenarios/phase8_transport.sh"
 source "$script_directory/scenarios/phase9_redstone_cover.sh"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite",
   "reviewStatus": "APPROVED_FOR_GENERATION",
   "source": "TeamNED mapping extension; source values remain external",
   "mappings": {

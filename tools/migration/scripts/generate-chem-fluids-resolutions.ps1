@@ -30,6 +30,7 @@ $inv = Get-Content "$root\migration\generated\legacy-inventory.json" -Raw | Conv
 $matcat = Get-Content "$root\migration\generated\material-catalog.json" -Raw | ConvertFrom-Json
 $flucat = Get-Content "$root\migration\generated\fluid-catalog.json" -Raw | ConvertFrom-Json
 $batch = Get-Content "$root\migration\reviewed\batch-003-chem-fluids.json" -Raw | ConvertFrom-Json
+$batch4 = Get-Content "$root\migration\reviewed\batch-004-autoclave-bauxite.json" -Raw | ConvertFrom-Json
 
 # T120 recipe keys for the three chemistry-domain files
 $domainKeys = @($inv.categories.recipes | Where-Object {
@@ -48,13 +49,17 @@ foreach ($c in $cat.recipeCalls) {
 }
 "catalog entries: $($catalog.Count)"
 
-# reviewed core materials (legacy MT leaf -> modern id)
+# reviewed core materials (legacy MT leaf -> modern id); T127F batch D2 (D081) appends the
+# ChemistryMaterials catalog extension that unlocks the Autoclave bauxite family.
 $modern = @{
   'Cu'='copper'; 'Fe'='iron'; 'Au'='gold'; 'Sn'='tin'; 'Bronze'='bronze';
   'Al'='aluminium'; 'Sb'='antimony'; 'Bi'='bismuth'; 'Cr'='chromium'; 'Co'='cobalt';
   'Ir'='iridium'; 'Pb'='lead'; 'Li'='lithium'; 'Mg'='magnesium'; 'Mn'='manganese';
   'Mo'='molybdenum'; 'Nd'='neodymium'; 'Ni'='nickel'; 'Os'='osmium'; 'Pd'='palladium';
-  'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc'
+  'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc';
+  'OREMATS.Bauxite'='bauxite'; 'KOH'='potassium_hydroxide'; 'KAlO2'='potassium_aluminate';
+  'OREMATS.Ilmenite'='ilmenite'; 'TiO2'='rutile'; 'NaOH'='sodium_hydroxide';
+  'NaAlO2'='sodium_aluminate'
 }
 
 # T127A material symbol -> modern id (for fluid material binding checks).
@@ -98,15 +103,18 @@ foreach ($m in [regex]::Matches($flSource, '(?m),\s*([A-Za-z_][A-Za-z0-9_]*)\s*\
 }
 "FL constants parsed: $($flConstants.Count)"
 
-# reviewed batch-003 keys -> migrated decision
+# reviewed batch-003 keys -> migrated decision; batch-004 generalized keys likewise
 $migrated = @{}
 foreach ($r in $batch.fluidRecipes) { $migrated[$r.sourceEntryKey] = $r.modernId }
-"migrated keys: $($migrated.Count)"
+$migratedGeneralized = @{}
+foreach ($r in $batch4.generalizedRecipes) { $migratedGeneralized[$r.sourceEntryKey] = $r.modernId }
+"migrated keys: $($migrated.Count); migrated generalized keys: $($migratedGeneralized.Count)"
 
-# legacy prefix forms outside the reviewed core form set. dustSmall/dustTiny are
-# representable (small_dust/tiny_dust); the rest are not.
-$coreForms = @('dust','ingot','nugget','ore','crushed','dustSmall','dustTiny')
-$pendingFormTokens = @('blockDust','gem','dustDiv72','crushedCentrifugedTiny','crushedPurified','rockGt','chunkGt')
+# legacy prefix forms outside the reviewed core form set. dustSmall/dustTiny map to
+# the reviewed small_dust/tiny_dust forms; the D081 batch D2 extension adds the
+# crushedPurified/crushedCentrifuged(+Tiny) processed-ore forms; the rest are not representable.
+$coreForms = @('dust','ingot','nugget','ore','crushed','dustSmall','dustTiny','crushedPurified','crushedPurifiedTiny','crushedCentrifuged','crushedCentrifugedTiny')
+$pendingFormTokens = @('blockDust','gem','dustDiv72','rockGt','chunkGt')
 
 $entries = New-Object System.Collections.Generic.List[object]
 $counts = @{}
@@ -134,6 +142,13 @@ foreach ($k in $domainKeys) {
         Add-Entry $k.entryKey 'migration/reviewed/batch-003-chem-fluids.json' 'T127F-D/migrated-fluid-slice' `
             "Fluid-only call at $legacyRef reviewed and locked into batch-003 as $($migrated[$k.entryKey]) under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen." `
             @('ChemFluidRecipeBatchTest','ReviewedContentGeneratorTest')
+        continue
+    }
+
+    if ($migratedGeneralized.ContainsKey($k.entryKey)) {
+        Add-Entry $k.entryKey 'migration/reviewed/batch-004-autoclave-bauxite.json' 'T127F-D/migrated-generalized-slice' `
+            "Chance-bearing item+fluid call at $legacyRef reviewed and locked into batch-004 as $($migratedGeneralized[$k.entryKey]) under the D082 arbitration (verbatim item counts incl. dust/dustSmall/dustTiny mixes, FL.Steam/FL.DistW mB amounts, legacy mChances basis points with EUt 0 = steam-carried process energy per D081); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen." `
+            @('AutoclaveGeneralizedRecipeBatchTest','ReviewedContentGeneratorTest')
         continue
     }
 

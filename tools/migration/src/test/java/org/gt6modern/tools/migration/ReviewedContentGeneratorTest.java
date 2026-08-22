@@ -34,7 +34,6 @@ class ReviewedContentGeneratorTest {
             first.files().get("migration/generated/reviewed-content-manifest.json")
         ).getAsJsonObject();
         assertEquals(20, manifest.get("materialCount").getAsInt());
-        assertEquals(3, manifest.get("batchCount").getAsInt());
         assertEquals("batch-001-metals", manifest.getAsJsonArray("batchIds").get(0).getAsString());
         assertEquals(
             "batch-002-ore-processing",
@@ -57,6 +56,18 @@ class ReviewedContentGeneratorTest {
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
         assertEquals(23, manifest.get("fluidRecipeCount").getAsInt());
+        // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004.
+        assertEquals(4, manifest.get("batchCount").getAsInt());
+        assertEquals(12, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(1, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
+        assertEquals(
+            "batch-004-autoclave-bauxite",
+            manifest.getAsJsonArray("generalizedRecipeBatchIds").get(0).getAsString()
+        );
+        assertEquals(
+            "batch-004-autoclave-bauxite",
+            manifest.getAsJsonArray("batchIds").get(3).getAsString()
+        );
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
             first.files().get("migration/generated/bulk-translation-diff.json")
@@ -328,6 +339,75 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(root, reviewed)
         );
         assertTrue(fluidException.getMessage().contains("gt6modern identity"));
+    }
+
+    @Test
+    void generalizedRecipeBatchCarriesLockedChanceAndFluidSemantics() throws IOException {
+        Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
+        Path root = temporaryDirectory.resolve("generalized-batch-repository");
+        for (String relative : List.of(
+            "migration/generated/legacy-inventory.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json",
+            "neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json",
+            "localization/mappings/legacy_gt6_keys.json",
+            "migration/reviewed/batch-004-autoclave-bauxite.json"
+        )) {
+            copyRequiredInput(sourceRoot, root, relative);
+        }
+
+        Path reviewed = root.resolve("migration/reviewed");
+        var first = ReviewedContentGenerator.generate(root, reviewed);
+        var second = ReviewedContentGenerator.generate(root, reviewed);
+        assertEquals(first.files(), second.files());
+        String java = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedGeneralizedRecipes.java"
+        );
+        assertTrue(java.contains("RecipeId.gt6Modern(\"autoclave/bauxite_koh_dust\")"));
+        assertTrue(java.contains("List.of(10000, 5000, 5000)"));
+        assertTrue(java.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:steam\"), 48000)"));
+        assertTrue(java.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:distilled_water\"), 1050)"));
+        assertTrue(java.contains("StarterEnergyTypes.ELECTRICITY, 0"));
+
+        // Chance out of basis-point range is rejected.
+        JsonObject batch = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-004-autoclave-bauxite.json"), StandardCharsets.UTF_8)
+        ).getAsJsonObject();
+        batch.getAsJsonArray("generalizedRecipes").get(0).getAsJsonObject()
+            .getAsJsonArray("outputChances").set(1, new com.google.gson.JsonPrimitive(10001));
+        batch.addProperty("batchId", "batch-005-broken-chance");
+        Files.writeString(
+            reviewed.resolve("batch-005-broken-chance.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException chanceException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(chanceException.getMessage().contains("basis-point"));
+
+        // Missing provenance is rejected, never guessed.
+        Files.delete(reviewed.resolve("batch-005-broken-chance.json"));
+        JsonObject batch2 = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-004-autoclave-bauxite.json"), StandardCharsets.UTF_8)
+        ).getAsJsonObject();
+        batch2.getAsJsonArray("generalizedRecipes").get(0).getAsJsonObject()
+            .remove("legacyProvenance");
+        batch2.addProperty("batchId", "batch-006-broken-provenance");
+        Files.writeString(
+            reviewed.resolve("batch-006-broken-provenance.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch2) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException provenanceException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(provenanceException.getMessage().contains("legacy provenance"));
     }
 
     private static void copyRequiredInput(Path sourceRoot, Path targetRoot, String relative)

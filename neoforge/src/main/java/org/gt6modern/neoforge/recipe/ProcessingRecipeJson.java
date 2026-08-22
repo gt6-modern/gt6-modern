@@ -4,11 +4,15 @@ package org.gt6modern.neoforge.recipe;
 import com.google.gson.JsonElement;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidDefinition;
+import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.form.MaterialFormRegistry;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialRegistry;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.registry.DomainRegistry;
 
 /** Strict JSON codec adapter with resource-aware error messages. */
 public final class ProcessingRecipeJson {
@@ -20,7 +24,8 @@ public final class ProcessingRecipeJson {
             resourceId,
             json,
             StarterMaterials.createRegistry(),
-            StarterMaterialForms.createRegistry()
+            StarterMaterialForms.createRegistry(),
+            CompleteFluidCatalog.loadDefault().registry()
         );
     }
 
@@ -28,13 +33,14 @@ public final class ProcessingRecipeJson {
         ResourceLocation resourceId,
         JsonElement json,
         MaterialRegistry materials,
-        MaterialFormRegistry forms
+        MaterialFormRegistry forms,
+        DomainRegistry<FluidId, FluidDefinition> fluids
     ) {
         try {
             ProcessingRecipeData data = ProcessingRecipeData.CODEC
                 .parse(JsonOps.INSTANCE, json)
                 .getOrThrow(message -> new IllegalArgumentException(message));
-            return data.toCore(resourceId, materials, forms);
+            return data.toCore(resourceId, materials, forms, fluids);
         } catch (RuntimeException exception) {
             throw new IllegalArgumentException(
                 "Invalid GT6 Modern processing recipe " + resourceId + ": "

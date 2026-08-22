@@ -80,6 +80,76 @@ class ProcessingRecipeSerializationTest {
         assertEquals(starterIronRecipe(), manager.recipes().getFirst());
     }
 
+    @Test
+    void generalizedAutoclaveRecipeRoundTripsWithChancesAndFluids() {
+        ResourceLocation resourceId = id("autoclave/bauxite_koh_dust");
+        ProcessingRecipe decoded = ProcessingRecipeJson.decode(resourceId, validAutoclaveJson());
+        JsonElement encoded = ProcessingRecipeJson.encode(decoded);
+
+        assertEquals(StarterRecipeMaps.AUTOCLAVE, decoded.recipeMapId());
+        assertTrue(decoded.hasChanceOutputs());
+        assertEquals(5000, decoded.outputChanceBasisPoints(1));
+        assertEquals(0, decoded.energy().unitsPerTick());
+        assertEquals(
+            "gt6modern:steam",
+            decoded.fluidInputs().getFirst().fluidId().toString()
+        );
+        assertEquals(48000, decoded.fluidInputs().getFirst().amountMb());
+        assertEquals(1050, decoded.fluidOutputs().getFirst().amountMb());
+        assertEquals(2, decoded.itemInputs().size());
+        assertEquals(decoded, ProcessingRecipeJson.decode(resourceId, encoded));
+
+        // A chance above 10000 basis points is rejected with the resource named.
+        JsonElement invalid = JsonParser.parseString("""
+            {
+              "recipe_map": "gt6modern:autoclave",
+              "input": {"material": "gt6modern:bauxite", "form": "gt6modern:dust", "count": 1},
+              "item_inputs": [
+                {"material": "gt6modern:bauxite", "form": "gt6modern:dust", "count": 1},
+                {"material": "gt6modern:potassium_hydroxide", "form": "gt6modern:small_dust", "count": 6}
+              ],
+              "outputs": [{"material": "gt6modern:potassium_aluminate", "form": "gt6modern:dust", "count": 2}],
+              "output_chances": [10001],
+              "fluid_inputs": [{"fluid": "gt6modern:steam", "amount_mb": 48000}],
+              "fluid_outputs": [{"fluid": "gt6modern:distilled_water", "amount_mb": 1050}],
+              "duration_ticks": 1500,
+              "kinetic_power_per_tick": 0,
+              "energy_type": "gt6modern:electricity",
+              "energy_units_per_tick": 0
+            }
+            """);
+        IllegalArgumentException failure = assertThrows(
+            IllegalArgumentException.class,
+            () -> ProcessingRecipeJson.decode(resourceId, invalid)
+        );
+        assertTrue(failure.getMessage().contains(resourceId.toString()));
+    }
+
+    private static JsonElement validAutoclaveJson() {
+        return JsonParser.parseString("""
+            {
+              "recipe_map": "gt6modern:autoclave",
+              "input": {"material": "gt6modern:bauxite", "form": "gt6modern:dust", "count": 1},
+              "item_inputs": [
+                {"material": "gt6modern:bauxite", "form": "gt6modern:dust", "count": 1},
+                {"material": "gt6modern:potassium_hydroxide", "form": "gt6modern:small_dust", "count": 6}
+              ],
+              "outputs": [
+                {"material": "gt6modern:potassium_aluminate", "form": "gt6modern:dust", "count": 2},
+                {"material": "gt6modern:ilmenite", "form": "gt6modern:crushed_centrifuged_tiny", "count": 2},
+                {"material": "gt6modern:rutile", "form": "gt6modern:crushed_centrifuged_tiny", "count": 1}
+              ],
+              "output_chances": [10000, 5000, 5000],
+              "fluid_inputs": [{"fluid": "gt6modern:steam", "amount_mb": 48000}],
+              "fluid_outputs": [{"fluid": "gt6modern:distilled_water", "amount_mb": 1050}],
+              "duration_ticks": 1500,
+              "kinetic_power_per_tick": 0,
+              "energy_type": "gt6modern:electricity",
+              "energy_units_per_tick": 0
+            }
+            """);
+    }
+
     private static JsonElement validIronJson() {
         return JsonParser.parseString("""
             {

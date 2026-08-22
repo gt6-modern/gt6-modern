@@ -1,0 +1,58 @@
+{
+  "duration_ticks": 3000,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 0,
+  "fluid_inputs": [
+    {
+      "amount_mb": 96000,
+      "fluid": "gt6modern:steam"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 2100,
+      "fluid": "gt6modern:distilled_water"
+    }
+  ],
+  "input": {
+    "count": 8,
+    "form": "gt6modern:small_dust",
+    "material": "gt6modern:bauxite"
+  },
+  "item_inputs": [
+    {
+      "count": 8,
+      "form": "gt6modern:small_dust",
+      "material": "gt6modern:bauxite"
+    },
+    {
+      "count": 3,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:sodium_hydroxide"
+    }
+  ],
+  "kinetic_power_per_tick": 0,
+  "output_chances": [
+    10000,
+    5000,
+    5000
+  ],
+  "outputs": [
+    {
+      "count": 4,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:sodium_aluminate"
+    },
+    {
+      "count": 4,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:ilmenite"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:rutile"
+    }
+  ],
+  "recipe_map": "gt6modern:autoclave"
+}

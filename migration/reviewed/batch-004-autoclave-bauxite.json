@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-004-autoclave-bauxite",
+  "kind": "generalized-recipes",
+  "domain": "Autoclave bauxite digestion family: Loader_Recipes_Chem.java L274-L285 (item + fluid inputs/outputs, chance-bearing)",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "recipes": [],
+  "fluidRecipes": [],
+  "generalizedRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-274-c19-addrecipe2-304623b63e066341",
+      "modernId": "autoclave/bauxite_koh_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "dust", "count": 1 },
+        { "material": "potassium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dust Bauxite 1 + dustSmall KOH 6, FL.Steam.make(48000), FL.DistW.make(300+750), dust KAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 (process energy carried by the consumed steam, D081 zero-rate semantics); Distilled Water output is the evaluated 300+750 = 1050 mB",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "274",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-275-c19-addrecipe2-a9721bac7de954d7",
+      "modernId": "autoclave/bauxite_koh_small_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "small_dust", "count": 4 },
+        { "material": "potassium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dustSmall Bauxite 4 + dustSmall KOH 6, steam 48000, distilled water 1050, dust KAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "275",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-276-c19-addrecipe2-8723fc438ed33250",
+      "modernId": "autoclave/bauxite_koh_tiny_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "tiny_dust", "count": 9 },
+        { "material": "potassium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dustTiny Bauxite 9 + dustSmall KOH 6, steam 48000, distilled water 1050, dust KAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "276",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-277-c19-addrecipe2-92a5e5c5d6a4b3fa",
+      "modernId": "autoclave/bauxite_koh_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "dust", "count": 2 },
+        { "material": "potassium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dust Bauxite 2 + dust KOH 3, FL.Steam.make(96000), FL.DistW.make(600+1500), dust KAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081; distilled water 2100 = 600+1500",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "277",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-278-c19-addrecipe2-b22a017e264d222b",
+      "modernId": "autoclave/bauxite_koh_small_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "small_dust", "count": 8 },
+        { "material": "potassium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dustSmall Bauxite 8 + dust KOH 3, steam 96000, distilled water 2100, dust KAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "278",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-279-c19-addrecipe2-f5bb82fa5bc43157",
+      "modernId": "autoclave/bauxite_koh_tiny_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "tiny_dust", "count": 18 },
+        { "material": "potassium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "potassium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dustTiny Bauxite 18 + dust KOH 3, steam 96000, distilled water 2100, dust KAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "279",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-280-c19-addrecipe2-f55f85aeaaceac01",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "dust", "count": 1 },
+        { "material": "sodium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dust Bauxite 1 + dustSmall NaOH 6, steam 48000, distilled water 1050, dust NaAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "280",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-281-c19-addrecipe2-48854826797bdbc6",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_small_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "small_dust", "count": 4 },
+        { "material": "sodium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dustSmall Bauxite 4 + dustSmall NaOH 6, steam 48000, distilled water 1050, dust NaAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "281",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-282-c19-addrecipe2-99e422e1629e7ca9",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_tiny_dust",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "tiny_dust", "count": 9 },
+        { "material": "sodium_hydroxide", "form": "small_dust", "count": 6 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 2 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 2 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 1 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 48000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 1050 } ],
+      "durationTicks": 1500,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 1500, {10000,5000,5000}, dustTiny Bauxite 9 + dustSmall NaOH 6, steam 48000, distilled water 1050, dust NaAlO2 2 + crushedCentrifugedTiny Ilmenite 2 + crushedCentrifugedTiny TiO2 1); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "282",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-283-c19-addrecipe2-1197a20283c05236",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "dust", "count": 2 },
+        { "material": "sodium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dust Bauxite 2 + dust NaOH 3, steam 96000, distilled water 2100, dust NaAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "283",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-284-c19-addrecipe2-a8a6612a8a101682",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_small_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "small_dust", "count": 8 },
+        { "material": "sodium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dustSmall Bauxite 8 + dust NaOH 3, steam 96000, distilled water 2100, dust NaAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "284",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-285-c19-addrecipe2-a02fa2dbf7a23bd0",
+      "modernId": "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
+      "recipeMap": "autoclave",
+      "itemInputs": [
+        { "material": "bauxite", "form": "tiny_dust", "count": 18 },
+        { "material": "sodium_hydroxide", "form": "dust", "count": 3 }
+      ],
+      "outputs": [
+        { "material": "sodium_aluminate", "form": "dust", "count": 4 },
+        { "material": "ilmenite", "form": "crushed_centrifuged_tiny", "count": 4 },
+        { "material": "rutile", "form": "crushed_centrifuged_tiny", "count": 2 }
+      ],
+      "outputChances": [10000, 5000, 5000],
+      "fluidInputs": [ { "fluid": "gt6modern:steam", "amountMb": 96000 } ],
+      "fluidOutputs": [ { "fluid": "gt6modern:distilled_water", "amountMb": 2100 } ],
+      "durationTicks": 3000,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D082: verbatim Loader_Recipes_Chem.java addRecipe2(T, 0, 3000, {10000,5000,5000}, dustTiny Bauxite 18 + dust NaOH 3, steam 96000, distilled water 2100, dust NaAlO2 4 + crushedCentrifugedTiny Ilmenite 4 + crushedCentrifugedTiny TiO2 2); EUt 0 per D081",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "285",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Autoclave)"
+      }
+    }
+  ]
+}

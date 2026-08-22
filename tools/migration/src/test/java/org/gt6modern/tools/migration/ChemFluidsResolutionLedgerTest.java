@@ -40,12 +40,17 @@ class ChemFluidsResolutionLedgerTest {
         );
         assertEquals(415, actual.values().stream().mapToInt(Integer::intValue).sum());
         assertEquals(23, actual.get("T127F-D/migrated-fluid-slice").intValue());
+        // T127F batch D2 (D082): the twelve chance-bearing Autoclave bauxite rows
+        // (Loader_Recipes_Chem.java L274-L285) migrate through batch-004; the D081
+        // catalog extension reclassifies the remaining rows (material-pending 128 -> 121,
+        // form-pending 17 -> 5, circuit-selector 32 -> 38, item-input 5 -> 6).
+        assertEquals(12, actual.get("T127F-D/migrated-generalized-slice").intValue());
         assertEquals(194, actual.get("T127F-D/dynamic-handler").intValue());
-        assertEquals(17, actual.get("T127F-D/form-pending").intValue());
-        assertEquals(128, actual.get("T127F-D/material-pending").intValue());
+        assertEquals(5, actual.get("T127F-D/form-pending").intValue());
+        assertEquals(121, actual.get("T127F-D/material-pending").intValue());
         assertEquals(1, actual.get("T127F-D/item-symbol-pending").intValue());
-        assertEquals(32, actual.get("T127F-D/circuit-selector-pending").intValue());
-        assertEquals(5, actual.get("T127F-D/item-input-pending").intValue());
+        assertEquals(38, actual.get("T127F-D/circuit-selector-pending").intValue());
+        assertEquals(6, actual.get("T127F-D/item-input-pending").intValue());
         assertEquals(15, actual.get("T127F-D/fluid-not-in-catalog-pending").intValue());
         // Review Important-2: the guard must inspect the decision field; with the
         // five review-fix recipes (L154/L179-L182) migrated, zero rows may remain
@@ -72,6 +77,38 @@ class ChemFluidsResolutionLedgerTest {
                 .contains("ChemFluidRecipeBatchTest"));
         }
         assertEquals(23, migrated);
+    }
+
+    @Test
+    void generalizedMigrationsTargetBatch004AndCarryChanceSemantics() throws IOException {
+        JsonObject ledger = loadLedger();
+        int migrated = 0;
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject entry = element.getAsJsonObject();
+            if (!entry.get("decision").getAsString().equals("T127F-D/migrated-generalized-slice")) {
+                continue;
+            }
+            migrated++;
+            assertEquals(
+                "migration/reviewed/batch-004-autoclave-bauxite.json",
+                entry.get("target").getAsString()
+            );
+            assertTrue(entry.get("evidence").getAsString().contains("batch-004"));
+            assertTrue(entry.get("evidence").getAsString().contains("mChances"));
+            assertTrue(entry.getAsJsonArray("testEvidence").toString()
+                .contains("AutoclaveGeneralizedRecipeBatchTest"));
+        }
+        // The twelve Autoclave rows L274-L285 (durations 1500/3000, chances
+        // {10000, 5000, 5000}, KOH and NaOH variants).
+        assertEquals(12, migrated);
+        assertEquals(
+            "T127F-D/migrated-generalized-slice",
+            decisionOf(ledger, "loader_recipes_chem.java-274-")
+        );
+        assertEquals(
+            "T127F-D/migrated-generalized-slice",
+            decisionOf(ledger, "loader_recipes_chem.java-285-")
+        );
     }
 
     @Test
