@@ -332,42 +332,5 @@
       "textureSet": "COPPER"
     }
   ],
-  "recipes": [
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
-      "modernId": "crusher/copper_ore",
-      "recipeMap": "crusher",
-      "input": {"material": "copper", "form": "ore", "count": 1},
-      "outputs": [{"material": "copper", "form": "crushed", "count": 2}],
-      "durationTicks": 128,
-      "kineticUnitsPerTick": 16
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
-      "modernId": "crusher/gold_ore",
-      "recipeMap": "crusher",
-      "input": {"material": "gold", "form": "ore", "count": 1},
-      "outputs": [{"material": "gold", "form": "crushed", "count": 2}],
-      "durationTicks": 384,
-      "kineticUnitsPerTick": 16
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
-      "modernId": "crusher/iron_ore",
-      "recipeMap": "crusher",
-      "input": {"material": "iron", "form": "ore", "count": 1},
-      "outputs": [{"material": "iron", "form": "dust", "count": 2}],
-      "durationTicks": 384,
-      "kineticUnitsPerTick": 16
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
-      "modernId": "crusher/tin_ore",
-      "recipeMap": "crusher",
-      "input": {"material": "tin", "form": "ore", "count": 1},
-      "outputs": [{"material": "tin", "form": "crushed", "count": 2}],
-      "durationTicks": 128,
-      "kineticUnitsPerTick": 16
-    }
-  ]
+  "recipes": []
 }

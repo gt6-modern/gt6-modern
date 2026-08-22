@@ -1,15 +1,19 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals",
-  "batchCount": 1,
+  "batchId": "batch-001-metals+batch-002-ore-processing",
+  "batchCount": 2,
   "batchIds": [
-    "batch-001-metals"
+    "batch-001-metals",
+    "batch-002-ore-processing"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
   "formVariantCount": 100,
   "recipeCount": 4,
   "translationKeyCount": 100,
-  "payloadDigest": "80030e9b361f4490727d03ad775f01e2a6dfb75d707ec39663764b123999af98",
+  "payloadDigest": "ed5a9577dcabb2ba52b24d1bc68ade3e0ebd31beb91e0a9fdd3f50fa2a4128a0",
+  "recipeBatchIds": [
+    "batch-002-ore-processing"
+  ],
   "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
 }

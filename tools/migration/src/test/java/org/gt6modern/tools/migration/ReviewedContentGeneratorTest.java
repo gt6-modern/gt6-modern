@@ -33,8 +33,17 @@ class ReviewedContentGeneratorTest {
             first.files().get("migration/generated/reviewed-content-manifest.json")
         ).getAsJsonObject();
         assertEquals(20, manifest.get("materialCount").getAsInt());
-        assertEquals(1, manifest.get("batchCount").getAsInt());
+        assertEquals(2, manifest.get("batchCount").getAsInt());
         assertEquals("batch-001-metals", manifest.getAsJsonArray("batchIds").get(0).getAsString());
+        assertEquals(
+            "batch-002-ore-processing",
+            manifest.getAsJsonArray("batchIds").get(1).getAsString()
+        );
+        assertEquals(1, manifest.getAsJsonArray("recipeBatchIds").size());
+        assertEquals(
+            "batch-002-ore-processing",
+            manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
+        );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
@@ -153,6 +162,82 @@ class ReviewedContentGeneratorTest {
         assertTrue(generated.files().get(
             "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"test_tungsten\")"));
+    }
+
+    @Test
+    void processingRecipeBatchCarriesLockedRecipesAndProvenance() throws IOException {
+        Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
+        Path root = temporaryDirectory.resolve("processing-batch-repository");
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "migration/generated/legacy-inventory.json"
+        );
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json"
+        );
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json"
+        );
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json"
+        );
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "localization/mappings/legacy_gt6_keys.json"
+        );
+        copyRequiredInput(
+            sourceRoot,
+            root,
+            "migration/reviewed/batch-001-metals.json"
+        );
+
+        Path reviewed = root.resolve("migration/reviewed");
+        Files.createDirectories(reviewed);
+        Files.copy(
+            sourceRoot.resolve("migration/reviewed/batch-002-ore-processing.json"),
+            reviewed.resolve("batch-002-ore-processing.json")
+        );
+
+        var first = ReviewedContentGenerator.generate(root, reviewed);
+        var second = ReviewedContentGenerator.generate(root, reviewed);
+        assertEquals(first.files(), second.files());
+        JsonObject manifest = JsonParser.parseString(
+            first.files().get("migration/generated/reviewed-content-manifest.json")
+        ).getAsJsonObject();
+        assertEquals(2, manifest.get("batchCount").getAsInt());
+        assertEquals(4, manifest.get("recipeCount").getAsInt());
+        assertEquals(
+            "batch-002-ore-processing",
+            manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
+        );
+        assertTrue(first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/GeneratedReviewedProcessingRecipes.java"
+        ).contains("RecipeId.gt6Modern(\"crusher/copper_ore\")"));
+
+        // A processing-recipe entry without legacy provenance is rejected, never guessed.
+        JsonObject batch = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-002-ore-processing.json"), StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        batch.getAsJsonArray("recipes").get(0).getAsJsonObject().remove("legacyProvenance");
+        batch.addProperty("batchId", "batch-003-broken");
+        Files.writeString(
+            reviewed.resolve("batch-003-broken.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException exception = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(exception.getMessage().contains("legacy provenance"));
     }
 
     private static void copyRequiredInput(Path sourceRoot, Path targetRoot, String relative)

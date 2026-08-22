@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-002-ore-processing",
+  "kind": "processing-recipes",
+  "domain": "ore-processing (Loader_Recipes_Ores.java + Loader_OreProcessing.java)",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "recipes": [
+    {
+      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
+      "modernId": "crusher/copper_ore",
+      "recipeMap": "crusher",
+      "input": {"material": "copper", "form": "ore", "count": 1},
+      "outputs": [{"material": "copper", "form": "crushed", "count": 2}],
+      "durationTicks": 128,
+      "kineticUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing (128 ticks * output stack * max(1, toolQuality+1), 16 EUt against the KU/RU Crusher binding)",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
+        "legacyLines": "78-137",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
+        "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
+      "modernId": "crusher/gold_ore",
+      "recipeMap": "crusher",
+      "input": {"material": "gold", "form": "ore", "count": 1},
+      "outputs": [{"material": "gold", "form": "crushed", "count": 2}],
+      "durationTicks": 384,
+      "kineticUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing (128 ticks * output stack * max(1, toolQuality+1), 16 EUt against the KU/RU Crusher binding)",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
+        "legacyLines": "78-137",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
+        "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
+      "modernId": "crusher/iron_ore",
+      "recipeMap": "crusher",
+      "input": {"material": "iron", "form": "ore", "count": 1},
+      "outputs": [{"material": "iron", "form": "dust", "count": 2}],
+      "durationTicks": 384,
+      "kineticUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing; iron has no crushed target form and falls through to dust (Recipe.java prefix fallback order crushed -> dust -> gem)",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
+        "legacyLines": "78-81",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
+        "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
+      "modernId": "crusher/tin_ore",
+      "recipeMap": "crusher",
+      "input": {"material": "tin", "form": "ore", "count": 1},
+      "outputs": [{"material": "tin", "form": "crushed", "count": 2}],
+      "durationTicks": 128,
+      "kineticUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing (128 ticks * output stack * max(1, toolQuality+1), 16 EUt against the KU/RU Crusher binding)",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
+        "legacyLines": "78-137",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
+        "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
+      }
+    }
+  ]
+}

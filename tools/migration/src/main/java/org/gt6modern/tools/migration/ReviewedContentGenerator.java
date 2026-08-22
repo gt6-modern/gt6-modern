@@ -157,6 +157,7 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("recipeCount", batch.recipes().size());
         manifest.addProperty("translationKeyCount", content.entries().size());
         manifest.addProperty("payloadDigest", payloadDigest);
+        manifest.add("recipeBatchIds", stringArray(batch.recipeBatchIds()));
         manifest.addProperty("reviewBoundary", "Only APPROVED_FOR_GENERATION mappings are emitted");
         files.put("migration/generated/reviewed-content-manifest.json", json(manifest));
         return new GeneratedFiles(files);
@@ -182,6 +183,34 @@ public final class ReviewedContentGenerator {
             }
             if (!batchIds.add(reviewed.batchId())) {
                 throw new IllegalArgumentException("Duplicate reviewed batch ID: " + reviewed.batchId());
+            }
+            if (reviewed.kind().equals("processing-recipes")) {
+                if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A processing-recipe batch must not define materials/forms: " + reviewed.batchId()
+                    );
+                }
+                if (reviewed.recipes().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A processing-recipe batch must contain recipes: " + reviewed.batchId()
+                    );
+                }
+                for (RecipeDef recipe : reviewed.recipes()) {
+                    if (recipe.legacyProvenance().isEmpty()
+                            || !recipe.legacyProvenance().keySet().containsAll(
+                                Set.of("reviewBasis", "legacyFile", "legacyLines", "registrationSite"))
+                            || recipe.legacyProvenance().values().stream().anyMatch(String::isBlank)
+                            || !recipe.legacyProvenance().get("legacyFile")
+                                .startsWith("legacy-reference/")) {
+                        throw new IllegalArgumentException(
+                            "Reviewed processing recipe lacks legacy provenance: " + recipe.modernId()
+                        );
+                    }
+                }
+                continue;
+            }
+            if (!reviewed.kind().equals("materials")) {
+                throw new IllegalArgumentException("Unknown reviewed batch kind: " + reviewed.kind());
             }
             if (reviewed.materials().size() < 20 || reviewed.materials().size() > 50) {
                 throw new IllegalArgumentException(
@@ -776,7 +805,8 @@ public final class ReviewedContentGenerator {
         StackDef input,
         List<StackDef> outputs,
         long durationTicks,
-        long kineticUnitsPerTick
+        long kineticUnitsPerTick,
+        Map<String, String> legacyProvenance
     ) {
     }
 
@@ -797,10 +827,12 @@ public final class ReviewedContentGenerator {
         String batchId,
         String legacyCommit,
         String reviewStatus,
+        String kind,
         List<String> forms,
         List<MaterialDef> materials,
         List<RecipeDef> recipes,
-        List<String> sourceBatchIds
+        List<String> sourceBatchIds,
+        List<String> recipeBatchIds
     ) {
         private static List<Batch> loadAll(Path input) throws IOException {
             if (Files.isRegularFile(input)) {
@@ -832,15 +864,24 @@ public final class ReviewedContentGenerator {
                 .sorted(Comparator.comparing(MaterialDef::modernId)).toList();
             List<RecipeDef> recipes = batches.stream().flatMap(batch -> batch.recipes().stream())
                 .sorted(Comparator.comparing(RecipeDef::modernId)).toList();
+            List<String> recipeBatchIds = batches.stream()
+                .filter(batch -> !batch.recipes().isEmpty())
+                .map(Batch::batchId).sorted().toList();
+            List<String> forms = batches.stream()
+                .filter(batch -> !batch.forms().isEmpty())
+                .map(Batch::forms)
+                .findFirst().orElse(List.of());
             Batch first = batches.getFirst();
             return new Batch(
                 String.join("+", batchIds),
                 first.legacyCommit(),
                 APPROVED,
-                first.forms(),
+                first.kind(),
+                forms,
                 materials,
                 recipes,
-                batchIds
+                batchIds,
+                recipeBatchIds
             );
         }
 
@@ -885,7 +926,8 @@ public final class ReviewedContentGenerator {
                     stack(recipe.getAsJsonObject("input")),
                     List.copyOf(outputs),
                     number(recipe, "durationTicks"),
-                    number(recipe, "kineticUnitsPerTick")
+                    number(recipe, "kineticUnitsPerTick"),
+                    provenance(recipe)
                 ));
             }
             recipes.sort(Comparator.comparing(RecipeDef::modernId));
@@ -893,11 +935,23 @@ public final class ReviewedContentGenerator {
                 string(root, "batchId"),
                 string(root, "legacyCommit"),
                 string(root, "reviewStatus"),
+                root.has("kind") ? string(root, "kind") : "materials",
                 List.copyOf(forms),
                 List.copyOf(materials),
                 List.copyOf(recipes),
-                List.of(string(root, "batchId"))
+                List.of(string(root, "batchId")),
+                recipes.isEmpty() ? List.of() : List.of(string(root, "batchId"))
             );
+        }
+
+        private static Map<String, String> provenance(JsonObject recipe) {
+            if (!recipe.has("legacyProvenance")) {
+                return Map.of();
+            }
+            JsonObject object = recipe.getAsJsonObject("legacyProvenance");
+            Map<String, String> values = new LinkedHashMap<>();
+            object.entrySet().forEach(entry -> values.put(entry.getKey(), entry.getValue().getAsString()));
+            return Map.copyOf(values);
         }
 
         private static StackDef stack(JsonObject object) {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals",
+  "batchId": "batch-001-metals+batch-002-ore-processing",
   "missingEnUs": [],
   "missingZhCn": [],
   "staleEnUs": [],
