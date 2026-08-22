@@ -7,10 +7,13 @@
     "domain":  "Ore processing chain: Loader_Recipes_Ores.java + Loader_OreProcessing.java (catalog ids -> legacy file:line)",
     "reviewedBatch":  "migration/reviewed/batch-002-ore-processing.json",
     "catalog":  "migration/generated/recipe-catalog.json",
+    "generatedBy":  "tools/migration/scripts/generate-ore-processing-resolutions.ps1",
+    "correctionNote":  "Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71.",
     "decisionSummary":  {
                             "T127F-C/carried-crusher-slice":  1,
-                            "T127F-C/dynamic-handler":  100,
+                            "T127F-C/dynamic-handler":  71,
                             "T127F-C/fake-recipe-not-migrated":  1,
+                            "T127F-C/form-fluid-item-pending":  29,
                             "T127F-C/form-pending":  95,
                             "T127F-C/item-symbol-pending":  30,
                             "T127F-C/material-pending":  69
@@ -691,8 +694,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-193-c10-addrecipe1-cb97ab274b121339",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:193 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:193 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -701,8 +704,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-194-c10-addrecipe1-87608017a169eb47",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:194 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:194 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -711,8 +714,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-195-c10-addrecipe1-f6cca13ee6b6f164",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:195 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:195 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -721,8 +724,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-196-c10-addrecipe1-2a42d556fd47674b",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:196 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:196 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -731,8 +734,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-197-c10-addrecipe1-144c680c2c7f4a6a",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:197 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:197 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -741,8 +744,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-198-c10-addrecipe1-44f136f1197088ff",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:198 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:198 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -751,8 +754,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-199-c10-addrecipe1-cd5f32b9ada84774",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:199 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:199 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -761,8 +764,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-200-c10-addrecipe1-9b0943af17e73eed",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:200 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:200 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -771,8 +774,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-201-c10-addrecipe1-24b28d8396dde63b",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:201 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:201 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -781,8 +784,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-202-c10-addrecipe1-6aba165d7caa29f6",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:202 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:202 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -791,8 +794,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-203-c10-addrecipe1-d001b5a5238144a4",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:203 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:203 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -801,8 +804,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-204-c10-addrecipe1-3dc0508f5624d266",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:204 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:204 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -811,8 +814,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-205-c10-addrecipe1-2ee7fceb55bc2812",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:205 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:205 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -821,8 +824,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-206-c10-addrecipe1-b42ec81f1bacaa3f",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:206 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:206 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -831,8 +834,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-207-c10-addrecipe1-0228d4ec71516e25",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:207 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:207 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -841,8 +844,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-208-c10-addrecipe1-c1030657c5ba49aa",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:208 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:208 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -851,8 +854,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-209-c10-addrecipe1-4e06de1094dffd53",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:209 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:209 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -861,8 +864,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-210-c10-addrecipe1-115c7d3e8d158abf",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:210 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:210 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -871,8 +874,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-211-c10-addrecipe1-ab3e51f20ef425c0",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:211 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:211 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -881,8 +884,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-212-c10-addrecipe1-4cf5bf6207f65901",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:212 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:212 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -891,8 +894,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-213-c10-addrecipe1-1f7aff28c850135c",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:213 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:213 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -901,8 +904,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-214-c10-addrecipe1-fa16a432095fb134",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:214 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:214 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -911,8 +914,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-215-c10-addrecipe1-34b3f535e221f802",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:215 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:215 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -921,8 +924,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-216-c10-addrecipe1-98a61468b2560ca8",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:216 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:216 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -931,8 +934,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-217-c10-addrecipe1-a55c44aa0313ac2c",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:217 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:217 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -941,8 +944,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-218-c10-addrecipe1-d178aae4f73df598",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:218 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:218 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -951,8 +954,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-219-c10-addrecipe1-cb6c676833bfede4",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:219 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:219 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -961,8 +964,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-220-c10-addrecipe1-8abb5824b7be22b0",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:220 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:220 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -971,8 +974,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-221-c10-addrecipe1-d199b2ac8a4254f6",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/dynamic-handler",
-                        "evidence":  "Call site Loader_Recipes_Ores.java:221 expands per material at runtime (listener/loop variables; catalog unresolvedReason=dynamic-argument). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1).",
+                        "decision":  "T127F-C/form-fluid-item-pending",
+                        "evidence":  "Straight-line static call at Loader_Recipes_Ores.java:221 with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog (chunkGt), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1)).",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
