@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import com.mojang.logging.LogUtils;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +32,7 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
 public final class MachineBlockEntity extends BlockEntity {
@@ -39,6 +41,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private static final String MACHINE_ID = "machine_id";
     private static final String ENERGY = "energy";
     static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final long PROBE_PACKET_COUNT = Long.MAX_VALUE / 2;
 
     private final MachineCatalogEntry entry;
     private final EnergyMachineState energy;
@@ -116,6 +120,11 @@ public final class MachineBlockEntity extends BlockEntity {
         return lastEmittedUnits;
     }
 
+    /**
+     * Native GT packet boundary for energy families. {@code side} is currently ignored:
+     * a single family-wide handler is exposed on every face (placeholder semantics;
+     * sided routing is not wired to catalog entries yet).
+     */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (!isEnergyFamily(entry.family())) return null;
         return nativeHandler;
@@ -132,32 +141,76 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
-        EnergyTickResult result = energy.tick(true, 0);
+        EnergyMachineSnapshot before = energy.snapshot();
+        // fuelAvailable is intentionally constant: catalog machines have no fuel inventory
+        // wired yet, so every tick is treated as fueled (placeholder semantics).
+        java.util.List<Gt6EnergyHandler> neighbors = receivers(level);
+        long demand = probeDemand(neighbors, energyType(entry.energyEmitted()));
+        EnergyTickResult result = energy.tick(true, demand);
         lastEmittedUnits = 0;
         if (result.phase() == EnergyMachinePhase.EMITTED && result.emittedUnits() > 0) {
-            emitToNeighbors(level, result.emittedUnits());
-            lastEmittedUnits = result.emittedUnits();
+            long emitted = emitToReceivers(neighbors, result.emittedType(), result.emittedUnits());
+            lastEmittedUnits = emitted;
+            if (emitted < result.emittedUnits()) {
+                // Probe/commit race: neighbours accepted less than the probed demand.
+                energy.returnUndelivered(result.emittedUnits() - emitted);
+            }
         }
-        if (energy.snapshot().storedUnits() > 0) {
+        if (!energy.snapshot().equals(before)) {
             setChanged();
         }
     }
 
-    private void emitToNeighbors(Level level, long units) {
-        EnergyTypeId emitted = energyType(entry.energyEmitted());
-        // Size-irrelevant family semantics: one packet of N units. Family-qualified
-        // EU/RU size/count splitting is negotiated by the native capability boundary.
-        EnergyPacket packet = new EnergyPacket(emitted, 1, Math.max(1, units));
+    private java.util.List<Gt6EnergyHandler> receivers(Level level) {
+        java.util.List<Gt6EnergyHandler> receivers =
+            new java.util.ArrayList<>(Direction.values().length);
         for (Direction side : Direction.values()) {
-            var receiver = level.getCapability(
+            Gt6EnergyHandler receiver = level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
                 getBlockPos().relative(side),
                 side.getOpposite()
             );
-            if (receiver != null && receiver.receive(packet, false).acceptedPackets() > 0) {
-                return;
+            if (receiver != null) {
+                receivers.add(receiver);
             }
         }
+        return receivers;
+    }
+
+    /**
+     * Sums how many units the given receivers would accept right now, using simulated
+     * (non-mutating) reception; type-mismatched receivers are skipped.
+     */
+    static long probeDemand(java.util.List<Gt6EnergyHandler> receivers, EnergyTypeId emitted) {
+        long demand = 0;
+        for (Gt6EnergyHandler receiver : receivers) {
+            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            demand += receiver.receive(
+                new EnergyPacket(emitted, 1, PROBE_PACKET_COUNT), true
+            ).acceptedPackets();
+        }
+        return demand;
+    }
+
+    /**
+     * Distributes {@code units} as whole one-unit packets across receivers in order,
+     * skipping type mismatches; returns the total units actually accepted.
+     */
+    static long emitToReceivers(
+        java.util.List<Gt6EnergyHandler> receivers,
+        EnergyTypeId emitted,
+        long units
+    ) {
+        long remaining = units;
+        for (Gt6EnergyHandler receiver : receivers) {
+            if (remaining <= 0) break;
+            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            long accepted = receiver.receive(
+                new EnergyPacket(emitted, 1, remaining), false
+            ).acceptedPackets();
+            remaining -= accepted;
+        }
+        return units - remaining;
     }
 
     private static boolean isEnergyFamily(MachineFamily family) {
@@ -201,7 +254,11 @@ public final class MachineBlockEntity extends BlockEntity {
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
         if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
-            throw new IllegalArgumentException("Unsupported machine schema version");
+            LOGGER.warn(
+                "Skipping machine {} save data: unsupported schema version {} (expected {})",
+                entry.id(), machine.getInt(SCHEMA), PERSISTENCE_SCHEMA_VERSION
+            );
+            return;
         }
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));

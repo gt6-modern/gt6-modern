@@ -12,6 +12,7 @@ import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.content.FormCatalogEntry;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 
 /** Deterministic starter translation catalogs derived from domain registrations. */
@@ -159,6 +160,79 @@ public final class StarterTranslations {
         String form = registration.variant().form().id().value().path();
         String domain = form.equals("ore") ? "block" : "item";
         return domain + ".gt6modern." + registration.itemId().getPath();
+    }
+
+    private static void addMachineTranslations(Map<String, String> translations, String locale) {
+        translations.put(
+            "itemGroup.gt6modern",
+            locale.equals(ZH_CN) ? "GT6 现代机械" : "GT6 Modern"
+        );
+        for (MachineFamily family : MachineFamily.values()) {
+            String key = "machine.gt6modern." + family.name().toLowerCase(java.util.Locale.ROOT);
+            translations.put(key, machineFamilyName(family, locale) + " %1$s");
+        }
+    }
+
+    private static String machineFamilyName(MachineFamily family, String locale) {
+        String english = switch (family) {
+            case BASIC_PROCESSING -> "Basic Processing Machine";
+            case BOILER_TANK -> "Boiler Tank";
+            case STEAM_ENGINE -> "Steam Engine";
+            case BURNING_BOX_GENERATOR -> "Burning Box Generator";
+            case ENERGY_CONVERTER -> "Energy Converter";
+            case BATTERY_BOX -> "Battery Box";
+            case CRYSTAL_CHARGER -> "Crystal Charger";
+            case LASER_CHAIN -> "Laser Chain";
+            case GEAR_BOX -> "Gear Box";
+            case MULTIBLOCK_ENERGY -> "Multiblock Energy";
+            case MULTIBLOCK_PROCESSOR -> "Multiblock Processor";
+            case MULTIBLOCK_STORAGE -> "Multiblock Storage";
+            case MULTIBLOCK_PART -> "Multiblock Part";
+            case NUCLEAR_REACTOR -> "Nuclear Reactor";
+            case SENSOR -> "Sensor";
+            case PORTAL -> "Portal";
+            case COMPUTER -> "Computer";
+            case AUTOTOOL -> "Auto Tool";
+            case TOOL_MACHINE -> "Tool Machine";
+            case FLUID_PUMP -> "Fluid Pump";
+            case STORAGE_ITEM -> "Storage Item";
+            case FLUID_TANK -> "Fluid Tank";
+            case PLACEABLE -> "Placeable Machine";
+            case FLUX_COMPAT -> "Flux Compat Machine";
+            case BUILDCRAFT_COMPAT -> "BuildCraft Compat Machine";
+            case TRANSPORT -> "Transport Machine";
+        };
+        if (locale.equals(ZH_CN)) {
+            return switch (family) {
+                case BASIC_PROCESSING -> "基础加工机";
+                case BOILER_TANK -> "锅炉罐";
+                case STEAM_ENGINE -> "蒸汽引擎";
+                case BURNING_BOX_GENERATOR -> "燃烧箱发电机";
+                case ENERGY_CONVERTER -> "能量转换器";
+                case BATTERY_BOX -> "电池箱";
+                case CRYSTAL_CHARGER -> "水晶充电器";
+                case LASER_CHAIN -> "激光链";
+                case GEAR_BOX -> "齿轮箱";
+                case MULTIBLOCK_ENERGY -> "多方块能量";
+                case MULTIBLOCK_PROCESSOR -> "多方块处理器";
+                case MULTIBLOCK_STORAGE -> "多方块存储";
+                case MULTIBLOCK_PART -> "多方块部件";
+                case NUCLEAR_REACTOR -> "核反应堆";
+                case SENSOR -> "传感器";
+                case PORTAL -> "传送门";
+                case COMPUTER -> "计算机";
+                case AUTOTOOL -> "自动工具";
+                case TOOL_MACHINE -> "工具机";
+                case FLUID_PUMP -> "流体泵";
+                case STORAGE_ITEM -> "存储物品";
+                case FLUID_TANK -> "流体罐";
+                case PLACEABLE -> "可放置机器";
+                case FLUX_COMPAT -> "Flux 兼容机器";
+                case BUILDCRAFT_COMPAT -> "BuildCraft 兼容机器";
+                case TRANSPORT -> "运输机械";
+            };
+        }
+        return english;
     }
 
     private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
@@ -344,6 +418,7 @@ public final class StarterTranslations {
                     "message.gt6modern.bootstrap.ready",
                     "GT6 Modern language resources are active."
                 );
+                addMachineTranslations(translations, locale);
             }
             case ZH_CN -> {
                 translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s 旋转轴");
@@ -526,6 +601,7 @@ public final class StarterTranslations {
                     "message.gt6modern.bootstrap.ready",
                     "GT6 Modern 语言资源已启用。"
                 );
+                addMachineTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }

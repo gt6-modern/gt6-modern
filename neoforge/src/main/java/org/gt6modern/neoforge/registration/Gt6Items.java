@@ -24,11 +24,16 @@ import org.gt6modern.neoforge.fluid.FixedFluidContainerHandler;
 import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.level.block.Block;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.content.StandaloneItemCatalogEntry;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.item.MaterialFormBlockItem;
 import org.gt6modern.neoforge.item.MaterialFormItem;
+import org.gt6modern.neoforge.machine.MachineBlock;
+import org.gt6modern.neoforge.machine.MachineBlockItem;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockItem;
 
@@ -54,6 +59,8 @@ public final class Gt6Items {
         collectOreBlockItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> FLUID_BUCKETS =
         registerFluidBuckets();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_MACHINE_BLOCK_ITEMS =
+        registerMachineBlockItems();
     public static final Supplier<? extends Item> KINETIC_CRUSHER =
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             Gt6Blocks.KINETIC_CRUSHER_ID.getPath(),
@@ -168,6 +175,10 @@ public final class Gt6Items {
         return CATALOG_TRANSPORT_ITEMS;
     }
 
+    public static Map<ResourceLocation, Supplier<? extends Item>> catalogMachineBlockItems() {
+        return CATALOG_MACHINE_BLOCK_ITEMS;
+    }
+
     public static Map<ResourceLocation, Supplier<? extends Item>> fluidBuckets() {
         return FLUID_BUCKETS;
     }
@@ -273,6 +284,30 @@ public final class Gt6Items {
                 throw new IllegalStateException("Duplicate catalog transport Item: " + id);
             }
         });
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerMachineBlockItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            Supplier<Block> block = Gt6Blocks.machineBlocks().get(id);
+            if (block == null) {
+                throw new IllegalStateException("Missing machine Block for Item: " + id);
+            }
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
+                id.getPath(),
+                () -> new MachineBlockItem(
+                    (MachineBlock) block.get(), entry, new Item.Properties()
+                )
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate machine BlockItem: " + id);
+            }
+        }
         return Collections.unmodifiableMap(items);
     }
 
@@ -398,13 +433,15 @@ public final class Gt6Items {
                 || CATALOG_STANDALONE_ITEMS.size() != 1_397
                 || CATALOG_BLOCK_ITEMS.size() != 101
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
-                || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()) {
+                || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()
+                || CATALOG_MACHINE_BLOCK_ITEMS.size() != MachineCatalog.loadDefault().size()) {
             throw new IllegalStateException("Incomplete catalog Item registration");
         }
         validateItems(CATALOG_FORM_ITEMS);
         validateItems(CATALOG_STANDALONE_ITEMS);
         validateItems(CATALOG_BLOCK_ITEMS);
         validateItems(CATALOG_TRANSPORT_ITEMS);
+        validateItems(CATALOG_MACHINE_BLOCK_ITEMS);
         validateItems(FLUID_BUCKETS);
         for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
                 : MATERIAL_FORM_ITEMS.entrySet()) {

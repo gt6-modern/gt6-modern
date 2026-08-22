@@ -21,6 +21,8 @@ public final class MachineCatalog {
     public static final String RESOURCE =
         "/org/gt6modern/core/machine/generated/machine-catalog.tsv";
 
+    private static volatile MachineCatalog defaultCatalog;
+
     private final List<MachineCatalogEntry> entries;
     private final Map<NamespacedId, MachineCatalogEntry> byId;
     private final Map<Integer, List<MachineCatalogEntry>> byLegacyId;
@@ -47,7 +49,26 @@ public final class MachineCatalog {
         byFamily = Collections.unmodifiableMap(immutable);
     }
 
+    /**
+     * Loads the packaged catalog once and reuses the immutable instance. The catalog is
+     * fully immutable after construction (unmodifiable maps, copied lists), so callers can
+     * share the singleton safely, including across thousands of BlockEntity constructions.
+     */
     public static MachineCatalog loadDefault() {
+        MachineCatalog catalog = defaultCatalog;
+        if (catalog == null) {
+            synchronized (MachineCatalog.class) {
+                catalog = defaultCatalog;
+                if (catalog == null) {
+                    catalog = parseResource();
+                    defaultCatalog = catalog;
+                }
+            }
+        }
+        return catalog;
+    }
+
+    private static MachineCatalog parseResource() {
         InputStream input = MachineCatalog.class.getResourceAsStream(RESOURCE);
         if (input == null) {
             throw new IllegalStateException("Missing machine catalog: " + RESOURCE);

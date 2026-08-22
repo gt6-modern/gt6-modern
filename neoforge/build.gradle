@@ -229,6 +229,13 @@ neoForge {
                     '--output', file('src/generated/resources/').absolutePath,
                     '--existing', file('src/main/resources/').absolutePath
         }
+
+        gameTest {
+            server()
+            gameDirectory.set(layout.buildDirectory.dir('gameTestRuntime').get().asFile)
+            jvmArgument '-Dneoforge.gameTestServer=true'
+            programArgument '--nogui'
+        }
     }
 
     mods {

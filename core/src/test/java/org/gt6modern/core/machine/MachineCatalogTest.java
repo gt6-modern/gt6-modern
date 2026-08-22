@@ -3,6 +3,7 @@ package org.gt6modern.core.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -34,5 +35,10 @@ class MachineCatalogTest {
             assertTrue(entry.sourceLine() > 0);
             assertTrue(entry.sourcePath().contains("Loader_MultiTileEntities"));
         }
+    }
+
+    @Test
+    void loadDefaultIsCached() {
+        assertSame(MachineCatalog.loadDefault(), MachineCatalog.loadDefault());
     }
 }

@@ -248,7 +248,54 @@ Known deliberate loss paths:
   overflow; destination execution shortfalls roll back to the output tank;
 - active legacy steam-engine output can be spent even if no adjacent receiver
   accepts it; T053 records whether the packet was delivered while preserving
-  the declared loss.
+  the declared loss;
+- T127E catalog shells record production overflow and return-undelivered excess
+  above capacity as explicit `overflowDiscarded`; committed conversion loss is
+  consumed from the buffer and never refunded (D076).
+
+## T127E energy-family machine shells
+
+The catalog shells (burning boxes, boilers, steam engines, converters, battery
+boxes, crystal chargers, laser chains, gear boxes, multiblock energy and
+nuclear reactors) emit with a probe/commit protocol each server tick:
+
+1. Gather the adjacent `NATIVE_PACKET_ENERGY` receivers.
+2. `probeDemand` asks each compatible receiver with simulated reception how
+   many whole packets it would accept right now; type-mismatched receivers are
+   skipped.
+3. The core `EnergyMachineState.tick` runs against that summed demand.
+   Committed emission consumes the packet units plus the conversion loss from
+   the buffer; when the buffer cannot cover both, emission and loss are scaled
+   down so `emit + loss == stored` (full consumption, no deficit).
+4. `emitToReceivers` commits whole one-unit packets in receiver order. If the
+   receivers accept less than the probed demand (probe/commit race), the
+   undelivered units are credited back via `returnUndelivered` — up to buffer
+   capacity, with the excess recorded as explicit `overflowDiscarded`.
+   Conversion loss is never refunded.
+
+Invariants:
+
+- `emitted <= committed` and `undelivered = committed - emitted`;
+- returned units never exceed capacity; the remainder is explicit loss;
+- production overflow accumulates in `overflowDiscarded` across ticks; it is
+  not replaced each tick;
+- `receivePacket` rejects size×count arithmetic overflow instead of wrapping;
+- machine save data with an unsupported schema version is skipped with a server
+  warning and the shell starts from its default empty buffer, keeping the
+  schema version as the forward-compatibility surface (unlike the Crusher's
+  fail-closed restore under D033).
+
+This differs from the T053 Bronze Steam Engine slice, which preserves the
+legacy spend-even-if-unaccepted output rule; catalog shells only convert what a
+receiver accepts. Sided routing and real fuel/inventory input remain T127F.
+
+Known limitation (receiving side): a shell's inbound capability writes into its
+`PacketEnergyBuffer` while the emission state machine tracks a separate
+`EnergyMachineState` buffer. The two ledgers are not bridged yet, so energy
+received by converter/battery/charger shells accumulates in the packet buffer
+and never enters the emission state machine. Emission currently runs purely off
+the shell's own `productionPerTick`; the receive-to-convert path is T127F
+wiring, not an established conversion loop.
 
 ## Persistence
 

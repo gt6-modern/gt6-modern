@@ -5,15 +5,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.EnergyReception;
+import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
-import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.junit.jupiter.api.Test;
 
 class MachineBlockEntityTest {
@@ -37,34 +40,46 @@ class MachineBlockEntityTest {
     void persistenceRoundTripsBufferState() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.ENERGY_CONVERTER).get(0);
-        MachineBlockEntity entity = new MachineBlockEntity(
-            net.minecraft.world.level.block.entity.BlockEntityType.FURNACE,
-            BlockPos.ZERO, Blocks.FURNACE.defaultBlockState(), entry
+        MachineBlockEntity entity = entity(entry);
+        // Receive a packet of the shell's own emitted family so the buffer holds energy.
+        EnergyTypeId familyType = entity.nativeEnergyHandler(null).energyType();
+        entity.nativeEnergyHandler(null).receive(
+            new EnergyPacket(familyType, 1, 100), false
         );
-        // Receive a packet so the buffer holds energy.
-        var packet = new org.gt6modern.core.energy.EnergyPacket(
-            org.gt6modern.core.energy.StarterEnergyTypes.HEAT,
-            1, 100
-        );
-        entity.nativeEnergyHandler(null).receive(packet, false);
+        long roomAfterReceive = probeRoom(entity);
+        assertTrue(roomAfterReceive < probeRoom(entity(entry)), "receive must fill the buffer");
 
         CompoundTag tag = new CompoundTag();
-        net.minecraft.core.RegistryAccess registries =
-            net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
-                net.minecraft.core.registries.BuiltInRegistries.REGISTRY
-            );
-        entity.saveAdditional(tag, registries);
+        entity.saveAdditional(tag, registries());
 
-        MachineBlockEntity restored = new MachineBlockEntity(
-            net.minecraft.world.level.block.entity.BlockEntityType.FURNACE,
-            BlockPos.ZERO,
-            Blocks.FURNACE.defaultBlockState(),
-            entry
-        );
-        restored.loadAdditional(tag, registries);
-        // Buffer content is persisted via PacketEnergyNbt; verify no crash and schema holds.
+        MachineBlockEntity restored = entity(entry);
+        restored.loadAdditional(tag, registries());
+        // Buffer content is persisted via PacketEnergyNbt; the restored shell admits the
+        // same remaining room as the donor shell and keeps the schema version.
         assertTrue(tag.contains("gt6modern_machine"));
         assertEquals(1, tag.getCompound("gt6modern_machine").getInt("schema_version"));
+        assertEquals(roomAfterReceive, probeRoom(restored));
+    }
+
+    @Test
+    void loadAdditionalSkipsUnsupportedSchemaVersion() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.ENERGY_CONVERTER).get(0);
+        MachineBlockEntity donor = entity(entry);
+        EnergyTypeId familyType = donor.nativeEnergyHandler(null).energyType();
+        donor.nativeEnergyHandler(null).receive(
+            new EnergyPacket(familyType, 1, 100), false
+        );
+
+        CompoundTag tag = new CompoundTag();
+        donor.saveAdditional(tag, registries());
+        tag.getCompound("gt6modern_machine").putInt("schema_version", 99);
+
+        // Unsupported schema versions are skipped with a server warning, not a crash;
+        // the shell starts from its default empty buffer.
+        MachineBlockEntity restored = entity(entry);
+        restored.loadAdditional(tag, registries());
+        assertEquals(probeRoom(entity(entry)), probeRoom(restored));
     }
 
     @Test
@@ -73,4 +88,129 @@ class MachineBlockEntityTest {
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
         assertEquals(1_354, catalog.size());
     }
+
+    @Test
+    void dispatchDistributesUnitsAcrossReceivers() {
+        FakeHandler full = new FakeHandler(KU, 0);
+        FakeHandler first = new FakeHandler(KU, 100);
+        FakeHandler second = new FakeHandler(KU, 50);
+        long emitted = MachineBlockEntity.emitToReceivers(
+            List.of(full, first, second), KU, 120
+        );
+        assertEquals(120, emitted);
+        assertEquals(0, full.receivedUnits());
+        assertEquals(100, first.receivedUnits());
+        assertEquals(20, second.receivedUnits());
+    }
+
+    @Test
+    void dispatchSkipsTypeMismatchedReceivers() {
+        FakeHandler heat = new FakeHandler(HU, 100);
+        FakeHandler ku = new FakeHandler(KU, 100);
+        long emitted = MachineBlockEntity.emitToReceivers(List.of(heat, ku), KU, 50);
+        assertEquals(50, emitted);
+        assertEquals(0, heat.receivedUnits());
+        assertEquals(50, ku.receivedUnits());
+    }
+
+    @Test
+    void dispatchReturnsZeroWhenNothingAccepts() {
+        FakeHandler full = new FakeHandler(KU, 0);
+        long emitted = MachineBlockEntity.emitToReceivers(List.of(full), KU, 50);
+        assertEquals(0, emitted);
+        assertEquals(0, full.receivedUnits());
+    }
+
+    @Test
+    void probeDemandSumsSimulatedCapacity() {
+        FakeHandler first = new FakeHandler(KU, 40);
+        FakeHandler second = new FakeHandler(KU, 60);
+        FakeHandler full = new FakeHandler(KU, 0);
+        long demand = MachineBlockEntity.probeDemand(
+            List.of(first, second, full), KU
+        );
+        assertEquals(100, demand);
+    }
+
+    @Test
+    void probeDemandIgnoresTypeMismatches() {
+        FakeHandler heat = new FakeHandler(HU, 40);
+        FakeHandler ku = new FakeHandler(KU, 60);
+        long demand = MachineBlockEntity.probeDemand(List.of(heat, ku), KU);
+        assertEquals(60, demand);
+    }
+
+    @Test
+    void probeThenCommitDeliversExactlyProbedUnits() {
+        FakeHandler first = new FakeHandler(KU, 100);
+        FakeHandler second = new FakeHandler(KU, 60);
+        java.util.List<Gt6EnergyHandler> receivers = List.of(first, second);
+
+        long demand = MachineBlockEntity.probeDemand(receivers, KU);
+        assertEquals(160, demand);
+
+        long emitted = MachineBlockEntity.emitToReceivers(receivers, KU, demand);
+        assertEquals(160, emitted);
+        assertEquals(100, first.receivedUnits());
+        assertEquals(60, second.receivedUnits());
+    }
+
+    private static final class FakeHandler implements Gt6EnergyHandler {
+        private final EnergyTypeId type;
+        private long capacityUnits;
+        private long receivedUnits;
+
+        FakeHandler(EnergyTypeId type, long capacityUnits) {
+            this.type = type;
+            this.capacityUnits = capacityUnits;
+        }
+
+        @Override
+        public EnergyTypeId energyType() {
+            return type;
+        }
+
+        @Override
+        public EnergyReception receive(EnergyPacket packet, boolean simulate) {
+            if (!packet.energyType().equals(type)) {
+                return new EnergyReception(0, receivedUnits, false);
+            }
+            long accepted = Math.min(packet.packetCount(), capacityUnits);
+            if (!simulate && accepted > 0) {
+                receivedUnits += accepted;
+                capacityUnits -= accepted;
+            }
+            return new EnergyReception(accepted, receivedUnits, false);
+        }
+
+        long receivedUnits() {
+            return receivedUnits;
+        }
+    }
+
+    private static MachineBlockEntity entity(MachineCatalogEntry entry) {
+        return new MachineBlockEntity(
+            net.minecraft.world.level.block.entity.BlockEntityType.FURNACE,
+            BlockPos.ZERO,
+            Blocks.FURNACE.defaultBlockState(),
+            entry
+        );
+    }
+
+    private static net.minecraft.core.RegistryAccess registries() {
+        return net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
+            net.minecraft.core.registries.BuiltInRegistries.REGISTRY
+        );
+    }
+
+    /** Simulated probe of the remaining admission room, in whole units. */
+    private static long probeRoom(MachineBlockEntity entity) {
+        return entity.nativeEnergyHandler(null).receive(
+            new EnergyPacket(entity.nativeEnergyHandler(null).energyType(), 1, Long.MAX_VALUE / 2),
+            true
+        ).acceptedPackets();
+    }
+
+    private static final EnergyTypeId HU = EnergyTypeId.gt6Modern("hu");
+    private static final EnergyTypeId KU = EnergyTypeId.gt6Modern("ku");
 }

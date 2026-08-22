@@ -318,6 +318,19 @@ small values—progress, duration and phase—through vanilla container data slo
 The client-only `CrusherScreen` renders those slots and values with a built-in
 Minecraft texture; it has no gameplay transition or inventory mutation path.
 
+T127E adds catalog-driven energy-family shells for the 1,354 registered machine
+variants. Each shell owns a pure-core `EnergyMachineState` and a native packet
+buffer; every server tick it probes adjacent `NATIVE_PACKET_ENERGY` receivers
+with simulated reception, runs the core tick against the summed demand, commits
+whole packets in receiver order and credits undelivered units back to the
+buffer (capped, excess recorded as explicit discard). Conversion loss is
+consumed from the buffer and never refunded; production overflow accumulates
+across ticks (D076). The packaged `MachineCatalog` is loaded once and cached
+immutably. Machine save data with an unsupported schema version is skipped with
+a server warning rather than failing the chunk, keeping the schema version as
+the forward-compatibility surface. T127F wires real fuel, inventory, fluid and
+sided routing into these shells.
+
 T113 audits UI reuse at the end of the first vertical slice. Only
 `CrusherScreen` is a real modern container screen; the Bronze Steam Engine has
 no menu and is not given one merely to manufacture a second example. Therefore

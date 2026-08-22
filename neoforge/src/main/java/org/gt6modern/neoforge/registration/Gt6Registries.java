@@ -44,6 +44,7 @@ public final class Gt6Registries {
         Gt6TransportCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
         Gt6DataGenerators.bootstrap(modEventBus);
+        Gt6CreativeTabs.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCKS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);

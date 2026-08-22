@@ -24,6 +24,12 @@ public final class MachineBlock extends BaseEntityBlock {
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;
 
+    /**
+     * Properties-only constructor used by {@link #CODEC} (de)serialization. Codec-created
+     * instances carry no machine identity ({@code machineId}/{@code entry} are null) and
+     * never produce a BlockEntity; real catalog blocks are created through the
+     * {@code (Properties, MachineCatalogEntry)} constructor during registration.
+     */
     public MachineBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.machineId = null;

@@ -66,7 +66,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return "Machine block assets: " + Gt6ModernCore.MOD_ID;
     }
 
-    private static JsonObject blockstateJson(ResourceLocation id) {
+    static JsonObject blockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
         JsonObject variants = new JsonObject();
         JsonObject variant = new JsonObject();

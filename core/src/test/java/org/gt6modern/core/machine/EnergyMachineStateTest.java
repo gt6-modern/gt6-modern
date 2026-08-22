@@ -2,8 +2,6 @@
 package org.gt6modern.core.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.junit.jupiter.api.Test;
@@ -61,7 +59,121 @@ class EnergyMachineStateTest {
         );
         EnergyMachineState machine = new EnergyMachineState(original);
         assertEquals(original, machine.snapshot());
-        assertTrue(original.schemaVersion() == 1);
-        assertFalse(original.overflowDiscarded() != 0);
+        assertEquals(1, original.schemaVersion());
+        assertEquals(0, original.overflowDiscarded());
+    }
+
+    @Test
+    void emissionConsumesConversionLossFromBuffer() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 200, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(false, 100);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(100, result.emittedUnits());
+        assertEquals(80, machine.snapshot().storedUnits());
+        assertEquals(20, machine.snapshot().conversionLoss());
+    }
+
+    @Test
+    void shortBufferScalesBackEmissionAndLoss() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 100, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(false, 1000);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(83, result.emittedUnits());
+        assertEquals(0, machine.snapshot().storedUnits());
+        assertEquals(17, machine.snapshot().conversionLoss());
+    }
+
+    @Test
+    void overflowAccumulatesAcrossTicks() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 6000, 6400, 1000, 10000, 0, 0, 0, 1)
+        );
+        machine.tick(true, 0);
+        assertEquals(600, machine.snapshot().overflowDiscarded());
+        machine.tick(true, 0);
+        assertEquals(1600, machine.snapshot().overflowDiscarded());
+    }
+
+    @Test
+    void returnUndeliveredCreditsBackToBuffer() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 200, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(false, 100);
+        assertEquals(100, result.emittedUnits());
+        assertEquals(80, machine.snapshot().storedUnits());
+
+        machine.returnUndelivered(30);
+        assertEquals(110, machine.snapshot().storedUnits());
+        assertEquals(20, machine.snapshot().conversionLoss());
+    }
+
+    @Test
+    void returnUndeliveredIsCappedAtCapacity() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 6000, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        machine.returnUndelivered(1000);
+        assertEquals(6400, machine.snapshot().storedUnits());
+        assertEquals(600, machine.snapshot().overflowDiscarded());
+    }
+
+    @Test
+    void receivePacketOverflowIsSafe() {
+        EnergyMachineState machine = EnergyMachineState.idle(KU, HU, 1000);
+        long admitted = machine.receivePacket(Long.MAX_VALUE, 2, false);
+        assertEquals(0, admitted);
+        assertEquals(0, machine.snapshot().storedUnits());
+    }
+
+    @Test
+    void emissionDrainsBufferExactlyWhenDemandMatchesBuffer() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 120, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(false, 100);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(100, result.emittedUnits());
+        assertEquals(0, machine.snapshot().storedUnits());
+        assertEquals(20, machine.snapshot().conversionLoss());
+    }
+
+    @Test
+    void accountingFieldsResetWhenNoDemandArrives() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 200, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        machine.tick(false, 100); // EMITTED: demandFulfilled=100, conversionLoss=20
+        assertEquals(100, machine.snapshot().demandFulfilled());
+
+        EnergyTickResult next = machine.tick(false, 0);
+        assertEquals(EnergyMachinePhase.STORED, next.phase());
+        assertEquals(80, machine.snapshot().storedUnits());
+        assertEquals(0, machine.snapshot().demandFulfilled());
+        assertEquals(0, machine.snapshot().conversionLoss());
+    }
+
+    @Test
+    void returnUndeliveredIgnoresNonPositiveUnits() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 200, 6400, 0, 8000, 0, 0, 0, 1)
+        );
+        machine.returnUndelivered(0);
+        machine.returnUndelivered(-10);
+        assertEquals(200, machine.snapshot().storedUnits());
+        assertEquals(0, machine.snapshot().overflowDiscarded());
+    }
+
+    @Test
+    void receivePacketRejectsZeroOrNegativePackets() {
+        EnergyMachineState machine = EnergyMachineState.idle(KU, HU, 1000);
+        assertEquals(0, machine.receivePacket(0, 5, false));
+        assertEquals(0, machine.receivePacket(5, 0, false));
+        assertEquals(0, machine.receivePacket(-5, 5, false));
+        assertEquals(0, machine.snapshot().storedUnits());
     }
 }

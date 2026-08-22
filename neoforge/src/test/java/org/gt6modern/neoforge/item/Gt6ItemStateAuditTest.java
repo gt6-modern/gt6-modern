@@ -15,7 +15,7 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(3_747, Gt6ItemStateAudit.declarations().size());
+        assertEquals(5_101, Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -26,7 +26,7 @@ class Gt6ItemStateAuditTest {
                 Collectors.counting()
             ));
         assertEquals(137, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
-        assertEquals(2, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));

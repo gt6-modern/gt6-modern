@@ -54,18 +54,29 @@ public final class EnergyMachineState {
         if (newStored > capacity) {
             long overflow = newStored - capacity;
             newStored = capacity;
-            state = current.withStored(newStored).withOverflowDiscarded(overflow);
+            state = current.withStored(newStored)
+                .withOverflowDiscarded(current.overflowDiscarded() + overflow);
             return new EnergyTickResult(
                 EnergyMachinePhase.OVERFLOW_DISCARDED, overflow, 0, accepted, emitted, state
             );
         }
 
-        long emit = 0;
         if (newStored > 0 && demandUnits > 0) {
-            emit = Math.min(newStored, demandUnits);
+            long desiredEmit = Math.min(newStored, demandUnits);
             long efficiencyLoss = efficiency >= 10000 ? 0
-                : (emit * (10000 - efficiency)) / 10000;
-            newStored -= emit;
+                : (desiredEmit * (10000 - efficiency)) / 10000;
+            long required = desiredEmit + efficiencyLoss;
+            long emit = desiredEmit;
+            if (required > newStored) {
+                // Buffer cannot cover emission plus its conversion loss; scale both down so
+                // emit + loss == newStored (full consumption, no deficit). Capacities in the
+                // catalog are far below Long.MAX_VALUE / 10000, so the multiplication is safe.
+                // Degenerate edge: efficiency 0 with a one-unit buffer yields emit=0/loss=1
+                // (full conversion loss); catalog efficiencies are all > 0, so this is moot.
+                emit = (newStored * 10000) / (20000 - efficiency);
+                efficiencyLoss = newStored - emit;
+            }
+            newStored -= emit + efficiencyLoss;
             state = current.withStored(newStored)
                 .withConversionLoss(efficiencyLoss)
                 .withDemandFulfilled(emit);
@@ -83,13 +94,34 @@ public final class EnergyMachineState {
     /** Applies an incoming packet; rejects packets above capacity with a conserved discard. */
     public long receivePacket(long size, long amount, boolean simulate) {
         if (size <= 0 || amount <= 0) return 0;
-        long acceptedUnits = Math.multiplyExact(size, amount);
+        long acceptedUnits;
+        try {
+            acceptedUnits = Math.multiplyExact(size, amount);
+        } catch (ArithmeticException overflow) {
+            return 0;
+        }
         long room = state.capacityUnits() - state.storedUnits();
         long admitted = Math.min(room, acceptedUnits);
         if (!simulate && admitted > 0) {
             state = state.withStored(state.storedUnits() + admitted);
         }
         return admitted;
+    }
+
+    /**
+     * Credits back emitted units that a downstream receiver ultimately declined (a
+     * probe/commit race). Undelivered units return to the buffer up to capacity; anything
+     * above capacity is recorded as discarded. Conversion loss already consumed stays
+     * consumed, so conservation is preserved.
+     */
+    public void returnUndelivered(long units) {
+        if (units <= 0) return;
+        EnergyMachineSnapshot current = state;
+        long room = current.capacityUnits() - current.storedUnits();
+        long returned = Math.min(units, room);
+        long discarded = units - returned;
+        state = current.withStored(current.storedUnits() + returned)
+            .withOverflowDiscarded(current.overflowDiscarded() + discarded);
     }
 
     /** True when a downstream receiver accepted a full packet this tick. */

@@ -69,3 +69,15 @@ T127D 的 54 条机器类 `PARTIALLY_MIGRATED` 移交 T127E（005 不再输出�
 ## 4. 下一任务
 
 T127F — Complete recipes and progression（本任务不实现它）。
+
+## 5. 能量壳加固（2026-08-21 后续）
+
+目录能量壳在 `3a821ed` 之后的加固（对应决策 D076，未包含于第一阶段提交）：
+
+- 发射改为 **probe/commit**：每 tick 先以 simulate 探测相邻 `NATIVE_PACKET_ENERGY` 接收者需求，再按序提交整包；未送达单位经 `returnUndelivered` 退回缓冲（上限为容量，超出部分记为显式 `overflowDiscarded`）；
+- 提交发射时从缓冲扣除包单位与转换损耗；缓冲不足以覆盖两者时按比例缩减，保证 `emit + loss == stored`（全额消耗、无赤字）；转换损耗不退还；
+- 生产溢出跨 tick 累加到 `overflowDiscarded`（此前为单 tick 覆盖）；
+- `receivePacket` 对 size×amount 算术溢出安全拒绝（返回 0）；
+- 机器存档 schema 版本不匹配时跳过并输出服务器警告，区块照常加载，机器从默认空缓冲启动（schema 版本仍是前向兼容面）；
+- `MachineCatalog.loadDefault()` 单例缓存；`MachineBlock` CODEC 构造器语义与能量能力文档化；
+- 新增/补强测试：`EnergyMachineStateTest`（损耗扣除、全额排空、缩减发射、溢出累计、退回封顶与无操作、记账复位、溢出安全）、`MachineBlockEntityTest`（探测/分发、类型跳过、probe→commit 一致、unsupported schema 跳过、真实持久化内容断言）、`MachineBlockAssetsProviderTest`（blockstate object-map 格式回归，对应 `d9c9eee` 修复）。

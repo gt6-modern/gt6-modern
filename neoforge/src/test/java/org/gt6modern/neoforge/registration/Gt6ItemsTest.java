@@ -24,10 +24,15 @@ class Gt6ItemsTest {
         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
         assertEquals(101, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
+        assertEquals(1_354, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
             Gt6Items.oreBlockItems().keySet()
+        );
+        assertEquals(
+            Gt6Blocks.machineBlocks().keySet(),
+            Gt6Items.catalogMachineBlockItems().keySet()
         );
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));

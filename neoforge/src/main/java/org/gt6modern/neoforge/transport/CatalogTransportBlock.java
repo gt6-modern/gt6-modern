@@ -105,6 +105,13 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     ) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         refreshConnections(level, pos, state);
+        if (!level.isClientSide) {
+            // refreshConnections mutates this block's state through setBlock(UPDATE_CLIENTS), which
+            // makes the placement's own neighbor notification (Level.markAndNotifyBlock) skip its
+            // neighbor pass because the live state no longer equals the placed state. Re-notify
+            // neighbors explicitly so they refresh their own connections back to this pipe.
+            level.updateNeighborsAt(pos, state.getBlock());
+        }
     }
 
     @Override

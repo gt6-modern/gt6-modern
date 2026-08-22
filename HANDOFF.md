@@ -1,6 +1,6 @@
 # GT6 Modern Handoff
 
-更新时间：2026-08-20
+更新时间：2026-08-21
 
 ## Goal
 
@@ -18,9 +18,9 @@
 - 只读 GT6 上游参考许可证：`LGPL-3.0-or-later`
 - 本地项目：`E:\src\gt6-modern`（历史会话工作区 `C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`）
 - 当前分支：`main`
-- 当前 HEAD：`1fa7c98`（`Remove bundled third-party license texts (root LICENSE is AGPL only)`）
+- 当前 HEAD：`da2fc44`（`Record full acceptance and WSL Docker validation for T127E`）
 - `legacy-reference` 子模块已本地初始化（只读参考），检出 pin `3703e403` 与文档一致
-- 工作树干净，仅剩未跟踪构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`）
+- 工作树**未提交**：T127E 机器能量壳加固 + 机器物品注册/翻译/创造栏（26 个改动文件 + 新增 `MachineBlockItem`、`Gt6CreativeTabs`、`MachineBlockAssetsProviderTest`，详见下方 2026-08-21 会话记录）；构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`、`tmp_out_energy/`）不入库
 
 必须首先阅读根目录 `AGENTS.md`。它要求一次只完成一个任务、完整验证、更新文档、提交，然后停止在下一任务之前。
 
@@ -60,6 +60,24 @@
 - 完整自动验收（WSL Docker 容器）通过：`qa/run-acceptance.sh` 全绿（build/datagen/专服世界场景 Phase5-9+保存重启/xvfb 客户端）；Core 151、NeoForge 167 测试；JAR SHA-256 `7febe4d769db7be01925517fc7c56bc9ff1bda659c1e25b9d884ed9778210250`。
 - 重要：远端构建器 `192.168.88.9` 不可达（用户确认"那是别处的"）；改用本机 WSL Docker（`eclipse-temurin:21-jdk` 容器 `gt6-acceptance`）执行验收。容器内验收跑 `/acceptance-ws` 副本（避开 Windows 挂载的 build 目录删除锁问题），Gradle 缓存 `GRADLE_USER_HOME=/root/.gradle-fresh`，`acceptance-ws` 的 JSON/TSV 需先 `sed -i 's/\r$//'` 归一化行尾（Windows CRLF vs Linux LF）。
 - 未做：完整 GUI（T127F/H）、multiblock 形成校验、basic_processing 全族物品/流体能力接入。
+
+### 2026-08-21 会话（后续）：机器能量壳加固（未提交）
+
+在 T127E 验收提交（`da2fc44`）之后的工作树加固，**尚未提交**：
+
+- `EnergyMachineState`：发射时损耗从缓冲扣除；缓冲不足以覆盖发射+损耗时按比例缩减（`emit + loss == stored`，无赤字）；生产溢出跨 tick 累加（此前为覆盖）；`receivePacket` 对 size×amount 溢出安全拒绝；新增 `returnUndelivered`（probe/commit 竞态下退回未送达单位，上限为容量，超出部分记为显式 `overflowDiscarded`）。
+- `MachineBlockEntity`：每 tick 先 probe（simulate 探测相邻 `NATIVE_PACKET_ENERGY` 需求）→ 核心 tick → 按序提交整包 → 未送达退回；`probeDemand`/`emitToReceivers` 提为包级静态方法以便测试；存档 schema 版本不匹配改为「警告 + 跳过」，不再让区块加载失败。
+- `MachineCatalog.loadDefault()` 单例缓存（双重检查锁）；`MachineBlock` CODEC 构造器语义文档化；`MachineBlockAssetsProvider.blockstateJson` 提为包内静态以支持回归测试。
+- 测试：`EnergyMachineStateTest` 15、`MachineCatalogTest` 4、`MachineBlockEntityTest` 10（含 unsupported-schema 跳过、probe→commit 一致、真实持久化内容断言——原 HEAT 包对 RU 发射壳被拒导致断言空转，已改为按壳自身 `energyType()` 发包）、新增 `MachineBlockAssetsProviderTest`（blockstate object-map 格式回归，对应 `d9c9eee` 修复）。
+- 文档：`docs/DECISIONS.md` 新增 D076；`docs/ENERGY_MODEL.md` 新增「T127E energy-family machine shells」章节；`docs/ARCHITECTURE.md` 第 8 节补充；T127E 报告追加第 5 节。
+- 验证：本机 `./gradlew test`（Core 162 / NeoForge 175，零失败零错误）与 `./gradlew build`（六个确定性 verify 门禁全过）均通过。
+- 未做：提交（需 `-c user.name=Codex -c user.email=codex@local.invalid`）；完整验收 `qa/run-acceptance.sh` 未重跑，建议与 T127F 一并覆盖。
+
+同一未提交批次后续补充（机器物品与翻译）：
+
+- `MachineBlockItem`：为 1,354 个机器方块注册 BlockItem（名称 = 26 族翻译键 + legacyId，占位粒度，T127H 完善）；`Gt6CreativeTabs`：单「main」标签页聚合全部 ~2,800 物品（后续按族拆分）；`Gt6ItemStateAudit` 将机器物品声明为 `STATELESS_MACHINE_BLOCK`。
+- `StarterTranslations` 新增 26 族中英文机器名称 + `itemGroup.gt6modern`（en_us/zh_cn 各 +27 键，5078→5105）；同步重生成 `migration/generated/` 的 localization QA 三个生成物（`community-translation-reconciliation.json`、`localization-qa.json`、`reviewed-content-manifest.json`），`verifyReviewedContent` 重跑通过。
+- 已知限制（已在 `docs/ENERGY_MODEL.md` 记录）：壳的 inbound capability 写入 `PacketEnergyBuffer`，而发射状态机跟踪独立的 `EnergyMachineState` 缓冲；两账本尚未桥接——转换器/电池/充电器类机器接收的能量不会进入发射状态机，receive-to-convert 属 T127F 接线。
 
 ### 2026-08-20 会话：许可证整理 + 子模块初始化
 
@@ -127,6 +145,8 @@ T127D 当前成果：
 
 本机不适合承担完整 Java/NeoForge 构建，继续使用远端 Ubuntu Docker 构建器：
 
+2026-08-21 实测：本机可完成单元级验证——`./gradlew test` 与 `./gradlew build`（`--no-daemon`，命中配置缓存，约 1 分钟）本地通过；JDK 21 工具链在 `C:\Program Files\BellSoft\LibericaJDK-21`（Gradle toolchain 自动发现）。完整验收（两次确定性 Datagen、真实专服、Xvfb 客户端）仍需 WSL Docker 容器 `gt6-acceptance`。
+
 - 主机：`192.168.88.9`
 - SSH 用户：`danyi`
 - 远端项目：`/home/danyi/gt6-modern`
@@ -169,8 +189,15 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 - 不要开始 Phase 13 或增加硬依赖式 JEI/EMI/Jade/FE 兼容，直到 T129 通过。
 - 本仓库没有配置 git 身份（`user.name`/`user.email` 均为空），直接 `git commit` 报 `Author identity unknown`。提交需带 `-c user.name=Codex -c user.email=codex@local.invalid`（沿用历史提交身份）。
 - CC BY-NC 文本已随整理删除。将来若导入 GT6 logo 或衍生资产，必须先恢复该文本并走 `docs/ASSET_PROVENANCE.md` 导入政策第 6 条（需项目所有者决策）。
+- 机器壳测试的包类型必须取自被测壳自身（`nativeEnergyHandler(null).energyType()`）。向 RU 发射壳发 HEAT 包会被整包拒绝，持久化断言会「通过但不测任何内容」。
+- 单元测试调用包级辅助方法（如 `registries()`）时记得带括号；裸标识符 `registries` 是编译错误，别把「改完代码」当「验证过」——每次改动后实际运行 `./gradlew test`。
 
 ## Next Steps
+
+### 第一步：提交当前未提交的机器能量壳加固
+
+- 审阅 `git diff` 后按仓库身份提交，例如：`git -c user.name=Codex -c user.email=codex@local.invalid commit -m "Harden machine energy shells; register machine items, creative tab and translations"`。
+- 提交前确认 `:migration-tools:generateReviewedContent` 已同步（本次翻译键 5078→5105 已重生成 3 个生成物并重跑 `check` 通过）；提交后如需完整验收，在本机 `./gradlew test build` 之上再跑 WSL Docker 的 `qa/run-acceptance.sh`。
 
 ### 当前唯一任务：T127F — Complete recipes and progression
 

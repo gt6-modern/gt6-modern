@@ -110,6 +110,13 @@ public final class Gt6ItemStateAudit {
                 TRANSPORT_RATIONALE
             )
         ));
+        Gt6Items.catalogMachineBlockItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+                MACHINE_RATIONALE
+            )
+        ));
         Gt6Items.oreBlockItems().keySet().stream()
             .filter(id -> !Gt6Items.materialFormItems().containsKey(id))
             .forEach(id -> declarations.add(new ItemStateDeclaration(
