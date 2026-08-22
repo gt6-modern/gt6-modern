@@ -62,7 +62,9 @@ class ProcessingRecipeTest {
         assertThrows(IllegalArgumentException.class, () -> recipe(List.of(), 384, 16));
         assertThrows(NullPointerException.class, () -> recipe(null, 384, 16));
         assertThrows(IllegalArgumentException.class, () -> recipe(List.of(IRON_DUST), 0, 16));
-        assertThrows(IllegalArgumentException.class, () -> recipe(List.of(IRON_DUST), 384, 0));
+        // Zero power is legal since T127F batch D2 (legacy mEUt = 0 rows); negative is not.
+        recipe(List.of(IRON_DUST), 384, 0);
+        assertThrows(IllegalArgumentException.class, () -> recipe(List.of(IRON_DUST), 384, -1));
     }
 
     @Test

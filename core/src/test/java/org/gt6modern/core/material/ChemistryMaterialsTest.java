@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.material;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
+import org.junit.jupiter.api.Test;
+
+/**
+ * T127F batch D2: the chemistry/ore material catalog extension is locked to the T120
+ * material catalog (legacySymbol identities, mcfg/uumMcfg compositions, RGBA factory
+ * arguments, legacy heat() semantics incl. single-argument boiling = 2x and the 1000/3000
+ * defaults for materials without a heat() call).
+ */
+class ChemistryMaterialsTest {
+    @Test
+    void allSevenExtensionMaterialsAreRegistered() {
+        MaterialRegistry registry = StarterMaterials.createRegistry();
+        for (Material material : ChemistryMaterials.values()) {
+            assertEquals(material, registry.get(material.id()).orElseThrow());
+        }
+        assertEquals(32, registry.size());
+    }
+
+    @Test
+    void bauxiteCompositionAndThermalAreLockedToT120() {
+        assertEquals(
+            List.of(
+                new MaterialComponent(MaterialId.gt6Modern("rutile"), 1),
+                new MaterialComponent(MaterialId.gt6Modern("ilmenite"), 2),
+                new MaterialComponent(MaterialId.gt6Modern("alumina"), 2)
+            ),
+            ChemistryMaterials.BAUXITE.components()
+        );
+        assertEquals(2800, ChemistryMaterials.BAUXITE.thermalProperties().meltingPointKelvin());
+        // Legacy single-argument heat(2800): boiling = 2 * melting (OreDictMaterial.java L912).
+        assertEquals(5600, ChemistryMaterials.BAUXITE.thermalProperties().boilingPointKelvin());
+        assertEquals(new RgbaColor(200, 100, 0, 255), ChemistryMaterials.BAUXITE.solidColor());
+    }
+
+    @Test
+    void ilmeniteKeepsLegacyDefaultThermalAndCarriesTheT120Composition() {
+        // No heat() call on MT.OREMATS.Ilmenite -> legacy defaults 1000/3000 (L248).
+        assertEquals(1000, ChemistryMaterials.ILMENITE.thermalProperties().meltingPointKelvin());
+        assertEquals(3000, ChemistryMaterials.ILMENITE.thermalProperties().boilingPointKelvin());
+        assertEquals(3, ChemistryMaterials.ILMENITE.components().size());
+        assertEquals(
+            MaterialId.gt6Modern("oxygen"),
+            ChemistryMaterials.ILMENITE.components().get(2).materialId()
+        );
+        assertEquals(3, ChemistryMaterials.ILMENITE.components().get(2).parts());
+    }
+
+    @Test
+    void rutileThermalFollowsTheTitaniumAnchoredLegacyExpression() {
+        // MT.TiO2 heat(Ti.mMeltingPoint + 100, Ti.mBoilingPoint); titanium is 1941/3560 in the
+        // reviewed core catalog.
+        assertEquals(2041, ChemistryMaterials.RUTILE.thermalProperties().meltingPointKelvin());
+        assertEquals(3560, ChemistryMaterials.RUTILE.thermalProperties().boilingPointKelvin());
+    }
+
+    @Test
+    void hydroxidesAndAluminatesCarryExactT120HeatPairs() {
+        assertEquals(633, ChemistryMaterials.POTASSIUM_HYDROXIDE.thermalProperties().meltingPointKelvin());
+        assertEquals(1600, ChemistryMaterials.POTASSIUM_HYDROXIDE.thermalProperties().boilingPointKelvin());
+        assertEquals(596, ChemistryMaterials.SODIUM_HYDROXIDE.thermalProperties().meltingPointKelvin());
+        assertEquals(1661, ChemistryMaterials.SODIUM_HYDROXIDE.thermalProperties().boilingPointKelvin());
+        assertEquals(1920, ChemistryMaterials.POTASSIUM_ALUMINATE.thermalProperties().meltingPointKelvin());
+        assertEquals(3840, ChemistryMaterials.POTASSIUM_ALUMINATE.thermalProperties().boilingPointKelvin());
+        assertEquals(1920, ChemistryMaterials.SODIUM_ALUMINATE.thermalProperties().meltingPointKelvin());
+        assertEquals(3840, ChemistryMaterials.SODIUM_ALUMINATE.thermalProperties().boilingPointKelvin());
+    }
+
+    @Test
+    void oreMaterialsSupportCrushedFormsWhilePureChemicalsStayDustOnly() {
+        new MaterialFormVariant(
+            ChemistryMaterials.ILMENITE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY);
+        new MaterialFormVariant(
+            ChemistryMaterials.RUTILE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY);
+        new MaterialFormVariant(ChemistryMaterials.BAUXITE, StarterMaterialForms.DUST);
+        new MaterialFormVariant(ChemistryMaterials.POTASSIUM_HYDROXIDE, StarterMaterialForms.SMALL_DUST);
+        new MaterialFormVariant(ChemistryMaterials.SODIUM_HYDROXIDE, StarterMaterialForms.TINY_DUST);
+        assertThrows(IllegalArgumentException.class, () -> new MaterialFormVariant(
+            ChemistryMaterials.POTASSIUM_HYDROXIDE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY));
+        // Processed-ore capability without world ore blocks: the new materials deliberately do
+        // not carry ORE_FORMS (the host derives ore blocks from it); their ore-block content
+        // batch is still pending.
+        assertTrue(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_PROCESSING));
+        assertFalse(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_FORMS));
+        assertTrue(ChemistryMaterials.POTASSIUM_ALUMINATE.hasTag(MaterialTags.DUST_FORMS));
+    }
+}

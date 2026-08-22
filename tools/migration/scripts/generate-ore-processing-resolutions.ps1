@@ -49,7 +49,7 @@ $modern = @{
   'Mo'='molybdenum'; 'Nd'='neodymium'; 'Ni'='nickel'; 'Os'='osmium'; 'Pd'='palladium';
   'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc'
 }
-$modernForms = @('crushed','crushedTiny','dust','dustTiny','dustSmall','ore','oreRaw','ingot','nugget')
+$modernForms = @('crushed','crushedTiny','crushedPurified','crushedPurifiedTiny','crushedCentrifuged','crushedCentrifugedTiny','dust','dustTiny','dustSmall','ore','oreRaw','ingot','nugget')
 # Runtime variables that truly expand per material. The straight-line aliases
 # tStack/tPyrotheum (assigned once at Loader_Recipes_Ores.java L191-192 from
 # concrete OP.chunkGt / MT.Pyrotheum.liquid expressions) are deliberately NOT
@@ -156,7 +156,7 @@ $out = [ordered]@{
     reviewedBatch = 'migration/reviewed/batch-002-ore-processing.json'
     catalog = 'migration/generated/recipe-catalog.json'
     generatedBy = 'tools/migration/scripts/generate-ore-processing-resolutions.ps1'
-    correctionNote = 'Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71.'
+    correctionNote = 'Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71. Task-5 batch D2 (D081) rerun: the crushedPurified/crushedPurifiedTiny/crushedCentrifuged/crushedCentrifugedTiny forms joined the core form catalog, reclassifying form-pending 95 -> 43 into material-pending 69 -> 121; no row of this domain is migratable yet (remaining blockers: gem/rockGt/chunkGt/blockDust forms, stone-family materials, IL./ST. item symbols, dynamic handlers).'
     decisionSummary = $summary
     entries = $sorted
 }

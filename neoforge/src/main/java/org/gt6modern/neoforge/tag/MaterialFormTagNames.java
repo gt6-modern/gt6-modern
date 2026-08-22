@@ -14,14 +14,19 @@ import org.gt6modern.core.form.StarterMaterialForms;
 public final class MaterialFormTagNames {
     public static final String COMMON_NAMESPACE = "c";
 
-    private static final Map<MaterialFormId, String> FORM_FAMILIES = Map.of(
-        StarterMaterialForms.ORE.id(), "ores",
-        StarterMaterialForms.CRUSHED.id(), "crushed_ores",
-        StarterMaterialForms.DUST.id(), "dusts",
-        StarterMaterialForms.SMALL_DUST.id(), "small_dusts",
-        StarterMaterialForms.TINY_DUST.id(), "tiny_dusts",
-        StarterMaterialForms.INGOT.id(), "ingots",
-        StarterMaterialForms.NUGGET.id(), "nuggets"
+    private static final Map<MaterialFormId, String> FORM_FAMILIES = Map.ofEntries(
+        Map.entry(StarterMaterialForms.ORE.id(), "ores"),
+        Map.entry(StarterMaterialForms.CRUSHED.id(), "crushed_ores"),
+        // T127F batch D2 processed-ore prefixes (legacy OP.java L137-140 naming).
+        Map.entry(StarterMaterialForms.CRUSHED_PURIFIED.id(), "purified_ores"),
+        Map.entry(StarterMaterialForms.CRUSHED_PURIFIED_TINY.id(), "tiny_purified_ores"),
+        Map.entry(StarterMaterialForms.CRUSHED_CENTRIFUGED.id(), "refined_ores"),
+        Map.entry(StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY.id(), "tiny_refined_ores"),
+        Map.entry(StarterMaterialForms.DUST.id(), "dusts"),
+        Map.entry(StarterMaterialForms.SMALL_DUST.id(), "small_dusts"),
+        Map.entry(StarterMaterialForms.TINY_DUST.id(), "tiny_dusts"),
+        Map.entry(StarterMaterialForms.INGOT.id(), "ingots"),
+        Map.entry(StarterMaterialForms.NUGGET.id(), "nuggets")
     );
 
     private MaterialFormTagNames() {

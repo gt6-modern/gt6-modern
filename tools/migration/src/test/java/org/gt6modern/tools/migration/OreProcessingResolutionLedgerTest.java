@@ -78,8 +78,12 @@ class OreProcessingResolutionLedgerTest {
         assertEquals(296, actual.values().stream().mapToInt(Integer::intValue).sum());
         assertEquals(71, actual.get("T127F-C/dynamic-handler").intValue());
         assertEquals(29, actual.get("T127F-C/form-fluid-item-pending").intValue());
-        assertEquals(95, actual.get("T127F-C/form-pending").intValue());
-        assertEquals(69, actual.get("T127F-C/material-pending").intValue());
+        // T127F batch D2 (D081): adding the crushedPurified/crushedCentrifuged(+Tiny) forms to
+        // the core form catalog reclassifies the former form-pending rows; those whose
+        // materials are outside the reviewed set (stone/gem families) shift to
+        // material-pending. form-pending 95 -> 43, material-pending 69 -> 121.
+        assertEquals(43, actual.get("T127F-C/form-pending").intValue());
+        assertEquals(121, actual.get("T127F-C/material-pending").intValue());
         assertEquals(30, actual.get("T127F-C/item-symbol-pending").intValue());
     }
 

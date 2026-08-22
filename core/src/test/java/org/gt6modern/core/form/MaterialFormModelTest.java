@@ -44,10 +44,14 @@ class MaterialFormModelTest {
     void formRegistryOrderAndCapabilityRulesAreDeterministic() {
         MaterialFormRegistry registry = StarterMaterialForms.createRegistry();
 
-        assertEquals(7, registry.size());
+        assertEquals(11, registry.size());
         assertEquals(
             List.of(
                 StarterMaterialForms.CRUSHED,
+                StarterMaterialForms.CRUSHED_CENTRIFUGED,
+                StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY,
+                StarterMaterialForms.CRUSHED_PURIFIED,
+                StarterMaterialForms.CRUSHED_PURIFIED_TINY,
                 StarterMaterialForms.DUST,
                 StarterMaterialForms.INGOT,
                 StarterMaterialForms.NUGGET,
@@ -56,6 +60,28 @@ class MaterialFormModelTest {
                 StarterMaterialForms.TINY_DUST
             ),
             registry.values()
+        );
+        // T127F batch D2 extension: legacy OP.java L137-140 material stats (10*U8, 10*U72,
+        // 11*U8, 11*U72) as exact per-item material amounts of the purified/refined prefixes.
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(10, 8),
+            StarterMaterialForms.CRUSHED_PURIFIED.materialPerItem().orElseThrow()
+        );
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(10, 72),
+            StarterMaterialForms.CRUSHED_PURIFIED_TINY.materialPerItem().orElseThrow()
+        );
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(11, 8),
+            StarterMaterialForms.CRUSHED_CENTRIFUGED.materialPerItem().orElseThrow()
+        );
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(11, 72),
+            StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY.materialPerItem().orElseThrow()
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new MaterialFormVariant(StarterMaterials.BRONZE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY)
         );
         assertTrue(StarterMaterialForms.ORE.requiredMaterialTags().contains(MaterialTags.ORE_FORMS));
         assertThrows(

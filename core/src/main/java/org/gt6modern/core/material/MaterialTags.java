@@ -5,6 +5,14 @@ package org.gt6modern.core.material;
 public final class MaterialTags {
     public static final MaterialTag METAL = MaterialTag.gt6Modern("category/metal");
     public static final MaterialTag ORE_FORMS = MaterialTag.gt6Modern("forms/ore");
+    /**
+     * Processed-ore prefixes (crushed purified/refined families). Deliberately distinct from
+     * {@link #ORE_FORMS}: the host side derives world ore blocks from the plain ore form, so
+     * T127F batch D2 materials (bauxite/ilmenite/rutile) carry the processed-ore capability
+     * without yet registering ore blocks (their world-ore content batch is still pending).
+     */
+    public static final MaterialTag ORE_PROCESSING =
+        MaterialTag.gt6Modern("forms/ore_processing");
     public static final MaterialTag DUST_FORMS = MaterialTag.gt6Modern("forms/dust");
     public static final MaterialTag INGOT_FORMS = MaterialTag.gt6Modern("forms/ingot");
     public static final MaterialTag DECOMPOSABLE =

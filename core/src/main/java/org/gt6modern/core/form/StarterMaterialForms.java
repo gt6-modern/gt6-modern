@@ -13,6 +13,22 @@ public final class StarterMaterialForms {
     public static final MaterialForm CRUSHED = exactForm(
         "crushed", MaterialTags.ORE_FORMS, MaterialAmount.ofWholeFraction(9, 8)
     );
+    // T127F batch D2 catalog extension. Legacy OreDictPrefix material stats (OP.java L137-140):
+    // crushedPurified = 10*U8, crushedPurifiedTiny = 10*U72, crushedCentrifuged = 11*U8,
+    // crushedCentrifugedTiny = 11*U72 (U = one material unit; the plain crushed prefix above is
+    // 9*U8). Tiny variants are the familiar /9 splits of their base prefix.
+    public static final MaterialForm CRUSHED_PURIFIED = exactForm(
+        "crushed_purified", MaterialTags.ORE_PROCESSING, MaterialAmount.ofWholeFraction(10, 8)
+    );
+    public static final MaterialForm CRUSHED_PURIFIED_TINY = exactForm(
+        "crushed_purified_tiny", MaterialTags.ORE_PROCESSING, MaterialAmount.ofWholeFraction(10, 72)
+    );
+    public static final MaterialForm CRUSHED_CENTRIFUGED = exactForm(
+        "crushed_centrifuged", MaterialTags.ORE_PROCESSING, MaterialAmount.ofWholeFraction(11, 8)
+    );
+    public static final MaterialForm CRUSHED_CENTRIFUGED_TINY = exactForm(
+        "crushed_centrifuged_tiny", MaterialTags.ORE_PROCESSING, MaterialAmount.ofWholeFraction(11, 72)
+    );
     public static final MaterialForm DUST = exactForm(
         "dust", MaterialTags.DUST_FORMS, MaterialAmount.ONE_WHOLE
     );
@@ -56,6 +72,10 @@ public final class StarterMaterialForms {
         MaterialFormRegistry registry = new MaterialFormRegistry();
         registry.register(ORE);
         registry.register(CRUSHED);
+        registry.register(CRUSHED_PURIFIED);
+        registry.register(CRUSHED_PURIFIED_TINY);
+        registry.register(CRUSHED_CENTRIFUGED);
+        registry.register(CRUSHED_CENTRIFUGED_TINY);
         registry.register(DUST);
         registry.register(SMALL_DUST);
         registry.register(TINY_DUST);

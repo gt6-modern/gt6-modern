@@ -58,6 +58,22 @@ class RecipeEnergyBindingTest {
             new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16))));
     }
 
+    @Test
+    void zeroRateLegacyRecipesDrawNoMachineEnergyAndBypassTheFamilyJoin() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+
+        // Autoclave machines accept only TU in the T127E catalog, so a positive electricity
+        // rate cannot bind...
+        assertFalse(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, itemRecipe(
+            StarterRecipeMaps.AUTOCLAVE,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16))));
+        // ...but the legacy mEUt = 0 Autoclave rows draw their process energy from the
+        // consumed steam fluid, not the machine network, and pass regardless of family.
+        assertTrue(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, itemRecipe(
+            StarterRecipeMaps.AUTOCLAVE,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0))));
+    }
+
     private static ProcessingRecipe crusherRecipe(EnergyRequirement energy) {
         return itemRecipe(StarterRecipeMaps.CRUSHER, energy);
     }

@@ -21,6 +21,7 @@ public final class StarterMaterials {
         Set.of(
             MaterialTags.METAL,
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
             MaterialTags.MOLTEN,
@@ -38,6 +39,7 @@ public final class StarterMaterials {
         Set.of(
             MaterialTags.METAL,
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
             MaterialTags.MOLTEN,
@@ -55,6 +57,7 @@ public final class StarterMaterials {
         Set.of(
             MaterialTags.METAL,
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
             MaterialTags.MOLTEN,
@@ -73,6 +76,7 @@ public final class StarterMaterials {
         Set.of(
             MaterialTags.METAL,
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
             MaterialTags.MOLTEN,
@@ -113,6 +117,9 @@ public final class StarterMaterials {
         registry.register(TIN);
         registry.register(BRONZE);
         for (Material material : GeneratedBulkMaterials.values()) {
+            registry.register(material);
+        }
+        for (Material material : ChemistryMaterials.values()) {
             registry.register(material);
         }
         return registry;

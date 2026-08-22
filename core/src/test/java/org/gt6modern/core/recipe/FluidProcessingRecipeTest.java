@@ -105,7 +105,9 @@ class FluidProcessingRecipeTest {
         );
         assertThrows(
             IllegalArgumentException.class,
-            () -> new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 0)
+            () -> new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, -1)
         );
+        // Legacy mEUt = 0 recipes are legal since T127F batch D2 (energy carried by fluids).
+        new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 0);
     }
 }

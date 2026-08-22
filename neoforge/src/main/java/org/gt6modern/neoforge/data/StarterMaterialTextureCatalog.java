@@ -83,6 +83,10 @@ public final class StarterMaterialTextureCatalog {
         Objects.requireNonNull(form, "form");
         return switch (form.id().value().path()) {
             case "crushed" -> "crushed";
+            case "crushed_purified" -> "crushed_purified";
+            case "crushed_purified_tiny" -> "crushed_purified_tiny";
+            case "crushed_centrifuged" -> "crushed_centrifuged";
+            case "crushed_centrifuged_tiny" -> "crushed_centrifuged_tiny";
             case "dust" -> "dust";
             case "small_dust" -> "small_dust";
             case "tiny_dust" -> "tiny_dust";
@@ -129,6 +133,17 @@ public final class StarterMaterialTextureCatalog {
         textureSets.put(StarterMaterials.GOLD_ID, StaticMaterialTextureSet.SHINY);
         textureSets.put(StarterMaterials.TIN_ID, StaticMaterialTextureSet.COPPER);
         textureSets.put(StarterMaterials.BRONZE_ID, StaticMaterialTextureSet.COPPER);
+        // T127F batch D2 chemistry/ore extension. Placeholder shape family: the legacy
+        // SET_DULL/SET_CUBE shape sets are not ported yet, so every extension material uses
+        // METALLIC until its own shape batch lands.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.ChemistryMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate chemistry material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

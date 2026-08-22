@@ -8,15 +8,15 @@
     "reviewedBatch":  "migration/reviewed/batch-002-ore-processing.json",
     "catalog":  "migration/generated/recipe-catalog.json",
     "generatedBy":  "tools/migration/scripts/generate-ore-processing-resolutions.ps1",
-    "correctionNote":  "Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71.",
+    "correctionNote":  "Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71. Task-5 batch D2 (D081) rerun: the crushedPurified/crushedPurifiedTiny/crushedCentrifuged/crushedCentrifugedTiny forms joined the core form catalog, reclassifying form-pending 95 -> 43 into material-pending 69 -> 121; no row of this domain is migratable yet (remaining blockers: gem/rockGt/chunkGt/blockDust forms, stone-family materials, IL./ST. item symbols, dynamic handlers).",
     "decisionSummary":  {
                             "T127F-C/carried-crusher-slice":  1,
                             "T127F-C/dynamic-handler":  71,
                             "T127F-C/fake-recipe-not-migrated":  1,
                             "T127F-C/form-fluid-item-pending":  29,
-                            "T127F-C/form-pending":  95,
+                            "T127F-C/form-pending":  43,
                             "T127F-C/item-symbol-pending":  30,
-                            "T127F-C/material-pending":  69
+                            "T127F-C/material-pending":  121
                         },
     "entries":  [
                     {
@@ -504,8 +504,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-161-c10-addrecipe1-059570141d53a8bb",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:161 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:161 references material symbol(s) outside the current reviewed material catalog: AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -514,8 +514,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-162-c10-addrecipe1-d08773706d0ced46",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:162 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:162 references material symbol(s) outside the current reviewed material catalog: AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -524,8 +524,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-163-c10-addrecipe1-ce520dd214b6dbc7",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:163 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:163 references material symbol(s) outside the current reviewed material catalog: AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -534,8 +534,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-164-c10-addrecipe1-f99591ebc9ed95a3",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:164 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:164 references material symbol(s) outside the current reviewed material catalog: AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -544,8 +544,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-165-c10-addrecipe1-6aa8d9ef560bccdb",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:165 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:165 references material symbol(s) outside the current reviewed material catalog: Midasium, AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -554,8 +554,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-166-c10-addrecipe1-3e1e6536a91a99cb",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:166 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:166 references material symbol(s) outside the current reviewed material catalog: Midasium, AquaRegia, ChloroauricAcid, NO. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -564,8 +564,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-168-c10-addrecipe1-628d7915a18aeeca",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:168 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:168 references material symbol(s) outside the current reviewed material catalog: AquaRegia, StannicChloride, HCl, NO2. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -574,8 +574,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-169-c10-addrecipe1-44f8d813a65c9761",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:169 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:169 references material symbol(s) outside the current reviewed material catalog: AquaRegia, StannicChloride, HCl, NO2. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -584,8 +584,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-170-c10-addrecipe1-014e9473453d2759",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:170 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:170 references material symbol(s) outside the current reviewed material catalog: OREMATS, AquaRegia, StannicChloride, HCl, NO2. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -594,8 +594,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-171-c10-addrecipe1-1ac94e81e735dd5e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:171 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:171 references material symbol(s) outside the current reviewed material catalog: OREMATS, AquaRegia, StannicChloride, HCl, NO2. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1555,7 +1555,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:284 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:284 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1565,7 +1565,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:285 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:285 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1575,7 +1575,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:286 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:286 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1585,7 +1585,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:287 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:287 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1595,7 +1595,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:288 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:288 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1605,7 +1605,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:289 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny, gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:289 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gemExquisite, gemFlawless, gemFlawed, gemChipped, gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1614,8 +1614,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-292-c19-addrecipe1-7cccaf51b31b3030",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:292 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:292 references material symbol(s) outside the current reviewed material catalog: Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1624,8 +1624,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-293-c19-addrecipe1-2a5a8c11ade71be3",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:293 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:293 references material symbol(s) outside the current reviewed material catalog: Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1634,8 +1634,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-294-c19-addrecipe1-f6a23c23661be2d2",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:294 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:294 references material symbol(s) outside the current reviewed material catalog: Dolomite, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1644,8 +1644,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-295-c19-addrecipe1-858c9e7d7656fb55",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:295 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:295 references material symbol(s) outside the current reviewed material catalog: Dolomite, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1655,7 +1655,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:298 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:298 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1665,7 +1665,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:299 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:299 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1675,7 +1675,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:300 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:300 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1685,7 +1685,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:301 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:301 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1695,7 +1695,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:302 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:302 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1705,7 +1705,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:303 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:303 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1715,7 +1715,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:304 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:304 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1725,7 +1725,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:305 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:305 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1735,7 +1735,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:306 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:306 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1745,7 +1745,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:307 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:307 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1755,7 +1755,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:308 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:308 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1765,7 +1765,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:309 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:309 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1984,8 +1984,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-339-c19-addrecipe2-5d4aefa7b95b446e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:339 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:339 references material symbol(s) outside the current reviewed material catalog: Dolamide. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1994,8 +1994,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-340-c19-addrecipe2-10c0bda4d30c817f",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:340 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:340 references material symbol(s) outside the current reviewed material catalog: Dolamide. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2005,7 +2005,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:341 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:341 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2015,7 +2015,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:342 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny, gem. Blocked until the form batch adds them.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:342 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: gem. Blocked until the form batch adds them.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2044,8 +2044,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-347-c19-addrecipe2-ec683d2f3adda6a5",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:347 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:347 references material symbol(s) outside the current reviewed material catalog: Yellorite, Yellorium. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2054,8 +2054,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-348-c19-addrecipe2-3a20ca93ab044c64",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:348 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:348 references material symbol(s) outside the current reviewed material catalog: Yellorite, Yellorium. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2064,8 +2064,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-349-c19-addrecipe2-033c32c1820a15af",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:349 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:349 references material symbol(s) outside the current reviewed material catalog: Yellorite, Yellorium. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2074,8 +2074,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-350-c19-addrecipe2-d00e7532be26e649",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:350 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:350 references material symbol(s) outside the current reviewed material catalog: Yellorite, Yellorium. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2084,8 +2084,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-351-c19-addrecipe2-f9bb54fca427dbbb",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:351 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:351 references material symbol(s) outside the current reviewed material catalog: U_238. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2094,8 +2094,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-352-c19-addrecipe2-e40b59e7f13feb36",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:352 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:352 references material symbol(s) outside the current reviewed material catalog: U_238. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2104,8 +2104,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-353-c19-addrecipe2-936cddae57b516e0",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:353 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:353 references material symbol(s) outside the current reviewed material catalog: U_238. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2114,8 +2114,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-354-c19-addrecipe2-5c5de24ea340735e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:354 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:354 references material symbol(s) outside the current reviewed material catalog: U_238. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2124,8 +2124,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-355-c19-addrecipe2-86a381a7c4d77fea",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:355 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:355 references material symbol(s) outside the current reviewed material catalog: U_235. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2134,8 +2134,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-356-c19-addrecipe2-2e85f3a690ce8cdb",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:356 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:356 references material symbol(s) outside the current reviewed material catalog: U_235. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2144,8 +2144,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-357-c19-addrecipe2-c2c18beb9e602365",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:357 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:357 references material symbol(s) outside the current reviewed material catalog: U_235. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2154,8 +2154,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-358-c19-addrecipe2-59d7ea128a61906f",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:358 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:358 references material symbol(s) outside the current reviewed material catalog: U_235. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2164,8 +2164,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-361-c19-addrecipe1-35a4f2c86989f093",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:361 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:361 references material symbol(s) outside the current reviewed material catalog: Be, Be_7, Be_8. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2174,8 +2174,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-362-c19-addrecipe1-98538ea661ab5924",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:362 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:362 references material symbol(s) outside the current reviewed material catalog: Be, Be_7, Be_8. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2184,8 +2184,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-363-c19-addrecipe1-6fca98fdfc8bf27c",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:363 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:363 references material symbol(s) outside the current reviewed material catalog: Li_6. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2194,8 +2194,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-364-c19-addrecipe1-733391238c6d273d",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:364 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:364 references material symbol(s) outside the current reviewed material catalog: Li_6. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2204,8 +2204,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-365-c19-addrecipe1-f0bf00d584ec2c2e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:365 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:365 references material symbol(s) outside the current reviewed material catalog: B, B_11. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2214,8 +2214,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-366-c19-addrecipe1-18b0452ab079a38e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:366 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:366 references material symbol(s) outside the current reviewed material catalog: B, B_11. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2224,8 +2224,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-367-c19-addrecipe1-0eaa0a5f3e344a4a",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:367 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:367 references material symbol(s) outside the current reviewed material catalog: C, C_13, C_14. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2234,8 +2234,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-368-c19-addrecipe1-e44d581ddbcb8c1e",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:368 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:368 references material symbol(s) outside the current reviewed material catalog: C, C_13, C_14. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2244,8 +2244,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-369-c19-addrecipe1-5f0e8dd9723e74ce",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:369 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:369 references material symbol(s) outside the current reviewed material catalog: Co_60. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2254,8 +2254,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-370-c19-addrecipe1-bd84e4b7fb923728",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:370 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:370 references material symbol(s) outside the current reviewed material catalog: Co_60. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2264,8 +2264,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-372-c19-addrecipe1-5e85def8c5f2be39",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:372 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:372 references material symbol(s) outside the current reviewed material catalog: U_238, U_235, U_233. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2274,8 +2274,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-373-c19-addrecipe1-01b0ff1fb19f99e4",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:373 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:373 references material symbol(s) outside the current reviewed material catalog: U_238, U_235, U_233. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2284,8 +2284,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-375-c19-addrecipe1-bf8f9e7722b0c9ec",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:375 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:375 references material symbol(s) outside the current reviewed material catalog: Pu, Pu_241, Pu_243. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2294,8 +2294,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-376-c19-addrecipe1-e586812c471c7b71",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:376 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:376 references material symbol(s) outside the current reviewed material catalog: Pu, Pu_241, Pu_243. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2304,8 +2304,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-377-c19-addrecipe1-cad2b7bb9b2e689f",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:377 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:377 references material symbol(s) outside the current reviewed material catalog: Am, Am_241. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2314,8 +2314,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-378-c19-addrecipe1-92e331e07eb6c815",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:378 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:378 references material symbol(s) outside the current reviewed material catalog: Am, Am_241. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2324,8 +2324,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-379-c19-addrecipe1-fa8a3e15eded1ad4",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:379 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:379 references material symbol(s) outside the current reviewed material catalog: Fl, Fl_298. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2334,8 +2334,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-380-c19-addrecipe1-bd28f426a1fb6a94",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:380 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:380 references material symbol(s) outside the current reviewed material catalog: Fl, Fl_298. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2714,8 +2714,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-67-c23-addrecipe1-7247535478fe87b9",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:67 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurified, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:67 references material symbol(s) outside the current reviewed material catalog: Biotite, Ar. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2724,8 +2724,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-68-c23-addrecipe1-7726c1c21f29f979",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:68 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedPurifiedTiny, crushedPurified, crushedCentrifugedTiny, crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:68 references material symbol(s) outside the current reviewed material catalog: Biotite, Ar. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2764,8 +2764,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-73-c23-addrecipe1-c1827b02c9f4f3d8",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:73 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:73 references material symbol(s) outside the current reviewed material catalog: RareEarth, Y, La, Ce, Cd, Cs. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2774,8 +2774,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-74-c23-addrecipe1-d56cb512e96803bd",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:74 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:74 references material symbol(s) outside the current reviewed material catalog: RareEarth, Y, La, Ce, Cd, Cs. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2814,8 +2814,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-79-c23-addrecipe1-94101454b9d7cc35",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:79 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifugedTiny. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:79 references material symbol(s) outside the current reviewed material catalog: PlatinumGroupSludge, Ru, Rh. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2824,8 +2824,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-80-c23-addrecipe1-9879e7395aa05516",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-C/form-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:80 but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: crushedCentrifuged. Blocked until the form batch adds them.",
+                        "decision":  "T127F-C/material-pending",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:80 references material symbol(s) outside the current reviewed material catalog: PlatinumGroupSludge, Ru, Rh. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]

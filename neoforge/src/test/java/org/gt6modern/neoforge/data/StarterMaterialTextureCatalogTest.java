@@ -22,7 +22,7 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(StarterMaterials.GOLD, StaticMaterialTextureSet.SHINY, "FFFFE650");
         assertProfile(StarterMaterials.TIN, StaticMaterialTextureSet.COPPER, "FFDCDCDC");
         assertProfile(StarterMaterials.BRONZE, StaticMaterialTextureSet.COPPER, "FFD2823C");
-        assertEquals(25, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(32, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

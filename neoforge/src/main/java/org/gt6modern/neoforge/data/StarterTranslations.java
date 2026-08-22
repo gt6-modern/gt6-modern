@@ -629,6 +629,14 @@ public final class StarterTranslations {
             case "gold" -> "Gold";
             case "iron" -> "Iron";
             case "tin" -> "Tin";
+            // T127F batch D2 chemistry/ore extension (T120 oreDictionaryName).
+            case "bauxite" -> "Bauxite";
+            case "ilmenite" -> "Ilmenite";
+            case "rutile" -> "Rutile";
+            case "potassium_hydroxide" -> "Potassium Hydroxide";
+            case "sodium_hydroxide" -> "Sodium Hydroxide";
+            case "potassium_aluminate" -> "Potassium Aluminate";
+            case "sodium_aluminate" -> "Sodium Aluminate";
             default -> throw new IllegalArgumentException("Missing English material name: " + material);
         };
     }
@@ -637,6 +645,11 @@ public final class StarterTranslations {
         return switch (form) {
             case "ore" -> material + " Ore";
             case "crushed" -> "Crushed " + material + " Ore";
+            // Legacy OP.java prefix names: "Purified ..." / "Refined ..." (L137-140).
+            case "crushed_purified" -> "Purified " + material + " Ore";
+            case "crushed_purified_tiny" -> "Tiny Purified " + material + " Ore";
+            case "crushed_centrifuged" -> "Refined " + material + " Ore";
+            case "crushed_centrifuged_tiny" -> "Tiny Refined " + material + " Ore";
             case "dust" -> material + " Dust";
             case "small_dust" -> "Small Pile of " + material + " Dust";
             case "tiny_dust" -> "Tiny Pile of " + material + " Dust";
@@ -653,6 +666,14 @@ public final class StarterTranslations {
             case "gold" -> "金";
             case "iron" -> "铁";
             case "tin" -> "锡";
+            // T127F batch D2 chemistry/ore extension.
+            case "bauxite" -> "铝土矿";
+            case "ilmenite" -> "钛铁矿";
+            case "rutile" -> "金红石";
+            case "potassium_hydroxide" -> "氢氧化钾";
+            case "sodium_hydroxide" -> "氢氧化钠";
+            case "potassium_aluminate" -> "铝酸钾";
+            case "sodium_aluminate" -> "铝酸钠";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }
@@ -661,6 +682,10 @@ public final class StarterTranslations {
         return switch (form) {
             case "ore" -> material + "矿石";
             case "crushed" -> "粉碎" + material + "矿石";
+            case "crushed_purified" -> "洗净" + material + "矿石";
+            case "crushed_purified_tiny" -> "微量洗净" + material + "矿石";
+            case "crushed_centrifuged" -> "精炼" + material + "矿石";
+            case "crushed_centrifuged_tiny" -> "微量精炼" + material + "矿石";
             case "dust" -> material + "粉";
             case "small_dust" -> "小堆" + material + "粉";
             case "tiny_dust" -> "微小堆" + material + "粉";

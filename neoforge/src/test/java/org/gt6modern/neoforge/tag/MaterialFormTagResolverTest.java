@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(133, StarterMaterialFormTags.entries().size());
+        assertEquals(182, StarterMaterialFormTags.entries().size());
         assertEquals(
-            133,
+            182,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
@@ -27,6 +27,10 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:small_dusts/copper"));
         assertTrue(hasTag("c:nuggets/tin"));
         assertTrue(hasTag("c:ingots/tungsten"));
+        // T127F batch D2 processed-ore tag families.
+        assertTrue(hasTag("c:purified_ores/iron"));
+        assertTrue(hasTag("c:refined_ores/bauxite"));
+        assertTrue(hasTag("c:tiny_refined_ores/rutile"));
     }
 
     @Test
