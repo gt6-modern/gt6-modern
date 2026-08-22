@@ -47,7 +47,20 @@
       {"legacyExpression": "MT.T2O.liquid(N, F)", "fluid": "gt6modern:tritiated_water"},
       {"legacyExpression": "FL.SpDew.make(10)", "fluid": "gt6modern:spectral_dew"},
       {"legacyExpression": "FL.MnWtr.make(10)", "fluid": "gt6modern:potion_mineralwater"},
-      {"legacyExpression": "FL.DistW.make(N)", "fluid": "gt6modern:distilled_water"}
+      {"legacyExpression": "FL.DistW.make(N)", "fluid": "gt6modern:distilled_water"},
+      {"legacyExpression": "MT.NO.gas(N, F)", "fluid": "gt6modern:nitrogen_monoxide"},
+      {"legacyExpression": "MT.NO2.gas(N, F)", "fluid": "gt6modern:nitrogen_dioxide"},
+      {"legacyExpression": "FL.Oxygen.make(N)", "fluid": "gt6modern:oxygen"},
+      {"legacyExpression": "MT.Ca.liquid(N, T)", "fluid": "gt6modern:molten_calcium"},
+      {"legacyExpression": "MT.UF4.liquid(N, T)", "fluid": "gt6modern:molten_uranium_tetrafluoride"},
+      {"legacyExpression": "MT.U238F4.liquid(N, T)", "fluid": "gt6modern:molten_uranium_238_tetrafluoride"},
+      {"legacyExpression": "MT.U235F4.liquid(N, T)", "fluid": "gt6modern:molten_uranium_235_tetrafluoride"},
+      {"legacyExpression": "MT.CaF2.liquid(N, T)", "fluid": "gt6modern:molten_fluorite"},
+      {"legacyExpression": "MT.U_238.liquid(N, T)", "fluid": "gt6modern:molten_uranium"},
+      {"legacyExpression": "MT.U_235.liquid(N, T)", "fluid": "gt6modern:molten_uranium_235"},
+      {"legacyExpression": "MT.UF6.gas(N, T)", "fluid": "gt6modern:uranium_hexafluoride"},
+      {"legacyExpression": "MT.U238F6.gas(N, T)", "fluid": "gt6modern:uranium_238_hexafluoride"},
+      {"legacyExpression": "MT.U235F6.gas(N, T)", "fluid": "gt6modern:uranium_235_hexafluoride"}
     ]
   },
   "fluidRecipes": [
@@ -406,6 +419,115 @@
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "528",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-154-c19-addrecipe0-77e84bc5dfc44c39",
+      "modernId": "mixer/nitrogen_dioxide",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:nitrogen_monoxide", "amountMb": 2000},
+        {"fluid": "gt6modern:oxygen", "amountMb": 1000}
+      ],
+      "fluidOutputs": [{"fluid": "gt6modern:nitrogen_dioxide", "amountMb": 3000}],
+      "durationTicks": 48,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 review fix: 2 U NO gas + 1000 mB oxygen -> 3 U NO2 gas (2 NO + O2 oxidation) at 1000 mB per unit, 48 ticks, EUt 16 bound to ELECTRICITY; initially misclassified material-pending because a case-insensitive MT.NO/MT.No lookup misresolved nitrogen monoxide to nobelium",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "154",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-179-c19-addrecipe0-2c368f14f1a03319",
+      "modernId": "mixer/uranium_from_uf4",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:molten_calcium", "amountMb": 2000},
+        {"fluid": "gt6modern:molten_uranium_tetrafluoride", "amountMb": 5000}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:molten_fluorite", "amountMb": 6000},
+        {"fluid": "gt6modern:molten_uranium", "amountMb": 1000}
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 review fix: calciothermic UF4 reduction (2 U molten Ca + 5 U molten UF4 -> 6 U molten CaF2 (fluorite binding) + 1 U molten uranium) at 1000 mB per unit, 112 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "179",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-180-c19-addrecipe0-c8a4eb3fc756360a",
+      "modernId": "mixer/uranium_238_from_u238f4",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:molten_calcium", "amountMb": 2000},
+        {"fluid": "gt6modern:molten_uranium_238_tetrafluoride", "amountMb": 5000}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:molten_fluorite", "amountMb": 6000},
+        {"fluid": "gt6modern:molten_uranium", "amountMb": 1000}
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 review fix: isotope-pure variant of the L179 calciothermic reduction (2 U molten Ca + 5 U molten U-238 tetrafluoride -> 6 U molten CaF2 + 1 U molten uranium) at 1000 mB per unit, 112 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "180",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-181-c19-addrecipe0-eac3febab4dddd13",
+      "modernId": "mixer/uranium_235_from_u235f4",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {"fluid": "gt6modern:molten_calcium", "amountMb": 2000},
+        {"fluid": "gt6modern:molten_uranium_235_tetrafluoride", "amountMb": 5000}
+      ],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:molten_fluorite", "amountMb": 6000},
+        {"fluid": "gt6modern:molten_uranium_235", "amountMb": 1000}
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 review fix: U-235 variant of the L179 calciothermic reduction (2 U molten Ca + 5 U molten U-235 tetrafluoride -> 6 U molten CaF2 + 1 U molten U-235) at 1000 mB per unit, 112 ticks, EUt 16 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "181",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-182-c19-addrecipe0-1b9ce2300217e9f3",
+      "modernId": "centrifuge/uf6_enrichment",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "gt6modern:uranium_hexafluoride", "amountMb": 7000}],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:uranium_238_hexafluoride", "amountMb": 5000},
+        {"fluid": "gt6modern:uranium_235_hexafluoride", "amountMb": 2000}
+      ],
+      "durationTicks": 120,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 512,
+      "legacyProvenance": {
+        "reviewBasis": "D080 review fix: UF6 isotope separation (7 U uranium hexafluoride gas -> 5 U U-238 hexafluoride + 2 U U-235 hexafluoride; the legacy 5:2 split is the game-balance enrichment ratio, not the natural abundance) at 1000 mB per unit, 120 ticks, EUt 512 bound to ELECTRICITY",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "182",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
       }
     }
   ]

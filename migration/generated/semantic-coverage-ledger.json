@@ -35816,7 +35816,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:101 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Al2O3, H2SiF6, H2O, AlF3, SiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:101 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Al2O3, H2O, SiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35832,7 +35832,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:102 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Al2O3, H2SiF6, H2O, AlF3, SiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:102 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Al2O3, H2O, SiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35848,7 +35848,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:103 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, Al2O3, HF, H2O, Na3AlF6; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:103 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, Al2O3, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35864,7 +35864,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:104 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, Al2O3, HF, H2O, Na3AlF6; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:104 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, Al2O3, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35880,7 +35880,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/form-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:105 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: NaOH, Al2O3, HF, H2O, Na3AlF6; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:105 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: NaOH, Al2O3, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35896,7 +35896,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/form-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:106 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: NaOH, Al2O3, HF, H2O, Na3AlF6; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:106 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: NaOH, Al2O3, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35912,7 +35912,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:107 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ta2O5, KF, HF, H2O, K2TaF7; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:107 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ta2O5, KF, H2O, K2TaF7; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35928,7 +35928,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:108 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Sugar, H2SO4, H2O, SO3, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:108 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Sugar, H2O, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35944,7 +35944,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/form-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:109 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: Sugar, H2SO4, H2O, SO3, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:109 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): blockDust; material(s) outside the reviewed core set: Sugar, H2O, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35960,7 +35960,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:110 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Borax, HCl, H2O, SaltWater, H3BO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:110 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Borax, H2O, H3BO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35976,7 +35976,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:111 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MnO2, HCl, H2O, Cl, MnCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:111 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MnO2, H2O, MnCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -35992,7 +35992,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:112 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCO3, HCl, H2O, CO2, CaCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:112 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCO3, H2O, CaCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36008,7 +36008,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:113 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCO3, HCl, H2O, CO2, MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:113 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCO3, H2O, MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36024,7 +36024,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:114 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCO3, HF, H2O, CO2, CaF2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:114 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCO3, H2O, CaF2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36040,7 +36040,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:116 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2CO3, HF, H2O, CO2, KF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:116 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2CO3, H2O, KF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36056,7 +36056,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:117 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2CO3, HF, H2O, CO2, NaF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:117 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2CO3, H2O, NaF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36072,7 +36072,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:118 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2CO3, HNO3, H2O, CO2, KNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:118 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2CO3, H2O, KNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36088,7 +36088,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:119 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2CO3, HNO3, H2O, CO2, NaNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:119 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2CO3, H2O, NaNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36104,7 +36104,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:120 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaHCO3, HCl, SaltWater, CO2, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:120 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaHCO3, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36120,7 +36120,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:121 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: LiOH, Cl, H2O, LiClO3, LiCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:121 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: LiOH, H2O, LiCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36151,8 +36151,8 @@
       "sourceLine": 124,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:124 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: F, AlF3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/item-input-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:124 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36168,7 +36168,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:125 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, F, CaF2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:125 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, CaF2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36184,7 +36184,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:126 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: S, H, H2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:126 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36200,7 +36200,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:127 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Blaze, H, H2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:127 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Blaze; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36216,7 +36216,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:128 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: WO3, H, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:128 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: WO3, H2O; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36232,7 +36232,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:130 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, HCl, H, CaCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:130 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, CaCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36248,7 +36248,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:131 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HCl, H, MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:131 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36264,7 +36264,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:132 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, HCl, SaltWater, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:132 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36280,7 +36280,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:133 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, HCl, SaltedWater, KCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:133 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, KCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36296,7 +36296,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:134 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, SO2, H2O, Na2SO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:134 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, H2O, Na2SO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36312,7 +36312,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:135 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, HNO3, H2O, KNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:135 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, H2O, KNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36328,7 +36328,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:136 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, HNO3, H2O, NaNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:136 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, H2O, NaNO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36344,7 +36344,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:137 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, CO2, H2O, K2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:137 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, H2O, K2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36360,7 +36360,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:138 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, CO2, H2O, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:138 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, H2O, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36376,7 +36376,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:139 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Trona, CO2, H2O, NaHCO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:139 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Trona, H2O, NaHCO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36392,7 +36392,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:140 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, H2S, H2O, K2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:140 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH, H2O, K2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36408,7 +36408,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:141 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, H2S, H2O, Na2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:141 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH, H2O, Na2S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36424,7 +36424,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:142 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KNO3, H2SO4, HNO3, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:142 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KNO3, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36440,7 +36440,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:143 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaNO3, H2SO4, HNO3, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:143 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaNO3, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36456,7 +36456,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:144 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KCl, H2SO4, HCl, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:144 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KCl, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36472,7 +36472,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:145 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, H2SO4, HCl, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:145 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36488,7 +36488,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:146 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2SO4, H2SO4, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:146 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2SO4, KHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36504,7 +36504,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:147 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2SO4, H2SO4, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:147 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2SO4, NaHSO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36520,7 +36520,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:148 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2S, H2O2, H2O, K2SO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:148 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: K2S, H2O, K2SO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36536,7 +36536,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:149 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2S, H2O2, H2O, Na2SO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:149 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na2S, H2O, Na2SO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36552,7 +36552,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:150 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Fe2O3, HCl, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:150 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36584,8 +36584,8 @@
       "sourceLine": 153,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:153 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NO, NO2; fluid(s) without a T127C catalog binding: NO.gas, FL.Reikygen.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:153 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Reikygen.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36599,11 +36599,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
       "sourceLine": 154,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:154 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NO, NO2; fluid(s) without a T127C catalog binding: NO.gas.",
+      "target": "migration/reviewed/batch-003-chem-fluids.json",
+      "decision": "T127F-D/migrated-fluid-slice",
+      "evidence": "Fluid-only call at loader_recipes_chem.java:154 reviewed and locked into batch-003 as mixer/nitrogen_dioxide under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest"
+        "ChemFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "008-t127f-chem-fluids-recipes"
     },
@@ -36685,7 +36686,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:159 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H2S, SO2, H2O, S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:159 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H2O, S; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36845,7 +36846,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:174 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Uraninite, HF, H2O, UF4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:174 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Uraninite, H2O, UF4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36861,7 +36862,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:175 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: UF4, F, UF6; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:175 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: UF4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36877,7 +36878,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:176 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, UF6, HF, UF4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:176 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: UF4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36893,7 +36894,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:177 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, U238F6, HF, U238F4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:177 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: U238F4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36909,7 +36910,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:178 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, U235F6, HF, U235F4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:178 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: U235F4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -36923,11 +36924,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
       "sourceLine": 179,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:179 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, UF4, CaF2, U_238.",
+      "target": "migration/reviewed/batch-003-chem-fluids.json",
+      "decision": "T127F-D/migrated-fluid-slice",
+      "evidence": "Fluid-only call at loader_recipes_chem.java:179 reviewed and locked into batch-003 as mixer/uranium_from_uf4 under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest"
+        "ChemFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "008-t127f-chem-fluids-recipes"
     },
@@ -36939,11 +36941,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
       "sourceLine": 180,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:180 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, U238F4, CaF2, U_238.",
+      "target": "migration/reviewed/batch-003-chem-fluids.json",
+      "decision": "T127F-D/migrated-fluid-slice",
+      "evidence": "Fluid-only call at loader_recipes_chem.java:180 reviewed and locked into batch-003 as mixer/uranium_238_from_u238f4 under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest"
+        "ChemFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "008-t127f-chem-fluids-recipes"
     },
@@ -36955,11 +36958,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
       "sourceLine": 181,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:181 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca, U235F4, CaF2, U_235.",
+      "target": "migration/reviewed/batch-003-chem-fluids.json",
+      "decision": "T127F-D/migrated-fluid-slice",
+      "evidence": "Fluid-only call at loader_recipes_chem.java:181 reviewed and locked into batch-003 as mixer/uranium_235_from_u235f4 under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest"
+        "ChemFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "008-t127f-chem-fluids-recipes"
     },
@@ -36971,11 +36975,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
       "sourceLine": 182,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:182 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: UF6, U238F6, U235F6.",
+      "target": "migration/reviewed/batch-003-chem-fluids.json",
+      "decision": "T127F-D/migrated-fluid-slice",
+      "evidence": "Fluid-only call at loader_recipes_chem.java:182 reviewed and locked into batch-003 as centrifuge/uf6_enrichment under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest"
+        "ChemFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "008-t127f-chem-fluids-recipes"
     },
@@ -37005,7 +37010,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:188 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Nb2O5, Al2O3, Nb; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:188 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Nb2O5, Nb; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37021,7 +37026,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/form-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:189 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): gem; material(s) outside the reviewed core set: K2TaF7, Na, Ta, NaF, KF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:189 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): gem; material(s) outside the reviewed core set: K2TaF7, Ta, NaF, KF; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37037,7 +37042,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:190 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, CaCO3, CaCl2, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:190 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, CaCl2, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37053,7 +37058,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:191 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, MgCO3, MgCl2, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:191 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl, MgCl2, Na2CO3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37069,7 +37074,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:192 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Scheelite, HCl, CaCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:192 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Scheelite, CaCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37085,7 +37090,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:193 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Wolframite, HCl, MgCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:193 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Wolframite, MgCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37101,7 +37106,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:194 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ferberite, HCl, FeCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:194 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ferberite, FeCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37117,7 +37122,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:195 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Huebnerite, HCl, MnCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:195 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Huebnerite, MnCl2, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37133,7 +37138,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:196 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Tungstate, HCl, LiCl, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:196 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Tungstate, LiCl, H2WO4; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37149,7 +37154,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:197 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HCl, H2O, FeCl3; vanilla/cross-mod concrete item via ST.make(Blocks/Items) or IL.* with no modern item identity; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:197 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H2O, FeCl3; vanilla/cross-mod concrete item via ST.make(Blocks/Items) or IL.* with no modern item identity; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37165,7 +37170,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:198 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: RedSand, HCl, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:198 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: RedSand, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37181,7 +37186,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:199 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Fe2O3, HCl, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:199 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Fe2O3, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37197,7 +37202,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:200 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.YellowLimonite, HCl, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:200 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.YellowLimonite, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37213,7 +37218,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:201 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.BrownLimonite, HCl, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:201 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.BrownLimonite, H2O, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: H2O.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37229,7 +37234,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:203 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3, HCl, FeO3H3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:203 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3, FeO3H3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37581,7 +37586,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:244 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, C, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:244 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37597,7 +37602,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:245 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, C, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:245 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, C; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37613,7 +37618,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:246 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, C, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:246 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, C, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37629,7 +37634,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:247 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, C, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:247 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, C, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37645,7 +37650,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:248 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, Graphite, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:248 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, Graphite; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37661,7 +37666,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:249 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, Graphite, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:249 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, Graphite; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37677,7 +37682,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:250 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, Graphite, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:250 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, Graphite, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37693,7 +37698,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:251 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, Graphite, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:251 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, Graphite, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37709,7 +37714,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:252 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, CoalCoke, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:252 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37725,7 +37730,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:253 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, CoalCoke, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:253 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37741,7 +37746,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, CoalCoke, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37757,7 +37762,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, CoalCoke, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37773,7 +37778,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:256 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, PetCoke, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:256 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, PetCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37789,7 +37794,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:257 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, PetCoke, Cl, CaCO3, TiCl4, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:257 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiO2, PetCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37805,7 +37810,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:258 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, PetCoke, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:258 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, PetCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37821,7 +37826,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:259 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, PetCoke, Cl, CaCO3, TiCl4, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:259 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, PetCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37837,7 +37842,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:260 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, H2SO4, GreenVitriol, TiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Water.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:260 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: OREMATS.Ilmenite, TiO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37853,7 +37858,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:261 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na, TiCl4, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:261 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Na, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37869,7 +37874,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:262 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: TiCl4, MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:262 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37885,7 +37890,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:263 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Eudialyte, H2SO4, GrayVitriol, O, Zircon, SiO2, Na, Ca; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:263 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Eudialyte, Zircon, SiO2, Na, Ca; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37952,7 +37957,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:271 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Adamantine, O, Ad; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:271 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Adamantine, Ad; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38288,7 +38293,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:300 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaHSO4, H, NaSO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:300 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaHSO4, NaSO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38304,7 +38309,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:301 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KHSO4, H, KSO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:301 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KHSO4, KSO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38320,7 +38325,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:302 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCl2, Cl, Ca; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:302 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCl2, Ca; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38336,7 +38341,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:303 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, Cl; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:303 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38352,7 +38357,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:304 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MnCl2, Cl; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:304 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MnCl2; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38368,7 +38373,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:305 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CaCl2, Cl, Ca; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:305 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ca; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38383,8 +38388,8 @@
       "sourceLine": 306,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:306 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, Cl; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:306 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38399,8 +38404,8 @@
       "sourceLine": 307,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:307 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MnCl2, Cl; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:307 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38416,7 +38421,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:309 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: LiClO3, O, LiClO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:309 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: LiClO4; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38447,8 +38452,8 @@
       "sourceLine": 313,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:313 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, O; ST.tag programmable-circuit item input has no modern item identity yet.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:313 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38463,8 +38468,8 @@
       "sourceLine": 314,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:314 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, O; ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Water_Boiling.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:314 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Water_Boiling.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38479,8 +38484,8 @@
       "sourceLine": 315,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:315 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, O; ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Water_Hot.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:315 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Water_Hot.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38495,8 +38500,8 @@
       "sourceLine": 316,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:316 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, O; ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Hot_Water.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:316 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Hot_Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38511,8 +38516,8 @@
       "sourceLine": 317,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:317 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: H, O; ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Cold_Water.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:317 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet; fluid(s) without a T127C catalog binding: FL.Cold_Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38527,8 +38532,8 @@
       "sourceLine": 318,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:318 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: D2O, D, O; ST.tag programmable-circuit item input has no modern item identity yet.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:318 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38543,8 +38548,8 @@
       "sourceLine": 319,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:319 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: T2O, T, O; ST.tag programmable-circuit item input has no modern item identity yet.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:319 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38560,7 +38565,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:320 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Cl, H, O, NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Tropics_Water.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:320 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Tropics_Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38576,7 +38581,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:321 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Cl, H, O, NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.OceanGrC.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:321 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.OceanGrC.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38592,7 +38597,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:322 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Cl, H, O, NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:322 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38608,7 +38613,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:323 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Cl, H, O, NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Brine.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:323 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches; fluid(s) without a T127C catalog binding: FL.Brine.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38624,7 +38629,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:324 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: SaltWater, Cl, H, O, NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:324 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38640,7 +38645,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:325 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: SaltedWater, Cl, H, O, KOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:325 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KOH; ST.tag programmable-circuit item input has no modern item identity yet; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38863,8 +38868,8 @@
       "sourceLine": 346,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:346 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glycerol; ST.tag programmable-circuit item input has no modern item identity yet.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:346 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38879,8 +38884,8 @@
       "sourceLine": 347,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:347 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glycerol; ST.tag programmable-circuit item input has no modern item identity yet.",
+      "decision": "T127F-D/circuit-selector-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:347 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38895,8 +38900,8 @@
       "sourceLine": 350,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:350 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glycerol; fluid(s) without a T127C catalog binding: FL.Reikanol.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:350 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Reikanol.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -38911,8 +38916,8 @@
       "sourceLine": 351,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:351 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glycerol; fluid(s) without a T127C catalog binding: FL.Reikanol.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:351 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Reikanol.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39072,7 +39077,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:363 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: N, O, CO2, He, Ne, Ar, Ice; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:363 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ice; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39088,7 +39093,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:364 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: N, O, SO2, He, Ne, Ar, Ash; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:364 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ash; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39104,7 +39109,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:365 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: N, O, CO2, Kr, Xe, Rn, Ice; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:365 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Ice; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39250,7 +39255,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:385 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, TiCl4, Plastic; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:385 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, Plastic; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39266,7 +39271,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:386 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, TiCl4, Plastic; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:386 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: MgCl2, Plastic; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39282,7 +39287,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:389 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th, LiCl.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:389 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39314,7 +39319,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:390 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th, LiCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:390 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39330,7 +39335,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:391 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th, LiCl.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:391 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Th; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39346,7 +39351,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/form-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:392 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): dustDiv72; material(s) outside the reviewed core set: Th, LiCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:392 blocked primarily by legacy prefix form(s) outside the core form catalog. Blockers: form(s): dustDiv72; material(s) outside the reviewed core set: Th; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39394,7 +39399,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:399 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Charcoal, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:399 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Charcoal; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39426,7 +39431,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:400 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:400 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39442,7 +39447,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:401 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke, CO2; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:401 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -40337,8 +40342,8 @@
       "sourceLine": 468,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:468 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HDO, D2O, T2O; fluid(s) without a T127C catalog binding: FL.Heavy_Reiker.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:468 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Heavy_Reiker.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -40386,8 +40391,8 @@
       "sourceLine": 472,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:472 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HDO, D2O, T2O; fluid(s) without a T127C catalog binding: FL.Water_Boiling.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:472 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Water_Boiling.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -40402,8 +40407,8 @@
       "sourceLine": 473,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:473 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HDO, D2O, T2O; fluid(s) without a T127C catalog binding: FL.Water_Hot.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:473 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Water_Hot.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -40418,8 +40423,8 @@
       "sourceLine": 474,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:474 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HDO, D2O, T2O; fluid(s) without a T127C catalog binding: FL.Hot_Water.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:474 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Hot_Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -40434,8 +40439,8 @@
       "sourceLine": 475,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:475 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: HDO, D2O, T2O; fluid(s) without a T127C catalog binding: FL.Cold_Water.",
+      "decision": "T127F-D/fluid-not-in-catalog-pending",
+      "evidence": "Concrete static fluid call at loader_recipes_chem.java:475 is otherwise expressible but references fluid(s) absent from the T127C catalog (vanilla water family / cross-mod IC2-RC-GT++ fluids). Blockers: fluid(s) without a T127C catalog binding: FL.Cold_Water.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -41544,7 +41549,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:551 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: SaltWater, NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:551 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: NaCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -41560,7 +41565,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:552 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: SaltedWater, KCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:552 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: KCl; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],

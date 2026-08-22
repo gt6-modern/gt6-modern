@@ -57,30 +57,44 @@ $modern = @{
   'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc'
 }
 
-# T127A material symbol -> modern id (for fluid material binding checks)
-$matSymbolToId = @{}
-foreach ($i in $matcat.identities) { $matSymbolToId[$i.legacySymbol] = ($i.modernId -replace '^gt6modern:','') }
+# T127A material symbol -> modern id (for fluid material binding checks).
+# IMPORTANT: legacy symbols are case-sensitive (MT.NO = nitrogen monoxide,
+# MT.No = nobelium); PowerShell hashtables and -eq are case-INSENSITIVE by
+# default, so this must be an ordinal dictionary and comparisons must use -ceq
+# (task-4 review fix: the case-insensitive lookup misresolved MT.NO.gas to
+# nobelium and produced a phantom "no T127C binding" blocker).
+$matSymbolToId = [System.Collections.Generic.Dictionary[string,string]]::new()
+foreach ($i in $matcat.identities) {
+    $sym = $i.legacySymbol
+    if (-not $matSymbolToId.ContainsKey($sym)) { $matSymbolToId[$sym] = ($i.modernId -replace '^gt6modern:','') }
+}
 
-# T127C fluid catalog lookup sets
-$fluidNames = @{}          # legacy name -> fluid id
-$fluidByMaterial = @{}     # modern material id -> list of fluid ids
+# T127C fluid catalog lookup sets (ordinal case-sensitive dictionaries: legacy
+# fluid names and FL constants are case-sensitive identifiers)
+$fluidNames = [System.Collections.Generic.Dictionary[string,string]]::new()   # legacy name -> fluid id
+$fluidByMaterial = [System.Collections.Generic.Dictionary[string,System.Collections.Generic.List[string]]]::new()  # modern material id -> fluid ids
 foreach ($f in $flucat.fluids) {
-    foreach ($n in $f.legacyNames) { $fluidNames[$n] = "$($f.id)" }
+    foreach ($n in $f.legacyNames) { if (-not $fluidNames.ContainsKey($n)) { $fluidNames[$n] = "$($f.id)" } }
     if ($f.materialId) {
         $mid = $f.materialId -replace '^gt6modern:',''
-        if (-not $fluidByMaterial.ContainsKey($mid)) { $fluidByMaterial[$mid] = @() }
-        $fluidByMaterial[$mid] += "$($f.id)"
+        if (-not $fluidByMaterial.ContainsKey($mid)) {
+            $fluidByMaterial[$mid] = [System.Collections.Generic.List[string]]::new()
+        }
+        $fluidByMaterial[$mid].Add("$($f.id)")
     }
 }
 
-# FL.java constant -> legacy fluid names (parsed from the pinned source)
-$flConstants = @{}
+# FL.java constant -> legacy fluid names (parsed from the pinned source;
+# ordinal case-sensitive dictionary)
+$flConstants = [System.Collections.Generic.Dictionary[string,System.Collections.Generic.List[string]]]::new()
 $flSource = Get-Content "$root\legacy-reference\src\main\java\gregapi\data\FL.java" -Raw
 foreach ($m in [regex]::Matches($flSource, '(?m),\s*([A-Za-z_][A-Za-z0-9_]*)\s*\(((?:"[^"]+"\s*,?\s*)+)')) {
     $const = $m.Groups[1].Value
-    $names = @()
-    foreach ($q in [regex]::Matches($m.Groups[2].Value, '"([^"]+)"')) { $names += $q.Groups[1].Value }
-    if (-not $flConstants.ContainsKey($const)) { $flConstants[$const] = $names }
+    if (-not $flConstants.ContainsKey($const)) {
+        $names = [System.Collections.Generic.List[string]]::new()
+        foreach ($q in [regex]::Matches($m.Groups[2].Value, '"([^"]+)"')) { $names.Add($q.Groups[1].Value) }
+        $flConstants[$const] = $names
+    }
 }
 "FL constants parsed: $($flConstants.Count)"
 
@@ -139,6 +153,10 @@ foreach ($k in $domainKeys) {
 
     $c = $catalog[$catalogKey]
     $text = ($c.args | ForEach-Object { $_.text }) -join ' | '
+    # Whitespace-compacted view for symbol matching: the legacy source separates
+    # material symbol and state suffix with spaces ("MT.NO2   .gas"), which would
+    # otherwise defeat the state-boundary lookahead below.
+    $compact = $text -replace '\s', ''
     if ($c.status -ne 'resolved') {
         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-D/dynamic-handler' `
             "Call site $legacyRef is not statically resolvable (catalog unresolvedReason=$($c.unresolvedReason)); GT6 expands this family at runtime, deferred to the rule-DSL batch (R1)." `
@@ -149,20 +167,15 @@ foreach ($k in $domainKeys) {
     # ---- static resolved row: collect concrete blockers ----
     $blockForms = @()
     foreach ($f in $pendingFormTokens) {
-        if ($text -match "(^|[^A-Za-z0-9_])$f([^A-Za-z0-9_]|$)" -or $text -match "OP\.$f") { $blockForms += $f }
+        if ($compact -match "(^|[^A-Za-z0-9_])$f([^A-Za-z0-9_]|$)" -or $compact -match "OP\.$f") { $blockForms += $f }
     }
-    $mats = @([regex]::Matches($text, 'MT\.([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)') |
-        ForEach-Object { $_.Groups[1].Value } |
-        ForEach-Object { ($_ -split '\.(liquid|gas|fluid|plasma)$')[0] } |
-        Where-Object { $_ -notmatch '\.(liquid|gas|fluid|plasma)$' } | Select-Object -Unique)
-    $blockMats = @($mats | Where-Object { -not $modern.ContainsKey($_) })
-    $blockCircuit = $text -match 'ST\.tag\('
-    $blockItemSymbol = $text -match 'ST\.make\(\s*(Blocks|Items)\.' -or $text -match '(^|[^A-Za-z0-9_.])IL\.'
-    $blockItems = $text -match '(^|[^A-Za-z0-9_.])(OM\.(dust|ingot)|OP\.[a-z][A-Za-z0-9]*\.mat)\s*\('
+    $blockCircuit = $compact -match 'ST\.tag\('
+    $blockItemSymbol = $compact -match 'ST\.make\((Blocks|Items)\.' -or $compact -match '(^|[^A-Za-z0-9_.])IL\.'
+    $blockItems = $compact -match '(^|[^A-Za-z0-9_.])(OM\.(dust|ingot)|OP\.[a-z][A-Za-z0-9]*\.mat)\('
 
     # missing fluids: MT.X.state bindings and FL constants / FL.make literals
     $missingFluids = @()
-    foreach ($m2 in [regex]::Matches($text, 'MT\.([A-Za-z_][A-Za-z0-9_]*)\.(liquid|gas|fluid|plasma)\b')) {
+    foreach ($m2 in [regex]::Matches($compact, 'MT\.([A-Za-z_][A-Za-z0-9_]*)\.(liquid|gas|fluid|plasma)\b')) {
         $sym = $m2.Groups[1].Value; $state = $m2.Groups[2].Value
         $mid = $matSymbolToId["MT.$sym"]
         $has = $false
@@ -176,7 +189,7 @@ foreach ($k in $domainKeys) {
         }
         if (-not $has) { $missingFluids += "$sym.$state" }
     }
-    foreach ($m2 in [regex]::Matches($text, 'FL\.([A-Za-z_][A-Za-z0-9_]*)\s*\.\s*make\b')) {
+    foreach ($m2 in [regex]::Matches($compact, 'FL\.([A-Za-z_][A-Za-z0-9_]*)\.make\b')) {
         $const = $m2.Groups[1].Value
         $has = $false
         if ($flConstants.ContainsKey($const)) {
@@ -184,10 +197,30 @@ foreach ($k in $domainKeys) {
         }
         if (-not $has) { $missingFluids += "FL.$const" }
     }
-    foreach ($m2 in [regex]::Matches($text, 'FL\.make\("([^"]+)"')) {
+    foreach ($m2 in [regex]::Matches($compact, 'FL\.make\("([^"]+)"')) {
         if (-not $fluidNames.ContainsKey($m2.Groups[1].Value)) { $missingFluids += $m2.Groups[1].Value }
     }
     $missingFluids = @($missingFluids | Select-Object -Unique)
+
+    # Material blockers: MT symbols outside the reviewed core set, EXCEPT symbols
+    # that occur only as fluid-state expressions (MT.X.liquid/gas/fluid/plasma)
+    # whose state binding resolves in the T127C catalog — those are consumed as
+    # fluids, not item materials, so they cannot block a fluid-only row (task-4
+    # review Minor-1: L350/L351 listed Glycerol as a material blocker although
+    # gt6modern:glycerol is a bound catalog fluid).
+    $mats = @([regex]::Matches($compact, 'MT\.([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)') |
+        ForEach-Object { $_.Groups[1].Value } |
+        ForEach-Object { ($_ -split '\.(liquid|gas|fluid|plasma)$')[0] } |
+        Where-Object { $_ -notmatch '\.(liquid|gas|fluid|plasma)$' } | Select-Object -Unique)
+    $blockMats = @($mats | Where-Object { -not $modern.ContainsKey($_) } | Where-Object {
+        $mat = $_
+        $itemUsePattern = 'MT\.' + [regex]::Escape($mat) + '\b(?!\.(?:liquid|gas|fluid|plasma))'
+        if ($compact -match $itemUsePattern) { return $true }
+        foreach ($state in @('liquid','gas','fluid','plasma')) {
+            if ($missingFluids -contains "$mat.$state") { return $true }
+        }
+        return $false
+    })
 
     $blockerParts = @()
     if ($blockForms.Count)   { $blockerParts += "form(s): $($blockForms -join ', ')" }

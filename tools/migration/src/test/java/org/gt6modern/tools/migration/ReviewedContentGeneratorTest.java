@@ -56,7 +56,7 @@ class ReviewedContentGeneratorTest {
         );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(18, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(23, manifest.get("fluidRecipeCount").getAsInt());
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
             first.files().get("migration/generated/bulk-translation-diff.json")

@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 120,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 512,
+  "fluid_inputs": [
+    {
+      "amount_mb": 7000,
+      "fluid": "gt6modern:uranium_hexafluoride"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 5000,
+      "fluid": "gt6modern:uranium_238_hexafluoride"
+    },
+    {
+      "amount_mb": 2000,
+      "fluid": "gt6modern:uranium_235_hexafluoride"
+    }
+  ],
+  "recipe_map": "gt6modern:centrifuge",
+  "selector": 0
+}

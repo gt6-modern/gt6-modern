@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 48,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 2000,
+      "fluid": "gt6modern:nitrogen_monoxide"
+    },
+    {
+      "amount_mb": 1000,
+      "fluid": "gt6modern:oxygen"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 3000,
+      "fluid": "gt6modern:nitrogen_dioxide"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer",
+  "selector": 0
+}

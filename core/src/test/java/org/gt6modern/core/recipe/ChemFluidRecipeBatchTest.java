@@ -32,8 +32,8 @@ class ChemFluidRecipeBatchTest {
 
     @Test
     void batchContainsExactlyTheReviewedChemFluidSlice() {
-        assertEquals(18, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(19, StarterFluidProcessingRecipes.all().size());
+        assertEquals(23, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(24, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -55,7 +55,8 @@ class ChemFluidRecipeBatchTest {
         for (FluidProcessingRecipe recipe : GeneratedReviewedFluidProcessingRecipes.all()) {
             assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
             assertTrue(recipe.requiredEnergy().unitsPerTick() == 16
-                || recipe.requiredEnergy().unitsPerTick() == 64, recipe.id().toString());
+                || recipe.requiredEnergy().unitsPerTick() == 64
+                || recipe.requiredEnergy().unitsPerTick() == 512, recipe.id().toString());
             assertTrue(recipe.durationTicks() > 0);
             assertEquals(0, recipe.selector(), recipe.id().toString());
         }
@@ -166,6 +167,50 @@ class ChemFluidRecipeBatchTest {
             new FluidVolume(id("neon"), 5)
         ), heNe.fluidInputs());
         assertEquals(List.of(new FluidVolume(id("helium_neon"), 10)), heNe.fluidOutputs());
+
+        // Review-fix recipes (task-4 review): NO oxidation (L154) previously
+        // misclassified material-pending by a case-insensitive MT.NO/MT.No lookup.
+        FluidProcessingRecipe no2 = recipe("mixer/nitrogen_dioxide");
+        assertEquals(List.of(
+            new FluidVolume(id("nitrogen_monoxide"), 2_000),
+            new FluidVolume(id("oxygen"), 1_000)
+        ), no2.fluidInputs());
+        assertEquals(
+            List.of(new FluidVolume(id("nitrogen_dioxide"), 3_000)),
+            no2.fluidOutputs()
+        );
+        assertEquals(48, no2.durationTicks());
+        assertEquals(16, no2.requiredEnergy().unitsPerTick());
+
+        // L179-L181: calciothermic uranium tetrafluoride reduction family.
+        FluidProcessingRecipe uf4 = recipe("mixer/uranium_from_uf4");
+        assertEquals(List.of(
+            new FluidVolume(id("molten_calcium"), 2_000),
+            new FluidVolume(id("molten_uranium_tetrafluoride"), 5_000)
+        ), uf4.fluidInputs());
+        assertEquals(List.of(
+            new FluidVolume(id("molten_fluorite"), 6_000),
+            new FluidVolume(id("molten_uranium"), 1_000)
+        ), uf4.fluidOutputs());
+        assertEquals(112, uf4.durationTicks());
+        FluidProcessingRecipe u238 = recipe("mixer/uranium_238_from_u238f4");
+        assertEquals(List.of(
+            new FluidVolume(id("molten_calcium"), 2_000),
+            new FluidVolume(id("molten_uranium_238_tetrafluoride"), 5_000)
+        ), u238.fluidInputs());
+        assertEquals(List.of(
+            new FluidVolume(id("molten_fluorite"), 6_000),
+            new FluidVolume(id("molten_uranium"), 1_000)
+        ), u238.fluidOutputs());
+        FluidProcessingRecipe u235 = recipe("mixer/uranium_235_from_u235f4");
+        assertEquals(List.of(
+            new FluidVolume(id("molten_calcium"), 2_000),
+            new FluidVolume(id("molten_uranium_235_tetrafluoride"), 5_000)
+        ), u235.fluidInputs());
+        assertEquals(List.of(
+            new FluidVolume(id("molten_fluorite"), 6_000),
+            new FluidVolume(id("molten_uranium_235"), 1_000)
+        ), u235.fluidOutputs());
     }
 
     @Test
@@ -224,6 +269,19 @@ class ChemFluidRecipeBatchTest {
             heavy.fluidOutputs()
         );
 
+        // Review fix (L182): UF6 isotope separation at the legacy 5:2 split, 512 EUt.
+        FluidProcessingRecipe enrichment = recipe("centrifuge/uf6_enrichment");
+        assertEquals(120, enrichment.durationTicks());
+        assertEquals(512, enrichment.requiredEnergy().unitsPerTick());
+        assertEquals(
+            List.of(new FluidVolume(id("uranium_hexafluoride"), 7_000)),
+            enrichment.fluidInputs()
+        );
+        assertEquals(List.of(
+            new FluidVolume(id("uranium_238_hexafluoride"), 5_000),
+            new FluidVolume(id("uranium_235_hexafluoride"), 2_000)
+        ), enrichment.fluidOutputs());
+
         // L526-528: drying slice, verbatim FL.make mB amounts.
         FluidProcessingRecipe dew = recipe("drying/spectral_dew");
         assertEquals(StarterRecipeMaps.DRYING, dew.recipeMapId());
@@ -252,9 +310,10 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(19, index.size());
+        assertEquals(24, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
+        assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
     }
 
     private static FluidProcessingRecipe recipe(String id) {

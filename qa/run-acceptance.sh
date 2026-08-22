@@ -268,9 +268,9 @@ current_step='prepare_dedicated_server'
 server_world_status='running'
 write_server_configuration
 start_acceptance_server "$report_directory/server-first.log"
-grep -Fq 'Loaded 19 GT6 Modern fluid processing recipes' \
+grep -Fq 'Loaded 24 GT6 Modern fluid processing recipes' \
     "$report_directory/server-first.log" \
-    || fail 'Dedicated server did not load exactly 19 fluid processing recipes'
+    || fail 'Dedicated server did not load exactly 24 fluid processing recipes'
 source "$script_directory/scenarios/phase6_fluids.sh"
 source "$script_directory/scenarios/phase8_transport.sh"
 source "$script_directory/scenarios/phase9_redstone_cover.sh"
