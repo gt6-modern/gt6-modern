@@ -57,14 +57,14 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Ir", 77, 115),
                 new ThermalProperties(2719, 4701),
                 new RgbaColor(240, 240, 245, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("lead"),
                 new ElementStats("Pb", 82, 125),
                 new ThermalProperties(600, 2022),
                 new RgbaColor(60, 40, 110, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("lithium"),
@@ -92,21 +92,21 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Mo", 42, 53),
                 new ThermalProperties(2896, 4912),
                 new RgbaColor(180, 180, 220, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("neodymium"),
                 new ElementStats("Nd", 60, 84),
                 new ThermalProperties(1297, 3347),
                 new RgbaColor(100, 100, 100, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("nickel"),
                 new ElementStats("Ni", 28, 30),
                 new ThermalProperties(1728, 3186),
                 new RgbaColor(250, 250, 200, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("osmium"),
@@ -120,7 +120,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Pd", 46, 60),
                 new ThermalProperties(1828, 3236),
                 new RgbaColor(128, 128, 128, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("platinum"),
@@ -134,7 +134,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Ag", 47, 60),
                 new ThermalProperties(1234, 2435),
                 new RgbaColor(220, 220, 255, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("titanium"),

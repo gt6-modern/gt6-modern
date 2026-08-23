@@ -25,6 +25,19 @@ public final class WorldgenAuditPolicy {
         "minecraft:coal_ore",
         "minecraft:deepslate_coal_ore"
     );
+    /**
+     * T127G task 4 (D089): the vanilla Overworld diamond, lapis and redstone
+     * placed features are removed together with enabling the legacy
+     * ore.large.diamond / lapis / redstone veins, so their blocks must be absent.
+     */
+    public static final Set<NamespacedId> VANILLA_OVERWORLD_GEM_ORES = ids(
+        "minecraft:diamond_ore",
+        "minecraft:deepslate_diamond_ore",
+        "minecraft:lapis_ore",
+        "minecraft:deepslate_lapis_ore",
+        "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore"
+    );
     public static final NamespacedId NETHER_GOLD_ORE = NamespacedId.parse(
         "minecraft:nether_gold_ore"
     );
@@ -32,30 +45,19 @@ public final class WorldgenAuditPolicy {
         "minecraft:raw_copper_block",
         "minecraft:raw_iron_block"
     );
-    public static final Set<NamespacedId> GT6_REPLACEMENT_ORES = ids(
-        "gt6modern:copper_ore",
-        "gt6modern:deepslate_copper_ore",
-        "gt6modern:iron_ore",
-        "gt6modern:deepslate_iron_ore",
-        "gt6modern:gold_ore",
-        "gt6modern:deepslate_gold_ore",
-        "gt6modern:tin_ore",
-        "gt6modern:deepslate_tin_ore",
-        // T127G W-A1 (D088): ore.large.lignite/coal/bauxite placement materials.
-        "gt6modern:lignite_ore",
-        "gt6modern:deepslate_lignite_ore",
-        "gt6modern:coal_ore",
-        "gt6modern:deepslate_coal_ore",
-        "gt6modern:bauxite_ore",
-        "gt6modern:deepslate_bauxite_ore",
-        "gt6modern:ilmenite_ore",
-        "gt6modern:deepslate_ilmenite_ore"
-    );
+    /**
+     * Every host-aware ore block derived from the core material registry
+     * (all ORE_FORMS materials, stone + deepslate host variants). Derived
+     * instead of hand-listed since T127G task 4 (D089): the vein batches now
+     * derive 87 families and a static list would silently drift.
+     */
+    public static final Set<NamespacedId> GT6_REPLACEMENT_ORES = gt6OreBlocks();
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
 
     static {
         TreeSet<NamespacedId> all = new TreeSet<>(VANILLA_OVERWORLD_METAL_ORES);
         all.addAll(VANILLA_OVERWORLD_COAL_ORES);
+        all.addAll(VANILLA_OVERWORLD_GEM_ORES);
         all.add(NETHER_GOLD_ORE);
         all.addAll(VANILLA_NOISE_VEIN_RAW_BLOCKS);
         all.addAll(GT6_REPLACEMENT_ORES);
@@ -97,6 +99,9 @@ public final class WorldgenAuditPolicy {
                 if (snapshot.blockTotal(VANILLA_OVERWORLD_COAL_ORES) != 0) {
                     violations.add("replacement_contains_vanilla_overworld_coal_ore");
                 }
+                if (snapshot.blockTotal(VANILLA_OVERWORLD_GEM_ORES) != 0) {
+                    violations.add("replacement_contains_vanilla_overworld_gem_ore");
+                }
                 if (vanillaNoiseVeinRawTotal != 0) {
                     violations.add("replacement_contains_vanilla_noise_vein_raw_block");
                 }
@@ -124,6 +129,20 @@ public final class WorldgenAuditPolicy {
         TreeSet<NamespacedId> ids = new TreeSet<>();
         for (String value : values) {
             ids.add(NamespacedId.parse(value));
+        }
+        return Set.copyOf(ids);
+    }
+
+    private static Set<NamespacedId> gt6OreBlocks() {
+        TreeSet<NamespacedId> ids = new TreeSet<>();
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.StarterMaterials.createRegistry().values()) {
+            if (!material.hasTag(org.gt6modern.core.material.MaterialTags.ORE_FORMS)) {
+                continue;
+            }
+            String path = material.id().value().path();
+            ids.add(NamespacedId.parse("gt6modern:" + path + "_ore"));
+            ids.add(NamespacedId.parse("gt6modern:deepslate_" + path + "_ore"));
         }
         return Set.copyOf(ids);
     }

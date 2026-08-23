@@ -126,6 +126,10 @@ public final class StarterMaterials {
         for (Material material : CoalFamilyMaterials.values()) {
             registry.register(material);
         }
+        // T127G task 4 vein-role extension (D089): W-A2/W-A3 large-vein materials.
+        for (Material material : LargeVeinMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

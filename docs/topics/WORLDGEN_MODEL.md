@@ -196,3 +196,41 @@ vanilla Overworld coal placed features are removed atomically with activation
 gate on vanilla coal blocks plus tracking of the new GT6 ore blocks. The
 remaining 24 material-missing Overworld large veins stay arbitrated to the
 W-A2/W-A3 material batches.
+
+## T127G task 4 W-A2/W-A3 balance
+
+D089 migrates the remaining 24 Overworld-class registrations
+(`Loader_Worldgen.java` L888–L916), completing the Overworld large-vein set at
+31 definitions. Weight/density/size are verbatim; the four roles are the real
+legacy materials backed by the new core `LargeVeinMaterials` catalog (71 T120
+identities incl. MT.Th), seven ORE_FORMS-granted bulk metals and Rutile — 88
+ORE_FORMS families place 176 host-aware ore blocks.
+
+Heights follow one rule anchored on the seven T103/W-A1 precedents: base
+g(minY) with g(5)=−60, g(10)=−48, g(20)=−40, g(30)=−24, g(40)=−8, g(50)=0,
+g(70)=24; width ceil(1.6·(maxY−minY)); top capped at 96:
+
+| Vein (legacy band) | Modern range | Vein (legacy band) | Modern range |
+|---|---|---|---|
+| apatite [40,60] | `[-8, 24)` | diamond [5,20] | `[-60, -36)` |
+| lapis [20,50] | `[-40, 8)` | beryllium [5,30] | `[-60, -20)` |
+| iodinesalt [50,60] | `[0, 16)` | beryllium2 [5,30] | `[-60, -20)` |
+| rocksalt [50,60] | `[0, 16)` | galena [30,60] | `[-24, 24)` |
+| asbestos [10,40] | `[-48, 0)` | quartz [40,80] | `[-8, 56)` |
+| sapphire [10,40] | `[-48, 0)` | peridot [10,40] | `[-48, 0)` |
+| sapphire2 [10,40] | `[-48, 0)` | platinum [40,50] | `[-8, 8)` |
+| garnet [10,40] | `[-48, 0)` | molybdenum [20,50] | `[-40, 8)` |
+| pitchblende [10,40] | `[-48, 0)` | tungstate [20,50] | `[-40, 8)` |
+| monazite [20,40] | `[-40, -8)` | manganese [20,30] | `[-40, -24)` |
+| titanium [10,40] | `[-48, 0)` | nickel [10,40] | `[-48, 0)` |
+| redstone [10,40] | `[-48, 0)` | tetrahedrite [70,120] | `[24, 96)` |
+
+The nine legacy `[10,40]` veins share one band exactly as legacy co-located
+them (iron keeps its T103 `[-32,16)` outlier — overlapping bands are the
+authentic legacy semantics under weight competition). The vanilla Overworld
+diamond (4 features), lapis (2) and redstone (2) placed features are removed
+atomically with activation; vanilla emerald stays because the legacy beryllium
+vein is not the emerald ore species. `WorldgenAuditPolicy.GT6_REPLACEMENT_ORES`
+is now derived from the core material registry, and every registered ore family
+has stone and deepslate block names in both generated locales (the Task 3
+Minor-3 gap).

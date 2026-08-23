@@ -90,6 +90,15 @@ class ReviewedContentGeneratorTest {
         assertTrue(first.files().get(
             "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"tungsten\")"));
+        // T127G task 4 (D089): reviewed extraTags grant ORE_FORMS to the seven
+        // vein-role bulk metals (silver/lead/neodymium/palladium/iridium/
+        // molybdenum/nickel) without widening the required metal triple.
+        String bulkJava = first.files().get(
+            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+        );
+        assertTrue(bulkJava.contains("MaterialTags.ORE_FORMS"));
+        assertTrue(bulkJava.contains("MaterialId.gt6Modern(\"silver\"),"));
+        assertEquals(7, bulkJava.split("MaterialTags.ORE_FORMS", -1).length - 1);
         // T127G (D087) batch-005 CokeOven lock: the map whitelist admits coke_oven, the
         // empty fluid-input side serializes as List.of(), and Oil resolves by legacy name.
         String generalizedJava = first.files().get(
@@ -430,6 +439,49 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(root, reviewed)
         );
         assertTrue(provenanceException.getMessage().contains("legacy provenance"));
+
+        // Extra tags outside the reviewed capability whitelist are rejected (D089);
+        // MOLTEN is a legal core tag but not a legal extraTag.
+        Files.delete(reviewed.resolve("batch-006-broken-provenance.json"));
+        Path extraTagsRoot = temporaryDirectory.resolve("extra-tags-repository");
+        copyRequiredInput(
+            sourceRoot, extraTagsRoot, "migration/generated/legacy-inventory.json"
+        );
+        copyRequiredInput(
+            sourceRoot, extraTagsRoot,
+            "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json"
+        );
+        copyRequiredInput(
+            sourceRoot, extraTagsRoot,
+            "neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json"
+        );
+        copyRequiredInput(
+            sourceRoot, extraTagsRoot,
+            "neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json"
+        );
+        copyRequiredInput(
+            sourceRoot, extraTagsRoot, "localization/mappings/legacy_gt6_keys.json"
+        );
+        Path extraTagsReviewed = extraTagsRoot.resolve("migration/reviewed");
+        Files.createDirectories(extraTagsReviewed);
+        JsonObject batch3 = JsonParser.parseString(Files.readString(
+            sourceRoot.resolve("migration/reviewed/batch-001-metals.json"),
+            StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        JsonArray moltenExtra = new JsonArray();
+        moltenExtra.add("MOLTEN");
+        batch3.getAsJsonArray("materials").get(0).getAsJsonObject()
+            .add("extraTags", moltenExtra);
+        Files.writeString(
+            extraTagsReviewed.resolve("batch-001-metals.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch3) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException extraTagsException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(extraTagsRoot, extraTagsReviewed)
+        );
+        assertTrue(extraTagsException.getMessage().contains("Invalid extra tags"));
     }
 
     private static void copyRequiredInput(Path sourceRoot, Path targetRoot, String relative)

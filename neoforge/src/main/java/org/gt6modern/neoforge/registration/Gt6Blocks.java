@@ -288,11 +288,13 @@ public final class Gt6Blocks {
             }
         });
         // 4 starter ores + 3 T127G coal-family ores (coal/lignite/oil_shale)
-        // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088), each with a stone
-        // and a deepslate host variant.
-        if (ORE_BLOCKS.size() != 18) {
+        // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088)
+        // + 79 T127G task 4 vein ores (D089: 71 LargeVeinMaterials incl.
+        // thorium, 7 bulk vein-role metals, rutile), each with a stone and a
+        // deepslate host variant: 88 families x 2.
+        if (ORE_BLOCKS.size() != 176) {
             throw new IllegalStateException(
-                "Expected eighteen host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 176 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {

@@ -401,6 +401,20 @@ keys. Stable transport, attachment, material and legacy numeric identities
 remain language-neutral. Final terminology and non-placeholder visual naming
 review remains T127H.
 
+## T127G task 4 vein-family catalog and deepslate completion
+
+The 24-entry W-A2/W-A3 vein batch (D089) makes every registered host-aware ore
+family visible by name in both base locales: `en_us` and `zh_cn` each contain
+5,739 keys (was 5,203). Two structural changes land together: (1) the deepslate
+ore block gap (Task 1 onward, Task 3 Minor-3) is closed by deriving a
+`deepslate <material> ore` block name for every ore family from the same
+reviewed terminology instead of hand-written bootstrap entries, and (2) English
+material names now resolve through the T120 catalog `oreDictionaryName` rather
+than per-family switches. The 78 newly visible materials carry curated
+standard Chinese mineral/metal terminology; final terminology polish stays
+with the T127H review (T127B uncommon-name policy). `validateLocales` and the
+generated zh_cn coverage report stay green with zero missing/extra keys.
+
 ## Release policy
 
 ### Alpha

@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "0": {
+        "color": "FF78B4FA"
+      }
+    }
+  },
+  "textures": {
+    "layer0": "gt6modern:item/material/metallic/small_dust",
+    "layer1": "gt6modern:item/material/metallic/small_dust_overlay"
+  }
+}

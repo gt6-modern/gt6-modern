@@ -43,6 +43,15 @@ public final class ReviewedContentGenerator {
         "FURNACE_SMELTABLE", "NEVER_FURNACE", "SOFT", "MAGNETIC_PASSIVE",
         "SOLDERING_MATERIAL"
     );
+    /**
+     * T127G task 4 (D089): optional per-material capability tags beyond the
+     * required metal triple, granted by reviewed batches when a later batch
+     * (here: worldgen veins placing Ag/Pb/Nd/Th/Pd/Ir/Mo/Ni as ore blocks)
+     * requires the host ore-block pipeline for an already-generated element.
+     */
+    private static final Set<String> ALLOWED_EXTRA_TAGS = Set.of(
+        "ORE_FORMS", "ORE_PROCESSING"
+    );
     private static final Set<String> ALLOWED_TEXTURE_SETS = Set.of(
         "METALLIC", "COPPER", "SHINY"
     );
@@ -338,6 +347,12 @@ public final class ReviewedContentGenerator {
                     || !material.tags().containsAll(Set.of("METAL", "DUST_FORMS", "INGOT_FORMS"))) {
                 throw new IllegalArgumentException("Invalid/incomplete material tags: " + material.modernId());
             }
+            if (!ALLOWED_EXTRA_TAGS.containsAll(material.extraTags())
+                    || !java.util.Collections.disjoint(material.tags(), material.extraTags())) {
+                throw new IllegalArgumentException(
+                    "Invalid extra tags: " + material.modernId() + " " + material.extraTags()
+                );
+            }
             if (!ALLOWED_TEXTURE_SETS.contains(material.textureSet())) {
                 throw new IllegalArgumentException("Invalid texture set: " + material.textureSet());
             }
@@ -582,7 +597,9 @@ public final class ReviewedContentGenerator {
                 .append(", ").append(material.boilingPointKelvin()).append("),\n")
                 .append("                new RgbaColor(").append(joinIntegers(material.rgba())).append("),\n")
                 .append("                Set.of(")
-                .append(material.tags().stream().map(tag -> "MaterialTags." + tag)
+                .append(java.util.stream.Stream.concat(
+                        material.tags().stream(), material.extraTags().stream())
+                    .map(tag -> "MaterialTags." + tag)
                     .sorted().reduce((left, right) -> left + ", " + right).orElseThrow())
                 .append(")\n            )")
                 .append(index + 1 == batch.materials().size() ? "\n" : ",\n");
@@ -1230,6 +1247,7 @@ public final class ReviewedContentGenerator {
         long boilingPointKelvin,
         List<Integer> rgba,
         Set<String> tags,
+        Set<String> extraTags,
         String textureSet
     ) {
     }
@@ -1400,6 +1418,9 @@ public final class ReviewedContentGenerator {
                     number(material, "boilingPointKelvin"),
                     integers(material.getAsJsonArray("rgba")),
                     Set.copyOf(strings(material.getAsJsonArray("tags"))),
+                    material.has("extraTags")
+                        ? Set.copyOf(strings(material.getAsJsonArray("extraTags")))
+                        : Set.of(),
                     string(material, "textureSet")
                 ));
             }

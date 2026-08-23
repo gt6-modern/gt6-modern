@@ -24,8 +24,9 @@ class ChemistryMaterialsTest {
         for (Material material : ChemistryMaterials.values()) {
             assertEquals(material, registry.get(material.id()).orElseThrow());
         }
-        // 5 starters + 20 bulk + 7 chemistry + 6 T127G coal-family materials.
-        assertEquals(38, registry.size());
+        // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 T127G task 4
+        // vein-role materials (D089).
+        assertEquals(109, registry.size());
     }
 
     @Test
@@ -88,13 +89,14 @@ class ChemistryMaterialsTest {
         new MaterialFormVariant(ChemistryMaterials.SODIUM_HYDROXIDE, StarterMaterialForms.TINY_DUST);
         assertThrows(IllegalArgumentException.class, () -> new MaterialFormVariant(
             ChemistryMaterials.POTASSIUM_HYDROXIDE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY));
-        // T127G W-A1 (D088): Bauxite and Ilmenite now carry ORE_FORMS because the legacy
-        // ore.large.bauxite vein places them as real blocks; the pure chemicals and Rutile
-        // stay processed-ore-only without world ore blocks.
+        // T127G W-A1 (D088): Bauxite and Ilmenite carry ORE_FORMS because the legacy
+        // ore.large.bauxite vein places them as real blocks. T127G task 4 (D089)
+        // extends the same to Rutile (ore.large.titanium top/bottom roles); the pure
+        // chemicals stay processed-ore-only without world ore blocks.
         assertTrue(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_PROCESSING));
         assertTrue(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_FORMS));
         assertTrue(ChemistryMaterials.ILMENITE.hasTag(MaterialTags.ORE_FORMS));
-        assertFalse(ChemistryMaterials.RUTILE.hasTag(MaterialTags.ORE_FORMS));
+        assertTrue(ChemistryMaterials.RUTILE.hasTag(MaterialTags.ORE_FORMS));
         assertFalse(ChemistryMaterials.POTASSIUM_ALUMINATE.hasTag(MaterialTags.ORE_FORMS));
         assertTrue(ChemistryMaterials.POTASSIUM_ALUMINATE.hasTag(MaterialTags.DUST_FORMS));
     }

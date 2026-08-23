@@ -11,28 +11,15 @@ import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class Gt6BlocksTest {
-    private static final Set<String> ORE_PATHS = Set.of(
-        "iron_ore",
-        "deepslate_iron_ore",
-        "copper_ore",
-        "deepslate_copper_ore",
-        "gold_ore",
-        "deepslate_gold_ore",
-        "tin_ore",
-        "deepslate_tin_ore",
-        // T127G coal-family ores (D087).
-        "coal_ore",
-        "deepslate_coal_ore",
-        "lignite_ore",
-        "deepslate_lignite_ore",
-        "oil_shale_ore",
-        "deepslate_oil_shale_ore",
-        // T127G W-A1 vein ores (D088).
-        "bauxite_ore",
-        "deepslate_bauxite_ore",
-        "ilmenite_ore",
-        "deepslate_ilmenite_ore"
-    );
+    // Derived from the ORE_FORMS material families since T127G task 4 (D089):
+    // 88 families x (stone + deepslate) host variants, no hand-maintained list.
+    private static final Set<String> ORE_PATHS =
+        StarterOreBlockFamilies.entries().stream()
+            .flatMap(family -> java.util.stream.Stream.of(
+                family.stoneId().getPath(),
+                family.deepslateId().getPath()
+            ))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     @Test
     void onlyStarterElementOreVariantsBecomeBlocks() {
@@ -42,7 +29,21 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(18, Gt6Blocks.oreBlocks().size());
+        assertEquals(176, Gt6Blocks.oreBlocks().size());
+        // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
+        // D089 task 4 gems/minerals/bulk vein-role metals.
+        for (String anchor : new String[] {
+            "copper_ore", "deepslate_tin_ore",
+            "coal_ore", "deepslate_oil_shale_ore",
+            "bauxite_ore", "deepslate_ilmenite_ore",
+            "diamond_ore", "deepslate_thorium_ore", "ruby_ore",
+            "deepslate_garnierite_ore", "silver_ore", "deepslate_rutile_ore"
+        }) {
+            org.junit.jupiter.api.Assertions.assertTrue(
+                ORE_PATHS.contains(anchor),
+                "Missing expected ore block: " + anchor
+            );
+        }
         assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
     }
 
@@ -91,7 +92,7 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(2_573, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores
+        assertEquals(2_731, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089)
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());

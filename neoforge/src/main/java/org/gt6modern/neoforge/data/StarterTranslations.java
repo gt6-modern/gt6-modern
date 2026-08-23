@@ -11,6 +11,7 @@ import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.content.FormCatalogEntry;
 import org.gt6modern.core.material.MaterialCatalog;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.item.MaterialFormItem;
@@ -32,8 +33,28 @@ public final class StarterTranslations {
                 displayName(registration, locale)
             );
         }
+        addDeepslateOreTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    /**
+     * T127G task 4 deepslate lang-key completion: every registered host-aware ore
+     * block family gets a deepslate block name derived from the same reviewed
+     * material/form terminology as the stone variant (previously only the four
+     * T103 metals had hand-written bootstrap entries).
+     */
+    private static void addDeepslateOreTranslations(Map<String, String> translations, String locale) {
+        for (org.gt6modern.neoforge.registration.StarterOreBlockFamilies.Family family
+                : org.gt6modern.neoforge.registration.StarterOreBlockFamilies.entries()) {
+            String path = family.material().id().value().path();
+            translations.put(
+                "block.gt6modern." + family.deepslateId().getPath(),
+                locale.equals(ZH_CN)
+                    ? "深层" + simplifiedChineseMaterialName(path) + "矿石"
+                    : "Deepslate " + englishMaterialName(path) + " Ore"
+            );
+        }
     }
 
     private static void addCompleteCatalogTranslations(
@@ -249,10 +270,7 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "Brass Item Pipe");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
-                translations.put("block.gt6modern.deepslate_copper_ore", "Deepslate Copper Ore");
-                translations.put("block.gt6modern.deepslate_gold_ore", "Deepslate Gold Ore");
-                translations.put("block.gt6modern.deepslate_iron_ore", "Deepslate Iron Ore");
-                translations.put("block.gt6modern.deepslate_tin_ore", "Deepslate Tin Ore");
+                // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
                     "Redstone Emitter Cover"
@@ -440,10 +458,7 @@ public final class StarterTranslations {
                 translations.put("fluid_type.gt6modern.molten_bronze", "熔融青铜");
                 translations.put("item.gt6modern.molten_bronze_bucket", "熔融青铜桶");
                 translations.put("block.gt6modern.bronze_steam_engine", "青铜蒸汽机");
-                translations.put("block.gt6modern.deepslate_copper_ore", "深层铜矿石");
-                translations.put("block.gt6modern.deepslate_gold_ore", "深层金矿石");
-                translations.put("block.gt6modern.deepslate_iron_ore", "深层铁矿石");
-                translations.put("block.gt6modern.deepslate_tin_ore", "深层锡矿石");
+                // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
                     "红石信号发射器覆板"
@@ -622,30 +637,18 @@ public final class StarterTranslations {
         };
     }
 
+    /**
+     * Canonical English material names come from the T120 material catalog
+     * ({@code migration/generated/material-catalog.json} oreDictionaryName);
+     * since T127G task 4 the family switches are no longer hand-maintained.
+     */
+    private static final MaterialCatalog T120_CATALOG = MaterialCatalog.loadDefault();
+
     private static String englishMaterialName(String material) {
-        return switch (material) {
-            case "bronze" -> "Bronze";
-            case "copper" -> "Copper";
-            case "gold" -> "Gold";
-            case "iron" -> "Iron";
-            case "tin" -> "Tin";
-            // T127F batch D2 chemistry/ore extension (T120 oreDictionaryName).
-            case "bauxite" -> "Bauxite";
-            case "ilmenite" -> "Ilmenite";
-            case "rutile" -> "Rutile";
-            case "potassium_hydroxide" -> "Potassium Hydroxide";
-            case "sodium_hydroxide" -> "Sodium Hydroxide";
-            case "potassium_aluminate" -> "Potassium Aluminate";
-            case "sodium_aluminate" -> "Sodium Aluminate";
-            // T127G coal-system extension (T120 oreDictionaryName).
-            case "coal" -> "Coal";
-            case "coal_coke" -> "Coal Coke";
-            case "lignite" -> "Lignite";
-            case "lignite_coke" -> "Lignite Coke";
-            case "oil_shale" -> "Oil Shale";
-            case "asphalt" -> "Asphalt";
-            default -> throw new IllegalArgumentException("Missing English material name: " + material);
-        };
+        return T120_CATALOG
+            .get(MaterialId.gt6Modern(material))
+            .orElseThrow(() -> new IllegalArgumentException("Missing T120 material identity: " + material))
+            .oreDictionaryName();
     }
 
     private static String englishFormName(String material, String form) {
@@ -667,6 +670,11 @@ public final class StarterTranslations {
         };
     }
 
+    /**
+     * Reviewed Simplified Chinese material terminology. Standard mineralogical
+     * names for the T127G task 4 vein families; final terminology polish stays
+     * with the T127H review (same policy as T127B uncommon-name retention).
+     */
     private static String simplifiedChineseMaterialName(String material) {
         return switch (material) {
             case "bronze" -> "青铜";
@@ -689,6 +697,87 @@ public final class StarterTranslations {
             case "lignite_coke" -> "褐煤焦";
             case "oil_shale" -> "油页岩";
             case "asphalt" -> "沥青";
+            // T127G task 4 bulk vein-role metals (D089; ore/crushed items).
+            case "silver" -> "银";
+            case "lead" -> "铅";
+            case "neodymium" -> "钕";
+            case "palladium" -> "钯";
+            case "iridium" -> "铱";
+            case "molybdenum" -> "钼";
+            case "nickel" -> "镍";
+            case "thorium" -> "钍";
+            // T127G task 4 W-A2 gem/mineral families.
+            case "apatite" -> "磷灰石";
+            case "blue_phosphorus" -> "蓝磷";
+            case "phosphate" -> "磷酸盐";
+            case "lazurite" -> "青金石";
+            case "sodalite" -> "方钠石";
+            case "lapis" -> "青金岩";
+            case "azurite" -> "蓝铜矿";
+            case "blue_sapphire" -> "蓝宝石";
+            case "orange_sapphire" -> "橙色蓝宝石";
+            case "yellow_sapphire" -> "黄色蓝宝石";
+            case "green_sapphire" -> "绿色蓝宝石";
+            case "purple_sapphire" -> "紫色蓝宝石";
+            case "ruby" -> "红宝石";
+            case "almandine" -> "铁铝榴石";
+            case "pyrope" -> "镁铝榴石";
+            case "andradite" -> "钙铁榴石";
+            case "uvarovite" -> "钙铬榴石";
+            case "grossular" -> "钙铝榴石";
+            case "spessartine" -> "锰铝榴石";
+            case "graphite" -> "石墨";
+            case "diamond" -> "钻石";
+            case "aquamarine" -> "海蓝宝石";
+            case "maxixe" -> "马克西绿柱石";
+            case "emerald" -> "绿宝石";
+            case "bixbite" -> "红绿柱石";
+            case "goshenite" -> "透绿柱石";
+            case "heliodor" -> "金绿柱石";
+            case "morganite" -> "摩根石";
+            // T127G task 4 W-A3 simple/OREMATS families.
+            case "iodine_salt" -> "碘盐";
+            case "salt" -> "盐";
+            case "sylvite" -> "钾盐";
+            case "redstone" -> "红石";
+            case "milky_quartz" -> "乳石英";
+            case "certus_quartz" -> "赛特斯石英";
+            case "peridot" -> "橄榄石";
+            case "zircon" -> "锆石";
+            case "pyrolusite" -> "软锰矿";
+            case "magnesium_carbonate" -> "碳酸镁";
+            case "talc" -> "滑石";
+            case "gypsum" -> "石膏";
+            case "asbestos" -> "石棉";
+            case "monazite" -> "独居石";
+            case "borax" -> "硼砂";
+            case "zeolite" -> "沸石";
+            case "coltan" -> "钶钽铁矿";
+            case "lepidolite" -> "锂云母";
+            case "spodumene" -> "锂辉石";
+            case "chromite" -> "铬铁矿";
+            case "pitchblende" -> "沥青铀矿";
+            case "uraninite" -> "晶质铀矿";
+            case "bastnasite" -> "氟碳铈矿";
+            case "galena" -> "方铅矿";
+            case "barite" -> "重晶石";
+            case "kyanite" -> "蓝晶石";
+            case "glauconite" -> "海绿石";
+            case "cooperite" -> "硫铂矿";
+            case "sperrylite" -> "砷铂矿";
+            case "wulfenite" -> "钼铅矿";
+            case "molybdenite" -> "辉钼矿";
+            case "powellite" -> "钼钙矿";
+            case "scheelite" -> "白钨矿";
+            case "russellite" -> "铋钨矿";
+            case "tungstate" -> "钨酸盐";
+            case "pinalite" -> "皮纳尔矿";
+            case "garnierite" -> "硅镁镍矿";
+            case "cobaltite" -> "辉钴矿";
+            case "pentlandite" -> "镍黄铁矿";
+            case "cinnabar" -> "朱砂";
+            case "tetrahedrite" -> "黝铜矿";
+            case "stibnite" -> "辉锑矿";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }

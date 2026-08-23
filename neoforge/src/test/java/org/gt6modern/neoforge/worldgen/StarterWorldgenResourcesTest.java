@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.worldgen;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -102,6 +103,50 @@ class StarterWorldgenResourcesTest {
             removedCoal.getAsJsonArray("features").asList().stream()
                 .map(value -> value.getAsString()).toList()
         );
+
+        // T127G task 4 (D089): the legacy gem veins replace all vanilla Overworld
+        // diamond/lapis/redstone placed features (names verified against the
+        // 1.21.1 client jar data report) in the same data change that enables them.
+        JsonObject removedDiamond = load(
+            "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_diamond.json"
+        );
+        assertEquals("neoforge:remove_features", removedDiamond.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", removedDiamond.get("biomes").getAsString());
+        assertEquals("underground_ores", removedDiamond.get("steps").getAsString());
+        assertEquals(
+            List.of(
+                "minecraft:ore_diamond",
+                "minecraft:ore_diamond_buried",
+                "minecraft:ore_diamond_large",
+                "minecraft:ore_diamond_medium"
+            ),
+            removedDiamond.getAsJsonArray("features").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
+        JsonObject removedLapis = load(
+            "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_lapis.json"
+        );
+        assertEquals(
+            List.of("minecraft:ore_lapis", "minecraft:ore_lapis_buried"),
+            removedLapis.getAsJsonArray("features").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
+        JsonObject removedRedstone = load(
+            "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_redstone.json"
+        );
+        assertEquals(
+            List.of("minecraft:ore_redstone", "minecraft:ore_redstone_lower"),
+            removedRedstone.getAsJsonArray("features").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
+        // Vanilla emerald generation stays: the legacy beryllium vein is not the
+        // vanilla emerald ore species (D089).
+        try (java.io.InputStream absent = StarterWorldgenResourcesTest.class
+                .getResourceAsStream(
+                    "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_emerald.json"
+                )) {
+            assertNull(absent, "No emerald removal modifier is registered");
+        }
 
         JsonObject cleanup = load(
             "/data/gt6modern/neoforge/biome_modifier/"

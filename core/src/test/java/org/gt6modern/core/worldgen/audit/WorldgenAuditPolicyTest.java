@@ -195,6 +195,58 @@ class WorldgenAuditPolicyTest {
         );
     }
 
+    @Test
+    void replacementRejectsVanillaGemOresAndTracksEveryDerivedGt6OreBlock() {
+        // T127G task 4 (D089): the vanilla diamond/lapis/redstone features are
+        // removed with the legacy gem veins, and GT6_REPLACEMENT_ORES is derived
+        // from the core material registry (88 ORE_FORMS families x 2 hosts).
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:diamond_ore")
+            )
+        );
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:deepslate_thorium_ore")
+            )
+        );
+        org.junit.jupiter.api.Assertions.assertEquals(
+            176,
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+        );
+
+        WorldgenDistributionAccumulator invalid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        invalid.recordOre(
+            0,
+            -16,
+            0,
+            NamespacedId.parse("gt6modern:deepslate_iron_ore"),
+            PLAINS
+        );
+        invalid.recordVein(new WorldgenVeinIdentity(
+            0,
+            0,
+            OreVeinId.gt6Modern("starter_iron"),
+            9L
+        ));
+        invalid.recordOre(
+            1,
+            0,
+            0,
+            NamespacedId.parse("minecraft:lapis_ore"),
+            PLAINS
+        );
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(invalid.snapshot())
+        );
+        assertTrue(
+            exception.getMessage().contains("replacement_contains_vanilla_overworld_gem_ore")
+        );
+    }
+
     private static WorldgenDistributionAccumulator accumulator(WorldgenAuditMode mode) {
         return new WorldgenDistributionAccumulator(
             mode,

@@ -67,11 +67,18 @@ public final class ChemistryMaterials {
     // MT.TiO2 "Rutile", legacy id 9192, MT.java L1086:
     // uumMcfg(1, Ti 1U, O 2U), heat(Ti.meltingPoint + 100, Ti.meltingPoint is 1941 K in the
     // reviewed core catalog, Ti boiling 3560 K).
+    // ORE_FORMS added by the T127G task 4 worldgen batch (D089): the legacy
+    // ore.large.titanium vein (Loader_Worldgen.java L911) places TiO2 in the
+    // top/bottom roles, so the host ore blocks are required content.
     public static final Material RUTILE = Material.alloy(
         MaterialId.gt6Modern("rutile"),
         new ThermalProperties(2041, 3560),
         new RgbaColor(110, 80, 120, 255),
-        Set.of(MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("titanium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)

@@ -156,6 +156,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G task 4 vein-role extension (D089). Placeholder shape family: the
+        // legacy SET_DIAMOND/SET_LAPIS/SET_FINE gem shape sets are not ported yet
+        // (same D081 placeholder policy), so the vein materials use METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.LargeVeinMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate vein material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {
