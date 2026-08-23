@@ -45,6 +45,7 @@
 - 远端：`origin = git@github.com:Purrunion/gt6-modern.git`（SSH）。DSH 沙箱下 git 经 `sh.exe` 包装 ssh 会触发命名管道 EPERM——推送/拉取前设置 `$env:GIT_SSH="C:\Windows\System32\OpenSSH\ssh.exe"` 直连 Windows OpenSSH。
 - **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。
 - **分支纪律**：代码改动一律在任务分支（`agent/<agent-id>/<task>`，如 `agent/dsh-glm/t127g-w-f`）上进行并 push 该分支；进入 main 只通过 merge（本地 merge 或 PR，合并前必须通过该任务的 verifier 审查）。**任何任务/修复轮不得直推 main**。多 agent 场景下分支名在 CLAIMS 认领行声明。
+- **协调文档豁免**：`docs/COORDINATION/**`、`docs/WORKFLOW/**`、`HANDOFF.md`、`docs/PLANS/**` 等协调面/流程文档的修改可直接提交并推送 main（认领、裁定、规则更新需要立即对所有 agent 可见，走分支会延迟协调效果）；同文件冲突时 fetch+融合两侧保留。
 - 多 agent 并行时先读 `docs/COORDINATION/CLAIMS.md`（认领广播协议）。
 - 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
 - 运行日志类文件（gametest_run*.txt、tasks_check.txt）不入库。
