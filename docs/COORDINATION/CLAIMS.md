@@ -12,7 +12,8 @@
 
 | Task | Agent | Branch | Status | Date | Note |
 |---|---|---|---|---|---|
-| T127G-W-B 小矿石批 | dsh-glm-main | agent-dsh/t127g-small-ores | ACTIVE | 2026-08-23 | 从 audit W-B 起步 |
+| T127G-W-A 大矿脉主世界批（已至 31/41，余额为异维度 9 条待裁定） | dsh-glm-main | main（直推，本会话为唯一写入者） | ACTIVE | 2026-08-23 | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 4 审查中 |
+| T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
 - Agent：稳定标识（区分异地 agent）；
