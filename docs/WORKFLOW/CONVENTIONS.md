@@ -42,6 +42,8 @@
 ## 6. Git 与产物卫生
 
 - 提交身份：`git -c user.name=Codex -c user.email=codex@local.invalid commit`。
+- 远端：`origin = git@github.com:Purrunion/gt6-modern.git`（SSH）。DSH 沙箱下 git 经 `sh.exe` 包装 ssh 会触发命名管道 EPERM——推送/拉取前设置 `$env:GIT_SSH="C:\Windows\System32\OpenSSH\ssh.exe"` 直连 Windows OpenSSH。
+- 多 agent 并行时先读 `docs/COORDINATION/CLAIMS.md`（认领广播协议）。
 - 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
 - 运行日志类文件（gametest_run*.txt、tasks_check.txt）不入库。
 
