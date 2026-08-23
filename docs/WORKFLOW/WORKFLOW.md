@@ -69,6 +69,10 @@
 - 触发式角色不设常驻模板：验收门由控制者按 qa 脚本组织；debugger 失败时以 systematic-debugging 方法临时唤起。
 - 会话本地（不入库）：`.superpowers/sdd/<plan>/` 下的 brief/report/diff 包/账本。
 
+## 多 agent 并行（异地/异构）
+
+当多个独立 agent 并行开发本仓库时，适用 `docs/COORDINATION/CLAIMS.md` 的最小协议：开工前认领广播（commit + push 先到先得）、完成后状态更新 + PR、其余自主。本文件的循环角色适用于各 agent 内部；跨 agent 的唯一协调面是 CLAIMS.md 与 PR 审查。
+
 ## 与 SDD 技能的关系
 
 本目录是 subagent-driven-development 技能在本仓库的**实例化与增强**（增加文档核对、验收门、自评披露、流程自迭代）。冲突时以本目录为准。
