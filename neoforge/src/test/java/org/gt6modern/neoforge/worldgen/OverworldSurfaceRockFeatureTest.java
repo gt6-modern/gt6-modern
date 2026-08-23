@@ -33,11 +33,11 @@ class OverworldSurfaceRockFeatureTest {
         );
         assertEquals(
             OverworldSurfaceRockFeature.ContactDecision.SKIP,
-            classify(Blocks.OAK_LOG)
+            classifyTagged(Blocks.OAK_LOG, true, false)
         );
         assertEquals(
             OverworldSurfaceRockFeature.ContactDecision.SKIP,
-            classify(Blocks.OAK_LEAVES)
+            classifyTagged(Blocks.OAK_LEAVES, false, true)
         );
         assertEquals(
             OverworldSurfaceRockFeature.ContactDecision.SKIP,
@@ -58,7 +58,8 @@ class OverworldSurfaceRockFeatureTest {
             Blocks.SHORT_GRASS.defaultBlockState()
         ));
         assertTrue(OverworldSurfaceRockFeature.isReplaceableAbove(
-            Blocks.OAK_LEAVES.defaultBlockState()
+            Blocks.OAK_LEAVES.defaultBlockState(),
+            true
         ));
         assertFalse(OverworldSurfaceRockFeature.isReplaceableAbove(
             Blocks.WATER.defaultBlockState()
@@ -105,6 +106,20 @@ class OverworldSurfaceRockFeatureTest {
             block.defaultBlockState(),
             EmptyBlockGetter.INSTANCE,
             BlockPos.ZERO
+        );
+    }
+
+    private static OverworldSurfaceRockFeature.ContactDecision classifyTagged(
+        net.minecraft.world.level.block.Block block,
+        boolean log,
+        boolean leaves
+    ) {
+        return OverworldSurfaceRockFeature.classifyContact(
+            block.defaultBlockState(),
+            EmptyBlockGetter.INSTANCE,
+            BlockPos.ZERO,
+            log,
+            leaves
         );
     }
 }

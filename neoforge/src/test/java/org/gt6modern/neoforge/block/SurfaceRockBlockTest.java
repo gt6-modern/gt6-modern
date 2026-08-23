@@ -11,10 +11,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.SurfaceRockPayload;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.junit.jupiter.api.Test;
@@ -33,7 +33,7 @@ class SurfaceRockBlockTest {
 
     @Test
     void variantIsStoredInBlockStateWithAStoneDefault() {
-        SurfaceRockBlock block = new SurfaceRockBlock(BlockBehaviour.Properties.of());
+        SurfaceRockBlock block = Gt6Blocks.SURFACE_ROCK.get();
 
         assertSame(
             SurfaceRockVariant.STONE_ROCK,
@@ -46,7 +46,7 @@ class SurfaceRockBlockTest {
 
     @Test
     void outlineIsLowWhileCollisionAndOcclusionStayEmpty() {
-        SurfaceRockBlock block = new SurfaceRockBlock(BlockBehaviour.Properties.of());
+        SurfaceRockBlock block = Gt6Blocks.SURFACE_ROCK.get();
         var state = block.defaultBlockState();
         var outline = state.getShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
 

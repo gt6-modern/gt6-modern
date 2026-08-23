@@ -126,20 +126,38 @@ public final class OverworldSurfaceRockFeature
         BlockGetter level,
         BlockPos pos
     ) {
+        return classifyContact(
+            state,
+            level,
+            pos,
+            state.is(BlockTags.LOGS),
+            state.is(BlockTags.LEAVES)
+        );
+    }
+
+    static ContactDecision classifyContact(
+        BlockState state,
+        BlockGetter level,
+        BlockPos pos,
+        boolean log,
+        boolean leaves
+    ) {
         if (state.is(Blocks.FARMLAND) || !state.getFluidState().isEmpty()) {
             return ContactDecision.STOP;
         }
-        if (state.is(BlockTags.LOGS)
-            || state.is(BlockTags.LEAVES)
-            || !state.isSolidRender(level, pos)) {
+        if (log || leaves || !state.isSolidRender(level, pos)) {
             return ContactDecision.SKIP;
         }
         return ContactDecision.CONTACT;
     }
 
     static boolean isReplaceableAbove(BlockState state) {
+        return isReplaceableAbove(state, state.is(BlockTags.LEAVES));
+    }
+
+    static boolean isReplaceableAbove(BlockState state, boolean leaves) {
         return state.getFluidState().isEmpty()
-            && (state.isAir() || state.canBeReplaced() || state.is(BlockTags.LEAVES));
+            && (state.isAir() || state.canBeReplaced() || leaves);
     }
 
     static SurfaceRockVariant variantForPayload(SurfaceRockPayload payload) {
