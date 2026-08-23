@@ -1,0 +1,68 @@
+# GT6 Modern 代码规范与已知反模式（CONVENTIONS）
+
+状态：生效中。implementer/fixer 的硬约束；违例 = verifier 必报发现。来源：T127A–T127F 十四个提交的实测踩坑与审查结论。改进建议经控制者采编后回流本文件。
+
+## 1. 架构边界
+
+- `core` 生产代码**禁止** `import net.minecraft.*` / `net.neoforged.*`（有 Gradle verify 门禁，违例构建失败）。
+- 行为逻辑（状态机、配比、守恒、匹配）进 `core`；注册、NBT、能力、BlockEntity、菜单、网络、资源生成进 `neoforge`。
+- 若行为可不依赖 Minecraft 类型表达，必须放 `core`。
+
+## 2. Java 21 实现规范
+
+- 配方/目录类数据用**不可变值对象**（record 或全 final 字段）。
+- **禁止**用 `Set.copyOf`/`Map.of`/`HashMap` 迭代序生成 JSON 或任何序列化输出——跨 JVM 不确定。序列化前显式排序（TreeMap/TreeSet/排序流）。
+- 生成器输出文件**逐字节确定性**：同一输入两次运行零 diff（verify 门禁强制）。
+- 数值语义优先整型/长整型；概率用万分比（10000 = 100%，对齐旧版 `mChances`）；避免浮点承载精确配比。
+- ID 用稳定字符串/命名空间身份，**永不持久化 ordinal**。
+
+## 3. 迁移与 provenance
+
+- 每条迁移内容必须可追溯：catalog 条目 id → 旧版文件:行号（四键 provenance：源文件、行号、符号、提交基线 `3703e403`）。
+- 旧版行为**先查证后编码**：`rg` 检索 `legacy-reference/`（只读），不凭记忆猜测。
+- 静态无法求值的旧版调用标 `unresolved`/相应 pending 分类留痕，**永不猜**。
+- intentional difference 必须记 `docs/DECISIONS.md`（下一个 D0xx 编号，先读现有最后编号）。
+
+## 4. 构建与验证调用
+
+- 本机沙箱下 Gradle wrapper 不可用，直连：
+  `& "C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat" test build --console=plain --no-daemon`
+  （或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp/`。）
+- **生成与验证必须两次独立 Gradle 调用**（任务图不保证 generate 先于 verify）。
+- 涉及 datagen：连续运行两次，第二次必须零写入。
+- 每个 implementer/fixer 完成前：`gradle test build` 全绿是提交前置条件。
+
+## 5. 测试规则
+
+- core：确定性单元测试（无 Minecraft 依赖）。
+- 生成器：双跑零 diff + 拒绝路径测试（畸形输入必须被拒绝且有断言）。
+- 守卫测试必须检查**语义字段**（如 decision 分类），不得写成永不触发的死断言（实测踩坑：批 D 守卫查了错误的键）。
+- 抽查类测试镜像旧版原文形态（行号/原文片段入注释），防止对拍漂移。
+
+## 6. Git 与产物卫生
+
+- 提交身份：`git -c user.name=Codex -c user.email=codex@local.invalid commit`。
+- 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
+- 运行日志类文件（gametest_run*.txt、tasks_check.txt）不入库。
+
+## 7. 文档同步（何时必须更新）
+
+| 文档 | 触发条件 |
+|---|---|
+| `docs/DECISIONS.md` | 任何 intentional difference / 延后 / 裁定 |
+| `docs/LEGACY_MAPPING.md` | 新符号/子系统被分类（KEEP_LOGIC 等） |
+| `docs/PARITY_MATRIX.md` | 子系统状态变化 |
+| `HANDOFF.md` | 任务完成、新 HEAD、下一任务前置（仅控制者/收口批次更新） |
+
+**文档中的每个数字必须来自实测**（账本 JSON 计数、测试输出、git log），写入前重数一遍——实测中 3 次文档勘误全部源于手写数字与产物不一致。
+
+## 8. 已知反模式清单（实测踩坑，勿重蹈）
+
+1. PowerShell 大小写不敏感：`-contains`/字典键比较会混淆 `MT.NO`（一氧化氮）与 `MT.No`（镭）；符号比较必须用 ordinal 精确字典。
+2. `Set.copyOf` 迭代序、`Map.of` 序列化序 → 跨 JVM 漂移（批 F 实测，改 TreeMap 锁死）。
+3. 生成 JSON 含 `/` 的注册路径时模型路径不会自动补 `item/`，需显式。
+4. 机器壳测试的包类型必须取自被测壳自身 `nativeEnergyHandler(null).energyType()`，发错家族的包会被静默拒绝——测试「通过但不测任何内容」。
+5. `lineSeparator()` 在生成器输出中跨 OS 不一致——非 Windows CI 启用前必须统一为 `\n`（当前已知未修项，涉及时先修）。
+6. 仲裁/生成脚本的硬编码材料映射不是单一事实来源——材料目录变化后必须强制重跑脚本并更新锁计数。
+7. 一次 Gradle 调用同时请求 generate + 对应 verify 可能以陈旧文件通过——永远两次调用。
+8. 单元测试调包级辅助方法带括号；裸标识符是编译错误——改完必跑测试，「编译过」≠「验证过」。
