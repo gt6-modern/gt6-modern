@@ -52,6 +52,20 @@ class Gt6WorldgenTest {
     }
 
     @Test
+    void overworldSurfaceRocksHaveAStableModernRegistryIdentity() {
+        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern",
+            "overworld_surface_rocks"
+        );
+
+        assertEquals(expected, Gt6Worldgen.OVERWORLD_SURFACE_ROCKS.getId());
+        assertSame(
+            Gt6Worldgen.OVERWORLD_SURFACE_ROCKS.get(),
+            BuiltInRegistries.FEATURE.get(expected)
+        );
+    }
+
+    @Test
     void stoneLayerFeatureHasAStableModernRegistryIdentity() {
         ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
             "gt6modern",

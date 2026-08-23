@@ -33,6 +33,11 @@ public final class Gt6Worldgen {
 
     public static final DeferredHolder<Feature<?>, VanillaClayPitFeature> VANILLA_CLAY_PIT =
         FEATURES.register("vanilla_clay_pit", VanillaClayPitFeature::new);
+    public static final DeferredHolder<Feature<?>, OverworldSurfaceRockFeature>
+        OVERWORLD_SURFACE_ROCKS = FEATURES.register(
+            "overworld_surface_rocks",
+            OverworldSurfaceRockFeature::new
+        );
 
     private Gt6Worldgen() {
     }

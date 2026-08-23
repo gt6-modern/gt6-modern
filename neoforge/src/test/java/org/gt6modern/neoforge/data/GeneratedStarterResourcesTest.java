@@ -96,10 +96,30 @@ class GeneratedStarterResourcesTest {
         );
         // T127G task 5 (D091): +84 keys (12 bedrock-ore primaries x 7 entries).
         // T127G task 7 (D093): +16 keys (8 rock layer blocks x 2 hosts).
-        assertEquals(6_010, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_010, coverage.get("translated_keys").getAsInt());
+        // T127G-W-F1 (D094): +1 surface-rock block key.
+        assertEquals(6_011, coverage.get("canonical_keys").getAsInt());
+        assertEquals(6_011, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void surfaceRockHasOnePersistentModelForEachPayload() throws IOException {
+        JsonObject blockstate = loadJson(
+            "/assets/gt6modern/blockstates/surface_rock.json"
+        );
+        JsonObject variants = blockstate.getAsJsonObject("variants");
+        for (var payload : org.gt6modern.core.worldgen.SurfaceRockPayload.values()) {
+            String name = payload.serializedName();
+            assertEquals(
+                "gt6modern:block/surface_rock_" + name,
+                variants.getAsJsonObject("variant=" + name).get("model").getAsString()
+            );
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/block/surface_rock_" + name + ".json"
+            );
+            assertEquals(1, model.getAsJsonArray("elements").size());
+        }
     }
 
     @Test

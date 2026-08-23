@@ -32,6 +32,7 @@ import org.gt6modern.core.worldgen.OreVeinCatalog;
 import org.gt6modern.core.worldgen.OreVeinPlacement;
 import org.gt6modern.core.worldgen.OreVeinPlacementPlanner;
 import org.gt6modern.core.worldgen.OreVeinRegion;
+import org.gt6modern.core.worldgen.SurfaceRockPlacement;
 import org.gt6modern.core.worldgen.WorldgenLocation;
 import org.gt6modern.core.worldgen.audit.WorldgenAuditBounds;
 import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
@@ -40,6 +41,8 @@ import org.gt6modern.core.worldgen.audit.WorldgenDistributionSnapshot;
 import org.gt6modern.core.worldgen.audit.WorldgenVeinIdentity;
 import org.gt6modern.neoforge.worldgen.Gt6OreVeinCatalogs;
 import org.gt6modern.neoforge.worldgen.WorldgenLocationAdapter;
+import org.gt6modern.neoforge.block.SurfaceRockBlock;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.slf4j.Logger;
 
 /** Opt-in isolated-server scanner; normal game launches register no audit listener. */
@@ -102,6 +105,7 @@ public final class Gt6WorldgenAudit {
         List<LevelChunk> generatedChunks = new ArrayList<>(bounds.chunkCount());
         List<Long> generationTimes = new ArrayList<>(bounds.chunkCount());
         List<WorldgenChunkTiming> timings = new ArrayList<>(bounds.chunkCount());
+        List<SurfaceRockPlacement> surfaceRocks = new ArrayList<>();
 
         for (int chunkX = bounds.minimumChunkX(); chunkX <= bounds.maximumChunkX(); chunkX++) {
             for (int chunkZ = bounds.minimumChunkZ();
@@ -120,7 +124,14 @@ public final class Gt6WorldgenAudit {
         for (int index = 0; index < generatedChunks.size(); index++) {
             LevelChunk chunk = generatedChunks.get(index);
             long scanStarted = System.nanoTime();
-            scanChunk(level, chunk, bounds, trackedBlocks, accumulator);
+            scanChunk(
+                level,
+                chunk,
+                bounds,
+                trackedBlocks,
+                accumulator,
+                surfaceRocks
+            );
             long scanNanos = System.nanoTime() - scanStarted;
             timings.add(new WorldgenChunkTiming(
                 chunk.getPos().x,
@@ -134,6 +145,7 @@ public final class Gt6WorldgenAudit {
             recordPlannedVeins(level, request, bounds, accumulator);
         }
         WorldgenDistributionSnapshot snapshot = accumulator.snapshot();
+        SurfaceRockAuditReportWriter.write(request.outputDirectory(), surfaceRocks);
         List<String> violations = WorldgenAuditReportWriter.write(
             request.outputDirectory(),
             snapshot,
@@ -151,10 +163,11 @@ public final class Gt6WorldgenAudit {
             );
         }
         LOGGER.info(
-            "GT6 worldgen audit passed: mode={}, chunks={}, ores={}, digest={}",
+            "GT6 worldgen audit passed: mode={}, chunks={}, ores={}, surfaceRocks={}, digest={}",
             request.mode().serializedName(),
             bounds.chunkCount(),
             snapshot.observedOreBlocks(),
+            surfaceRocks.size(),
             snapshot.deterministicDigest()
         );
     }
@@ -164,7 +177,8 @@ public final class Gt6WorldgenAudit {
         LevelChunk chunk,
         WorldgenAuditBounds bounds,
         Map<Block, NamespacedId> trackedBlocks,
-        WorldgenDistributionAccumulator accumulator
+        WorldgenDistributionAccumulator accumulator,
+        List<SurfaceRockPlacement> surfaceRocks
     ) {
         int minimumX = chunk.getPos().getMinBlockX();
         int minimumZ = chunk.getPos().getMinBlockZ();
@@ -176,6 +190,14 @@ public final class Gt6WorldgenAudit {
                     int z = minimumZ + localZ;
                     target.set(x, y, z);
                     BlockState state = chunk.getBlockState(target);
+                    if (state.getBlock() == Gt6Blocks.SURFACE_ROCK.get()) {
+                        surfaceRocks.add(new SurfaceRockPlacement(
+                            x,
+                            y,
+                            z,
+                            SurfaceRockBlock.variant(state).payload()
+                        ));
+                    }
                     NamespacedId blockId = trackedBlocks.get(state.getBlock());
                     if (blockId == null) {
                         continue;

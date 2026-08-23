@@ -1417,9 +1417,11 @@ must follow reviewed material capabilities rather than a Cartesian product.
 Every registered object needs an obtainability classification, model, tags,
 localization and item-state ownership audit.
 
-Completed under D071. Exact pinned `OP` conditions, material factory/property
-capabilities and force/disable lists produce 78,655 valid variants across 326
-active forms without a Cartesian registry expansion. One component-backed
+Completed under D071, with the narrow T127G-W-F1/D094 extension. Exact pinned
+`OP` conditions, material factory/property capabilities and force/disable lists
+produce 78,655 variants; one reviewed worldgen call-site addition brings the
+current total to 78,656 across 326 active forms without a Cartesian registry
+expansion. One component-backed
 container per form preserves the legacy prefix-container model; 119 placeable
 forms persist material through a versioned BlockEntity. The complete standalone
 surface registers 1,397 items (including 67 tools and 24 armour pieces) and 101

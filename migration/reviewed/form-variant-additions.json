@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_RUNTIME",
+  "additions": [
+    {
+      "batchId": "t127g-w-f1-surface-rocks",
+      "materialId": "gt6modern:meteoric_iron",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_F1_WORLDGEN",
+      "reason": "WorldgenRocks.java L63 emits OP.oreRaw.mat(MT.MeteoricIron, 1); raw_ore_chunk is a different prefix and is not an equivalent payload."
+    }
+  ]
+}

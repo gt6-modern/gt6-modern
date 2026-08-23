@@ -2,12 +2,17 @@
 package org.gt6modern.neoforge.registration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+import org.gt6modern.neoforge.block.SurfaceRockBlock;
 import org.junit.jupiter.api.Test;
 
 class Gt6BlocksTest {
@@ -105,7 +110,11 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
+        assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
+        assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
+        assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
         assertEquals(2_903, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093)
+        assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 7 (D093): the Overworld stone-layer family.
         assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());
         for (String path : new String[] {

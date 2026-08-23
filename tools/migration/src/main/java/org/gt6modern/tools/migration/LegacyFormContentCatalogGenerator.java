@@ -40,6 +40,8 @@ public final class LegacyFormContentCatalogGenerator {
         "core/src/main/resources/org/gt6modern/core/content/generated/form-item-block-catalog.tsv";
     private static final String RESOLUTION_FILE =
         "migration/resolutions/003-t127b-forms-items-blocks.json";
+    private static final String REVIEWED_VARIANT_ADDITIONS =
+        "migration/reviewed/form-variant-additions.json";
     private static final Pattern CAMEL_BOUNDARY = Pattern.compile("([a-z0-9])([A-Z])");
     private static final Pattern TOKEN = Pattern.compile("(?<![A-Za-z0-9_.])([A-Z][A-Z0-9_]{1,})(?![A-Za-z0-9_])");
     private static final Gson GSON = new GsonBuilder()
@@ -102,9 +104,13 @@ public final class LegacyFormContentCatalogGenerator {
             opPath,
             "disableItemGeneration"
         );
+        List<ReviewedVariantAddition> reviewedAdditions = reviewedVariantAdditions(
+            root.resolve(REVIEWED_VARIANT_ADDITIONS),
+            legacyCommit
+        );
         Map<String, MaterialInfo> materialsBySymbol = materialSymbolIndex(materials);
         List<VariantInfo> variants = variants(
-            forms, materials, materialsBySymbol, forced, blocked
+            forms, materials, materialsBySymbol, forced, blocked, reviewedAdditions
         );
         List<StandaloneInfo> standalone = standaloneItems(
             inventory.getAsJsonObject("categories").getAsJsonArray("items")
@@ -114,10 +120,10 @@ public final class LegacyFormContentCatalogGenerator {
         );
 
         JsonObject catalog = catalogJson(
-            legacyCommit, forms, variants, standalone, blocks
+            legacyCommit, forms, variants, reviewedAdditions, standalone, blocks
         );
         JsonObject summary = summaryJson(
-            legacyCommit, forms, variants, standalone, blocks
+            legacyCommit, forms, variants, reviewedAdditions, standalone, blocks
         );
         JsonObject resolutions = resolutionJson(
             legacyCommit, prefixCandidates,
@@ -412,12 +418,20 @@ public final class LegacyFormContentCatalogGenerator {
         List<MaterialInfo> materials,
         Map<String, MaterialInfo> materialsBySymbol,
         Map<String, Set<String>> forced,
-        Map<String, Set<String>> blocked
+        Map<String, Set<String>> blocked,
+        List<ReviewedVariantAddition> reviewedAdditions
     ) {
         List<VariantInfo> result = new ArrayList<>();
         Map<String, VariantInfo> ids = new HashMap<>();
         Map<String, FormInfo> formsByLegacy = new HashMap<>();
         forms.forEach(form -> formsByLegacy.put(form.legacyId(), form));
+        Map<VariantKey, ReviewedVariantAddition> additions = new LinkedHashMap<>();
+        for (ReviewedVariantAddition addition : reviewedAdditions) {
+            VariantKey key = new VariantKey(addition.materialId(), addition.formPath());
+            if (additions.putIfAbsent(key, addition) != null) {
+                throw new IllegalArgumentException("Duplicate reviewed form variant: " + key);
+            }
+        }
         for (FormInfo form : forms) {
             if (!form.active()) {
                 continue;
@@ -428,8 +442,17 @@ public final class LegacyFormContentCatalogGenerator {
                 }
                 boolean isForced = references(forced.get(form.legacyId()), material, materialsBySymbol);
                 boolean isBlocked = references(blocked.get(form.legacyId()), material, materialsBySymbol);
-                if (!isForced && (isBlocked || !condition(
-                        form.condition(), material, formsByLegacy, new HashSet<>()))) {
+                VariantKey key = new VariantKey(material.modernId(), form.modernPath());
+                ReviewedVariantAddition reviewedAddition = additions.remove(key);
+                boolean conditionAllows = !isBlocked && condition(
+                    form.condition(), material, formsByLegacy, new HashSet<>()
+                );
+                if (reviewedAddition != null && (isBlocked || isForced || conditionAllows)) {
+                    throw new IllegalArgumentException(
+                        "Reviewed form variant is blocked or redundant: " + key
+                    );
+                }
+                if (!isForced && reviewedAddition == null && !conditionAllows) {
                     continue;
                 }
                 String materialPath = material.modernId().substring("gt6modern:".length())
@@ -440,7 +463,10 @@ public final class LegacyFormContentCatalogGenerator {
                     form.stackSize(), form.category(),
                     displayName(form, material.englishName()),
                     "GT6 " + displayName(form, material.englishName()),
-                    "DEFERRED_RECIPE", stateOwnership(form),
+                    reviewedAddition == null
+                        ? "DEFERRED_RECIPE"
+                        : reviewedAddition.obtainability(),
+                    stateOwnership(form),
                     commonTag(form, materialPath), form.sourceEntryKey()
                 );
                 VariantInfo duplicate = ids.putIfAbsent(registryPath, variant);
@@ -452,7 +478,60 @@ public final class LegacyFormContentCatalogGenerator {
                 result.add(variant);
             }
         }
+        if (!additions.isEmpty()) {
+            throw new IllegalArgumentException(
+                "Reviewed form variants reference unknown material/form pairs: "
+                    + additions.keySet()
+            );
+        }
         return result.stream().sorted(Comparator.comparing(VariantInfo::registryPath)).toList();
+    }
+
+    private static List<ReviewedVariantAddition> reviewedVariantAdditions(
+        Path path,
+        String legacyCommit
+    ) throws IOException {
+        JsonObject reviewed = loadObject(path);
+        if (reviewed.get("schemaVersion").getAsInt() != SCHEMA_VERSION) {
+            throw new IllegalArgumentException(
+                "Unsupported reviewed form-variant schema: " + path
+            );
+        }
+        if (!legacyCommit.equals(requiredString(reviewed, "legacyCommit"))) {
+            throw new IllegalArgumentException(
+                "Reviewed form variants use a different legacy commit"
+            );
+        }
+        if (!"APPROVED_FOR_RUNTIME".equals(requiredString(reviewed, "reviewStatus"))) {
+            throw new IllegalArgumentException(
+                "Reviewed form variants are not approved for runtime use"
+            );
+        }
+        List<ReviewedVariantAddition> additions = new ArrayList<>();
+        Set<VariantKey> keys = new HashSet<>();
+        for (JsonElement element : reviewed.getAsJsonArray("additions")) {
+            JsonObject addition = element.getAsJsonObject();
+            ReviewedVariantAddition parsed = new ReviewedVariantAddition(
+                requiredString(addition, "batchId"),
+                requiredString(addition, "materialId"),
+                requiredString(addition, "formPath"),
+                requiredString(addition, "obtainability"),
+                requiredString(addition, "reason")
+            );
+            if (!keys.add(new VariantKey(parsed.materialId(), parsed.formPath()))) {
+                throw new IllegalArgumentException(
+                    "Duplicate reviewed form variant: " + parsed.materialId()
+                        + "/" + parsed.formPath()
+                );
+            }
+            additions.add(parsed);
+        }
+        return List.copyOf(additions);
+    }
+
+    static int validateReviewedVariantAdditions(Path path, String legacyCommit)
+            throws IOException {
+        return reviewedVariantAdditions(path, legacyCommit).size();
     }
 
     private static boolean condition(
@@ -683,6 +762,7 @@ public final class LegacyFormContentCatalogGenerator {
         String legacyCommit,
         List<FormInfo> forms,
         List<VariantInfo> variants,
+        List<ReviewedVariantAddition> reviewedAdditions,
         List<StandaloneInfo> standalone,
         List<BlockInfo> blocks
     ) {
@@ -695,14 +775,17 @@ public final class LegacyFormContentCatalogGenerator {
         root.addProperty("standaloneBlockCount", blocks.size());
         root.addProperty(
             "semantics",
-            "Material/form availability is evaluated from pinned MT factory/property capabilities and exact OP conditions, force lists and blacklists; it is not a Cartesian product."
+            "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product."
         );
         JsonObject variantRepresentation = new JsonObject();
         variantRepresentation.addProperty(
             "runtimeIdentity",
             "One form container plus a stable namespaced material Data Component; no numeric ordinals and no registry Cartesian product."
         );
-        variantRepresentation.addProperty("obtainability", "DEFERRED_RECIPE");
+        variantRepresentation.addProperty(
+            "obtainability",
+            "DEFERRED_RECIPE unless reviewedVariantAdditions records a narrower runtime source."
+        );
         variantRepresentation.addProperty(
             "presentation",
             "Registry model and form translation are container-owned; material translation and tint are selected from the material identity."
@@ -710,6 +793,7 @@ public final class LegacyFormContentCatalogGenerator {
         root.add("variantRepresentation", variantRepresentation);
         root.add("forms", formJson(forms));
         root.add("materialFormVariants", variantJson(variants));
+        root.add("reviewedVariantAdditions", reviewedVariantJson(reviewedAdditions));
         root.add("standaloneItems", standaloneJson(standalone));
         root.add("standaloneBlocks", blockJson(blocks));
         return root;
@@ -719,6 +803,7 @@ public final class LegacyFormContentCatalogGenerator {
         String legacyCommit,
         List<FormInfo> forms,
         List<VariantInfo> variants,
+        List<ReviewedVariantAddition> reviewedAdditions,
         List<StandaloneInfo> standalone,
         List<BlockInfo> blocks
     ) {
@@ -729,6 +814,7 @@ public final class LegacyFormContentCatalogGenerator {
         root.addProperty("activeFormCount", forms.stream().filter(FormInfo::active).count());
         root.addProperty("unusedFormCount", forms.stream().filter(form -> !form.active()).count());
         root.addProperty("materialFormVariantCount", variants.size());
+        root.addProperty("reviewedVariantAdditionCount", reviewedAdditions.size());
         root.addProperty("standaloneItemCount", standalone.size());
         root.addProperty("standaloneBlockCount", blocks.size());
         root.add("variantKindCounts", counts(variants, VariantInfo::kind));
@@ -871,6 +957,25 @@ public final class LegacyFormContentCatalogGenerator {
             row.add("formPaths", formPaths);
             array.add(row);
         });
+        return array;
+    }
+
+    private static JsonArray reviewedVariantJson(
+        List<ReviewedVariantAddition> reviewedAdditions
+    ) {
+        JsonArray array = new JsonArray();
+        reviewedAdditions.stream()
+            .sorted(Comparator.comparing(ReviewedVariantAddition::materialId)
+                .thenComparing(ReviewedVariantAddition::formPath))
+            .forEach(addition -> {
+                JsonObject row = new JsonObject();
+                row.addProperty("batchId", addition.batchId());
+                row.addProperty("materialId", addition.materialId());
+                row.addProperty("formPath", addition.formPath());
+                row.addProperty("obtainability", addition.obtainability());
+                row.addProperty("reason", addition.reason());
+                array.add(row);
+            });
         return array;
     }
 
@@ -1371,6 +1476,33 @@ public final class LegacyFormContentCatalogGenerator {
         String commonTag,
         String sourceEntryKey
     ) {
+    }
+
+    private record VariantKey(String materialId, String formPath) {
+    }
+
+    private record ReviewedVariantAddition(
+        String batchId,
+        String materialId,
+        String formPath,
+        String obtainability,
+        String reason
+    ) {
+        ReviewedVariantAddition {
+            if (batchId.isBlank() || materialId.isBlank() || formPath.isBlank()
+                    || obtainability.isBlank() || reason.isBlank()) {
+                throw new IllegalArgumentException(
+                    "Reviewed form-variant fields must not be blank"
+                );
+            }
+            if (!materialId.startsWith("gt6modern:")
+                    || !formPath.matches("[a-z0-9_./-]+")) {
+                throw new IllegalArgumentException(
+                    "Reviewed form variant uses an invalid material/form identity: "
+                        + materialId + "/" + formPath
+                );
+            }
+        }
     }
 
     private record StandaloneInfo(
