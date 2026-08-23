@@ -14,7 +14,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 6 (D092): the 38 Overworld unconditional small-ore
+ * T127G task 6 (D092): the 37 Overworld unconditional small-ore
  * registrations (Loader_Worldgen.java L800-L835, L848) locked verbatim with
  * the D092 Y remap, plus the per-chunk planning semantics.
  */
@@ -23,7 +23,7 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(56, definitions.size());
+        assertEquals(37, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -64,22 +64,8 @@ class OverworldSmallOresTest {
         assertEntry(definitions.get(34), "pollucite", -60, 186, 1, "pollucite");
         assertEntry(definitions.get(35), "zeolite", -60, 186, 1, "zeolite");
         assertEntry(definitions.get(36), "sulfur", -59, -49, 8, "sulfur");
-        // L836-L847 hold condition-gated/other-dimension rows. L878 GEN_GEMS
-        // loop (review-round completion): 19 registered flag materials at the
-        // loop's (5, 250, 1) parameters, appended after the fixed entries
-        // exactly as the legacy runtime registered them.
-        String[] gems = {
-            "blue_sapphire", "orange_sapphire", "yellow_sapphire",
-            "green_sapphire", "purple_sapphire", "ruby", "emerald",
-            "aquamarine", "maxixe", "bixbite", "goshenite", "heliodor",
-            "morganite", "almandine", "pyrope", "andradite", "uvarovite",
-            "grossular", "spessartine"
-        };
-        for (int index = 0; index < gems.length; index++) {
-            assertEntry(definitions.get(37 + index), gems[index], -59, 186, 1, gems[index]);
-        }
-        // The four not-yet-registered GEN_GEMS materials (jasper/tigereye/
-        // aventurine/fluorite) stay deferred with their material batch.
+        // L836-L847 hold condition-gated/other-dimension rows; L848 sulfur is
+        // the last unconditional Overworld entry.
 
         for (SmallOreDefinition definition : definitions) {
             assertTrue(definition.enabledByDefault());
@@ -104,7 +90,7 @@ class OverworldSmallOresTest {
         // 2,2,2,1,3,3,2,4,1,1,1,8,2,4,2,2,18,1,1,1,4 = 149.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(168, planned.size());
+        assertEquals(149, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

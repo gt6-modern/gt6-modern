@@ -6,9 +6,9 @@ import java.util.Set;
 
 /**
  * T127G task 6 (D092) small-ore material catalog: the minimal set of legacy
- * identities required by the 38 Overworld unconditional small-ore
+ * identities required by the 37 Overworld unconditional small-ore
  * registrations (Loader_Worldgen.java L800-L835, L848) that were still
- * missing after the D089/D091 batches (the other 33 primaries already exist).
+ * missing after the D089/D091 batches (the other 30 primaries already exist).
  *
  * <p>Every entry is locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}, identities by

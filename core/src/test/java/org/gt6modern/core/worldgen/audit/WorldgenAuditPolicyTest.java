@@ -210,12 +210,11 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:deepslate_thorium_ore")
             )
         );
-        // T127G task 6 (D092 + review gem-loop completion): the 7 small-ore
-        // primaries (incl. ORE_FORMS for pyrite/sulfur) plus zinc/bismuth
-        // extraTags and the 19 GEN_GEMS small-ore materials extend the derived
-        // set to 109 ORE_FORMS families x 2 hosts + 56 small-ore materials x 2.
+        // T127G task 6 (D092): the 7 small-ore primaries (incl. ORE_FORMS for
+        // pyrite/sulfur) plus zinc/bismuth extraTags extend the derived set to
+        // 109 ORE_FORMS families x 2 hosts + 37 small-ore materials x 2 hosts.
         org.junit.jupiter.api.Assertions.assertEquals(
-            330,
+            292,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(

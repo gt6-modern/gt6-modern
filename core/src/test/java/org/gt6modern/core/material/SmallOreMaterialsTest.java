@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 6 (D092): the 5 small-ore primaries locked to the T120 material
+ * T127G task 6 (D092): the 7 small-ore primaries locked to the T120 material
  * catalog (migration/generated/material-catalog.json by legacySymbol; MT.java
  * lines cited per entry in SmallOreMaterials).
  */
