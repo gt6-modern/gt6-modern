@@ -34,6 +34,23 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
             "blocks/" + entry.family().toLowerCase(java.util.Locale.ROOT),
             entry.registryPath()
         ));
+        // T127G task 7 (D093): the stone-layer family joins the vanilla
+        // stone/deepslate ore-replaceable hosts (the semantic bridge that
+        // lets the later GT ore features place inside replaced GT stone,
+        // mirroring the legacy "layers first" ordering) and is pickaxe
+        // mineable at stone tool tier.
+        org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerBlocks()
+            .forEach((id, block) -> {
+                net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> oreReplaceable =
+                    id.getPath().startsWith("deepslate_")
+                        ? net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES
+                        : net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES;
+                tag(oreReplaceable).add(ResourceKey.create(Registries.BLOCK, id));
+                tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                    .add(ResourceKey.create(Registries.BLOCK, id));
+                tag(net.minecraft.tags.BlockTags.NEEDS_STONE_TOOL)
+                    .add(ResourceKey.create(Registries.BLOCK, id));
+            });
     }
 
     private void add(String tagPath, String blockPath) {

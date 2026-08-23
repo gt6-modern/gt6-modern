@@ -60,6 +60,9 @@ public final class Gt6Items {
         registerSmallOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
+    // T127G task 7 (D093): stone-layer block items (8 rocks x 2 hosts).
+    private static final Map<ResourceLocation, Supplier<? extends Item>> STONE_LAYER_ITEMS =
+        registerStoneLayerItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> FLUID_BUCKETS =
         registerFluidBuckets();
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_MACHINE_BLOCK_ITEMS =
@@ -160,6 +163,10 @@ public final class Gt6Items {
 
     public static Map<ResourceLocation, Supplier<? extends Item>> oreBlockItems() {
         return ORE_BLOCK_ITEMS;
+    }
+
+    public static Map<ResourceLocation, Supplier<? extends Item>> stoneLayerBlockItems() {
+        return STONE_LAYER_ITEMS;
     }
 
     public static Map<ResourceLocation, Supplier<? extends Item>> catalogFormItems() {
@@ -367,8 +374,21 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
-    private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {
+    /** T127G task 7 (D093): stone-layer block items for the Overworld slice. */
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), block, new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate stone-layer Item: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             ResourceLocation id = family.deepslateId();
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(

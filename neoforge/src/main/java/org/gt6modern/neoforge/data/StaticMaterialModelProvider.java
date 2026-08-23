@@ -66,6 +66,28 @@ public final class StaticMaterialModelProvider implements DataProvider {
                 ));
             }
         }
+        // T127G task 7 (D093): stone-layer blocks are host cubes tinted with
+        // the rock material color (stone host above, deepslate host below).
+        var registry = org.gt6modern.core.material.StarterMaterials.createRegistry();
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            var material = registry.require(definition.material());
+            writes.add(DataProvider.saveStable(
+                cache,
+                stoneModel(material, false),
+                blockModelPath(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    definition.stoneBlock().namespace(), definition.stoneBlock().path()
+                ))
+            ));
+            writes.add(DataProvider.saveStable(
+                cache,
+                stoneModel(material, true),
+                blockModelPath(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    definition.deepslateBlock().namespace(),
+                    definition.deepslateBlock().path()
+                ))
+            ));
+        }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
 
@@ -106,6 +128,28 @@ public final class StaticMaterialModelProvider implements DataProvider {
         model.addProperty("parent", "minecraft:item/generated");
         model.add("textures", textures);
         model.add("neoforge_data", neoForgeData);
+        return model;
+    }
+
+    private static JsonObject stoneModel(
+        org.gt6modern.core.material.Material material,
+        boolean deepslate
+    ) {
+        String host = deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone";
+        var profile = StarterMaterialTextureCatalog.profile(material);
+
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", host);
+        textures.addProperty("host", host);
+
+        JsonArray elements = new JsonArray();
+        elements.add(cubeElement("#host", profile.colorHex()));
+
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        model.addProperty("render_type", "minecraft:cutout_mipped");
+        model.add("textures", textures);
+        model.add("elements", elements);
         return model;
     }
 

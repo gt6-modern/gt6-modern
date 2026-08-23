@@ -220,6 +220,36 @@ class StarterWorldgenResourcesTest {
         assertEquals("gt6modern:vanilla_clay_pit", clay.get("features").getAsString());
         assertEquals("top_layer_modification", clay.get("step").getAsString());
 
+        // T127G task 7 (D093): the Overworld stone layers ride the
+        // underground-ores step; the add_gt6_stone_layers modifier id sorts
+        // before the other GT underground-ores modifiers, so the layer pass
+        // runs first (legacy "MUST BE FIRST", Loader_Worldgen.java L59).
+        JsonObject stoneLayerConfigured = load(
+            "/data/gt6modern/worldgen/configured_feature/overworld_stone_layers.json"
+        );
+        assertEquals("gt6modern:stone_layer", stoneLayerConfigured.get("type").getAsString());
+        assertEquals(0, stoneLayerConfigured.getAsJsonObject("config").size());
+
+        JsonObject stoneLayerPlaced = load(
+            "/data/gt6modern/worldgen/placed_feature/overworld_stone_layers.json"
+        );
+        assertEquals(
+            "gt6modern:overworld_stone_layers",
+            stoneLayerPlaced.get("feature").getAsString()
+        );
+        assertEquals(0, stoneLayerPlaced.getAsJsonArray("placement").size());
+
+        JsonObject stoneLayers = load(
+            "/data/gt6modern/neoforge/biome_modifier/add_gt6_stone_layers.json"
+        );
+        assertEquals("neoforge:add_features", stoneLayers.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", stoneLayers.get("biomes").getAsString());
+        assertEquals(
+            "gt6modern:overworld_stone_layers",
+            stoneLayers.get("features").getAsString()
+        );
+        assertEquals("underground_ores", stoneLayers.get("step").getAsString());
+
         JsonObject eligibleBiomes = load(
             "/data/gt6modern/tags/worldgen/biome/clay_pit_eligible.json"
         );

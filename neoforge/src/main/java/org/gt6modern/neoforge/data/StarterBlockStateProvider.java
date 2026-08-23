@@ -47,6 +47,12 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
             }
         }
+        // T127G task 7 (D093): stone-layer blockstates + items (models come
+        // from StaticMaterialModelProvider's tinted host cubes).
+        Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> simpleBlockWithItem(
+            block.get(),
+            new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
+        ));
         horizontalBlock(
             Gt6Blocks.KINETIC_CRUSHER.get(),
             state -> machineStateModel(

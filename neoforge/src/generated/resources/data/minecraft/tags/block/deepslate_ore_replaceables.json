@@ -1,0 +1,12 @@
+{
+  "values": [
+    "gt6modern:deepslate_basalt",
+    "gt6modern:deepslate_andesite",
+    "gt6modern:deepslate_marble",
+    "gt6modern:deepslate_limestone",
+    "gt6modern:deepslate_granite_black",
+    "gt6modern:deepslate_granite_red",
+    "gt6modern:deepslate_granite",
+    "gt6modern:deepslate_diorite"
+  ]
+}

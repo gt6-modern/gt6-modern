@@ -41,6 +41,10 @@ public final class Gt6Blocks {
         registerCatalogStandaloneBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> ORE_BLOCKS =
         registerOreBlocks();
+    // T127G task 7 (D093): the Overworld stone-layer block family
+    // (8 rocks x stone/deepslate hosts).
+    private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_BLOCKS =
+        registerStoneLayerBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation KINETIC_CRUSHER_ID =
@@ -101,6 +105,10 @@ public final class Gt6Blocks {
         return ORE_BLOCKS;
     }
 
+    public static Map<ResourceLocation, Supplier<Block>> stoneLayerBlocks() {
+        return STONE_LAYER_BLOCKS;
+    }
+
     public static Map<ResourceLocation, Supplier<Block>> catalogFormBlocks() {
         return CATALOG_FORM_BLOCKS;
     }
@@ -122,6 +130,7 @@ public final class Gt6Blocks {
         ids.addAll(CATALOG_STANDALONE_BLOCKS.keySet());
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
         ids.addAll(MACHINE_BLOCKS.keySet());
+        ids.addAll(STONE_LAYER_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
     }
@@ -243,8 +252,50 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(blocks);
     }
 
-    private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
+    /**
+     * T127G task 7 (D093): stone-layer blocks for the Overworld layer slice -
+     * vanilla-stone-tier hardness (legacy BlockStones ride the vanilla
+     * {@code Material.rock} family; the exact legacy multipliers stay with the
+     * future rock-dust/hammer batch).
+     */
+    private static Map<ResourceLocation, Supplier<Block>> registerStoneLayerBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            registerStoneLayerBlock(
+                blocks, ResourceLocation.fromNamespaceAndPath(
+                    definition.stoneBlock().namespace(), definition.stoneBlock().path()
+                )
+            );
+            registerStoneLayerBlock(
+                blocks, ResourceLocation.fromNamespaceAndPath(
+                    definition.deepslateBlock().namespace(),
+                    definition.deepslateBlock().path()
+                )
+            );
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static void registerStoneLayerBlock(
+        Map<ResourceLocation, Supplier<Block>> blocks,
+        ResourceLocation id
+    ) {
+        Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
+            id.getPath(),
+            BlockBehaviour.Properties.of()
+                .strength(1.5F, 6.0F)
+                .sound(SoundType.STONE)
+        );
+        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
+        if (duplicate != null) {
+            throw new IllegalStateException(
+                "Duplicate stone-layer Block registration: " + id
+            );
+        }
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             registerOreBlock(blocks, family.stoneId());
             registerOreBlock(blocks, family.deepslateId());
@@ -326,6 +377,26 @@ public final class Gt6Blocks {
                 "Expected 332 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
+        // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
+        if (STONE_LAYER_BLOCKS.size() != 16) {
+            throw new IllegalStateException(
+                "Expected 16 stone-layer Blocks, found " + STONE_LAYER_BLOCKS.size()
+            );
+        }
+        STONE_LAYER_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException(
+                    "Stone-layer Block registry mismatch: " + id
+                );
+            }
+            if (block.get().asItem()
+                    != Gt6Items.stoneLayerBlockItems().get(id).get()) {
+                throw new IllegalStateException(
+                    "Stone-layer Block does not resolve to its matching BlockItem: "
+                        + id
+                );
+            }
+        });
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {
             Block block = entry.getValue().get();
             ResourceLocation actualId = BuiltInRegistries.BLOCK.getKey(block);

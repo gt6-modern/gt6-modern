@@ -25,6 +25,11 @@ public final class Gt6Worldgen {
     // T127G task 6 (D092): legacy WorldgenOresSmall Overworld slice.
     public static final DeferredHolder<Feature<?>, Gt6SmallOreFeature>
         SMALL_ORE = FEATURES.register("small_ore", Gt6SmallOreFeature::new);
+    // T127G task 7 (D093): legacy WorldgenStoneLayers Overworld slice
+    // ("MUST BE FIRST" in legacy; the biome modifier id sorts it ahead of the
+    // other underground-ores GT features).
+    public static final DeferredHolder<Feature<?>, Gt6StoneLayerFeature>
+        STONE_LAYER = FEATURES.register("stone_layer", Gt6StoneLayerFeature::new);
 
     public static final DeferredHolder<Feature<?>, VanillaClayPitFeature> VANILLA_CLAY_PIT =
         FEATURES.register("vanilla_clay_pit", VanillaClayPitFeature::new);

@@ -26,8 +26,9 @@ class ChemistryMaterialsTest {
         }
         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 T127G task 4
         // vein-role materials (D089) + 12 task 5 bedrock-ore primaries (D091)
-        // + 7 task 6 small-ore primaries (D092).
-        assertEquals(128, registry.size());
+        // + 7 task 6 small-ore primaries (D092) + 8 task 7 stone-layer
+        // rocks (D093).
+        assertEquals(136, registry.size());
     }
 
     @Test

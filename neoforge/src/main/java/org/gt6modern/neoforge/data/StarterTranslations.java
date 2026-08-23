@@ -34,6 +34,7 @@ public final class StarterTranslations {
             );
         }
         addDeepslateOreTranslations(translations, locale);
+        addStoneLayerTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
     }
@@ -71,6 +72,62 @@ public final class StarterTranslations {
                 );
             }
         }
+    }
+
+    /**
+     * T127G task 7 (D093): the Overworld stone-layer block family. English
+     * names follow the legacy T120 oreDictionaryNames (GraniteRed/Black carry
+     * the legacy {@code setLocal("Red Granite"/"Black Granite")} aliases);
+     * deepslate hosts use the same 深层 prefix as the ore family.
+     */
+    private static void addStoneLayerTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            String path = definition.material().value().path();
+            String english = stoneLayerEnglishName(path);
+            String chineseName = stoneLayerChineseName(path);
+            translations.put(
+                "block.gt6modern." + definition.stoneBlock().path(),
+                chinese ? chineseName : english
+            );
+            translations.put(
+                "block.gt6modern." + definition.deepslateBlock().path(),
+                chinese ? "深层" + chineseName : "Deepslate " + english
+            );
+        }
+    }
+
+    private static String stoneLayerEnglishName(String path) {
+        return switch (path) {
+            case "basalt" -> "Basalt";
+            case "andesite" -> "Andesite";
+            case "marble" -> "Marble";
+            case "limestone" -> "Limestone";
+            case "granite_black" -> "Black Granite"; // legacy setLocal alias, MT.java L3830
+            case "granite_red" -> "Red Granite"; // legacy setLocal alias, MT.java L3829
+            case "granite" -> "Granite";
+            case "diorite" -> "Diorite";
+            default -> throw new IllegalArgumentException(
+                "Unknown stone layer rock: " + path
+            );
+        };
+    }
+
+    private static String stoneLayerChineseName(String path) {
+        return switch (path) {
+            case "basalt" -> "玄武岩";
+            case "andesite" -> "安山岩";
+            case "marble" -> "大理石";
+            case "limestone" -> "石灰岩";
+            case "granite_black" -> "黑花岗岩";
+            case "granite_red" -> "红花岗岩";
+            case "granite" -> "花岗岩";
+            case "diorite" -> "闪长岩";
+            default -> throw new IllegalArgumentException(
+                "Unknown stone layer rock: " + path
+            );
+        };
     }
 
     private static void addCompleteCatalogTranslations(

@@ -190,6 +190,18 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G task 7 stone-layer extension (D093). Placeholder shape family:
+        // the legacy stone shape sets are not ported yet (same D081 placeholder
+        // policy); the rocks derive no item textures this batch, only the
+        // tinted stone-layer block models.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.StoneLayerMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate stone-layer material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

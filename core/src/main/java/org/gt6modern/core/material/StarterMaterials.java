@@ -138,6 +138,10 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G task 7 stone-layer extension (D093): W-F Overworld rock slice.
+        for (Material material : StoneLayerMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

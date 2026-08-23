@@ -124,6 +124,15 @@ public final class Gt6ItemStateAudit {
                 ItemStateOwnership.STATELESS_MATERIAL_FORM,
                 MATERIAL_RATIONALE
             )));
+        // T127G task 7 (D093): stone-layer BlockItems are stateless
+        // material-derived blocks (same ownership class as the ore family).
+        Gt6Items.stoneLayerBlockItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_MATERIAL_FORM,
+                MATERIAL_RATIONALE
+            )
+        ));
         declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,

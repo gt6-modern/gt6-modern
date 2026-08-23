@@ -105,7 +105,21 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(2_887, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091)
+        assertEquals(2_903, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093)
+        // T127G task 7 (D093): the Overworld stone-layer family.
+        assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());
+        for (String path : new String[] {
+            "basalt", "deepslate_basalt", "andesite", "marble", "limestone",
+            "granite_black", "granite_red", "granite", "diorite",
+            "deepslate_granite"
+        }) {
+            org.junit.jupiter.api.Assertions.assertTrue(
+                Gt6Blocks.stoneLayerBlocks().containsKey(
+                    ResourceLocation.fromNamespaceAndPath("gt6modern", path)
+                ),
+                "Missing stone layer block: " + path
+            );
+        }
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
