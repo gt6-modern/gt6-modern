@@ -19,7 +19,7 @@ class Gt6ItemsTest {
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
         assertEquals(803, Gt6Items.materialFormItems().size());
-        assertEquals(292, Gt6Items.oreBlockItems().size());
+        assertEquals(330, Gt6Items.oreBlockItems().size());
         assertEquals(326, Gt6Items.catalogFormItems().size());
         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
         assertEquals(101, Gt6Items.catalogBlockItems().size());

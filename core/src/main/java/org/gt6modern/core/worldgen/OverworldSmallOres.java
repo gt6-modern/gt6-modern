@@ -13,9 +13,11 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.material.BedrockOreMaterials;
 
 /**
- * T127G task 6 (D092) small-ore catalog: the 38 Overworld unconditional
- * small-ore registrations of Loader_Worldgen.java L800-L835 plus L848,
- * migrated for the Overworld dimension slice only.
+ * T127G task 6 (D092) small-ore catalog: the complete Overworld unconditional
+ * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
+ * L800-L835 plus L848, and (since the review-round counting erratum) the 19
+ * already-registered GEN_GEMS loop expansions of L878 — 56 definitions in
+ * total, migrated for the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
  * ({@code new WorldgenOresSmall(name, T, minY, maxY, amount, primary, lists...)}).
@@ -25,8 +27,9 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * the 1.21.1 signed band, preserving relative depth) with the bottom clamped
  * at -60 (above the modern bedrock floor, matching the deepest D088 band
  * precedent). The 23 condition-gated entries (AA/AE/ARS/HEX/TC/IHL/Ancient
- * Debris), the pure other-dimension entries and the GEN_GEMS loop template
- * (L878) are not part of this batch.</p>
+ * Debris), the pure other-dimension entries, the custom-slot template and the
+ * four not-yet-registered GEN_GEMS materials (jasper/tigereye/aventurine/
+ * fluorite) are not part of this batch.</p>
  */
 public final class OverworldSmallOres {
     public static final NamespacedId CATALOG_ID = NamespacedId.parse(
@@ -109,7 +112,36 @@ public final class OverworldSmallOres {
         // L835 ore.small.zeolite (1, 250, 1, MT.OREMATS.Zeolite)
         smallOre("zeolite", -60, 186, 1, MaterialId.gt6Modern("zeolite")),
         // L848 ore.small.sulfur (5, 15, 8, MT.S)
-        smallOre("sulfur", -59, -49, 8, MaterialId.gt6Modern("sulfur"))
+        smallOre("sulfur", -59, -49, 8, MaterialId.gt6Modern("sulfur")),
+        // L878 GEN_GEMS dynamic loop (T127G task 6 review round, D092
+        // completion): legacy registers one small ore per material carrying
+        // TD.Properties.RANDOM_SMALL_GEM_ORE (MT.java sapphire L209 / emerald
+        // L210 / garnet L211 factories) at (5, 250, 1, gem, GEN_GEMS); GEN_GEMS
+        // contains GEN_OVERWORLD (CS.java L965), so these are Overworld
+        // unconditional. The loop runs after every fixed registration, so the
+        // appended order matches the legacy Overworld roll stream. The 19
+        // already-registered flag materials migrate; jasper/tigereye/
+        // aventurine/fluorite are not registered yet and stay deferred with
+        // their own future material batch.
+        smallOre("blue_sapphire", -59, 186, 1, MaterialId.gt6Modern("blue_sapphire")),
+        smallOre("orange_sapphire", -59, 186, 1, MaterialId.gt6Modern("orange_sapphire")),
+        smallOre("yellow_sapphire", -59, 186, 1, MaterialId.gt6Modern("yellow_sapphire")),
+        smallOre("green_sapphire", -59, 186, 1, MaterialId.gt6Modern("green_sapphire")),
+        smallOre("purple_sapphire", -59, 186, 1, MaterialId.gt6Modern("purple_sapphire")),
+        smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
+        smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
+        smallOre("aquamarine", -59, 186, 1, MaterialId.gt6Modern("aquamarine")),
+        smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
+        smallOre("bixbite", -59, 186, 1, MaterialId.gt6Modern("bixbite")),
+        smallOre("goshenite", -59, 186, 1, MaterialId.gt6Modern("goshenite")),
+        smallOre("heliodor", -59, 186, 1, MaterialId.gt6Modern("heliodor")),
+        smallOre("morganite", -59, 186, 1, MaterialId.gt6Modern("morganite")),
+        smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
+        smallOre("pyrope", -59, 186, 1, MaterialId.gt6Modern("pyrope")),
+        smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
+        smallOre("uvarovite", -59, 186, 1, MaterialId.gt6Modern("uvarovite")),
+        smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),
+        smallOre("spessartine", -59, 186, 1, MaterialId.gt6Modern("spessartine"))
     ));
 
     private OverworldSmallOres() {

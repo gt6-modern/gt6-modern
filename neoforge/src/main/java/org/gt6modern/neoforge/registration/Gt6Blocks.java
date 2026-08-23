@@ -319,10 +319,11 @@ public final class Gt6Blocks {
         // + 12 T127G task 5 bedrock-ore primaries (D091)
         // + 9 T127G task 6 ore families (D092: 7 SmallOreMaterials incl.
         // pyrite/sulfur, bulk zinc/bismuth extraTags) — 109 families x 2,
-        // plus 37 small-ore materials x 2 host variants.
-        if (ORE_BLOCKS.size() != 292) {
+        // plus 56 small-ore materials x 2 host variants (37 fixed + 19
+        // GEN_GEMS loop expansions).
+        if (ORE_BLOCKS.size() != 330) {
             throw new IllegalStateException(
-                "Expected 292 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 330 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {
