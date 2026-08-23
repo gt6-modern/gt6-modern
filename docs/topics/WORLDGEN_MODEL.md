@@ -584,7 +584,7 @@ Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
 signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
 [−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
 
-Block family: the 37 primaries derive host-aware `small_<m>_ore` /
+Block family: the 57 primaries derive host-aware `small_<m>_ore` /
 `deepslate_small_<m>_ore` blocks at legacy hardness 1.0 (Loader_Ores.java
 L69) with `c:small_ores/<m>` item tags; drops stay the D008 self-drop
 placeholder (the legacy crushed/gem-quality selector of Drops_SmallOre.java
