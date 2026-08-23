@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78655,
+  "materialFormVariantCount": 78656,
   "standaloneItemCount": 1397,
   "standaloneBlockCount": 101,
-  "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities and exact OP conditions, force lists and blacklists; it is not a Cartesian product.",
+  "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
   "variantRepresentation": {
     "runtimeIdentity": "One form container plus a stable namespaced material Data Component; no numeric ordinals and no registry Cartesian product.",
-    "obtainability": "DEFERRED_RECIPE",
+    "obtainability": "DEFERRED_RECIPE unless reviewedVariantAdditions records a narrower runtime source.",
     "presentation": "Registry model and form translation are container-owned; material translation and tint are selected from the material identity."
   },
   "forms": [
@@ -58555,7 +58555,7 @@
     },
     {
       "materialId": "gt6modern:meteoric_iron",
-      "variantCount": 136,
+      "variantCount": 137,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -58618,6 +58618,7 @@
         "minecart_wheels",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -96916,6 +96917,15 @@
         "tool_sword",
         "wire_fine"
       ]
+    }
+  ],
+  "reviewedVariantAdditions": [
+    {
+      "batchId": "t127g-w-f1-surface-rocks",
+      "materialId": "gt6modern:meteoric_iron",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_F1_WORLDGEN",
+      "reason": "WorldgenRocks.java L63 emits OP.oreRaw.mat(MT.MeteoricIron, 1); raw_ore_chunk is a different prefix and is not an equivalent payload."
     }
   ],
   "standaloneItems": [

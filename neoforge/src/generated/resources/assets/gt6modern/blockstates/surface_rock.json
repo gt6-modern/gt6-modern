@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "variant=flint": {
+      "model": "gt6modern:block/surface_rock_flint"
+    },
+    "variant=meteoric_iron_raw_ore": {
+      "model": "gt6modern:block/surface_rock_meteoric_iron_raw_ore"
+    },
+    "variant=meteoric_iron_rock": {
+      "model": "gt6modern:block/surface_rock_meteoric_iron_rock"
+    },
+    "variant=stone_rock": {
+      "model": "gt6modern:block/surface_rock_stone_rock"
+    }
+  }
+}
