@@ -11,6 +11,18 @@ import org.junit.jupiter.api.Test;
 
 class VanillaClayPitFeatureTest {
     @Test
+    void legacyScanBoundsUseTheHighestWaterBlockRatherThanTheFillBoundary() {
+        assertEquals(78, VanillaClayPitFeature.upperScanY(320, 63, 16));
+        assertEquals(54, VanillaClayPitFeature.lowerScanY(-64, 63, 8));
+    }
+
+    @Test
+    void scanBoundsStayInsideCustomBuildHeight() {
+        assertEquals(79, VanillaClayPitFeature.upperScanY(80, 63, 32));
+        assertEquals(48, VanillaClayPitFeature.lowerScanY(48, 63, 32));
+    }
+
+    @Test
     void onlyConfiguredPlainsAndSavannaBiomesAreEligible() {
         assertTrue(VanillaClayPitFeature.isAllowedBiome(true));
         assertFalse(VanillaClayPitFeature.isAllowedBiome(false));

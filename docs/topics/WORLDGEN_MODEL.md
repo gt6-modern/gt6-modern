@@ -269,8 +269,11 @@ compatibility with every optional biome in the old string sets. The biome
 modifier independently limits activation to `#minecraft:is_overworld`.
 
 The configured feature uses chance 1/divider 320, at most seven counted or
-placed target layers, and the legacy scan interval from sea level +16 through
-sea level −8 inclusive. The pre-loop cover probe remains the legacy fixed Y=71
+placed target layers, and the legacy scan interval from the highest water block
+Y +16 through Y −8 inclusive. Minecraft's modern `getSeaLevel()` is the liquid
+fill boundary, so the adapter subtracts one first; the standard Overworld
+therefore preserves the legacy Y=78..54 interval. The pre-loop cover probe
+remains the legacy fixed Y=71
 (clamped only when a custom dimension excludes that height). Dirt, Coarse Dirt
 or Podzol under logs, leaves, pumpkins or melons is protected before a column
 starts. Clay, the dirt family or sand can start the pit; after it starts,

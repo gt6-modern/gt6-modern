@@ -154,13 +154,15 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
         int x,
         int z
     ) {
-        int upperBound = Math.min(
-            level.getMaxBuildHeight() - 1,
-            level.getSeaLevel() + config.upperSeaLevelOffset()
+        int upperBound = upperScanY(
+            level.getMaxBuildHeight(),
+            level.getSeaLevel(),
+            config.upperSeaLevelOffset()
         );
-        int lowerBound = Math.max(
+        int lowerBound = lowerScanY(
             level.getMinBuildHeight(),
-            level.getSeaLevel() - config.lowerSeaLevelOffset()
+            level.getSeaLevel(),
+            config.lowerSeaLevelOffset()
         );
         int generatedLayers = 0;
 
@@ -196,6 +198,18 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
             }
             above = state;
         }
+    }
+
+    static int upperScanY(int maximumBuildHeight, int seaLevel, int upperSeaLevelOffset) {
+        return Math.min(maximumBuildHeight - 1, highestWaterBlockY(seaLevel) + upperSeaLevelOffset);
+    }
+
+    static int lowerScanY(int minimumBuildHeight, int seaLevel, int lowerSeaLevelOffset) {
+        return Math.max(minimumBuildHeight, highestWaterBlockY(seaLevel) - lowerSeaLevelOffset);
+    }
+
+    private static int highestWaterBlockY(int seaLevel) {
+        return seaLevel - 1;
     }
 
     static int clampBuildY(WorldGenLevel level, int y) {
