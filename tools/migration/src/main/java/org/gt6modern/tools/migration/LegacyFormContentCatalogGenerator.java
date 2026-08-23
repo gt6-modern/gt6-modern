@@ -41,7 +41,7 @@ public final class LegacyFormContentCatalogGenerator {
     private static final String RESOLUTION_FILE =
         "migration/resolutions/003-t127b-forms-items-blocks.json";
     private static final String REVIEWED_VARIANT_ADDITIONS =
-        "migration/reviewed/form-variant-additions.json";
+        "migration/overrides/form-variant-additions.json";
     private static final Pattern CAMEL_BOUNDARY = Pattern.compile("([a-z0-9])([A-Z])");
     private static final Pattern TOKEN = Pattern.compile("(?<![A-Za-z0-9_.])([A-Z][A-Z0-9_]{1,})(?![A-Za-z0-9_])");
     private static final Gson GSON = new GsonBuilder()
