@@ -655,10 +655,11 @@ default amount, successful placements are Stone `rock_gt` 1/2, vanilla Flint
 planner has its own stable `(world seed, dimension, feature id, chunk x/z)`
 identity, so generating chunks in another order cannot change the result.
 
-Data packs may set amount only in the closed 1..256 range: 256 is the exact
-capacity of the replacement-sampled chunk grid, so larger values cannot add a
-distinct target and are rejected before chunk generation. Probability remains
-strictly positive. The bundled configuration stays amount 2/probability 3.
+Data packs may set amount only in the closed 1..256 range. This finite safety
+policy is aligned with the replacement-sampled chunk grid's 256-cell hard
+capacity; it does not imply that 256 samples necessarily occupy every cell.
+Larger draw counts remain rejected before chunk generation, probability stays
+strictly positive, and the bundled configuration remains amount 2/probability 3.
 
 The platform checks the chunk's 4×4 noise-biome samples at sea level against
 `gt6modern:surface_rock_eligible`. The bundled list is deliberately vanilla:
