@@ -114,6 +114,68 @@ class WorldgenAuditPolicyTest {
     }
 
     @Test
+    void replacementRejectsVanillaCoalOreWhileTrackingTheCoalFamilyVeinOres() {
+        // T127G W-A1 (D088): vanilla coal features are removed, so their blocks must
+        // be absent; the GT6 coal-family/bauxite/ilmenite ore blocks are tracked and
+        // satisfy the replacement gate.
+        WorldgenDistributionAccumulator valid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        valid.recordOre(
+            0,
+            32,
+            0,
+            NamespacedId.parse("gt6modern:lignite_ore"),
+            PLAINS
+        );
+        valid.recordOre(
+            1,
+            32,
+            0,
+            NamespacedId.parse("gt6modern:bauxite_ore"),
+            PLAINS
+        );
+        valid.recordVein(new WorldgenVeinIdentity(
+            0,
+            0,
+            OreVeinId.gt6Modern("starter_lignite"),
+            9L
+        ));
+        assertDoesNotThrow(() -> WorldgenAuditPolicy.requireValid(valid.snapshot()));
+
+        WorldgenDistributionAccumulator invalid = accumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        invalid.recordOre(
+            0,
+            -16,
+            0,
+            NamespacedId.parse("gt6modern:deepslate_iron_ore"),
+            PLAINS
+        );
+        invalid.recordVein(new WorldgenVeinIdentity(
+            0,
+            0,
+            OreVeinId.gt6Modern("starter_iron"),
+            9L
+        ));
+        invalid.recordOre(
+            1,
+            16,
+            0,
+            NamespacedId.parse("minecraft:coal_ore"),
+            PLAINS
+        );
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(invalid.snapshot())
+        );
+        assertTrue(
+            exception.getMessage().contains("replacement_contains_vanilla_overworld_coal_ore")
+        );
+    }
+
+    @Test
     void netherGoldIsRejectedFromBothOverworldModes() {
         WorldgenDistributionAccumulator accumulator = accumulator(
             WorldgenAuditMode.VANILLA_BASELINE

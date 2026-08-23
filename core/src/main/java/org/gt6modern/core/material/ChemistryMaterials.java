@@ -20,13 +20,23 @@ import java.util.Set;
  * the modern kind name covers any fixed composition, not only metal alloys.</p>
  */
 public final class ChemistryMaterials {
+    public static final MaterialId BAUXITE_ID = MaterialId.gt6Modern("bauxite");
+    public static final MaterialId ILMENITE_ID = MaterialId.gt6Modern("ilmenite");
+
     // MT.OREMATS.Bauxite, legacy id 9105, MT.java L3749:
     // setMcfg(0, TiO2 1U, Ilmenite 2U, Al2O3 2U), heat(2800), SET_DULL 200/100/0.
+    // ORE_FORMS added by the T127G W-A1 worldgen batch (D088): the legacy ore.large.bauxite
+    // vein (Loader_Worldgen.java L890) places Bauxite in the top/bottom/between roles, so
+    // the host ore blocks (and their ORE_FORMS-gated crushed forms) are required content.
     public static final Material BAUXITE = Material.alloy(
-        MaterialId.gt6Modern("bauxite"),
+        BAUXITE_ID,
         new ThermalProperties(2800, 5600),
         new RgbaColor(200, 100, 0, 255),
-        Set.of(MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("rutile"), 1),
             new MaterialComponent(MaterialId.gt6Modern("ilmenite"), 2),
@@ -36,11 +46,17 @@ public final class ChemistryMaterials {
 
     // MT.OREMATS.Ilmenite, legacy id 9120, MT.java L3748:
     // uumMcfg(0, Fe 1U, Ti 1U, O 3U); no heat() call -> legacy defaults 1000/3000.
+    // ORE_FORMS added by the T127G W-A1 worldgen batch (D088): the legacy ore.large.bauxite
+    // vein (Loader_Worldgen.java L890) places Ilmenite in the spread role.
     public static final Material ILMENITE = Material.alloy(
-        MaterialId.gt6Modern("ilmenite"),
+        ILMENITE_ID,
         new ThermalProperties(1000, 3000),
         new RgbaColor(70, 55, 50, 255),
-        Set.of(MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
             new MaterialComponent(MaterialId.gt6Modern("titanium"), 1),

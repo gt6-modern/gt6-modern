@@ -26,7 +26,12 @@ class Gt6BlocksTest {
         "lignite_ore",
         "deepslate_lignite_ore",
         "oil_shale_ore",
-        "deepslate_oil_shale_ore"
+        "deepslate_oil_shale_ore",
+        // T127G W-A1 vein ores (D088).
+        "bauxite_ore",
+        "deepslate_bauxite_ore",
+        "ilmenite_ore",
+        "deepslate_ilmenite_ore"
     );
 
     @Test
@@ -37,7 +42,7 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(14, Gt6Blocks.oreBlocks().size());
+        assertEquals(18, Gt6Blocks.oreBlocks().size());
         assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
     }
 
@@ -86,7 +91,7 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(2_569, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores
+        assertEquals(2_573, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());

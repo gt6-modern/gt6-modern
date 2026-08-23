@@ -287,11 +287,12 @@ public final class Gt6Blocks {
                 throw new IllegalStateException("Catalog transport BlockItem mismatch: " + id);
             }
         });
-        // 4 starter ores + 3 T127G coal-family ores (coal/lignite/oil_shale), each with
-        // a stone and a deepslate host variant.
-        if (ORE_BLOCKS.size() != 14) {
+        // 4 starter ores + 3 T127G coal-family ores (coal/lignite/oil_shale)
+        // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088), each with a stone
+        // and a deepslate host variant.
+        if (ORE_BLOCKS.size() != 18) {
             throw new IllegalStateException(
-                "Expected fourteen host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected eighteen host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {

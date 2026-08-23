@@ -88,11 +88,14 @@ class ChemistryMaterialsTest {
         new MaterialFormVariant(ChemistryMaterials.SODIUM_HYDROXIDE, StarterMaterialForms.TINY_DUST);
         assertThrows(IllegalArgumentException.class, () -> new MaterialFormVariant(
             ChemistryMaterials.POTASSIUM_HYDROXIDE, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY));
-        // Processed-ore capability without world ore blocks: the new materials deliberately do
-        // not carry ORE_FORMS (the host derives ore blocks from it); their ore-block content
-        // batch is still pending.
+        // T127G W-A1 (D088): Bauxite and Ilmenite now carry ORE_FORMS because the legacy
+        // ore.large.bauxite vein places them as real blocks; the pure chemicals and Rutile
+        // stay processed-ore-only without world ore blocks.
         assertTrue(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_PROCESSING));
-        assertFalse(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_FORMS));
+        assertTrue(ChemistryMaterials.BAUXITE.hasTag(MaterialTags.ORE_FORMS));
+        assertTrue(ChemistryMaterials.ILMENITE.hasTag(MaterialTags.ORE_FORMS));
+        assertFalse(ChemistryMaterials.RUTILE.hasTag(MaterialTags.ORE_FORMS));
+        assertFalse(ChemistryMaterials.POTASSIUM_ALUMINATE.hasTag(MaterialTags.ORE_FORMS));
         assertTrue(ChemistryMaterials.POTASSIUM_ALUMINATE.hasTag(MaterialTags.DUST_FORMS));
     }
 }

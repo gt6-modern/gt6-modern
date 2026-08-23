@@ -86,6 +86,23 @@ class StarterWorldgenResourcesTest {
             value -> value.getAsString().contains("nether")
         ));
 
+        // T127G W-A1 (D088): the coal-family veins replace the two vanilla Overworld
+        // coal placed features in the same data change that enables them.
+        JsonObject removedCoal = load(
+            "/data/gt6modern/neoforge/biome_modifier/remove_vanilla_overworld_coal.json"
+        );
+        assertEquals("neoforge:remove_features", removedCoal.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", removedCoal.get("biomes").getAsString());
+        assertEquals("underground_ores", removedCoal.get("steps").getAsString());
+        assertEquals(
+            List.of(
+                "minecraft:ore_coal_upper",
+                "minecraft:ore_coal_lower"
+            ),
+            removedCoal.getAsJsonArray("features").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
+
         JsonObject cleanup = load(
             "/data/gt6modern/neoforge/biome_modifier/"
                 + "add_vanilla_noise_vein_cleanup.json"

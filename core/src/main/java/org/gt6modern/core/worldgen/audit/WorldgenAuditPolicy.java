@@ -16,6 +16,15 @@ public final class WorldgenAuditPolicy {
         "minecraft:gold_ore",
         "minecraft:deepslate_gold_ore"
     );
+    /**
+     * T127G W-A1 (D088): the two vanilla Overworld coal placed features
+     * (ore_coal_upper / ore_coal_lower) are removed together with enabling the
+     * legacy coal-family large veins, so their blocks must be absent too.
+     */
+    public static final Set<NamespacedId> VANILLA_OVERWORLD_COAL_ORES = ids(
+        "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore"
+    );
     public static final NamespacedId NETHER_GOLD_ORE = NamespacedId.parse(
         "minecraft:nether_gold_ore"
     );
@@ -31,12 +40,22 @@ public final class WorldgenAuditPolicy {
         "gt6modern:gold_ore",
         "gt6modern:deepslate_gold_ore",
         "gt6modern:tin_ore",
-        "gt6modern:deepslate_tin_ore"
+        "gt6modern:deepslate_tin_ore",
+        // T127G W-A1 (D088): ore.large.lignite/coal/bauxite placement materials.
+        "gt6modern:lignite_ore",
+        "gt6modern:deepslate_lignite_ore",
+        "gt6modern:coal_ore",
+        "gt6modern:deepslate_coal_ore",
+        "gt6modern:bauxite_ore",
+        "gt6modern:deepslate_bauxite_ore",
+        "gt6modern:ilmenite_ore",
+        "gt6modern:deepslate_ilmenite_ore"
     );
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
 
     static {
         TreeSet<NamespacedId> all = new TreeSet<>(VANILLA_OVERWORLD_METAL_ORES);
+        all.addAll(VANILLA_OVERWORLD_COAL_ORES);
         all.add(NETHER_GOLD_ORE);
         all.addAll(VANILLA_NOISE_VEIN_RAW_BLOCKS);
         all.addAll(GT6_REPLACEMENT_ORES);
@@ -74,6 +93,9 @@ public final class WorldgenAuditPolicy {
             case GT6_REPLACEMENT -> {
                 if (vanillaTotal != 0) {
                     violations.add("replacement_contains_vanilla_overworld_metal_ore");
+                }
+                if (snapshot.blockTotal(VANILLA_OVERWORLD_COAL_ORES) != 0) {
+                    violations.add("replacement_contains_vanilla_overworld_coal_ore");
                 }
                 if (vanillaNoiseVeinRawTotal != 0) {
                     violations.add("replacement_contains_vanilla_noise_vein_raw_block");

@@ -24,11 +24,14 @@ import java.util.Set;
  * following the D081 precedent that components are owned by their own batches.</p>
  */
 public final class CoalFamilyMaterials {
+    public static final MaterialId COAL_ID = MaterialId.gt6Modern("coal");
+    public static final MaterialId LIGNITE_ID = MaterialId.gt6Modern("lignite");
+
     // MT.Coal, legacy id 8334, MT.java L1522:
     // coal(8334, "Coal", SET_LIGNITE, 70, 70, 70, 255, ...).setBurning(DarkAsh, U4)
     // .uumMcfg(0, C 1U).setSmelting(C, U2).heat(1700, C.mBoilingPoint = 4300).
     public static final Material COAL = Material.alloy(
-        MaterialId.gt6Modern("coal"),
+        COAL_ID,
         new ThermalProperties(1700, 4300),
         new RgbaColor(70, 70, 70, 255),
         Set.of(
@@ -62,7 +65,7 @@ public final class CoalFamilyMaterials {
     // coal(8337, "Lignite", SET_LIGNITE, 100, 70, 70, 255, ...).setBurning(DarkAsh, U4)
     // .setMcfg(7, C 2U, H2O 4U, DarkAsh 1U).setDensity(0.865); no heat() -> 1000/3000.
     public static final Material LIGNITE = Material.alloy(
-        MaterialId.gt6Modern("lignite"),
+        LIGNITE_ID,
         new ThermalProperties(1000, 3000),
         new RgbaColor(100, 70, 70, 255),
         Set.of(

@@ -94,8 +94,8 @@ class GeneratedStarterResourcesTest {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
-        assertEquals(5_197, coverage.get("canonical_keys").getAsInt());
-        assertEquals(5_197, coverage.get("translated_keys").getAsInt());
+        assertEquals(5_203, coverage.get("canonical_keys").getAsInt());
+        assertEquals(5_203, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }

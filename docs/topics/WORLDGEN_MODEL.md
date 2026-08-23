@@ -174,3 +174,25 @@ catalog tests prove Gold is selected elsewhere in the same deterministic map.
 Amulet UI inspection was deferred by the owner. Generated standard resources
 prove the eight identities are package-visible, but no editor-open/save claim
 is made.
+
+## T127G W-A1 coal-family/bauxite slice
+
+D088 extends the starter catalog to seven definitions with three real-role
+veins (legacy `Loader_Worldgen.java` L886/L887/L890):
+
+| Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Four roles |
+|---|---:|---:|---:|---:|---|
+| Bauxite | `[0, 64)` | 80 | 4 | 24 | Bauxite x3 + Ilmenite spread |
+| Coal | `[0, 48)` | 80 | 6 | 32 | Coal x3 + Lignite spread |
+| Lignite | `[0, 96)` | 160 | 8 | 32 | Lignite x3 + Coal spread |
+
+All three stay at or above the deepslate boundary (the shallowest legacy
+family keeps the shallowest modern bands, above T103's cassiterite `[-8,64)`);
+bottom/spread passes still reach base Y − 1, which resolves to the registered
+deepslate variants. Bauxite/Ilmenite carry `ORE_FORMS`, so the vein's real
+role materials place eight host-aware ore blocks (14 → 18 total). The two
+vanilla Overworld coal placed features are removed atomically with activation
+(the D055/D057 replacement policy), and the audit policy adds a hard zero
+gate on vanilla coal blocks plus tracking of the new GT6 ore blocks. The
+remaining 24 material-missing Overworld large veins stay arbitrated to the
+W-A2/W-A3 material batches.
