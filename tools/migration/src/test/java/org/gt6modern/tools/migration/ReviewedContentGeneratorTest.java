@@ -56,17 +56,26 @@ class ReviewedContentGeneratorTest {
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
         assertEquals(23, manifest.get("fluidRecipeCount").getAsInt());
-        // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004.
-        assertEquals(4, manifest.get("batchCount").getAsInt());
-        assertEquals(12, manifest.get("generalizedRecipeCount").getAsInt());
-        assertEquals(1, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
+        // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
+        // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
+        assertEquals(5, manifest.get("batchCount").getAsInt());
+        assertEquals(27, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(2, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(0).getAsString()
         );
         assertEquals(
+            "batch-005-coke-oven",
+            manifest.getAsJsonArray("generalizedRecipeBatchIds").get(1).getAsString()
+        );
+        assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("batchIds").get(3).getAsString()
+        );
+        assertEquals(
+            "batch-005-coke-oven",
+            manifest.getAsJsonArray("batchIds").get(4).getAsString()
         );
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
@@ -81,6 +90,19 @@ class ReviewedContentGeneratorTest {
         assertTrue(first.files().get(
             "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"tungsten\")"));
+        // T127G (D087) batch-005 CokeOven lock: the map whitelist admits coke_oven, the
+        // empty fluid-input side serializes as List.of(), and Oil resolves by legacy name.
+        String generalizedJava = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedGeneralizedRecipes.java"
+        );
+        assertTrue(generalizedJava.contains("StarterRecipeMaps.COKE_OVEN"));
+        assertTrue(generalizedJava.contains("RecipeId.gt6Modern(\"coke_oven/coal_nugget\")"));
+        assertTrue(generalizedJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:creosote\"), 500)"));
+        assertTrue(generalizedJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:oil\"), 250)"));
+        assertTrue(generalizedJava.contains("List.of(),\n"));
     }
 
     @Test

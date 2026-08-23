@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
@@ -22,7 +23,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(StarterMaterials.GOLD, StaticMaterialTextureSet.SHINY, "FFFFE650");
         assertProfile(StarterMaterials.TIN, StaticMaterialTextureSet.COPPER, "FFDCDCDC");
         assertProfile(StarterMaterials.BRONZE, StaticMaterialTextureSet.COPPER, "FFD2823C");
-        assertEquals(32, StarterMaterialTextureCatalog.profiles().size());
+        // T127G coal-family extension (D087): METALLIC placeholder shape family
+        // (SET_LIGNITE/SET_STONE/SET_ROUGH are not ported yet).
+        assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
+        assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
+        assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        assertEquals(38, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

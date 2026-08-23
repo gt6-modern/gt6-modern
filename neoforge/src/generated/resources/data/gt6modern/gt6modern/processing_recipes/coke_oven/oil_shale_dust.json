@@ -1,0 +1,35 @@
+{
+  "duration_ticks": 3600,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 0,
+  "fluid_outputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:oil"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:dust",
+    "material": "gt6modern:oil_shale"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:oil_shale"
+    }
+  ],
+  "kinetic_power_per_tick": 0,
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:asphalt"
+    }
+  ],
+  "recipe_map": "gt6modern:coke_oven"
+}

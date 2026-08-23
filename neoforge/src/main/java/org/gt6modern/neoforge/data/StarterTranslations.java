@@ -637,6 +637,13 @@ public final class StarterTranslations {
             case "sodium_hydroxide" -> "Sodium Hydroxide";
             case "potassium_aluminate" -> "Potassium Aluminate";
             case "sodium_aluminate" -> "Sodium Aluminate";
+            // T127G coal-system extension (T120 oreDictionaryName).
+            case "coal" -> "Coal";
+            case "coal_coke" -> "Coal Coke";
+            case "lignite" -> "Lignite";
+            case "lignite_coke" -> "Lignite Coke";
+            case "oil_shale" -> "Oil Shale";
+            case "asphalt" -> "Asphalt";
             default -> throw new IllegalArgumentException("Missing English material name: " + material);
         };
     }
@@ -645,7 +652,8 @@ public final class StarterTranslations {
         return switch (form) {
             case "ore" -> material + " Ore";
             case "crushed" -> "Crushed " + material + " Ore";
-            // Legacy OP.java prefix names: "Purified ..." / "Refined ..." (L137-140).
+            // Legacy OP.java prefix names: "Purified ..." / "Refined ..." (L136-140).
+            case "crushed_tiny" -> "Tiny Crushed " + material + " Ore";
             case "crushed_purified" -> "Purified " + material + " Ore";
             case "crushed_purified_tiny" -> "Tiny Purified " + material + " Ore";
             case "crushed_centrifuged" -> "Refined " + material + " Ore";
@@ -674,6 +682,13 @@ public final class StarterTranslations {
             case "sodium_hydroxide" -> "氢氧化钠";
             case "potassium_aluminate" -> "铝酸钾";
             case "sodium_aluminate" -> "铝酸钠";
+            // T127G coal-system extension (T120 oreDictionaryName).
+            case "coal" -> "煤";
+            case "coal_coke" -> "焦炭";
+            case "lignite" -> "褐煤";
+            case "lignite_coke" -> "褐煤焦";
+            case "oil_shale" -> "油页岩";
+            case "asphalt" -> "沥青";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }
@@ -682,6 +697,7 @@ public final class StarterTranslations {
         return switch (form) {
             case "ore" -> material + "矿石";
             case "crushed" -> "粉碎" + material + "矿石";
+            case "crushed_tiny" -> "微量粉碎" + material + "矿石";
             case "crushed_purified" -> "洗净" + material + "矿石";
             case "crushed_purified_tiny" -> "微量洗净" + material + "矿石";
             case "crushed_centrifuged" -> "精炼" + material + "矿石";

@@ -83,6 +83,7 @@ public final class StarterMaterialTextureCatalog {
         Objects.requireNonNull(form, "form");
         return switch (form.id().value().path()) {
             case "crushed" -> "crushed";
+            case "crushed_tiny" -> "crushed_tiny";
             case "crushed_purified" -> "crushed_purified";
             case "crushed_purified_tiny" -> "crushed_purified_tiny";
             case "crushed_centrifuged" -> "crushed_centrifuged";
@@ -141,6 +142,17 @@ public final class StarterMaterialTextureCatalog {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
                     "Duplicate chemistry material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G coal-system extension (D087). Placeholder shape family: the legacy
+        // SET_LIGNITE/SET_STONE/SET_ROUGH shape sets are not ported yet (same D081
+        // placeholder policy), so the coal-family materials use METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.CoalFamilyMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate coal-family material texture set: " + material.id()
                 );
             }
         }

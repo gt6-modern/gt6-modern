@@ -47,7 +47,10 @@ $modern = @{
   'Al'='aluminium'; 'Sb'='antimony'; 'Bi'='bismuth'; 'Cr'='chromium'; 'Co'='cobalt';
   'Ir'='iridium'; 'Pb'='lead'; 'Li'='lithium'; 'Mg'='magnesium'; 'Mn'='manganese';
   'Mo'='molybdenum'; 'Nd'='neodymium'; 'Ni'='nickel'; 'Os'='osmium'; 'Pd'='palladium';
-  'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc'
+  'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc';
+  # T127G coal-family extension (D087): forced rerun per the arbitration-map rule.
+  'Coal'='coal'; 'CoalCoke'='coal_coke'; 'Lignite'='lignite'; 'LigniteCoke'='lignite_coke';
+  'Oilshale'='oil_shale'; 'Asphalt'='asphalt'
 }
 $modernForms = @('crushed','crushedTiny','crushedPurified','crushedPurifiedTiny','crushedCentrifuged','crushedCentrifugedTiny','dust','dustTiny','dustSmall','ore','oreRaw','ingot','nugget')
 # Runtime variables that truly expand per material. The straight-line aliases

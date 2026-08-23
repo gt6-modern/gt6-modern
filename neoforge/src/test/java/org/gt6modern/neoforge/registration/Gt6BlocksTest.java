@@ -19,7 +19,14 @@ class Gt6BlocksTest {
         "gold_ore",
         "deepslate_gold_ore",
         "tin_ore",
-        "deepslate_tin_ore"
+        "deepslate_tin_ore",
+        // T127G coal-family ores (D087).
+        "coal_ore",
+        "deepslate_coal_ore",
+        "lignite_ore",
+        "deepslate_lignite_ore",
+        "oil_shale_ore",
+        "deepslate_oil_shale_ore"
     );
 
     @Test
@@ -30,7 +37,7 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(8, Gt6Blocks.oreBlocks().size());
+        assertEquals(14, Gt6Blocks.oreBlocks().size());
         assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
     }
 
@@ -79,7 +86,7 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(2_563, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks
+        assertEquals(2_569, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());

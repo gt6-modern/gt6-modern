@@ -52,7 +52,7 @@ class StarterMaterialsTest {
     void starterRegistryIsCompleteAndDeterministic() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
-        assertEquals(32, registry.size());
+        assertEquals(38, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -65,7 +65,10 @@ class StarterMaterialsTest {
                     ),
                     GeneratedBulkMaterials.values().stream()
                 ),
-                ChemistryMaterials.values().stream()
+                Stream.concat(
+                    ChemistryMaterials.values().stream(),
+                    CoalFamilyMaterials.values().stream()
+                )
             ).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
             registry.values()
         );

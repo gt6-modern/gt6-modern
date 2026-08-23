@@ -1,0 +1,35 @@
+{
+  "duration_ticks": 3600,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 0,
+  "fluid_outputs": [
+    {
+      "amount_mb": 750,
+      "fluid": "gt6modern:creosote"
+    }
+  ],
+  "input": {
+    "count": 9,
+    "form": "gt6modern:crushed_tiny",
+    "material": "gt6modern:lignite"
+  },
+  "item_inputs": [
+    {
+      "count": 9,
+      "form": "gt6modern:crushed_tiny",
+      "material": "gt6modern:lignite"
+    }
+  ],
+  "kinetic_power_per_tick": 0,
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:ingot",
+      "material": "gt6modern:lignite_coke"
+    }
+  ],
+  "recipe_map": "gt6modern:coke_oven"
+}

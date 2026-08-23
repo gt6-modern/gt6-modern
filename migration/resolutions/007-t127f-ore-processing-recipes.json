@@ -2865,7 +2865,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/material-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:87 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:87 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2875,7 +2875,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/material-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:89 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:89 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2885,7 +2885,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/material-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:90 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:90 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2895,7 +2895,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/material-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:91 references material symbol(s) outside the current reviewed material catalog: SoulSand, Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:91 references material symbol(s) outside the current reviewed material catalog: SoulSand, Sand, Niter, Bone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2915,7 +2915,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-C/material-pending",
-                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:93 references material symbol(s) outside the current reviewed material catalog: Netherrack, Stone, S, Redstone, Coal. Blocked until the owning material batch lands.",
+                        "evidence":  "Concrete static call at Loader_Recipes_Ores.java:93 references material symbol(s) outside the current reviewed material catalog: Netherrack, Stone, S, Redstone. Blocked until the owning material batch lands.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]

@@ -37713,8 +37713,8 @@
       "sourceLine": 252,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:252 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/item-input-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:252 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37729,8 +37729,8 @@
       "sourceLine": 253,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:253 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/item-input-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:253 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37746,7 +37746,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -37762,7 +37762,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39442,8 +39442,8 @@
       "sourceLine": 400,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:400 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/item-input-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:400 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -39458,8 +39458,8 @@
       "sourceLine": 401,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-D/material-pending",
-      "evidence": "Concrete static call at loader_recipes_chem.java:401 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-D/item-input-pending",
+      "evidence": "Concrete static call at loader_recipes_chem.java:401 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -55620,7 +55620,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-C/material-pending",
-      "evidence": "Concrete static call at Loader_Recipes_Ores.java:87 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+      "evidence": "Concrete static call at Loader_Recipes_Ores.java:87 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -55636,7 +55636,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-C/material-pending",
-      "evidence": "Concrete static call at Loader_Recipes_Ores.java:89 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+      "evidence": "Concrete static call at Loader_Recipes_Ores.java:89 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -55652,7 +55652,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-C/material-pending",
-      "evidence": "Concrete static call at Loader_Recipes_Ores.java:90 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+      "evidence": "Concrete static call at Loader_Recipes_Ores.java:90 references material symbol(s) outside the current reviewed material catalog: Sand, Niter, Bone. Blocked until the owning material batch lands.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -55668,7 +55668,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-C/material-pending",
-      "evidence": "Concrete static call at Loader_Recipes_Ores.java:91 references material symbol(s) outside the current reviewed material catalog: SoulSand, Sand, Niter, Coal, Bone. Blocked until the owning material batch lands.",
+      "evidence": "Concrete static call at Loader_Recipes_Ores.java:91 references material symbol(s) outside the current reviewed material catalog: SoulSand, Sand, Niter, Bone. Blocked until the owning material batch lands.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -55700,7 +55700,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-C/material-pending",
-      "evidence": "Concrete static call at Loader_Recipes_Ores.java:93 references material symbol(s) outside the current reviewed material catalog: Netherrack, Stone, S, Redstone, Coal. Blocked until the owning material batch lands.",
+      "evidence": "Concrete static call at Loader_Recipes_Ores.java:93 references material symbol(s) outside the current reviewed material catalog: Netherrack, Stone, S, Redstone. Blocked until the owning material batch lands.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest"
       ],
@@ -60363,7 +60363,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:635 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glass, Asphalt; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "evidence": "Concrete static call at loader_recipes_other.java:635 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Glass; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -60900,7 +60900,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:677 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FishOil, Hg; fluid(s) without a T127C catalog binding: FishOil.liquid, Hg.liquid.",
+      "evidence": "Concrete static call at loader_recipes_other.java:677 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Hg; fluid(s) without a T127C catalog binding: Hg.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -60917,7 +60917,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:678 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: WhaleOil, Hg; fluid(s) without a T127C catalog binding: WhaleOil.liquid, Hg.liquid.",
+      "evidence": "Concrete static call at loader_recipes_other.java:678 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Hg; fluid(s) without a T127C catalog binding: Hg.liquid.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62156,7 +62156,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:775 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): gem; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:775 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): gem. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62171,12 +62171,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 776,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:776 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:776 reviewed and locked into batch-005 as coke_oven/coal_nugget under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62190,7 +62190,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:777 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:777 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62207,7 +62207,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:778 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): billet; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:778 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): billet. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62222,12 +62222,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 779,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:779 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:779 reviewed and locked into batch-005 as coke_oven/coal_ingot under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62257,7 +62257,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:780 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:780 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62272,12 +62272,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 781,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:781 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:781 reviewed and locked into batch-005 as coke_oven/coal_crushed under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62289,12 +62289,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 782,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:782 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:782 reviewed and locked into batch-005 as coke_oven/coal_crushed_tiny under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62308,7 +62308,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:783 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:783 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62325,7 +62325,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:784 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:784 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62342,7 +62342,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:785 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:785 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62359,7 +62359,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:786 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:786 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62376,7 +62376,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:787 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot, blockRaw; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:787 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot, blockRaw. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62393,7 +62393,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:788 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:788 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62410,7 +62410,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:789 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockGem; material(s) outside the reviewed core set: Coal, CoalCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:789 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockGem. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62443,7 +62443,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:791 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): gem; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:791 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): gem. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62458,12 +62458,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 792,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:792 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:792 reviewed and locked into batch-005 as coke_oven/lignite_nugget under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62477,7 +62477,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:793 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:793 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62494,7 +62494,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:794 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): billet; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:794 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): billet. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62509,12 +62509,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 795,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:795 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:795 reviewed and locked into batch-005 as coke_oven/lignite_ingot under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62528,7 +62528,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:796 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:796 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62543,12 +62543,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 797,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:797 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:797 reviewed and locked into batch-005 as coke_oven/lignite_crushed under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62560,12 +62560,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 798,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:798 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:798 reviewed and locked into batch-005 as coke_oven/lignite_crushed_tiny under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62579,7 +62579,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:799 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:799 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62612,7 +62612,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:800 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:800 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62629,7 +62629,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:801 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:801 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62646,7 +62646,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:802 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:802 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): chunkGt. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62663,7 +62663,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:803 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot, blockRaw; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:803 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot, blockRaw. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62680,7 +62680,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:804 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:804 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockIngot. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62697,7 +62697,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:805 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockGem; material(s) outside the reviewed core set: Lignite, LigniteCoke. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:805 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockGem. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62712,12 +62712,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 807,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:807 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:807 reviewed and locked into batch-005 as coke_oven/oil_shale_dust under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62731,7 +62731,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:808 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw; material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:808 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): oreRaw. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -62746,12 +62746,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 809,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:809 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:809 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62779,12 +62779,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 810,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:810 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:810 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed_tiny under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62796,12 +62796,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 811,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:811 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:811 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed_purified under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62813,12 +62813,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 812,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:812 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:812 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed_purified_tiny under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62830,12 +62830,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 813,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:813 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:813 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed_centrifuged under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62847,12 +62847,12 @@
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
       "sourceLine": 814,
       "resolution": "PARTIALLY_MIGRATED",
-      "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:814 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "target": "migration/reviewed/batch-005-coke-oven.json",
+      "decision": "T127G/migrated-coke-oven-slice",
+      "evidence": "CokeOven call at loader_recipes_other.java:814 reviewed and locked into batch-005 as coke_oven/oil_shale_crushed_centrifuged_tiny under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen.",
       "testEvidence": [
-        "LegacyRecipeCatalogGeneratorTest",
-        "DeformationVanillaResolutionLedgerTest"
+        "CokeOvenGeneralizedRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
       ],
       "reviewSource": "009-t127f-deformation-vanilla-recipes"
     },
@@ -62866,7 +62866,7 @@
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
       "decision": "T127F-E/form-pending",
-      "evidence": "Concrete static call at loader_recipes_other.java:815 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockDust; material(s) outside the reviewed core set: Oilshale, Oil, Asphalt; fluid(s) without a T127C catalog binding: Oil.liquid. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
+      "evidence": "Concrete static call at loader_recipes_other.java:815 blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: form(s): blockDust. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog].",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"
@@ -70369,8 +70369,8 @@
       "sourceLine": 682,
       "resolution": "PARTIALLY_MIGRATED",
       "target": "migration/generated/recipe-catalog.json",
-      "decision": "T127F-E/material-pending",
-      "evidence": "Concrete static call at loader_recipes_vanilla.java:682 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal; vanilla/cross-mod concrete item via ST.make(Blocks/Items) or IL.* with no modern item identity; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+      "decision": "T127F-E/item-symbol-pending",
+      "evidence": "Concrete static call at loader_recipes_vanilla.java:682 binds a vanilla or cross-mod concrete item (ST.make(Blocks/Items) or IL.*, e.g. the Extruder IL.Shape_* templates and IL.Module_* generators) with no modern item identity yet. Blockers: vanilla/cross-mod concrete item via ST.make(Blocks/Items) or IL.* with no modern item identity; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
       "testEvidence": [
         "LegacyRecipeCatalogGeneratorTest",
         "DeformationVanillaResolutionLedgerTest"

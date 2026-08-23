@@ -287,9 +287,11 @@ public final class Gt6Blocks {
                 throw new IllegalStateException("Catalog transport BlockItem mismatch: " + id);
             }
         });
-        if (ORE_BLOCKS.size() != 8) {
+        // 4 starter ores + 3 T127G coal-family ores (coal/lignite/oil_shale), each with
+        // a stone and a deepslate host variant.
+        if (ORE_BLOCKS.size() != 14) {
             throw new IllegalStateException(
-                "Expected eight host-aware starter ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected fourteen host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {

@@ -189,10 +189,17 @@ public record ProcessingRecipeData(
                         Math.toIntExact(itemInput.itemCount())
                     )).toList()),
                 Optional.of(recipe.outputChances()),
-                Optional.of(recipe.fluidInputs().stream()
-                    .map(FluidVolumeData::fromCore).toList()),
-                Optional.of(recipe.fluidOutputs().stream()
-                    .map(FluidVolumeData::fromCore).toList()),
+                // T127G/D087: generalized recipes may have an empty fluid side; the
+                // non-empty-list codec validation means an empty side is encoded by
+                // omitting the field entirely (decodes back to an empty list).
+                recipe.fluidInputs().isEmpty()
+                    ? Optional.empty()
+                    : Optional.of(recipe.fluidInputs().stream()
+                        .map(FluidVolumeData::fromCore).toList()),
+                recipe.fluidOutputs().isEmpty()
+                    ? Optional.empty()
+                    : Optional.of(recipe.fluidOutputs().stream()
+                        .map(FluidVolumeData::fromCore).toList()),
                 Optional.of(ResourceLocation.parse(recipe.energy().energyType().toString())),
                 Optional.of(recipe.energy().unitsPerTick())
             );

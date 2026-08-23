@@ -37,6 +37,7 @@ $cat = Get-Content "$root\migration\generated\recipe-catalog.json" -Raw | Conver
 $inv = Get-Content "$root\migration\generated\legacy-inventory.json" -Raw | ConvertFrom-Json
 $matcat = Get-Content "$root\migration\generated\material-catalog.json" -Raw | ConvertFrom-Json
 $flucat = Get-Content "$root\migration\generated\fluid-catalog.json" -Raw | ConvertFrom-Json
+$batch5 = Get-Content "$root\migration\reviewed\batch-005-coke-oven.json" -Raw | ConvertFrom-Json
 
 # T120 recipe keys for the deformation + vanilla interaction files
 $domainKeys = @($inv.categories.recipes | Where-Object {
@@ -56,7 +57,7 @@ foreach ($c in $cat.recipeCalls) {
 "catalog entries: $($catalog.Count)"
 
 # reviewed core materials (legacy MT leaf -> modern id); the 25 starter/bulk
-# materials plus the D081 chemistry extension.
+# materials plus the D081 chemistry extension and the T127G coal-family extension.
 $modern = @{
   'Cu'='copper'; 'Fe'='iron'; 'Au'='gold'; 'Sn'='tin'; 'Bronze'='bronze';
   'Al'='aluminium'; 'Sb'='antimony'; 'Bi'='bismuth'; 'Cr'='chromium'; 'Co'='cobalt';
@@ -65,7 +66,9 @@ $modern = @{
   'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc';
   'OREMATS.Bauxite'='bauxite'; 'KOH'='potassium_hydroxide'; 'KAlO2'='potassium_aluminate';
   'OREMATS.Ilmenite'='ilmenite'; 'TiO2'='rutile'; 'NaOH'='sodium_hydroxide';
-  'NaAlO2'='sodium_aluminate'
+  'NaAlO2'='sodium_aluminate';
+  'Coal'='coal'; 'CoalCoke'='coal_coke'; 'Lignite'='lignite'; 'LigniteCoke'='lignite_coke';
+  'Oilshale'='oil_shale'; 'Asphalt'='asphalt'
 }
 
 $matSymbolToId = [System.Collections.Generic.Dictionary[string,string]]::new()
@@ -98,6 +101,11 @@ foreach ($m in [regex]::Matches($flSource, '(?m),\s*([A-Za-z_][A-Za-z0-9_]*)\s*\
     }
 }
 "FL constants parsed: $($flConstants.Count)"
+
+# T127G batch-005 reviewed CokeOven keys -> migrated decision
+$migratedCokeOven = @{}
+foreach ($r in $batch5.generalizedRecipes) { $migratedCokeOven[$r.sourceEntryKey] = $r.modernId }
+"migrated coke-oven keys: $($migratedCokeOven.Count)"
 
 # legacy prefix forms: the reviewed core set (dustSmall/dustTiny are the legacy
 # spellings of small_dust/tiny_dust; crushedPurified/crushedCentrifuged(+Tiny)
@@ -140,6 +148,13 @@ foreach ($k in $domainKeys) {
         $fileToken = $Matches[1]; $lineNo = [int]$Matches[2]; $method = $Matches[3]
     } else { throw "unparsed key $($k.entryKey)" }
     $legacyRef = "${fileToken}:$lineNo"
+
+    if ($migratedCokeOven.ContainsKey($k.entryKey)) {
+        Add-Entry $k.entryKey 'migration/reviewed/batch-005-coke-oven.json' 'T127G/migrated-coke-oven-slice' `
+            "CokeOven call at $legacyRef reviewed and locked into batch-005 as $($migratedCokeOven[$k.entryKey]) under the D087 arbitration (verbatim item input form/count, Creosote/Oil mB evaluated from MT.X.liquid(U-fraction) with the default liquid unit U = 1000 mB, duration 3600, EUt 0 = heat-driven process per D081 zero-rate semantics; Oil resolved by its legacy fluid name because gt6modern:oil is EXPLICIT_CREATE without material binding); regenerated through the ProcessingRecipe.generalized pipeline and neoforge datagen." `
+            @('CokeOvenGeneralizedRecipeBatchTest','ReviewedContentGeneratorTest')
+        continue
+    }
 
     $catalogKey = "$($fileToken.ToLower())|$($lineNo.ToString())"
     if (-not $catalog.ContainsKey($catalogKey)) {
@@ -191,7 +206,11 @@ foreach ($k in $domainKeys) {
     $blockItemSymbol = $compact -match 'ST\.make\((Blocks|Items)\.' -or $compact -match '(^|[^A-Za-z0-9_.])IL\.'
     $blockItems = $compact -match '(^|[^A-Za-z0-9_.])(OM\.(dust|ingot)|OP\.[a-z][A-Za-z0-9]*\.mat)\('
 
-    # missing fluids: MT.X.state bindings and FL constants / FL.make literals
+    # missing fluids: MT.X.state bindings and FL constants / FL.make literals.
+    # T127G/D087 legacy-name fallback: gt6modern:oil is EXPLICIT_CREATE with no
+    # material binding, so MT.Oil.liquid cannot resolve through fluidByMaterial;
+    # it resolves through the T127C legacy fluid name "oil" instead (exact
+    # case-sensitive legacy-name match with the wanted phase).
     $missingFluids = @()
     foreach ($m2 in [regex]::Matches($compact, 'MT\.([A-Za-z_][A-Za-z0-9_]*)\.(liquid|gas|fluid|plasma)\b')) {
         $sym = $m2.Groups[1].Value; $state = $m2.Groups[2].Value
@@ -204,6 +223,11 @@ foreach ($k in $domainKeys) {
                 $fdef = $flucat.fluids | Where-Object { "$($_.id)" -eq $fid }
                 if ($fdef.phase -eq $wantPhase) { $has = $true; break }
             }
+        }
+        if (-not $has -and $fluidNames.ContainsKey($sym.ToLower())) {
+            $wantPhase = switch ($state) { 'liquid' {'LIQUID'} 'gas' {'GAS'} 'plasma' {'PLASMA'} default {$null} }
+            $fdef = $flucat.fluids | Where-Object { "$($_.id)" -eq $fluidNames[$sym.ToLower()] }
+            if ($fdef -and (-not $wantPhase -or $fdef.phase -eq $wantPhase)) { $has = $true }
         }
         if (-not $has) { $missingFluids += "$sym.$state" }
     }
@@ -291,10 +315,10 @@ $out = [ordered]@{
     reviewStatus = 'APPROVED_FOR_COVERAGE'
     taskId = 'T127F-batch-E'
     domain = 'Deformation + vanilla interaction domain: Loader_Recipes_Other.java + Loader_Recipes_Extruder.java + Loader_Recipes_Furnace.java + Loader_Recipes_Vanilla.java (catalog ids -> legacy file:line)'
-    reviewedBatch = $null
+    reviewedBatch = 'migration/reviewed/batch-005-coke-oven.json'
     catalog = 'migration/generated/recipe-catalog.json'
     generatedBy = 'tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1'
-    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because vanilla smelting ingredients cannot filter the component-backed single-item gt6modern:form_* ids by MATERIAL_ID (input-side blocker; D083 correction — the result side does support components since 1.20.5). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084). Task-6 review Important-2: the fully constant CokeOven coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815, 39 rows) was initially misclassified as dynamic-handler because the batch B extractor flags bare-prefix .mat(MT.X, n) literals as dynamic arguments; following the batch C Pyrotheum precedent these rows are rescued into the static blocker pipeline (coal-family material/form blockers; Creosote and Oil fluids resolve in the T127C catalog), making this family the cleanest first migration candidate once the coal-family materials join the catalog. An estimated ~165 further fully-constant rows (Nanofab/Massfab/Mixer-alloy/etc.) match the same rescue pattern and stay for a follow-up batch.'
+    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because vanilla smelting ingredients cannot filter the component-backed single-item gt6modern:form_* ids by MATERIAL_ID (input-side blocker; D083 correction — the result side does support components since 1.20.5). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084). Task-6 review Important-2: the fully constant CokeOven coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815, 39 rows) was initially misclassified as dynamic-handler because the batch B extractor flags bare-prefix .mat(MT.X, n) literals as dynamic arguments; following the batch C Pyrotheum precedent these rows are rescued into the static blocker pipeline (coal-family material/form blockers; Creosote and Oil fluids resolve in the T127C catalog), making this family the cleanest first migration candidate once the coal-family materials join the catalog. An estimated ~165 further fully-constant rows (Nanofab/Massfab/Mixer-alloy/etc.) match the same rescue pattern and stay for a follow-up batch. T127G (D087) rerun: the coal-family materials (Coal/CoalCoke/Lignite/LigniteCoke/Oilshale/Asphalt) joined the reviewed core set and the new crushed_tiny form (legacy crushedTiny, OP.java L136) joined the core form catalog, so the 15 core-form CokeOven rows migrated into batch-005 (T127G/migrated-coke-oven-slice; the remaining 24 gem/chunkGt/billet/oreRaw/block* rows stay form-pending); MT.Oil.liquid bindings now resolve through the legacy fluid name "oil" because gt6modern:oil is EXPLICIT_CREATE without material binding (D087 legacy-name resolution).'
     decisionSummary = $summary
     entries = $sorted
 }

@@ -44,13 +44,16 @@ class ChemFluidsResolutionLedgerTest {
         // (Loader_Recipes_Chem.java L274-L285) migrate through batch-004; the D081
         // catalog extension reclassifies the remaining rows (material-pending 128 -> 121,
         // form-pending 17 -> 5, circuit-selector 32 -> 38, item-input 5 -> 6).
+        // T127G (D087) coal-family rerun: Coal/CoalCoke join the catalog, so their four
+        // OM.dust-consuming rows (L252/L253/L400/L401) advance material-pending 121 -> 117
+        // into item-input-pending 6 -> 10 (consumed OM.dust inputs need item batches).
         assertEquals(12, actual.get("T127F-D/migrated-generalized-slice").intValue());
         assertEquals(194, actual.get("T127F-D/dynamic-handler").intValue());
         assertEquals(5, actual.get("T127F-D/form-pending").intValue());
-        assertEquals(121, actual.get("T127F-D/material-pending").intValue());
+        assertEquals(117, actual.get("T127F-D/material-pending").intValue());
         assertEquals(1, actual.get("T127F-D/item-symbol-pending").intValue());
         assertEquals(38, actual.get("T127F-D/circuit-selector-pending").intValue());
-        assertEquals(6, actual.get("T127F-D/item-input-pending").intValue());
+        assertEquals(10, actual.get("T127F-D/item-input-pending").intValue());
         assertEquals(15, actual.get("T127F-D/fluid-not-in-catalog-pending").intValue());
         // Review Important-2: the guard must inspect the decision field; with the
         // five review-fix recipes (L154/L179-L182) migrated, zero rows may remain

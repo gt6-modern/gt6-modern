@@ -125,6 +125,48 @@ class ProcessingRecipeSerializationTest {
         assertTrue(failure.getMessage().contains(resourceId.toString()));
     }
 
+    @Test
+    void generalizedCokeOvenRecipeRoundTripsWithAnEmptyFluidInputSide() {
+        // T127G/D087: CokeOven rows consume no fluid input; the empty side is encoded by
+        // omitting the field entirely (the non-empty-list codec validation) and decodes
+        // back to an empty list without loss.
+        ResourceLocation resourceId = id("coke_oven/coal_nugget");
+        JsonElement json = JsonParser.parseString("""
+            {
+              "recipe_map": "gt6modern:coke_oven",
+              "input": {"material": "gt6modern:coal", "form": "gt6modern:nugget", "count": 9},
+              "item_inputs": [
+                {"material": "gt6modern:coal", "form": "gt6modern:nugget", "count": 9}
+              ],
+              "outputs": [
+                {"material": "gt6modern:coal_coke", "form": "gt6modern:ingot", "count": 1}
+              ],
+              "output_chances": [10000],
+              "fluid_outputs": [{"fluid": "gt6modern:creosote", "amount_mb": 500}],
+              "duration_ticks": 3600,
+              "kinetic_power_per_tick": 0,
+              "energy_type": "gt6modern:electricity",
+              "energy_units_per_tick": 0
+            }
+            """
+        );
+        ProcessingRecipe decoded = ProcessingRecipeJson.decode(resourceId, json);
+        assertEquals(StarterRecipeMaps.COKE_OVEN, decoded.recipeMapId());
+        assertTrue(decoded.fluidInputs().isEmpty());
+        assertEquals(
+            "gt6modern:creosote",
+            decoded.fluidOutputs().getFirst().fluidId().toString()
+        );
+        assertEquals(500, decoded.fluidOutputs().getFirst().amountMb());
+
+        JsonElement encoded = ProcessingRecipeJson.encode(decoded);
+        assertTrue(
+            !encoded.getAsJsonObject().has("fluid_inputs"),
+            "the empty fluid input side is encoded by omission"
+        );
+        assertEquals(decoded, ProcessingRecipeJson.decode(resourceId, encoded));
+    }
+
     private static JsonElement validAutoclaveJson() {
         return JsonParser.parseString("""
             {

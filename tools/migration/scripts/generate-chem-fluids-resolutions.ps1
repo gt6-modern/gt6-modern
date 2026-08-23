@@ -59,7 +59,10 @@ $modern = @{
   'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc';
   'OREMATS.Bauxite'='bauxite'; 'KOH'='potassium_hydroxide'; 'KAlO2'='potassium_aluminate';
   'OREMATS.Ilmenite'='ilmenite'; 'TiO2'='rutile'; 'NaOH'='sodium_hydroxide';
-  'NaAlO2'='sodium_aluminate'
+  'NaAlO2'='sodium_aluminate';
+  # T127G coal-family extension (D087): forced rerun per the arbitration-map rule.
+  'Coal'='coal'; 'CoalCoke'='coal_coke'; 'Lignite'='lignite'; 'LigniteCoke'='lignite_coke';
+  'Oilshale'='oil_shale'; 'Asphalt'='asphalt'
 }
 
 # T127A material symbol -> modern id (for fluid material binding checks).

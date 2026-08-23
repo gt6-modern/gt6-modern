@@ -37,8 +37,14 @@ class AutoclaveGeneralizedRecipeBatchTest {
 
     @Test
     void containsExactlyTheTwelveReviewedAutoclaveRecipes() {
-        assertEquals(12, GeneratedReviewedGeneralizedRecipes.all().size());
-        Set<String> ids = GeneratedReviewedGeneralizedRecipes.all().stream()
+        List<ProcessingRecipe> autoclave = GeneratedReviewedGeneralizedRecipes.all().stream()
+            .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.AUTOCLAVE))
+            .toList();
+        // T127G added the batch-005 CokeOven slice (15 rows, own test); the generated
+        // aggregate now carries 27 recipes — only the autoclave map belongs here.
+        assertEquals(27, GeneratedReviewedGeneralizedRecipes.all().size());
+        assertEquals(12, autoclave.size());
+        Set<String> ids = autoclave.stream()
             .map(recipe -> recipe.id().toString())
             .collect(Collectors.toSet());
         assertEquals(12, ids.size());
@@ -49,6 +55,9 @@ class AutoclaveGeneralizedRecipeBatchTest {
     @Test
     void everyRecipeCarriesRealNonFullChanceSemantics() {
         for (ProcessingRecipe recipe : GeneratedReviewedGeneralizedRecipes.all()) {
+            if (!recipe.recipeMapId().equals(StarterRecipeMaps.AUTOCLAVE)) {
+                continue;
+            }
             assertEquals(StarterRecipeMaps.AUTOCLAVE, recipe.recipeMapId());
             assertTrue(recipe.hasChanceOutputs(), recipe.id().toString());
             assertEquals(3, recipe.outputs().size(), recipe.id().toString());

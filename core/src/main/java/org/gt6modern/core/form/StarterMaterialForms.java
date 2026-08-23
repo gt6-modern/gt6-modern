@@ -13,6 +13,12 @@ public final class StarterMaterialForms {
     public static final MaterialForm CRUSHED = exactForm(
         "crushed", MaterialTags.ORE_FORMS, MaterialAmount.ofWholeFraction(9, 8)
     );
+    // T127G coal-family extension. Legacy OP.java L136: crushedTiny = 9*U72, conditioned on
+    // the same ORES condition as the plain crushed prefix (9*U8 above); nine tiny items
+    // therefore carry exactly one crushed item's material amount.
+    public static final MaterialForm CRUSHED_TINY = exactForm(
+        "crushed_tiny", MaterialTags.ORE_FORMS, MaterialAmount.ofWholeFraction(9, 72)
+    );
     // T127F batch D2 catalog extension. Legacy OreDictPrefix material stats (OP.java L137-140):
     // crushedPurified = 10*U8, crushedPurifiedTiny = 10*U72, crushedCentrifuged = 11*U8,
     // crushedCentrifugedTiny = 11*U72 (U = one material unit; the plain crushed prefix above is
@@ -72,6 +78,7 @@ public final class StarterMaterialForms {
         MaterialFormRegistry registry = new MaterialFormRegistry();
         registry.register(ORE);
         registry.register(CRUSHED);
+        registry.register(CRUSHED_TINY);
         registry.register(CRUSHED_PURIFIED);
         registry.register(CRUSHED_PURIFIED_TINY);
         registry.register(CRUSHED_CENTRIFUGED);

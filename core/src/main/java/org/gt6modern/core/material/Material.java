@@ -34,6 +34,12 @@ public record Material(
                     "Element materials require element stats and no alloy components"
                 );
             }
+        } else if (kind == MaterialKind.SIMPLE) {
+            if (elementStats.isPresent() || !components.isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Simple materials carry no element stats and no components"
+                );
+            }
         } else if (elementStats.isPresent() || components.isEmpty()) {
             throw new IllegalArgumentException(
                 "Alloy materials require components and no element stats"
@@ -86,6 +92,23 @@ public record Material(
             solidColor,
             tags,
             components
+        );
+    }
+
+    public static Material simple(
+        MaterialId id,
+        ThermalProperties thermalProperties,
+        RgbaColor solidColor,
+        Set<MaterialTag> tags
+    ) {
+        return new Material(
+            id,
+            MaterialKind.SIMPLE,
+            Optional.empty(),
+            thermalProperties,
+            solidColor,
+            tags,
+            List.of()
         );
     }
 

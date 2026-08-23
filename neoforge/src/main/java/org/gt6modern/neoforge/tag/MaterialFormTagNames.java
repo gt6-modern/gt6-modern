@@ -17,6 +17,8 @@ public final class MaterialFormTagNames {
     private static final Map<MaterialFormId, String> FORM_FAMILIES = Map.ofEntries(
         Map.entry(StarterMaterialForms.ORE.id(), "ores"),
         Map.entry(StarterMaterialForms.CRUSHED.id(), "crushed_ores"),
+        // T127G coal-family prefix (legacy OP.java L136 crushedTiny naming).
+        Map.entry(StarterMaterialForms.CRUSHED_TINY.id(), "tiny_crushed_ores"),
         // T127F batch D2 processed-ore prefixes (legacy OP.java L137-140 naming).
         Map.entry(StarterMaterialForms.CRUSHED_PURIFIED.id(), "purified_ores"),
         Map.entry(StarterMaterialForms.CRUSHED_PURIFIED_TINY.id(), "tiny_purified_ores"),

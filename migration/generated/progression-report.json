@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 40,
+  "migratedRecipeTotal": 55,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 36,
+  "unreachableRecipeCount": 51,
   "assumptions": {
     "initialItems": {
       "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
@@ -18,7 +18,7 @@
     "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only"
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 68,
+    "no-producer": 83,
     "unreachable-producers": 8
   },
   "deadEndCount": 4,
@@ -724,6 +724,201 @@
         },
         {
           "input": "fluid:gt6modern:steam",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/coal_nugget": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L776",
+      "blockingInputs": [
+        {
+          "input": "item:coal/nugget",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/coal_ingot": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L779",
+      "blockingInputs": [
+        {
+          "input": "item:coal/ingot",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/coal_crushed": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L781",
+      "blockingInputs": [
+        {
+          "input": "item:coal/crushed",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/coal_crushed_tiny": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L782",
+      "blockingInputs": [
+        {
+          "input": "item:coal/crushed_tiny",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/lignite_nugget": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L792",
+      "blockingInputs": [
+        {
+          "input": "item:lignite/nugget",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/lignite_ingot": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L795",
+      "blockingInputs": [
+        {
+          "input": "item:lignite/ingot",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/lignite_crushed": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L797",
+      "blockingInputs": [
+        {
+          "input": "item:lignite/crushed",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/lignite_crushed_tiny": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L798",
+      "blockingInputs": [
+        {
+          "input": "item:lignite/crushed_tiny",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_dust": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L807",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/dust",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L809",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed_tiny": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L810",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed_tiny",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed_purified": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L811",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed_purified",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed_purified_tiny": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L812",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed_purified_tiny",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed_centrifuged": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L813",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed_centrifuged",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "coke_oven/oil_shale_crushed_centrifuged_tiny": {
+      "batch": "batch-005-coke-oven",
+      "recipeMap": "coke_oven",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java L814",
+      "blockingInputs": [
+        {
+          "input": "item:oil_shale/crushed_centrifuged_tiny",
           "status": "no-producer",
           "producerRecipes": []
         }

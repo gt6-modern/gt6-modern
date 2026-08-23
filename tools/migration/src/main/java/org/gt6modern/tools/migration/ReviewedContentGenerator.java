@@ -56,20 +56,21 @@ public final class ReviewedContentGenerator {
     );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
-        "autoclave"
+        "autoclave", "coke_oven"
     );
     /**
      * Catalog-extension materials registered by core {@code ChemistryMaterials} (D081) and
-     * usable by generalized reviewed recipes even though they are not part of a reviewed
-     * materials batch.
+     * core {@code CoalFamilyMaterials} (T127G/D087), usable by generalized reviewed recipes
+     * even though they are not part of a reviewed materials batch.
      */
     private static final Set<String> CHEMISTRY_CATALOG_MATERIALS = Set.of(
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
-        "potassium_aluminate", "sodium_aluminate"
+        "potassium_aluminate", "sodium_aluminate",
+        "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt"
     );
-    /** Core form-catalog paths (D081 extension included) usable in generalized recipes. */
+    /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
-        "ore", "crushed", "crushed_purified", "crushed_purified_tiny",
+        "ore", "crushed", "crushed_tiny", "crushed_purified", "crushed_purified_tiny",
         "crushed_centrifuged", "crushed_centrifuged_tiny",
         "dust", "small_dust", "tiny_dust", "ingot", "nugget"
     );
@@ -695,8 +696,8 @@ public final class ReviewedContentGenerator {
                 .append("                RecipeId.gt6Modern(\"").append(recipe.modernId()).append("\"),\n")
                 .append("                StarterRecipeMaps.").append(recipeMapConstant(recipe.recipeMap())).append(",\n")
                 .append("                ").append(recipe.selector()).append(",\n")
-                .append("                List.of(").append(fluidVolumesJava(recipe.fluidInputs())).append("),\n")
-                .append("                List.of(").append(fluidVolumesJava(recipe.fluidOutputs())).append("),\n")
+                .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
+                .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
                 .append("                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, ")
                 .append(recipe.energyUnitsPerTick()).append(")\n")
@@ -772,8 +773,8 @@ public final class ReviewedContentGenerator {
                 .append("                List.of(").append(itemInputsJava(recipe)).append("),\n")
                 .append("                List.of(").append(stacksJava(recipe.outputs())).append("),\n")
                 .append("                List.of(").append(chancesJava(recipe.outputChances())).append("),\n")
-                .append("                List.of(").append(fluidVolumesJava(recipe.fluidInputs())).append("),\n")
-                .append("                List.of(").append(fluidVolumesJava(recipe.fluidOutputs())).append("),\n")
+                .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
+                .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
                 .append("                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, ")
                 .append(recipe.energyUnitsPerTick()).append("),\n")
@@ -850,10 +851,15 @@ public final class ReviewedContentGenerator {
     }
 
     private static String fluidVolumesJava(List<FluidVolumeDef> volumes) {
-        return volumes.stream()
+        if (volumes.isEmpty()) {
+            // T127G/D087: generalized recipes may declare only one fluid side
+            // (e.g. CokeOven rows consume no fluid input).
+            return "List.of()";
+        }
+        return "List.of(" + volumes.stream()
             .map(volume -> "new FluidVolume(FluidId.parse(\""
                 + volume.fluid() + "\"), " + volume.amountMb() + ")")
-            .reduce((left, right) -> left + ", " + right).orElseThrow();
+            .reduce((left, right) -> left + ", " + right).orElseThrow() + ")";
     }
 
     private static String generatePresentationJava(Batch batch, ContentCatalog content) {

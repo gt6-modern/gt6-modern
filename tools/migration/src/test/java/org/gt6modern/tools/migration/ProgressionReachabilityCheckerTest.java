@@ -153,13 +153,16 @@ class ProgressionReachabilityCheckerTest {
     void currentMigratedSetHasExactShapeAndReachability() throws IOException {
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(Path.of(System.getProperty("gt6modern.repoRoot")));
-        assertEquals(40, set.recipes().size());
+        assertEquals(55, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
         assertEquals(23, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-003-chem-fluids")).count());
         assertEquals(12, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-004-autoclave-bauxite")).count());
+        // T127G (D087): the fifteen CokeOven rows of batch-005.
+        assertEquals(15, set.recipes().stream()
+            .filter(recipe -> recipe.batchId().equals("batch-005-coke-oven")).count());
         assertEquals(1, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("core-starter")).count());
 
@@ -189,7 +192,9 @@ class ProgressionReachabilityCheckerTest {
         }
         assertTrue(noProducer > 0);
         assertTrue(unreachableProducers > 0);
-        // The four crushed/dust products have no consumer yet: dead ends.
+        // The four crushed/dust products have no consumer yet: dead ends. The CokeOven
+        // outputs are not dead ends because their rows are unreachable (coal is not an
+        // initial item), so the products never enter the obtainable closure.
         assertEquals(4, analysis.deadEnds().size());
         assertTrue(analysis.deadEnds().contains("item:copper/crushed"));
         assertTrue(analysis.deadEnds().contains("item:iron/dust"));
@@ -212,9 +217,9 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(40, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(55, report.get("migratedRecipeTotal").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(36, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(51, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("migratedRecipeTotal").getAsInt(), report.getAsJsonObject("recipes").size());
         assertTrue(report.getAsJsonObject("assumptions").has("initialItems"));
     }

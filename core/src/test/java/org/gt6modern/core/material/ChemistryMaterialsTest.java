@@ -24,7 +24,8 @@ class ChemistryMaterialsTest {
         for (Material material : ChemistryMaterials.values()) {
             assertEquals(material, registry.get(material.id()).orElseThrow());
         }
-        assertEquals(32, registry.size());
+        // 5 starters + 20 bulk + 7 chemistry + 6 T127G coal-family materials.
+        assertEquals(38, registry.size());
     }
 
     @Test

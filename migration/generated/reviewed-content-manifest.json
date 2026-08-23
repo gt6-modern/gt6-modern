@@ -1,21 +1,22 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite",
-  "batchCount": 4,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven",
+  "batchCount": 5,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
     "batch-003-chem-fluids",
-    "batch-004-autoclave-bauxite"
+    "batch-004-autoclave-bauxite",
+    "batch-005-coke-oven"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
   "formVariantCount": 100,
   "recipeCount": 4,
   "fluidRecipeCount": 23,
-  "generalizedRecipeCount": 12,
+  "generalizedRecipeCount": 27,
   "translationKeyCount": 100,
-  "payloadDigest": "8d73df891a08c6b5ec1c28bee7d00844fd7bb242f513914c011c4ba6368128b9",
+  "payloadDigest": "6238b6f0c6eb165779cee4a9b20c3c5c5d536912e81e541b0e3b84c8d464504b",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
@@ -23,7 +24,8 @@
     "batch-003-chem-fluids"
   ],
   "generalizedRecipeBatchIds": [
-    "batch-004-autoclave-bauxite"
+    "batch-004-autoclave-bauxite",
+    "batch-005-coke-oven"
   ],
   "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
 }

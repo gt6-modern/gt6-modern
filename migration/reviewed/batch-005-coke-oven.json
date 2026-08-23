@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-005-coke-oven",
+  "kind": "generalized-recipes",
+  "domain": "CokeOven coal system family: Loader_Recipes_Other.java L775-L815, core-form rows (unlocked by the T127G coal-family material catalog extension)",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "recipes": [],
+  "fluidRecipes": [],
+  "generalizedRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-776-c14-addrecipe1-1b6b4952eaf41b78",
+      "modernId": "coke_oven/coal_nugget",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "coal", "form": "nugget", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "coal_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 500 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, nugget.mat(MT.Coal, 9), NF, MT.Creosote.liquid(U2, F), ingot.mat(MT.CoalCoke, 1)); Creosote output is U2 of the default liquid unit U (OreDictMaterial.java L313), i.e. 500 mB; EUt 0 = the CokeOven is heat-driven, no machine energy drawn (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "776",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-779-c14-addrecipe1-1a097d8a03670dc4",
+      "modernId": "coke_oven/coal_ingot",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "coal", "form": "ingot", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "coal_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 500 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, ingot.mat(MT.Coal, 1), NF, MT.Creosote.liquid(U2, F), ingot.mat(MT.CoalCoke, 1)); U2 = 500 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "779",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-781-c14-addrecipe1-aebac4fc0879928f",
+      "modernId": "coke_oven/coal_crushed",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "coal", "form": "crushed", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "coal_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 500 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushed.mat(MT.Coal, 1), NF, MT.Creosote.liquid(U2, F), ingot.mat(MT.CoalCoke, 1)); U2 = 500 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "781",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-782-c14-addrecipe1-f8150d3f1a6e68d5",
+      "modernId": "coke_oven/coal_crushed_tiny",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "coal", "form": "crushed_tiny", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "coal_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 500 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedTiny.mat(MT.Coal, 9), NF, MT.Creosote.liquid(U2, F), ingot.mat(MT.CoalCoke, 1)); nine tiny items = one crushed item (9*U72 each, OP.java L136); U2 = 500 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "782",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-792-c14-addrecipe1-1ddf33cd57dcecb6",
+      "modernId": "coke_oven/lignite_nugget",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "lignite", "form": "nugget", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "lignite_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 750 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, nugget.mat(MT.Lignite, 9), NF, MT.Creosote.liquid(3*U4, F), ingot.mat(MT.LigniteCoke, 1)); 3*U4 = 750 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "792",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-795-c14-addrecipe1-4168d7915e2a2a04",
+      "modernId": "coke_oven/lignite_ingot",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "lignite", "form": "ingot", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "lignite_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 750 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, ingot.mat(MT.Lignite, 1), NF, MT.Creosote.liquid(3*U4, F), ingot.mat(MT.LigniteCoke, 1)); 3*U4 = 750 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "795",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-797-c14-addrecipe1-27d47825cb3e809f",
+      "modernId": "coke_oven/lignite_crushed",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "lignite", "form": "crushed", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "lignite_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 750 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushed.mat(MT.Lignite, 1), NF, MT.Creosote.liquid(3*U4, F), ingot.mat(MT.LigniteCoke, 1)); 3*U4 = 750 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "797",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-798-c14-addrecipe1-78722407fd3a640b",
+      "modernId": "coke_oven/lignite_crushed_tiny",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "lignite", "form": "crushed_tiny", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "lignite_coke", "form": "ingot", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:creosote", "amountMb": 750 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedTiny.mat(MT.Lignite, 9), NF, MT.Creosote.liquid(3*U4, F), ingot.mat(MT.LigniteCoke, 1)); nine tiny items = one crushed item (9*U72 each, OP.java L136); 3*U4 = 750 mB Creosote; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "798",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-807-c14-addrecipe1-a7c027bf3c5e59ee",
+      "modernId": "coke_oven/oil_shale_dust",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "dust", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, dust.mat(MT.Oilshale, 1), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); Oil is resolved by its legacy fluid name (T127C gt6modern:oil is EXPLICIT_CREATE with no material binding, MT.Oil liquid unit U per default OreDictMaterial.java L313), U4 = 250 mB; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "807",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-809-c14-addrecipe1-94051b240885b74c",
+      "modernId": "coke_oven/oil_shale_crushed",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushed.mat(MT.Oilshale, 1), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); U4 = 250 mB Oil (legacy-name identity, no material binding); EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "809",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-810-c14-addrecipe1-cd2413ef0a23e8a8",
+      "modernId": "coke_oven/oil_shale_crushed_tiny",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed_tiny", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedTiny.mat(MT.Oilshale, 9), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); nine tiny items = one crushed item (9*U72 each, OP.java L136); U4 = 250 mB Oil; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "810",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-811-c14-addrecipe1-1be1f44f1105b657",
+      "modernId": "coke_oven/oil_shale_crushed_purified",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed_purified", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedPurified.mat(MT.Oilshale, 1), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); U4 = 250 mB Oil; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "811",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-812-c14-addrecipe1-ce012dc499d76af1",
+      "modernId": "coke_oven/oil_shale_crushed_purified_tiny",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed_purified_tiny", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedPurifiedTiny.mat(MT.Oilshale, 9), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); U4 = 250 mB Oil; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "812",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-813-c14-addrecipe1-a874b9b4fbb2ee7b",
+      "modernId": "coke_oven/oil_shale_crushed_centrifuged",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed_centrifuged", "count": 1 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedCentrifuged.mat(MT.Oilshale, 1), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); U4 = 250 mB Oil; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "813",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_other.java-814-c14-addrecipe1-93b0c68776d3796b",
+      "modernId": "coke_oven/oil_shale_crushed_centrifuged_tiny",
+      "recipeMap": "coke_oven",
+      "itemInputs": [
+        { "material": "oil_shale", "form": "crushed_centrifuged_tiny", "count": 9 }
+      ],
+      "outputs": [
+        { "material": "asphalt", "form": "tiny_dust", "count": 1 }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [ { "fluid": "gt6modern:oil", "amountMb": 250 } ],
+      "durationTicks": 3600,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 0,
+      "legacyProvenance": {
+        "reviewBasis": "D087: verbatim Loader_Recipes_Other.java addRecipe1(T, 0, 3600, crushedCentrifugedTiny.mat(MT.Oilshale, 9), NF, MT.Oil.liquid(U4, F), dustTiny.mat(MT.Asphalt, 1)); U4 = 250 mB Oil; EUt 0 (D081 zero-rate semantics)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Other.java",
+        "legacyLines": "814",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.CokeOven)"
+      }
+    }
+  ]
+}

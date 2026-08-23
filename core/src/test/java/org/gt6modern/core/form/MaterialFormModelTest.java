@@ -44,7 +44,7 @@ class MaterialFormModelTest {
     void formRegistryOrderAndCapabilityRulesAreDeterministic() {
         MaterialFormRegistry registry = StarterMaterialForms.createRegistry();
 
-        assertEquals(11, registry.size());
+        assertEquals(12, registry.size());
         assertEquals(
             List.of(
                 StarterMaterialForms.CRUSHED,
@@ -52,6 +52,7 @@ class MaterialFormModelTest {
                 StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY,
                 StarterMaterialForms.CRUSHED_PURIFIED,
                 StarterMaterialForms.CRUSHED_PURIFIED_TINY,
+                StarterMaterialForms.CRUSHED_TINY,
                 StarterMaterialForms.DUST,
                 StarterMaterialForms.INGOT,
                 StarterMaterialForms.NUGGET,
@@ -78,6 +79,12 @@ class MaterialFormModelTest {
         assertEquals(
             org.gt6modern.core.material.MaterialAmount.ofWholeFraction(11, 72),
             StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY.materialPerItem().orElseThrow()
+        );
+        // T127G coal-family extension: legacy OP.java L136 crushedTiny = 9*U72 (the tiny
+        // split of the plain crushed prefix 9*U8, so nine tiny items equal one crushed).
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(9, 72),
+            StarterMaterialForms.CRUSHED_TINY.materialPerItem().orElseThrow()
         );
         assertThrows(
             IllegalArgumentException.class,

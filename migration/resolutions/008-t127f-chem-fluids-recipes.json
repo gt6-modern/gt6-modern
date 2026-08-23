@@ -13,9 +13,9 @@
                             "T127F-D/dynamic-handler":  194,
                             "T127F-D/fluid-not-in-catalog-pending":  15,
                             "T127F-D/form-pending":  5,
-                            "T127F-D/item-input-pending":  6,
+                            "T127F-D/item-input-pending":  10,
                             "T127F-D/item-symbol-pending":  1,
-                            "T127F-D/material-pending":  121,
+                            "T127F-D/material-pending":  117,
                             "T127F-D/migrated-fluid-slice":  23,
                             "T127F-D/migrated-generalized-slice":  12
                         },
@@ -1276,8 +1276,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-252-c19-addrecipe2-d5ed21a88ad6b6ca",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:252 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "decision":  "T127F-D/item-input-pending",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:252 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1286,8 +1286,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-253-c19-addrecipe2-a7c32e24c76929cf",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:253 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "decision":  "T127F-D/item-input-pending",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:253 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1297,7 +1297,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:254 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -1307,7 +1307,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
                         "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke, FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:255 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: FeCl3; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2363,8 +2363,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-400-c19-addrecipe1-fdb3c2c92b0e740a",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:400 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: Coal; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "decision":  "T127F-D/item-input-pending",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:400 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
@@ -2373,8 +2373,8 @@
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-401-c19-addrecipe1-a4e2c17a9dfd82ac",
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/material-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:401 references material symbol(s) outside the current reviewed material catalog. Blockers: material(s) outside the reviewed core set: CoalCoke; consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
+                        "decision":  "T127F-D/item-input-pending",
+                        "evidence":  "Concrete static call at loader_recipes_chem.java:401 consumes item inputs (dust/ingot of in-catalog materials) which need the material/form item registration batches. Blockers: consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches.",
                         "testEvidence":  [
                                              "LegacyRecipeCatalogGeneratorTest"
                                          ]
