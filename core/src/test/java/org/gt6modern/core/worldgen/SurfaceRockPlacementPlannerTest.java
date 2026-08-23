@@ -68,6 +68,33 @@ class SurfaceRockPlacementPlannerTest {
     }
 
     @Test
+    void successfulPlanPassesTheConfiguredAmountIntoPayloadSelection() {
+        ScriptedRolls rolls = new ScriptedRolls(
+            List.of(4, 7, 4, 7, 4, 7, 4, 7, 4, 7, 0, 1),
+            List.of(16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 1, 5)
+        );
+
+        List<SurfaceRockPlacement> placements = SurfaceRockPlacementPlanner.plan(
+            0,
+            0,
+            new SurfaceRockDefinition(OverworldSurfaceRocks.ID, 5, 1),
+            rolls,
+            (x, z) -> OptionalInt.of(64)
+        );
+
+        assertEquals(
+            List.of(new SurfaceRockPlacement(
+                4,
+                64,
+                7,
+                SurfaceRockPayload.STONE_ROCK
+            )),
+            placements
+        );
+        rolls.assertExhausted();
+    }
+
+    @Test
     void xThenZTraversalConsumesPayloadOnlyAfterTerrainProbeSucceeds() {
         ScriptedRolls rolls = new ScriptedRolls(
             List.of(5, 9, 2, 3, 0, 0, 0, 0, 0),
