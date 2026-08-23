@@ -16,7 +16,7 @@
 | T127G-W-F2a 原版粘土矿坑 | workbuddy-senior-dev | workbuddy-t127g-w-f2a-clay-pit | DONE d3609da, PR #2 | 2026-08-23 | 2026-08-23 | ~2h | 认领提交 e527ac4；仅迁 pit.clay.vanilla；独立 clay-pit Feature/测试；独立 verifier APPROVED |
 | T127G-W-C 基岩矿批（47 固定：GEN_FLOOR 34 + 纯异维度 13） | dsh-glm-main | （历史 main 直推） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~3h | Task 5（D091）：GEN_FLOOR 无条件 33 条；余额：HEX 1 + 异维度 13 + Nether 隶属 + 地板方块/指示花延后 |
 | T127G-W-B 小矿石批 | dsh-glm-main | （历史 main 直推） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~4h（3 修复轮） | Task 6（D092）：57 条 = 37 固定 + 20 GEN_GEMS 旗标（含 peridot，id 升序）；余额：~41 未注册旗标材料 + 23 条件门控 + 异维度延后 |
-| T127G-W-F 岩层首批 | dsh-glm-main | agent/dsh-glm/t127g-w-f | ACTIVE | 2026-08-23 | — | — | Task 7：Overworld 岩层本体，StoneLayerOres 剥离 Task 8 |
+| T127G-W-F 岩层首批 | dsh-glm-main | agent/dsh-glm/t127g-w-f | DONE（实现+审计两跑完成，commit 见分支；待 verifier） | 2026-08-23 | 2026-08-23 | ~5h | Task 7：Overworld 岩层本体 8 岩型（D093），StoneLayerOres 244 条（42 deepslate+46 界面+156 层内）剥离 Task 8；分支纪律首次执行 |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；

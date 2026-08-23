@@ -603,4 +603,43 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the GEN_GEMS loop template.
+End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the ~61-material legacy census; the 20 registered ones
+migrated in legacy-id order).
+
+## Stone layers (W-F first slice, D093)
+
+The legacy stone-layer pass (`WorldgenStoneLayers`, "MUST BE FIRST") is the
+fourth scheduling family: per column, a 3D Worley cellular noise (X/Z 0.009,
+Y 0.075 — the Y axis is ~8x steeper, which is what makes the output read as
+horizontal strata) indexes into the ordered `StoneLayer.LAYERS` list; there
+are no per-layer weights, Y bands or thickness parameters — relative
+frequency is exactly the share of list entries, thickness emerges from the
+noise frequencies. The ported `StoneLayerNoise` is bit-identical to
+`NoiseGenerator.java` (200,000-point randomized float-bit diff: zero
+mismatches; the CELL_3D gradient table was extracted from the legacy source
+programmatically, not hand-transcribed).
+
+First slice (8 rock types): basalt, andesite, marble, limestone,
+granite_black, granite_red, granite, diorite — legacy first-appearance order
+of the own-identity `BlocksGT.*` entries, covering the basaltic/chalky/
+granite groups. Komatiite/Kimberlite and the schist/shale/slate/quartzite
+tails plus the ~115 mod-hosted or vanilla-stone-collapsed entries stay with
+the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
+special layer + 46 in the bothsides/topbottom interface map + 156 inline
+in-layer, counted at Loader_Worldgen.java pinned commit) and the
+layer-interface conversion ores are task 8; indicator rocks, random small
+gems and the mNoDeep deepslate substitution are deferred with them.
+
+Vanilla-stone relation (D093): the modern feature replaces exactly the
+`minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
+`deepslate_ore_replaceables` (deepslate/tuff) hosts — legacy replaced
+1.7.10 `Blocks.stone` (which included the granite/diorite/andesite metadata
+variants), and the layer blocks themselves rejoin those tags so the later
+GT ore features place inside replaced GT stone (mirroring legacy ordering).
+The 8 legacy `REPLACEABLE_BLOCKS` vanilla ores are expressed by the
+D088/D089 feature removals instead; kept vanilla ores (emerald) survive.
+Deepslate hosts resolve to `deepslate_<rock>` blocks — the 1.21.1
+generalization of legacy's Y<24 DEEPSLATE special case. 8 rock materials
+register T120-verbatim in core `StoneLayerMaterials` (no form tags this
+batch); 16 blocks/16 items self-drop (D008 policy).
