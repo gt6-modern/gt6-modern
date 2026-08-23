@@ -44,6 +44,30 @@ class SurfaceRockPlacementPlannerTest {
     }
 
     @Test
+    void rejectingProbabilityGateSkipsTerrainAndPayloadDraws() {
+        ScriptedRolls rolls = new ScriptedRolls(
+            List.of(4, 7, 1),
+            List.of(16, 16, 3)
+        );
+        int[] probeCalls = {0};
+
+        List<SurfaceRockPlacement> placements = SurfaceRockPlacementPlanner.plan(
+            0,
+            0,
+            new SurfaceRockDefinition(OverworldSurfaceRocks.ID, 1, 3),
+            rolls,
+            (x, z) -> {
+                probeCalls[0]++;
+                return OptionalInt.of(64);
+            }
+        );
+
+        assertEquals(List.of(), placements);
+        assertEquals(0, probeCalls[0]);
+        rolls.assertExhausted();
+    }
+
+    @Test
     void xThenZTraversalConsumesPayloadOnlyAfterTerrainProbeSucceeds() {
         ScriptedRolls rolls = new ScriptedRolls(
             List.of(5, 9, 2, 3, 0, 0, 0, 0, 0),
@@ -96,6 +120,30 @@ class SurfaceRockPlacementPlannerTest {
         assertEquals(44, counts.get(SurfaceRockPayload.FLINT));
         assertEquals(3, counts.get(SurfaceRockPayload.METEORIC_IRON_ROCK));
         assertEquals(1, counts.get(SurfaceRockPayload.METEORIC_IRON_RAW_ORE));
+    }
+
+    @Test
+    void payloadBranchesConsumeOnlyTheirExactRollsAndUseTheConfiguredAmount() {
+        assertPayloadTrace(
+            SurfaceRockPayload.STONE_ROCK,
+            List.of(1),
+            List.of(5)
+        );
+        assertPayloadTrace(
+            SurfaceRockPayload.FLINT,
+            List.of(0, 1),
+            List.of(5, 12)
+        );
+        assertPayloadTrace(
+            SurfaceRockPayload.METEORIC_IRON_ROCK,
+            List.of(0, 0, 3),
+            List.of(5, 12, 4)
+        );
+        assertPayloadTrace(
+            SurfaceRockPayload.METEORIC_IRON_RAW_ORE,
+            List.of(0, 0, 0),
+            List.of(5, 12, 4)
+        );
     }
 
     @Test
@@ -163,9 +211,22 @@ class SurfaceRockPlacementPlannerTest {
 
     @Test
     void definitionsAndHarvestRollsFailClosed() {
+        assertEquals(
+            SurfaceRockDefinition.MAX_AMOUNT,
+            new SurfaceRockDefinition(
+                OverworldSurfaceRocks.ID,
+                SurfaceRockDefinition.MAX_AMOUNT,
+                3
+            ).amount()
+        );
         assertThrows(IllegalArgumentException.class, () -> new SurfaceRockDefinition(
             OverworldSurfaceRocks.ID,
             0,
+            3
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new SurfaceRockDefinition(
+            OverworldSurfaceRocks.ID,
+            SurfaceRockDefinition.MAX_AMOUNT + 1,
             3
         ));
         assertThrows(IllegalArgumentException.class, () -> new SurfaceRockDefinition(
@@ -174,6 +235,8 @@ class SurfaceRockPlacementPlannerTest {
             0
         ));
         assertEquals(1, SurfaceRockHarvest.breakDropCount(0, 0));
+        assertEquals(1, SurfaceRockHarvest.breakDropCount(1, 0));
+        assertEquals(2, SurfaceRockHarvest.breakDropCount(1, 1));
         assertEquals(4, SurfaceRockHarvest.breakDropCount(3, 3));
         assertThrows(
             IllegalArgumentException.class,
@@ -195,6 +258,16 @@ class SurfaceRockPlacementPlannerTest {
         }
         placements.sort(SurfaceRockPlacement::compareTo);
         return List.copyOf(placements);
+    }
+
+    private static void assertPayloadTrace(
+        SurfaceRockPayload expected,
+        List<Integer> values,
+        List<Integer> bounds
+    ) {
+        ScriptedRolls rolls = new ScriptedRolls(values, bounds);
+        assertEquals(expected, SurfaceRockPlacementPlanner.selectPayload(5, rolls));
+        rolls.assertExhausted();
     }
 
     private record Chunk(int x, int z) {

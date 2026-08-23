@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import java.util.Objects;
 import java.util.OptionalInt;
+import java.util.function.IntFunction;
+import java.util.function.IntPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
@@ -169,6 +172,39 @@ public final class OverworldSurfaceRockFeature
         };
     }
 
+    static OptionalInt scanPlacementY(
+        int upperBound,
+        int lowerBound,
+        int maximumBuildHeight,
+        IntFunction<ContactDecision> contactAt,
+        IntPredicate groundAt,
+        IntPredicate replaceableAt
+    ) {
+        Objects.requireNonNull(contactAt, "contactAt");
+        Objects.requireNonNull(groundAt, "groundAt");
+        Objects.requireNonNull(replaceableAt, "replaceableAt");
+        for (int y = upperBound; y >= lowerBound; y--) {
+            switch (Objects.requireNonNull(contactAt.apply(y), "contact decision")) {
+                case STOP -> {
+                    return OptionalInt.empty();
+                }
+                case SKIP -> {
+                    continue;
+                }
+                case CONTACT -> {
+                    int placementY = y + 1;
+                    if (!groundAt.test(y) || placementY >= maximumBuildHeight) {
+                        return OptionalInt.empty();
+                    }
+                    return replaceableAt.test(placementY)
+                        ? OptionalInt.of(placementY)
+                        : OptionalInt.empty();
+                }
+            }
+        }
+        return OptionalInt.empty();
+    }
+
     private static boolean chunkHasEligibleBiome(
         FeaturePlaceContext<SurfaceRockFeatureConfiguration> context,
         ChunkPos chunk
@@ -201,31 +237,23 @@ public final class OverworldSurfaceRockFeature
         int lowerBound = lowerScanY(level.getMinBuildHeight(), level.getSeaLevel());
         BlockPos.MutableBlockPos contact = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos above = new BlockPos.MutableBlockPos();
-
-        for (int y = upperBound; y >= lowerBound; y--) {
-            contact.set(x, y, z);
-            BlockState contactState = level.getBlockState(contact);
-            switch (classifyContact(contactState, level, contact)) {
-                case STOP -> {
-                    return OptionalInt.empty();
-                }
-                case SKIP -> {
-                    continue;
-                }
-                case CONTACT -> {
-                    int placementY = y + 1;
-                    if (!contactState.is(SURFACE_ROCK_GROUND)
-                        || placementY >= level.getMaxBuildHeight()) {
-                        return OptionalInt.empty();
-                    }
-                    above.set(x, placementY, z);
-                    return isReplaceableAbove(level.getBlockState(above))
-                        ? OptionalInt.of(placementY)
-                        : OptionalInt.empty();
-                }
+        return scanPlacementY(
+            upperBound,
+            lowerBound,
+            level.getMaxBuildHeight(),
+            y -> {
+                contact.set(x, y, z);
+                return classifyContact(level.getBlockState(contact), level, contact);
+            },
+            y -> {
+                contact.set(x, y, z);
+                return level.getBlockState(contact).is(SURFACE_ROCK_GROUND);
+            },
+            y -> {
+                above.set(x, y, z);
+                return isReplaceableAbove(level.getBlockState(above));
             }
-        }
-        return OptionalInt.empty();
+        );
     }
 
     enum ContactDecision {

@@ -40,7 +40,7 @@ public final class SurfaceRockAuditReportWriter {
         Files.createDirectories(outputDirectory);
         Files.writeString(
             outputDirectory.resolve(REPORT_FILE),
-            GSON.toJson(report(observations)) + System.lineSeparator(),
+            GSON.toJson(report(observations)) + "\n",
             StandardCharsets.UTF_8
         );
     }

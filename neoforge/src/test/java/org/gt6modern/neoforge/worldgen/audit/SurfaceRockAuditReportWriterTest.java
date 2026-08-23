@@ -2,12 +2,18 @@
 package org.gt6modern.neoforge.worldgen.audit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import org.gt6modern.core.worldgen.SurfaceRockPayload;
 import org.gt6modern.core.worldgen.SurfaceRockPlacement;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class SurfaceRockAuditReportWriterTest {
     @Test
@@ -43,6 +49,21 @@ class SurfaceRockAuditReportWriterTest {
                 rock(3, 72, 9, SurfaceRockPayload.STONE_ROCK)
             ))
         );
+    }
+
+    @Test
+    void writeUsesCanonicalLfOnEveryHost(@TempDir Path temporaryDirectory)
+            throws IOException {
+        SurfaceRockAuditReportWriter.write(
+            temporaryDirectory,
+            List.of(rock(1, 64, 1, SurfaceRockPayload.STONE_ROCK))
+        );
+
+        String json = Files.readString(
+            temporaryDirectory.resolve(SurfaceRockAuditReportWriter.REPORT_FILE)
+        );
+        assertTrue(json.endsWith("\n"));
+        assertFalse(json.contains("\r"));
     }
 
     private static SurfaceRockPlacement rock(

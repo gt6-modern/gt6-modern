@@ -5,9 +5,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.OptionalInt;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.worldgen.SurfaceRockPayload;
 import org.gt6modern.neoforge.block.SurfaceRockVariant;
 import org.junit.jupiter.api.Test;
@@ -70,6 +77,109 @@ class OverworldSurfaceRockFeatureTest {
     }
 
     @Test
+    void composedScanAcceptsEveryReviewedGroundAndSkipsReplaceableCover() {
+        Set<Block> reviewedGround = Set.of(Blocks.DIRT, Blocks.SAND, Blocks.GRAVEL);
+        for (Block ground : reviewedGround) {
+            List<String> calls = new ArrayList<>();
+            assertEquals(
+                OptionalInt.of(70),
+                scan(
+                    70,
+                    62,
+                    320,
+                    Map.of(
+                        70, Blocks.SHORT_GRASS.defaultBlockState(),
+                        69, ground.defaultBlockState()
+                    ),
+                    reviewedGround,
+                    calls
+                )
+            );
+            assertEquals(
+                List.of("contact:70", "contact:69", "ground:69", "above:70"),
+                calls
+            );
+        }
+    }
+
+    @Test
+    void composedScanStopsAtFarmlandFluidOrTheFirstNonGroundContact() {
+        Set<Block> reviewedGround = Set.of(Blocks.DIRT, Blocks.SAND, Blocks.GRAVEL);
+        for (Block blocker : List.of(Blocks.FARMLAND, Blocks.WATER)) {
+            List<String> calls = new ArrayList<>();
+            assertEquals(
+                OptionalInt.empty(),
+                scan(
+                    70,
+                    62,
+                    320,
+                    Map.of(
+                        70, blocker.defaultBlockState(),
+                        69, Blocks.DIRT.defaultBlockState()
+                    ),
+                    reviewedGround,
+                    calls
+                )
+            );
+            assertEquals(List.of("contact:70"), calls);
+        }
+
+        List<String> stoneCalls = new ArrayList<>();
+        assertEquals(
+            OptionalInt.empty(),
+            scan(
+                70,
+                62,
+                320,
+                Map.of(
+                    70, Blocks.STONE.defaultBlockState(),
+                    69, Blocks.DIRT.defaultBlockState()
+                ),
+                reviewedGround,
+                stoneCalls
+            )
+        );
+        assertEquals(List.of("contact:70", "ground:70"), stoneCalls);
+    }
+
+    @Test
+    void composedScanRejectsSolidFluidAndBuildHeightAboveTheGround() {
+        Set<Block> reviewedGround = Set.of(Blocks.DIRT, Blocks.SAND, Blocks.GRAVEL);
+        for (Block above : List.of(Blocks.STONE, Blocks.WATER)) {
+            List<String> calls = new ArrayList<>();
+            assertEquals(
+                OptionalInt.empty(),
+                scan(
+                    69,
+                    62,
+                    320,
+                    Map.of(
+                        70, above.defaultBlockState(),
+                        69, Blocks.DIRT.defaultBlockState()
+                    ),
+                    reviewedGround,
+                    calls
+                )
+            );
+            assertEquals(List.of("contact:69", "ground:69", "above:70"), calls);
+        }
+
+        List<String> heightCalls = new ArrayList<>();
+        assertEquals(
+            OptionalInt.empty(),
+            scan(
+                319,
+                62,
+                320,
+                Map.of(319, Blocks.DIRT.defaultBlockState()),
+                reviewedGround,
+                heightCalls
+            )
+        );
+        assertEquals(List.of("contact:319", "ground:319"), heightCalls);
+    }
+
+    @Test
     void corePayloadsMapExhaustivelyToBlockStateVariants() {
         assertEquals(
             SurfaceRockVariant.STONE_ROCK,
@@ -121,5 +231,47 @@ class OverworldSurfaceRockFeatureTest {
             log,
             leaves
         );
+    }
+
+    private static OptionalInt scan(
+        int upperBound,
+        int lowerBound,
+        int maximumBuildHeight,
+        Map<Integer, BlockState> states,
+        Set<Block> ground,
+        List<String> calls
+    ) {
+        return OverworldSurfaceRockFeature.scanPlacementY(
+            upperBound,
+            lowerBound,
+            maximumBuildHeight,
+            y -> {
+                calls.add("contact:" + y);
+                BlockState state = stateAt(states, y);
+                return OverworldSurfaceRockFeature.classifyContact(
+                    state,
+                    EmptyBlockGetter.INSTANCE,
+                    BlockPos.ZERO,
+                    state.is(Blocks.OAK_LOG),
+                    state.is(Blocks.OAK_LEAVES)
+                );
+            },
+            y -> {
+                calls.add("ground:" + y);
+                return ground.contains(stateAt(states, y).getBlock());
+            },
+            y -> {
+                calls.add("above:" + y);
+                BlockState state = stateAt(states, y);
+                return OverworldSurfaceRockFeature.isReplaceableAbove(
+                    state,
+                    state.is(Blocks.OAK_LEAVES)
+                );
+            }
+        );
+    }
+
+    private static BlockState stateAt(Map<Integer, BlockState> states, int y) {
+        return states.getOrDefault(y, Blocks.AIR.defaultBlockState());
     }
 }

@@ -10,10 +10,15 @@ public record SurfaceRockDefinition(
     int amount,
     int probability
 ) {
+    /** A chunk has only 16 x 16 distinct replacement-sampled targets. */
+    public static final int MAX_AMOUNT = 16 * 16;
+
     public SurfaceRockDefinition {
         Objects.requireNonNull(id, "id");
-        if (amount < 1) {
-            throw new IllegalArgumentException("Surface-rock amount must be at least one");
+        if (amount < 1 || amount > MAX_AMOUNT) {
+            throw new IllegalArgumentException(
+                "Surface-rock amount must be between one and " + MAX_AMOUNT
+            );
         }
         if (probability < 1) {
             throw new IllegalArgumentException("Surface-rock probability must be at least one");

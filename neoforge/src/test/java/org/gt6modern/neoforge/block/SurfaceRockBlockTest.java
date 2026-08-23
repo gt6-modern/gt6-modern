@@ -98,6 +98,14 @@ class SurfaceRockBlockTest {
             SurfaceRockDrops.breakStack(SurfaceRockVariant.FLINT, 3, 0).getCount()
         );
         assertEquals(
+            1,
+            SurfaceRockDrops.breakStack(SurfaceRockVariant.FLINT, 1, 0).getCount()
+        );
+        assertEquals(
+            2,
+            SurfaceRockDrops.breakStack(SurfaceRockVariant.FLINT, 1, 1).getCount()
+        );
+        assertEquals(
             4,
             SurfaceRockDrops.breakStack(SurfaceRockVariant.FLINT, 3, 3).getCount()
         );

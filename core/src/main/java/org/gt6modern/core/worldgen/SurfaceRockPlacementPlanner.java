@@ -75,8 +75,11 @@ public final class SurfaceRockPlacementPlanner {
     }
 
     static SurfaceRockPayload selectPayload(int amount, RollSource random) {
-        if (amount < 1) {
-            throw new IllegalArgumentException("Surface-rock amount must be at least one");
+        if (amount < 1 || amount > SurfaceRockDefinition.MAX_AMOUNT) {
+            throw new IllegalArgumentException(
+                "Surface-rock amount must be between one and "
+                    + SurfaceRockDefinition.MAX_AMOUNT
+            );
         }
         Objects.requireNonNull(random, "random");
         if (random.nextInt(amount) != 0) {
