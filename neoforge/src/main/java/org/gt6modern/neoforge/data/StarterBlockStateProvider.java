@@ -35,6 +35,17 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 family.deepslateId(),
                 Gt6Blocks.oreBlocks().get(family.deepslateId()).get()
             );
+            // T127G task 6 (D092): host-aware small-ore blocks.
+            if (family.hasSmallOre()) {
+                staticMaterialOre(
+                    family.smallStoneId(),
+                    Gt6Blocks.oreBlocks().get(family.smallStoneId()).get()
+                );
+                staticMaterialOre(
+                    family.smallDeepslateId(),
+                    Gt6Blocks.oreBlocks().get(family.smallDeepslateId()).get()
+                );
+            }
         }
         horizontalBlock(
             Gt6Blocks.KINETIC_CRUSHER.get(),

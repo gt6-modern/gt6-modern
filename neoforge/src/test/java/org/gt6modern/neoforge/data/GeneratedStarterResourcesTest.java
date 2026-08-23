@@ -95,8 +95,8 @@ class GeneratedStarterResourcesTest {
             "/assets/gt6modern/lang/coverage/zh_cn.json"
         );
         // T127G task 5 (D091): +84 keys (12 bedrock-ore primaries x 7 entries).
-        assertEquals(5_823, coverage.get("canonical_keys").getAsInt());
-        assertEquals(5_823, coverage.get("translated_keys").getAsInt());
+        assertEquals(5_954, coverage.get("canonical_keys").getAsInt());
+        assertEquals(5_954, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }

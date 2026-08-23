@@ -53,8 +53,9 @@ class StarterMaterialsTest {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089)
-        // + 12 task 5 bedrock-ore primaries (D091).
-        assertEquals(121, registry.size());
+        // + 12 task 5 bedrock-ore primaries (D091) + 7 task 6 small-ore
+        // primaries (D092).
+        assertEquals(128, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -75,7 +76,10 @@ class StarterMaterialsTest {
                 ),
                 Stream.concat(
                     LargeVeinMaterials.values().stream(),
-                    BedrockOreMaterials.values().stream()
+                    Stream.concat(
+                        BedrockOreMaterials.values().stream(),
+                        SmallOreMaterials.values().stream()
+                    )
                 )
             ).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
             registry.values()

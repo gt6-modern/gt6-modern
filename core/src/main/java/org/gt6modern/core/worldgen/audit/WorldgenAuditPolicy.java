@@ -47,9 +47,11 @@ public final class WorldgenAuditPolicy {
     );
     /**
      * Every host-aware ore block derived from the core material registry
-     * (all ORE_FORMS materials, stone + deepslate host variants). Derived
-     * instead of hand-listed since T127G task 4 (D089): the vein batches now
-     * derive 88 families and a static list would silently drift.
+     * (all ORE_FORMS materials, stone + deepslate host variants) plus the
+     * T127G task 6 (D092) small-ore family for the Overworld small-ore
+     * catalog primaries (the same family the bedrock-ore trails place).
+     * Derived instead of hand-listed since T127G task 4 (D089): a static
+     * list would silently drift.
      */
     public static final Set<NamespacedId> GT6_REPLACEMENT_ORES = gt6OreBlocks();
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
@@ -135,6 +137,11 @@ public final class WorldgenAuditPolicy {
 
     private static Set<NamespacedId> gt6OreBlocks() {
         TreeSet<NamespacedId> ids = new TreeSet<>();
+        java.util.Set<String> smallOrePaths = new java.util.HashSet<>();
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldSmallOres.catalog().definitions()) {
+            smallOrePaths.add(definition.primaryMaterial().value().path());
+        }
         for (org.gt6modern.core.material.Material material
                 : org.gt6modern.core.material.StarterMaterials.createRegistry().values()) {
             if (!material.hasTag(org.gt6modern.core.material.MaterialTags.ORE_FORMS)) {
@@ -143,6 +150,10 @@ public final class WorldgenAuditPolicy {
             String path = material.id().value().path();
             ids.add(NamespacedId.parse("gt6modern:" + path + "_ore"));
             ids.add(NamespacedId.parse("gt6modern:deepslate_" + path + "_ore"));
+            if (smallOrePaths.contains(path)) {
+                ids.add(NamespacedId.parse("gt6modern:small_" + path + "_ore"));
+                ids.add(NamespacedId.parse("gt6modern:deepslate_small_" + path + "_ore"));
+            }
         }
         return Set.copyOf(ids);
     }

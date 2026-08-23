@@ -248,8 +248,33 @@ public final class Gt6Blocks {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             registerOreBlock(blocks, family.stoneId());
             registerOreBlock(blocks, family.deepslateId());
+            // T127G task 6 (D092): legacy small ores are soft single blocks
+            // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
+            // ore family's 3.0).
+            if (family.hasSmallOre()) {
+                registerSmallOreBlock(blocks, family.smallStoneId());
+                registerSmallOreBlock(blocks, family.smallDeepslateId());
+            }
         }
         return Collections.unmodifiableMap(blocks);
+    }
+
+    private static void registerSmallOreBlock(
+        Map<ResourceLocation, Supplier<Block>> blocks,
+        ResourceLocation id
+    ) {
+        Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
+            id.getPath(),
+            BlockBehaviour.Properties.of()
+                .strength(1.0F, 1.0F)
+                .sound(SoundType.STONE)
+        );
+        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
+        if (duplicate != null) {
+            throw new IllegalStateException(
+                "Duplicate starter small-ore Block registration: " + id
+            );
+        }
     }
 
     private static void registerOreBlock(
@@ -291,11 +316,13 @@ public final class Gt6Blocks {
         // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088)
         // + 79 T127G task 4 vein ores (D089: 71 LargeVeinMaterials incl.
         // thorium, 7 bulk vein-role metals, rutile)
-        // + 12 T127G task 5 bedrock-ore primaries (D091), each with a stone
-        // and a deepslate host variant: 100 families x 2.
-        if (ORE_BLOCKS.size() != 200) {
+        // + 12 T127G task 5 bedrock-ore primaries (D091)
+        // + 9 T127G task 6 ore families (D092: 7 SmallOreMaterials incl.
+        // pyrite/sulfur, bulk zinc/bismuth extraTags) — 109 families x 2,
+        // plus 37 small-ore materials x 2 host variants.
+        if (ORE_BLOCKS.size() != 292) {
             throw new IllegalStateException(
-                "Expected 200 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 292 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {

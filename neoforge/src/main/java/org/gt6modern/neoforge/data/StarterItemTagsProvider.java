@@ -59,6 +59,21 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 family.material(),
                 StarterMaterialForms.ORE
             ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
+            // T127G task 6 (D092): the legacy oreSmall prefix maps to the
+            // c:small_ores/<material> family (both host variants).
+            if (family.hasSmallOre()) {
+                var smallOreTag = net.minecraft.tags.TagKey.create(
+                    Registries.ITEM,
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        "c", "small_ores/" + family.material().id().value().path()
+                    )
+                );
+                tag(smallOreTag).add(
+                    ResourceKey.create(Registries.ITEM, family.smallStoneId())
+                ).add(
+                    ResourceKey.create(Registries.ITEM, family.smallDeepslateId())
+                );
+            }
         }
     }
 

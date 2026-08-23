@@ -134,6 +134,10 @@ public final class StarterMaterials {
         for (Material material : BedrockOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G task 6 small-ore extension (D092): W-B Overworld primaries.
+        for (Material material : SmallOreMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

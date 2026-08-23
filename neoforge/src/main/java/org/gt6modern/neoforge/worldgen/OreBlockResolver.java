@@ -19,9 +19,15 @@ public final class OreBlockResolver {
     }
 
     private final OwnedOreLookup ownedOreLookup;
+    private final OwnedOreLookup smallOreLookup;
 
     public OreBlockResolver(OwnedOreLookup ownedOreLookup) {
+        this(ownedOreLookup, OreBlockResolver::lookupSmallOreBlock);
+    }
+
+    public OreBlockResolver(OwnedOreLookup ownedOreLookup, OwnedOreLookup smallOreLookup) {
         this.ownedOreLookup = Objects.requireNonNull(ownedOreLookup, "ownedOreLookup");
+        this.smallOreLookup = Objects.requireNonNull(smallOreLookup, "smallOreLookup");
     }
 
     public static OreBlockResolver createDefault() {
@@ -39,6 +45,23 @@ public final class OreBlockResolver {
         return ownedOreLookup.find(material, hostRock).map(Block::defaultBlockState);
     }
 
+    /**
+     * T127G task 6 (D092): host-aware lookup for the legacy small-ore block
+     * family ({@code WD.setSmallOre} / {@code BlocksGT.oreSmall},
+     * Loader_Ores.java L69) — {@code small_<m>_ore} /
+     * {@code deepslate_small_<m>_ore}.
+     */
+    public Optional<BlockState> resolveSmall(MaterialId material, OreHostRock hostRock) {
+        Objects.requireNonNull(material, "material");
+        Objects.requireNonNull(hostRock, "hostRock");
+        return smallOreLookup.find(material, hostRock).map(Block::defaultBlockState);
+    }
+
+    public Optional<BlockState> resolveSmall(MaterialId material, BlockState host) {
+        Objects.requireNonNull(host, "host");
+        return classifyHost(host).flatMap(hostRock -> resolveSmall(material, hostRock));
+    }
+
     public static Optional<OreHostRock> classifyHost(BlockState host) {
         Objects.requireNonNull(host, "host");
         if (host.is(BlockTags.STONE_ORE_REPLACEABLES)) {
@@ -54,12 +77,27 @@ public final class OreBlockResolver {
         MaterialId material,
         OreHostRock hostRock
     ) {
+        return lookupOreBlock(material, hostRock, "");
+    }
+
+    private static Optional<Block> lookupSmallOreBlock(
+        MaterialId material,
+        OreHostRock hostRock
+    ) {
+        return lookupOreBlock(material, hostRock, "small_");
+    }
+
+    private static Optional<Block> lookupOreBlock(
+        MaterialId material,
+        OreHostRock hostRock,
+        String prefix
+    ) {
         if (!Gt6ModernCore.MOD_ID.equals(material.value().namespace())) {
             return Optional.empty();
         }
         String orePath = switch (hostRock) {
-            case STONE -> material.value().path() + "_ore";
-            case DEEPSLATE -> "deepslate_" + material.value().path() + "_ore";
+            case STONE -> prefix + material.value().path() + "_ore";
+            case DEEPSLATE -> "deepslate_" + prefix + material.value().path() + "_ore";
         };
         ResourceLocation blockId = ResourceLocation.fromNamespaceAndPath(
             Gt6ModernCore.MOD_ID,

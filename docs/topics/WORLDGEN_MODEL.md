@@ -565,3 +565,42 @@ no isolated, deterministic 1.21.1 equivalent that can be queried without
 coupling this feature to neighbouring or future structure state. D091 records
 this as an intentional difference. The optional PFAA-loaded 1/512 divider and
 legacy shared-`Random` seed stream are also outside this vanilla-only slice.
+## T127G task 6 W-B small-ore slice
+
+D092 migrates the small ores — a third scheduling family: **no probability
+gate, no weight competition, no grid**. Every matching chunk generates
+`max(1, amount/2 + rnd(1+amount)/2)` single small-ore blocks per definition
+(WorldgenOresSmall.java L59-63) at uniform random x/z and band y, consuming
+one shared per-chunk roll stream in catalog registration order (x → y → z
+draw order per block). Small ores are the early-game acquisition path: coal
+(amount 36) dominates early fuel, copper/tin/cassiterite (16) the early
+metals, down to amount-1 singles (scheelite/amber/pollucite/zeolite).
+
+Core model: SmallOreDefinition (modern Y band, verbatim amount, primary,
+scope), SmallOreCatalog (order-preserving per-chunk planning),
+OverworldSmallOres (the 37 Overworld unconditional entries of
+Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
+`y' = y − 64` (relative depth preserved across the 1.7.10 0..255 → 1.21.1
+signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
+[−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
+
+Block family: the 37 primaries derive host-aware `small_<m>_ore` /
+`deepslate_small_<m>_ore` blocks at legacy hardness 1.0 (Loader_Ores.java
+L69) with `c:small_ores/<m>` item tags; drops stay the D008 self-drop
+placeholder (the legacy crushed/gem-quality selector of Drops_SmallOre.java
+is deferred with the loot batch). 7 new T120-locked primaries (amber,
+craponite, eudialyte, malachite, pollucite, pyrite, sulfur) and ORE_FORMS
+extraTags for bulk zinc/bismuth close the material gaps; the exact
+registry-diff method (task 5's report overcounted by matching component
+references) is the lesson recorded in D092.
+
+Adapter: `gt6modern:small_ore` rolls per chunk with the same (seed,
+dimension, catalog, chunk) mixing family as the bedrock ores and resolves
+host-aware through OreBlockResolver.resolveSmall; non-stone/deepslate hosts
+are skipped (legacy WD.setSmallOre replaced only stone-family hosts; the
+gravel/sand/netherrack/endstone small-ore variants stay deferred). D091
+handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
+trails) are the same legacy family and now place through it — part of the
+D091(b) deferral closes; the unminable floor blocks and indicator
+flowers/rocks remain deferred, as do the 23 condition-gated entries, the
+End/Aether-only entries and the GEN_GEMS loop template.

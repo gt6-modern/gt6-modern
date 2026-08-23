@@ -36,7 +36,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Bi", 83, 125),
                 new ThermalProperties(544, 1837),
                 new RgbaColor(100, 160, 160, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("chromium"),
@@ -155,7 +155,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Zn", 30, 35),
                 new ThermalProperties(692, 1180),
                 new RgbaColor(250, 240, 240, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             )
         );
     }

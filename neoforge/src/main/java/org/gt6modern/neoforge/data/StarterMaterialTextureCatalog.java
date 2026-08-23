@@ -179,6 +179,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G task 6 small-ore extension (D092). Placeholder shape family:
+        // the legacy SET_RUBY/SET_FLINT/SET_LAPIS gem shape sets are not
+        // ported yet (same D081 placeholder policy).
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SmallOreMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate small-ore material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

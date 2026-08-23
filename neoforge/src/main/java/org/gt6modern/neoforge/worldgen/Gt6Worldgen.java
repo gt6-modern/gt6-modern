@@ -22,6 +22,9 @@ public final class Gt6Worldgen {
     // T127G task 5 (D091): legacy WorldgenOresBedrock GEN_FLOOR Overworld slice.
     public static final DeferredHolder<Feature<?>, Gt6BedrockOreFeature>
         BEDROCK_ORE = FEATURES.register("bedrock_ore", Gt6BedrockOreFeature::new);
+    // T127G task 6 (D092): legacy WorldgenOresSmall Overworld slice.
+    public static final DeferredHolder<Feature<?>, Gt6SmallOreFeature>
+        SMALL_ORE = FEATURES.register("small_ore", Gt6SmallOreFeature::new);
 
     public static final DeferredHolder<Feature<?>, VanillaClayPitFeature> VANILLA_CLAY_PIT =
         FEATURES.register("vanilla_clay_pit", VanillaClayPitFeature::new);

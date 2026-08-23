@@ -43,14 +43,28 @@ public final class StaticMaterialModelProvider implements DataProvider {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             writes.add(DataProvider.saveStable(
                 cache,
-                oreModel(family, false),
+                oreModel(family.material(), false),
                 blockModelPath(family.stoneId())
             ));
             writes.add(DataProvider.saveStable(
                 cache,
-                oreModel(family, true),
+                oreModel(family.material(), true),
                 blockModelPath(family.deepslateId())
             ));
+            // T127G task 6 (D092): host-aware small-ore blocks reuse the same
+            // layered host+ore cube model as the placeholder family.
+            if (family.hasSmallOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    oreModel(family.material(), false),
+                    blockModelPath(family.smallStoneId())
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    oreModel(family.material(), true),
+                    blockModelPath(family.smallDeepslateId())
+                ));
+            }
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -96,18 +110,18 @@ public final class StaticMaterialModelProvider implements DataProvider {
     }
 
     private static JsonObject oreModel(
-        StarterOreBlockFamilies.Family family,
+        org.gt6modern.core.material.Material material,
         boolean deepslate
     ) {
         String host = deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone";
-        var profile = StarterMaterialTextureCatalog.profile(family.material());
+        var profile = StarterMaterialTextureCatalog.profile(material);
 
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", host);
         textures.addProperty("host", host);
         textures.addProperty(
             "ore",
-            StarterMaterialTextureCatalog.oreTexture(family.material()).toString()
+            StarterMaterialTextureCatalog.oreTexture(material).toString()
         );
 
         JsonArray elements = new JsonArray();

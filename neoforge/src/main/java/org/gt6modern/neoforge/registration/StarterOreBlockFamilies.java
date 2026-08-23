@@ -1,22 +1,40 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.registration;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.worldgen.OverworldSmallOres;
 
-/** The complete host-aware ore block family required by starter world generation. */
+/**
+ * The complete host-aware ore block family required by starter world generation.
+ *
+ * <p>T127G task 6 (D092): materials that are primaries of the migrated
+ * Overworld small-ore catalog additionally carry host-aware small-ore block
+ * ids ({@code small_<m>_ore} / {@code deepslate_small_<m>_ore}); the legacy
+ * {@code WD.setSmallOre} family is the same block family the bedrock-ore
+ * trails consume.</p>
+ */
 public final class StarterOreBlockFamilies {
     public record Family(
         Material material,
         ResourceLocation stoneId,
-        ResourceLocation deepslateId
+        ResourceLocation deepslateId,
+        ResourceLocation smallStoneId,
+        ResourceLocation smallDeepslateId
     ) {
+        public boolean hasSmallOre() {
+            return smallStoneId != null;
+        }
     }
+
+    private static final Set<String> SMALL_ORE_MATERIAL_PATHS = smallOrePaths();
 
     private static final List<Family> FAMILIES = StarterMaterials.createRegistry().values()
         .stream()
@@ -31,17 +49,37 @@ public final class StarterOreBlockFamilies {
         return FAMILIES;
     }
 
+    private static Set<String> smallOrePaths() {
+        Set<String> paths = new HashSet<>();
+        for (var definition : OverworldSmallOres.catalog().definitions()) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+        return Set.copyOf(paths);
+    }
+
     private static Family family(Material material) {
         ResourceLocation stoneId = RegistryNames.materialFormItem(
             new MaterialFormVariant(material, StarterMaterialForms.ORE)
         );
+        String path = material.id().value().path();
+        boolean small = SMALL_ORE_MATERIAL_PATHS.contains(path);
         return new Family(
             material,
             stoneId,
             ResourceLocation.fromNamespaceAndPath(
                 Gt6ModernCore.MOD_ID,
-                "deepslate_" + material.id().value().path() + "_ore"
-            )
+                "deepslate_" + path + "_ore"
+            ),
+            small
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "small_" + path + "_ore"
+                )
+                : null,
+            small
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "deepslate_small_" + path + "_ore"
+                )
+                : null
         );
     }
 }

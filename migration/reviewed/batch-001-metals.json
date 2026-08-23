@@ -57,6 +57,7 @@
       "boilingPointKelvin": 1837,
       "rgba": [100, 160, 160, 255],
       "tags": ["METAL", "DUST_FORMS", "INGOT_FORMS"],
+      "extraTags": ["ORE_FORMS"],
       "textureSet": "COPPER"
     },
     {
@@ -336,6 +337,7 @@
       "boilingPointKelvin": 1180,
       "rgba": [250, 240, 240, 255],
       "tags": ["METAL", "DUST_FORMS", "INGOT_FORMS"],
+      "extraTags": ["ORE_FORMS"],
       "textureSet": "COPPER"
     }
   ],

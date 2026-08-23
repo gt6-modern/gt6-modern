@@ -26,10 +26,11 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * catalog order, the "requires existing bedrock" gate at the chunk center of
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
  * by the core planner. Intentional deferrals (recorded in D091): the unminable
- * bedrock-ore floor blocks (machine-domain block + extractor interaction),
- * the small-ore family (no modern small-ore block model yet), and the
- * indicator flowers/rocks (no modern plant/multi-tile surface decoration
- * yet). Only the {@code ORE} muffin positions are placed, deepslate-hosted.</p>
+ * bedrock-ore floor blocks (machine-domain block + extractor interaction)
+ * and the indicator flowers/rocks (no modern plant/multi-tile surface
+ * decoration yet). Since D092 the small-ore positions (muffin scatter +
+ * upward trails) place through the host-aware small-ore family; the
+ * extractable muffin ORE positions stay deepslate-hosted normal ores.</p>
  */
 public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -100,8 +101,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             BedrockOrePlacementPlanner.plan(
                 winner, floorY, level.getSeaLevel(), random::nextInt
             ).blocks().forEach(block -> {
-                if (block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
-                    return; // floor/small-ore kinds deferred (D091)
+                // FLOOR kinds stay deferred (D091); ORE positions are normal
+                // deepslate-hosted ores, SMALL_ORE positions (muffin scatter
+                // + trails) use the D092 small-ore family.
+                boolean small = block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE;
+                if (!small && block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
+                    return;
                 }
                 target.set(
                     chunk.getMinBlockX() + block.localX(),
@@ -111,12 +116,19 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                 if (!level.ensureCanWrite(target)) {
                     return;
                 }
-                blockResolver.resolve(winner.primaryMaterial(), level.getBlockState(target))
-                    .ifPresent(blockState -> {
-                        if (level.setBlock(target, blockState, Block.UPDATE_CLIENTS)) {
-                            placed[0] = true;
-                        }
-                    });
+                java.util.Optional<net.minecraft.world.level.block.state.BlockState> state =
+                    small
+                        ? blockResolver.resolveSmall(
+                            winner.primaryMaterial(), level.getBlockState(target)
+                        )
+                        : blockResolver.resolve(
+                            winner.primaryMaterial(), level.getBlockState(target)
+                        );
+                state.ifPresent(blockState -> {
+                    if (level.setBlock(target, blockState, Block.UPDATE_CLIENTS)) {
+                        placed[0] = true;
+                    }
+                });
             });
         }
         return placed[0];

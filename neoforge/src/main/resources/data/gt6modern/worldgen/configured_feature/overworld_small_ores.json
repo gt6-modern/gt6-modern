@@ -1,0 +1,6 @@
+{
+  "type": "gt6modern:small_ore",
+  "config": {
+    "catalog": "gt6modern:overworld_small_ores"
+  }
+}

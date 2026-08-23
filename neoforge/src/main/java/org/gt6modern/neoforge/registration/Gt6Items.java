@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.registration;
 
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -55,6 +56,8 @@ public final class Gt6Items {
         registerMaterialFormItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> DEEPSLATE_ORE_ITEMS =
         registerDeepslateOreItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> SMALL_ORE_ITEMS =
+        registerSmallOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> FLUID_BUCKETS =
@@ -380,11 +383,41 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
+    /** T127G task 6 (D092): host-aware small-ore block items. */
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerSmallOreItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            if (!family.hasSmallOre()) {
+                continue;
+            }
+            for (ResourceLocation id : List.of(
+                family.smallStoneId(), family.smallDeepslateId()
+            )) {
+                Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                    id.getPath(),
+                    Gt6Blocks.oreBlocks().get(id),
+                    new Item.Properties()
+                );
+                if (items.putIfAbsent(id, item) != null) {
+                    throw new IllegalStateException("Duplicate small-ore Item: " + id);
+                }
+            }
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
     private static Map<ResourceLocation, Supplier<? extends Item>> collectOreBlockItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             items.put(family.stoneId(), MATERIAL_FORM_ITEMS.get(family.stoneId()));
             items.put(family.deepslateId(), DEEPSLATE_ORE_ITEMS.get(family.deepslateId()));
+            if (family.hasSmallOre()) {
+                items.put(family.smallStoneId(), SMALL_ORE_ITEMS.get(family.smallStoneId()));
+                items.put(
+                    family.smallDeepslateId(),
+                    SMALL_ORE_ITEMS.get(family.smallDeepslateId())
+                );
+            }
         }
         if (items.values().stream().anyMatch(java.util.Objects::isNull)) {
             throw new IllegalStateException("Incomplete starter ore BlockItem family");

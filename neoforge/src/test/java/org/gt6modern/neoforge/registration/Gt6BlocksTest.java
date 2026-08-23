@@ -12,13 +12,22 @@ import org.junit.jupiter.api.Test;
 
 class Gt6BlocksTest {
     // Derived from the ORE_FORMS material families since T127G task 4 (D089):
-    // 88 families x (stone + deepslate) host variants, no hand-maintained list.
+    // families x (stone + deepslate) host variants; since T127G task 6 (D092)
+    // the small-ore catalog primaries also carry small_ host variants — no
+    // hand-maintained list.
     private static final Set<String> ORE_PATHS =
         StarterOreBlockFamilies.entries().stream()
-            .flatMap(family -> java.util.stream.Stream.of(
-                family.stoneId().getPath(),
-                family.deepslateId().getPath()
-            ))
+            .flatMap(family -> family.hasSmallOre()
+                ? java.util.stream.Stream.of(
+                    family.stoneId().getPath(),
+                    family.deepslateId().getPath(),
+                    family.smallStoneId().getPath(),
+                    family.smallDeepslateId().getPath()
+                )
+                : java.util.stream.Stream.of(
+                    family.stoneId().getPath(),
+                    family.deepslateId().getPath()
+                ))
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     @Test
@@ -29,15 +38,19 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(200, Gt6Blocks.oreBlocks().size());
+        assertEquals(292, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
-        // D089 task 4 gems/minerals/bulk vein-role metals.
+        // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
+        // D092 small ores.
         for (String anchor : new String[] {
             "copper_ore", "deepslate_tin_ore",
             "coal_ore", "deepslate_oil_shale_ore",
             "bauxite_ore", "deepslate_ilmenite_ore",
             "diamond_ore", "deepslate_thorium_ore", "ruby_ore",
-            "deepslate_garnierite_ore", "silver_ore", "deepslate_rutile_ore"
+            "deepslate_garnierite_ore", "silver_ore", "deepslate_rutile_ore",
+            "deepslate_cassiterite_ore", "deepslate_hematite_ore",
+            "small_malachite_ore", "deepslate_small_pyrite_ore",
+            "small_sulfur_ore", "small_zinc_ore", "deepslate_small_bismuth_ore"
         }) {
             org.junit.jupiter.api.Assertions.assertTrue(
                 ORE_PATHS.contains(anchor),
@@ -92,7 +105,7 @@ class Gt6BlocksTest {
         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
-        assertEquals(2_755, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091)
+        assertEquals(2_847, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091)
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());

@@ -54,6 +54,22 @@ public final class StarterTranslations {
                     ? "深层" + simplifiedChineseMaterialName(path) + "矿石"
                     : "Deepslate " + englishMaterialName(path) + " Ore"
             );
+            // T127G task 6 (D092): the legacy oreSmall prefix names both
+            // host-aware small-ore blocks.
+            if (family.hasSmallOre()) {
+                translations.put(
+                    "block.gt6modern." + family.smallStoneId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Small " + englishMaterialName(path) + " Ore"
+                );
+                translations.put(
+                    "block.gt6modern." + family.smallDeepslateId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "深层小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Deepslate Small " + englishMaterialName(path) + " Ore"
+                );
+            }
         }
     }
 
@@ -791,6 +807,18 @@ public final class StarterTranslations {
             case "niter" -> "硝石";
             case "cassiterite" -> "锡石";
             case "chalcopyrite" -> "黄铜矿";
+            // T127G task 6 small-ore primaries (D092).
+            case "amber" -> "琥珀";
+            case "craponite" -> "克拉波尼特";
+            case "eudialyte" -> "异性石";
+            case "malachite" -> "孔雀石";
+            case "pollucite" -> "铯榴石";
+            case "pyrite" -> "黄铁矿";
+            case "sulfur" -> "硫";
+            // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
+            // so their ore-family item names now resolve through this switch.
+            case "zinc" -> "锌";
+            case "bismuth" -> "铋";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }
