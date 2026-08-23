@@ -73,6 +73,10 @@
 
 当多个独立 agent 并行开发本仓库时，适用 `docs/COORDINATION/CLAIMS.md` 的最小协议：开工前认领广播（commit + push 先到先得）、完成后状态更新 + PR、其余自主。本文件的循环角色适用于各 agent 内部；跨 agent 的唯一协调面是 CLAIMS.md 与 PR 审查。
 
+### 跨 agent PR 审批
+
+其他 owner（外部 agent/人类）提交的 PR，由当前控制者会话承担审批：控制者**分派一个独立 verifier 子 agent** 审查（同一三重核对标准：规格/代码/文档数字；该 PR 的 owner 不得自审），审查结论回传控制者后由控制者裁定 approve/request changes，并可在 GitHub 上留审查评论（有令牌时）。审查输入 = PR diff + PR 描述中的任务声明 + 本仓 WORKFLOW/CONVENTIONS 约束。无 GitHub API 令牌时，以远端分支 fetch + diff 方式执行同等审查，结论记录在 CLAIMS/账本。
+
 ## 与 SDD 技能的关系
 
 本目录是 subagent-driven-development 技能在本仓库的**实例化与增强**（增加文档核对、验收门、自评披露、流程自迭代）。冲突时以本目录为准。
