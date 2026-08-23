@@ -13,6 +13,7 @@
 | Task | Agent | Branch | Status | Date | Note |
 |---|---|---|---|---|---|
 | T127G-W-A 大矿脉主世界批（已至 31/41，余额为异维度 9 条待裁定） | dsh-glm-main | main（直推，本会话为唯一写入者） | ACTIVE | 2026-08-23 | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 4 审查中 |
+| T127G-W-C 基岩矿批（47 固定：GEN_FLOOR 34 + 纯异维度 13） | dsh-glm-main | main（直推） | ACTIVE | 2026-08-23 | Task 5（D090）：GEN_FLOOR 无条件 33 条 Overworld 部分已迁（基岩矿 catalog+feature+planner+12 材料）；余额：HEX 条件 1 + 纯异维度 13 + GEN_FLOOR Nether 隶属 + 基岩矿方块/指示花延后 |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
