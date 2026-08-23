@@ -23,7 +23,7 @@ Phase 12 本身没有完成。** 第一版报告错误地把开放式 `T127+` �
 | `0fcde6a` | T121–T127 | 多批次审核生成器、首批 20 种材料、100 个物品形态、资源/翻译/QA 和真实客户端验证脚本 |
 
 Phase 8–T112 的更早分阶段提交及审计见
-`docs/PHASE_8_T112_COMMIT_AUDIT_2026-08-18.zh_CN.md`。
+`docs/reports/PHASE_8_T112_COMMIT_AUDIT_2026-08-18.zh_CN.md`。
 
 ## 2. T120 发现层
 

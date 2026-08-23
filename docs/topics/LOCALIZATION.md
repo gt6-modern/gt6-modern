@@ -89,7 +89,7 @@ keys and collisions, and emits community-key reconciliation without bundling
 the separately licensed translation values. After batch 001, `en_us` and
 `zh_cn` each contain 190 UTF-8 keys with identical coverage and placeholder
 signatures; `en_ud` remains a deliberately partial resource-only structural
-test. The contributor procedure is in `docs/TRANSLATING.md`.
+test. The contributor procedure is in `docs/topics/TRANSLATING.md`.
 
 T072 adds localized stopped/resumed action feedback for the Bronze Steam
 Engine. The server sends stable translation keys after accepting a validated

@@ -247,7 +247,7 @@ Simplified Chinese is a first-class validation target, but no code may assume a 
 
 ### Read first
 
-- `docs/LOCALIZATION.md`
+- `docs/topics/LOCALIZATION.md`
 - current official NeoForge/Minecraft localization/resource documentation
 - legacy GT6 localization code only as needed to understand key semantics
 
@@ -278,7 +278,7 @@ Simplified Chinese is a first-class validation target, but no code may assume a 
 - a third test locale can be added as resources only;
 - locale JSON validation is part of normal verification;
 - `core` remains free of Minecraft `Component` and localized UI strings;
-- `docs/LOCALIZATION.md` reflects final conventions.
+- `docs/topics/LOCALIZATION.md` reflects final conventions.
 
 ### Stop condition
 
@@ -545,7 +545,7 @@ Map relevant GT6 OreDictionary-style interchangeability to modern tags.
 Eliminate repetitive hand-authored resource files.
 
 ### Generate as applicable:
-- translation catalog entries/coverage metadata according to `docs/LOCALIZATION.md`;
+- translation catalog entries/coverage metadata according to `docs/topics/LOCALIZATION.md`;
 - item models;
 - block models;
 - blockstates;
@@ -911,7 +911,7 @@ Document GT6's relevant energy/heat/rotation concepts before implementing many g
 
 ### Deliverable
 
-`docs/ENERGY_MODEL.md` with, for every concept needed soon:
+`docs/topics/ENERGY_MODEL.md` with, for every concept needed soon:
 - legacy symbols;
 - semantic meaning;
 - unit/amount representation;
@@ -1388,7 +1388,7 @@ Verify at least `en_us`, `zh_cn`, and one additional structurally different loca
 Completed under D064. `localization-qa.json` checks UTF-8, full canonical
 parity, placeholders and batch missing/stale keys for `en_us` and `zh_cn`, and
 records the deliberately partial upside-down-English `en_ud` resource-only
-test locale as the third structural lane. `docs/TRANSLATING.md` defines the
+test locale as the third structural lane. `docs/topics/TRANSLATING.md` defines the
 contribution and translation-only resource-pack workflow.
 
 ## T127A — Complete material catalog
@@ -1463,7 +1463,7 @@ behavior is the machine itself stay `PARTIALLY_MIGRATED` for T127E, while nine
 Flux-only adapters are explicitly Phase 13 compatibility. Phase 12 remains
 open until T127E-T129 close machines, recipes, world content and presentation.
 Final evidence is recorded in
-`docs/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`.
+`docs/reports/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`.
 
 ## T127E — Complete machine and multiblock catalog
 
@@ -1743,7 +1743,7 @@ Codex should be treated as an implementation agent, not as the project's long-te
 Keep the architecture and decisions in the repository:
 - `AGENTS.md`
 - `docs/PORTING_PLAN.md`
-- `docs/ARCHITECTURE.md`
+- `docs/topics/ARCHITECTURE.md`
 - `docs/DECISIONS.md`
 - `docs/LEGACY_MAPPING.md`
 - `docs/PARITY_MATRIX.md`

@@ -441,14 +441,14 @@ git ls-files --others --exclude-standard
 1. `AGENTS.md`
 2. `docs/PORTING_PLAN.md`
 3. `docs/DECISIONS.md`
-4. `docs/ARCHITECTURE.md`
+4. `docs/topics/ARCHITECTURE.md`
 5. `docs/LEGACY_MAPPING.md`
 6. `docs/PARITY_MATRIX.md`
-7. `docs/BUILD_VERSIONS.md`
-8. `docs/COMPATIBILITY.md`
-9. `docs/WORLDGEN_MODEL.md`
-10. `docs/WORLDGEN_QA.md`
-11. `docs/ASSET_PROVENANCE.md`
+7. `docs/topics/BUILD_VERSIONS.md`
+8. `docs/topics/COMPATIBILITY.md`
+9. `docs/topics/WORLDGEN_MODEL.md`
+10. `docs/topics/WORLDGEN_QA.md`
+11. `docs/topics/ASSET_PROVENANCE.md`
 12. `.github/workflows/ci.yml`
 13. `qa/README.zh_CN.md`
 

@@ -31,4 +31,4 @@ legacy soft-hammer interaction. A future tool system may bind the same
 server-side action to a real soft hammer without weakening validation.
 
 T073 adds explicit disconnect rejection and adversarial lifecycle/concurrency
-tests. See `docs/MULTIPLAYER_HARDENING.md`.
+tests. See `docs/topics/MULTIPLAYER_HARDENING.md`.

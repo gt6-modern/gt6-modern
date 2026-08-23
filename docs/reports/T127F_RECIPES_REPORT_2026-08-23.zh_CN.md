@@ -1,6 +1,6 @@
 # T127F 配方迁移收口报告（2026-08-23）
 
-基线 commit `3703e40308c8c030763fd6297dea8b210d2a77b1`（GregTech6/gregtech6）。任务起点 05c8e2c（2026-08-22），勘察报告 `docs/T127F_RECCE_2026-08-22.zh_CN.md`，计划 `docs/PLANS/T127F-recipes-plan.md`（批执行状态与每任务审查记录为会话本地 SDD 文件，不入库）。
+基线 commit `3703e40308c8c030763fd6297dea8b210d2a77b1`（GregTech6/gregtech6）。任务起点 05c8e2c（2026-08-22），勘察报告 `docs/reports/T127F_RECCE_2026-08-22.zh_CN.md`，计划 `docs/PLANS/T127F-recipes-plan.md`（批执行状态与每任务审查记录为会话本地 SDD 文件，不入库）。
 
 ## 1. 六批交付总览
 

@@ -38,7 +38,7 @@ pinned read-only `legacy-reference/` submodule.
 
 No GregTech 6 asset, logo or logo derivative is included in GT6 Modern as of
 T002. Initial development uses project-original or clearly marked placeholder
-assets. Every future import must be recorded in `docs/ASSET_PROVENANCE.md`
+assets. Every future import must be recorded in `docs/topics/ASSET_PROVENANCE.md`
 before it is committed.
 
 ## Build dependencies

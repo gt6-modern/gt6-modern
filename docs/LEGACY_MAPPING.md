@@ -22,7 +22,7 @@ or adapted from upstream must retain its applicable upstream license and
 notice instead of being relabeled as project-original.
 
 Assets and translations are tracked separately in
-`docs/ASSET_PROVENANCE.md`; the upstream code license must never be assumed to
+`docs/topics/ASSET_PROVENANCE.md`; the upstream code license must never be assumed to
 cover them. Every imported asset requires its exact source path, pinned
 revision, license and modification/attribution record before commit.
 

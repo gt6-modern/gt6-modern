@@ -9,9 +9,9 @@ Execute ONLY task TXXX.
 
 Before editing:
 1. inspect repository status;
-2. read docs/ARCHITECTURE.md, docs/LEGACY_MAPPING.md,
+2. read docs/topics/ARCHITECTURE.md, docs/LEGACY_MAPPING.md,
    docs/DECISIONS.md and docs/PARITY_MATRIX.md as relevant;
-   read docs/LOCALIZATION.md for any task with player-visible text;
+   read docs/topics/LOCALIZATION.md for any task with player-visible text;
 3. inspect the exact files/symbols in legacy-reference relevant to TXXX;
 4. summarize the legacy behavior/invariants you intend to preserve;
 5. state what belongs in core and what belongs in neoforge.

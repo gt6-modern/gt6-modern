@@ -77,7 +77,7 @@ GT6 Modern's first fluid boundary explicitly defines:
 
 Steam storage and transfer use the T050 fluid model rather than pretending
 that steam is Forge Energy. The selected Bronze Steam Engine consumes complete
-200 mB batches, as detailed in `docs/STEAM_SLICE.md`.
+200 mB batches, as detailed in `docs/topics/STEAM_SLICE.md`.
 
 ## KU — kinetic push/pull
 

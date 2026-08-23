@@ -366,7 +366,7 @@ T060 adds only distilled water and the molten Copper/Tin/Bronze set required
 by the inspected steam-engine condensate path and first real fluid alloy
 recipe. Pure core owns stable IDs, phase, temperature, color, semantic tags and
 legacy-name provenance. NeoForge owns registrations, buckets, transfer stacks,
-localized names and generated data-pack tags. See `docs/FLUID_CATALOG.md`.
+localized names and generated data-pack tags. See `docs/topics/FLUID_CATALOG.md`.
 
 T061 hardens the first multi-tank owner. The Bronze Steam Engine now has a
 4,800 mB steam input tank and a separate 1,000 mB distilled-water output tank.
@@ -391,12 +391,12 @@ steam tank, exact conversion accounting, stored KU and versioned semantic
 snapshot. The BlockEntity exposes a steam-only `IFluidHandler` on its rear
 face, invokes conversion only on the logical server and persists the core
 snapshot. KU packet transfer remains outside this task and is attached in
-T053. See `docs/STEAM_SLICE.md` for the inspected constants and staging
+T053. See `docs/topics/STEAM_SLICE.md` for the inspected constants and staging
 differences.
 
 Do not prematurely collapse all GT6 power concepts into generic Forge Energy.
 
-T052 fixes the near-term vocabulary and invariants in `docs/ENERGY_MODEL.md`.
+T052 fixes the near-term vocabulary and invariants in `docs/topics/ENERGY_MODEL.md`.
 Steam remains a fluid; KU is signed push/pull packet energy; RU is signed
 rotation; HU is heat. Family identity, packet size, packet count, physical sign
 and world side are separate facts. T053 therefore uses a custom sided KU
@@ -459,7 +459,7 @@ decide whether it split; unrelated networks are never scanned.
 Capacity, transfer family, sided direction and flow do not belong to this
 structural layer. T081 will bind topology mutations to world/chunk lifecycle,
 and T082-T084 will add concrete transport policy. See
-`docs/TRANSPORT_GRAPH.md` and D036.
+`docs/topics/TRANSPORT_GRAPH.md` and D036.
 
 T081 supplies that lifecycle boundary in `neoforge.transport`. Only server-side
 BlockEntities implementing `TransportNodeHost` are eligible. Place and local
@@ -515,7 +515,7 @@ explicit connector/item/fluid interception hooks. Behaviors live behind a
 deterministic namespaced registry and expose only the visual-state projection
 that a later platform adapter is allowed to synchronize. No legacy numeric
 cover ID, enum ordinal, NBT tag, packet or renderer enters `core`. See
-`docs/SIDE_ATTACHMENTS.md` and D042.
+`docs/topics/SIDE_ATTACHMENTS.md` and D042.
 
 T091 gives the boundary two different versioned representations. Complete
 schema-1 persistence contains identity, configuration and semantic state for
@@ -601,7 +601,7 @@ identity, and placed-machine state stays in its BlockEntity. Therefore the
 current slice correctly registers no custom Data Component. A runtime audit
 keeps all 40 registered items classified and will fail if a future custom
 component registration has no matching item-owned declaration. See
-`docs/ITEM_STATE.md`.
+`docs/topics/ITEM_STATE.md`.
 
 Example conceptual shape:
 
@@ -631,14 +631,14 @@ main thread. It resolves no target before checking chunk presence.
 The server replies through a normal localized Minecraft action-bar message,
 not a second custom protocol. Crusher UI numbers remain vanilla menu data
 slots, and no custom payload is sent per tick or for unchanged state. See
-`docs/NETWORKING.md`.
+`docs/topics/NETWORKING.md`.
 
 T073 verifies that this authority boundary also survives adversarial lifecycle
 ordering. Rapid Engine controls cannot change resources, menus never own the
 Crusher's machine slots or progress, blocked completion survives chunk-style
 save/reload and commits once, disconnected payload senders fail validation,
 and two live menus serialize their moves against one server inventory. See
-`docs/MULTIPLAYER_HARDENING.md`.
+`docs/topics/MULTIPLAYER_HARDENING.md`.
 
 ## 13. Data-driven content
 
@@ -684,7 +684,7 @@ D057.
 Signed Y is intentional: modern Overworld depth extends below zero, so the
 legacy `WorldgenOresLarge` clamp to Y >= 0 is not part of the semantic model.
 Numeric legacy dimension IDs are likewise excluded. See
-`docs/WORLDGEN_MODEL.md` and D048/D054/D056/D057.
+`docs/topics/WORLDGEN_MODEL.md` and D048/D054/D056/D057.
 
 Prefer datagen/data-driven content for:
 - tags;
@@ -716,7 +716,7 @@ layer is intentionally uncolored, matching the useful two-pass legacy result.
 There is no runtime icon registry, `IIcon` port, custom item renderer,
 BlockEntity renderer or client color-handler registration for material forms.
 Unknown material/form mappings fail during generation rather than silently
-selecting a placeholder. See `docs/STATIC_MATERIAL_TEXTURES.md` and D058.
+selecting a placeholder. See `docs/topics/STATIC_MATERIAL_TEXTURES.md` and D058.
 
 T111 applies the same resource-first rule to machines. `facing` remains the
 physical side contract and `machine_state` is a small client-visible projection
@@ -735,7 +735,7 @@ legacy front/back/side layers and a small static front status insert: dark gray
 for stopped, the legacy low-energy blue for ready and legacy green for
 KU-offered. The item models choose idle/ready. There is still no BlockEntity
 renderer, custom model loader, per-tick custom network traffic or client-owned
-state. See `docs/MACHINE_VISUALS.md` and D059.
+state. See `docs/topics/MACHINE_VISUALS.md` and D059.
 
 The resource-pack animation metadata already shipped with the Crusher's two
 state overlays remains data driven. T112's necessity audit therefore leaves the
@@ -761,7 +761,7 @@ The pinned Engine updates and synchronizes `mPiston`, but its active
 `setBlockBounds2`/`getTexture2` render path never reads that phase. It is used by
 the machine logic to determine KU sign. T112 therefore does not animate the
 piston: doing so would invent visible legacy behavior rather than preserve it.
-See `docs/MACHINE_VISUALS.md` and D060.
+See `docs/topics/MACHINE_VISUALS.md` and D060.
 
 ## 15. API stability
 
@@ -789,7 +789,7 @@ client B: 输出口被阻塞
 
 Arbitrary locales added by resource packs must work without gameplay-code changes.
 
-See `docs/LOCALIZATION.md`.
+See `docs/topics/LOCALIZATION.md`.
 
 ## 17. Compatibility policy
 

@@ -45,7 +45,7 @@ for example `FFFF825A`.
 
 The 39 destination files are byte-for-byte copies. `dustSmall`/`dustTiny`,
 uppercase family/overlay names and directory layout are normalized only in the
-destination path; pixels are unchanged. See `docs/ASSET_PROVENANCE.md`.
+destination path; pixels are unchanged. See `docs/topics/ASSET_PROVENANCE.md`.
 
 ## Validation boundary
 

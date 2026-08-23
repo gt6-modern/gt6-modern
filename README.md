@@ -32,9 +32,9 @@ save/stop/restart assertions and an Xvfb headless-client resource smoke test.
 See `qa/README.zh_CN.md` for the Chinese operating guide and the boundary
 between automated and milestone-only manual testing.
 
-Pinned versions are recorded in `docs/BUILD_VERSIONS.md`.
+Pinned versions are recorded in `docs/topics/BUILD_VERSIONS.md`.
 The GitHub Actions baseline and its local-equivalent commands are documented
-in `docs/CI.md`.
+in `docs/topics/CI.md`.
 
 ## Legacy behavioral reference
 
@@ -55,7 +55,7 @@ Work proceeds one task at a time according to `docs/PORTING_PLAN.md` and
 `AGENTS.md`. Do not begin the next task until the active task has met every
 acceptance criterion and its completion report is finished.
 
-Localization is an architectural foundation. See `docs/LOCALIZATION.md`.
+Localization is an architectural foundation. See `docs/topics/LOCALIZATION.md`.
 
 The development-only legacy localization importer lives in
 `tools/localization`. It can turn the pinned TeamNED GT6 Chinese source into a
@@ -77,4 +77,4 @@ GT6 Modern's project-original code is licensed under `AGPL-3.0-or-later`; see
 `legacy-reference/` submodule; GT6 Modern does not bundle copies of upstream
 license texts. Third-party licensing details are in
 `THIRD_PARTY_NOTICES.md`. Assets use separate terms and must be recorded in
-`docs/ASSET_PROVENANCE.md` before import.
+`docs/topics/ASSET_PROVENANCE.md` before import.

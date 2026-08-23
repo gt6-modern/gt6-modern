@@ -84,11 +84,11 @@ For every task:
 1. Read this `AGENTS.md`.
 2. Read the active task in `docs/PORTING_PLAN.md`.
 3. Read relevant parts of:
-   - `docs/ARCHITECTURE.md`
+   - `docs/topics/ARCHITECTURE.md`
    - `docs/LEGACY_MAPPING.md`
    - `docs/DECISIONS.md`
    - `docs/PARITY_MATRIX.md`
-   - `docs/LOCALIZATION.md` whenever the task has player-visible text
+   - `docs/topics/LOCALIZATION.md` whenever the task has player-visible text
 4. Inspect repository status before editing.
 5. Inspect every legacy GT6 file/symbol named by the task.
 6. If the task names only a subsystem, search the pinned legacy source and identify the exact symbols before implementing.
@@ -222,7 +222,7 @@ Compatibility code must be isolated under a clearly named package/module such as
 
 Localization is a foundation requirement.
 
-Before implementing player-visible text, read `docs/LOCALIZATION.md`.
+Before implementing player-visible text, read `docs/topics/LOCALIZATION.md`.
 
 Rules:
 - `core` contains semantic state only, never localized UI strings or Minecraft `Component`s;
@@ -250,7 +250,7 @@ Before importing any legacy asset, verify and record its license/provenance.
 
 For implemented GT6 content with a direct visual match, prefer the pinned
 legacy repository's verified non-logo CC0 art over Minecraft built-in
-placeholders. Keep each imported path traceable in `docs/ASSET_PROVENANCE.md`.
+placeholders. Keep each imported path traceable in `docs/topics/ASSET_PROVENANCE.md`.
 
 ## Completion report format
 

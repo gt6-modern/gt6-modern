@@ -93,7 +93,7 @@ Seed `602214076000`, chunks X/Z 64-76 and Y -64..319 passed twice with:
 - generation plus scan about 14.40 s and 14.37 s; maximum chunk samples below
   1.53 s.
 
-The detailed committed result is `docs/WORLDGEN_T103_REPORT.zh_CN.md`.
+The detailed committed result is `docs/reports/WORLDGEN_T103_REPORT.zh_CN.md`.
 
 ## Amulet visual lane
 

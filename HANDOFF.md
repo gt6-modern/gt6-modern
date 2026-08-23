@@ -7,7 +7,7 @@
 - **多角色工作流落盘（`ab59c0d`，T127G 起生效）**：`docs/WORKFLOW/` 下 WORKFLOW.md（循环框架+核心规则）、CONVENTIONS.md（代码规范+实测反模式）、roles/{implementer,verifier,fixer}.md（常设角色模板；验收门/调试者为触发式角色）。要点：简报逐批手写不模板化、实现者自评=结构化披露非自我验证、verifier 强制文档数字实测核对、修复循环≤5 轮熔断、实现者改进建议回流修订流程文件本身。控制者每任务按此协议分派。
 - T127F 配方迁移收口：40 条运行时配方（4 Crusher + 23 化学流体 + 12 Autoclave generalized + 1 Bronze starter），1,709 条调用点穷尽仲裁（账本 007/008/009，migratable-not-yet-selected 均为 0），vanilla 改写清单 delete 82 / modify 38 / add 91（D084）。
 - 批 F 新增 `ProgressionReachabilityChecker`（tools/migration，离线闭包，确定性 tracked report `migration/generated/progression-report.json`，接入 check）：40 条中 4 可达（Crusher）/ 36 不可达（no-producer 主因，化学切片内有真实 unreachable-producer 依赖链）/ 4 死端 / 0 环。
-- 收口报告：`docs/T127F_RECIPES_REPORT_2026-08-23.zh_CN.md`；新决策 D085（Food/Potions 304+352 调用点延后至 T127H）、D086（R1 动态域 705 行延后至规则 DSL 批，账本计数为工作面证据）。
+- 收口报告：`docs/reports/T127F_RECIPES_REPORT_2026-08-23.zh_CN.md`；新决策 D085（Food/Potions 304+352 调用点延后至 T127H）、D086（R1 动态域 705 行延后至规则 DSL 批，账本计数为工作面证据）。
 - 本批 HEAD：批 F 收口提交（2cf7fb6 之后，见 `git log`）；批执行状态见入库计划 `docs/PLANS/T127F-recipes-plan.md`（每任务审查记录为会话本地 SDD 文件，不入库）。遗留 Minor 清单汇总于收口报告 §6。
 - **T127G 前置**：无硬阻塞。建议随 T127G 材料批评估煤系材料（Coal/CoalCoke/Lignite 系）入目录——解锁 CokeOven 39 行静态迁移（收口报告 §4.1）；世界生成本体从 4/41 大矿脉继续。最终宽范围审查裁定必须带入的两条注意事项：
   - a) **仲裁脚本硬编码材料映射需随材料批强制重跑**：007/008/009 三个 ps1 脚本内嵌材料/形态映射表与 core 目录非单一来源——任何材料批（含煤系）落地后必须重跑三脚本并同步账本/锁计数测试，否则 CokeOven 39 行等解锁不会被账本反映。
@@ -17,7 +17,7 @@
 
 - 提交 `453eec5`（能量壳加固+机器物品/创造栏/翻译）与 `05c8e2c`（物品管连接 GameTest + T127F 勘察报告）；本机 `gradle test build` 全绿后提交。
 - DSH 升级检查：本机 0.1.1-rc.2 = npm 最新，无需升级。
-- T127F 勘察报告：`docs/T127F_RECCE_2026-08-22.zh_CN.md`（旧配方体系符号、规模、6 批建议、风险 R1-R7）。
+- T127F 勘察报告：`docs/reports/T127F_RECCE_2026-08-22.zh_CN.md`（旧配方体系符号、规模、6 批建议、风险 R1-R7）。
 - T127F 计划：`docs/PLANS/T127F-recipes-plan.md`（6 批 A-F）；批执行状态账本为会话本地 SDD 文件，不入库。
 - 批 A（core 值模型扩展）提交 `70100a7`（DONE，审查中）；批 B 简报已备：`task-2-brief.md`。
 - 本机构建备注：wrapper 被沙箱拒写用户目录，直连 `C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat`，或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp`。
@@ -89,7 +89,7 @@
 - `MachineBlockEntity`：每 tick 先 probe（simulate 探测相邻 `NATIVE_PACKET_ENERGY` 需求）→ 核心 tick → 按序提交整包 → 未送达退回；`probeDemand`/`emitToReceivers` 提为包级静态方法以便测试；存档 schema 版本不匹配改为「警告 + 跳过」，不再让区块加载失败。
 - `MachineCatalog.loadDefault()` 单例缓存（双重检查锁）；`MachineBlock` CODEC 构造器语义文档化；`MachineBlockAssetsProvider.blockstateJson` 提为包内静态以支持回归测试。
 - 测试：`EnergyMachineStateTest` 15、`MachineCatalogTest` 4、`MachineBlockEntityTest` 10（含 unsupported-schema 跳过、probe→commit 一致、真实持久化内容断言——原 HEAT 包对 RU 发射壳被拒导致断言空转，已改为按壳自身 `energyType()` 发包）、新增 `MachineBlockAssetsProviderTest`（blockstate object-map 格式回归，对应 `d9c9eee` 修复）。
-- 文档：`docs/DECISIONS.md` 新增 D076；`docs/ENERGY_MODEL.md` 新增「T127E energy-family machine shells」章节；`docs/ARCHITECTURE.md` 第 8 节补充；T127E 报告追加第 5 节。
+- 文档：`docs/DECISIONS.md` 新增 D076；`docs/topics/ENERGY_MODEL.md` 新增「T127E energy-family machine shells」章节；`docs/topics/ARCHITECTURE.md` 第 8 节补充；T127E 报告追加第 5 节。
 - 验证：本机 `./gradlew test`（Core 162 / NeoForge 175，零失败零错误）与 `./gradlew build`（六个确定性 verify 门禁全过）均通过。
 - 未做：提交（需 `-c user.name=Codex -c user.email=codex@local.invalid`）；完整验收 `qa/run-acceptance.sh` 未重跑，建议与 T127F 一并覆盖。
 
@@ -97,7 +97,7 @@
 
 - `MachineBlockItem`：为 1,354 个机器方块注册 BlockItem（名称 = 26 族翻译键 + legacyId，占位粒度，T127H 完善）；`Gt6CreativeTabs`：单「main」标签页聚合全部 ~2,800 物品（后续按族拆分）；`Gt6ItemStateAudit` 将机器物品声明为 `STATELESS_MACHINE_BLOCK`。
 - `StarterTranslations` 新增 26 族中英文机器名称 + `itemGroup.gt6modern`（en_us/zh_cn 各 +27 键，5078→5105）；同步重生成 `migration/generated/` 的 localization QA 三个生成物（`community-translation-reconciliation.json`、`localization-qa.json`、`reviewed-content-manifest.json`），`verifyReviewedContent` 重跑通过。
-- 已知限制（已在 `docs/ENERGY_MODEL.md` 记录）：壳的 inbound capability 写入 `PacketEnergyBuffer`，而发射状态机跟踪独立的 `EnergyMachineState` 缓冲；两账本尚未桥接——转换器/电池/充电器类机器接收的能量不会进入发射状态机，receive-to-convert 属 T127F 接线。
+- 已知限制（已在 `docs/topics/ENERGY_MODEL.md` 记录）：壳的 inbound capability 写入 `PacketEnergyBuffer`，而发射状态机跟踪独立的 `EnergyMachineState` 缓冲；两账本尚未桥接——转换器/电池/充电器类机器接收的能量不会进入发射状态机，receive-to-convert 属 T127F 接线。
 
 ### 2026-08-20 会话：许可证整理 + 子模块初始化
 
@@ -112,7 +112,7 @@ T127D 当前成果：
 - 83 个覆板/侧挂件定义，77 个有物品入口，覆盖全部 51 个具体旧版 Cover 类；
 - 280/280 种流体管都有正数耐温上限；
 - 1,096 个运输物品模型位于正确的 `models/item/transport/...` 路径；
-- 完整报告：`docs/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`。
+- 完整报告：`docs/reports/T127D_ENERGY_TRANSPORT_COVERS_REPORT_2026-08-18.zh_CN.md`。
 
 ### 当前诚实账本
 
@@ -208,7 +208,7 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 - 不要禁用原版熔炉或改原版普通掉落来强迫 GT6 加工链。已决定用机器效率、副产物、批处理和能耗优势吸引玩家。
 - 不要开始 Phase 13 或增加硬依赖式 JEI/EMI/Jade/FE 兼容，直到 T129 通过。
 - 本仓库没有配置 git 身份（`user.name`/`user.email` 均为空），直接 `git commit` 报 `Author identity unknown`。提交需带 `-c user.name=Codex -c user.email=codex@local.invalid`（沿用历史提交身份）。
-- CC BY-NC 文本已随整理删除。将来若导入 GT6 logo 或衍生资产，必须先恢复该文本并走 `docs/ASSET_PROVENANCE.md` 导入政策第 6 条（需项目所有者决策）。
+- CC BY-NC 文本已随整理删除。将来若导入 GT6 logo 或衍生资产，必须先恢复该文本并走 `docs/topics/ASSET_PROVENANCE.md` 导入政策第 6 条（需项目所有者决策）。
 - 机器壳测试的包类型必须取自被测壳自身（`nativeEnergyHandler(null).energyType()`）。向 RU 发射壳发 HEAT 包会被整包拒绝，持久化断言会「通过但不测任何内容」。
 - 单元测试调用包级辅助方法（如 `registries()`）时记得带括号；裸标识符 `registries` 是编译错误，别把「改完代码」当「验证过」——每次改动后实际运行 `./gradlew test`。
 

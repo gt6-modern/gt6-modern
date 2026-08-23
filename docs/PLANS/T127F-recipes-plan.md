@@ -1,6 +1,6 @@
 # T127F 实施计划 — Complete recipes and progression
 
-依据：`docs/T127F_RECCE_2026-08-22.zh_CN.md`（旧源勘察，全部结论附符号路径）。
+依据：`docs/reports/T127F_RECCE_2026-08-22.zh_CN.md`（旧源勘察，全部结论附符号路径）。
 基线：HEAD `05c8e2c`；旧参考 `legacy-reference@3703e403` 只读。
 
 ## 全局约束
