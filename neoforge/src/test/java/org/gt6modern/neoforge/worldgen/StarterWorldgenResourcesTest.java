@@ -51,6 +51,23 @@ class StarterWorldgenResourcesTest {
             cleanupPlaced.get("feature").getAsString()
         );
         assertEquals(0, cleanupPlaced.getAsJsonArray("placement").size());
+
+        JsonObject clayConfigured = load(
+            "/data/gt6modern/worldgen/configured_feature/vanilla_clay_pit.json"
+        );
+        assertEquals("gt6modern:vanilla_clay_pit", clayConfigured.get("type").getAsString());
+        JsonObject clayConfig = clayConfigured.getAsJsonObject("config");
+        assertEquals(1, clayConfig.get("chance").getAsInt());
+        assertEquals(320, clayConfig.get("divider").getAsInt());
+        assertEquals(7, clayConfig.get("maximum_layers").getAsInt());
+        assertEquals(16, clayConfig.get("upper_sea_level_offset").getAsInt());
+        assertEquals(8, clayConfig.get("lower_sea_level_offset").getAsInt());
+
+        JsonObject clayPlaced = load(
+            "/data/gt6modern/worldgen/placed_feature/vanilla_clay_pit.json"
+        );
+        assertEquals("gt6modern:vanilla_clay_pit", clayPlaced.get("feature").getAsString());
+        assertEquals(0, clayPlaced.getAsJsonArray("placement").size());
     }
 
     @Test
@@ -159,6 +176,29 @@ class StarterWorldgenResourcesTest {
             cleanup.get("features").getAsString()
         );
         assertEquals("raw_generation", cleanup.get("step").getAsString());
+
+        JsonObject clay = load(
+            "/data/gt6modern/neoforge/biome_modifier/add_vanilla_clay_pit.json"
+        );
+        assertEquals("neoforge:add_features", clay.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", clay.get("biomes").getAsString());
+        assertEquals("gt6modern:vanilla_clay_pit", clay.get("features").getAsString());
+        assertEquals("top_layer_modification", clay.get("step").getAsString());
+
+        JsonObject eligibleBiomes = load(
+            "/data/gt6modern/tags/worldgen/biome/clay_pit_eligible.json"
+        );
+        assertFalse(eligibleBiomes.get("replace").getAsBoolean());
+        assertEquals(
+            List.of(
+                "minecraft:plains",
+                "minecraft:sunflower_plains",
+                "minecraft:meadow",
+                "#minecraft:is_savanna"
+            ),
+            eligibleBiomes.getAsJsonArray("values").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
     }
 
     private static JsonObject load(String path) throws IOException {

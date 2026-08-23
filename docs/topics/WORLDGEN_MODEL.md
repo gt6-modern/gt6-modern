@@ -234,3 +234,56 @@ vein is not the emerald ore species. `WorldgenAuditPolicy.GT6_REPLACEMENT_ORES`
 is now derived from the core material registry, and every registered ore family
 has stone and deepslate block names in both generated locales (the Task 3
 Minor-3 gap).
+
+## T127G W-F2a vanilla clay pit
+
+D090 ports only `Loader_Worldgen`'s `pit.clay.vanilla` registration. Pure core
+owns three pieces that do not require Minecraft types:
+
+- `ClayPitShape` is the exact legacy `SHAPE[i][j]` orientation: the first index
+  advances world X, the second advances world Z, and the mask contains 2,032
+  columns in its 48×48 bounding square;
+- `ClayPitCandidate` anchors the mask at scheduling chunk minimum minus 16,
+  samples biome eligibility at local block `+7,+7`, and performs stable
+  seed/chunk selection at the configured chance/divider;
+- `ClayPitColumnScanner` preserves the pre-start skip and post-start stop/place
+  table for target clay, dirt, sand, rock/gravel, non-solid and other solids.
+
+A 48-block footprint anchored at `chunk*16-16` can intersect only scheduling
+chunks `current-1`, `current`, and `current+1` on each axis. The modern feature
+therefore replays exactly nine candidates for every invocation and intersects
+each mask with the current 16×16 chunk before any block read or write. No
+candidate mutates its other eight touched chunks; those parts are replayed when
+the respective chunks generate, making output independent of chunk order.
+
+Candidate-centre biome eligibility cannot use `WorldGenLevel.getBiome` because
+the selected scheduling chunk may be adjacent and not yet generated. The
+NeoForge adapter instead calls the active `ChunkGenerator`'s `BiomeSource`
+with quart coordinates and the server `RandomState` climate sampler. This is a
+coordinate-only query and preserves the legacy `[7][7]` sampling position. The
+bundled `gt6modern:clay_pit_eligible` biome tag contains vanilla Plains,
+Sunflower Plains, Meadow and `#minecraft:is_savanna`; data packs may extend it
+for modern mod biomes without a code change. This is a modern translation of
+the vanilla-relevant legacy families, not a claim of automatic name-by-name
+compatibility with every optional biome in the old string sets. The biome
+modifier independently limits activation to `#minecraft:is_overworld`.
+
+The configured feature uses chance 1/divider 320, at most seven counted or
+placed target layers, and the legacy scan interval from the highest water block
+Y +16 through Y −8 inclusive. Minecraft's modern `getSeaLevel()` is the liquid
+fill boundary, so the adapter subtracts one first; the standard Overworld
+therefore preserves the legacy Y=78..54 interval. The pre-loop cover probe
+remains the legacy fixed Y=71
+(clamped only when a custom dimension excludes that height). Dirt, Coarse Dirt
+or Podzol under logs, leaves, pumpkins or melons is protected before a column
+starts. Clay, the dirt family or sand can start the pit; after it starts,
+Overworld base stone and gravel can deepen it, while gaps and unsupported solid
+blocks stop it. The feature reports success when any replayed candidate passes
+the selection and biome gates, matching legacy `generate` even when no terrain
+block is replaced.
+
+The old `checkForMajorWorldgen` conflict probe is deliberately absent: there is
+no isolated, deterministic 1.21.1 equivalent that can be queried without
+coupling this feature to neighbouring or future structure state. D090 records
+this as an intentional difference. The optional PFAA-loaded 1/512 divider and
+legacy shared-`Random` seed stream are also outside this vanilla-only slice.

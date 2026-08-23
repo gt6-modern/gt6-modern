@@ -13,6 +13,7 @@
 | Task | Agent | Branch | Status | Date | Note |
 |---|---|---|---|---|---|
 | T127G-W-A 大矿脉主世界批（已至 31/41，余额为异维度 9 条待裁定） | dsh-glm-main | main（直推，本会话为唯一写入者） | ACTIVE | 2026-08-23 | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 4 审查中 |
+| T127G-W-F2a 原版粘土矿坑 | workbuddy-senior-dev | workbuddy-t127g-w-f2a-clay-pit | DONE d3609da | 2026-08-23 | 认领提交 e527ac4；仅迁 pit.clay.vanilla；独立 clay-pit Feature/测试，不改材料/小矿方块注册；独立 verifier APPROVED |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
