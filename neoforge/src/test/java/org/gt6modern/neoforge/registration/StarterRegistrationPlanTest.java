@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(683, entries.size());
-        assertEquals(683, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(755, entries.size());
+        assertEquals(755, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()

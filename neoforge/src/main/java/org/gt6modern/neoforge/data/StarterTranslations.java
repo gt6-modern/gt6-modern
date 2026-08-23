@@ -778,6 +778,19 @@ public final class StarterTranslations {
             case "cinnabar" -> "朱砂";
             case "tetrahedrite" -> "黝铜矿";
             case "stibnite" -> "辉锑矿";
+            // T127G task 5 bedrock-ore primaries (D090).
+            case "ferberite" -> "铁钨矿";
+            case "wolframite" -> "黑钨矿";
+            case "stolzite" -> "钨铅矿";
+            case "huebnerite" -> "锰钨矿";
+            case "arsenopyrite" -> "砷黄铁矿";
+            case "vanadium_pentoxide" -> "五氧化二钒";
+            case "hematite" -> "赤铁矿";
+            case "sphalerite" -> "闪锌矿";
+            case "smithsonite" -> "菱锌矿";
+            case "niter" -> "硝石";
+            case "cassiterite" -> "锡石";
+            case "chalcopyrite" -> "黄铜矿";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }

@@ -199,7 +199,7 @@ class WorldgenAuditPolicyTest {
     void replacementRejectsVanillaGemOresAndTracksEveryDerivedGt6OreBlock() {
         // T127G task 4 (D089): the vanilla diamond/lapis/redstone features are
         // removed with the legacy gem veins, and GT6_REPLACEMENT_ORES is derived
-        // from the core material registry (88 ORE_FORMS families x 2 hosts).
+        // from the core material registry (ORE_FORMS families x 2 hosts).
         assertTrue(
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
                 NamespacedId.parse("gt6modern:diamond_ore")
@@ -210,9 +210,16 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:deepslate_thorium_ore")
             )
         );
+        // T127G task 5 (D090): the 12 bedrock-ore primaries extend the derived
+        // set to 100 ORE_FORMS families x 2 hosts.
         org.junit.jupiter.api.Assertions.assertEquals(
-            176,
+            200,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+        );
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:deepslate_cassiterite_ore")
+            )
         );
 
         WorldgenDistributionAccumulator invalid = accumulator(

@@ -51,6 +51,27 @@ class StarterWorldgenResourcesTest {
             cleanupPlaced.get("feature").getAsString()
         );
         assertEquals(0, cleanupPlaced.getAsJsonArray("placement").size());
+
+        // T127G task 5 (D090): the 33 GEN_FLOOR bedrock ores ride their own
+        // configured/placed feature pair, per-chunk rolled like the legacy
+        // WorldgenOresBedrock generator.
+        JsonObject bedrockConfigured = load(
+            "/data/gt6modern/worldgen/configured_feature/overworld_bedrock_ores.json"
+        );
+        assertEquals("gt6modern:bedrock_ore", bedrockConfigured.get("type").getAsString());
+        assertEquals(
+            "gt6modern:overworld_bedrock_ores",
+            bedrockConfigured.getAsJsonObject("config").get("catalog").getAsString()
+        );
+
+        JsonObject bedrockPlaced = load(
+            "/data/gt6modern/worldgen/placed_feature/overworld_bedrock_ores.json"
+        );
+        assertEquals(
+            "gt6modern:overworld_bedrock_ores",
+            bedrockPlaced.get("feature").getAsString()
+        );
+        assertEquals(0, bedrockPlaced.getAsJsonArray("placement").size());
     }
 
     @Test
@@ -159,6 +180,20 @@ class StarterWorldgenResourcesTest {
             cleanup.get("features").getAsString()
         );
         assertEquals("raw_generation", cleanup.get("step").getAsString());
+
+        // T127G task 5 (D090): the bedrock-ore deposits join the underground
+        // ore step; vanilla gold below Y=0 stays (no vanilla feature covers the
+        // legacy bedrock-floor niche, so nothing is removed for this batch).
+        JsonObject bedrock = load(
+            "/data/gt6modern/neoforge/biome_modifier/add_overworld_bedrock_ores.json"
+        );
+        assertEquals("neoforge:add_features", bedrock.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", bedrock.get("biomes").getAsString());
+        assertEquals(
+            "gt6modern:overworld_bedrock_ores",
+            bedrock.get("features").getAsString()
+        );
+        assertEquals("underground_ores", bedrock.get("step").getAsString());
     }
 
     private static JsonObject load(String path) throws IOException {

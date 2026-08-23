@@ -49,4 +49,34 @@ class Gt6WorldgenTest {
                 .orElseThrow()
         );
     }
+
+    @Test
+    void bedrockOreFeatureHasAStableModernRegistryIdentity() {
+        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern",
+            "bedrock_ore"
+        );
+
+        assertEquals(expected, Gt6Worldgen.BEDROCK_ORE.getId());
+        assertSame(
+            Gt6Worldgen.BEDROCK_ORE.get(),
+            BuiltInRegistries.FEATURE.get(expected)
+        );
+    }
+
+    @Test
+    void overworldBedrockOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        assertEquals(
+            ResourceLocation.fromNamespaceAndPath(
+                "gt6modern",
+                "overworld_bedrock_ores"
+            ),
+            Gt6BedrockOreCatalogs.overworldBedrockOresId()
+        );
+        assertSame(
+            org.gt6modern.core.worldgen.OverworldBedrockOres.catalog(),
+            Gt6BedrockOreCatalogs.find(Gt6BedrockOreCatalogs.overworldBedrockOresId())
+                .orElseThrow()
+        );
+    }
 }

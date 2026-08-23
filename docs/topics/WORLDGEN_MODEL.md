@@ -234,3 +234,44 @@ vein is not the emerald ore species. `WorldgenAuditPolicy.GT6_REPLACEMENT_ORES`
 is now derived from the core material registry, and every registered ore family
 has stone and deepslate block names in both generated locales (the Task 3
 Minor-3 gap).
+
+## T127G task 5 W-C bedrock-ore slice
+
+D090 migrates the bedrock ores — a different legacy generator family from the
+large veins: `WorldgenOresBedrock` rolls **every matching chunk independently**
+(`random.nextInt(probability) == 0`, WorldgenOresBedrock.java L141-142) instead
+of competing on a regional weight grid. The deposit itself is a fixed shape:
+an unminable bedrock-ore footprint in the floor layer (6×6 center, 1/6 large +
+2/6 small rolls plus one guaranteed center block), a muffin-shaped extractable
+ore blob directly above it (tD1/tD2 band bounds, 1/6 ore + 2/6 small rolls),
+and 5-7 upward small-ore worm trails toward the water level.
+
+Core model (all Minecraft-free): `BedrockOreDefinition` (probability, primary
+material, indicator rocks, semantic indicator-flower pair, placement scope),
+`BedrockOreCatalog` (registration order preserved — it is the roll order —
+plus the per-chunk roll loop), and `BedrockOrePlacementPlanner` (roll-for-roll
+footprint planning with `BlockKind` marking every legacy block kind).
+`gt6modern:overworld_bedrock_ores` carries the 33 unconditional GEN_FLOOR
+registrations of `Loader_Worldgen.java` L725–L757 with probability, primary
+and flower pair verbatim (12 new primaries in core `BedrockOreMaterials`;
+the other 21 already existed). The duplicate legacy name at L743
+(`ore.bedrock.stibnite` with an Arsenopyrite primary) keeps its legacy primary
+under the distinct modern id `bedrock/arsenopyrite`.
+
+Modern adapter: `gt6modern:bedrock_ore` is a registered Feature configured
+only with the catalog id. Per chunk it checks the legacy "requires existing
+bedrock" gate at the chunk center of the floor layer (1.21.1 deepslate-bedrock
+boundary: the deposit anchors at `minBuildHeight` where vanilla 1.21.1 places
+its bedrock floor — the legacy fixed Y=0 is NOT mechanically copied), rolls
+the catalog with a chunk-coordinate-derived seed, then places only the `ORE`
+muffin positions through the existing host-aware `OreBlockResolver`
+(deepslate-hosted at those depths). No vanilla feature is removed: nothing in
+vanilla 1.21.1 occupies the bedrock-floor niche.
+
+Deferrals (recorded in D090): the unminable bedrock-ore floor blocks
+(machine-domain block + extractor interaction), the small-ore block family
+(no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
+surface). The HEX-conditional `ore.bedrock.hexorium` (L772), the custom-slot
+template (L775) and the 13 pure other-dimension entries (L758–L770, Nether
+7 + Mars/Planets 4 + Betweenlands 2) stay deferred with the GEN_FLOOR
+Nether/mod-list membership.

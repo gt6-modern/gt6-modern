@@ -167,6 +167,18 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G task 5 bedrock-ore extension (D090). Placeholder shape family:
+        // the legacy SET_DULL/SET_METALLIC/SET_FINE/SET_FLINT shape sets are
+        // not ported yet (same D081 placeholder policy), so the bedrock-ore
+        // materials use METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.BedrockOreMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate bedrock-ore material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

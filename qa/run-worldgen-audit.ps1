@@ -66,6 +66,40 @@ simulation-distance=2
 "@
 }
 
+function Write-RconPacket([System.IO.Stream]$Stream, [int]$RequestId, [int]$Type, [string]$Body) {
+    $bodyBytes = [System.Text.Encoding]::ASCII.GetBytes($Body)
+    $length = 4 + 4 + $bodyBytes.Length + 2
+    $buffer = [byte[]]::new(4 + $length)
+    [BitConverter]::GetBytes([int]$length).CopyTo($buffer, 0)
+    [BitConverter]::GetBytes([int]$RequestId).CopyTo($buffer, 4)
+    [BitConverter]::GetBytes([int]$Type).CopyTo($buffer, 8)
+    $bodyBytes.CopyTo($buffer, 12)
+    # trailing two NUL bytes are already zero-initialized.
+    $Stream.Write($buffer, 0, $buffer.Length)
+}
+
+# The audit server writes summary.json but keeps running (the mod never stops
+# it; the bash lane force-kills via rcon 'stop'). Send the RCON stop command so
+# the blocking gradle runWorldgenAuditServer invocation exits cleanly.
+function Stop-AuditServer([string]$RunName) {
+    try {
+        $client = [System.Net.Sockets.TcpClient]::new()
+        $client.Connect('127.0.0.1', $RconPort)
+        $client.ReceiveTimeout = 5000
+        $client.SendTimeout = 5000
+        $stream = $client.GetStream()
+        Write-RconPacket $stream 1 3 $script:RconPassword   # login
+        $null = $stream.Read([byte[]]::new(64), 0, 64)
+        Write-RconPacket $stream 2 2 'stop'                 # command
+        $null = $stream.Read([byte[]]::new(64), 0, 64)
+        $stream.Close()
+        $client.Close()
+        Write-Log "Sent rcon stop for $RunName"
+    } catch {
+        Write-Log "rcon stop for $RunName failed (server may already be down): $($_.Exception.Message)"
+    }
+}
+
 function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
     $runtimeDirectory = Join-Path $script:AuditRoot "runtime-$RunName"
     $outputDirectory = Join-Path $script:ReportRoot "$runPrefix-$RunName"
@@ -89,34 +123,63 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
     foreach ($entry in $environment.GetEnumerator()) {
         Set-Item -Path "Env:$($entry.Key)" -Value $entry.Value
     }
+    $summaryPath = Join-Path $outputDirectory 'summary.json'
+    $failurePath = Join-Path $outputDirectory 'failure.txt'
     try {
         $arguments = @(
             ':neoforge:runWorldgenAuditServer',
             "-Pgt6WorldgenAuditRoot=$runtimeDirectory",
             '--console=plain', '--no-daemon'
         )
-        & $GradleCommand @arguments | Out-Null
-        if ($LASTEXITCODE -ne 0) {
-            throw "Worldgen audit $RunName gradle run failed with exit code $LASTEXITCODE"
+        # Run gradle asynchronously: the audit server keeps running after it
+        # writes summary.json (see Stop-AuditServer note), so a synchronous
+        # call would block forever. Poll for the artifacts, then stop the
+        # server via rcon and collect the gradle exit code.
+        $gradleJob = Start-ThreadJob -ScriptBlock {
+            param($GradleCommand, $arguments)
+            & $GradleCommand @arguments 2>&1 | Out-Null
+            $LASTEXITCODE
+        } -ArgumentList $GradleCommand, $arguments
+        $gradleExitCode = $null
+        $summary = $null
+        try {
+            for ($attempt = 0; $attempt -lt 360; $attempt++) {
+                if (Test-Path -LiteralPath $failurePath) {
+                    throw "Worldgen audit $RunName reported failure"
+                }
+                if (Test-Path -LiteralPath $summaryPath) {
+                    $summary = Read-Json $summaryPath
+                    break
+                }
+                if ($gradleJob.State -in @('Failed', 'Stopped', 'Disconnected')) {
+                    break
+                }
+                Start-Sleep -Seconds 1
+            }
+            if ($null -eq $summary -and $gradleJob.State -eq 'Completed') {
+                $gradleExitCode = Receive-Job -Job $gradleJob -Wait
+                throw "Worldgen audit $RunName gradle run failed with exit code $gradleExitCode"
+            }
+            if ($null -eq $summary) {
+                throw "Worldgen audit $RunName timed out waiting for summary.json"
+            }
+        } finally {
+            Stop-AuditServer $RunName
+            if ($gradleJob.State -eq 'Running') {
+                $gradleExitCode = Receive-Job -Job $gradleJob -Wait -AutoRemoveJob
+            } else {
+                Remove-Job -Job $gradleJob -Force -ErrorAction SilentlyContinue
+            }
         }
+        if ($gradleExitCode -is [int] -and $gradleExitCode -ne 0) {
+            throw "Worldgen audit $RunName gradle run failed with exit code $gradleExitCode"
+        }
+        return $summary
     } finally {
         foreach ($key in $environment.Keys) {
             Remove-Item -Path "Env:$key" -ErrorAction SilentlyContinue
         }
     }
-
-    $summaryPath = Join-Path $outputDirectory 'summary.json'
-    $failurePath = Join-Path $outputDirectory 'failure.txt'
-    for ($attempt = 0; $attempt -lt 360; $attempt++) {
-        if (Test-Path -LiteralPath $failurePath) {
-            throw "Worldgen audit $RunName reported failure"
-        }
-        if (Test-Path -LiteralPath $summaryPath) {
-            return (Read-Json $summaryPath)
-        }
-        Start-Sleep -Seconds 1
-    }
-    throw "Worldgen audit $RunName timed out waiting for summary.json"
 }
 
 # --- main -------------------------------------------------------------------

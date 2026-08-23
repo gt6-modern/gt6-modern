@@ -25,8 +25,8 @@ class ChemistryMaterialsTest {
             assertEquals(material, registry.get(material.id()).orElseThrow());
         }
         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 T127G task 4
-        // vein-role materials (D089).
-        assertEquals(109, registry.size());
+        // vein-role materials (D089) + 12 task 5 bedrock-ore primaries (D090).
+        assertEquals(121, registry.size());
     }
 
     @Test
