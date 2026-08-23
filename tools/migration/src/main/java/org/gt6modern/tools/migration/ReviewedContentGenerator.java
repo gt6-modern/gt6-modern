@@ -46,8 +46,10 @@ public final class ReviewedContentGenerator {
     /**
      * T127G task 4 (D089): optional per-material capability tags beyond the
      * required metal triple, granted by reviewed batches when a later batch
-     * (here: worldgen veins placing Ag/Pb/Nd/Th/Pd/Ir/Mo/Ni as ore blocks)
+     * (here: worldgen veins placing Ag/Pb/Nd/Pd/Ir/Mo/Ni as ore blocks)
      * requires the host ore-block pipeline for an already-generated element.
+     * (Thorium is not in this list: it was registered by the hand-written core
+     * LargeVeinMaterials family because it was never part of batch-001.)
      */
     private static final Set<String> ALLOWED_EXTRA_TAGS = Set.of(
         "ORE_FORMS", "ORE_PROCESSING"

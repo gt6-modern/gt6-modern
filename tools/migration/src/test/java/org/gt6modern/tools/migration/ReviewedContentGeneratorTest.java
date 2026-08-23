@@ -482,6 +482,28 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(extraTagsRoot, extraTagsReviewed)
         );
         assertTrue(extraTagsException.getMessage().contains("Invalid extra tags"));
+
+        // Extra tags overlapping the required metal triple are rejected on the
+        // disjoint branch (D089 fix review): "METAL" is both an allowed core
+        // tag and a required one, so it must never be duplicated via extraTags.
+        JsonObject batch4 = JsonParser.parseString(Files.readString(
+            sourceRoot.resolve("migration/reviewed/batch-001-metals.json"),
+            StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        JsonArray metalExtra = new JsonArray();
+        metalExtra.add("METAL");
+        batch4.getAsJsonArray("materials").get(0).getAsJsonObject()
+            .add("extraTags", metalExtra);
+        Files.writeString(
+            extraTagsReviewed.resolve("batch-001-metals.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch4) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException disjointException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(extraTagsRoot, extraTagsReviewed)
+        );
+        assertTrue(disjointException.getMessage().contains("Invalid extra tags"));
     }
 
     private static void copyRequiredInput(Path sourceRoot, Path targetRoot, String relative)

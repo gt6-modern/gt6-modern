@@ -49,7 +49,7 @@ public final class WorldgenAuditPolicy {
      * Every host-aware ore block derived from the core material registry
      * (all ORE_FORMS materials, stone + deepslate host variants). Derived
      * instead of hand-listed since T127G task 4 (D089): the vein batches now
-     * derive 87 families and a static list would silently drift.
+     * derive 88 families and a static list would silently drift.
      */
     public static final Set<NamespacedId> GT6_REPLACEMENT_ORES = gt6OreBlocks();
     public static final Set<NamespacedId> ALL_TRACKED_ORES;

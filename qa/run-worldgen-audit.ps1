@@ -1,0 +1,288 @@
+# GT6 Modern worldgen audit — Windows PowerShell port of qa/run-worldgen-audit.sh
+# (T127G task 4 fix round: lands the pwsh lane used by tasks 3/4 so the two-run
+# deterministic evidence is reproducible on this sandbox; see task-4-report.md.)
+#
+# Ordinal-string discipline (CONVENTIONS 8.1, re-hit in task 4): any script that
+# reads the T120 material catalog or other legacy symbol tables MUST use
+# [StringComparer]::Ordinal dictionaries — PowerShell's default hashtables are
+# case-insensitive and silently collapse e.g. MT.P (Phosphor) into MT.p (Proton).
+# All lookup tables in this script therefore use ordinal comparers.
+
+[CmdletBinding()]
+param(
+    [ValidateSet('vanilla_baseline', 'gt6_replacement')]
+    [string]$AuditMode = 'gt6_replacement',
+    [string]$AuditCatalog = 'gt6modern:starter_overworld',
+    [int]$GridSpacing = 3,
+    [long]$AuditSeed = 602214076000,
+    [int]$MinimumChunk = 64,
+    [int]$MaximumChunk = 76,
+    [int]$MaximumTotalMs = 180000,
+    [int]$MaximumChunkMs = 30000,
+    [int]$RconPort = 25595,
+    [int]$ServerPort = 25585,
+    [string]$GradleCommand = 'C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat'
+)
+
+$ErrorActionPreference = 'Stop'
+$script:RepositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$script:AuditRoot = Join-Path $script:RepositoryRoot 'neoforge\build\worldgen-audit'
+$script:ReportRoot = Join-Path $script:AuditRoot 'report'
+$script:RconPassword = 'gt6-worldgen-audit-local-only'
+$runPrefix = if ($AuditMode -eq 'gt6_replacement') { 'replacement' } else { 'baseline' }
+
+function Write-Log([string]$Message) {
+    Write-Host "[GT6 worldgen audit] $Message"
+}
+
+function Read-Json([string]$Path) {
+    # PowerShell 7 ConvertFrom-Json preserves duplicate-key last-wins only; the
+    # audit summaries contain unique keys, so this is safe.
+    return Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+
+function Write-ServerConfiguration([string]$RuntimeDirectory) {
+    New-Item -ItemType Directory -Force -Path $RuntimeDirectory | Out-Null
+    Set-Content -LiteralPath (Join-Path $RuntimeDirectory 'eula.txt') -Value "eula=true`n" -NoNewline
+    Set-Content -LiteralPath (Join-Path $RuntimeDirectory 'server.properties') -NoNewline -Value @"
+difficulty=peaceful
+enable-rcon=true
+enable-status=false
+generate-structures=false
+level-name=world
+level-seed=$AuditSeed
+level-type=minecraft:normal
+max-players=1
+max-tick-time=300000
+motd=GT6 Modern worldgen audit
+online-mode=false
+rcon.password=$script:RconPassword
+rcon.port=$RconPort
+server-port=$ServerPort
+spawn-protection=0
+sync-chunk-writes=true
+view-distance=2
+simulation-distance=2
+"@
+}
+
+function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
+    $runtimeDirectory = Join-Path $script:AuditRoot "runtime-$RunName"
+    $outputDirectory = Join-Path $script:ReportRoot "$runPrefix-$RunName"
+    Write-ServerConfiguration $runtimeDirectory
+    New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
+
+    Write-Log "Generating $AuditMode world $RunName"
+    $environment = @{
+        GT6_WORLDGEN_AUDIT_MODE = $AuditMode
+        GT6_WORLDGEN_AUDIT_OUTPUT = $outputDirectory
+        GT6_WORLDGEN_AUDIT_CONFIG_DIGEST = $ConfigurationDigest
+        GT6_WORLDGEN_AUDIT_CATALOG = $AuditCatalog
+        GT6_WORLDGEN_AUDIT_GRID_SPACING = "$GridSpacing"
+        GT6_WORLDGEN_AUDIT_MIN_CHUNK_X = "$MinimumChunk"
+        GT6_WORLDGEN_AUDIT_MAX_CHUNK_X = "$MaximumChunk"
+        GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z = "$MinimumChunk"
+        GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z = "$MaximumChunk"
+        GT6_WORLDGEN_AUDIT_Y_BAND_WIDTH = '32'
+        JAVA_TOOL_OPTIONS = '-Dmax.bg.threads=1'
+    }
+    foreach ($entry in $environment.GetEnumerator()) {
+        Set-Item -Path "Env:$($entry.Key)" -Value $entry.Value
+    }
+    try {
+        $arguments = @(
+            ':neoforge:runWorldgenAuditServer',
+            "-Pgt6WorldgenAuditRoot=$runtimeDirectory",
+            '--console=plain', '--no-daemon'
+        )
+        & $GradleCommand @arguments | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw "Worldgen audit $RunName gradle run failed with exit code $LASTEXITCODE"
+        }
+    } finally {
+        foreach ($key in $environment.Keys) {
+            Remove-Item -Path "Env:$key" -ErrorAction SilentlyContinue
+        }
+    }
+
+    $summaryPath = Join-Path $outputDirectory 'summary.json'
+    $failurePath = Join-Path $outputDirectory 'failure.txt'
+    for ($attempt = 0; $attempt -lt 360; $attempt++) {
+        if (Test-Path -LiteralPath $failurePath) {
+            throw "Worldgen audit $RunName reported failure"
+        }
+        if (Test-Path -LiteralPath $summaryPath) {
+            return (Read-Json $summaryPath)
+        }
+        Start-Sleep -Seconds 1
+    }
+    throw "Worldgen audit $RunName timed out waiting for summary.json"
+}
+
+# --- main -------------------------------------------------------------------
+
+if ((Resolve-Path $script:AuditRoot).Path -notlike "$((Resolve-Path (Join-Path $script:RepositoryRoot 'neoforge\build')).Path)*") {
+    throw "Unsafe worldgen audit directory: $script:AuditRoot"
+}
+if (Test-Path -LiteralPath $script:AuditRoot) {
+    Remove-Item -LiteralPath $script:AuditRoot -Recurse -Force
+}
+New-Item -ItemType Directory -Force -Path $script:ReportRoot | Out-Null
+
+$configurationText = "minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$AuditMode;seed=$AuditSeed;chunks=$MinimumChunk..$MaximumChunk;y_band=32;structures=false;max_bg_threads=1"
+if ($AuditMode -eq 'gt6_replacement') {
+    $configurationText += ";catalog=$AuditCatalog;grid_spacing=$GridSpacing"
+}
+$configurationDigest = [BitConverter]::ToString(
+    [System.Security.Cryptography.SHA256]::Create().ComputeHash(
+        [System.Text.Encoding]::UTF8.GetBytes($configurationText)
+    )
+).Replace('-', '').ToLowerInvariant()
+
+Write-Log 'Compiling the isolated audit server'
+& $GradleCommand ':neoforge:classes' '--console=plain' '--no-daemon' | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Audit server compilation failed' }
+
+$first = Invoke-AuditRun 'a' $configurationDigest
+$second = Invoke-AuditRun 'b' $configurationDigest
+
+foreach ($label in @('run-a', 'run-b')) {
+    $report = if ($label -eq 'run-a') { $first } else { $second }
+    if ($report.status -ne 'passed') { throw "$label invariant status is not passed" }
+    if ($report.mode -ne $AuditMode) { throw "$label has wrong mode" }
+    $totalMs = [long]$report.performance.generation_elapsed_ms
+        + [long]$report.performance.scan_elapsed_ms
+    if ($totalMs -gt $MaximumTotalMs) { throw "$label total time $totalMs ms exceeds $MaximumTotalMs ms" }
+    if ([long]$report.performance.maximum_chunk_elapsed_ms -gt $MaximumChunkMs) {
+        throw "$label maximum chunk time exceeds $MaximumChunkMs ms"
+    }
+}
+
+if ($first.configuration_digest -ne $second.configuration_digest) {
+    throw 'Repeated worldgen configuration digests differ'
+}
+$exactDigestMatch = $first.deterministic_digest -eq $second.deterministic_digest
+
+# Bucket comparison through ORDINAL key sets (see header note).
+function Get-BucketMap($Report) {
+    $map = [System.Collections.Generic.Dictionary[string, long]]::new([StringComparer]::Ordinal)
+    foreach ($bucket in $Report.counts) {
+        $key = "$($bucket.block)|$($bucket.minimum_y)|$($bucket.maximum_y_exclusive)|$($bucket.biome)"
+        $map[$key] = [long]$bucket.count
+    }
+    return $map
+}
+$firstBuckets = Get-BucketMap $first
+$secondBuckets = Get-BucketMap $second
+$maximumBucketDelta = [long]0
+$bucketKeys = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($key in $firstBuckets.Keys) { [void]$bucketKeys.Add($key) }
+foreach ($key in $secondBuckets.Keys) { [void]$bucketKeys.Add($key) }
+foreach ($key in $bucketKeys) {
+    $firstCount = if ($firstBuckets.ContainsKey($key)) { $firstBuckets[$key] } else { [long]0 }
+    $secondCount = if ($secondBuckets.ContainsKey($key)) { $secondBuckets[$key] } else { [long]0 }
+    $delta = [Math]::Abs($firstCount - $secondCount)
+    if ($delta -gt $maximumBucketDelta) { $maximumBucketDelta = $delta }
+    $largest = [Math]::Max($firstCount, $secondCount)
+    $relativeAllowance = [int][Math]::Floor($largest * 0.01 + 0.999999)
+    $allowance = [Math]::Max($relativeAllowance, 16)
+    if ($AuditMode -eq 'vanilla_baseline') {
+        if ($delta -gt $allowance) { throw "Vanilla baseline bucket drift $delta exceeds $allowance for $key" }
+    } elseif ($delta -ne 0) {
+        throw "GT6 replacement bucket differs by $delta for $key"
+    }
+}
+
+function Get-TotalMap($Report) {
+    $map = [System.Collections.Generic.Dictionary[string, long]]::new([StringComparer]::Ordinal)
+    foreach ($total in $Report.block_totals) { $map[[string]$total.block] = [long]$total.count }
+    return $map
+}
+$totals = Get-TotalMap $first
+$vanillaIds = @(
+    'minecraft:copper_ore', 'minecraft:deepslate_copper_ore',
+    'minecraft:iron_ore', 'minecraft:deepslate_iron_ore',
+    'minecraft:gold_ore', 'minecraft:deepslate_gold_ore',
+    'minecraft:raw_copper_block', 'minecraft:raw_iron_block'
+)
+$vanilla = [long]0
+foreach ($id in $vanillaIds) {
+    if ($totals.ContainsKey($id)) { $vanilla += $totals[$id] }
+}
+$gt6 = [long]0
+foreach ($key in $totals.Keys) {
+    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal)) { $gt6 += $totals[$key] }
+}
+
+if ($AuditMode -eq 'vanilla_baseline') {
+    if ($vanilla -le 0) { throw 'Vanilla baseline contains no tracked Overworld ore' }
+    if ($gt6 -ne 0) { throw 'Vanilla baseline unexpectedly contains GT6 ore' }
+} else {
+    if ($vanilla -ne 0) { throw 'GT6 replacement still contains vanilla Overworld ore' }
+    if ($gt6 -le 0) { throw 'GT6 replacement contains no GT6 ore' }
+    if (@($first.veins).Count -eq 0) { throw 'GT6 replacement contains no vein identities' }
+    if (-not $exactDigestMatch) { throw 'GT6 replacement deterministic digests differ' }
+    $firstVeins = ConvertTo-Json $first.veins -Depth 8 -Compress
+    $secondVeins = ConvertTo-Json $second.veins -Depth 8 -Compress
+    if ($firstVeins -ne $secondVeins) { throw 'GT6 replacement vein identities differ' }
+}
+
+$secondTotals = Get-TotalMap $second
+foreach ($key in @($totals.Keys)) {
+    $firstCount = $totals[$key]
+    $secondCount = if ($secondTotals.ContainsKey($key)) { $secondTotals[$key] } else { [long]0 }
+    $delta = [Math]::Abs($firstCount - $secondCount)
+    $largest = [Math]::Max($firstCount, $secondCount)
+    $relativeAllowance = [int][Math]::Floor($largest * 0.005 + 0.999999)
+    $allowance = [Math]::Max($relativeAllowance, 32)
+    if ($AuditMode -eq 'vanilla_baseline') {
+        if ($delta -gt $allowance) { throw "Vanilla baseline block-total drift $delta exceeds $allowance for $key" }
+    } elseif ($delta -ne 0) {
+        throw "GT6 replacement block-total drift $delta for $key"
+    }
+}
+
+$totalDelta = [Math]::Abs([long]$first.observed_ore_blocks - [long]$second.observed_ore_blocks)
+$totalRelativeDelta = $totalDelta / [double]$first.observed_ore_blocks
+
+$combined = [ordered]@{
+    status = 'passed'
+    seed = $first.seed
+    configuration_digest = $first.configuration_digest
+    first_deterministic_digest = $first.deterministic_digest
+    second_deterministic_digest = $second.deterministic_digest
+    exact_digest_match = $exactDigestMatch
+    total_delta = $totalDelta
+    total_relative_delta = $totalRelativeDelta
+    maximum_bucket_delta = $maximumBucketDelta
+    chunk_count = $first.bounds.chunk_count
+    vanilla_tracked_ore_blocks = $vanilla
+    gt6_ore_blocks = $gt6
+    first_performance = $first.performance
+    second_performance = $second.performance
+    mode = $AuditMode
+}
+$combined | ConvertTo-Json -Depth 8 |
+    Set-Content -LiteralPath (Join-Path $script:ReportRoot 'summary.json') -Encoding utf8
+
+$markdown = @()
+$markdown += if ($AuditMode -eq 'vanilla_baseline') { '# GT6 Modern T102 原版世界生成审计' } else { '# GT6 Modern T103 替代世界生成审计' }
+$markdown += ''
+$markdown += '- 结果：通过'
+$markdown += "- 固定种子：$($first.seed)"
+$markdown += "- 两次生成区块数：各 $($first.bounds.chunk_count)"
+$markdown += "- 第一次摘要：``$($first.deterministic_digest)``"
+$markdown += "- 第二次摘要：``$($second.deterministic_digest)``"
+$markdown += "- 两次逐块摘要完全一致：$(if ($exactDigestMatch) { '是' } else { '否（仅原版基线允许受控边界噪声）' })"
+$markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativeDelta）"
+$markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
+$markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
+$markdown += "- GT6 自有矿石方块数：$gt6"
+$markdown += if ($AuditMode -eq 'vanilla_baseline') {
+    '- 替代模式零原版矿石门：等待 T103 执行'
+} else {
+    '- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过'
+}
+$markdown | Set-Content -LiteralPath (Join-Path $script:ReportRoot 'summary.zh_CN.md') -Encoding utf8
+
+Write-Log "Audit passed: $($script:ReportRoot)\summary.zh_CN.md"
