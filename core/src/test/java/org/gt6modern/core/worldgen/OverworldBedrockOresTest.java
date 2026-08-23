@@ -180,10 +180,31 @@ class OverworldBedrockOresTest {
 
         // Trail: with every draw zero, each of the 5+0 trails starts at (5,5)
         // and walks +X (case 0) until x >= 15, placing SMALL_ORE along the way
-        // and terminating the walk at the chunk edge.
+        // and terminating the walk at the chunk edge. Review round 1: trails
+        // must be floorY-anchored — the first trail block sits exactly at
+        // floorY + 7 (directly above the muffin top at floorY + 6), never at
+        // the legacy absolute Y 7 — and every trail block stays below seaLevel.
         assertTrue(blocks.stream()
             .anyMatch(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE
                 && block.localZ() == 5));
+        // Y anchoring (review round 1): the trail loop starts at floorY + 7.
+        // Under all-zero draws the legacy skip rule (`nextInt(3) != 0` places,
+        // draw 0 skips) suppresses every non-edge placement, and the walk
+        // reaches localX == 15 after 10 steps — so each of the 5 trails places
+        // exactly one edge block at (15, floorY + 16, 5) = (15, -48, 5), never
+        // at the legacy absolute-Y positions (the pre-fix bug would have put
+        // them at y 7..16).
+        List<BedrockOrePlacementPlanner.PlannedBlock> trailBlocks = blocks.stream()
+            .filter(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE)
+            .toList();
+        assertEquals(5, trailBlocks.size());
+        assertTrue(trailBlocks.stream()
+            .allMatch(block -> block.localX() == 15
+                && block.y() == -48 && block.localZ() == 5));
+        assertTrue(trailBlocks.stream()
+            .allMatch(block -> block.y() >= -57 && block.y() < 63));
+        assertFalse(trailBlocks.stream()
+            .anyMatch(block -> block.y() >= 0 && block.y() <= 16));
 
         // Determinism: same rolls, same plan.
         assertEquals(

@@ -104,11 +104,16 @@ public final class BedrockOrePlacementPlanner {
         }
 
         // Upward small-ore trails toward the water level (legacy L213-225).
+        // Legacy iterated absolute tY from tD1.length (7) because its floor sat
+        // at Y=0; the modern floor sits at floorY, so the trails start at
+        // floorY + 7 — directly above the muffin top (floorY + 6) — and walk
+        // up to seaLevel (review round 1 fix of the original absolute-Y loop,
+        // which would have left a floorY-sized gap between muffin and trails).
         int trails = 5 + random.nextInt(3);
         for (int trail = 0; trail < trails; trail++) {
             int localX = 5 + random.nextInt(6);
             int localZ = 5 + random.nextInt(6);
-            for (int y = BAND_MIN.length; y < seaLevel; y++) {
+            for (int y = floorY + BAND_MIN.length; y < seaLevel; y++) {
                 switch (random.nextInt(7)) {
                     case 0 -> localX++;
                     case 1 -> localX--;
