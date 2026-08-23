@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.worldgen;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.worldgen.ClayPitColumnScanner;
+import org.junit.jupiter.api.Test;
+
+class VanillaClayPitFeatureTest {
+    @Test
+    void onlyConfiguredPlainsAndSavannaBiomesAreEligible() {
+        assertTrue(VanillaClayPitFeature.isAllowedBiome(true));
+        assertFalse(VanillaClayPitFeature.isAllowedBiome(false));
+    }
+
+    @Test
+    void blockClassificationMatchesTheLegacyColumnRules() {
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.TARGET_CLAY,
+            VanillaClayPitFeature.classify(Blocks.CLAY.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.DIRT,
+            VanillaClayPitFeature.classify(Blocks.DIRT.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.DIRT,
+            VanillaClayPitFeature.classify(Blocks.COARSE_DIRT.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.DIRT,
+            VanillaClayPitFeature.classify(Blocks.PODZOL.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.SAND,
+            VanillaClayPitFeature.classify(Blocks.RED_SAND.defaultBlockState(), true, false)
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.ROCK_OR_GRAVEL,
+            VanillaClayPitFeature.classify(Blocks.STONE.defaultBlockState(), false, true)
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.NON_SOLID,
+            VanillaClayPitFeature.classify(Blocks.AIR.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.NON_SOLID,
+            VanillaClayPitFeature.classify(Blocks.OAK_SLAB.defaultBlockState())
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.OTHER_SOLID,
+            VanillaClayPitFeature.classify(Blocks.IRON_BLOCK.defaultBlockState())
+        );
+    }
+
+    @Test
+    void logsLeavesAndGourdsProtectTheFirstDirtLayer() {
+        assertTrue(VanillaClayPitFeature.protectsCoveredDirt(
+            Blocks.OAK_LOG.defaultBlockState(),
+            true,
+            false
+        ));
+        assertTrue(VanillaClayPitFeature.protectsCoveredDirt(
+            Blocks.OAK_LEAVES.defaultBlockState(),
+            false,
+            true
+        ));
+        assertTrue(VanillaClayPitFeature.protectsCoveredDirt(
+            Blocks.PUMPKIN.defaultBlockState(),
+            false,
+            false
+        ));
+        assertTrue(VanillaClayPitFeature.protectsCoveredDirt(
+            Blocks.MELON.defaultBlockState(),
+            false,
+            false
+        ));
+        assertFalse(VanillaClayPitFeature.protectsCoveredDirt(
+            Blocks.GRASS_BLOCK.defaultBlockState(),
+            false,
+            false
+        ));
+    }
+}
