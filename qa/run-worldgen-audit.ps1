@@ -208,6 +208,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Audit server compilation failed' }
 
 $first = Invoke-AuditRun 'a' $configurationDigest
 $second = Invoke-AuditRun 'b' $configurationDigest
+$firstSurface = Read-Json (Join-Path $script:ReportRoot "$runPrefix-a\surface-rocks.json")
+$secondSurface = Read-Json (Join-Path $script:ReportRoot "$runPrefix-b\surface-rocks.json")
 
 foreach ($label in @('run-a', 'run-b')) {
     $report = if ($label -eq 'run-a') { $first } else { $second }
@@ -288,6 +290,22 @@ if ($AuditMode -eq 'vanilla_baseline') {
     $firstVeins = ConvertTo-Json $first.veins -Depth 8 -Compress
     $secondVeins = ConvertTo-Json $second.veins -Depth 8 -Compress
     if ($firstVeins -ne $secondVeins) { throw 'GT6 replacement vein identities differ' }
+    $firstSurfaceCount = [long]$firstSurface.observed_surface_rocks
+    $secondSurfaceCount = [long]$secondSurface.observed_surface_rocks
+    if ($firstSurfaceCount -le 0) {
+        throw 'GT6 replacement contains no surface rocks'
+    }
+    if ($firstSurfaceCount -ne $secondSurfaceCount) {
+        throw 'GT6 replacement surface-rock counts differ'
+    }
+    if ($firstSurface.deterministic_digest -ne $secondSurface.deterministic_digest) {
+        throw 'GT6 replacement surface-rock digests differ'
+    }
+    $firstRocks = ConvertTo-Json $firstSurface.rocks -Depth 8 -Compress
+    $secondRocks = ConvertTo-Json $secondSurface.rocks -Depth 8 -Compress
+    if ($firstRocks -ne $secondRocks) {
+        throw 'GT6 replacement surface-rock observations differ'
+    }
 }
 
 $secondTotals = Get-TotalMap $second
@@ -321,6 +339,9 @@ $combined = [ordered]@{
     chunk_count = $first.bounds.chunk_count
     vanilla_tracked_ore_blocks = $vanilla
     gt6_ore_blocks = $gt6
+    surface_rock_count = [long]$firstSurface.observed_surface_rocks
+    first_surface_rock_digest = $firstSurface.deterministic_digest
+    second_surface_rock_digest = $secondSurface.deterministic_digest
     first_performance = $first.performance
     second_performance = $second.performance
     mode = $AuditMode
@@ -341,11 +362,18 @@ $markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativ
 $markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
 $markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
 $markdown += "- GT6 自有矿石方块数：$gt6"
+if ($AuditMode -eq 'gt6_replacement') {
+    $markdown += "- 地表岩石数：$($firstSurface.observed_surface_rocks)"
+    $markdown += "- 地表岩石坐标+载荷摘要：``$($firstSurface.deterministic_digest)``"
+    $markdown += '- 两次地表岩石摘要完全一致：是'
+}
 $markdown += if ($AuditMode -eq 'vanilla_baseline') {
     '- 替代模式零原版矿石门：等待 T103 执行'
 } else {
     '- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过'
 }
 $markdown | Set-Content -LiteralPath (Join-Path $script:ReportRoot 'summary.zh_CN.md') -Encoding utf8
+Copy-Item -LiteralPath (Join-Path $script:ReportRoot "$runPrefix-a\surface-rocks.json") `
+    -Destination (Join-Path $script:ReportRoot "$runPrefix-surface-rocks.json")
 
 Write-Log "Audit passed: $($script:ReportRoot)\summary.zh_CN.md"

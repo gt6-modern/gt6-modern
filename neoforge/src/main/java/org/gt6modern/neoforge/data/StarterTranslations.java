@@ -343,6 +343,7 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "Brass Item Pipe");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
+                translations.put("block.gt6modern.surface_rock", "Surface Rock");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
@@ -522,6 +523,7 @@ public final class StarterTranslations {
                 translations.put("transport.gt6modern.logistics_wire", "%1$s %2$s 物流线");
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
+                translations.put("block.gt6modern.surface_rock", "地表岩石");
                 translations.put("fluid_type.gt6modern.distilled_water", "蒸馏水");
                 translations.put("item.gt6modern.distilled_water_bucket", "蒸馏水桶");
                 translations.put("fluid_type.gt6modern.molten_copper", "熔融铜");

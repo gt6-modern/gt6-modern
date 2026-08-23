@@ -207,6 +207,12 @@ my ($first_path, $second_path, $output_path, $markdown_path,
     $maximum_total_ms, $maximum_chunk_ms, $expected_mode) = @ARGV;
 my $first = read_json($first_path);
 my $second = read_json($second_path);
+my $first_surface_path = $first_path;
+my $second_surface_path = $second_path;
+$first_surface_path =~ s/summary\.json$/surface-rocks.json/;
+$second_surface_path =~ s/summary\.json$/surface-rocks.json/;
+my $first_surface = read_json($first_surface_path);
+my $second_surface = read_json($second_surface_path);
 
 for my $entry (['run-a', $first], ['run-b', $second]) {
     my ($label, $report) = @$entry;
@@ -281,6 +287,17 @@ if ($expected_mode eq 'vanilla_baseline') {
     my $json = JSON::PP->new->canonical;
     die "GT6 replacement vein identities differ\n"
         unless $json->encode($first->{veins}) eq $json->encode($second->{veins});
+    die "GT6 replacement contains no surface rocks\n"
+        unless $first_surface->{observed_surface_rocks} > 0;
+    die "GT6 replacement surface-rock counts differ\n"
+        unless $first_surface->{observed_surface_rocks}
+            == $second_surface->{observed_surface_rocks};
+    die "GT6 replacement surface-rock digests differ\n"
+        unless $first_surface->{deterministic_digest}
+            eq $second_surface->{deterministic_digest};
+    die "GT6 replacement surface-rock observations differ\n"
+        unless $json->encode($first_surface->{rocks})
+            eq $json->encode($second_surface->{rocks});
 }
 my %second_totals = map { $_->{block} => $_->{count} } @{$second->{block_totals}};
 for my $block (keys %totals) {
@@ -317,6 +334,9 @@ my $combined = {
     chunk_count => $first->{bounds}->{chunk_count},
     vanilla_tracked_ore_blocks => $vanilla,
     gt6_ore_blocks => $gt6,
+    surface_rock_count => $first_surface->{observed_surface_rocks},
+    first_surface_rock_digest => $first_surface->{deterministic_digest},
+    second_surface_rock_digest => $second_surface->{deterministic_digest},
     first_performance => $first->{performance},
     second_performance => $second->{performance},
     mode => $expected_mode,
@@ -342,6 +362,11 @@ print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_
 print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
 print {$markdown} "- GT6 自有矿石方块数：$gt6\n";
+if ($expected_mode eq 'gt6_replacement') {
+    print {$markdown} "- 地表岩石数：$first_surface->{observed_surface_rocks}\n";
+    print {$markdown} "- 地表岩石坐标+载荷摘要：`$first_surface->{deterministic_digest}`\n";
+    print {$markdown} "- 两次地表岩石摘要完全一致：是\n";
+}
 print {$markdown} $expected_mode eq 'vanilla_baseline'
     ? "- 替代模式零原版矿石门：等待 T103 执行\n"
     : "- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过\n";
@@ -351,4 +376,5 @@ PERL
 
 cp "$report_root/$run_prefix-a/counts.csv" "$report_root/$run_prefix-counts.csv"
 cp "$report_root/$run_prefix-a/chunk-timings.csv" "$report_root/$run_prefix-chunk-timings.csv"
+cp "$report_root/$run_prefix-a/surface-rocks.json" "$report_root/$run_prefix-surface-rocks.json"
 log "Audit passed: $report_root/summary.zh_CN.md"

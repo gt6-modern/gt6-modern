@@ -643,3 +643,45 @@ Deepslate hosts resolve to `deepslate_<rock>` blocks — the 1.21.1
 generalization of legacy's Y<24 DEEPSLATE special case. 8 rock materials
 register T120-verbatim in core `StoneLayerMaterials` (no form tags this
 batch); 16 blocks/16 items self-drop (D008 policy).
+
+## Overworld surface rocks (W-F1, D094)
+
+`overworld.rocks` is a surface scheduler, not an ore-vein indicator in this
+slice. Its core planner samples `amount=2` local x/z pairs with replacement,
+collapses duplicates, walks local x outer/local z inner, applies a 1/3 gate,
+asks the platform for a valid Y, and only then draws the payload. With the
+default amount, successful placements are Stone `rock_gt` 1/2, vanilla Flint
+11/24, Meteoric Iron `rock_gt` 1/32 and Meteoric Iron `ore_raw` 1/96. The
+planner has its own stable `(world seed, dimension, feature id, chunk x/z)`
+identity, so generating chunks in another order cannot change the result.
+
+Data packs may set amount only in the closed 1..256 range. This finite safety
+policy is aligned with the replacement-sampled chunk grid's 256-cell hard
+capacity; it does not imply that 256 samples necessarily occupy every cell.
+Larger draw counts remain rejected before chunk generation, probability stays
+strictly positive, and the bundled configuration remains amount 2/probability 3.
+
+The platform checks the chunk's 4×4 noise-biome samples at sea level against
+`gt6modern:surface_rock_eligible`. The bundled list is deliberately vanilla:
+badlands, taiga, savanna, forest, mountain/hill, desert, swamp/mangrove swamp,
+and plains/sunflower plains. It then scans from `WORLD_SURFACE_WG` to sea
+level − 1. Farmland and fluid stop a column; logs, leaves and non-full cover
+are skipped; the first solid contact must be in `surface_rock_ground`
+(`#minecraft:dirt`, `#minecraft:sand`, gravel), with dry replaceable space
+above. The feature runs at `vegetal_decoration`, after terrain/ore passes.
+
+The carrier is one block-only `gt6modern:surface_rock` with a closed four-value
+BlockState. It is 4/16 high, non-colliding and non-occluding, has no BlockItem,
+and maps its payload through validated material/form stacks. Empty-hand use
+removes it and gives one payload; ordinary break returns
+`1 + nextInt(1 + Fortune)` with no Silk branch; loss of sturdy support or
+fluid above/horizontally removes it through the normal single-drop path.
+Arbitrary indicator ItemStacks remain outside W-F1 rather than reopening the
+legacy unchecked-NBT carrier.
+
+The server audit writes `surface-rocks.json` before its normal summary. The
+file contains sorted coordinates, per-payload totals and a SHA-256 digest over
+`x,y,z,payload`; replacement-mode Linux and PowerShell runners require a
+non-zero count and exact equality across two isolated runs. This is the
+authoritative runtime gate for W-F1—the ore-only digest is not evidence that
+surface rocks generated.

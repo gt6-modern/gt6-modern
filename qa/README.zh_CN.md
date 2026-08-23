@@ -191,6 +191,7 @@ Y=-64..319 内的原版与 GT6 目标矿石。脚本先生成完整范围，再�
 状态，避免后来生成的邻区跨边界改写已读取数据。每份报告包含：
 
 - 按 block ID、32 格 signed-Y 段和 biome 汇总的 JSON/CSV；
+- 按坐标和四类载荷排序的 `surface-rocks.json`，含载荷计数与独立 SHA-256；
 - 每区块生成/扫描耗时；
 - 与扫描顺序无关的精确位置摘要；
 - 原版基线或 GT6 替代模式对应的不变量结果；
@@ -208,6 +209,8 @@ GT6_WORLDGEN_AUDIT_MODE=gt6_replacement bash qa/run-worldgen-audit.sh
 
 硬门要求六种原版主世界铜/铁/金矿、原版噪声矿脉的 Raw Copper/Raw Iron
 Block 全部为零，GT6 矿石和确定性矿脉身份非空，并且两次逐块摘要完全一致。
+T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独立摘要完全一致；
+矿石摘要通过不能替代这条地表岩石证据。
 本轮 169 chunks 两次均得到同一摘要、70,691 个 GT6 矿石、25 个矿脉身份和
 零原版目标方块。为排除 Minecraft 世界生成调度噪声，只有这个复现 lane
 把 `max.bg.threads` 固定为 1；正常编译仍可使用 Docker 的 16 CPU / 32 GiB。

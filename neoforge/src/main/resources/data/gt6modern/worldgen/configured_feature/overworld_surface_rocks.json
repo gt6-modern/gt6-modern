@@ -1,0 +1,7 @@
+{
+  "type": "gt6modern:overworld_surface_rocks",
+  "config": {
+    "amount": 2,
+    "probability": 3
+  }
+}

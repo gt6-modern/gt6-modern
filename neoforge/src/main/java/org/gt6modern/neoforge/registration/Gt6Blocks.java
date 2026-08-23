@@ -26,6 +26,7 @@ import org.gt6modern.core.transport.CompleteTransportCatalog;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
+import org.gt6modern.neoforge.block.SurfaceRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
@@ -47,6 +48,19 @@ public final class Gt6Blocks {
         registerStoneLayerBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
+    public static final ResourceLocation SURFACE_ROCK_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "surface_rock");
+    public static final Supplier<SurfaceRockBlock> SURFACE_ROCK =
+        Gt6Registries.BLOCKS.register(
+            SURFACE_ROCK_ID.getPath(),
+            () -> new SurfaceRockBlock(
+                BlockBehaviour.Properties.of()
+                    .strength(0.25F, 0.0F)
+                    .sound(SoundType.STONE)
+                    .noCollission()
+                    .noOcclusion()
+            )
+        );
     public static final ResourceLocation KINETIC_CRUSHER_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "kinetic_crusher");
     public static final Supplier<CrusherBlock> KINETIC_CRUSHER =
@@ -443,6 +457,14 @@ public final class Gt6Blocks {
         }
         if (BRASS_ITEM_PIPE.get().asItem() != Gt6Items.BRASS_ITEM_PIPE.get()) {
             throw new IllegalStateException("Brass Item Pipe BlockItem registry mismatch");
+        }
+        if (!SURFACE_ROCK_ID.equals(
+            BuiltInRegistries.BLOCK.getKey(SURFACE_ROCK.get())
+        )) {
+            throw new IllegalStateException("Surface Rock Block registry mismatch");
+        }
+        if (SURFACE_ROCK.get().asItem() != net.minecraft.world.item.Items.AIR) {
+            throw new IllegalStateException("Surface Rock must not have a BlockItem");
         }
     }
 

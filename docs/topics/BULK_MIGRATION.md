@@ -120,7 +120,8 @@ identities are cataloged as `MIGRATED`, and 124 `MT.UNUSED` compatibility
 identities are explicitly `PHASE_13_COMPAT`. The catalog separately preserves
 160 alias resolutions and 382 factory profiles. This completes material
 identity/property discovery. T127B then resolves all 452 form definitions and
-evaluates 78,655 valid material/form variants from reviewed capabilities. It
+evaluates 78,655 capability-derived material/form variants; T127G-W-F1 adds one
+reviewed call-site variant for 78,656 total. It
 registers 326 stateful form containers rather than a registry Cartesian
 product, plus 1,397 standalone item and 101 standalone block identities. Item
 and block source candidates remain `PARTIALLY_MIGRATED` where their fluid,

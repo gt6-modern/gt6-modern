@@ -15,12 +15,16 @@ class CompleteContentCatalogTest {
 
         assertEquals(452, catalog.forms().size());
         assertEquals(326, catalog.activeForms().size());
-        assertEquals(78_655, catalog.variantCount());
+        assertEquals(78_656, catalog.variantCount());
         assertEquals(1_397, catalog.standaloneItems().size());
         assertEquals(101, catalog.standaloneBlocks().size());
         assertTrue(catalog.supports(MaterialId.gt6Modern("copper"), "ingot"));
         assertFalse(catalog.supports(MaterialId.gt6Modern("water"), "ingot"));
         assertTrue(catalog.variantCount() < 1_373L * catalog.activeForms().size());
+        assertTrue(catalog.supports(
+            MaterialId.gt6Modern("meteoric_iron"),
+            "ore_raw"
+        ));
         assertTrue(catalog.standaloneItems().stream().allMatch(item ->
             !item.obtainability().isBlank() && !item.commonTag().isBlank()
                 && !item.enUs().isBlank() && !item.zhCn().isBlank()
