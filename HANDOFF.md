@@ -4,6 +4,7 @@
 
 ## 2026-08-23 会话：T127F 全六批完成（子 agent 驱动，批 F 收口）
 
+- **多角色工作流落盘（`ab59c0d`，T127G 起生效）**：`docs/WORKFLOW/` 下 WORKFLOW.md（循环框架+核心规则）、CONVENTIONS.md（代码规范+实测反模式）、roles/{implementer,verifier,fixer}.md（常设角色模板；验收门/调试者为触发式角色）。要点：简报逐批手写不模板化、实现者自评=结构化披露非自我验证、verifier 强制文档数字实测核对、修复循环≤5 轮熔断、实现者改进建议回流修订流程文件本身。控制者每任务按此协议分派。
 - T127F 配方迁移收口：40 条运行时配方（4 Crusher + 23 化学流体 + 12 Autoclave generalized + 1 Bronze starter），1,709 条调用点穷尽仲裁（账本 007/008/009，migratable-not-yet-selected 均为 0），vanilla 改写清单 delete 82 / modify 38 / add 91（D084）。
 - 批 F 新增 `ProgressionReachabilityChecker`（tools/migration，离线闭包，确定性 tracked report `migration/generated/progression-report.json`，接入 check）：40 条中 4 可达（Crusher）/ 36 不可达（no-producer 主因，化学切片内有真实 unreachable-producer 依赖链）/ 4 死端 / 0 环。
 - 收口报告：`docs/T127F_RECIPES_REPORT_2026-08-23.zh_CN.md`；新决策 D085（Food/Potions 304+352 调用点延后至 T127H）、D086（R1 动态域 705 行延后至规则 DSL 批，账本计数为工作面证据）。
