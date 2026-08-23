@@ -429,10 +429,6 @@ public final class LegacyRecipeCatalogGenerator {
     // Source scanning helpers
     // ------------------------------------------------------------------
 
-    private static String receiverOf(String captured) {
-        return captured;
-    }
-
     static List<Integer> lineStarts(String source) {
         List<Integer> starts = new ArrayList<>();
         starts.add(0);

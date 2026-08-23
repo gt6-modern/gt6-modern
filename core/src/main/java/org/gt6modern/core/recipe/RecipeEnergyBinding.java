@@ -56,10 +56,11 @@ public final class RecipeEnergyBinding {
 
     /**
      * True when the recipe's energy family is accepted by its map's machines. Maps without
-     * catalog rows cannot be validated and pass; families without a known legacy unit code fail
-     * loudly instead of silently binding. A zero-rate requirement draws no machine energy (the
-     * legacy {@code mEUt = 0} rows whose process energy arrives through consumed fluids), so it
-     * is accepted regardless of family.
+     * catalog rows cannot be validated and pass; families without a known legacy unit code are
+     * rejected (fail closed) rather than silently bound, because an unmapped family can never
+     * be proven acceptable against the catalog's unit-code join. A zero-rate requirement draws
+     * no machine energy (the legacy {@code mEUt = 0} rows whose process energy arrives through
+     * consumed fluids), so it is accepted regardless of family.
      */
     public static boolean isEnergyTypeAccepted(MachineCatalog catalog, ProcessingRecipe recipe) {
         Objects.requireNonNull(recipe, "recipe");

@@ -1,6 +1,6 @@
 # T127F 配方迁移收口报告（2026-08-23）
 
-基线 commit `3703e40308c8c030763fd6297dea8b210d2a77b1`（GregTech6/gregtech6）。任务起点 05c8e2c（2026-08-22），勘察报告 `docs/T127F_RECCE_2026-08-22.zh_CN.md`，计划 `docs/PLANS/T127F-recipes-plan.md`，SDD 账本 `.superpowers/sdd/T127F-recipes-plan/progress.md`。
+基线 commit `3703e40308c8c030763fd6297dea8b210d2a77b1`（GregTech6/gregtech6）。任务起点 05c8e2c（2026-08-22），勘察报告 `docs/T127F_RECCE_2026-08-22.zh_CN.md`，计划 `docs/PLANS/T127F-recipes-plan.md`（批执行状态与每任务审查记录为会话本地 SDD 文件，不入库）。
 
 ## 1. 六批交付总览
 
@@ -24,7 +24,7 @@
 |---|---|---:|---:|---|
 | 007 | 矿石处理（Ores + OreProcessing，295 调用点 + crusher list 1） | 296 | 71 | form-fluid-item 29、form 43、material 121、item-symbol 30、fake 1、carried 1 |
 | 008 | 化学/流体（Chem 402 + Alloys 5 + Decomp 8） | 415 | 194 | material 121、circuit-selector 38、fluid-not-in-catalog 15、form 5、item-input 6、item-symbol 1、已迁移 35 |
-| 009 | 形变/vanilla（Other 416+165、Extruder 175、Furnace 7、Vanilla 71+27） | 998 | 440 | no-catalog-extraction 192、form 155、item-symbol 137、material 53、circuit-selector 20、fluid 1 |
+| 009 | 形变/vanilla（Other 581、Extruder 175、Furnace 7、Vanilla 235） | 998 | 440 | no-catalog-extraction 192、form 155、item-symbol 137、material 53、circuit-selector 20、fluid 1 |
 | 合计 | | **1,709** | **705** | |
 
 vanilla 改写清单（D084）：delete 82 / modify 38 / add 91 + 336 条 out-of-scope GT 输出合成调用。
@@ -59,8 +59,8 @@ vanilla 改写清单（D084）：delete 82 / modify 38 / add 91 + 336 条 out-of
 
 ## 6. 遗留 Minor 清单（SDD 账本汇总，均不阻塞）
 
-- 批 A：binding 线性扫描缓存、注释与行为不符、javadoc、冗余断言、双字段速率债、模板在场不可达差异、mMaxChances D077 已知限制。
-- 批 B：entry 级 resolved 命名歧义、测试正则 drift 风险、死方法 receiverOf、char 字面量假设、嵌套无花括号 for 外层截断（保守方向）、报告自审一处引用不实。
+- 批 A：binding 线性扫描缓存、~~注释与行为不符~~（最终审查收口已修）、javadoc、冗余断言、双字段速率债、模板在场不可达差异、mMaxChances D077 已知限制。
+- 批 B：entry 级 resolved 命名歧义、测试正则 drift 风险、~~死方法 receiverOf~~（最终审查收口已删）、char 字面量假设、嵌套无花括号 for 外层截断（保守方向）、报告自审一处引用不实。
 - 批 C：007 死分支、区间外断言偏弱、脚本硬编码映射与 core 非单一来源。
 - 批 D：registry() 每 decode 重建 681 条、EUt 断言强度。
 - 批 D2：EUt=0 旁路全局策略 D081 revisit；⚠️ full build 未实机（本批 F 已实机全绿，间接覆盖）。
