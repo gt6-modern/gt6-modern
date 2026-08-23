@@ -40,7 +40,7 @@ public record BedrockOreDefinition(
     /**
      * Semantic identity of the legacy indicator-flower pair
      * ({@code BlocksGT.FlowersA}/{@code FlowersB} block + 0-15 metadata).
-     * The modern plant blocks do not exist yet (D090 defers indicators);
+     * The modern plant blocks do not exist yet (D091 defers indicators);
      * this pair keeps the legacy data lossless for that port.
      */
     public record IndicatorFlower(Palette palette, int meta) {

@@ -53,7 +53,7 @@ class StarterMaterialsTest {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089)
-        // + 12 task 5 bedrock-ore primaries (D090).
+        // + 12 task 5 bedrock-ore primaries (D091).
         assertEquals(121, registry.size());
         assertEquals(
             Stream.concat(

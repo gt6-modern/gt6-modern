@@ -1,0 +1,10 @@
+{
+  "type": "gt6modern:vanilla_clay_pit",
+  "config": {
+    "chance": 1,
+    "divider": 320,
+    "maximum_layers": 7,
+    "upper_sea_level_offset": 16,
+    "lower_sea_level_offset": 8
+  }
+}

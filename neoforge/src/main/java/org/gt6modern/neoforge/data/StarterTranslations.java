@@ -778,7 +778,7 @@ public final class StarterTranslations {
             case "cinnabar" -> "朱砂";
             case "tetrahedrite" -> "黝铜矿";
             case "stibnite" -> "辉锑矿";
-            // T127G task 5 bedrock-ore primaries (D090).
+            // T127G task 5 bedrock-ore primaries (D091).
             case "ferberite" -> "铁钨矿";
             case "wolframite" -> "黑钨矿";
             case "stolzite" -> "钨铅矿";

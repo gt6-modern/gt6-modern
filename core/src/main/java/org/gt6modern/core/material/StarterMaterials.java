@@ -130,7 +130,7 @@ public final class StarterMaterials {
         for (Material material : LargeVeinMaterials.values()) {
             registry.register(material);
         }
-        // T127G task 5 bedrock-ore extension (D090): W-C GEN_FLOOR primaries.
+        // T127G task 5 bedrock-ore extension (D091): W-C GEN_FLOOR primaries.
         for (Material material : BedrockOreMaterials.values()) {
             registry.register(material);
         }

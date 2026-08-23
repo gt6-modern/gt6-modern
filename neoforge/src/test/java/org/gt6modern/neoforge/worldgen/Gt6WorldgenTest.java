@@ -38,6 +38,20 @@ class Gt6WorldgenTest {
     }
 
     @Test
+    void vanillaClayPitHasAStableModernRegistryIdentity() {
+        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern",
+            "vanilla_clay_pit"
+        );
+
+        assertEquals(expected, Gt6Worldgen.VANILLA_CLAY_PIT.getId());
+        assertSame(
+            Gt6Worldgen.VANILLA_CLAY_PIT.get(),
+            BuiltInRegistries.FEATURE.get(expected)
+        );
+    }
+
+    @Test
     void starterOverworldCatalogIsRegisteredBeforeDataPackFeatureResolution() {
         assertEquals(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "starter_overworld"),

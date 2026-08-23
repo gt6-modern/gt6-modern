@@ -12,7 +12,7 @@ import org.gt6modern.core.material.MaterialId;
  * L181-230) roll-for-roll. All coordinates are chunk-local (x/z in 0-15);
  * the caller supplies the absolute bedrock-floor anchor Y (legacy fixed Y=0
  * bedrock floor; 1.21.1 Overworld anchors at the dimension's minimum build
- * height, D090) and the sea level used by the upward small-ore trail.
+ * height, D091) and the sea level used by the upward small-ore trail.
  *
  * <p>The planner models every legacy block kind, including the two the
  * current platform adapter cannot place yet (the unminable bedrock-ore

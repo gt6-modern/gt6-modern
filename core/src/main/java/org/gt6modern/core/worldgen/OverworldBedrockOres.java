@@ -12,7 +12,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.material.BedrockOreMaterials;
 
 /**
- * T127G task 5 (D090) bedrock-ore catalog: the 33 unconditional GEN_FLOOR
+ * T127G task 5 (D091) bedrock-ore catalog: the 33 unconditional GEN_FLOOR
  * registrations of Loader_Worldgen.java L725-L757, migrated for the
  * Overworld dimension slice only.
  *

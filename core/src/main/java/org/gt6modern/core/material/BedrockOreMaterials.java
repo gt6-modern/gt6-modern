@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * T127G task 5 (D090) bedrock-ore material catalog: the minimal set of legacy
+ * T127G task 5 (D091) bedrock-ore material catalog: the minimal set of legacy
  * OREMATS/simple identities required by the 34 GEN_FLOOR bedrock-ore
  * registrations (Loader_Worldgen.java L725-L757) that were still missing after
  * the D089 vein-role batch (22 of the 34 primaries already exist).
@@ -21,7 +21,7 @@ import java.util.Set;
  * call keeps the legacy defaults 1000 K / 3000 K, OreDictMaterial.java L248).</p>
  *
  * <p>All entries carry {@link MaterialTags#ORE_FORMS} because the bedrock-ore
- * deposits place the primary material as deepslate-hosted ore blocks (D090);
+ * deposits place the primary material as deepslate-hosted ore blocks (D091);
  * {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator dust
  * capability. MORTAR_GRINDABLE / MAGNETIC_PASSIVE mirror the legacy
  * factory-chain flags verbatim. ORE_PROCESSING (purified/centrifuged families)

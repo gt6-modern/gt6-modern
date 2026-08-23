@@ -210,7 +210,7 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:deepslate_thorium_ore")
             )
         );
-        // T127G task 5 (D090): the 12 bedrock-ore primaries extend the derived
+        // T127G task 5 (D091): the 12 bedrock-ore primaries extend the derived
         // set to 100 ORE_FORMS families x 2 hosts.
         org.junit.jupiter.api.Assertions.assertEquals(
             200,

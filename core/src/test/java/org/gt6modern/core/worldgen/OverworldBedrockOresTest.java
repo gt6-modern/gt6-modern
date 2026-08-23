@@ -16,7 +16,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 5 (D090): the 33 unconditional GEN_FLOOR bedrock-ore
+ * T127G task 5 (D091): the 33 unconditional GEN_FLOOR bedrock-ore
  * registrations (Loader_Worldgen.java L725-L757) locked verbatim.
  */
 class OverworldBedrockOresTest {
@@ -74,7 +74,7 @@ class OverworldBedrockOresTest {
     @Test
     void catalogMatchesOnlyTheOverworld() {
         WorldgenLocation nether = location("minecraft:the_nether");
-        // Nether membership of the legacy GEN_FLOOR lists is a D090 deferral:
+        // Nether membership of the legacy GEN_FLOOR lists is a D091 deferral:
         // even a fully winning roll source matches nothing outside Overworld.
         assertTrue(OverworldBedrockOres.catalog().roll(nether, alwaysZero()).isEmpty());
     }

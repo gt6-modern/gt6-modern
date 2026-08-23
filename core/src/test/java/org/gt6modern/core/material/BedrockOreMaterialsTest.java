@@ -9,7 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 5 (D090): the 12 bedrock-ore primaries locked to the T120
+ * T127G task 5 (D091): the 12 bedrock-ore primaries locked to the T120
  * material catalog (migration/generated/material-catalog.json by legacySymbol;
  * MT.java lines cited per entry in BedrockOreMaterials).
  */

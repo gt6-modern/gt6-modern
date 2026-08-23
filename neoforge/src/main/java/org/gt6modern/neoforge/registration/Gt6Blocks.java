@@ -291,7 +291,7 @@ public final class Gt6Blocks {
         // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088)
         // + 79 T127G task 4 vein ores (D089: 71 LargeVeinMaterials incl.
         // thorium, 7 bulk vein-role metals, rutile)
-        // + 12 T127G task 5 bedrock-ore primaries (D090), each with a stone
+        // + 12 T127G task 5 bedrock-ore primaries (D091), each with a stone
         // and a deepslate host variant: 100 families x 2.
         if (ORE_BLOCKS.size() != 200) {
             throw new IllegalStateException(

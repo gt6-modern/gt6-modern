@@ -52,7 +52,7 @@ class StarterWorldgenResourcesTest {
         );
         assertEquals(0, cleanupPlaced.getAsJsonArray("placement").size());
 
-        // T127G task 5 (D090): the 33 GEN_FLOOR bedrock ores ride their own
+        // T127G task 5 (D091): the 33 GEN_FLOOR bedrock ores ride their own
         // configured/placed feature pair, per-chunk rolled like the legacy
         // WorldgenOresBedrock generator.
         JsonObject bedrockConfigured = load(
@@ -72,6 +72,23 @@ class StarterWorldgenResourcesTest {
             bedrockPlaced.get("feature").getAsString()
         );
         assertEquals(0, bedrockPlaced.getAsJsonArray("placement").size());
+
+        JsonObject clayConfigured = load(
+            "/data/gt6modern/worldgen/configured_feature/vanilla_clay_pit.json"
+        );
+        assertEquals("gt6modern:vanilla_clay_pit", clayConfigured.get("type").getAsString());
+        JsonObject clayConfig = clayConfigured.getAsJsonObject("config");
+        assertEquals(1, clayConfig.get("chance").getAsInt());
+        assertEquals(320, clayConfig.get("divider").getAsInt());
+        assertEquals(7, clayConfig.get("maximum_layers").getAsInt());
+        assertEquals(16, clayConfig.get("upper_sea_level_offset").getAsInt());
+        assertEquals(8, clayConfig.get("lower_sea_level_offset").getAsInt());
+
+        JsonObject clayPlaced = load(
+            "/data/gt6modern/worldgen/placed_feature/vanilla_clay_pit.json"
+        );
+        assertEquals("gt6modern:vanilla_clay_pit", clayPlaced.get("feature").getAsString());
+        assertEquals(0, clayPlaced.getAsJsonArray("placement").size());
     }
 
     @Test
@@ -181,7 +198,7 @@ class StarterWorldgenResourcesTest {
         );
         assertEquals("raw_generation", cleanup.get("step").getAsString());
 
-        // T127G task 5 (D090): the bedrock-ore deposits join the underground
+        // T127G task 5 (D091): the bedrock-ore deposits join the underground
         // ore step; vanilla gold below Y=0 stays (no vanilla feature covers the
         // legacy bedrock-floor niche, so nothing is removed for this batch).
         JsonObject bedrock = load(
@@ -194,6 +211,29 @@ class StarterWorldgenResourcesTest {
             bedrock.get("features").getAsString()
         );
         assertEquals("underground_ores", bedrock.get("step").getAsString());
+
+        JsonObject clay = load(
+            "/data/gt6modern/neoforge/biome_modifier/add_vanilla_clay_pit.json"
+        );
+        assertEquals("neoforge:add_features", clay.get("type").getAsString());
+        assertEquals("#minecraft:is_overworld", clay.get("biomes").getAsString());
+        assertEquals("gt6modern:vanilla_clay_pit", clay.get("features").getAsString());
+        assertEquals("top_layer_modification", clay.get("step").getAsString());
+
+        JsonObject eligibleBiomes = load(
+            "/data/gt6modern/tags/worldgen/biome/clay_pit_eligible.json"
+        );
+        assertFalse(eligibleBiomes.get("replace").getAsBoolean());
+        assertEquals(
+            List.of(
+                "minecraft:plains",
+                "minecraft:sunflower_plains",
+                "minecraft:meadow",
+                "#minecraft:is_savanna"
+            ),
+            eligibleBiomes.getAsJsonArray("values").asList().stream()
+                .map(value -> value.getAsString()).toList()
+        );
     }
 
     private static JsonObject load(String path) throws IOException {

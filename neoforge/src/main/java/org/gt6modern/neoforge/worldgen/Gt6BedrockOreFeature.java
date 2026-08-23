@@ -20,12 +20,12 @@ import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
 import org.gt6modern.core.worldgen.WorldgenLocation;
 
 /**
- * NeoForge placement adapter for the pure GT6 bedrock-ore model (D090).
+ * NeoForge placement adapter for the pure GT6 bedrock-ore model (D091).
  *
  * <p>Legacy semantics carried over: per-chunk independent 1-in-N rolls in
  * catalog order, the "requires existing bedrock" gate at the chunk center of
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
- * by the core planner. Intentional deferrals (recorded in D090): the unminable
+ * by the core planner. Intentional deferrals (recorded in D091): the unminable
  * bedrock-ore floor blocks (machine-domain block + extractor interaction),
  * the small-ore family (no modern small-ore block model yet), and the
  * indicator flowers/rocks (no modern plant/multi-tile surface decoration
@@ -101,7 +101,7 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                 winner, floorY, level.getSeaLevel(), random::nextInt
             ).blocks().forEach(block -> {
                 if (block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
-                    return; // floor/small-ore kinds deferred (D090)
+                    return; // floor/small-ore kinds deferred (D091)
                 }
                 target.set(
                     chunk.getMinBlockX() + block.localX(),

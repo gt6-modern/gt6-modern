@@ -167,7 +167,7 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G task 5 bedrock-ore extension (D090). Placeholder shape family:
+        // T127G task 5 bedrock-ore extension (D091). Placeholder shape family:
         // the legacy SET_DULL/SET_METALLIC/SET_FINE/SET_FLINT shape sets are
         // not ported yet (same D081 placeholder policy), so the bedrock-ore
         // materials use METALLIC.
