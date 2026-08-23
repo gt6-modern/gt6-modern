@@ -295,7 +295,8 @@ public final class Gt6Blocks {
         }
     }
 
-    private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+    private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             registerOreBlock(blocks, family.stoneId());
             registerOreBlock(blocks, family.deepslateId());

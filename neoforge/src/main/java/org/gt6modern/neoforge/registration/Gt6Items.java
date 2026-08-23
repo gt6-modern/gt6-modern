@@ -388,7 +388,8 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
-    private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             ResourceLocation id = family.deepslateId();
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
