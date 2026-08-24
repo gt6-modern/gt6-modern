@@ -15,6 +15,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
@@ -88,12 +89,23 @@ class NetherSmallOreWorldgenResourcesTest {
               "steps": "underground_ores"
             }
             """).getAsJsonObject();
+        List<String> expectedProtectedFeatures = List.of(
+            "minecraft:ore_gold_nether",
+            "minecraft:ore_quartz_nether",
+            "minecraft:ore_ancient_debris_large",
+            "minecraft:ore_ancient_debris_small"
+        );
 
         assertThrows(
             AssertionError.class,
             () -> assertNoProtectedNetherFeatureRemoval(modifier, "synthetic array")
         );
-        for (String protectedFeature : PROTECTED_VANILLA_NETHER_FEATURES) {
+        assertEquals(
+            Set.copyOf(expectedProtectedFeatures),
+            PROTECTED_VANILLA_NETHER_FEATURES,
+            "guard IDs must match the independent literal oracle"
+        );
+        for (String protectedFeature : expectedProtectedFeatures) {
             JsonObject singleFeature = modifier.deepCopy();
             singleFeature.addProperty("features", protectedFeature);
             assertThrows(
