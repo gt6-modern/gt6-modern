@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "variant=0": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=1": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=10": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=11": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=12": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=13": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=14": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=15": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=2": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=3": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=4": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=5": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=6": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=7": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=8": {
+      "model": "gt6modern:block/glowtus"
+    },
+    "variant=9": {
+      "model": "gt6modern:block/glowtus"
+    }
+  }
+}

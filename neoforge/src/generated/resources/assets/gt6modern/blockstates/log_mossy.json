@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "gt6modern:block/log_mossy_top",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "gt6modern:block/log_mossy"
+    },
+    "axis=z": {
+      "model": "gt6modern:block/log_mossy_top",
+      "x": 90
+    }
+  }
+}

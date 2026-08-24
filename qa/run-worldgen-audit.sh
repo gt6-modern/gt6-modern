@@ -280,12 +280,35 @@ my @spring_fluid_ids = (
     'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal',
 );
 my %spring_fluid = map { $_ => 1 } @spring_fluid_ids;
+# T127G task 10 (D097): decoration blocks (water/prismarine/sands/peat/
+# logs/leaves/plants) are tracked for digest coverage but are not ore.
+my @decor_ids = (
+    'gt6modern:sea_water', 'gt6modern:riverwater', 'gt6modern:water_dirty',
+    'gt6modern:prismarine_dark', 'gt6modern:prismarine_light',
+    'gt6modern:sand_magnetite', 'gt6modern:sand_basaltic_mineral',
+    'gt6modern:sand_granitic_mineral', 'gt6modern:peat',
+    'gt6modern:log_dry', 'gt6modern:log_rotten', 'gt6modern:log_mossy',
+    'gt6modern:log_frozen',
+    'gt6modern:rubber_log', 'gt6modern:rubber_leaves',
+    'gt6modern:maple_log', 'gt6modern:maple_leaves',
+    'gt6modern:willow_log', 'gt6modern:willow_leaves',
+    'gt6modern:bluemahoe_log', 'gt6modern:bluemahoe_leaves',
+    'gt6modern:hazel_log', 'gt6modern:hazel_leaves',
+    'gt6modern:cinnamon_log', 'gt6modern:cinnamon_leaves',
+    'gt6modern:coconut_log', 'gt6modern:coconut_leaves',
+    'gt6modern:rainbowood_log', 'gt6modern:rainbowood_leaves',
+    'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
+    'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush',
+);
+my %decor_block = map { $_ => 1 } @decor_ids;
 my $gt6 = 0;
-$gt6 += $totals{$_} for grep { /^gt6modern:/ && !$spring_fluid{$_} } keys %totals;
+$gt6 += $totals{$_} for grep { /^gt6modern:/ && !$spring_fluid{$_} && !$decor_block{$_} } keys %totals;
 # T127G task 9 (D096): spring body blocks are tracked for digest coverage
 # but are not ore; counted separately.
 my $spring_fluid_bodies = 0;
 $spring_fluid_bodies += $totals{$_} for grep { $spring_fluid{$_} } keys %totals;
+my $decor_blocks = 0;
+$decor_blocks += $totals{$_} for grep { $decor_block{$_} } keys %totals;
 if ($expected_mode eq 'vanilla_baseline') {
     die "Vanilla baseline contains no tracked Overworld ore\n" unless $vanilla > 0;
     die "Vanilla baseline unexpectedly contains GT6 ore\n" unless $gt6 == 0;
@@ -345,6 +368,7 @@ my $combined = {
     vanilla_tracked_ore_blocks => $vanilla,
     gt6_ore_blocks => $gt6,
     spring_fluid_body_blocks => $spring_fluid_bodies,
+    decor_blocks => $decor_blocks,
     surface_rock_count => $first_surface->{observed_surface_rocks},
     first_surface_rock_digest => $first_surface->{deterministic_digest},
     second_surface_rock_digest => $second_surface->{deterministic_digest},
@@ -374,6 +398,7 @@ print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
 print {$markdown} "- GT6 自有矿石方块数：$gt6\n";
 print {$markdown} "- 流体泉体方块数（task 9 D096，单独计）：$spring_fluid_bodies\n";
+print {$markdown} "- 装饰方块数（task 10 D097，单独计）：$decor_blocks\n";
 if ($expected_mode eq 'gt6_replacement') {
     print {$markdown} "- 地表岩石数：$first_surface->{observed_surface_rocks}\n";
     print {$markdown} "- 地表岩石坐标+载荷摘要：`$first_surface->{deterministic_digest}`\n";

@@ -31,7 +31,12 @@ public final class StarterSelfDropLootProvider implements DataProvider {
                 .resolve("loot_table")
                 .resolve("blocks")
                 .resolve(blockId.getPath() + ".json");
-            writes.add(DataProvider.saveStable(cache, selfDrop(blockId), target));
+            // T127G task 10 (D097): the sticks decoration drops the
+            // vanilla stick (legacy MTE 32756), not itself.
+            var dropId = "sticks".equals(blockId.getPath())
+                ? net.minecraft.resources.ResourceLocation.parse("minecraft:stick")
+                : blockId;
+            writes.add(DataProvider.saveStable(cache, selfDrop(dropId), target));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }

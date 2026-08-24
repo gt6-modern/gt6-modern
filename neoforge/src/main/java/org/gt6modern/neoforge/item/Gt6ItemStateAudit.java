@@ -133,6 +133,15 @@ public final class Gt6ItemStateAudit {
                 MATERIAL_RATIONALE
             )
         ));
+        // T127G task 10 (D097): decoration BlockItems are stateless blocks
+        // (the glowtus variant is blockstate, not item, data).
+        Gt6Items.decorBlockItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_BLOCK,
+                CATALOG_BLOCK_RATIONALE
+            )
+        ));
         declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,

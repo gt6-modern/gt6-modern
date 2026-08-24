@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "gt6modern:gt6_trees",
+  "step": "vegetal_decoration"
+}

@@ -35,6 +35,7 @@ public final class StarterTranslations {
         }
         addDeepslateOreTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
+        addDecorBlockTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
     }
@@ -80,6 +81,62 @@ public final class StarterTranslations {
      * the legacy {@code setLocal("Red Granite"/"Black Granite")} aliases);
      * deepslate hosts use the same 深层 prefix as the ore family.
      */
+    /**
+     * T127G task 10 (D097): the decoration block names (legacy LH.add
+     * strings of BlocksGT.Sands/BlockDiggable/prismarine/tree saplings;
+     * the water fluids use the T127C fluid names).
+     */
+    private static void addDecorBlockTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        // Prismarine pair.
+        put(translations, chinese, "prismarine_dark", "Dark Prismarine", "暗海晶石");
+        put(translations, chinese, "prismarine_light", "Light Prismarine", "亮海晶石");
+        // The three GT sand variants (BlockSands.java L34-L36).
+        put(translations, chinese, "sand_magnetite", "Black Sand", "黑沙");
+        put(translations, chinese, "sand_basaltic_mineral", "Basaltic Black Sand", "玄武岩黑沙");
+        put(translations, chinese, "sand_granitic_mineral", "Granitic Black Sand", "花岗岩黑沙");
+        // Peat (BlockDiggable.java L38 "Turf").
+        put(translations, chinese, "peat", "Turf", "泥炭");
+        // Ground logs.
+        put(translations, chinese, "log_dry", "Dry Log", "干燥的原木");
+        put(translations, chinese, "log_rotten", "Rotten Log", "腐朽的原木");
+        put(translations, chinese, "log_mossy", "Mossy Log", "长苔的原木");
+        put(translations, chinese, "log_frozen", "Frozen Log", "冰冻的原木");
+        // Tree logs and leaves.
+        put(translations, chinese, "rubber_log", "Rubber Log", "橡胶木原木");
+        put(translations, chinese, "rubber_leaves", "Rubber Leaves", "橡胶树叶");
+        put(translations, chinese, "maple_log", "Maple Log", "枫木原木");
+        put(translations, chinese, "maple_leaves", "Maple Leaves", "枫树叶");
+        put(translations, chinese, "willow_log", "Willow Log", "柳木原木");
+        put(translations, chinese, "willow_leaves", "Willow Leaves", "柳树叶");
+        put(translations, chinese, "bluemahoe_log", "Blue Mahoe Log", "蓝槿原木");
+        put(translations, chinese, "bluemahoe_leaves", "Blue Mahoe Leaves", "蓝槿树叶");
+        put(translations, chinese, "hazel_log", "Hazel Log", "榛木原木");
+        put(translations, chinese, "hazel_leaves", "Hazel Leaves", "榛树叶");
+        put(translations, chinese, "cinnamon_log", "Cinnamon Log", "桂皮原木");
+        put(translations, chinese, "cinnamon_leaves", "Cinnamon Leaves", "桂皮树叶");
+        put(translations, chinese, "coconut_log", "Coconut Log", "椰木原木");
+        put(translations, chinese, "coconut_leaves", "Coconut Leaves", "椰树叶");
+        put(translations, chinese, "rainbowood_log", "Rainbowood Log", "虹木原木");
+        put(translations, chinese, "rainbowood_leaves", "Rainbowood Leaves", "虹木树叶");
+        put(translations, chinese, "bluespruce_log", "Blue Spruce Log", "蓝云杉原木");
+        put(translations, chinese, "bluespruce_leaves", "Blue Spruce Leaves", "蓝云杉树叶");
+        // Plants.
+        put(translations, chinese, "sticks", "Sticks", "树枝");
+        put(translations, chinese, "glowtus", "Glowtus", "发光莲花");
+        put(translations, chinese, "bush", "Bush", "灌木丛");
+    }
+
+    private static void put(
+        Map<String, String> translations, boolean chinese,
+        String path, String english, String chineseName
+    ) {
+        translations.put(
+            "block.gt6modern." + path,
+            chinese ? chineseName : english
+        );
+    }
+
     private static void addStoneLayerTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
         for (var definition

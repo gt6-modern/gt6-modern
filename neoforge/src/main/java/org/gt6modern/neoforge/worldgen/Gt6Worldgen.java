@@ -36,6 +36,29 @@ public final class Gt6Worldgen {
     // small-ore modifiers, matching the legacy registration order).
     public static final DeferredHolder<Feature<?>, Gt6FluidSpringFeature>
         FLUID_SPRING = FEATURES.register("fluid_spring", Gt6FluidSpringFeature::new);
+    // T127G task 10 (D097): the W-G/H decoration features. The three
+    // surface-water passes share one feature (the kind rides the
+    // configuration); the biome modifier ids add_overworld_ocean_water /
+    // add_overworld_river_water / add_overworld_swamp_water sort in the
+    // legacy registration order (ocean < river < swamp).
+    public static final DeferredHolder<Feature<?>, Gt6SurfaceWaterFeature>
+        SURFACE_WATER = FEATURES.register("surface_water", Gt6SurfaceWaterFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6DeepOceanPylonFeature>
+        DEEP_OCEAN_PYLON = FEATURES.register(
+            "deep_ocean_pylon", Gt6DeepOceanPylonFeature::new
+        );
+    public static final DeferredHolder<Feature<?>, Gt6BlackSandFeature>
+        BLACK_SAND = FEATURES.register("black_sand", Gt6BlackSandFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6TurfFeature>
+        TURF = FEATURES.register("turf", Gt6TurfFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6GroundLogFeature>
+        GROUND_LOG = FEATURES.register("ground_log", Gt6GroundLogFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6TreeFeature>
+        GT6_TREE = FEATURES.register("gt6_tree", Gt6TreeFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6SurfacePlantFeature>
+        SURFACE_PLANT = FEATURES.register(
+            "surface_plant", Gt6SurfacePlantFeature::new
+        );
 
     public static final DeferredHolder<Feature<?>, VanillaClayPitFeature> VANILLA_CLAY_PIT =
         FEATURES.register("vanilla_clay_pit", VanillaClayPitFeature::new);
