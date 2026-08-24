@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.worldgen;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -19,6 +20,13 @@ import org.junit.jupiter.api.Test;
 
 /** Data-pack activation contract for the focused T127G-W-I1 Nether slice. */
 class NetherSmallOreWorldgenResourcesTest {
+    private static final Set<String> PROTECTED_VANILLA_NETHER_FEATURES = Set.of(
+        "minecraft:ore_gold_nether",
+        "minecraft:ore_quartz_nether",
+        "minecraft:ore_ancient_debris_large",
+        "minecraft:ore_ancient_debris_small"
+    );
+
     @Test
     void configuredPlacedAndModifierResourcesTargetOnlyTheNetherCatalog()
             throws IOException {
@@ -60,15 +68,41 @@ class NetherSmallOreWorldgenResourcesTest {
                 JsonObject modifier = JsonParser.parseString(Files.readString(
                     resource, StandardCharsets.UTF_8
                 )).getAsJsonObject();
-                if (!"neoforge:remove_features".equals(
-                        modifier.get("type").getAsString())) {
-                    continue;
-                }
-                assertFalse(
-                    targetsNether(modifier.get("biomes")),
-                    () -> "Nether remove_features modifier is forbidden: " + resource
-                );
+                assertNoProtectedNetherFeatureRemoval(modifier, resource.toString());
             }
+        }
+    }
+
+    @Test
+    void syntheticAlternateNetherTagRemovalFailsGuard() {
+        JsonObject modifier = JsonParser.parseString("""
+            {
+              "type": "neoforge:remove_features",
+              "biomes": "#c:is_nether",
+              "features": [
+                "minecraft:ore_gold_nether",
+                "minecraft:ore_quartz_nether",
+                "minecraft:ore_ancient_debris_large",
+                "minecraft:ore_ancient_debris_small"
+              ],
+              "steps": "underground_ores"
+            }
+            """).getAsJsonObject();
+
+        assertThrows(
+            AssertionError.class,
+            () -> assertNoProtectedNetherFeatureRemoval(modifier, "synthetic array")
+        );
+        for (String protectedFeature : PROTECTED_VANILLA_NETHER_FEATURES) {
+            JsonObject singleFeature = modifier.deepCopy();
+            singleFeature.addProperty("features", protectedFeature);
+            assertThrows(
+                AssertionError.class,
+                () -> assertNoProtectedNetherFeatureRemoval(
+                    singleFeature,
+                    "synthetic string: " + protectedFeature
+                )
+            );
         }
     }
 
@@ -80,24 +114,46 @@ class NetherSmallOreWorldgenResourcesTest {
     }
 
     private static boolean targetsNether(JsonElement selector) {
-        if (selector == null) {
-            return false;
-        }
-        if (selector.isJsonArray()) {
-            return selector.getAsJsonArray().asList().stream()
-                .anyMatch(NetherSmallOreWorldgenResourcesTest::targetsNether);
-        }
-        if (!selector.isJsonPrimitive() || !selector.getAsJsonPrimitive().isString()) {
-            return false;
-        }
-        return Set.of(
+        return containsAnyString(selector, Set.of(
             "#minecraft:is_nether",
             "minecraft:nether_wastes",
             "minecraft:soul_sand_valley",
             "minecraft:crimson_forest",
             "minecraft:warped_forest",
             "minecraft:basalt_deltas"
-        ).contains(selector.getAsString());
+        ));
+    }
+
+    private static boolean isForbiddenRemoveFeaturesModifier(JsonObject modifier) {
+        return "neoforge:remove_features".equals(modifier.get("type").getAsString())
+            && (targetsNether(modifier.get("biomes"))
+                || containsAnyString(
+                    modifier.get("features"),
+                    PROTECTED_VANILLA_NETHER_FEATURES
+                ));
+    }
+
+    private static void assertNoProtectedNetherFeatureRemoval(
+        JsonObject modifier,
+        String source
+    ) {
+        assertFalse(
+            isForbiddenRemoveFeaturesModifier(modifier),
+            () -> "Protected Nether remove_features modifier is forbidden: " + source
+        );
+    }
+
+    private static boolean containsAnyString(JsonElement selector, Set<String> values) {
+        if (selector == null) {
+            return false;
+        }
+        if (selector.isJsonArray()) {
+            return selector.getAsJsonArray().asList().stream()
+                .anyMatch(element -> containsAnyString(element, values));
+        }
+        return selector.isJsonPrimitive()
+            && selector.getAsJsonPrimitive().isString()
+            && values.contains(selector.getAsString());
     }
 
     private static JsonObject load(String path) throws IOException {
