@@ -430,12 +430,7 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerSmallOreItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
-            if (!family.hasSmallOre()) {
-                continue;
-            }
-            for (ResourceLocation id : List.of(
-                family.smallStoneId(), family.smallDeepslateId()
-            )) {
+            for (ResourceLocation id : family.smallOreIds()) {
                 Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                     id.getPath(),
                     Gt6Blocks.oreBlocks().get(id),
@@ -459,6 +454,12 @@ public final class Gt6Items {
                 items.put(
                     family.smallDeepslateId(),
                     SMALL_ORE_ITEMS.get(family.smallDeepslateId())
+                );
+            }
+            if (family.hasNetherrackSmallOre()) {
+                items.put(
+                    family.netherrackSmallId(),
+                    SMALL_ORE_ITEMS.get(family.netherrackSmallId())
                 );
             }
         }

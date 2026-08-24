@@ -72,6 +72,14 @@ public final class StarterTranslations {
                         : "Deepslate Small " + englishMaterialName(path) + " Ore"
                 );
             }
+            if (family.hasNetherrackSmallOre()) {
+                translations.put(
+                    "block.gt6modern." + family.netherrackSmallId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "下界岩小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Netherrack Small " + englishMaterialName(path) + " Ore"
+                );
+            }
         }
     }
 
@@ -966,6 +974,9 @@ public final class StarterTranslations {
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
             case "nikolite" -> "尼古拉石";
+            // T127G-W-I1 (D099): no reviewed Chinese term exists. Keep the
+            // canonical fallback text until T127H terminology review.
+            case "efrine" -> "Efrine";
             // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";

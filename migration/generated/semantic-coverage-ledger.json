@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 9,
+  "resolutionBatchCount": 10,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -88656,7 +88656,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 851,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L851 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 5..250, amount 16, Cinnabar primary and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.coal-45d91ea9394d6301",
@@ -88746,7 +88755,17 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 850,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L850 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 90..120, amount 8, the T120-locked Efrine identity and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "SmallOreMaterialsTest",
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.endium-61bb906072000a95",
@@ -88944,7 +88963,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 849,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L849 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 10..120, amount 32, Niter primary and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.ordo-1e9b71ace8e6e289",
