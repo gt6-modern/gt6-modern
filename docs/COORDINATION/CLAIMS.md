@@ -20,7 +20,7 @@
 | T127G-W-F1 主世界地表岩石 | codex-gpt5 | agent/codex-gpt5/t127g-w-f1-surface-rocks | DONE d05bbc6, PR #3 | 2026-08-24 | 2026-08-24 | ~2h（2 修复轮） | 子树：core worldgen、neoforge block/worldgen/resources/tests；仅迁 `overworld.rocks` 及载荷/拾取语义；merged c9c69e6；独立 verifier APPROVED |
 | T127G-W-F2 StoneLayerOres 赋矿批（Task 8，D095） | dsh-glm-main | agent/dsh-glm/t127g-w-f2 | DONE 8b47354（待 verifier→PR） | 2026-08-24 | 2026-08-24 | ~7h | 认领 afa4421；子树：core material/worldgen、neoforge worldgen/registration/data/tests；切片：DEEPSLATE 36 无条件 + 双端点已迁界面矿 11 线/9 对，156 层内矿延后；digest `aeef3caf…`，差分 +146,285/−2,052 闭合 230,694 |
 | T127G-W-F3 岩层余额 + W-E 泉（Task 9） | dsh-glm-main | agent/dsh-glm/t127g-w-f3 | DONE fcc6903（1 修复轮 I-1/I-2，merged 6440397） | 2026-08-24 | 2026-08-24 | ~9h（1 修复轮） | 认领 04defb5；切片：19 条余额层 + 71 内联 site + 5 新材料（D096）；泉 7 条 body-only（TE 延后）；fix 后 digest `9dc3799f…`（352,806 矿石 + 3,336 泉体），差分 +135,804/−10,783 对 fb1a205 基线精确闭合 356,142 |
-| T127G-W-G/H 树木植物原木 + 河流沼泽海洋装饰（Task 10） | dsh-glm | agent/dsh-glm/t127g-w-gh | ACTIVE | 2026-08-24 | — | — | Overworld 全量 22 条（树 9/原木 4/植物 3/水域 6）；子树：core worldgen、neoforge block/worldgen/data/tests；TC 花 5 条 PHASE_13 不做 |
+| T127G-W-G/H 树木植物原木 + 河流沼泽海洋装饰（Task 10） | dsh-glm | agent/dsh-glm/t127g-w-gh | DONE 717d48a（待 verifier→PR） | 2026-08-24 | 2026-08-24 | ~9h | Overworld 全量 22 条（树 9/原木 4/植物 3/水域 6）+ 34 装饰方块；D097；审计 digest 970d9167…，差分 +103,819/−0 闭合 459,961；简报「16 变体砂」勘误为 3 | Overworld 全量 22 条（树 9/原木 4/植物 3/水域 6）；子树：core worldgen、neoforge block/worldgen/data/tests；TC 花 5 条 PHASE_13 不做 |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
