@@ -22,16 +22,25 @@ import org.gt6modern.core.worldgen.OverworldFluidSprings;
  * L61-L106, Loader_Worldgen.java L782-L788).
  *
  * <p>Legacy semantics carried over: the per-chunk {@code 1/mProbability}
- * roll from a chunk-coordinate-derived seed (the D092/D095(e) stable
- * chunk-seed family, replacing the legacy shared decoration random); the
- * "requires existing bedrock" gate at the chunk center of the floor layer
- * (modern {@code minBuildHeight} anchoring, D091 precedent); the mutual
- * exclusion with the bedrock-ore deposit (legacy's
- * {@code CAN_GENERATE_BEDROCK_ORE} latch, "has to be after Bedrock Ores" -
- * expressed here by generation order plus a deposit probe, because two
- * independent features cannot share a latch); the capped Y0-6 fluid body
- * with deepslate sealing of non-opaque walls (L72-L75, one spring per
- * chunk); and the catalog registration order as the roll order.</p>
+ * roll in catalog registration order from a chunk-coordinate-derived seed
+ * (the D092/D095(e) stable chunk-seed family, replacing the legacy shared
+ * decoration random); the "requires existing bedrock" gate at the chunk
+ * center of the floor layer (modern {@code minBuildHeight} anchoring, D091
+ * precedent); the capped Y1-6 fluid body with deepslate sealing of
+ * non-opaque walls (L72-L75, one spring per chunk).</p>
+ *
+ * <p>Intentional difference (D096(e)): the legacy one-per-chunk
+ * {@code CAN_GENERATE_BEDROCK_ORE} latch (mutual exclusion with the
+ * bedrock-ore deposit, "has to be after Bedrock Ores") cannot be expressed
+ * between two independent features without a shared per-chunk flag, and a
+ * block probe cannot discriminate the deposit from the (since task 8 dense)
+ * stone-layer deepslate-zone ores. The modern port keeps only the ordering
+ * half (the {@code add_overworld_fluid_springs} modifier sorts between the
+ * bedrock-ore and small-ore modifiers, mirroring the legacy registration
+ * order) and accepts the rare co-occurrence — P(spring) ≈ 3% times
+ * P(deposit) ≈ 0.5% ≈ 0.015% per chunk; when both hit, the spring body
+ * overwrites deposit cells in its footprint, mirroring the legacy
+ * write-order the latch only gated.</p>
  *
  * <p>Deferrals (D096): the infinite spring TileEntity itself (machine
  * domain, D091 floor-block precedent - the legacy clean-install
@@ -76,15 +85,11 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             chunk.z
         ));
         for (FluidSpringDefinition spring : OverworldFluidSprings.springs()) {
-            // Legacy L62/L64: first band-passing winner consumes the
-            // one-spring-per-chunk latch.
+            // Legacy L62/L64: the catalog order is the roll order; the
+            // first passing registration places the one spring of this
+            // chunk.
             if (random.nextInt(spring.probability()) != 0) {
                 continue;
-            }
-            if (bedrockOreDepositPresent(level, chunk, floorY)) {
-                // The legacy latch: a bedrock-ore deposit in this chunk
-                // consumes the spring slot (deposit probe, see class doc).
-                return false;
             }
             placeBody(level, chunk, floorY, spring);
             return true;
@@ -96,10 +101,11 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
      * The capped Y1-6 body with deepslate wall sealing
      * (WorldgenFluidSpring.java L72-L75): for every level {@code i} of
      * 0..6, the shrinking square {@code [min+i, max-i]} places the fluid
-     * at {@code floorY+i} ({@code i > 0}; floor row Y0 keeps the bedrock)
-     * and seals a non-opaque block above the body at {@code floorY+i+1}
-     * with deepslate-family stone (legacy EtFu deepslate fallback stone;
-     * the modern direct translation is vanilla deepslate).
+     * at {@code floorY+i} ({@code i > 0}; the floor row Y0 keeps the
+     * bedrock) and seals a non-opaque block above the body at
+     * {@code floorY+i+1} with deepslate-family stone (legacy EtFu
+     * deepslate fallback stone; the modern direct translation is vanilla
+     * deepslate).
      */
     private static void placeBody(
         WorldGenLevel level,
@@ -110,7 +116,12 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
         Block bodyBlock = org.gt6modern.neoforge.registration.Gt6Blocks
             .fluidBodyBlock(spring.bodyBlock());
         if (bodyBlock == null) {
-            return;
+            // The vanilla lava spring resolves through the vanilla block.
+            if ("minecraft".equals(spring.bodyBlock().namespace())) {
+                bodyBlock = Blocks.LAVA;
+            } else {
+                return;
+            }
         }
         BlockState bodyState = bodyBlock.defaultBlockState();
         int minX = chunk.getMinBlockX();
@@ -140,45 +151,6 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             }
         }
     }
-
-    /**
-     * Deposit probe for the legacy one-slot latch: the bedrock-ore muffin
-     * is the only feature running before this one that can leave a GT6 ore
-     * block inside its [5,11)² footprint above the floor (stone layers
-     * replace stone-family hosts only, and the later features have not run
-     * yet at this point of the underground-ores step).
-     */
-    private static boolean bedrockOreDepositPresent(
-        WorldGenLevel level,
-        ChunkPos chunk,
-        int floorY
-    ) {
-        if (ORE_BLOCKS == null) {
-            synchronized (Gt6FluidSpringFeature.class) {
-                if (ORE_BLOCKS == null) {
-                    java.util.Set<Block> blocks = new java.util.HashSet<>();
-                    org.gt6modern.neoforge.registration.Gt6Blocks.oreBlocks()
-                        .values()
-                        .forEach(supplier -> blocks.add(supplier.get()));
-                    ORE_BLOCKS = java.util.Set.copyOf(blocks);
-                }
-            }
-        }
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        for (int x = 5; x < 11; x++) {
-            for (int z = 5; z < 11; z++) {
-                for (int y = floorY + 1; y <= floorY + 7; y++) {
-                    target.set(chunk.getMinBlockX() + x, y, chunk.getMinBlockZ() + z);
-                    if (ORE_BLOCKS.contains(level.getBlockState(target).getBlock())) {
-                        return true;
-                    }
-                }
-            }
-        }
-        return false;
-    }
-
-    private static volatile java.util.Set<Block> ORE_BLOCKS;
 
     private static long chunkSeed(
         long worldSeed,

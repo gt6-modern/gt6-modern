@@ -281,8 +281,9 @@ $springFluidIds = @(
     'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal'
 )
 foreach ($key in $totals.Keys) {
-    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal)
-        -and -not $springFluidIds.Contains($key)) { $gt6 += $totals[$key] }
+    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key)) {
+        $gt6 += $totals[$key]
+    }
 }
 # T127G task 9 (D096): spring body blocks are tracked for digest coverage
 # but are not ore; counted separately.
