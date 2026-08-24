@@ -8,19 +8,27 @@ import java.util.function.Predicate;
 import org.gt6modern.core.material.MaterialId;
 
 /**
- * T127G task 8 (D094): the pure per-block ore-selection core of the legacy
+ * T127G task 8 (D095): the pure per-block ore-selection core of the legacy
  * stone-layer pass (WorldgenStoneLayers.java L96-L123 and L148-L176),
  * shared by the interior, interface and deepslate branches.
+ *
+ * <p>Stratum-window semantics (fix-round B-1): the legacy processing-time
+ * invariant is {@code tScan[k] = L(Y+k-3)} (L75-78 initialize at k-2 with
+ * the loop starting at tY=1; L193-194's roll injects L(tY+4), the Y'+3
+ * slot of the next block). Therefore {@code tScan[3] = L(Y)},
+ * {@code tScan[1] = L(Y-2)}, {@code tScan[5] = L(Y+2)},
+ * {@code tScan[0] = L(Y-3)} and {@code tScan[6] = L(Y+3)}.</p>
  *
  * <p>Legacy control flow carried over exactly:</p>
  * <ul>
  * <li><b>Interior</b> ({@code tScan[5] == tScan[1]}, i.e. the stratum at
- *     Y+3 equals the stratum at Y-1): iterate the current layer's inline
- *     table; the first site whose band passes, roll passes and biome
- *     passes places {@code tScan[6] == tScan[0] ? normal : small} — the
- *     wide test compares the stratum at Y+4 with the stratum at Y-2.</li>
+ *     Y+2 equals the stratum at Y-2 — a symmetric comparison): iterate the
+ *     current layer's inline table; the first site whose band passes, roll
+ *     passes and biome passes places {@code tScan[6] == tScan[0] ? normal
+ *     : small} — the wide test compares the stratum at Y+3 with the
+ *     stratum at Y-3.</li>
  * <li><b>Interface</b>: {@code StoneLayer.get(tScan[5], tScan[1])} lookup
- *     on the (Y+3, Y-1) pair; the legacy {@code set} places the small
+ *     on the (Y+2, Y-2) pair; the legacy {@code set} places the small
  *     variant at the band edges (Y == minY || Y == maxY) and otherwise
  *     splits 50/50 between small and normal.</li>
  * <li><b>Roll order</b>: for every site, in list order: band check first,
@@ -31,14 +39,14 @@ import org.gt6modern.core.material.MaterialId;
  *     and stops the iteration (L100/L106 {@code && ... && break}).</li>
  * </ul>
  *
- * <p>Modern slice (D094): the deepslate special table applies to
+ * <p>Modern slice (D095): the deepslate special table applies to
  * deepslate-family hosts (the D093(c) host-aware generalization of
  * legacy's mNoDeep Y&lt;24 substitution — legacy gated it on the selected
  * layer carrying {@code setNoDeep()}, and none of the 8 migrated layers
  * does); when no deepslate site fires, selection falls through to the
  * stratum tables so the low-band interface ores are not silently dead in
  * the modern deepslate zone — an intentional difference recorded in
- * D094. The inline in-layer tables of the 8 migrated rocks are empty this
+ * D095. The inline in-layer tables of the 8 migrated rocks are empty this
  * batch (deferred), so interior strata currently fall straight through to
  * stone replacement.</p>
  */
@@ -60,35 +68,35 @@ public final class StoneLayerOreSelector {
      *
      * @param deepslateHost whether the host is deepslate-family (OreBlockResolver
      *                      resolves the ore block host-aware)
-     * @param layerAtMinus2 the noise stratum material at Y-2 (legacy {@code tScan[0]})
-     * @param layerAtMinus1 the noise stratum material at Y-1 (legacy {@code tScan[1]})
-     * @param layerAtPlus3  the noise stratum material at Y+3 (legacy {@code tScan[5]})
-     * @param layerAtPlus4  the noise stratum material at Y+4 (legacy {@code tScan[6]})
+     * @param layerAtMinus3 the noise stratum material at Y-3 (legacy {@code tScan[0]})
+     * @param layerAtMinus2 the noise stratum material at Y-2 (legacy {@code tScan[1]})
+     * @param layerAtPlus2  the noise stratum material at Y+2 (legacy {@code tScan[5]})
+     * @param layerAtPlus3  the noise stratum material at Y+3 (legacy {@code tScan[6]})
      * @param y             the block Y
      * @param biomeMatches  whether each biome group is matched by the current biome
      * @param random        the per-feature random source
      */
     public static Optional<OreChoice> select(
         boolean deepslateHost,
+        MaterialId layerAtMinus3,
         MaterialId layerAtMinus2,
-        MaterialId layerAtMinus1,
+        MaterialId layerAtPlus2,
         MaterialId layerAtPlus3,
-        MaterialId layerAtPlus4,
         int y,
         Predicate<StoneLayerBiomeGroup> biomeMatches,
         Random random,
         OrePlacement placement
     ) {
         if (deepslateHost) {
-            // D094 generalization: deepslate hosts consult the DEEPSLATE
+            // D095 generalization: deepslate hosts consult the DEEPSLATE
             // special table with the wide interior/small decision taken
             // from the rock strata window (mirroring the legacy
             // substitution-boundary behavior where the window mixed
             // DEEPSLATE and rock identities).
             Optional<OreChoice> deepslate = runSites(
                 StoneLayerOreTables.DEEPSLATE_SITES,
-                layerAtMinus2,
-                layerAtPlus4,
+                layerAtMinus3,
+                layerAtPlus3,
                 false,
                 y,
                 biomeMatches,
@@ -98,25 +106,25 @@ public final class StoneLayerOreSelector {
             if (deepslate.isPresent()) {
                 return deepslate;
             }
-            // Fall through to the stratum tables (D094 intentional
+            // Fall through to the stratum tables (D095 intentional
             // difference; see class doc).
         }
-        if (layerAtPlus3.equals(layerAtMinus1)) {
+        if (layerAtPlus2.equals(layerAtMinus2)) {
             // Interior of a stratum: the inline table of the current layer
             // (empty for all 8 migrated rocks this batch).
             return Optional.empty();
         }
-        List<StoneLayerOreSite> sites = StoneLayerOreTables.interfaceSites(layerAtPlus3, layerAtMinus1);
+        List<StoneLayerOreSite> sites = StoneLayerOreTables.interfaceSites(layerAtPlus2, layerAtMinus2);
         if (sites.isEmpty()) {
             return Optional.empty();
         }
-        return runSites(sites, layerAtMinus2, layerAtPlus4, true, y, biomeMatches, random, placement);
+        return runSites(sites, layerAtMinus3, layerAtPlus3, true, y, biomeMatches, random, placement);
     }
 
     private static Optional<OreChoice> runSites(
         List<StoneLayerOreSite> sites,
-        MaterialId layerAtMinus2Wide,
-        MaterialId layerAtPlus4,
+        MaterialId layerAtMinus3,
+        MaterialId layerAtPlus3,
         boolean interfaceSet,
         int y,
         Predicate<StoneLayerBiomeGroup> biomeMatches,
@@ -139,7 +147,7 @@ public final class StoneLayerOreSelector {
             }
             boolean small = interfaceSet
                 ? (site.isBandEdge(y) || random.nextBoolean())
-                : !layerAtPlus4.equals(layerAtMinus2Wide);
+                : !layerAtPlus3.equals(layerAtMinus3);
             if (placement.place(site.material(), small)) {
                 return Optional.of(new OreChoice(site.material(), small));
             }

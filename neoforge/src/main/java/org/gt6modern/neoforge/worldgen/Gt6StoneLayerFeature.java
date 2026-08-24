@@ -43,13 +43,14 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * feature removals. Host-aware duality: a deepslate-family host resolves
  * to the layer's {@code deepslate_<rock>} block.</p>
  *
- * <p>Task 8 (D094) adds the ore pass: the legacy 7-entry {@code tScan}
- * window (strata at Y-2..Y+4, {@code tScan[k]} ↔ layer(Y+k-2)) drives the
- * pure {@link StoneLayerOreSelector}: interior strata consult the current
+ * <p>Task 8 (D095) adds the ore pass: the legacy 7-entry {@code tScan}
+ * window (processing-time invariant {@code tScan[k]} = layer(Y+k-3), so
+ * strata at Y-3..Y+3) drives the pure {@link StoneLayerOreSelector}:
+ * interior strata consult the current
  * layer's inline table (empty for the 8 migrated rocks this batch),
  * stratum interfaces consult the conversion-ore map, and deepslate-family
  * hosts consult the DEEPSLATE special table first and then fall through
- * to the stratum tables (D094 intentional difference — legacy gated the
+ * to the stratum tables (D095 intentional difference — legacy gated the
  * deepslate table on {@code mNoDeep} layers below Y&lt;24, and none of the
  * 8 migrated layers carries the flag; without the fall-through every
  * low-band interface site would be dead in the modern deepslate zone).
@@ -91,14 +92,20 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
             for (int localZ = 0; localZ < 16; localZ++) {
                 int x = chunk.getMinBlockX() + localX;
                 int z = chunk.getMinBlockZ() + localZ;
-                // The legacy tScan window: tScan[k] <-> layer at Y+k-2, so
-                // the window spans Y-2..Y+4 for the block being processed
-                // (WorldgenStoneLayers.java L75-78 initialize at k-2 and
-                // L193-196 roll the last slot in as tY+4).
+                // The legacy tScan window invariant at processing time of
+                // block Y is tScan[k] = L(Y+k-3) (WorldgenStoneLayers.java:
+                // L75-78 initialize tScan[k] = L(k-2) before the loop, the
+                // loop starts at tY=1, and L193-194's roll injects
+                // L(tY+4) — the Y'+3 slot of the NEXT block — so the
+                // induction holds): tScan[3] = L(Y), tScan[1] = L(Y-2),
+                // tScan[5] = L(Y+2), tScan[0] = L(Y-3), tScan[6] = L(Y+3).
+                // Fix-round B-1: the first implementation anchored the
+                // window at Y+k-2, shifting every interface/wide-window
+                // comparison one block too high.
                 int minY = level.getMinBuildHeight();
                 MaterialId[] window = new MaterialId[7];
                 for (int k = 0; k < 7; k++) {
-                    window[k] = layerMaterial(layers, noise.index(x, minY + k - 2, z, layers.size()));
+                    window[k] = layerMaterial(layers, noise.index(x, minY + k - 3, z, layers.size()));
                 }
                 for (int y = minY; y < level.getMaxBuildHeight(); y++) {
                     target.set(x, y, z);
@@ -133,13 +140,12 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                         )
                     ).isPresent();
                     if (!orePlaced) {
+                        // The replacement stone is the stratum at the
+                        // block's own Y (legacy tScan[3] = L(Y) at
+                        // processing time).
                         StoneLayerDefinition layer = layers.get(
                             noise.index(x, y, z, layers.size())
                         );
-                        // window[3] is the stratum at Y+1 in the legacy
-                        // mapping only before the roll; the replacement
-                        // stone is the stratum at the block's own Y
-                        // (legacy tScan[3] at processing time).
                         NamespacedId blockId = deepslateHost
                             ? layer.deepslateBlock()
                             : layer.stoneBlock();
@@ -161,9 +167,10 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
     }
 
     /**
-     * Rolls the 7-slot stratum window past the processed Y: the fresh last
-     * slot is the layer at Y+4, the Y+3 lookahead of the next block
-     * (legacy L193-196).
+     * Rolls the 7-slot stratum window past the processed Y (legacy
+     * L193-194): the fresh last slot is the layer at Y+4, which is the
+     * Y'+3 slot of the NEXT block (Y' = Y+1) under the processing-time
+     * invariant tScan[k] = L(Y+k-3).
      */
     private static void rollWindow(
         java.util.List<StoneLayerDefinition> layers,

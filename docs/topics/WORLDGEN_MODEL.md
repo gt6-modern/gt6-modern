@@ -645,7 +645,9 @@ register T120-verbatim in core `StoneLayerMaterials` (no form tags this
 batch); 16 blocks/16 items self-drop (D008 policy).
 
 Task 8 (D095) adds the ore pass. For every replaceable host the feature
-now keeps the legacy 7-slot stratum window (tScan[k] ↔ stratum at Y+k-2)
+now keeps the legacy 7-slot stratum window (processing-time invariant
+`tScan[k]` = stratum at Y+k-3, so the window spans Y-3..Y+3 with slot 3
+the block's own stratum; fix-round B-1 corrected the initial k-2 anchor)
 and consults the pure core `StoneLayerOreSelector` before stone
 replacement: stratum interiors would use the layer's inline table (all 8
 migrated rocks still have empty tables — the 156 inline sites defer with
