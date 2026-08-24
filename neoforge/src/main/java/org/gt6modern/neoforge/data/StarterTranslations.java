@@ -962,6 +962,10 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            // T127G task 11 (D098): nikolite, legacy MT.java L1541
+            // aliases "Electrotine"/"Teslatite" are not ported (identity
+            // is the T120 oreDictionaryName "Nikolite").
+            case "nikolite" -> "尼古拉石";
             // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";

@@ -9,7 +9,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 6 (D092): the 7 small-ore primaries locked to the T120 material
+ * T127G task 6 (D092) + task 11 (D098): the 8 small-ore primaries (task 11
+ * adds nikolite) locked to the T120 material catalog
  * catalog (migration/generated/material-catalog.json by legacySymbol; MT.java
  * lines cited per entry in SmallOreMaterials).
  */
@@ -19,7 +20,7 @@ class SmallOreMaterialsTest {
         assertEquals(
             List.of(
                 "amber", "craponite", "eudialyte", "malachite", "pollucite",
-                "pyrite", "sulfur"
+                "pyrite", "sulfur", "nikolite"
             ),
             SmallOreMaterials.values().stream()
                 .map(material -> material.id().value().path())

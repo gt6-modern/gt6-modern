@@ -28,7 +28,7 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
-        assertEquals(149, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(150, StarterMaterialTextureCatalog.profiles().size()); // task 11 (D098): +nikolite
     }
 
     @Test

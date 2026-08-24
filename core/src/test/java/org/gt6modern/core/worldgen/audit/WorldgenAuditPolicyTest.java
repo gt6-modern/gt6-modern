@@ -216,11 +216,13 @@ class WorldgenAuditPolicyTest {
         // 109 ORE_FORMS families x 2 hosts + 57 small-ore materials x 2;
         // T127G task 8 (D094) adds 8 stone-layer ore primaries (117 x 2 +
         // 114 = 348); task 9 (D096) adds 5 inline-site primaries
-        // (122 x 2 + 114 = 358). Site materials outside the small-ore
+        // (122 x 2 + 114 = 358); task 11 (D098) registers nikolite and adds
+        // the 5 registered GEN_GEMS primaries to the small-ore catalog
+        // (123 x 2 + 126 = 372). Site materials outside the small-ore
         // catalog keep failing small placement and fall through, mirroring
         // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            358,
+            372,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
