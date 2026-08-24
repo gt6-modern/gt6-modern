@@ -1,0 +1,199 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.material;
+
+import java.util.List;
+import java.util.Set;
+
+/**
+ * T127G task 8 (D094) stone-layer ore material catalog: the minimal set of
+ * legacy identities required by the migrated deepslate special-layer ore
+ * table (Loader_Worldgen.java L62-L103) and the layer-interface conversion
+ * ores whose both endpoints are already-migrated rock layers (L502-L571),
+ * that were still missing after the D089/D091/D092/D093 batches.
+ *
+ * <p>Every entry is locked to the T120 material catalog
+ * ({@code migration/generated/material-catalog.json}, identities by
+ * {@code legacySymbol}); compositions are the legacy {@code setMcfg}/
+ * {@code uumMcfg} unit ratios, colors are the legacy RGBA factory
+ * arguments, and thermal points follow the legacy {@code heat()} semantics
+ * (single-argument {@code heat(x)} sets boiling to {@code 2*x},
+ * OreDictMaterial.java L906-913; {@code heat(Material)} copies that
+ * material's points; no {@code heat()} call keeps the legacy defaults
+ * 1000 K / 3000 K, OreDictMaterial.java L248).</p>
+ *
+ * <p>All entries carry {@link MaterialTags#ORE_FORMS} because the
+ * stone-layer pass places them as host-aware ore blocks (D094).
+ * {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator dust
+ * capability where the legacy factory flags include MORTAR. ORE_PROCESSING
+ * (purified/centrifuged families) is deliberately NOT granted: those forms
+ * stay owned by the reviewed ore-processing recipe batches (D081/D087/D089
+ * precedent). Composition components may reference not-yet-registered
+ * materials (magic) following the D081 precedent that components are owned
+ * by their own batches.</p>
+ */
+public final class StoneLayerOreMaterials {
+
+    // MT.Amethyst, legacy id 8313, MT.java L1436:
+    // valgemelec(8313, "Amethyst", SET_RUBY, 166, 120, 241, 127,
+    // RANDOM_SMALL_GEM_ORE).uumMcfg(0, SiO2 4*U, Fe 1*U)
+    // .aspects(...).qual(3, 6.0, 128, 3)
+    public static final Material AMETHYST = Material.alloy(
+        MaterialId.gt6Modern("amethyst"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
+        new RgbaColor(166, 120, 241, 127),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 4),
+            new MaterialComponent(MaterialId.gt6Modern("iron"), 1)
+        )
+    );
+
+    // MT.Topaz, legacy id 8306, MT.java L1425:
+    // valgemelec(8306, "Topaz", SET_GEM_HORIZONTAL, 255, 128, 0, 127,
+    // RANDOM_SMALL_GEM_ORE).uumMcfg(0, Al2O3 5*U, SiO2 3*U, F 2*U, H2O 3*U)
+    // .aspects(...).qual(3, 7.0, 256, 3)
+    public static final Material TOPAZ = Material.alloy(
+        MaterialId.gt6Modern("topaz"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
+        new RgbaColor(255, 128, 0, 127),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("alumina"), 5),
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("fluorine"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("water"), 3)
+        )
+    );
+
+    // MT.Tanzanite, legacy id 8308, MT.java L1427:
+    // valgemelec(8308, "Tanzanite", SET_GEM_HORIZONTAL, 64, 0, 200, 127,
+    // RANDOM_SMALL_GEM_ORE).uumMcfg(0, Al2O3 15*U, SiO2 18*U, Ca 4*U,
+    // H2O 3*U, O 4*U).aspects(...).qual(3, 7.0, 256, 2)
+    public static final Material TANZANITE = Material.alloy(
+        MaterialId.gt6Modern("tanzanite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
+        new RgbaColor(64, 0, 200, 127),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("alumina"), 15),
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 18),
+            new MaterialComponent(MaterialId.gt6Modern("calcium"), 4),
+            new MaterialComponent(MaterialId.gt6Modern("water"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 4)
+        )
+    );
+
+    // MT.BlueTopaz, legacy id 8307, MT.java L1426:
+    // valgemelec(8307, "Blue Topaz", SET_GEM_HORIZONTAL, 123, 150, 220, 127,
+    // RANDOM_SMALL_GEM_ORE).uumMcfg(0, Al2O3 5*U, SiO2 3*U, F 2*U, H2O 3*U)
+    // .aspects(...).qual(3, 7.0, 256, 3).setGenerifying(Topaz)
+    public static final Material BLUE_TOPAZ = Material.alloy(
+        MaterialId.gt6Modern("blue_topaz"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
+        new RgbaColor(123, 150, 220, 127),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("alumina"), 5),
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("fluorine"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("water"), 3)
+        )
+    );
+
+    // MT.Mithril, legacy id 8678, MT.java L1681:
+    // slloymachore(8678, "Mithril", 100, 140, 250, MAGICAL, MOLTEN,
+    // WASHING_MERCURY, VALUABLE, CENTRIFUGE, "Mythril")
+    // .setMcfg(2, Pt 2*U, Ma 1*U).aspects(...).qual(3, 14.0, 64, 3)
+    // .heat(Pt).setGenerifying(Pt)
+    // heat(Pt) copies platinum's points (2041/4098 in the modern catalog,
+    // GeneratedBulkMaterials platinum). Ma = MT.Magic (MT.java L539) is a
+    // fictional element owned by a future batch (D081 component precedent).
+    public static final Material MITHRIL = Material.alloy(
+        MaterialId.gt6Modern("mithril"),
+        new ThermalProperties(2041, 4098),
+        new RgbaColor(100, 140, 250, 255),
+        Set.of(
+            MaterialTags.METAL,
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.INGOT_FORMS,
+            MaterialTags.MOLTEN
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("platinum"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("magic"), 1)
+        )
+    );
+
+    // MT.DiamondPink, legacy id 8424, MT.java L1364:
+    // diamond(8424, "Pink Diamond", 240, 160, 160, DYE_INDEX_Pink)
+    // .uumMcfg(1, C 4*U).aspects(...).setDensity(3.53)
+    // .heat(4200, C.mBoilingPoint = 4300).qual(3, 12.0, 1600, 3)
+    public static final Material DIAMOND_PINK = Material.alloy(
+        MaterialId.gt6Modern("pink_diamond"),
+        new ThermalProperties(4200, 4300),
+        new RgbaColor(240, 160, 160, 255),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(new MaterialComponent(MaterialId.gt6Modern("carbon"), 4))
+    );
+
+    // MT.OREMATS.BrownLimonite, legacy id 9106, MT.java L3740:
+    // oredustdcmp(9106, "Brown Limonite", SET_METALLIC, 200, 100, 0, 255,
+    // MORTAR, MELTING, MAGNETIC_PASSIVE).setSmelting(Fe2O3, U2)
+    // .addSourceOf(Fe).setMcfg(0, Fe 1*U, H 1*U, O 2*U).qual(0).heat(1523)
+    public static final Material BROWN_LIMONITE = Material.alloy(
+        MaterialId.gt6Modern("brown_limonite"),
+        // heat(1523): single-argument overload sets boiling to 2*1523 = 3046
+        // (OreDictMaterial.java L906-913).
+        new ThermalProperties(1523, 3046),
+        new RgbaColor(200, 100, 0, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.MAGNETIC_PASSIVE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("hydrogen"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)
+        )
+    );
+
+    // MT.OREMATS.YellowLimonite, legacy id 9137, MT.java L3741:
+    // oredustdcmp(9137, "Yellow Limonite", SET_METALLIC, 200, 200, 0, 255,
+    // MORTAR, MELTING, MAGNETIC_PASSIVE, "BogIron").setSmelting(Fe2O3, U2)
+    // .addSourceOf(Fe).setMcfg(0, Fe 1*U, H 1*U, O 2*U).qual(0).heat(1523)
+    public static final Material YELLOW_LIMONITE = Material.alloy(
+        MaterialId.gt6Modern("yellow_limonite"),
+        new ThermalProperties(1523, 3046),
+        new RgbaColor(200, 200, 0, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.MAGNETIC_PASSIVE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("hydrogen"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)
+        )
+    );
+
+    private StoneLayerOreMaterials() {
+    }
+
+    public static List<Material> values() {
+        return List.of(
+            AMETHYST,
+            TOPAZ,
+            TANZANITE,
+            BLUE_TOPAZ,
+            MITHRIL,
+            DIAMOND_PINK,
+            BROWN_LIMONITE,
+            YELLOW_LIMONITE
+        );
+    }
+}

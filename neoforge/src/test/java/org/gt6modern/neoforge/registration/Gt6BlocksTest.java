@@ -43,7 +43,7 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(332, Gt6Blocks.oreBlocks().size());
+        assertEquals(348, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores.
@@ -113,7 +113,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(2_903, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093)
+        assertEquals(2_919, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093)
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 7 (D093): the Overworld stone-layer family.
         assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());

@@ -810,6 +810,15 @@ public final class StarterTranslations {
             case "goshenite" -> "透绿柱石";
             case "heliodor" -> "金绿柱石";
             case "morganite" -> "摩根石";
+            // T127G task 8 stone-layer ore primaries (D094).
+            case "amethyst" -> "紫水晶";
+            case "topaz" -> "托帕石";
+            case "tanzanite" -> "坦桑石";
+            case "blue_topaz" -> "蓝托帕石";
+            case "mithril" -> "秘银";
+            case "pink_diamond" -> "粉红钻石";
+            case "brown_limonite" -> "褐铁矿";
+            case "yellow_limonite" -> "沼铁矿"; // legacy "BogIron" alias, MT.java L3741
             // T127G task 4 W-A3 simple/OREMATS families.
             case "iodine_salt" -> "碘盐";
             case "salt" -> "盐";

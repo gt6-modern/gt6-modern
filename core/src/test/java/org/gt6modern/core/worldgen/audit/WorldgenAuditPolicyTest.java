@@ -213,9 +213,13 @@ class WorldgenAuditPolicyTest {
         // T127G task 6 (D092 + final ruling): the 7 small-ore primaries (incl.
         // ORE_FORMS for pyrite/sulfur) plus zinc/bismuth extraTags and the 20
         // GEN_GEMS flag materials (incl. peridot) extend the derived set to
-        // 109 ORE_FORMS families x 2 hosts + 57 small-ore materials x 2.
+        // 109 ORE_FORMS families x 2 hosts + 57 small-ore materials x 2;
+        // T127G task 8 (D094) adds 8 stone-layer ore primaries (117 x 2 +
+        // 114 = 348). Site materials outside the small-ore catalog keep
+        // failing small placement and fall through, mirroring the legacy
+        // oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            332,
+            348,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(

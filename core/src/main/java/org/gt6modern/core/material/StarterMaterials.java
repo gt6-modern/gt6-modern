@@ -142,6 +142,11 @@ public final class StarterMaterials {
         for (Material material : StoneLayerMaterials.values()) {
             registry.register(material);
         }
+        // T127G task 8 stone-layer ore extension (D094): W-F2 deepslate
+        // special-table and interface conversion-ore primaries.
+        for (Material material : StoneLayerOreMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

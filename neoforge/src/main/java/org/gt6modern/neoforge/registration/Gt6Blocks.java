@@ -386,10 +386,15 @@ public final class Gt6Blocks {
         // + 9 T127G task 6 ore families (D092: 7 SmallOreMaterials incl.
         // pyrite/sulfur, bulk zinc/bismuth extraTags) — 109 families x 2,
         // plus 57 small-ore materials x 2 host variants (37 fixed + 20
-        // GEN_GEMS loop expansions incl. peridot).
-        if (ORE_BLOCKS.size() != 332) {
+        // GEN_GEMS loop expansions incl. peridot)
+        // + 8 T127G task 8 stone-layer ore primaries (D094: amethyst, topaz,
+        // tanzanite, blue_topaz, mithril, diamond_pink, brown/yellow
+        // limonite) — 117 families x 2 + 114 small = 348. Stone-layer ore
+        // sites of materials outside the small-ore catalog keep failing
+        // small placement and fall through (legacy oreSmall surface).
+        if (ORE_BLOCKS.size() != 348) {
             throw new IllegalStateException(
-                "Expected 332 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 348 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

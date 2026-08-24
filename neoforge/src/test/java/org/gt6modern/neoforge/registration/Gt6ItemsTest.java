@@ -18,8 +18,8 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(803, Gt6Items.materialFormItems().size());
-        assertEquals(332, Gt6Items.oreBlockItems().size());
+        assertEquals(853, Gt6Items.materialFormItems().size());
+        assertEquals(348, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         assertEquals(
