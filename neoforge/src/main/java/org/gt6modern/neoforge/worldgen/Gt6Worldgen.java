@@ -30,6 +30,12 @@ public final class Gt6Worldgen {
     // other underground-ores GT features).
     public static final DeferredHolder<Feature<?>, Gt6StoneLayerFeature>
         STONE_LAYER = FEATURES.register("stone_layer", Gt6StoneLayerFeature::new);
+    // T127G task 9 (D096): legacy WorldgenFluidSpring Overworld slice
+    // ("has to be after Bedrock Ores"; the biome modifier id
+    // add_overworld_fluid_springs sorts between the bedrock-ore and
+    // small-ore modifiers, matching the legacy registration order).
+    public static final DeferredHolder<Feature<?>, Gt6FluidSpringFeature>
+        FLUID_SPRING = FEATURES.register("fluid_spring", Gt6FluidSpringFeature::new);
 
     public static final DeferredHolder<Feature<?>, VanillaClayPitFeature> VANILLA_CLAY_PIT =
         FEATURES.register("vanilla_clay_pit", VanillaClayPitFeature::new);

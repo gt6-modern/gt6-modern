@@ -344,6 +344,13 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
+                // T127G task 9 (D096): fluid-spring body blocks.
+                translations.put("block.gt6modern.liquid_extra_heavy_oil", "Extra Heavy Oil");
+                translations.put("block.gt6modern.liquid_heavy_oil", "Heavy Oil");
+                translations.put("block.gt6modern.liquid_medium_oil", "Medium Oil");
+                translations.put("block.gt6modern.liquid_light_oil", "Light Oil");
+                translations.put("block.gt6modern.gas_natural_gas", "Natural Gas");
+                translations.put("block.gt6modern.watergeothermal", "Geothermal Water");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
@@ -524,6 +531,13 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
                 translations.put("block.gt6modern.surface_rock", "地表岩石");
+                // T127G task 9 (D096): fluid-spring body blocks.
+                translations.put("block.gt6modern.liquid_extra_heavy_oil", "超重质原油");
+                translations.put("block.gt6modern.liquid_heavy_oil", "重质原油");
+                translations.put("block.gt6modern.liquid_medium_oil", "中质原油");
+                translations.put("block.gt6modern.liquid_light_oil", "轻质原油");
+                translations.put("block.gt6modern.gas_natural_gas", "天然气");
+                translations.put("block.gt6modern.watergeothermal", "地热水");
                 translations.put("fluid_type.gt6modern.distilled_water", "蒸馏水");
                 translations.put("item.gt6modern.distilled_water_bucket", "蒸馏水桶");
                 translations.put("fluid_type.gt6modern.molten_copper", "熔融铜");
@@ -819,6 +833,14 @@ public final class StarterTranslations {
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";
             case "yellow_limonite" -> "沼铁矿"; // legacy "BogIron" alias, MT.java L3741
+            // T127G task 9 inline-site primaries (D096). Plain Sapphire and
+            // BlueSapphire are distinct legacy materials that both render as
+            // 蓝宝石; 纯蓝宝石 disambiguates the plain one in the modern ids.
+            case "stannite" -> "黄锡矿";
+            case "kesterite" -> "锌黄锡矿";
+            case "tantalite" -> "钽铁矿";
+            case "columbite" -> "铌铁矿";
+            case "sapphire" -> "纯蓝宝石";
             // T127G task 4 W-A3 simple/OREMATS families.
             case "iodine_salt" -> "碘盐";
             case "salt" -> "盐";

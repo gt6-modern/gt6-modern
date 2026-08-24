@@ -46,8 +46,10 @@ import org.gt6modern.core.material.MaterialId;
  * does); when no deepslate site fires, selection falls through to the
  * stratum tables so the low-band interface ores are not silently dead in
  * the modern deepslate zone — an intentional difference recorded in
- * D095. The inline in-layer tables of the 8 migrated rocks are empty this
- * batch (deferred), so interior strata currently fall straight through to
+ * D095. Task 9 (D096) fills the interior branch: the migrated inline
+ * in-layer tables run exactly like the legacy {@code tScan[3].mOres}
+ * iteration (wide-window small/normal decision, no band-edge rule);
+ * entries without migrated sites keep empty tables and fall through to
  * stone replacement.</p>
  */
 public final class StoneLayerOreSelector {
@@ -72,6 +74,9 @@ public final class StoneLayerOreSelector {
      * @param layerAtMinus2 the noise stratum material at Y-2 (legacy {@code tScan[1]})
      * @param layerAtPlus2  the noise stratum material at Y+2 (legacy {@code tScan[5]})
      * @param layerAtPlus3  the noise stratum material at Y+3 (legacy {@code tScan[6]})
+     * @param inlineSites   the current layer's inline ore table (legacy
+     *                      {@code tScan[3].mOres}; task 9 (D096) migrated
+     *                      tables - empty entries fall straight through)
      * @param y             the block Y
      * @param biomeMatches  whether each biome group is matched by the current biome
      * @param random        the per-feature random source
@@ -82,6 +87,7 @@ public final class StoneLayerOreSelector {
         MaterialId layerAtMinus2,
         MaterialId layerAtPlus2,
         MaterialId layerAtPlus3,
+        List<StoneLayerOreSite> inlineSites,
         int y,
         Predicate<StoneLayerBiomeGroup> biomeMatches,
         Random random,
@@ -111,8 +117,18 @@ public final class StoneLayerOreSelector {
         }
         if (layerAtPlus2.equals(layerAtMinus2)) {
             // Interior of a stratum: the inline table of the current layer
-            // (empty for all 8 migrated rocks this batch).
-            return Optional.empty();
+            // (legacy WorldgenStoneLayers.java L152-L157; the migrated
+            // task-9 tables, empty for the task-7 bare entries).
+            return runSites(
+                inlineSites,
+                layerAtMinus3,
+                layerAtPlus3,
+                false,
+                y,
+                biomeMatches,
+                random,
+                placement
+            );
         }
         List<StoneLayerOreSite> sites = StoneLayerOreTables.interfaceSites(layerAtPlus2, layerAtMinus2);
         if (sites.isEmpty()) {

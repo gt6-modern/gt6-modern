@@ -54,6 +54,21 @@ public final class WorldgenAuditPolicy {
      * list would silently drift.
      */
     public static final Set<NamespacedId> GT6_REPLACEMENT_ORES = gt6OreBlocks();
+    /**
+     * T127G task 9 (D096): the six GT-owned fluid-spring body blocks
+     * (four oils, natural gas, geothermal water; the lava spring uses the
+     * vanilla block). Tracked so the audit counts rows (and the digest
+     * covers) the spring bodies - the ore digest alone is not evidence
+     * that springs generated.
+     */
+    public static final Set<NamespacedId> GT6_SPRING_FLUID_BODIES = ids(
+        "gt6modern:liquid_extra_heavy_oil",
+        "gt6modern:liquid_heavy_oil",
+        "gt6modern:liquid_medium_oil",
+        "gt6modern:liquid_light_oil",
+        "gt6modern:gas_natural_gas",
+        "gt6modern:watergeothermal"
+    );
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
 
     static {
@@ -63,6 +78,7 @@ public final class WorldgenAuditPolicy {
         all.add(NETHER_GOLD_ORE);
         all.addAll(VANILLA_NOISE_VEIN_RAW_BLOCKS);
         all.addAll(GT6_REPLACEMENT_ORES);
+        all.addAll(GT6_SPRING_FLUID_BODIES);
         ALL_TRACKED_ORES = Set.copyOf(all);
     }
 

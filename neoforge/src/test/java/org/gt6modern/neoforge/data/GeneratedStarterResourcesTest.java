@@ -97,8 +97,8 @@ class GeneratedStarterResourcesTest {
         // T127G task 5 (D091): +84 keys (12 bedrock-ore primaries x 7 entries).
         // T127G task 7 (D093): +16 keys (8 rock layer blocks x 2 hosts).
         // T127G-W-F1 (D094): +1 surface-rock block key.
-        assertEquals(6_069, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_069, coverage.get("translated_keys").getAsInt());
+        assertEquals(6_110, coverage.get("canonical_keys").getAsInt());
+        assertEquals(6_110, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }

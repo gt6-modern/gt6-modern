@@ -47,20 +47,22 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * window (processing-time invariant {@code tScan[k]} = layer(Y+k-3), so
  * strata at Y-3..Y+3) drives the pure {@link StoneLayerOreSelector}:
  * interior strata consult the current
- * layer's inline table (empty for the 8 migrated rocks this batch),
+ * layer's inline table (migrated for the task-9 D096 entries; the task-7
+ * bare entries keep empty tables),
  * stratum interfaces consult the conversion-ore map, and deepslate-family
  * hosts consult the DEEPSLATE special table first and then fall through
  * to the stratum tables (D095 intentional difference — legacy gated the
  * deepslate table on {@code mNoDeep} layers below Y&lt;24, and none of the
- * 8 migrated layers carries the flag; without the fall-through every
+ * migrated layers carries the flag; without the fall-through every
  * low-band interface site would be dead in the modern deepslate zone).
  * Ore blocks resolve host-aware through {@link OreBlockResolver}; a
  * failed resolution falls through to the next site exactly like the
  * legacy {@code placeBlock} failure. Biome groups match through the
  * {@code gt6modern:stone_layer_biomes/<group>} tags.</p>
  *
- * <p>Still deferred: the 156 inline in-layer sites, the interface pairs of
- * not-yet-migrated rocks, the mNoDeep substitution itself, the surface
+ * <p>Still deferred: the remaining layer entries (komatiite/kimberlite/
+ * schist tails, the null-host Stone-family and mod-hosted entries without
+ * migrated rock materials), the mNoDeep substitution itself, the surface
  * indicator rocks (1/128) and the random small gems (1/100).</p>
  */
 public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
@@ -116,9 +118,16 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                         continue;
                     }
                     Holder<Biome> biome = level.getBiome(target);
+                    // The stratum at the block's own Y (legacy tScan[3] =
+                    // L(Y) at processing time) owns both the inline ore
+                    // table and the replacement block.
+                    StoneLayerDefinition layer = layers.get(
+                        noise.index(x, y, z, layers.size())
+                    );
                     boolean orePlaced = StoneLayerOreSelector.select(
                         deepslateHost,
                         window[0], window[1], window[5], window[6],
+                        layer.inlineSites(),
                         y,
                         group -> biome.is(BIOME_GROUP_TAGS.get(group)),
                         // The core selector speaks java.util.Random (the
@@ -140,12 +149,6 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                         )
                     ).isPresent();
                     if (!orePlaced) {
-                        // The replacement stone is the stratum at the
-                        // block's own Y (legacy tScan[3] = L(Y) at
-                        // processing time).
-                        StoneLayerDefinition layer = layers.get(
-                            noise.index(x, y, z, layers.size())
-                        );
                         NamespacedId blockId = deepslateHost
                             ? layer.deepslateBlock()
                             : layer.stoneBlock();

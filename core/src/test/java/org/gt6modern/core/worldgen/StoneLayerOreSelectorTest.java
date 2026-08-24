@@ -89,7 +89,7 @@ class StoneLayerOreSelectorTest {
         // rutile site whose scripted roll then fails hard.
         RecordingPlacement lowPlacement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> lowChoice = StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -50,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -50,
             group -> false,
             new ScriptedRandom(new long[] {81_080_999L}, false),
             lowPlacement
@@ -101,7 +101,7 @@ class StoneLayerOreSelectorTest {
 
         RecordingPlacement highPlacement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> highChoice = StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -50,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -50,
             group -> false,
             new ScriptedRandom(new long[] {81_081_000L, 648_647_999L}),
             highPlacement
@@ -118,7 +118,7 @@ class StoneLayerOreSelectorTest {
         RecordingPlacement placement = new RecordingPlacement();
         // y = -20 is outside every migrated interface band (max -16).
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -20,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -20,
             group -> false, random, placement
         );
         assertTrue(choice.isEmpty());
@@ -133,7 +133,7 @@ class StoneLayerOreSelectorTest {
         ScriptedRandom random = new ScriptedRandom(new long[] {0L});
         RecordingPlacement placement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -60,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -60,
             group -> false, random, placement
         );
         assertTrue(choice.isPresent());
@@ -147,14 +147,14 @@ class StoneLayerOreSelectorTest {
         // (StoneLayerOres.java L100 RNGSUS.nextBoolean()).
         RecordingPlacement smallPlacement = new RecordingPlacement();
         StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -46,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -46,
             group -> false, new ScriptedRandom(new long[] {0L}, true), smallPlacement
         );
         assertEquals(List.of("ilmenite:small"), smallPlacement.attempts);
 
         RecordingPlacement normalPlacement = new RecordingPlacement();
         StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -46,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -46,
             group -> false, new ScriptedRandom(new long[] {0L}, false), normalPlacement
         );
         assertEquals(List.of("ilmenite:normal"), normalPlacement.attempts);
@@ -173,7 +173,7 @@ class StoneLayerOreSelectorTest {
         });
         RecordingPlacement placement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, BASALT, BASALT, GRANITE_BLACK, BASALT, -46,
+            false, BASALT, BASALT, GRANITE_BLACK, BASALT, List.of(), -46,
             group -> false, random, placement
         );
         assertTrue(choice.isEmpty());
@@ -183,7 +183,7 @@ class StoneLayerOreSelectorTest {
         // pink_diamond small (mid-band boolean scripted true).
         RecordingPlacement placed = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> jungled = StoneLayerOreSelector.select(
-            false, BASALT, BASALT, GRANITE_BLACK, BASALT, -46,
+            false, BASALT, BASALT, GRANITE_BLACK, BASALT, List.of(), -46,
             group -> group == StoneLayerBiomeGroup.JUNGLE,
             new ScriptedRandom(new long[] {648_647_999L, 0L}, true),
             placed
@@ -220,7 +220,7 @@ class StoneLayerOreSelectorTest {
         ScriptedRandom random = new ScriptedRandom(rolls);
         RecordingPlacement placement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            true, GRANITE, GRANITE, GRANITE, GRANITE, y,
+            true, GRANITE, GRANITE, GRANITE, GRANITE, List.of(), y,
             group -> false, random, placement
         );
         assertTrue(choice.isPresent());
@@ -233,7 +233,7 @@ class StoneLayerOreSelectorTest {
         // (legacy substitution-boundary shape).
         RecordingPlacement smallPlacement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> smallChoice = StoneLayerOreSelector.select(
-            true, GRANITE, GRANITE, GRANITE, DIORITE, y,
+            true, GRANITE, GRANITE, GRANITE, DIORITE, List.of(), y,
             group -> false, new ScriptedRandom(rolls), smallPlacement
         );
         assertEquals(List.of("redstone:small"), smallPlacement.attempts);
@@ -247,7 +247,7 @@ class StoneLayerOreSelectorTest {
         fallThroughRolls[deepslateRollCount] = 0L; // ilmenite
         RecordingPlacement fallPlacement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> fell = StoneLayerOreSelector.select(
-            true, LIMESTONE, LIMESTONE, BASALT, BASALT, y,
+            true, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), y,
             group -> false,
             new ScriptedRandom(fallThroughRolls, true),
             fallPlacement
@@ -257,19 +257,54 @@ class StoneLayerOreSelectorTest {
     }
 
     @Test
-    void interiorStrataPlaceNothingThisBatch() {
-        // The 8 migrated rocks have no inline tables yet (deferred with the
-        // 156-site batch): an interior window places nothing and consumes
-        // no rolls.
+    void interiorStrataWithoutInlineSitesPlaceNothing() {
+        // The task-7 bare entries keep empty inline tables: an interior
+        // window places nothing and consumes no rolls.
         ScriptedRandom random = new ScriptedRandom(new long[0]);
         RecordingPlacement placement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, BASALT, BASALT, BASALT, BASALT, -50,
+            false, BASALT, BASALT, BASALT, BASALT, List.of(), -50,
             group -> true, random, placement
         );
         assertTrue(choice.isEmpty());
         assertTrue(placement.attempts.isEmpty());
         assertEquals(0, random.rollsConsumed);
+    }
+
+    @Test
+    void interiorStrataRunTheMigratedInlineTable() {
+        // T127G task 9 (D096): interior windows iterate the current
+        // layer's inline table (WorldgenStoneLayers.java L152-L157). The
+        // basalt_primary entry's first band-passing site at y=-50 is
+        // peridot U32 (legacy band 0-32 -> remapped -60..-32).
+        List<StoneLayerOreSite> basaltPrimary = java.util.stream.Stream.of(
+                OverworldStoneLayers.layers().toArray(StoneLayerDefinition[]::new))
+            .filter(definition -> definition.layerId().equals("basalt_primary"))
+            .findFirst()
+            .orElseThrow()
+            .inlineSites();
+        assertFalse(basaltPrimary.isEmpty());
+
+        // Wide window equal (plus3 == minus3) -> normal variant, no
+        // nextBoolean draw for interiors (the 50/50 rule is
+        // interface-only, StoneLayerOres.java L100 vs L153).
+        RecordingPlacement normalPlacement = new RecordingPlacement();
+        Optional<StoneLayerOreSelector.OreChoice> normal = StoneLayerOreSelector.select(
+            false, BASALT, BASALT, BASALT, BASALT, basaltPrimary, -50,
+            group -> true, new ScriptedRandom(new long[] {0L}), normalPlacement
+        );
+        assertTrue(normal.isPresent());
+        assertEquals("peridot", normal.get().material().value().path());
+        assertEquals(List.of("peridot:normal"), normalPlacement.attempts);
+
+        // Wide window differing -> small variant.
+        RecordingPlacement smallPlacement = new RecordingPlacement();
+        Optional<StoneLayerOreSelector.OreChoice> small = StoneLayerOreSelector.select(
+            false, BASALT, BASALT, BASALT, DIORITE, basaltPrimary, -50,
+            group -> true, new ScriptedRandom(new long[] {0L}), smallPlacement
+        );
+        assertTrue(small.isPresent());
+        assertEquals(List.of("peridot:small"), smallPlacement.attempts);
     }
 
     @Test
@@ -286,7 +321,7 @@ class StoneLayerOreSelectorTest {
             }
         };
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, LIMESTONE, LIMESTONE, BASALT, BASALT, -50,
+            false, LIMESTONE, LIMESTONE, BASALT, BASALT, List.of(), -50,
             group -> false,
             new ScriptedRandom(new long[] {0L, 0L}, false, false),
             placement
@@ -304,7 +339,7 @@ class StoneLayerOreSelectorTest {
         ScriptedRandom random = new ScriptedRandom(new long[0]);
         RecordingPlacement placement = new RecordingPlacement();
         Optional<StoneLayerOreSelector.OreChoice> choice = StoneLayerOreSelector.select(
-            false, GRANITE_BLACK, GRANITE_BLACK, BASALT, BASALT, -46,
+            false, GRANITE_BLACK, GRANITE_BLACK, BASALT, BASALT, List.of(), -46,
             group -> true, random, placement
         );
         assertTrue(choice.isEmpty());

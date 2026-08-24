@@ -275,8 +275,21 @@ foreach ($id in $vanillaIds) {
     if ($totals.ContainsKey($id)) { $vanilla += $totals[$id] }
 }
 $gt6 = [long]0
+$springFluidIds = @(
+    'gt6modern:liquid_extra_heavy_oil', 'gt6modern:liquid_heavy_oil',
+    'gt6modern:liquid_medium_oil', 'gt6modern:liquid_light_oil',
+    'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal'
+)
 foreach ($key in $totals.Keys) {
-    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal)) { $gt6 += $totals[$key] }
+    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key)) {
+        $gt6 += $totals[$key]
+    }
+}
+# T127G task 9 (D096): spring body blocks are tracked for digest coverage
+# but are not ore; counted separately.
+$springFluidBodies = [long]0
+foreach ($id in $springFluidIds) {
+    if ($totals.ContainsKey($id)) { $springFluidBodies += $totals[$id] }
 }
 
 if ($AuditMode -eq 'vanilla_baseline') {
@@ -339,6 +352,7 @@ $combined = [ordered]@{
     chunk_count = $first.bounds.chunk_count
     vanilla_tracked_ore_blocks = $vanilla
     gt6_ore_blocks = $gt6
+    spring_fluid_body_blocks = $springFluidBodies
     surface_rock_count = [long]$firstSurface.observed_surface_rocks
     first_surface_rock_digest = $firstSurface.deterministic_digest
     second_surface_rock_digest = $secondSurface.deterministic_digest
@@ -362,6 +376,7 @@ $markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativ
 $markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
 $markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
 $markdown += "- GT6 自有矿石方块数：$gt6"
+$markdown += "- 流体泉体方块数（task 9 D096，单独计）：$springFluidBodies"
 if ($AuditMode -eq 'gt6_replacement') {
     $markdown += "- 地表岩石数：$($firstSurface.observed_surface_rocks)"
     $markdown += "- 地表岩石坐标+载荷摘要：``$($firstSurface.deterministic_digest)``"

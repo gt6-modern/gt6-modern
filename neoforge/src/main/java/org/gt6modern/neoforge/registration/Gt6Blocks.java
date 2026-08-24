@@ -46,6 +46,10 @@ public final class Gt6Blocks {
     // (8 rocks x stone/deepslate hosts).
     private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_BLOCKS =
         registerStoneLayerBlocks();
+    // T127G task 9 (D096): the fluid-spring body blocks (one LiquidBlock
+    // per GT-owned spring fluid; the lava spring uses the vanilla block).
+    private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
+        registerFluidBodyBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation SURFACE_ROCK_ID =
@@ -121,6 +125,23 @@ public final class Gt6Blocks {
 
     public static Map<ResourceLocation, Supplier<Block>> stoneLayerBlocks() {
         return STONE_LAYER_BLOCKS;
+    }
+
+    /**
+     * T127G task 9 (D096): the fluid-spring body block of a spring fluid
+     * identity, or null for non-GT identities (the vanilla lava spring
+     * resolves its block through the vanilla registry instead).
+     */
+    public static Block fluidBodyBlock(org.gt6modern.core.registry.NamespacedId id) {
+        Supplier<Block> block = FLUID_BODY_BLOCKS.get(
+            ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path())
+        );
+        return block == null ? null : block.get();
+    }
+
+    /** The number of registered GT-owned spring body blocks (audit lock). */
+    public static int fluidBodyBlockCount() {
+        return FLUID_BODY_BLOCKS.size();
     }
 
     public static Map<ResourceLocation, Supplier<Block>> catalogFormBlocks() {
@@ -267,10 +288,13 @@ public final class Gt6Blocks {
     }
 
     /**
-     * T127G task 7 (D093): stone-layer blocks for the Overworld layer slice -
-     * vanilla-stone-tier hardness (legacy BlockStones ride the vanilla
-     * {@code Material.rock} family; the exact legacy multipliers stay with the
-     * future rock-dust/hammer batch).
+     * T127G task 7 (D093) + task 9 (D096): stone-layer blocks for the
+     * Overworld layer slice - vanilla-stone-tier hardness (legacy
+     * BlockStones ride the vanilla {@code Material.rock} family; the exact
+     * legacy multipliers stay with the future rock-dust/hammer batch).
+     * Task 9's duplicate-family entries share their family's block
+     * identity (legacy frequency is entry share, not block count), so the
+     * registration is keyed by distinct block id.
      */
     private static Map<ResourceLocation, Supplier<Block>> registerStoneLayerBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
@@ -295,18 +319,57 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks,
         ResourceLocation id
     ) {
+        if (blocks.containsKey(id)) {
+            // Duplicate-family entries (D096) share the family's block.
+            return;
+        }
         Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
             id.getPath(),
             BlockBehaviour.Properties.of()
                 .strength(1.5F, 6.0F)
                 .sound(SoundType.STONE)
         );
-        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
-        if (duplicate != null) {
-            throw new IllegalStateException(
-                "Duplicate stone-layer Block registration: " + id
+        blocks.put(id, block);
+    }
+
+    /**
+     * T127G task 9 (D096): one {@code LiquidBlock} per GT-owned spring
+     * body fluid (four oils, natural gas, geothermal water), bound to the
+     * T127C fluid registration. No BlockItems: the fluids are only
+     * reachable through their buckets, like vanilla water/lava.
+     */
+    private static Map<ResourceLocation, Supplier<Block>> registerFluidBodyBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (var spring : org.gt6modern.core.worldgen.OverworldFluidSprings.springs()) {
+            var fluidId = spring.bodyFluid();
+            if (!"gt6modern".equals(fluidId.value().namespace())) {
+                continue;
+            }
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                fluidId.value().namespace(), fluidId.value().path()
             );
+            Supplier<net.neoforged.neoforge.fluids.BaseFlowingFluid> source =
+                () -> (net.neoforged.neoforge.fluids.BaseFlowingFluid)
+                    org.gt6modern.neoforge.fluid.Gt6Fluids.source(fluidId).get();
+            Supplier<Block> block = Gt6Registries.BLOCKS.register(
+                id.getPath(),
+                () -> new net.minecraft.world.level.block.LiquidBlock(
+                    source.get(),
+                    BlockBehaviour.Properties.of()
+                        .replaceable()
+                        .liquid()
+                        .strength(100.0F, 1000.0F)
+                        .noLootTable()
+                )
+            );
+            Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
+            if (duplicate != null) {
+                throw new IllegalStateException(
+                    "Duplicate fluid body Block registration: " + id
+                );
+            }
         }
+        return Collections.unmodifiableMap(blocks);
     }
 
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
@@ -389,12 +452,15 @@ public final class Gt6Blocks {
         // GEN_GEMS loop expansions incl. peridot)
         // + 8 T127G task 8 stone-layer ore primaries (D094: amethyst, topaz,
         // tanzanite, blue_topaz, mithril, diamond_pink, brown/yellow
-        // limonite) — 117 families x 2 + 114 small = 348. Stone-layer ore
-        // sites of materials outside the small-ore catalog keep failing
-        // small placement and fall through (legacy oreSmall surface).
-        if (ORE_BLOCKS.size() != 348) {
+        // limonite) — 117 families x 2 + 114 small = 348.
+        // + 5 T127G task 9 inline-site primaries (D096: stannite, kesterite,
+        // tantalite, columbite, sapphire) — 122 families x 2 + 114 small
+        // = 358. Stone-layer ore sites of materials outside the small-ore
+        // catalog keep failing small placement and fall through (legacy
+        // oreSmall surface).
+        if (ORE_BLOCKS.size() != 358) {
             throw new IllegalStateException(
-                "Expected 348 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 358 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
@@ -403,6 +469,21 @@ public final class Gt6Blocks {
                 "Expected 16 stone-layer Blocks, found " + STONE_LAYER_BLOCKS.size()
             );
         }
+        // T127G task 9 (D096): 6 GT-owned spring body fluids (four oils,
+        // natural gas, geothermal water; lava uses the vanilla block).
+        if (FLUID_BODY_BLOCKS.size() != 6) {
+            throw new IllegalStateException(
+                "Expected 6 fluid-spring body Blocks, found "
+                    + FLUID_BODY_BLOCKS.size()
+            );
+        }
+        FLUID_BODY_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException(
+                    "Fluid-spring body Block registry mismatch: " + id
+                );
+            }
+        });
         STONE_LAYER_BLOCKS.forEach((id, block) -> {
             if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
                 throw new IllegalStateException(

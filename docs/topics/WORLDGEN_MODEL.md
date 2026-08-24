@@ -723,3 +723,40 @@ file contains sorted coordinates, per-payload totals and a SHA-256 digest over
 non-zero count and exact equality across two isolated runs. This is the
 authoritative runtime gate for W-F1—the ore-only digest is not evidence that
 surface rocks generated.
+
+## Stone-layer balance + fluid springs (task 9, D096)
+
+The layer list grows 8 → 27 entries (a two-slice concatenation with per-family legacy order kept inside each slice; fix-round I-2 adds the L299 limestone entry). Legacy frequency is
+entry share with no weight field, and many of the 123 legacy entries share one
+rock material — so duplicate materials became legal in the modern
+`StoneLayerDefinition`, each entry distinguished by a suffixed layer id
+(`basalt_primary`, `limestone_tungsten`, …) that serves as the audit identity.
+Nineteen new entries migrate every legacy registration whose fallback host is
+one of the 8 registered families AND whose inline `StoneLayerOres` table
+survives a clean install, carrying 71 sites verbatim (U/n divisor, legacy Y
+band under the y−64 remap, biome groups, `generateIndicators = T`). The
+selector's interior branch now runs the current layer's inline table exactly
+like legacy `tScan[3].mOres` (wide-window normal/small, no band-edge 50/50).
+Seven sites stay deferred with their unregistered materials (fluorite_white,
+bromargyrite, dioptase, phosphorite, red phosphorus, alexandrite — the last
+is clean-install-live in legacy through an inverted HBM gate — and Bone on
+the L299 entry migrated in fix-round I-2, whose legacy material Dolomite is
+unregistered so the entry carries the limestone family identity). Five primaries
+register T120-verbatim (stannite, kesterite, tantalite, columbite, sapphire),
+extending the ore-block surface 348 → 358.
+
+The seven Overworld `WorldgenFluidSpring` registrations are active as
+`gt6modern:fluid_spring`: verbatim probabilities and payloads (four oils
+1/400 + 6000 mB, natural gas 1/200 + 3000, geothermal water 1/100 + 500,
+lava 1/200 + 1000), T127C fluid identities, the bedrock gate at the
+`minBuildHeight` center, the capped Y0-6 body (six new `LiquidBlock`s bound
+to the T127C fluids; the lava spring writes the vanilla block), deepslate
+wall sealing, and the one-per-chunk bedrock-ore mutual exclusion expressed
+through feature order (the `add_overworld_fluid_springs` modifier sorts
+between the bedrock-ore and small-ore modifiers, mirroring the legacy
+"after Bedrock Ores" registration order) only — a block probe was tried and rejected because the task-8 stone-layer deepslate-zone ores are indistinguishable from a deposit; the ≈0.015%-of-chunks co-occurrence is accepted. The infinite
+spring TE and the indicator grass are deferred (machine domain / no GT grass
+surface, D091 precedents) — the body-only shape equals the legacy
+config-off `mSpringFluid == NF` install. The audit tracks the six body
+blocks in `GT6_SPRING_FLUID_BODIES` so the deterministic digest covers
+spring generation; both drivers count them separately from the ore total.
