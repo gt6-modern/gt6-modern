@@ -543,13 +543,19 @@ public final class Gt6Blocks {
             // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
             // ore family's 3.0).
             if (family.hasSmallOre()) {
-                registerSmallOreBlock(blocks, family.smallStoneId());
-                registerSmallOreBlock(blocks, family.smallDeepslateId());
+                registerSmallOreBlock(blocks, family.smallStoneId(), 1.0F, 1.0F);
+                registerSmallOreBlock(blocks, family.smallDeepslateId(), 1.0F, 1.0F);
             }
             // T127G-W-I1 (D099): exact netherrack carrier lane. These ids are
-            // independent of the Overworld small-carrier eligibility.
+            // independent of the Overworld small-carrier eligibility and keep
+            // Loader_Ores.java L71's softer 0.5/0.5 base strength.
             if (family.hasNetherrackSmallOre()) {
-                registerSmallOreBlock(blocks, family.netherrackSmallId());
+                registerSmallOreBlock(
+                    blocks,
+                    family.netherrackSmallId(),
+                    0.5F,
+                    0.5F
+                );
             }
         }
         return Collections.unmodifiableMap(blocks);
@@ -557,12 +563,14 @@ public final class Gt6Blocks {
 
     private static void registerSmallOreBlock(
         Map<ResourceLocation, Supplier<Block>> blocks,
-        ResourceLocation id
+        ResourceLocation id,
+        float destroyTime,
+        float explosionResistance
     ) {
         Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
             id.getPath(),
             BlockBehaviour.Properties.of()
-                .strength(1.0F, 1.0F)
+                .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
         Supplier<Block> duplicate = blocks.putIfAbsent(id, block);

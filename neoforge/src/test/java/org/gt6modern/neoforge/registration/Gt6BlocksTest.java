@@ -85,6 +85,26 @@ class Gt6BlocksTest {
     }
 
     @Test
+    void smallOreStrengthDistinguishesStoneAndNetherrackCarriers() {
+        for (String path : new String[] {
+            "small_copper_ore", "deepslate_small_copper_ore"
+        }) {
+            var block = Gt6Blocks.oreBlocks().get(id(path)).get();
+            assertEquals(1.0F, block.defaultDestroyTime(), path);
+            assertEquals(1.0F, block.getExplosionResistance(), path);
+        }
+        for (String path : new String[] {
+            "netherrack_small_niter_ore",
+            "netherrack_small_efrine_ore",
+            "netherrack_small_cinnabar_ore"
+        }) {
+            var block = Gt6Blocks.oreBlocks().get(id(path)).get();
+            assertEquals(0.5F, block.defaultDestroyTime(), path);
+            assertEquals(0.5F, block.getExplosionResistance(), path);
+        }
+    }
+
+    @Test
     void catalogTransportSentinelHasSeparateBlockAndItemModels() throws Exception {
         assertResourceContains(
             "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
@@ -162,5 +182,9 @@ class Gt6BlocksTest {
                 () -> resource + " does not contain " + expected
             );
         }
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath("gt6modern", path);
     }
 }

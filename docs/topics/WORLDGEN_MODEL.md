@@ -624,9 +624,11 @@ registrations at `Loader_Worldgen.java` L849-L851, in that order:
 `NetherSmallOres` reuses the D092 `SmallOreCatalog` count formula and x→y→z
 draw order, scopes the catalog only to `minecraft:the_nether`, and preserves
 those Y values without remapping. The legacy and modern reviewed Nether bands
-both use the `0..127` vertical frame; values above 127 remain legal planner
-draws and are clipped by the world height at placement, matching the legacy
-attempt semantics.
+both use `0..127` as the reviewed terrain body inside the larger modern build
+envelope. Values above 127 remain legal, unremapped planner attempts through
+Y=249; ordinary above-terrain positions contain air or another non-Netherrack
+host, so exact-Netherrack host resolution rejects them at placement. They are
+not clipped at Y=127 by the modern build height.
 
 The resolver's new `NETHERRACK` host is deliberately an exact
 `minecraft:netherrack` check. It maps only the three reviewed paths:

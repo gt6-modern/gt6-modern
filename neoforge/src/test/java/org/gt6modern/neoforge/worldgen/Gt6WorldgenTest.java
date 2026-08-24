@@ -93,6 +93,19 @@ class Gt6WorldgenTest {
     }
 
     @Test
+    void netherSmallOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        assertEquals(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_small_ores"),
+            Gt6SmallOreCatalogs.netherSmallOresId()
+        );
+        assertSame(
+            org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
+            Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.netherSmallOresId())
+                .orElseThrow()
+        );
+    }
+
+    @Test
     void bedrockOreFeatureHasAStableModernRegistryIdentity() {
         ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
             "gt6modern",
