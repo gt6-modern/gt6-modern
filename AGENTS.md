@@ -77,6 +77,11 @@ Examples:
 - rendering
 - Minecraft save integration
 
+## Branch and PR discipline
+
+- Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/COORDINATION/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
+- **Exception**: non-code changes (documentation, reports, comments) may be pushed directly to `main`.
+
 ## Mandatory working method
 
 For every task:
