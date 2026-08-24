@@ -949,7 +949,7 @@ public final class LegacyMachineCatalogGenerator {
     }
 
     private static String json(JsonObject value) {
-        return GSON.toJson(value) + System.lineSeparator();
+        return GSON.toJson(value) + "\n";
     }
 
     private static JsonObject object(Path file) throws IOException {
