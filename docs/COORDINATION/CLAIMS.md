@@ -19,7 +19,7 @@
 | T127G-W-F 岩层首批 | dsh-glm-main | agent/dsh-glm/t127g-w-f | DONE 0c0134e, merged f22f9d6→main | 2026-08-23 | 2026-08-23 | ~6h（1 修复轮） | Task 7：Overworld 岩层本体 8 岩型（D093），噪声对拍 200k 零 bit 差归档 qa/；StoneLayerOres 244 条剥离 Task 8；分支纪律+PR 合并流程首战 |
 | T127G-W-F1 主世界地表岩石 | codex-gpt5 | agent/codex-gpt5/t127g-w-f1-surface-rocks | DONE d05bbc6, PR #3 | 2026-08-24 | 2026-08-24 | ~2h（2 修复轮） | 子树：core worldgen、neoforge block/worldgen/resources/tests；仅迁 `overworld.rocks` 及载荷/拾取语义；merged c9c69e6；独立 verifier APPROVED |
 | T127G-W-F2 StoneLayerOres 赋矿批（Task 8，D095） | dsh-glm-main | agent/dsh-glm/t127g-w-f2 | DONE 8b47354（待 verifier→PR） | 2026-08-24 | 2026-08-24 | ~7h | 认领 afa4421；子树：core material/worldgen、neoforge worldgen/registration/data/tests；切片：DEEPSLATE 36 无条件 + 双端点已迁界面矿 11 线/9 对，156 层内矿延后；digest `aeef3caf…`，差分 +146,285/−2,052 闭合 230,694 |
-| T127G-W-F3 岩层余额 + W-E 泉（Task 9） | dsh-glm-main | agent/dsh-glm/t127g-w-f3 | DONE fcc6903（1 修复轮 I-1/I-2，merged） | 2026-08-24 | 2026-08-24 | ~9h（1 修复轮） | 认领 04defb5；切片：19 条余额层 + 71 内联 site + 5 新材料（D096）；泉 7 条 body-only（TE 延后）；fix 后 digest `9dc3799f…`（352,806 矿石 + 3,336 泉体），差分 +135,804/−10,783 对 fb1a205 基线精确闭合 356,142 |
+| T127G-W-F3 岩层余额 + W-E 泉（Task 9） | dsh-glm-main | agent/dsh-glm/t127g-w-f3 | DONE fcc6903（1 修复轮 I-1/I-2，merged 6440397） | 2026-08-24 | 2026-08-24 | ~9h（1 修复轮） | 认领 04defb5；切片：19 条余额层 + 71 内联 site + 5 新材料（D096）；泉 7 条 body-only（TE 延后）；fix 后 digest `9dc3799f…`（352,806 矿石 + 3,336 泉体），差分 +135,804/−10,783 对 fb1a205 基线精确闭合 356,142 |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
