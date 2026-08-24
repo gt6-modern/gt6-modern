@@ -3545,7 +3545,7 @@
                       "id":  "mc-fluid-spring-te",
                       "category":  "machine-domain",
                       "legacyRef":  {
-                                        "file":  "src/main/java/gregtech/tileentity/multiblocks/MultiTileEntityFluidSpring.java",
+                                        "file":  "src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java",
                                         "line":  77,
                                         "symbol":  "MultiTileEntityFluidSpring L77-109",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
@@ -3571,7 +3571,7 @@
                       "id":  "mc-bedrock-floor",
                       "category":  "machine-domain",
                       "legacyRef":  {
-                                        "file":  "src/main/java/gregtech/worldgen/WorldgenOresBedrock.java",
+                                        "file":  "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
                                         "line":  141,
                                         "symbol":  "WorldgenOresBedrock L141-142",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
@@ -3584,7 +3584,7 @@
                       "id":  "mc-bedrock-flowers",
                       "category":  "machine-domain",
                       "legacyRef":  {
-                                        "file":  "src/main/java/gregtech/worldgen/WorldgenOresBedrock.java",
+                                        "file":  "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
                                         "line":  147,
                                         "symbol":  "WorldgenOresBedrock L147-177",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"

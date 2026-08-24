@@ -316,10 +316,10 @@ $items.Add($it)
 
 # --- 21. machine-domain DEFERRED-MACHINE items (12) -------------------------
 $machines = @(
-  @{ id='mc-fluid-spring-te';       line=77;  file='src/main/java/gregtech/tileentity/multiblocks/MultiTileEntityFluidSpring.java'; sym='MultiTileEntityFluidSpring L77-109'; what='spring TileEntity infinite reproduction + activation when uncovered'; dep='machine/TE domain batch' },
+  @{ id='mc-fluid-spring-te';       line=77;  file='src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java'; sym='MultiTileEntityFluidSpring L77-109'; what='spring TileEntity infinite reproduction + activation when uncovered'; dep='machine/TE domain batch' },
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='fluid-spring indicator grass block (D096(d))'; dep='plant surface batch' },
-  @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregtech/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
-  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregtech/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
+  @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
+  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES)'; dep='loot/scatter batch' },
   @{ id='mc-set-nodeep';            line=367; file=$loaderFile; sym='StoneLayer setNoDeep L367/L369/L371'; what='setNoDeep substitution semantics (D096)'; dep='stone-layer completion batch' },
