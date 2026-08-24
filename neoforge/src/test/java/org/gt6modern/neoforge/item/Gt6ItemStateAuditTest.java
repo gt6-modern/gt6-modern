@@ -15,7 +15,7 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(6_064, Gt6ItemStateAudit.declarations().size());
+        assertEquals(6_099, Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -25,7 +25,9 @@ class Gt6ItemStateAuditTest {
                 ItemStateDeclaration::ownership,
                 Collectors.counting()
             ));
-        assertEquals(1100, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
+        // deepslate ore block items).
+        assertEquals(1135, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

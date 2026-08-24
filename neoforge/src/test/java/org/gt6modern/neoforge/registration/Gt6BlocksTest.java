@@ -43,10 +43,10 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(348, Gt6Blocks.oreBlocks().size());
+        assertEquals(358, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
-        // D092 small ores.
+        // D092 small ores, D096 inline-site primaries.
         for (String anchor : new String[] {
             "copper_ore", "deepslate_tin_ore",
             "coal_ore", "deepslate_oil_shale_ore",
@@ -55,7 +55,9 @@ class Gt6BlocksTest {
             "deepslate_garnierite_ore", "silver_ore", "deepslate_rutile_ore",
             "deepslate_cassiterite_ore", "deepslate_hematite_ore",
             "small_malachite_ore", "deepslate_small_pyrite_ore",
-            "small_sulfur_ore", "small_zinc_ore", "deepslate_small_bismuth_ore"
+            "small_sulfur_ore", "small_zinc_ore", "deepslate_small_bismuth_ore",
+            "stannite_ore", "deepslate_kesterite_ore", "tantalite_ore",
+            "deepslate_columbite_ore", "sapphire_ore"
         }) {
             org.junit.jupiter.api.Assertions.assertTrue(
                 ORE_PATHS.contains(anchor),
@@ -113,8 +115,11 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(2_919, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093)
+        assertEquals(2_929, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093), +10 T127G task 9 inline-site ores (D096)
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
+        // T127G task 9 (D096): the fluid-spring body blocks are registered
+        // without BlockItems and do not self-drop (LiquidBlock family).
+        assertEquals(6, Gt6Blocks.fluidBodyBlockCount());
         // T127G task 7 (D093): the Overworld stone-layer family.
         assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());
         for (String path : new String[] {

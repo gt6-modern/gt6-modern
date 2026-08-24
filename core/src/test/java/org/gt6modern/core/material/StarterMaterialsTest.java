@@ -55,8 +55,9 @@ class StarterMaterialsTest {
         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089)
         // + 12 task 5 bedrock-ore primaries (D091) + 7 task 6 small-ore
         // primaries (D092) + 8 task 7 stone-layer rocks (D093)
-        // + 8 task 8 stone-layer ore primaries (D094).
-        assertEquals(144, registry.size());
+        // + 8 task 8 stone-layer ore primaries (D094)
+        // + 5 task 9 inline-site primaries (D096).
+        assertEquals(149, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(

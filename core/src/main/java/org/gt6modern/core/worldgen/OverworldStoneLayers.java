@@ -8,30 +8,40 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 
 /**
- * T127G task 7 (D093): the first auditable Overworld slice of the legacy
- * stone-layer list ({@code Loader_Worldgen.java} L110-L475,
+ * T127G task 7 (D093) + task 9 (D096): the migrated Overworld slice of the
+ * legacy stone-layer list ({@code Loader_Worldgen.java} L110-L475,
  * {@code StoneLayer.LAYERS.add}).
  *
- * <p>Selection rationale (the full list is 123 entries and far beyond one
- * auditable batch): the slice takes 8 rock types that (a) are hosted on GT's
- * own {@code BlocksGT.*} stone blocks with a "bare" own-identity entry (no
- * mod-block host, no inline ore table required for the layer to exist), and
- * (b) cover the three dominant legacy groups - the basaltic (Basalt,
- * Andesite), the chalky (Marble, Limestone) and the granite (GraniteBlack,
- * GraniteRed, Granite, Diorite) sections. Komatiite/Kimberlite (rare
- * ultramafic) and the schist/shale/slate/quartzite tails stay deferred with
- * the next layer batch, as do the ~115 mod-hosted/vanilla-stone entries that
- * collapse to vanilla Stone without their optional 1.7.10 host mods.</p>
+ * <p>Order = legacy list order (the noise index mapping is order-semantic).
+ * Task 7 contributed the first 8 own-identity bare entries (L231 Basalt,
+ * L259 Andesite, L278 Marble, L297 Limestone, L342 GraniteBlack, L357
+ * GraniteRed, L367 Granite, L384 Diorite). Task 9 (D096) appends the next
+ * auditable slice: 18 further entries of the same 8 already-registered rock
+ * families - every legacy entry whose fallback host is a registered family
+ * AND whose inline {@code StoneLayerOres} table survives in a clean install.
+ * Legacy mod-hosted entries fall back to the GT block when the host mod is
+ * absent but keep their ore table, so their tables are clean-install-live;
+ * sites whose ore material is not yet registered are not carried (recorded
+ * in D096 as deferred sites). Selection rationale: material-ready first -
+ * each entry below needs at most the five new primaries registered by this
+ * batch's {@code StoneLayerOreMaterials} extension.</p>
  *
- * <p>Order = legacy first-appearance order of the selected own-identity
- * entries (L231 Basalt, L259 Andesite, L278 Marble, L297 Limestone, L342
- * GraniteBlack, L357 GraniteRed, L367 Granite, L384 Diorite). In legacy the
- * list order feeds the noise index mapping, so order is semantic, not
- * cosmetic; with a reduced slice the absolute distribution cannot match
- * legacy (see D093 intentional differences).</p>
+ * <p>Because legacy frequency is entry share, appending entries changes the
+ * modern slice's distribution toward legacy's within these families (26
+ * entries now, legacy 123 - absolute parity stays deferred to the complete
+ * list, D093; the bare mod-host entries without ore tables are NOT added,
+ * so family shares are still partially compressed, D096).</p>
+ *
+ * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
+ * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
+ * applied at construction exactly like the task 8 tables. The granite
+ * sulfur/nitrate/lignite {@code setNoDeep()} entries (L367/L369/L371) would
+ * place non-granite materials (S, KNO3, Lignite) - deferred with the mNoDeep
+ * substitution (D096).</p>
  */
 public final class OverworldStoneLayers {
     private static final List<StoneLayerDefinition> LAYERS = List.of(
+        // --- task 7 (D093) first slice, legacy first-appearance order ---
         layer("basalt"),
         layer("andesite"),
         layer("marble"),
@@ -39,7 +49,204 @@ public final class OverworldStoneLayers {
         layer("granite_black"),
         layer("granite_red"),
         layer("granite"),
-        layer("diorite")
+        layer("diorite"),
+        // --- task 9 (D096) inline-ore slice, legacy list order ---
+        // L237 Basalt (HBM tile.basalt_smooth host -> Basalt fallback):
+        entry("basalt_hbm", "basalt",
+            // L238 Asbestos U16 16-48 (explicit block target, clean
+            // install -> material path, D095(a) precedent)
+            site("asbestos", 16, 16, 48),
+            // L239 FluoriteWhite U16 0-48: material not registered ->
+            // site deferred (D096).
+            // L240 S U8 0-32 (explicit block target -> material path)
+            site("sulfur", 8, 0, 32)),
+        // L242 Basalt (UB igneousStone 5+8 host -> Basalt fallback):
+        entry("basalt_igneous_5", "basalt",
+            // L243 Bastnasite U24 24-32
+            site("bastnasite", 24, 24, 32),
+            // L244 Monazite U32 24-32
+            site("monazite", 32, 24, 32),
+            // L245 MnO2 U8 16-48
+            site("pyrolusite", 8, 16, 48)),
+        // L247 Basalt own bare entry with ores:
+        entry("basalt_primary", "basalt",
+            // L248 Peridot U32 0-32
+            site("peridot", 32, 0, 32),
+            // L249 Uvarovite U32 8-40
+            site("uvarovite", 32, 8, 40),
+            // L250 Grossular U32 16-48
+            site("grossular", 32, 16, 48),
+            // L251 Chromite U8 32-64
+            site("chromite", 8, 32, 64)),
+        // L261 Andesite (UB igneousStone 3+8 host -> Andesite fallback):
+        // L262 Bromargyrite U8 0-32: material not registered -> the only
+        // site is deferred (D096); the entry still migrates for its
+        // frequency share.
+        entry("andesite_igneous_3", "andesite"),
+        // L264 Andesite own bare entry with ores:
+        entry("andesite_primary", "andesite",
+            // L265 Au U12 0-32
+            site("gold", 12, 0, 32),
+            // L266 Au U8 33-64 MESA
+            site("gold", 8, 33, 64, StoneLayerBiomeGroup.MESA)),
+        // L284 Marble (UB metamorphicStone 2+8 host -> Marble fallback):
+        entry("marble_ub", "marble",
+            // L285 Cassiterite U16 20-80
+            site("cassiterite", 16, 20, 80)),
+            // L286 Dioptase U64 24-48 MOUNTAINS: material not registered
+            // -> site deferred (D096).
+        // L288 Marble own bare entry with ores:
+        entry("marble_primary", "marble",
+            // L289 Cassiterite U16 20-80
+            site("cassiterite", 16, 20, 80),
+            // L290 Stannite U16 38-82
+            site("stannite", 16, 38, 82),
+            // L291 Kesterite U16 38-82
+            site("kesterite", 16, 38, 82),
+            // L292 Sphalerite U8 10-30
+            site("sphalerite", 8, 10, 30),
+            // L293 Chalcopyrite U8 0-20
+            site("chalcopyrite", 8, 0, 20),
+            // L294 Pyrite U12 0-30
+            site("pyrite", 12, 0, 30)),
+        // L307 Limestone (CHSL limestone host -> Limestone fallback):
+        entry("limestone_chsl", "limestone",
+            // L308 NaCl U8 40-80 (dual-block target; clean install ->
+            // material path, D095(a) precedent)
+            site("salt", 8, 40, 80)),
+        // L310 Limestone (UB sedimentaryStone 0+8 host -> Limestone
+        // fallback):
+        entry("limestone_sedimentary_0", "limestone",
+            // L311 Stibnite U24 10-30
+            site("stibnite", 24, 10, 30),
+            // L312 Galena U8 30-120
+            site("galena", 8, 30, 120),
+            // L313 Pb U16 50-70
+            site("lead", 16, 50, 70)),
+        // L315 Limestone own bare entry with ores:
+        entry("limestone_primary", "limestone",
+            // L316 Pyrite U16 0-30
+            site("pyrite", 16, 0, 30),
+            // L317 Arsenopyrite U16 0-20
+            site("arsenopyrite", 16, 0, 20),
+            // L318 Galena U8 5-25
+            site("galena", 8, 5, 25),
+            // L319 Galena U8 80-120
+            site("galena", 8, 80, 120),
+            // L320 Wulfenite U32 30-45
+            site("wulfenite", 32, 30, 45),
+            // L321 Powellite U32 35-50
+            site("powellite", 32, 35, 50),
+            // L322 Molybdenite U128 30-50
+            site("molybdenite", 128, 30, 50),
+            // L323 Tetrahedrite U8 40-80
+            site("tetrahedrite", 8, 40, 80),
+            // L324 Cu U16 40-80
+            site("copper", 16, 40, 80)),
+        // L326 Limestone own bare entry with ores:
+        entry("limestone_tungsten", "limestone",
+            // L327 Scheelite U64 0-16
+            site("scheelite", 64, 0, 16),
+            // L328 Wolframite U64 0-16
+            site("wolframite", 64, 0, 16),
+            // L329 Ferberite U64 0-16
+            site("ferberite", 64, 0, 16),
+            // L330 Huebnerite U64 0-16
+            site("huebnerite", 64, 0, 16),
+            // L331 Tungstate U64 0-16
+            site("tungstate", 64, 0, 16),
+            // L332 YellowLimonite U8 16-48
+            site("yellow_limonite", 8, 16, 48),
+            // L333 BrownLimonite U8 32-64
+            site("brown_limonite", 8, 32, 64),
+            // L334 Malachite U12 16-64
+            site("malachite", 12, 16, 64),
+            // L335 Azurite U24 16-64
+            site("azurite", 24, 16, 64)),
+        // L344 GraniteBlack own bare entry with ores:
+        entry("granite_black_primary", "granite_black",
+            // L345 Cooperite U32 0-16
+            site("cooperite", 32, 0, 16),
+            // L346 Sperrylite U32 0-16
+            site("sperrylite", 32, 0, 16),
+            // L347 Ir U64 0-8
+            site("iridium", 64, 0, 8),
+            // L348 Emerald U64 24-48 MOUNTAINS
+            site("emerald", 64, 24, 48, StoneLayerBiomeGroup.MOUNTAINS),
+            // L349 Aquamarine U64 8-32 OCEAN_BEACH
+            site("aquamarine", 64, 8, 32, StoneLayerBiomeGroup.OCEAN_BEACH),
+            // L350 Morganite U64 24-48 JUNGLE
+            site("morganite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
+            // L351 Heliodor U64 24-48 DESERT
+            site("heliodor", 64, 24, 48, StoneLayerBiomeGroup.DESERT),
+            // L352 Goshenite U64 24-48 FROZEN
+            site("goshenite", 64, 24, 48, StoneLayerBiomeGroup.FROZEN),
+            // L353 Bixbite U64 24-48 SAVANNA
+            site("bixbite", 64, 24, 48, StoneLayerBiomeGroup.SAVANNA),
+            // L354 Maxixe U64 24-48 TAIGA
+            site("maxixe", 64, 24, 48, StoneLayerBiomeGroup.TAIGA)),
+        // L359 GraniteRed own bare entry with ores:
+        entry("granite_red_primary", "granite_red",
+            // L360 Pitchblende U32 0-18
+            site("pitchblende", 32, 0, 18),
+            // L361 Uraninite U32 0-16
+            site("uraninite", 32, 0, 16),
+            // L362 Tantalite U64 30-40 (MD.HBM gate is inverted in legacy:
+            // the site exists exactly when HBM is NOT loaded)
+            site("tantalite", 64, 30, 40),
+            // L363 Columbite U64 30-40 (inverted HBM gate -> present)
+            site("columbite", 64, 30, 40),
+            // L364 Coltan U16 20-50 (inverted HBM gate -> present)
+            site("coltan", 16, 20, 50)),
+        // L373 Granite own bare entry with ores:
+        entry("granite_topaz", "granite",
+            // L374 BlueTopaz U64 8-32 OCEAN_BEACH
+            site("blue_topaz", 64, 8, 32, StoneLayerBiomeGroup.OCEAN_BEACH),
+            // L375 Topaz U64 24-48 FROZEN
+            site("topaz", 64, 24, 48, StoneLayerBiomeGroup.FROZEN)),
+        // L377 Granite own bare entry with ores:
+        entry("granite_apatite", "granite",
+            // L378 Apatite U8 32-64
+            site("apatite", 8, 32, 64),
+            // L379 PO4 U24 36-60
+            site("phosphate", 24, 36, 60)),
+            // L380 Phosphorite U24 40-56: material not registered ->
+            // site deferred (D096).
+            // L381 PhosphorusRed U24 44-52: material not registered ->
+            // site deferred (D096).
+        // L386 Diorite own bare entry (no ores):
+        entry("diorite_primary", "diorite"),
+        // L387 Diorite own bare entry with ores:
+        entry("diorite_sapphire", "diorite",
+            // L388 Sapphire U64 24-48 FROZEN
+            site("sapphire", 64, 24, 48, StoneLayerBiomeGroup.FROZEN),
+            // L389 GreenSapphire U64 24-48 JUNGLE
+            site("green_sapphire", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
+            // L390 YellowSapphire U64 24-48 MOUNTAINS
+            site("yellow_sapphire", 64, 24, 48, StoneLayerBiomeGroup.MOUNTAINS),
+            // L391 OrangeSapphire U64 24-48 SAVANNA
+            site("orange_sapphire", 64, 24, 48, StoneLayerBiomeGroup.SAVANNA),
+            // L392 BlueSapphire U64 8-32 OCEAN_BEACH
+            site("blue_sapphire", 64, 8, 32, StoneLayerBiomeGroup.OCEAN_BEACH),
+            // L393 PurpleSapphire U64 24-48 TAIGA
+            site("purple_sapphire", 64, 24, 48, StoneLayerBiomeGroup.TAIGA),
+            // L394 Ruby U64 24-48 DESERT
+            site("ruby", 64, 24, 48, StoneLayerBiomeGroup.DESERT)),
+        // L396 Diorite own bare entry with ores:
+        entry("diorite_nickel", "diorite",
+            // L397 Garnierite U8 16-48
+            site("garnierite", 8, 16, 48),
+            // L398 Pentlandite U8 24-56
+            site("pentlandite", 8, 24, 56),
+            // L399 Cobaltite U8 32-64
+            site("cobaltite", 8, 32, 64),
+            // L400 Craponite U64 24-48 JUNGLE
+            site("craponite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
+            // L401 Amethyst U64 24-48 TAIGA
+            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA))
+            // L402 Alexandrite U64 24-48 JUNGLE (inverted HBM gate ->
+            // clean-install present): material not registered -> site
+            // deferred (D096).
     );
 
     private OverworldStoneLayers() {
@@ -59,18 +266,45 @@ public final class OverworldStoneLayers {
         );
     }
 
+    static StoneLayerDefinition entry(
+        String layerId,
+        String materialPath,
+        StoneLayerOreSite... inlineSites
+    ) {
+        return new StoneLayerDefinition(
+            layerId,
+            MaterialId.gt6Modern(materialPath),
+            NamespacedId.parse("gt6modern:" + materialPath),
+            NamespacedId.parse("gt6modern:deepslate_" + materialPath),
+            List.of(inlineSites),
+            false
+        );
+    }
+
+    /** Legacy 4-arg inline-site constructor (generateIndicators = T). */
+    private static StoneLayerOreSite site(
+        String materialPath,
+        int chanceDivisor,
+        int legacyMinY,
+        int legacyMaxY,
+        StoneLayerBiomeGroup... biomes
+    ) {
+        return new StoneLayerOreSite(
+            MaterialId.gt6Modern(materialPath),
+            chanceDivisor,
+            StoneLayerOreTables.remapMin(legacyMinY),
+            StoneLayerOreTables.remapMax(legacyMaxY),
+            Set.copyOf(java.util.Arrays.asList(biomes)),
+            true
+        );
+    }
+
     static {
         Set<String> ids = new HashSet<>();
-        Set<MaterialId> materials = new HashSet<>();
         for (StoneLayerDefinition definition : LAYERS) {
             if (!ids.add(definition.layerId())) {
                 throw new IllegalStateException(
                     "Duplicate stone layer id: " + definition.layerId()
-                );
-            }
-            if (!materials.add(definition.material())) {
-                throw new IllegalStateException(
-                    "Duplicate stone layer material: " + definition.material()
                 );
             }
         }

@@ -274,8 +274,18 @@ my @vanilla_ids = (
 );
 my $vanilla = 0;
 $vanilla += $totals{$_} for @vanilla_ids;
+my @spring_fluid_ids = (
+    'gt6modern:liquid_extra_heavy_oil', 'gt6modern:liquid_heavy_oil',
+    'gt6modern:liquid_medium_oil', 'gt6modern:liquid_light_oil',
+    'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal',
+);
+my %spring_fluid = map { $_ => 1 } @spring_fluid_ids;
 my $gt6 = 0;
-$gt6 += $totals{$_} for grep { /^gt6modern:/ } keys %totals;
+$gt6 += $totals{$_} for grep { /^gt6modern:/ && !$spring_fluid{$_} } keys %totals;
+# T127G task 9 (D096): spring body blocks are tracked for digest coverage
+# but are not ore; counted separately.
+my $spring_fluid_bodies = 0;
+$spring_fluid_bodies += $totals{$_} for grep { $spring_fluid{$_} } keys %totals;
 if ($expected_mode eq 'vanilla_baseline') {
     die "Vanilla baseline contains no tracked Overworld ore\n" unless $vanilla > 0;
     die "Vanilla baseline unexpectedly contains GT6 ore\n" unless $gt6 == 0;
@@ -334,6 +344,7 @@ my $combined = {
     chunk_count => $first->{bounds}->{chunk_count},
     vanilla_tracked_ore_blocks => $vanilla,
     gt6_ore_blocks => $gt6,
+    spring_fluid_body_blocks => $spring_fluid_bodies,
     surface_rock_count => $first_surface->{observed_surface_rocks},
     first_surface_rock_digest => $first_surface->{deterministic_digest},
     second_surface_rock_digest => $second_surface->{deterministic_digest},
@@ -362,6 +373,7 @@ print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_
 print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
 print {$markdown} "- GT6 自有矿石方块数：$gt6\n";
+print {$markdown} "- 流体泉体方块数（task 9 D096，单独计）：$spring_fluid_bodies\n";
 if ($expected_mode eq 'gt6_replacement') {
     print {$markdown} "- 地表岩石数：$first_surface->{observed_surface_rocks}\n";
     print {$markdown} "- 地表岩石坐标+载荷摘要：`$first_surface->{deterministic_digest}`\n";

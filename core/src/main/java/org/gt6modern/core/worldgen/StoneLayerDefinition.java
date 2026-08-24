@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen;
 
+import java.util.List;
 import java.util.Objects;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
@@ -15,22 +16,32 @@ import org.gt6modern.core.registry.NamespacedId;
  * noise Y frequency, see {@link StoneLayerNoise}). The modern record keeps the
  * semantic core: the rock material and the host-aware block identities
  * ({@code <rock>} above the deepslate boundary, {@code deepslate_<rock>}
- * below, mirroring the established stone/deepslate ore-block duality). The
- * per-layer {@code StoneLayerOres} inline ore table and the layer-interface
- * conversion-ore map are deferred to task 8; the {@code mNoDeep} deepslate
- * substitution only matters once those exist (no selected layer carries it).</p>
+ * below, mirroring the established stone/deepslate ore-block duality).</p>
+ *
+ * <p>T127G task 9 (D096): the record additionally carries the legacy
+ * per-layer {@code StoneLayerOres} inline ore table ({@code mOres}, the
+ * constructor's varargs; Loader_Worldgen.java L110-L475) as
+ * {@link #inlineSites}, and the legacy {@code setNoDeep()} flag
+ * ({@code mNoDeep}, StoneLayer.java L131) as {@link #noDeep}. Legacy allowed
+ * several list entries to share one rock material - frequency is entry
+ * share - so duplicate materials are legal here; only the layer id must stay
+ * unique (it is the audit identity, not the noise index).</p>
  */
 public record StoneLayerDefinition(
     String layerId,
     MaterialId material,
     NamespacedId stoneBlock,
-    NamespacedId deepslateBlock
+    NamespacedId deepslateBlock,
+    List<StoneLayerOreSite> inlineSites,
+    boolean noDeep
 ) {
     public StoneLayerDefinition {
         Objects.requireNonNull(layerId, "layerId");
         Objects.requireNonNull(material, "material");
         Objects.requireNonNull(stoneBlock, "stoneBlock");
         Objects.requireNonNull(deepslateBlock, "deepslateBlock");
+        Objects.requireNonNull(inlineSites, "inlineSites");
+        inlineSites = List.copyOf(inlineSites);
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
@@ -44,5 +55,15 @@ public record StoneLayerDefinition(
                 "Deepslate layer block path must be deepslate_ + material path: " + layerId
             );
         }
+    }
+
+    /** Task 7 (D093) shape: no inline ore table, no mNoDeep flag. */
+    public StoneLayerDefinition(
+        String layerId,
+        MaterialId material,
+        NamespacedId stoneBlock,
+        NamespacedId deepslateBlock
+    ) {
+        this(layerId, material, stoneBlock, deepslateBlock, List.of(), false);
     }
 }

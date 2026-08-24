@@ -10,23 +10,31 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 7 (D093): the 8-entry Overworld stone-layer slice locked in
- * legacy first-appearance order, plus regression locks for the verbatim
- * legacy noise port (NoiseGenerator.java).
+ * T127G task 7 (D093) + task 9 (D096): the 26-entry Overworld stone-layer
+ * slice locked in legacy list order, plus regression locks for the verbatim
+ * legacy noise port (NoiseGenerator.java) and the task-9 inline ore tables.
  */
 class OverworldStoneLayersTest {
 
     @Test
     void sliceLocksLegacyFirstAppearanceOrderAndIdentities() {
         List<StoneLayerDefinition> layers = OverworldStoneLayers.layers();
-        assertEquals(8, layers.size());
-        // Legacy Loader_Worldgen.java first own-identity appearances:
-        // L231 Basalt, L259 Andesite, L278 Marble, L297 Limestone, L342
-        // GraniteBlack, L357 GraniteRed, L367 Granite, L384 Diorite.
+        // Task 7 first slice (8 entries, legacy first own-identity
+        // appearances L231/L259/L278/L297/L342/L357/L367/L384) + task 9
+        // inline-ore slice (18 entries, legacy list order L237-L396).
+        assertEquals(26, layers.size());
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
-                "granite_black", "granite_red", "granite", "diorite"
+                "granite_black", "granite_red", "granite", "diorite",
+                "basalt_hbm", "basalt_igneous_5", "basalt_primary",
+                "andesite_igneous_3", "andesite_primary",
+                "marble_ub", "marble_primary",
+                "limestone_chsl", "limestone_sedimentary_0",
+                "limestone_primary", "limestone_tungsten",
+                "granite_black_primary", "granite_red_primary",
+                "granite_topaz", "granite_apatite",
+                "diorite_primary", "diorite_sapphire", "diorite_nickel"
             ),
             layers.stream().map(StoneLayerDefinition::layerId).toList()
         );
@@ -34,7 +42,96 @@ class OverworldStoneLayersTest {
             String path = layer.material().value().path();
             assertEquals("gt6modern:" + path, layer.stoneBlock().toString());
             assertEquals("gt6modern:deepslate_" + path, layer.deepslateBlock().toString());
+            // D096: the mNoDeep flag stays unrepresented this batch.
+            assertTrue(!layer.noDeep());
         }
+    }
+
+    @Test
+    void inlineOreTablesLockLegacyValuesVerbatim() {
+        // Spot locks with the legacy source line numbers (Loader_Worldgen.java):
+        // chance divisor, remapped Y band and biome groups per site.
+        StoneLayerDefinition graniteRed = byId("granite_red_primary");
+        // L360 Pitchblende U32 0-18 -> [-60, -46]
+        assertSite(graniteRed.inlineSites().get(0), "pitchblende", 32, -60, -46, 0);
+        // L362 Tantalite U64 30-40 -> [-34, -24] (inverted HBM gate)
+        assertSite(graniteRed.inlineSites().get(2), "tantalite", 64, -34, -24, 0);
+        // L364 Coltan U16 20-50 -> [-44, -14]
+        assertSite(graniteRed.inlineSites().get(4), "coltan", 16, -44, -14, 0);
+
+        StoneLayerDefinition marble = byId("marble_primary");
+        // L289 Cassiterite U16 20-80 -> [-44, 16]
+        assertSite(marble.inlineSites().get(0), "cassiterite", 16, -44, 16, 0);
+        // L290 Stannite U16 38-82 -> [-26, 18]
+        assertSite(marble.inlineSites().get(1), "stannite", 16, -26, 18, 0);
+
+        StoneLayerDefinition limestone = byId("limestone_tungsten");
+        // L327 Scheelite U64 0-16 -> [-60, -48]
+        assertSite(limestone.inlineSites().get(0), "scheelite", 64, -60, -48, 0);
+        // L335 Azurite U24 16-64 -> [-48, 0]
+        assertSite(limestone.inlineSites().get(8), "azurite", 24, -48, 0, 0);
+
+        StoneLayerDefinition graniteBlack = byId("granite_black_primary");
+        // L348 Emerald U64 24-48 MOUNTAINS -> [-40, -16]
+        assertSite(
+            graniteBlack.inlineSites().get(3), "emerald", 64, -40, -16, 1,
+            StoneLayerBiomeGroup.MOUNTAINS
+        );
+
+        StoneLayerDefinition andesite = byId("andesite_primary");
+        // L266 Au U8 33-64 MESA -> [-31, 0]
+        assertSite(
+            andesite.inlineSites().get(1), "gold", 8, -31, 0, 1,
+            StoneLayerBiomeGroup.MESA
+        );
+
+        StoneLayerDefinition basaltHbm = byId("basalt_hbm");
+        // L238 Asbestos U16 16-48 -> [-48, -16]
+        assertSite(basaltHbm.inlineSites().get(0), "asbestos", 16, -48, -16, 0);
+
+        // Every task-9 site carries generateIndicators = T (the legacy
+        // 4-arg inline constructor, StoneLayerOres.java L50-52).
+        for (StoneLayerDefinition layer : OverworldStoneLayers.layers()) {
+            for (StoneLayerOreSite site : layer.inlineSites()) {
+                assertTrue(site.generateIndicators());
+            }
+        }
+    }
+
+    @Test
+    void migratedInlineSiteCountMatchesTheLegacySlice() {
+        // Sites per migrated entry, counted from Loader_Worldgen.java:
+        // basalt_hbm 2 (fluorite_white deferred), basalt_igneous_5 3,
+        // basalt_primary 4, andesite_igneous_3 0 (bromargyrite deferred),
+        // andesite_primary 2, marble_ub 1 (dioptase deferred),
+        // marble_primary 6, limestone_chsl 1, limestone_sedimentary_0 3,
+        // limestone_primary 9, limestone_tungsten 9,
+        // granite_black_primary 10, granite_red_primary 5,
+        // granite_topaz 2, granite_apatite 2 (phosphorite/red phosphorus
+        // deferred), diorite_primary 0, diorite_sapphire 7,
+        // diorite_nickel 5 (alexandrite deferred).
+        assertEquals(2, byId("basalt_hbm").inlineSites().size());
+        assertEquals(3, byId("basalt_igneous_5").inlineSites().size());
+        assertEquals(4, byId("basalt_primary").inlineSites().size());
+        assertEquals(0, byId("andesite_igneous_3").inlineSites().size());
+        assertEquals(2, byId("andesite_primary").inlineSites().size());
+        assertEquals(1, byId("marble_ub").inlineSites().size());
+        assertEquals(6, byId("marble_primary").inlineSites().size());
+        assertEquals(1, byId("limestone_chsl").inlineSites().size());
+        assertEquals(3, byId("limestone_sedimentary_0").inlineSites().size());
+        assertEquals(9, byId("limestone_primary").inlineSites().size());
+        assertEquals(9, byId("limestone_tungsten").inlineSites().size());
+        assertEquals(10, byId("granite_black_primary").inlineSites().size());
+        assertEquals(5, byId("granite_red_primary").inlineSites().size());
+        assertEquals(2, byId("granite_topaz").inlineSites().size());
+        assertEquals(2, byId("granite_apatite").inlineSites().size());
+        assertEquals(0, byId("diorite_primary").inlineSites().size());
+        assertEquals(7, byId("diorite_sapphire").inlineSites().size());
+        assertEquals(5, byId("diorite_nickel").inlineSites().size());
+        int total = OverworldStoneLayers.layers().stream()
+            .mapToInt(layer -> layer.inlineSites().size())
+            .sum();
+        assertEquals(71, total);
     }
 
     @Test
@@ -44,13 +141,18 @@ class OverworldStoneLayersTest {
         for (int x = 0; x < 256; x++) {
             for (int z = 0; z < 256; z += 3) {
                 for (int y = -60; y < 128; y += 5) {
-                    int index = noise.index(x, y, z, 8);
-                    assertTrue(index >= 0 && index < 8, () -> "index out of bounds: " + index);
+                    int index = noise.index(x, y, z, 26);
+                    assertTrue(index >= 0 && index < 26, () -> "index out of bounds: " + index);
                     reached.add(index);
                 }
             }
         }
-        assertEquals(Set.of(0, 1, 2, 3, 4, 5, 6, 7), reached);
+        assertEquals(
+            java.util.stream.IntStream.rangeClosed(0, 25)
+                .boxed()
+                .collect(java.util.stream.Collectors.toSet()),
+            reached
+        );
     }
 
     @Test
@@ -63,8 +165,8 @@ class OverworldStoneLayersTest {
         for (int x = -64; x < 64; x += 7) {
             for (int y = -60; y < 120; y += 11) {
                 for (int z = -64; z < 64; z += 13) {
-                    int expected = first.index(x, y, z, 8);
-                    int actual = second.index(x, y, z, 8);
+                    int expected = first.index(x, y, z, 26);
+                    int actual = second.index(x, y, z, 26);
                     assertEquals(
                         expected,
                         actual,
@@ -93,9 +195,35 @@ class OverworldStoneLayersTest {
         StoneLayerNoise noise = new StoneLayerNoise(602214076000L, 0);
         Set<Integer> bands = new HashSet<>();
         for (int y = -60; y < 128; y++) {
-            bands.add(noise.index(1024, y, 1024, 8));
+            bands.add(noise.index(1024, y, 1024, 26));
         }
         Set<Integer> columnBands = Set.copyOf(bands);
         assertTrue(columnBands.size() >= 2, () -> "column shows no strata: " + columnBands);
+    }
+
+    private static StoneLayerDefinition byId(String layerId) {
+        return OverworldStoneLayers.layers().stream()
+            .filter(definition -> definition.layerId().equals(layerId))
+            .findFirst()
+            .orElseThrow();
+    }
+
+    private static void assertSite(
+        StoneLayerOreSite site,
+        String materialPath,
+        int chanceDivisor,
+        int minimumY,
+        int maximumY,
+        int biomeGroupCount,
+        StoneLayerBiomeGroup... biomes
+    ) {
+        assertEquals("gt6modern:" + materialPath, site.material().toString());
+        assertEquals(chanceDivisor, site.chanceDivisor());
+        assertEquals(minimumY, site.minimumYInclusive());
+        assertEquals(maximumY, site.maximumYInclusive());
+        assertEquals(biomeGroupCount, site.biomes().size());
+        for (StoneLayerBiomeGroup group : biomes) {
+            assertTrue(site.biomes().contains(group));
+        }
     }
 }

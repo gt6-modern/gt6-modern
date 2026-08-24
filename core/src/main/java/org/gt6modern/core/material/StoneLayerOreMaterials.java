@@ -10,6 +10,9 @@ import java.util.Set;
  * table (Loader_Worldgen.java L62-L103) and the layer-interface conversion
  * ores whose both endpoints are already-migrated rock layers (L502-L571),
  * that were still missing after the D089/D091/D092/D093 batches.
+ * T127G task 9 (D096) extends the catalog with the five primaries the
+ * migrated inline in-layer site tables additionally require (Stannite,
+ * Kesterite, Tantalite, Columbite, Sapphire).
  *
  * <p>Every entry is locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}, identities by
@@ -181,6 +184,105 @@ public final class StoneLayerOreMaterials {
         )
     );
 
+    // ---- T127G task 9 (D096): inline stone-layer site primaries ---------
+
+    // MT.OREMATS.Stannite, legacy id 9214, MT.java L3721:
+    // oredustdcmp(9214, "Stannite", SET_METALLIC, 155, 145, 55, 255,
+    // G_GEM_ORES, MORTAR, BLACKLISTED_SMELTER).setSmelting(Cu, U9)
+    // .addSourceOf(Cu,Fe,Sn).uumMcfg(0, Cu 2*U, Fe 1*U, Sn 1*U, S 4*U)
+    public static final Material STANNITE = Material.alloy(
+        MaterialId.gt6Modern("stannite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
+        new RgbaColor(155, 145, 55, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("copper"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("tin"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("sulfur"), 4)
+        )
+    );
+
+    // MT.OREMATS.Kesterite, legacy id 9213, MT.java L3720:
+    // oredustdcmp(9213, "Kesterite", SET_DULL, 105, 155, 105, 255,
+    // G_GEM_ORES, MORTAR, BLACKLISTED_SMELTER).setSmelting(Cu, U9)
+    // .addSourceOf(Cu,Zn,Sn).uumMcfg(0, Cu 2*U, Zn 1*U, Sn 1*U, S 4*U)
+    public static final Material KESTERITE = Material.alloy(
+        MaterialId.gt6Modern("kesterite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(105, 155, 105, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("copper"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("zinc"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("tin"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("sulfur"), 4)
+        )
+    );
+
+    // MT.OREMATS.Tantalite, legacy id 9148, MT.java L3744:
+    // oredustelec(9148, "Tantalite", SET_METALLIC, 145, 80, 40, 255,
+    // MORTAR, BLACKLISTED_SMELTER, WASHING_FIRESTONE)
+    // .addSourceOf(Ta,Mn).setMcfg(0, Ta2O5 7*U, MnO2 1*U)
+    public static final Material TANTALITE = Material.alloy(
+        MaterialId.gt6Modern("tantalite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(145, 80, 40, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE
+        ),
+        List.of(
+            // Components owned by their own batches (D081 precedent).
+            new MaterialComponent(MaterialId.gt6Modern("tantalum_pentoxide"), 7),
+            new MaterialComponent(MaterialId.gt6Modern("pyrolusite"), 1)
+        )
+    );
+
+    // MT.OREMATS.Columbite, legacy id 9246, MT.java L3745:
+    // oredustelec(9246, "Columbite", SET_METALLIC, 65, 77, 14, 255,
+    // MORTAR, BLACKLISTED_SMELTER, WASHING_FIRESTONE)
+    // .addSourceOf(Nb,Mn).setMcfg(0, Nb2O5 7*U, MnO2 1*U)
+    public static final Material COLUMBITE = Material.alloy(
+        MaterialId.gt6Modern("columbite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(65, 77, 14, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE
+        ),
+        List.of(
+            // Components owned by their own batches (D081 precedent).
+            new MaterialComponent(MaterialId.gt6Modern("niobium_pentoxide"), 7),
+            new MaterialComponent(MaterialId.gt6Modern("pyrolusite"), 1)
+        )
+    );
+
+    // MT.Sapphire, legacy id 8304, MT.java L1380:
+    // sapphire ( 8304, "Sapphire" , 120, 120, 160, DYE_INDEX_Blue, "Saphire")
+    // .uumMcfg( 6, Al2O3 , 5*U) .aspects(TC.LUCRUM , 1)
+    public static final Material SAPPHIRE = Material.alloy(
+        MaterialId.gt6Modern("sapphire"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(120, 120, 160, 255),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("alumina"), 5)
+        )
+    );
+
     private StoneLayerOreMaterials() {
     }
 
@@ -193,7 +295,12 @@ public final class StoneLayerOreMaterials {
             MITHRIL,
             DIAMOND_PINK,
             BROWN_LIMONITE,
-            YELLOW_LIMONITE
+            YELLOW_LIMONITE,
+            STANNITE,
+            KESTERITE,
+            TANTALITE,
+            COLUMBITE,
+            SAPPHIRE
         );
     }
 }

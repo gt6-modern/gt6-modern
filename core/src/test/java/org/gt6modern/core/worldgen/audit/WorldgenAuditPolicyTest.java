@@ -215,12 +215,24 @@ class WorldgenAuditPolicyTest {
         // GEN_GEMS flag materials (incl. peridot) extend the derived set to
         // 109 ORE_FORMS families x 2 hosts + 57 small-ore materials x 2;
         // T127G task 8 (D094) adds 8 stone-layer ore primaries (117 x 2 +
-        // 114 = 348). Site materials outside the small-ore catalog keep
-        // failing small placement and fall through, mirroring the legacy
-        // oreSmall registration surface.
+        // 114 = 348); task 9 (D096) adds 5 inline-site primaries
+        // (122 x 2 + 114 = 358). Site materials outside the small-ore
+        // catalog keep failing small placement and fall through, mirroring
+        // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            348,
+            358,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+        );
+        // T127G task 9 (D096): the six spring fluid-body blocks are tracked
+        // alongside the ores so the audit digest covers spring generation.
+        org.junit.jupiter.api.Assertions.assertEquals(
+            6,
+            WorldgenAuditPolicy.GT6_SPRING_FLUID_BODIES.size()
+        );
+        assertTrue(
+            WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
+                NamespacedId.parse("gt6modern:watergeothermal")
+            )
         );
         assertTrue(
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
