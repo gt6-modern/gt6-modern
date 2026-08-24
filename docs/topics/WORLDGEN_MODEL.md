@@ -726,20 +726,22 @@ surface rocks generated.
 
 ## Stone-layer balance + fluid springs (task 9, D096)
 
-The layer list grows 8 → 26 entries (legacy list order). Legacy frequency is
+The layer list grows 8 → 27 entries (a two-slice concatenation with per-family legacy order kept inside each slice; fix-round I-2 adds the L299 limestone entry). Legacy frequency is
 entry share with no weight field, and many of the 123 legacy entries share one
 rock material — so duplicate materials became legal in the modern
 `StoneLayerDefinition`, each entry distinguished by a suffixed layer id
 (`basalt_primary`, `limestone_tungsten`, …) that serves as the audit identity.
-Eighteen new entries migrate every legacy registration whose fallback host is
+Nineteen new entries migrate every legacy registration whose fallback host is
 one of the 8 registered families AND whose inline `StoneLayerOres` table
 survives a clean install, carrying 71 sites verbatim (U/n divisor, legacy Y
 band under the y−64 remap, biome groups, `generateIndicators = T`). The
 selector's interior branch now runs the current layer's inline table exactly
 like legacy `tScan[3].mOres` (wide-window normal/small, no band-edge 50/50).
-Six sites stay deferred with their unregistered materials (fluorite_white,
+Seven sites stay deferred with their unregistered materials (fluorite_white,
 bromargyrite, dioptase, phosphorite, red phosphorus, alexandrite — the last
-is clean-install-live in legacy through an inverted HBM gate). Five primaries
+is clean-install-live in legacy through an inverted HBM gate — and Bone on
+the L299 entry migrated in fix-round I-2, whose legacy material Dolomite is
+unregistered so the entry carries the limestone family identity). Five primaries
 register T120-verbatim (stannite, kesterite, tantalite, columbite, sapphire),
 extending the ore-block surface 348 → 358.
 

@@ -21,7 +21,9 @@ class OverworldFluidSpringsTest {
         // Loader_Worldgen.java L782-L788, registration order:
         // extraheavy/heavy/medium/light oils at 1/400 with indicator 2,
         // natural gas at 1/200 with indicator 1, geothermal water at 1/100
-        // with indicator 3, lava at 1/200 with indicator 0.
+        // with indicator 3, lava at 1/200 with indicator 1
+        // [fix-round I-1: the legacy L788 constructor's 6th argument is 1,
+        // not 0].
         var springs = OverworldFluidSprings.springs();
         assertSpring(springs.get(0), "overworld.fluid.oil.extraheavy", 400,
             "gt6modern:liquid_extra_heavy_oil", 6000, 2);
@@ -36,7 +38,7 @@ class OverworldFluidSpringsTest {
         assertSpring(springs.get(5), "overworld.fluid.water", 100,
             "gt6modern:watergeothermal", 500, 3);
         assertSpring(springs.get(6), "overworld.fluid.lava", 200,
-            "minecraft:lava", 1000, 0);
+            "minecraft:lava", 1000, 1);
 
         Set<String> ids = new HashSet<>();
         for (FluidSpringDefinition spring : springs) {
@@ -45,9 +47,9 @@ class OverworldFluidSpringsTest {
             assertEquals(spring.bodyFluid().value(), spring.bodyBlock());
             assertTrue(spring.hasSpringFluid());
         }
-        // Only the lava spring has no indicator patch (legacy indicator
-        // type 0); the indicator surface itself is deferred (D096).
-        assertFalse(springs.get(6).hasIndicator());
+        // Every spring carries an indicator type (lava's is 1, fix-round
+        // I-1); the indicator surface itself is deferred (D096).
+        assertTrue(springs.get(6).hasIndicator());
         assertTrue(springs.get(5).hasIndicator());
     }
 

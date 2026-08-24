@@ -50,8 +50,10 @@ public final class OverworldFluidSprings {
         spring("overworld.fluid.water", 100,
             FluidId.gt6Modern("watergeothermal"), 500, 3),
         // L788 overworld.fluid.lava (Blocks.lava, 0, 200, 1, Lava 1000)
+        // [fix-round I-1: indicator is the legacy 1 (yellow/brown grass),
+        // not 0 - WorldgenFluidSpring constructor order L51]
         spring("overworld.fluid.lava", 200,
-            new FluidId("minecraft", "lava"), 1000, 0)
+            new FluidId("minecraft", "lava"), 1000, 1)
     );
 
     private OverworldFluidSprings() {

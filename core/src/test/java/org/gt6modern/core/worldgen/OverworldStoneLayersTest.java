@@ -10,9 +10,10 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 7 (D093) + task 9 (D096): the 26-entry Overworld stone-layer
- * slice locked in legacy list order, plus regression locks for the verbatim
- * legacy noise port (NoiseGenerator.java) and the task-9 inline ore tables.
+ * T127G task 7 (D093) + task 9 (D096): the 27-entry Overworld stone-layer
+ * slice locked as a two-slice concatenation with per-family legacy order
+ * kept inside each slice, plus regression locks for the verbatim legacy
+ * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
  */
 class OverworldStoneLayersTest {
 
@@ -21,8 +22,11 @@ class OverworldStoneLayersTest {
         List<StoneLayerDefinition> layers = OverworldStoneLayers.layers();
         // Task 7 first slice (8 entries, legacy first own-identity
         // appearances L231/L259/L278/L297/L342/L357/L367/L384) + task 9
-        // inline-ore slice (18 entries, legacy list order L237-L396).
-        assertEquals(26, layers.size());
+        // inline-ore slice (19 entries, per-family legacy order; fix-round
+        // I-2 adds limestone_sedimentary_5/L299). The composite is a
+        // two-slice concatenation, not the absolute legacy list order
+        // (review M-1).
+        assertEquals(27, layers.size());
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
@@ -30,6 +34,7 @@ class OverworldStoneLayersTest {
                 "basalt_hbm", "basalt_igneous_5", "basalt_primary",
                 "andesite_igneous_3", "andesite_primary",
                 "marble_ub", "marble_primary",
+                "limestone_sedimentary_5",
                 "limestone_chsl", "limestone_sedimentary_0",
                 "limestone_primary", "limestone_tungsten",
                 "granite_black_primary", "granite_red_primary",
@@ -104,7 +109,8 @@ class OverworldStoneLayersTest {
         // basalt_hbm 2 (fluorite_white deferred), basalt_igneous_5 3,
         // basalt_primary 4, andesite_igneous_3 0 (bromargyrite deferred),
         // andesite_primary 2, marble_ub 1 (dioptase deferred),
-        // marble_primary 6, limestone_chsl 1, limestone_sedimentary_0 3,
+        // marble_primary 6, limestone_sedimentary_5 0 (bone deferred,
+        // fix-round I-2), limestone_chsl 1, limestone_sedimentary_0 3,
         // limestone_primary 9, limestone_tungsten 9,
         // granite_black_primary 10, granite_red_primary 5,
         // granite_topaz 2, granite_apatite 2 (phosphorite/red phosphorus
@@ -117,6 +123,7 @@ class OverworldStoneLayersTest {
         assertEquals(2, byId("andesite_primary").inlineSites().size());
         assertEquals(1, byId("marble_ub").inlineSites().size());
         assertEquals(6, byId("marble_primary").inlineSites().size());
+        assertEquals(0, byId("limestone_sedimentary_5").inlineSites().size());
         assertEquals(1, byId("limestone_chsl").inlineSites().size());
         assertEquals(3, byId("limestone_sedimentary_0").inlineSites().size());
         assertEquals(9, byId("limestone_primary").inlineSites().size());
@@ -141,14 +148,14 @@ class OverworldStoneLayersTest {
         for (int x = 0; x < 256; x++) {
             for (int z = 0; z < 256; z += 3) {
                 for (int y = -60; y < 128; y += 5) {
-                    int index = noise.index(x, y, z, 26);
-                    assertTrue(index >= 0 && index < 26, () -> "index out of bounds: " + index);
+                    int index = noise.index(x, y, z, 27);
+                    assertTrue(index >= 0 && index < 27, () -> "index out of bounds: " + index);
                     reached.add(index);
                 }
             }
         }
         assertEquals(
-            java.util.stream.IntStream.rangeClosed(0, 25)
+            java.util.stream.IntStream.rangeClosed(0, 26)
                 .boxed()
                 .collect(java.util.stream.Collectors.toSet()),
             reached
@@ -165,8 +172,8 @@ class OverworldStoneLayersTest {
         for (int x = -64; x < 64; x += 7) {
             for (int y = -60; y < 120; y += 11) {
                 for (int z = -64; z < 64; z += 13) {
-                    int expected = first.index(x, y, z, 26);
-                    int actual = second.index(x, y, z, 26);
+                    int expected = first.index(x, y, z, 27);
+                    int actual = second.index(x, y, z, 27);
                     assertEquals(
                         expected,
                         actual,
@@ -195,7 +202,7 @@ class OverworldStoneLayersTest {
         StoneLayerNoise noise = new StoneLayerNoise(602214076000L, 0);
         Set<Integer> bands = new HashSet<>();
         for (int y = -60; y < 128; y++) {
-            bands.add(noise.index(1024, y, 1024, 26));
+            bands.add(noise.index(1024, y, 1024, 27));
         }
         Set<Integer> columnBands = Set.copyOf(bands);
         assertTrue(columnBands.size() >= 2, () -> "column shows no strata: " + columnBands);

@@ -12,22 +12,28 @@ import org.gt6modern.core.registry.NamespacedId;
  * legacy stone-layer list ({@code Loader_Worldgen.java} L110-L475,
  * {@code StoneLayer.LAYERS.add}).
  *
- * <p>Order = legacy list order (the noise index mapping is order-semantic).
- * Task 7 contributed the first 8 own-identity bare entries (L231 Basalt,
- * L259 Andesite, L278 Marble, L297 Limestone, L342 GraniteBlack, L357
- * GraniteRed, L367 Granite, L384 Diorite). Task 9 (D096) appends the next
- * auditable slice: 18 further entries of the same 8 already-registered rock
- * families - every legacy entry whose fallback host is a registered family
- * AND whose inline {@code StoneLayerOres} table survives in a clean install.
- * Legacy mod-hosted entries fall back to the GT block when the host mod is
- * absent but keep their ore table, so their tables are clean-install-live;
- * sites whose ore material is not yet registered are not carried (recorded
- * in D096 as deferred sites). Selection rationale: material-ready first -
- * each entry below needs at most the five new primaries registered by this
- * batch's {@code StoneLayerOreMaterials} extension.</p>
+ * <p>Order = a two-slice concatenation with per-family legacy order kept
+ * inside each slice (the noise index mapping is order-semantic; absolute
+ * list parity stays deferred to the complete list, D093/D096(a) - e.g.
+ * basalt_hbm is legacy position 7 but sits after the 8 task-7 entries
+ * here). Task 7 contributed the first 8 own-identity bare entries (L231
+ * Basalt, L259 Andesite, L278 Marble, L297 Limestone, L342 GraniteBlack,
+ * L357 GraniteRed, L367 Granite, L384 Diorite). Task 9 (D096) appends the
+ * next auditable slice: 19 further entries of the same 8 already-registered
+ * rock families - every legacy entry whose fallback host is a registered
+ * family AND whose inline {@code StoneLayerOres} table survives in a clean
+ * install (fix-round I-2: including L299, whose only site defers with its
+ * unregistered Bone material - the entry still migrates for its frequency
+ * share). Legacy mod-hosted entries fall back to the GT block when the
+ * host mod is absent but keep their ore table, so their tables are
+ * clean-install-live; sites whose ore material is not yet registered are
+ * not carried (recorded in D096 as deferred sites). Selection rationale:
+ * material-ready first - each entry below needs at most the five new
+ * primaries registered by this batch's {@code StoneLayerOreMaterials}
+ * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (26
+ * modern slice's distribution toward legacy's within these families (27
  * entries now, legacy 123 - absolute parity stays deferred to the complete
  * list, D093; the bare mod-host entries without ore tables are NOT added,
  * so family shares are still partially compressed, D096).</p>
@@ -109,6 +115,16 @@ public final class OverworldStoneLayers {
             site("chalcopyrite", 8, 0, 20),
             // L294 Pyrite U12 0-30
             site("pyrite", 12, 0, 30)),
+        // L299 Limestone (UB sedimentaryStone 5+8 host -> Limestone
+        // fallback) [fix-round I-2: initially missed by the task-9 slice;
+        // controller ruling (a) migrates it for its frequency share].
+        // Legacy material is MT.Dolomite (not registered) - the entry
+        // carries the limestone family identity of its fallback block;
+        // interface pairs keyed on Dolomite stay deferred with the
+        // material batch. L300 Bone U8 30-60: material not registered ->
+        // the only site is deferred (D096; andesite_igeous_3 precedent).
+        entry("limestone_sedimentary_5", "limestone"),
+        // L303-L306 Limestone mod hosts (PFAA/EB/BoP/CHSL): deferred.
         // L307 Limestone (CHSL limestone host -> Limestone fallback):
         entry("limestone_chsl", "limestone",
             // L308 NaCl U8 40-80 (dual-block target; clean install ->
