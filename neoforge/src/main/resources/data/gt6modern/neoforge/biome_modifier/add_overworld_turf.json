@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#gt6modern:decor_biomes/swamp",
+  "features": "gt6modern:turf",
+  "step": "local_modifications"
+}

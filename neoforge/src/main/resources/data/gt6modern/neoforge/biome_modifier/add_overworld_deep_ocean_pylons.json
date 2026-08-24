@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#gt6modern:decor_biomes/deep_ocean",
+  "features": "gt6modern:deep_ocean_pylons",
+  "step": "local_modifications"
+}

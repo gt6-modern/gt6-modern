@@ -50,6 +50,15 @@ public final class Gt6Blocks {
     // per GT-owned spring fluid; the lava spring uses the vanilla block).
     private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
         registerFluidBodyBlocks();
+    // T127G task 10 (D097): the W-G/H decoration blocks (31 blocks:
+    // prismarine pair, 3 GT sands, peat, 4 ground logs, 9 tree log/leaves
+    // pairs, sticks, glowtus, bush).
+    private static final Map<ResourceLocation, Supplier<Block>> DECOR_BLOCKS =
+        registerDecorBlocks();
+    // T127G task 10 (D097): the three surface-water fluid blocks (sea
+    // water, river water, dirty water) bound to the T127C fluids.
+    private static final Map<ResourceLocation, Supplier<Block>> SURFACE_WATER_BLOCKS =
+        registerSurfaceWaterBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation SURFACE_ROCK_ID =
@@ -144,6 +153,32 @@ public final class Gt6Blocks {
         return FLUID_BODY_BLOCKS.size();
     }
 
+    /** T127G task 10 (D097): the decoration blocks (audit access). */
+    public static Map<ResourceLocation, Supplier<Block>> decorBlocks() {
+        return DECOR_BLOCKS;
+    }
+
+    /** T127G task 10 (D097): the surface-water fluid blocks (audit access). */
+    public static Map<ResourceLocation, Supplier<Block>> surfaceWaterBlocks() {
+        return SURFACE_WATER_BLOCKS;
+    }
+
+    /** The decoration block for a core catalog id, or null. */
+    public static Block decorBlock(org.gt6modern.core.registry.NamespacedId id) {
+        Supplier<Block> block = DECOR_BLOCKS.get(
+            ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path())
+        );
+        return block == null ? null : block.get();
+    }
+
+    /** The surface-water fluid block for a core catalog id, or null. */
+    public static Block surfaceWaterBlock(org.gt6modern.core.registry.NamespacedId id) {
+        Supplier<Block> block = SURFACE_WATER_BLOCKS.get(
+            ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path())
+        );
+        return block == null ? null : block.get();
+    }
+
     public static Map<ResourceLocation, Supplier<Block>> catalogFormBlocks() {
         return CATALOG_FORM_BLOCKS;
     }
@@ -166,6 +201,7 @@ public final class Gt6Blocks {
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
         ids.addAll(MACHINE_BLOCKS.keySet());
         ids.addAll(STONE_LAYER_BLOCKS.keySet());
+        ids.addAll(DECOR_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
     }
@@ -372,6 +408,132 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(blocks);
     }
 
+    /**
+     * T127G task 10 (D097): the W-G/H decoration block family. The log
+     * blocks are {@code RotatedPillarBlock}s so the ground-log axis cases
+     * and tree trunks keep their orientation; everything else is a plain
+     * block (the bush multi-tile geometry and the glowtus light assets
+     * are deferred domains, D097). Hardness follows the legacy families:
+     * logs/leaves ride the vanilla wood/leaves tiers, sands/peat the
+     * shovel tiers, prismarine the stone tier.
+     */
+    private static Map<ResourceLocation, Supplier<Block>> registerDecorBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        // Prismarine pair (BlocksGT.PrismarineDark/PrismarineLight).
+        registerSimpleDecor(blocks, "prismarine_dark",
+            BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.STONE));
+        registerSimpleDecor(blocks, "prismarine_light",
+            BlockBehaviour.Properties.of().strength(1.5F, 6.0F).sound(SoundType.STONE));
+        // The three GT sand variants (BlockSands.java L34-L36).
+        for (var sand : org.gt6modern.core.worldgen.OverworldBlackSand.SAND_VARIANTS) {
+            registerSimpleDecor(blocks, sand.path(),
+                BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.SAND));
+        }
+        // Peat (BlocksGT.Diggables meta 2).
+        registerSimpleDecor(blocks, "peat",
+            BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL));
+        // The four ground logs (BlocksGT.Log1 metas 0-3).
+        for (var variant : org.gt6modern.core.worldgen.OverworldGroundLogs.VARIANTS) {
+            registerLogDecor(blocks, variant.blockId().path());
+        }
+        // The nine tree log/leaves pairs (BlocksGT.LogA/B/C + Leaves).
+        for (var species : org.gt6modern.core.worldgen.OverworldTrees.SPECIES) {
+            registerLogDecor(blocks, species.logBlock().path());
+            registerSimpleDecor(blocks, species.leavesBlock().path(),
+                BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
+                    .sound(SoundType.GRASS).noOcclusion().isValidSpawn(
+                        (state, level, pos, entity) -> false
+                    ).isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false));
+        }
+        // Sticks (MTE 32756 equivalent; drops the vanilla stick).
+        registerSimpleDecor(blocks, "sticks",
+            BlockBehaviour.Properties.of().strength(0.1F, 0.1F)
+                .sound(SoundType.WOOD).noOcclusion());
+        // Glowtus (16-variant property block).
+        Supplier<Block> glowtus = Gt6Registries.BLOCKS.register(
+            "glowtus",
+            () -> new org.gt6modern.neoforge.block.GlowtusBlock(
+                BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
+                    .sound(SoundType.GRASS).noCollission().noOcclusion()
+                    .lightLevel(state -> 7)
+            )
+        );
+        if (blocks.put(ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "glowtus"), glowtus) != null) {
+            throw new IllegalStateException("Duplicate glowtus Block");
+        }
+        // Bush (MTE 32759; geometry/berry behavior deferred, D097).
+        registerSimpleDecor(blocks, "bush",
+            BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
+                .sound(SoundType.GRASS).noOcclusion());
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static void registerSimpleDecor(
+        Map<ResourceLocation, Supplier<Block>> blocks, String path,
+        BlockBehaviour.Properties properties
+    ) {
+        Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(path, properties);
+        if (blocks.put(ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, path), block) != null) {
+            throw new IllegalStateException("Duplicate decor Block: " + path);
+        }
+    }
+
+    private static void registerLogDecor(
+        Map<ResourceLocation, Supplier<Block>> blocks, String path
+    ) {
+        Supplier<Block> block = Gt6Registries.BLOCKS.register(
+            path,
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(
+                BlockBehaviour.Properties.of().strength(2.0F, 2.0F).sound(SoundType.WOOD)
+            )
+        );
+        if (blocks.put(ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, path), block) != null) {
+            throw new IllegalStateException("Duplicate decor log Block: " + path);
+        }
+    }
+
+    /**
+     * T127G task 10 (D097): one {@code LiquidBlock} per surface-water
+     * fluid (sea water / river water / dirty water, Loader_Blocks.java
+     * L135-L138), bound to the T127C fluid registration. No BlockItems,
+     * like the spring body blocks.
+     */
+    private static Map<ResourceLocation, Supplier<Block>> registerSurfaceWaterBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (var pass : org.gt6modern.core.worldgen.OverworldSurfaceWaters.PASSES) {
+            var fluidId = org.gt6modern.core.fluid.FluidId.gt6Modern(
+                pass.blockId().path()
+            );
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, pass.blockId().path()
+            );
+            Supplier<net.neoforged.neoforge.fluids.BaseFlowingFluid> source =
+                () -> (net.neoforged.neoforge.fluids.BaseFlowingFluid)
+                    org.gt6modern.neoforge.fluid.Gt6Fluids.source(fluidId).get();
+            Supplier<Block> block = Gt6Registries.BLOCKS.register(
+                id.getPath(),
+                () -> new net.minecraft.world.level.block.LiquidBlock(
+                    source.get(),
+                    BlockBehaviour.Properties.of()
+                        .replaceable()
+                        .liquid()
+                        .strength(100.0F, 1000.0F)
+                        .noLootTable()
+                )
+            );
+            if (blocks.put(id, block) != null) {
+                throw new IllegalStateException(
+                    "Duplicate surface-water Block registration: " + id
+                );
+            }
+        }
+        return Collections.unmodifiableMap(blocks);
+    }
+
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
@@ -477,6 +639,45 @@ public final class Gt6Blocks {
                     + FLUID_BODY_BLOCKS.size()
             );
         }
+        // T127G task 10 (D097): 31 decoration blocks (prismarine 2, sands
+        // 3, peat 1, ground logs 4, tree logs+leaves 18, plants 3) + 3
+        // surface-water fluid blocks (no BlockItems).
+        if (DECOR_BLOCKS.size() != 31) {
+            throw new IllegalStateException(
+                "Expected 31 decoration Blocks, found " + DECOR_BLOCKS.size()
+            );
+        }
+        if (SURFACE_WATER_BLOCKS.size() != 3) {
+            throw new IllegalStateException(
+                "Expected 3 surface-water Blocks, found "
+                    + SURFACE_WATER_BLOCKS.size()
+            );
+        }
+        DECOR_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException(
+                    "Decoration Block registry mismatch: " + id
+                );
+            }
+            if (block.get().asItem()
+                    != Gt6Items.decorBlockItems().get(id).get()) {
+                throw new IllegalStateException(
+                    "Decoration Block does not resolve to its BlockItem: " + id
+                );
+            }
+        });
+        SURFACE_WATER_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException(
+                    "Surface-water Block registry mismatch: " + id
+                );
+            }
+            if (block.get().asItem() != net.minecraft.world.item.Items.AIR) {
+                throw new IllegalStateException(
+                    "Surface-water Block must not have a BlockItem: " + id
+                );
+            }
+        });
         FLUID_BODY_BLOCKS.forEach((id, block) -> {
             if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
                 throw new IllegalStateException(

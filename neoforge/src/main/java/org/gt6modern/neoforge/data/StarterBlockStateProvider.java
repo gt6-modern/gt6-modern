@@ -53,6 +53,32 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             block.get(),
             new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
         ));
+        // T127G task 10 (D097): decoration blocks. Plain placeholder cubes
+        // for everything except the pillar logs (axis variants) and the
+        // glowtus (the 16-variant property reuses one placeholder model).
+        Gt6Blocks.decorBlocks().forEach((id, block) -> {
+            String path = id.getPath();
+            if (block.get() instanceof net.minecraft.world.level.block.RotatedPillarBlock) {
+                ModelFile side = models().cubeAll(path, mcLoc("block/oak_log"));
+                ModelFile end = models().cubeAll(path + "_top", mcLoc("block/oak_log_top"));
+                axisBlock(
+                    (net.minecraft.world.level.block.RotatedPillarBlock) block.get(),
+                    side, end
+                );
+                simpleBlockItem(block.get(), side);
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock glowtus) {
+                ModelFile flower = models().cross(path, mcLoc("block/red_mushroom"));
+                getVariantBuilder(glowtus).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(flower).build()
+                );
+                simpleBlockItem(block.get(), flower);
+            } else {
+                simpleBlockWithItem(
+                    block.get(), models().cubeAll(path, mcLoc("block/stone"))
+                );
+            }
+        });
         horizontalBlock(
             Gt6Blocks.KINETIC_CRUSHER.get(),
             state -> machineStateModel(

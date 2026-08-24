@@ -115,7 +115,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(2_929, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093), +10 T127G task 9 inline-site ores (D096)
+        assertEquals(2_960, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093), +10 T127G task 9 inline-site ores (D096), +31 T127G task 10 decoration blocks (D097)
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

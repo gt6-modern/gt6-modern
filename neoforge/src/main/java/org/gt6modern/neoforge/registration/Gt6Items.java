@@ -58,6 +58,10 @@ public final class Gt6Items {
         registerDeepslateOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> SMALL_ORE_ITEMS =
         registerSmallOreItems();
+    // T127G task 10 (D097): BlockItems for the decoration blocks (the
+    // surface-water fluid blocks deliberately have none).
+    private static final Map<ResourceLocation, Supplier<? extends Item>> DECOR_ITEMS =
+        registerDecorItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
     // T127G task 7 (D093): stone-layer block items (8 rocks x 2 hosts).
@@ -167,6 +171,11 @@ public final class Gt6Items {
 
     public static Map<ResourceLocation, Supplier<? extends Item>> stoneLayerBlockItems() {
         return STONE_LAYER_ITEMS;
+    }
+
+    /** T127G task 10 (D097): the decoration BlockItems. */
+    public static Map<ResourceLocation, Supplier<? extends Item>> decorBlockItems() {
+        return DECOR_ITEMS;
     }
 
     public static Map<ResourceLocation, Supplier<? extends Item>> catalogFormItems() {
@@ -375,6 +384,19 @@ public final class Gt6Items {
     }
 
     /** T127G task 7 (D093): stone-layer block items for the Overworld slice. */
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerDecorItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        Gt6Blocks.decorBlocks().forEach((id, block) -> {
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), block, new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate decoration Item: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
     private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {

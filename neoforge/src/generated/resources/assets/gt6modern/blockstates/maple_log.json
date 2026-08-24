@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "gt6modern:block/maple_log_top",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "gt6modern:block/maple_log"
+    },
+    "axis=z": {
+      "model": "gt6modern:block/maple_log_top",
+      "x": 90
+    }
+  }
+}

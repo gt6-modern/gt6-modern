@@ -760,3 +760,104 @@ surface, D091 precedents) — the body-only shape equals the legacy
 config-off `mSpringFluid == NF` install. The audit tracks the six body
 blocks in `GT6_SPRING_FLUID_BODIES` so the deterministic digest covers
 spring generation; both drivers count them separately from the ore total.
+
+
+## Overworld decoration: trees, logs, plants, water (task 10, D097)
+
+The W-G/H batch ports the 22 remaining Overworld decoration registrations
+of Loader_Worldgen.java L576-L633 (no Nether decor, no TC flowers —
+PHASE_13).
+
+**Surface water (3).** One Feature, `gt6modern:surface_water`, whose
+configuration selects the pass; three placed features + three biome
+modifiers whose ids sort ocean < river < swamp, mirroring the legacy
+registration-order contract (each class file carries the warning
+comment). Each pass classifies every column top-first (sea level down to
+Y1) through the pure `SurfaceWaterColumnPlanner`: the first
+opaque-render block stops the scan, every water cell above it is
+rewritten with the pass's `LiquidBlock` (sea_water / riverwater /
+water_dirty, bound to the T127C fluids; no BlockItems). The swamp pass
+additionally accepts cells that are already GT surface water in
+swamp-tagged columns — the legacy `BlockWaterlike` branch that lets
+swamp water overwrite river/ocean water. Y anchoring is
+`WorldGenLevel#getSeaLevel()` (63), not the legacy hardcoded 62. The
+features run at the `lakes` decoration step (the aquifer water already
+exists, the ore passes have not run yet). The legacy first-cell
+placement gate (a 1.7.10 flow-tick guard) collapses to plain setBlock
+flag-2 writes (D097(g)).
+
+**Deep-ocean pylons (1).** `gt6modern:deep_ocean_pylon` rolls the
+chunk-local anchor (3+rnd9, 30+rnd9, 3+rnd9) — the legacy absolute
+Y30-38 band — requires water at the anchor, and reads the cellular
+noise at (minX+8, 32, minZ+8) through the bit-identical
+`StoneLayerNoise` port. Noise 12/13 places the dark prismarine
+double-pyramid with per-body 1/8 Garnierite rolls at the upper mirrored
+cells; 14/15 places the light prismarine body without ore embedding —
+MnO2/Pyrolusite is not in the material registry (D096-style
+material-readiness slicing, D097(b)); 0-11 places nothing. The pure
+`DeepOceanPylonPlanner` emits the 406-cell body in the exact legacy
+RNG order (203 rolls).
+
+**Black sand (1) and turf (1).** `gt6modern:black_sand` (1/64 chunk
+roll; river-tagged and not ocean-beach/swamp-tagged) and
+`gt6modern:turf` (1/32; swamp) walk the 48x48 `ClayPitShape`
+footprint from (minX-16, minZ-16) and replace at most two cells per
+column between seaLevel-12 and seaLevel+1 through the shared pure
+`DecorColumnReplacement` ladder (already-generated counting, the
+wood/gourd guard, the rock pass-through). Black sand targets
+dirt/coarse/gravel/sand/clay with the noise-selected GT sand variant
+(`StoneLayerNoise` at (minX/4, 360, minZ/4), option count 3 — the
+family has THREE metas, BlockSands.java L34-L36; the task brief's
+16-variant claim is corrected in D097(a)); turf targets the dirt family
+with peat. Legacy GT gravel/sand-hosted ore targets have no modern
+counterparts (D097(e)); `checkForMajorWorldgen` yields are empty
+(D097(c)).
+
+**Ground logs (4).** `gt6modern:ground_log` iterates the four variants
+(dry/rotten/mossy/frozen) with their (amount, probability) pairs and
+biome-tag unions over the ported `WorldgenOnSurface` sky-ray
+(`OnSurfaceTargetScan`: amount random target cells, 1/probability
+rolls, the min(height-2, seaLevel-1) .. min(height-1, 2*minH+16) scan
+window, farmland stop, fluid contacts reaching the placement callback).
+The contact gates and formations are the pure `GroundLogShape`: three
+nextInt(3) axis cases (vertical pillar, X row, Z row) with optional
+fifth cells, the rotten water-surface ladder (the short-circuited
+aY<tY disjunctions) and the mossy mushroom rolls (one boolean per
+candidate cell, red/brown coin). The log blocks are
+`RotatedPillarBlock`s oriented per the axis case.
+
+**Trees (9).** `gt6modern:gt6_tree` grows the species at sky-ray
+contacts on grass/dirt: the nine sapling `grow` shapes are ported
+verbatim into the pure `TreeShapePlanner` (dy relative to the legacy
+contact cell; the trunk overwrites the sapling cell above the ground;
+product-filter rings, the bluespruce circular cone i*i+j*j < k*k*0.2
+and its podzol skirt, the coconut diagonal-cross arms, the hazel fixed
+height 4). The legacy pre-growth canPlaceTree sweeps are plan
+preconditions. The rubber resin-hole slot places a plain log (TE
+deferred, D091/D097(d)); the coconut exclusion ladder and the
+rainbowood 1/8192 fallback roll are chunk-gated; rainbowood's biome tag
+is empty (the Thaumcraft "Enchanted Forest" has no vanilla member), so
+only the fallback roll can fire.
+
+**Plants (3).** `gt6modern:surface_plant`: sticks (the sticky x3/x2/x1
+biome multiplier ladder; grass/dirt contact; the block drops the
+vanilla stick — legacy MTE 32756), glowtus (jungle-gated; water contact
+with air above; the flower one above the water with a random 0-15
+variant blockstate — legacy 16 metas) and bush (plains/woods; the
+core+spread+side geometry of WorldgenBushes with grass converting to
+dirt; the berry is the clean-install BushesGT default, string —
+CS.java L1590, D097(d)).
+
+**Biome mapping.** The legacy BIOMES_* name sets map onto 17
+`gt6modern:decor_biomes/*` tags through their vanilla 1.21.1
+successors (D097(f)); mod-only names (Enchanted Forest, Fire Swamp,
+Wasteland Forest, …) have no member. The gates evaluate the
+contact-position biome (vegetation) or the column biome (black
+sand/turf) — the legacy chunk biome-NAME-set unions collapse to a
+single biome in the tag model.
+
+**Audit.** The 34 new blocks (3 water + 2 prismarine + 3 sands + peat +
+4 ground logs + 18 tree logs/leaves + 3 plants) are tracked in
+`GT6_DECOR_BLOCKS` so the deterministic digest covers decoration
+generation; both audit drivers count them separately from the ore total
+(`decor_blocks` summary field).

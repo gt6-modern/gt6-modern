@@ -280,8 +280,28 @@ $springFluidIds = @(
     'gt6modern:liquid_medium_oil', 'gt6modern:liquid_light_oil',
     'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal'
 )
+# T127G task 10 (D097): decoration blocks (water/prismarine/sands/peat/
+# logs/leaves/plants) are tracked for digest coverage but are not ore.
+$decorBlockIds = @(
+    'gt6modern:sea_water', 'gt6modern:riverwater', 'gt6modern:water_dirty',
+    'gt6modern:prismarine_dark', 'gt6modern:prismarine_light',
+    'gt6modern:sand_magnetite', 'gt6modern:sand_basaltic_mineral',
+    'gt6modern:sand_granitic_mineral', 'gt6modern:peat',
+    'gt6modern:log_dry', 'gt6modern:log_rotten', 'gt6modern:log_mossy',
+    'gt6modern:log_frozen',
+    'gt6modern:rubber_log', 'gt6modern:rubber_leaves',
+    'gt6modern:maple_log', 'gt6modern:maple_leaves',
+    'gt6modern:willow_log', 'gt6modern:willow_leaves',
+    'gt6modern:bluemahoe_log', 'gt6modern:bluemahoe_leaves',
+    'gt6modern:hazel_log', 'gt6modern:hazel_leaves',
+    'gt6modern:cinnamon_log', 'gt6modern:cinnamon_leaves',
+    'gt6modern:coconut_log', 'gt6modern:coconut_leaves',
+    'gt6modern:rainbowood_log', 'gt6modern:rainbowood_leaves',
+    'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
+    'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush'
+)
 foreach ($key in $totals.Keys) {
-    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key)) {
+    if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key) -and -not $decorBlockIds.Contains($key)) {
         $gt6 += $totals[$key]
     }
 }
@@ -290,6 +310,11 @@ foreach ($key in $totals.Keys) {
 $springFluidBodies = [long]0
 foreach ($id in $springFluidIds) {
     if ($totals.ContainsKey($id)) { $springFluidBodies += $totals[$id] }
+}
+# T127G task 10 (D097): decoration blocks, counted separately.
+$decorBlocks = [long]0
+foreach ($id in $decorBlockIds) {
+    if ($totals.ContainsKey($id)) { $decorBlocks += $totals[$id] }
 }
 
 if ($AuditMode -eq 'vanilla_baseline') {
@@ -353,6 +378,7 @@ $combined = [ordered]@{
     vanilla_tracked_ore_blocks = $vanilla
     gt6_ore_blocks = $gt6
     spring_fluid_body_blocks = $springFluidBodies
+    decor_blocks = $decorBlocks
     surface_rock_count = [long]$firstSurface.observed_surface_rocks
     first_surface_rock_digest = $firstSurface.deterministic_digest
     second_surface_rock_digest = $secondSurface.deterministic_digest
@@ -377,6 +403,7 @@ $markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
 $markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
 $markdown += "- GT6 自有矿石方块数：$gt6"
 $markdown += "- 流体泉体方块数（task 9 D096，单独计）：$springFluidBodies"
+$markdown += "decor blocks (task 10 D097, separate): $decorBlocks"
 if ($AuditMode -eq 'gt6_replacement') {
     $markdown += "- 地表岩石数：$($firstSurface.observed_surface_rocks)"
     $markdown += "- 地表岩石坐标+载荷摘要：``$($firstSurface.deterministic_digest)``"

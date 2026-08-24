@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#gt6modern:decor_biomes/river",
+  "features": "gt6modern:river_water",
+  "step": "lakes"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#gt6modern:decor_biomes/ocean",
+  "features": "gt6modern:ocean_water",
+  "step": "lakes"
+}

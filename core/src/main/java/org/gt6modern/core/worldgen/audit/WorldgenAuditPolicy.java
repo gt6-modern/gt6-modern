@@ -69,6 +69,50 @@ public final class WorldgenAuditPolicy {
         "gt6modern:gas_natural_gas",
         "gt6modern:watergeothermal"
     );
+    /**
+     * T127G task 10 (D097): the decoration blocks of the W-G/H batch -
+     * the three surface-water fluid blocks, the prismarine pylon pair,
+     * the three GT sand variants, peat, the four ground logs, the nine
+     * tree log/leaves pairs, and the sticks/glowtus/bush plant blocks
+     * (34 blocks). Tracked so the audit digest covers the decoration
+     * placements; counted separately from ore by the qa scripts.
+     */
+    public static final Set<NamespacedId> GT6_DECOR_BLOCKS = ids(
+        "gt6modern:sea_water",
+        "gt6modern:riverwater",
+        "gt6modern:water_dirty",
+        "gt6modern:prismarine_dark",
+        "gt6modern:prismarine_light",
+        "gt6modern:sand_magnetite",
+        "gt6modern:sand_basalt_mineral",
+        "gt6modern:sand_granitic_mineral",
+        "gt6modern:peat",
+        "gt6modern:log_dry",
+        "gt6modern:log_rotten",
+        "gt6modern:log_mossy",
+        "gt6modern:log_frozen",
+        "gt6modern:rubber_log",
+        "gt6modern:rubber_leaves",
+        "gt6modern:maple_log",
+        "gt6modern:maple_leaves",
+        "gt6modern:willow_log",
+        "gt6modern:willow_leaves",
+        "gt6modern:bluemahoe_log",
+        "gt6modern:bluemahoe_leaves",
+        "gt6modern:hazel_log",
+        "gt6modern:hazel_leaves",
+        "gt6modern:cinnamon_log",
+        "gt6modern:cinnamon_leaves",
+        "gt6modern:coconut_log",
+        "gt6modern:coconut_leaves",
+        "gt6modern:rainbowood_log",
+        "gt6modern:rainbowood_leaves",
+        "gt6modern:bluespruce_log",
+        "gt6modern:bluespruce_leaves",
+        "gt6modern:sticks",
+        "gt6modern:glowtus",
+        "gt6modern:bush"
+    );
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
 
     static {
@@ -79,6 +123,7 @@ public final class WorldgenAuditPolicy {
         all.addAll(VANILLA_NOISE_VEIN_RAW_BLOCKS);
         all.addAll(GT6_REPLACEMENT_ORES);
         all.addAll(GT6_SPRING_FLUID_BODIES);
+        all.addAll(GT6_DECOR_BLOCKS);
         ALL_TRACKED_ORES = Set.copyOf(all);
     }
 

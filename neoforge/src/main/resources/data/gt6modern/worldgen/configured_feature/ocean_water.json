@@ -1,0 +1,6 @@
+{
+  "type": "gt6modern:surface_water",
+  "config": {
+    "kind": "ocean"
+  }
+}

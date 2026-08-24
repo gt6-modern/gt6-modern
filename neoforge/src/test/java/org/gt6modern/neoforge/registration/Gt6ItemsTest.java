@@ -24,6 +24,10 @@ class Gt6ItemsTest {
         assertEquals(358, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
+        // T127G task 10 (D097): 31 decoration BlockItems (prismarine 2,
+        // sands 3, peat 1, ground logs 4, tree logs+leaves 18, plants 3);
+        // the surface-water fluid blocks have no BlockItems.
+        assertEquals(31, Gt6Items.decorBlockItems().size());
         assertEquals(
             Gt6Blocks.stoneLayerBlocks().keySet(),
             Gt6Items.stoneLayerBlockItems().keySet()
