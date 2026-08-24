@@ -46,7 +46,8 @@
 - **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。
 - **分支纪律**：代码改动一律在任务分支（`agent/<agent-id>/<task>`，如 `agent/dsh-glm/t127g-w-f`）上进行并 push 该分支。**任何任务/修复轮不得直推 main**。多 agent 场景下分支名在 CLAIMS 认领行声明。
 - **合并流程**：任务分支完成后，由控制者（或任务 agent 在控制者指令下）**发起 PR（合并请求）到 main**：PR 描述含任务简报路径、verifier 结论路径、分支统计摘要。PR 合并前置：①verifier 审查通过（或定向复审可关）；②CI/本地 `gradle test build` 全绿。控制者代理合并（本地 merge 或 gh/github_pr_create 均可），合并即任务终态，CLAIMS 的 Done/Elapsed 随合并回填。
-- **协调文档豁免**：`docs/COORDINATION/**`、`docs/WORKFLOW/**`、`HANDOFF.md`、`docs/PLANS/**` 等协调面/流程文档的修改可直接提交并推送 main（认领、裁定、规则更新需要立即对所有 agent 可见，走分支会延迟协调效果）；同文件冲突时 fetch+融合两侧保留。
+- **协调文档豁免**：`docs/COORDINATION/**`、`docs/WORKFLOW/**`、`HANDOFF.md`、`docs/PLANS/**` 等协调面/流程文档的修改可直接提交并推送 main（认领、裁定、规则更新需要立即对所有 agent 可见，走分支会延迟协调效果）。**豁免操作规程**：先 `git fetch origin` → 只 `git add <豁免路径>` → 单独提交 → push main；同一提交混入任何非豁免文件即违规。同文件冲突时 fetch+融合两侧保留。
+- **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（豁免提交应只含豁免文件）——任一不符立即中止。
 - 多 agent 并行时先读 `docs/COORDINATION/CLAIMS.md`（认领广播协议）。
 - 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
 - 运行日志类文件（gametest_run*.txt、tasks_check.txt）不入库。
