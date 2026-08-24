@@ -644,6 +644,42 @@ generalization of legacy's Y<24 DEEPSLATE special case. 8 rock materials
 register T120-verbatim in core `StoneLayerMaterials` (no form tags this
 batch); 16 blocks/16 items self-drop (D008 policy).
 
+Task 8 (D095) adds the ore pass. For every replaceable host the feature
+now keeps the legacy 7-slot stratum window (tScan[k] ↔ stratum at Y+k-2)
+and consults the pure core `StoneLayerOreSelector` before stone
+replacement: stratum interiors would use the layer's inline table (all 8
+migrated rocks still have empty tables — the 156 inline sites defer with
+their layers), stratum interfaces use the directed conversion map, and
+deepslate-family hosts use the DEEPSLATE special table first, falling
+through to the stratum tables when no site fires (D095(a): legacy gated
+that table on the selected layer carrying mNoDeep below Y 24, which none
+of the 8 rocks does, so the host-based split is the only way the table
+can be live at all in the modern deepslate zone). Chances keep the exact
+legacy semantics: every site's chance is U/n with U = 648648000
+(CS.java L120), re-derived by the same integer division as the compiled
+constants, and the roll order is band short-circuit → one
+nextInt(U) → biome check → first-success/fall-through (a failed host-aware
+block resolution falls through, so small-variant sites of materials
+outside the 57-material small-ore catalog behave like legacy's missing
+oreSmall registration). Interface `set` placement keeps the band-edge
+rule (small at the first/last Y of the band, 50/50 nextBoolean in the
+interior). The migrated slice is the 36 unconditional DEEPSLATE sites
+(L62-L97; the 6 mod-gated slots are absent as in a clean install) plus
+the interface entries whose both rock endpoints are migrated layers — 11
+site lines over 9 directed entries (limestone↔basalt, granite_black↔
+marble, granite_black→basalt topbottom single-direction,
+granite_black↔granite, granite_black↔granite_red). Biome gating is 19
+`gt6modern:stone_layer_biomes/*` tags carrying the reviewed 1.7.10 →
+1.21.1 successor mapping of the legacy BIOMES_* name sets (the
+mod-hosted VOLCANIC/MAGICAL/RADIOACTIVE groups are intentionally empty —
+clean-install parity). 8 primaries register T120-verbatim
+(amethyst/topaz/tanzanite/blue_topaz/mithril/pink_diamond/brown and
+yellow limonite; Mithril's fictional Magic component follows the D081
+precedent), extending the ore-block surface 332 → 348. Still deferred
+with the next layer batches: the 156 inline sites, the interface pairs of
+unmigrated rocks, indicator rocks (1/128), random small gems (1/100),
+the mNoDeep substitution itself and the per-layer config gating.
+
 ## Overworld surface rocks (W-F1, D094)
 
 `overworld.rocks` is a surface scheduler, not an ore-vein indicator in this
