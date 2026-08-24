@@ -13,6 +13,7 @@ import org.gt6modern.core.worldgen.audit.WorldgenAuditMode;
 /** Strict environment-owned request for the isolated dedicated-server audit lane. */
 public record WorldgenAuditRequest(
     WorldgenAuditMode mode,
+    NamespacedId dimension,
     Path outputDirectory,
     String configurationDigest,
     int minimumChunkX,
@@ -24,6 +25,8 @@ public record WorldgenAuditRequest(
     int gridSpacingChunks
 ) {
     public static final String MODE_ENV = "GT6_WORLDGEN_AUDIT_MODE";
+    /** T127G-W-I2 (D100): audit window dimension (default minecraft:overworld). */
+    public static final String DIMENSION_ENV = "GT6_WORLDGEN_AUDIT_DIMENSION";
     public static final String OUTPUT_ENV = "GT6_WORLDGEN_AUDIT_OUTPUT";
     public static final String CONFIG_DIGEST_ENV = "GT6_WORLDGEN_AUDIT_CONFIG_DIGEST";
     public static final String MINIMUM_CHUNK_X_ENV = "GT6_WORLDGEN_AUDIT_MIN_CHUNK_X";
@@ -36,6 +39,13 @@ public record WorldgenAuditRequest(
 
     public WorldgenAuditRequest {
         Objects.requireNonNull(mode, "mode");
+        dimension = Objects.requireNonNull(dimension, "dimension");
+        if (!org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy
+                .AUDITED_DIMENSIONS.contains(dimension)) {
+            throw new IllegalArgumentException(
+                "Worldgen audit dimension is not audited: " + dimension
+            );
+        }
         outputDirectory = Objects.requireNonNull(
             outputDirectory,
             "outputDirectory"
@@ -90,6 +100,7 @@ public record WorldgenAuditRequest(
             .map(id -> ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path()));
         return Optional.of(new WorldgenAuditRequest(
             mode,
+            NamespacedId.parse(environment.getOrDefault(DIMENSION_ENV, "minecraft:overworld")),
             Path.of(output),
             configurationDigest,
             integer(environment, MINIMUM_CHUNK_X_ENV, -6),

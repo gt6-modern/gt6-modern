@@ -225,11 +225,16 @@ class WorldgenAuditPolicyTest {
         // the 5 registered GEN_GEMS primaries to the small-ore catalog
         // (123 x 2 + 126 = 372). D099 adds the Efrine normal-host pair and
         // exactly three Netherrack small carriers (372 + 2 + 3 = 377).
+        // D100 (W-I2) adds the five pure-Nether bedrock primaries' host
+        // pairs (128 families x 2) plus the Nether bedrock catalog's 38
+        // normal Netherrack carriers and 36 further small Netherrack
+        // carriers (Efrine's and Niter's already existed): 377 + 10 + 38
+        // + 36 = 461.
         // Site materials outside the small-ore
         // catalog keep failing small placement and fall through, mirroring
         // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            377,
+            461,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
@@ -288,6 +293,84 @@ class WorldgenAuditPolicyTest {
         );
         assertTrue(
             exception.getMessage().contains("replacement_contains_vanilla_overworld_gem_ore")
+        );
+    }
+
+    /**
+     * T127G-W-I2 (D100): Nether-window stance - vanilla Nether ores are
+     * untracked/allowed, the Overworld vanilla families must stay absent,
+     * GT6_REPLACEMENT needs GT6 carriers but no vein identities.
+     */
+    @Test
+    void netherWindowsAllowVanillaNetherOreAndRequireOnlyGt6Carriers() {
+        WorldgenDistributionAccumulator replacement = netherAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        replacement.recordOre(
+            0, 16, 0, WorldgenAuditPolicy.NETHER_GOLD_ORE, PLAINS);
+        replacement.recordOre(
+            1, 16, 0, NamespacedId.parse("gt6modern:netherrack_glowstone_ore"),
+            PLAINS);
+        assertDoesNotThrow(() -> WorldgenAuditPolicy.requireValid(replacement.snapshot()));
+
+        WorldgenDistributionAccumulator empty = netherAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        empty.recordOre(
+            0, 16, 0, WorldgenAuditPolicy.NETHER_GOLD_ORE, PLAINS);
+        IllegalStateException exception = assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(empty.snapshot())
+        );
+        assertTrue(exception.getMessage().contains("replacement_contains_no_gt6_ore"));
+
+        WorldgenDistributionAccumulator baseline = netherAccumulator(
+            WorldgenAuditMode.VANILLA_BASELINE
+        );
+        baseline.recordOre(
+            0, 16, 0, NamespacedId.parse("gt6modern:netherrack_small_niter_ore"),
+            PLAINS);
+        assertTrue(WorldgenAuditPolicy.violations(baseline.snapshot())
+            .contains("vanilla_baseline_contains_gt6_replacement_ore"));
+
+        WorldgenDistributionAccumulator vanillaLeak = netherAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT
+        );
+        vanillaLeak.recordOre(
+            0, 16, 0, NamespacedId.parse("gt6modern:netherrack_coal_ore"), PLAINS);
+        vanillaLeak.recordOre(
+            1, 16, 0, NamespacedId.parse("minecraft:iron_ore"), PLAINS);
+        assertTrue(WorldgenAuditPolicy.violations(vanillaLeak.snapshot())
+            .contains("nether_contains_vanilla_overworld_metal_ore"));
+    }
+
+    @Test
+    void unsupportedAuditDimensionFailsClosed() {
+        WorldgenDistributionAccumulator end = new WorldgenDistributionAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT,
+            1L,
+            NamespacedId.parse("minecraft:the_end"),
+            "b".repeat(64),
+            BOUNDS,
+            32
+        );
+        end.recordOre(
+            0, 16, 0, NamespacedId.parse("gt6modern:netherrack_glowstone_ore"),
+            PLAINS);
+        assertTrue(WorldgenAuditPolicy.violations(end.snapshot())
+            .contains("audit_dimension_unsupported"));
+    }
+
+    private static WorldgenDistributionAccumulator netherAccumulator(
+        WorldgenAuditMode mode
+    ) {
+        return new WorldgenDistributionAccumulator(
+            mode,
+            1L,
+            NamespacedId.parse("minecraft:the_nether"),
+            "b".repeat(64),
+            new WorldgenAuditBounds(0, 0, 0, 0, 0, 128),
+            32
         );
     }
 

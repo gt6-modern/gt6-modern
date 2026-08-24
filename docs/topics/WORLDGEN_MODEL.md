@@ -86,7 +86,10 @@ check. A stone host maps to `gt6modern:<material>_ore`; a deepslate host maps to
 `gt6modern:deepslate_<material>_ore`. No material, including Copper, Iron or
 Gold, falls back to a vanilla ore block. A missing owned variant returns no
 placement. D099 later adds an exact vanilla-Netherrack branch only for the
-three reviewed Nether small-ore carriers; there is still no broad Netherrack,
+three reviewed Nether small-ore carriers; D100 (W-I2) extends that exact
+Netherrack host with the normal `netherrack_<m>_ore` carriers for the Nether
+bedrock-ore catalog primaries (the legacy `BlocksGT.oreNetherrack` lane);
+there is still no broad Netherrack,
 Blackstone, Basalt or untagged mod-rock fallback. T103 registers all eight
 normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
 catalogs fail explicitly until a future design can sample stable candidate
@@ -274,9 +277,12 @@ Deferrals (recorded in D091): the unminable bedrock-ore floor blocks
 (machine-domain block + extractor interaction), the small-ore block family
 (no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
 surface). The HEX-conditional `ore.bedrock.hexorium` (L772), the custom-slot
-template (L775) and the 13 pure other-dimension entries (L758–L770, Nether
-7 + Mars/Planets 4 + Betweenlands 2) stay deferred with the GEN_FLOOR
-Nether/mod-list membership.
+template (L775) and the seven non-vanilla-dimension pure entries stay
+deferred. D100 (W-I2) migrates the six pure-Nether registrations
+(L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
+GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
+catalog with the explicit Nether water level 31 as the trail bound; the
+non-vanilla GEN_FLOOR lists (Moon/Twilight/...) stay deferred.
 
 # GT6 Modern World-Generation Model
 
@@ -366,7 +372,10 @@ check. A stone host maps to `gt6modern:<material>_ore`; a deepslate host maps to
 `gt6modern:deepslate_<material>_ore`. No material, including Copper, Iron or
 Gold, falls back to a vanilla ore block. A missing owned variant returns no
 placement. D099 later adds an exact vanilla-Netherrack branch only for the
-three reviewed Nether small-ore carriers; there is still no broad Netherrack,
+three reviewed Nether small-ore carriers; D100 (W-I2) extends that exact
+Netherrack host with the normal `netherrack_<m>_ore` carriers for the Nether
+bedrock-ore catalog primaries (the legacy `BlocksGT.oreNetherrack` lane);
+there is still no broad Netherrack,
 Blackstone, Basalt or untagged mod-rock fallback. T103 registers all eight
 normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
 catalogs fail explicitly until a future design can sample stable candidate

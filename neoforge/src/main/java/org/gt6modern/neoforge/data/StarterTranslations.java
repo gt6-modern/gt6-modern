@@ -80,6 +80,15 @@ public final class StarterTranslations {
                         : "Netherrack Small " + englishMaterialName(path) + " Ore"
                 );
             }
+            // T127G-W-I2 (D100): normal netherrack-hosted ore names.
+            if (family.hasNetherrackOre()) {
+                translations.put(
+                    "block.gt6modern." + family.netherrackOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "下界岩" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Netherrack " + englishMaterialName(path) + " Ore"
+                );
+            }
         }
     }
 
@@ -977,6 +986,14 @@ public final class StarterTranslations {
             // T127G-W-I1 (D099): no reviewed Chinese term exists. Keep the
             // canonical fallback text until T127H terminology review.
             case "efrine" -> "Efrine";
+            // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
+            // zh_cn name is canonical; the rest keep the canonical fallback
+            // text until T127H terminology review.
+            case "glowstone" -> "荧石";
+            case "nether_quartz" -> "下界石英";
+            case "void_quartz" -> "Void Quartz";
+            case "gloomstone" -> "Gloomstone";
+            case "firestone" -> "Firestone";
             // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";

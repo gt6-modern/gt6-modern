@@ -15,7 +15,7 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(6_159, Gt6ItemStateAudit.declarations().size()); // W-I1 (D099): +6 forms +2 normal hosts +3 netherrack carriers, with ore-form overlap
+        assertEquals(6_268, Gt6ItemStateAudit.declarations().size()); // D100 (W-I2): +30 forms +84 carriers on top of D099's 6,159
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -27,7 +27,7 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(1164, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        assertEquals(1273, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM)); // D100 (W-I2): +109 (30 forms + 79 ore-family owners)
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

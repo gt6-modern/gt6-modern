@@ -1,6 +1,7 @@
 {
   "values": [
     "gt6modern:chalcopyrite_ore",
-    "gt6modern:deepslate_chalcopyrite_ore"
+    "gt6modern:deepslate_chalcopyrite_ore",
+    "gt6modern:netherrack_chalcopyrite_ore"
   ]
 }

@@ -12,6 +12,11 @@
 param(
     [ValidateSet('vanilla_baseline', 'gt6_replacement')]
     [string]$AuditMode = 'gt6_replacement',
+    # T127G-W-I2 (D100): audit window dimension. The Nether stance keeps the
+    # vanilla Nether ores untracked/allowed and drops the Overworld-only
+    # vein/surface-rock assertions.
+    [ValidateSet('minecraft:overworld', 'minecraft:the_nether')]
+    [string]$AuditDimension = 'minecraft:overworld',
     [string]$AuditCatalog = 'gt6modern:starter_overworld',
     [int]$GridSpacing = 3,
     [long]$AuditSeed = 602214076000,
@@ -109,6 +114,7 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
     Write-Log "Generating $AuditMode world $RunName"
     $environment = @{
         GT6_WORLDGEN_AUDIT_MODE = $AuditMode
+        GT6_WORLDGEN_AUDIT_DIMENSION = $AuditDimension
         GT6_WORLDGEN_AUDIT_OUTPUT = $outputDirectory
         GT6_WORLDGEN_AUDIT_CONFIG_DIGEST = $ConfigurationDigest
         GT6_WORLDGEN_AUDIT_CATALOG = $AuditCatalog
@@ -192,7 +198,14 @@ if (Test-Path -LiteralPath $script:AuditRoot) {
 }
 New-Item -ItemType Directory -Force -Path $script:ReportRoot | Out-Null
 
+$isOverworldAudit = $AuditDimension -eq 'minecraft:overworld'
 $configurationText = "minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$AuditMode;seed=$AuditSeed;chunks=$MinimumChunk..$MaximumChunk;y_band=32;structures=false;max_bg_threads=1"
+# D100: the Overworld configuration text (and therefore its digest) stays
+# byte-identical to the pre-W-I2 baseline; only non-default dimensions are
+# named in the text.
+if (-not $isOverworldAudit) {
+    $configurationText += ";dimension=$AuditDimension"
+}
 if ($AuditMode -eq 'gt6_replacement') {
     $configurationText += ";catalog=$AuditCatalog;grid_spacing=$GridSpacing"
 }
@@ -318,19 +331,23 @@ foreach ($id in $decorBlockIds) {
 }
 
 if ($AuditMode -eq 'vanilla_baseline') {
-    if ($vanilla -le 0) { throw 'Vanilla baseline contains no tracked Overworld ore' }
+    if ($isOverworldAudit -and $vanilla -le 0) { throw 'Vanilla baseline contains no tracked Overworld ore' }
     if ($gt6 -ne 0) { throw 'Vanilla baseline unexpectedly contains GT6 ore' }
 } else {
     if ($vanilla -ne 0) { throw 'GT6 replacement still contains vanilla Overworld ore' }
     if ($gt6 -le 0) { throw 'GT6 replacement contains no GT6 ore' }
-    if (@($first.veins).Count -eq 0) { throw 'GT6 replacement contains no vein identities' }
+    # T127G-W-I2 (D100): veins and surface rocks are Overworld-slice
+    # features; the Nether window carries none by design.
+    if ($isOverworldAudit) {
+        if (@($first.veins).Count -eq 0) { throw 'GT6 replacement contains no vein identities' }
+    }
     if (-not $exactDigestMatch) { throw 'GT6 replacement deterministic digests differ' }
     $firstVeins = ConvertTo-Json $first.veins -Depth 8 -Compress
     $secondVeins = ConvertTo-Json $second.veins -Depth 8 -Compress
     if ($firstVeins -ne $secondVeins) { throw 'GT6 replacement vein identities differ' }
     $firstSurfaceCount = [long]$firstSurface.observed_surface_rocks
     $secondSurfaceCount = [long]$secondSurface.observed_surface_rocks
-    if ($firstSurfaceCount -le 0) {
+    if ($isOverworldAudit -and $firstSurfaceCount -le 0) {
         throw 'GT6 replacement contains no surface rocks'
     }
     if ($firstSurfaceCount -ne $secondSurfaceCount) {
@@ -385,6 +402,7 @@ $combined = [ordered]@{
     first_performance = $first.performance
     second_performance = $second.performance
     mode = $AuditMode
+    dimension = $AuditDimension
 }
 $combined | ConvertTo-Json -Depth 8 |
     Set-Content -LiteralPath (Join-Path $script:ReportRoot 'summary.json') -Encoding utf8
@@ -394,6 +412,7 @@ $markdown += if ($AuditMode -eq 'vanilla_baseline') { '# GT6 Modern T102 原版�
 $markdown += ''
 $markdown += '- 结果：通过'
 $markdown += "- 固定种子：$($first.seed)"
+$markdown += "- 审计维度：$AuditDimension"
 $markdown += "- 两次生成区块数：各 $($first.bounds.chunk_count)"
 $markdown += "- 第一次摘要：``$($first.deterministic_digest)``"
 $markdown += "- 第二次摘要：``$($second.deterministic_digest)``"

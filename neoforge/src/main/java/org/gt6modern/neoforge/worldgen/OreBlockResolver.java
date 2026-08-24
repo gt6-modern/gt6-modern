@@ -83,11 +83,10 @@ public final class OreBlockResolver {
         MaterialId material,
         OreHostRock hostRock
     ) {
-        // T127G-W-I1 adds only small-ore netherrack carriers. Normal ore
-        // lookup must remain absent for this host family.
-        if (hostRock == OreHostRock.NETHERRACK) {
-            return Optional.empty();
-        }
+        // T127G-W-I2 (D100): the Nether bedrock-ore catalog primaries now
+        // carry normal netherrack-hosted ores (the legacy
+        // BlocksGT.oreNetherrack lane), so this host resolves like the
+        // others; absent materials still fall through to Optional.empty.
         return lookupOreBlock(material, hostRock, "");
     }
 

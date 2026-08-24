@@ -30,8 +30,9 @@ class ChemistryMaterialsTest {
         // rocks (D093) + 8 task 8 stone-layer ore primaries (D094)
         // + 5 task 9 inline-site primaries (D096)
         // + 1 task 11 small-ore primary nikolite (D098)
-        // + 1 W-I1 Nether small-ore primary Efrine (D099).
-        assertEquals(151, registry.size());
+        // + 1 W-I1 Nether small-ore primary Efrine (D099)
+        // + 5 W-I2 Nether bedrock-ore primaries (D100).
+        assertEquals(156, registry.size());
     }
 
     @Test

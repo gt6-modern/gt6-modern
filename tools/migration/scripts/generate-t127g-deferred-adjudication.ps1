@@ -111,8 +111,11 @@ foreach ($e in ($bedNonOw | Sort-Object line)) {
   $it = New-Adj ("boax-" + $e.symbol) 'bedrock-ore-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("pure non-Overworld bedrock ore (" + ($e.dims -join '/') + "); out of the modern Overworld-only scope")
   $it.dims = $e.dims
   if (@($e.dims | Where-Object { $_ -ne 'GEN_NETHER' }).Count -eq 0) {
-    $it.deferredBatch = 'W-I'
-    $it.rationale = 'pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I'
+    # T127G-W-I2 (D100): the six pure-Nether bedrock registrations migrated
+    # into the NetherBedrockOres catalog this batch.
+    $it.ruling = 'MIGRATED_NOW'
+    $it.rationale = 'pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)'
+    $it.decision = 'D100'
   }
   $items.Add($it)
 }
@@ -303,8 +306,8 @@ foreach ($s in $deepSlots) {
 }
 
 # --- 19. gen-floor-nether-membership (CS.java L966) -------------------------
-$it = New-Adj 'cs-gen-floor-nether' 'gen-floor-nether-membership' (New-Ref 'src/main/java/gregapi/data/CS.java' 966 'GEN_FLOOR membership list') 'PHASE_13_COMPAT' 'GEN_FLOOR includes GEN_NETHER (and Moon/Twilight/...); the bedrock-ore floor scope is Overworld-only in the modern port, so the Nether membership stays with the Nether dimension batch'
-$it.deferredBatch = 'W-I'
+$it = New-Adj 'cs-gen-floor-nether' 'gen-floor-nether-membership' (New-Ref 'src/main/java/gregapi/data/CS.java' 966 'GEN_FLOOR membership list') 'MIGRATED_NOW' 'GEN_FLOOR includes GEN_NETHER (and Moon/Twilight/...); the Nether dimension slice of the 33 unconditional GEN_FLOOR bedrock registrations is duplicated into gt6modern:nether_bedrock_ores by W-I2 (D100); the non-vanilla dimensions (Moon/Twilight/Candy/CW2...) stay PHASE_13'
+$it.decision = 'D100'
 $items.Add($it)
 
 # --- 20. foreign-dim-membership umbrella (stonelayers) ----------------------
@@ -349,10 +352,10 @@ foreach ($k in @($byRuling.Keys | Sort-Object)) { $sortedRuling[$k] = $byRuling[
 $sortedCategory = [ordered]@{}
 foreach ($k in @($byCategory.Keys | Sort-Object)) { $sortedCategory[$k] = $byCategory[$k] }
 
-Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 6
+Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 13
 Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
 Assert-Count 'DEFERRED-MACHINE total' $sortedRuling['DEFERRED-MACHINE'] 12
-Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 151
+Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 144
 
 $out = [ordered]@{
   schemaVersion = 1

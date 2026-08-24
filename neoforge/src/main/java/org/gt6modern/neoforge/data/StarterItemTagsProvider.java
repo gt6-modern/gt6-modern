@@ -59,6 +59,14 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 family.material(),
                 StarterMaterialForms.ORE
             ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
+            // T127G-W-I2 (D100): the netherrack normal-ore carriers join the
+            // same material's ore tag.
+            if (family.hasNetherrackOre()) {
+                tag(MaterialFormTagNames.itemTag(new MaterialFormVariant(
+                    family.material(),
+                    StarterMaterialForms.ORE
+                ))).add(ResourceKey.create(Registries.ITEM, family.netherrackOreId()));
+            }
             // T127G task 6 (D092): the legacy oreSmall prefix maps to the
             // c:small_ores/<material> family (both host variants).
             if (!family.smallOreIds().isEmpty()) {
