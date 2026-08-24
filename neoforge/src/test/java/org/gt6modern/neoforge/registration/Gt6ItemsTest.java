@@ -18,10 +18,11 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(883, Gt6Items.materialFormItems().size());
+        assertEquals(889, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
-        // hosts + 114 small = 358).
-        assertEquals(358, Gt6Items.oreBlockItems().size());
+        // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
+        // small-ore hosts (123 families x 2 + 126 small = 372).
+        assertEquals(372, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G task 10 (D097): 31 decoration BlockItems (prismarine 2,

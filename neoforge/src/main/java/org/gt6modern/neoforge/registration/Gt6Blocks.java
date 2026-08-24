@@ -617,12 +617,15 @@ public final class Gt6Blocks {
         // limonite) — 117 families x 2 + 114 small = 348.
         // + 5 T127G task 9 inline-site primaries (D096: stannite, kesterite,
         // tantalite, columbite, sapphire) — 122 families x 2 + 114 small
-        // = 358. Stone-layer ore sites of materials outside the small-ore
-        // catalog keep failing small placement and fall through (legacy
-        // oreSmall surface).
-        if (ORE_BLOCKS.size() != 358) {
+        // = 358; task 11 (D098) registers nikolite (new family, +2 ore
+        // +2 small) and adds the 5 already-registered GEN_GEMS primaries
+        // (sapphire/topaz/blue_topaz/tanzanite/amethyst, +2 small each) —
+        // 123 families x 2 + 126 small = 372. Stone-layer ore sites of
+        // materials outside the small-ore catalog keep failing small
+        // placement and fall through (legacy oreSmall surface).
+        if (ORE_BLOCKS.size() != 372) {
             throw new IllegalStateException(
-                "Expected 358 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 372 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

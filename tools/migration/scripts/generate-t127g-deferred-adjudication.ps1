@@ -1,0 +1,372 @@
+# Generate migration/generated/t127g-deferred-adjudication.json
+# (T127G Task 11 closeout: conditional-gated ores + deferred-item adjudication).
+#
+# Deterministic and idempotent: a pure function of
+#   - migration/generated/worldgen-audit.json (T127G task 2 machine-measured ledger),
+#   - the pinned legacy sources (Loader_Worldgen.java / MT.java / CS.java,
+#     commit 3703e40308c8c030763fd6297dea8b210d2a77b1), and
+#   - core/src/main/java/org/gt6modern/core/worldgen/OverworldSmallOres.java
+#     (cross-checked for the MIGRATED_NOW registrations only).
+#
+# Every derived category is ASSERTED against the expected count from the task
+# plan; any mismatch aborts the run so a stale ledger can never silently
+# produce a wrong adjudication. Hand-curated items (stone-layer site
+# materials, machine-domain deferrals) carry their legacy file:line refs
+# verbatim from the spot-verified plan table.
+#
+# Usage: powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-t127g-deferred-adjudication.ps1
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
+$commit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
+$loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
+$mtFile = 'src/main/java/gregapi/data/MT.java'
+
+$audit = Get-Content (Join-Path $root 'migration/generated/worldgen-audit.json') -Raw | ConvertFrom-Json
+$loader = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregtech/loaders/b/Loader_Worldgen.java')
+$mt = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregapi/data/MT.java')
+$smallOresJava = Get-Content (Join-Path $root 'core/src/main/java/org/gt6modern/core/worldgen/OverworldSmallOres.java') -Raw
+
+function Assert-Count([string]$what, [int]$actual, [int]$expected) {
+  if ($actual -ne $expected) { throw ("ADJUDICATION ASSERT FAILED: {0}: expected {1}, measured {2}" -f $what, $expected, $actual) }
+}
+function New-Ref([string]$file, [int]$line, [string]$symbol) {
+  return [ordered]@{ file = $file; line = $line; symbol = $symbol; commit = $commit }
+}
+function New-Adj([string]$id, [string]$category, $ref, [string]$ruling, [string]$rationale) {
+  return [ordered]@{ id = $id; category = $category; legacyRef = $ref; ruling = $ruling; rationale = $rationale }
+}
+
+$items = New-Object System.Collections.Generic.List[object]
+
+# --- 1. conditional-gated-small-ore (23) ------------------------------------
+$modNames = @{
+  'MD.AA.mLoaded'  = 'Actually Additions'
+  'MD.AE.mLoaded'  = 'Applied Energistics (a 1.21.1 NeoForge successor exists; revisit at PHASE_13)'
+  'MD.ARS.mLoaded' = 'Ars Magica'
+  'MD.HEX.mLoaded' = 'HexCraft'
+  'MD.TC.mLoaded'  = 'Thaumcraft'
+  'MD.IHL.mLoaded' = 'IHL'
+}
+$condGated = @($audit.smallOres | Where-Object { -not $_.template -and $_.enabledRaw -ne 'T' })
+Assert-Count 'conditional-gated small ores' $condGated.Count 23
+$modGatedCount = 0
+foreach ($e in ($condGated | Sort-Object line)) {
+  $gate = ($e.enabledRaw -replace '\s+', '')
+  $ref = New-Ref $loaderFile $e.line $e.symbol
+  if ($gate -eq '!IL.Ancient_Debris.exists()') {
+    $it = New-Adj ("cond-" + $e.symbol) 'conditional-gated-small-ore' $ref 'PHASE_13_COMPAT' ("gate '!IL.Ancient_Debris.exists()' is INVERTED on 1.21.1: vanilla ships ancient debris, so the faithful translation of the legacy clean-install state is NO registration (parity by absence); dims " + ($e.dims -join '/') + " are also outside the Overworld scope")
+    $it.gate = $gate
+    $it.dims = $e.dims
+    $it.specialCase = 'ancient-debris gate inversion; parity by absence'
+    $items.Add($it)
+  } elseif ($gate -eq '!MT.Nikolite.mHidden') {
+    $it = New-Adj ("cond-" + $e.symbol) 'conditional-gated-small-ore' $ref 'MIGRATED_NOW' "gate '!MT.Nikolite.mHidden' is live in legacy clean installs (mHidden defaults F) and the Overworld dim slice is in scope; MT.Nikolite registered this batch"
+    $it.gate = $gate
+    $it.dims = $e.dims
+    $it.modernRef = 'SmallOreMaterials.NIKOLITE + OverworldSmallOres small/nikolite (task 11)'
+    $it.implementedInTask = 'T127G task 11'
+    $items.Add($it)
+  } else {
+    $mod = $modNames[$gate]
+    if (-not $mod) { throw ("unknown gate token: " + $e.enabledRaw) }
+    $it = New-Adj ("cond-" + $e.symbol) 'conditional-gated-small-ore' $ref 'PHASE_13_COMPAT' ("mod-loaded gate '" + $gate + "' (" + $mod + "): target mod absent from the modern 1.21.1 target set; registration only under a compat phase")
+    $it.gate = $gate
+    $it.dims = $e.dims
+    $items.Add($it)
+    $modGatedCount++
+  }
+}
+Assert-Count 'mod-gated small ores' $modGatedCount 21
+
+# --- helper: non-Overworld test ---------------------------------------------
+function Test-NonOverworld($e) { @($e.dimClasses | Where-Object { $_ -eq 'overworld' }).Count -eq 0 }
+
+# --- 2. small-ore-non-overworld (15) ----------------------------------------
+$smallNonOw = @($audit.smallOres | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
+Assert-Count 'non-Overworld small ores' $smallNonOw.Count 15
+foreach ($e in ($smallNonOw | Sort-Object line)) {
+  $it = New-Adj ("smallax-" + $e.symbol) 'small-ore-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("pure non-Overworld dimension slice (" + ($e.dims -join '/') + "); out of the modern Overworld-only worldgen scope")
+  $it.dims = $e.dims
+  if ($e.dims.Count -eq 1 -and $e.dims[0] -eq 'GEN_NETHER') {
+    $it.deferredBatch = 'W-I'
+    $it.rationale = 'pure-Nether entry (nether trio family); deferred to the Nether dimension batch W-I'
+  }
+  $items.Add($it)
+}
+
+# --- 3. large-vein-non-overworld (9) ----------------------------------------
+$largeDefer = @($audit.largeVeins | Where-Object { $_.batch -match 'DEFER' })
+Assert-Count 'deferred non-Overworld large veins' $largeDefer.Count 9
+foreach ($e in ($largeDefer | Sort-Object line)) {
+  $it = New-Adj ("lvax-" + $e.symbol) 'large-vein-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("non-Overworld large vein (audit batch '" + $e.batch + "'); out of the modern Overworld-only scope")
+  $it.dims = $e.dims
+  $it.deferredBatch = $e.batch
+  $items.Add($it)
+}
+
+# --- 4. bedrock-ore-non-overworld (13) + 5. hexorium conditional (1) --------
+$bedNonOw = @($audit.bedrockOres | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
+Assert-Count 'non-Overworld bedrock ores' $bedNonOw.Count 13
+foreach ($e in ($bedNonOw | Sort-Object line)) {
+  $it = New-Adj ("boax-" + $e.symbol) 'bedrock-ore-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("pure non-Overworld bedrock ore (" + ($e.dims -join '/') + "); out of the modern Overworld-only scope")
+  $it.dims = $e.dims
+  if (@($e.dims | Where-Object { $_ -ne 'GEN_NETHER' }).Count -eq 0) {
+    $it.deferredBatch = 'W-I'
+    $it.rationale = 'pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I'
+  }
+  $items.Add($it)
+}
+$hexEntry = @($audit.bedrockOres | Where-Object { $_.symbol -eq 'ore.bedrock.hexorium' })
+Assert-Count 'bedrock hexorium conditional' $hexEntry.Count 1
+$it = New-Adj 'bo-cond-ore.bedrock.hexorium' 'bedrock-ore-conditional' (New-Ref $loaderFile $hexEntry[0].line $hexEntry[0].symbol) 'PHASE_13_COMPAT' "mod-loaded gate 'MD.HEX.mLoaded' (HexCraft); target mod absent from the modern 1.21.1 target set (the GEN_FLOOR slice is otherwise Overworld-scoped)"
+$it.gate = 'MD.HEX.mLoaded'
+$it.dims = $hexEntry[0].dims
+$items.Add($it)
+
+# --- 6. vanilla-style-ore (35, all GEN_TWILIGHT) ----------------------------
+$vanilla = @($audit.vanillaStyleOres)
+Assert-Count 'vanilla-style ores' $vanilla.Count 35
+Assert-Count 'vanilla-style ores all GEN_TWILIGHT' @($vanilla | Where-Object { @($_.dims | Where-Object { $_ -ne 'GEN_TWILIGHT' }).Count -eq 0 }).Count 35
+foreach ($e in ($vanilla | Sort-Object line)) {
+  $it = New-Adj ("vs-" + $e.symbol) 'vanilla-style-ore' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'Twilight-Forest-hosted vanilla-style ore; target dimension absent from the modern 1.21.1 scope'
+  $it.dims = $e.dims
+  $items.Add($it)
+}
+
+# --- 7/8/9. springs (9), surface rocks (10), bumble hives (9) ---------------
+function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$category, [int]$expected, [string]$rationaleBase) {
+  $arr = @($audit.$catKey | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
+  Assert-Count $category $arr.Count $expected
+  foreach ($e in ($arr | Sort-Object line)) {
+    $it = New-Adj ($idPrefix + $e.symbol) $category (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ($rationaleBase + " (" + ($e.dims -join '/') + ")")
+    $it.dims = $e.dims
+    if ($category -eq 'fluid-spring-non-overworld' -and $e.symbol -eq 'nether.fluid.lava') {
+      $it.deferredBatch = 'W-I'
+      $it.rationale = 'Nether lava spring; deferred to the Nether dimension batch W-I'
+    }
+    if ($category -eq 'bumble-hive-non-overworld') {
+      $it.specialCase = 'entity-domain: hive population involves the bee entity domain beyond the block placement'
+    }
+    $items.Add($it)
+  }
+}
+Add-SimpleCategory 'fluidSprings'  'fs-' 'fluid-spring-non-overworld'  9  'non-Overworld fluid spring; out of the modern Overworld-only scope'
+Add-SimpleCategory 'surfaceRocks'  'sr-' 'surface-rocks-non-overworld' 10 'non-Overworld surface-rock decoration; out of the modern Overworld-only scope'
+Add-SimpleCategory 'bumbleHives'   'bh-' 'bumble-hive-non-overworld'   9  'non-Overworld bumble-hive decoration; out of the modern Overworld-only scope'
+
+# --- 10. plant-conditional (5 TC twilight plants) ---------------------------
+$plants = @($audit.plants | Where-Object { $_.symbol -like 'twilight.plant.tc_*' })
+Assert-Count 'TC twilight plants' $plants.Count 5
+foreach ($e in ($plants | Sort-Object line)) {
+  $it = New-Adj ("pl-" + $e.symbol) 'plant-conditional' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'Thaumcraft plant gated by MD.TC.mLoaded inside GEN_TWILIGHT; both the mod and the dimension are absent from the modern 1.21.1 scope'
+  $it.gate = 'MD.TC.mLoaded'
+  $it.dims = $e.dims
+  $items.Add($it)
+}
+
+# --- 11. nether-decor (3) ----------------------------------------------------
+foreach ($e in ($audit.netherDecor | Sort-Object line)) {
+  $it = New-Adj ("nd-" + $e.symbol) 'nether-decor' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'pure-Nether decoration; deferred to the Nether dimension batch W-I'
+  $it.dims = $e.dims
+  $it.deferredBatch = 'W-I'
+  $items.Add($it)
+}
+
+# --- 12. stone-blob foreign (4) + default-disabled registrations (8) --------
+$blobForeign = @($audit.stoneBlobs | Where-Object { $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
+Assert-Count 'pure foreign stone-blob templates' $blobForeign.Count 4
+foreach ($e in ($blobForeign | Sort-Object line)) {
+  $it = New-Adj ("sb-" + $e.line) 'stone-blob' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("foreign-dimension stone-blob template (" + ($e.dims -join '/') + "); out of the modern Overworld-only scope")
+  $it.dims = $e.dims
+  $it.specialCase = 'template loop over foreign stone sets'
+  $items.Add($it)
+}
+$disabledRefs = @(
+  @{ line = 655; symbol = 'overworld.stone.<material> template' },
+  @{ line = 656; symbol = 'nether.stone.<material> template' },
+  @{ line = 594; symbol = 'pit.clay.red' }
+)
+foreach ($d in ($disabledRefs | Sort-Object line)) {
+  $it = New-Adj ("dd-" + $d.line) 'default-disabled-registration' (New-Ref $loaderFile $d.line $d.symbol) 'PHASE_13_COMPAT' 'legacy default F; parity by absence; config surface batch'
+  $items.Add($it)
+}
+foreach ($e in ($audit.specialStructures | Where-Object { $_.symbol -like 'center.*' } | Sort-Object line)) {
+  $it = New-Adj ("dd-" + $e.symbol) 'default-disabled-registration' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'legacy default F (test-world center structures); parity by absence; config surface batch'
+  $it.specialCase = 'debug/test structures, not gameplay content'
+  $items.Add($it)
+}
+
+# --- 13. flag-material census (RANDOM_SMALL_GEM_ORE two-pass MT.java scan) --
+$flag = 'RANDOM_SMALL_GEM_ORE'
+$factoryNames = New-Object 'System.Collections.Generic.HashSet[string]'
+for ($i = 0; $i -lt $mt.Count; $i++) {
+  $line = $mt[$i]
+  if ($line -match 'static OreDictMaterial (\w+)\s*\(' -and $line.Contains($flag)) { [void]$factoryNames.Add($Matches[1]) }
+}
+Assert-Count 'flag factory families' $factoryNames.Count 7
+$census = New-Object System.Collections.Generic.List[object]
+for ($i = 0; $i -lt $mt.Count; $i++) {
+  $line = $mt[$i]
+  $isFactoryDef = $line -match 'static OreDictMaterial \w+\s*\('
+  $sym = $null; $name = $null
+  if (-not $isFactoryDef -and $line.Contains($flag) -and $line -match '^\s*(\w+)\s*=\s*\w+\s*\(\s*\d+,\s*"([^"]+)"') {
+    $sym = $Matches[1]; $name = $Matches[2]
+  } elseif (-not $line.Contains($flag) -and $line -match '^\s*(\w+)\s*=\s*(\w+)\s*\(\s*\d+\s*,\s*"([^"]+)"' -and $factoryNames.Contains($Matches[2])) {
+    $sym = $Matches[1]; $name = $Matches[3]
+  }
+  if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
+}
+Assert-Count 'flag census total materials' $census.Count 61
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$regCount = 0
+foreach ($m in ($census | Sort-Object line)) {
+  $modernPath = ($m.name.ToLower() -replace ' ', '_')
+  if ($registeredSyms -contains $m.sym) {
+    $regCount++
+    if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
+  } else {
+    $it = New-Adj ("fm-" + $m.sym.ToLower()) 'flag-material' (New-Ref $mtFile $m.line ("MT." + $m.sym)) 'DEFERRED-MATERIAL' ("RANDOM_SMALL_GEM_ORE flag carrier (legacy name '" + $m.name + "') not yet a registered modern material; small-ore registration unlocks with the material")
+    $it.unlockMaterial = $modernPath
+    $items.Add($it)
+  }
+}
+Assert-Count 'registered flag materials' $regCount 25
+if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
+
+# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
+foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
+  $hit = @($census | Where-Object { $_.sym -eq $g })
+  Assert-Count ("census entry " + $g) $hit.Count 1
+  $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
+  $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
+  $it.modernRef = 'OverworldSmallOres (task 11)'
+  $it.implementedInTask = 'T127G task 11'
+  $items.Add($it)
+}
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
+
+# --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
+$curated = @(
+  @{ sym='FluoriteWhite';       line=239; unlock='fluorite_white' },
+  @{ sym='Bromargyrite';        line=262; unlock='bromargyrite' },
+  @{ sym='Dioptase';            line=286; unlock='dioptase' },
+  @{ sym='Dolomite';            line=297; unlock='dolomite' }  # plan said L300; actual first Dolomite layer add is L297 (L300 is MT.Bone) — corrected against source,
+  @{ sym='Phosphorite';         line=380; unlock='phosphorite' },
+  @{ sym='PhosphorusRed';       line=381; unlock='phosphorus_red' },
+  @{ sym='Alexandrite';         line=402; unlock='alexandrite' }
+)
+foreach ($c in $curated) {
+  $actual = $loader[$c.line - 1]
+  if ($actual -notmatch $c.sym) { throw ("curated line drift at Loader_Worldgen L" + $c.line + ": " + $actual) }
+  $it = New-Adj ("sls-" + $c.unlock) 'stone-layer-site-material' (New-Ref $loaderFile $c.line ("MT." + $c.sym)) 'DEFERRED-MATERIAL' 'stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)'
+  $it.unlockMaterial = $c.unlock
+  $items.Add($it)
+}
+
+# --- 16. pylon-embedding (MnO2 / Pyrolusite, D097(b)) -----------------------
+$it = New-Adj 'py-manganese_dioxide' 'pylon-embedding' (New-Ref $loaderFile 484 'deep-ocean light pylon roll set') 'DEFERRED-MATERIAL' 'light-pylon embedding roll needs the MnO2 material in the registry (D097(b) material-readiness slicing)'
+$it.unlockMaterial = 'manganese_dioxide'
+$it.modernRef = 'DeepOceanPylonPlanner (task 10, dark pylon path only)'
+$items.Add($it)
+$it = New-Adj 'py-pyrolusite' 'pylon-embedding' (New-Ref $loaderFile 484 'deep-ocean light pylon roll set') 'DEFERRED-MATERIAL' 'light-pylon embedding roll needs the Pyrolusite material in the registry (D097(b) material-readiness slicing)'
+$it.unlockMaterial = 'pyrolusite'
+$it.modernRef = 'DeepOceanPylonPlanner (task 10, dark pylon path only)'
+$items.Add($it)
+
+# --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
+Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
+$grouped = @(
+  @{ id='sl-group-site-remainder';      count=96; what='stone-layer grouped site remainder (123 adds - 27 migrated)' },
+  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
+  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+)
+foreach ($g in $grouped) {
+  $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
+  $it.specialCase = ("grouped count lock: " + $g.count)
+  $items.Add($it)
+}
+
+# --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
+$deepSlots = @(
+  @{ line=98;  sym='MD.Salt.mLoaded ? MT.NaCl saltDeepslateOre slot' },
+  @{ line=99;  sym='!MT.Nikolite.mHidden ? MT.Nikolite deepslate slots' },
+  @{ line=100; sym='MD.DE.mLoaded ? MT.Draconium slot' },
+  @{ line=101; sym='MD.HEX.mLoaded ? MT.HexoriumBlack slot' },
+  @{ line=102; sym='MD.HEX.mLoaded ? MT.HexoriumWhite slot' },
+  @{ line=103; sym='MD.MET.mLoaded ? MT.DeepIron slot' }
+)
+foreach ($s in $deepSlots) {
+  if ($loader[$s.line - 1] -notmatch 'mLoaded|mHidden') { throw ("deepslate slot line drift at L" + $s.line) }
+  $it = New-Adj ("ds-" + $s.line) 'deepslate-mod-slot' (New-Ref $loaderFile $s.line $s.sym) 'PHASE_13_COMPAT' 'deepslate stratum-table mod slot; gated on a mod/marker absent from the modern target (grouped with the 36 unconditional entries of the 42-slot deepslate table; D096(a) deepslate-table boundary; the L99 Nikolite slot is conditionally live in legacy but the site domain stays with this grouped ruling - see task-11 report)'
+  $it.gate = 'mod/marker-loaded'
+  $items.Add($it)
+}
+
+# --- 19. gen-floor-nether-membership (CS.java L966) -------------------------
+$it = New-Adj 'cs-gen-floor-nether' 'gen-floor-nether-membership' (New-Ref 'src/main/java/gregapi/data/CS.java' 966 'GEN_FLOOR membership list') 'PHASE_13_COMPAT' 'GEN_FLOOR includes GEN_NETHER (and Moon/Twilight/...); the bedrock-ore floor scope is Overworld-only in the modern port, so the Nether membership stays with the Nether dimension batch'
+$it.deferredBatch = 'W-I'
+$items.Add($it)
+
+# --- 20. foreign-dim-membership umbrella (stonelayers) ----------------------
+$stonelayers = @($audit.specialStructures | Where-Object { $_.symbol -eq 'stonelayers' })
+Assert-Count 'stonelayers umbrella entry' $stonelayers.Count 1
+$it = New-Adj 'ss-stonelayers' 'foreign-dim-membership-umbrella' (New-Ref $loaderFile $stonelayers[0].line $stonelayers[0].symbol) 'PHASE_13_COMPAT' ("special structure scoped to foreign dimension lists only (" + ($stonelayers[0].dims -join '/') + "); no Overworld member to migrate")
+$it.dims = $stonelayers[0].dims
+$items.Add($it)
+
+# --- 21. machine-domain DEFERRED-MACHINE items (12) -------------------------
+$machines = @(
+  @{ id='mc-fluid-spring-te';       line=77;  file='src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java'; sym='MultiTileEntityFluidSpring L77-109'; what='spring TileEntity infinite reproduction + activation when uncovered'; dep='machine/TE domain batch' },
+  @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='fluid-spring indicator grass block (D096(d))'; dep='plant surface batch' },
+  @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
+  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
+  @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
+  @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES)'; dep='loot/scatter batch' },
+  @{ id='mc-set-nodeep';            line=367; file=$loaderFile; sym='StoneLayer setNoDeep L367/L369/L371'; what='setNoDeep substitution semantics (D096)'; dep='stone-layer completion batch' },
+  @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
+  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
+  @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='glowtus client light assets (D097(d))'; dep='client asset batch' },
+  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
+  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='custom worldgen slot config templates; count 0 by default in clean installs'; dep='config surface batch' }
+)
+foreach ($m in $machines) {
+  $it = New-Adj $m.id 'machine-domain' (New-Ref $m.file $m.line $m.sym) 'DEFERRED-MACHINE' ($m.what + "; depends on the " + $m.dep)
+  $it.deferredBatch = $m.dep
+  $items.Add($it)
+}
+Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 12
+
+# --- summary + output --------------------------------------------------------
+$byRuling = @{}; $byCategory = @{}
+foreach ($it in $items) {
+  if (-not $byRuling.ContainsKey($it.ruling)) { $byRuling[$it.ruling] = 0 }
+  $byRuling[$it.ruling]++
+  if (-not $byCategory.ContainsKey($it.category)) { $byCategory[$it.category] = 0 }
+  $byCategory[$it.category]++
+}
+$sortedRuling = [ordered]@{}
+foreach ($k in @($byRuling.Keys | Sort-Object)) { $sortedRuling[$k] = $byRuling[$k] }
+$sortedCategory = [ordered]@{}
+foreach ($k in @($byCategory.Keys | Sort-Object)) { $sortedCategory[$k] = $byCategory[$k] }
+
+Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 6
+Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
+Assert-Count 'DEFERRED-MACHINE total' $sortedRuling['DEFERRED-MACHINE'] 12
+Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 151
+
+$out = [ordered]@{
+  schemaVersion = 1
+  legacyCommit  = $commit
+  dependsOn     = @('migration/generated/worldgen-audit.json')
+  method        = 'adjudication ledger: every ruled item derives from the machine-measured worldgen audit, the pinned legacy sources, and the modern OverworldSmallOres registration cross-check; category counts are asserted in the generator and abort on drift'
+  items         = $items
+  summary       = [ordered]@{ totalItems = $items.Count; byRuling = $sortedRuling; byCategory = $sortedCategory }
+}
+
+$json = ($out | ConvertTo-Json -Depth 8)
+$json = $json -replace "`r`n", "`n"
+$dest = Join-Path $root 'migration\generated\t127g-deferred-adjudication.json'
+# UTF-8 without BOM, LF endings; [IO.File] works identically on PowerShell 5.1 and 7+.
+[System.IO.File]::WriteAllText($dest, $json + "`n", [System.Text.UTF8Encoding]::new($false))
+Write-Host ("wrote {0} ({1} items)" -f $dest, $items.Count)
+Write-Host ("byRuling: " + (($sortedRuling.GetEnumerator() | ForEach-Object { "{0}={1}" -f $_.Key, $_.Value }) -join '  '))

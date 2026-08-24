@@ -134,10 +134,32 @@ public final class SmallOreMaterials {
         )
     );
 
+    // MT.Nikolite, legacy id 8340, MT.java L1541 (T127G task 11, D098):
+    // redstone( 8340, "Nikolite" , SET_REDSTONE ,  60, 180, 200, 255, MOLTEN, "Electrotine", "Teslatite").lens(DYE_INDEX_Cyan)
+    //   .uumMcfg( 0, Sodalite , 5*U, Cu , 3*U, SiO2 , 1*U, Ar , 1*U).aspects(TC.ELECTRUM, 2).heat(1500, 3000).qual(0)
+    // Registered because the legacy small-ore gate '!MT.Nikolite.mHidden' is
+    // live in clean installs (mHidden defaults F) and the Overworld dim slice
+    // is in scope. Tags are ORE_FORMS + DUST_FORMS only: the legacy SET_REDSTONE
+    // chain grants no mortar/magnetic capability here.
+    public static final Material NIKOLITE = Material.alloy(
+        MaterialId.gt6Modern("nikolite"),
+        new ThermalProperties(1500, 3000), // heat(1500, 3000) verbatim
+        new RgbaColor(60, 180, 200, 255),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("sodalite"), 5),
+            new MaterialComponent(MaterialId.gt6Modern("copper"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 1),
+            // Ar (argon) is not yet a registered modern material; D081
+            // component precedent (components are owned by their own batches).
+            new MaterialComponent(MaterialId.gt6Modern("argon"), 1)
+        )
+    );
+
     private SmallOreMaterials() {
     }
 
     public static List<Material> values() {
-        return List.of(AMBER, CRAPONITE, EUDIALYTE, MALACHITE, POLLUCITE, PYRITE, SULFUR);
+        return List.of(AMBER, CRAPONITE, EUDIALYTE, MALACHITE, POLLUCITE, PYRITE, SULFUR, NIKOLITE);
     }
 }
