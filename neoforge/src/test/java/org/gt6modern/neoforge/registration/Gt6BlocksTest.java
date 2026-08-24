@@ -22,17 +22,12 @@ class Gt6BlocksTest {
     // hand-maintained list.
     private static final Set<String> ORE_PATHS =
         StarterOreBlockFamilies.entries().stream()
-            .flatMap(family -> family.hasSmallOre()
-                ? java.util.stream.Stream.of(
-                    family.stoneId().getPath(),
-                    family.deepslateId().getPath(),
-                    family.smallStoneId().getPath(),
-                    family.smallDeepslateId().getPath()
-                )
-                : java.util.stream.Stream.of(
-                    family.stoneId().getPath(),
-                    family.deepslateId().getPath()
-                ))
+            .flatMap(family -> java.util.stream.Stream.concat(
+                java.util.stream.Stream.of(
+                    family.stoneId().getPath(), family.deepslateId().getPath()
+                ),
+                family.smallOreIds().stream().map(ResourceLocation::getPath)
+            ))
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     @Test
@@ -43,7 +38,7 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(372, Gt6Blocks.oreBlocks().size());
+        assertEquals(377, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -57,7 +52,10 @@ class Gt6BlocksTest {
             "small_malachite_ore", "deepslate_small_pyrite_ore",
             "small_sulfur_ore", "small_zinc_ore", "deepslate_small_bismuth_ore",
             "stannite_ore", "deepslate_kesterite_ore", "tantalite_ore",
-            "deepslate_columbite_ore", "sapphire_ore"
+            "deepslate_columbite_ore", "sapphire_ore",
+            "efrine_ore", "deepslate_efrine_ore",
+            "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
+            "netherrack_small_cinnabar_ore"
         }) {
             org.junit.jupiter.api.Assertions.assertTrue(
                 ORE_PATHS.contains(anchor),
@@ -115,7 +113,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(2_974, Gt6Blocks.selfDroppingBlockIds().size()); // task 11 (D098): +14 small-ore host blocks // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D091), +16 T127G task 7 stone-layer blocks (D093), +10 T127G task 9 inline-site ores (D096), +31 T127G task 10 decoration blocks (D097)
+        assertEquals(2_979, Gt6Blocks.selfDroppingBlockIds().size()); // W-I1 (D099): +2 Efrine normal hosts +3 netherrack small carriers
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

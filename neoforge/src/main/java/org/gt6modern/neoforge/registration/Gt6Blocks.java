@@ -546,6 +546,11 @@ public final class Gt6Blocks {
                 registerSmallOreBlock(blocks, family.smallStoneId());
                 registerSmallOreBlock(blocks, family.smallDeepslateId());
             }
+            // T127G-W-I1 (D099): exact netherrack carrier lane. These ids are
+            // independent of the Overworld small-carrier eligibility.
+            if (family.hasNetherrackSmallOre()) {
+                registerSmallOreBlock(blocks, family.netherrackSmallId());
+            }
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -623,9 +628,11 @@ public final class Gt6Blocks {
         // 123 families x 2 + 126 small = 372. Stone-layer ore sites of
         // materials outside the small-ore catalog keep failing small
         // placement and fall through (legacy oreSmall surface).
-        if (ORE_BLOCKS.size() != 372) {
+        // D099: Efrine adds two normal host ores and the Nether catalog adds
+        // exactly three netherrack small carriers: 372 + 2 + 3 = 377.
+        if (ORE_BLOCKS.size() != 377) {
             throw new IllegalStateException(
-                "Expected 372 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 377 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

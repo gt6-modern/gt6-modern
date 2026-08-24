@@ -49,7 +49,8 @@ public final class WorldgenAuditPolicy {
      * Every host-aware ore block derived from the core material registry
      * (all ORE_FORMS materials, stone + deepslate host variants) plus the
      * T127G task 6 (D092) small-ore family for the Overworld small-ore
-     * catalog primaries (the same family the bedrock-ore trails place).
+     * catalog primaries (the same family the bedrock-ore trails place), plus
+     * the three exact-Netherrack W-I1 carriers (D099).
      * Derived instead of hand-listed since T127G task 4 (D089): a static
      * list would silently drift.
      */
@@ -215,6 +216,11 @@ public final class WorldgenAuditPolicy {
                 ids.add(NamespacedId.parse("gt6modern:small_" + path + "_ore"));
                 ids.add(NamespacedId.parse("gt6modern:deepslate_small_" + path + "_ore"));
             }
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {
+            String path = definition.primaryMaterial().value().path();
+            ids.add(NamespacedId.parse("gt6modern:netherrack_small_" + path + "_ore"));
         }
         return Set.copyOf(ids);
     }
