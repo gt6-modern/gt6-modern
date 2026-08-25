@@ -33,9 +33,10 @@ import org.gt6modern.core.worldgen.NetherQuartz;
  * per-column draws of {@link NetherQuartz#bandYs} from the world seed.</p>
  */
 public final class Gt6NetherQuartzFeature extends Feature<NoneFeatureConfiguration> {
-    /** The W-I2 netherrack-hosted netherquartz ore carrier id. */
+    /** The W-I2 netherrack-hosted netherquartz ore carrier id (material
+     * path nether_quartz, D100 — NOT the legacy symbol spelling). */
     static final NamespacedId QUARTZ_ORE =
-        NamespacedId.parse("gt6modern:netherrack_netherquartz_ore");
+        NamespacedId.parse("gt6modern:netherrack_nether_quartz_ore");
 
     public Gt6NetherQuartzFeature() {
         super(NoneFeatureConfiguration.CODEC);
