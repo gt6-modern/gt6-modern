@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G-W-I3b (D102): value locks for the Nether surface-rack 24-branch
- * table (WorldgenRacks.java L52-L76) and the registration constants.
+ * table (WorldgenRacks.java L65-L90) and the registration constants.
  */
 class NetherRacksTest {
     @Test
@@ -23,31 +23,31 @@ class NetherRacksTest {
 
     @Test
     void branchTableMatchesLegacySwitch() {
-        // Fixed payloads (legacy L52-L53, L67-L69).
+        // Fixed payloads (legacy L66-L67, L69-L71).
         assertSame(NetherRackPayload.NETHER_QUARTZ_GEM, payload(0, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.GLOWSTONE_GEM, payload(1, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.OBSIDIAN_ROCK, payload(12, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.BASALT_ROCK, payload(13, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.BASALT_ROCK, payload(14, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.BASALT_ROCK, payload(15, NetherRacks.Contact.OTHER_ROCK, 1));
-        // Debris 1/4 sub-roll (L54: nextInt(4)==0 ? oreRaw : rockGt).
+        // Debris 1/4 sub-roll (L68: nextInt(4)==0 ? oreRaw : rockGt).
         assertSame(NetherRackPayload.ANCIENT_DEBRIS_RAW_ORE, payload(2, NetherRacks.Contact.OTHER_ROCK, 0));
         assertSame(NetherRackPayload.ANCIENT_DEBRIS_ROCK, payload(2, NetherRacks.Contact.OTHER_ROCK, 1));
-        // Nether-brick contact flips 3/4/5 to debris (L55-L57).
+        // Nether-brick contact flips 3/4/5 to debris (L69-L71).
         assertSame(NetherRackPayload.ANCIENT_DEBRIS_ROCK, payload(3, NetherRacks.Contact.NETHER_BRICK, 1));
         assertSame(NetherRackPayload.NETHER_QUARTZ_GEM, payload(3, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.ANCIENT_DEBRIS_RAW_ORE, payload(4, NetherRacks.Contact.NETHER_BRICK, 0));
         assertSame(NetherRackPayload.GLOWSTONE_GEM, payload(4, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.ANCIENT_DEBRIS_ROCK, payload(5, NetherRacks.Contact.NETHER_BRICK, 1));
         assertSame(NetherRackPayload.OBSIDIAN_ROCK, payload(5, NetherRacks.Contact.OTHER_ROCK, 1));
-        // Soul sand contact (L58-L64: 6/7 gloomstone, 8-11 quartz; flint else).
+        // Soul sand contact (L72-L77: 6/7 gloomstone, 8-11 quartz; flint else).
         assertSame(NetherRackPayload.GLOOMSTONE_GEM, payload(6, NetherRacks.Contact.SOUL_SAND, 1));
         assertSame(NetherRackPayload.GLOOMSTONE_GEM, payload(7, NetherRacks.Contact.SOUL_SAND, 1));
         assertSame(NetherRackPayload.FLINT, payload(6, NetherRacks.Contact.OTHER_ROCK, 1));
         assertSame(NetherRackPayload.NETHER_QUARTZ_GEM, payload(8, NetherRacks.Contact.SOUL_SAND, 1));
         assertSame(NetherRackPayload.NETHER_QUARTZ_GEM, payload(11, NetherRacks.Contact.SOUL_SAND, 1));
         assertSame(NetherRackPayload.FLINT, payload(9, NetherRacks.Contact.OTHER_ROCK, 1));
-        // Gravel contact (L65-L76: 16-23 flint on gravel, blackstone else).
+        // Gravel contact (L82-L89: 16-23 flint on gravel, blackstone else).
         assertSame(NetherRackPayload.FLINT, payload(16, NetherRacks.Contact.GRAVEL, 1));
         assertSame(NetherRackPayload.FLINT, payload(23, NetherRacks.Contact.GRAVEL, 1));
         assertSame(NetherRackPayload.BLACKSTONE_ROCK, payload(16, NetherRacks.Contact.OTHER_ROCK, 1));

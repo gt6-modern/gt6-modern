@@ -151,11 +151,6 @@ function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$categor
       $it.decision = 'D102'
       $it.deferredBatch = $null
     }
-    if ($category -eq 'nether-decor' -and $e.symbol -eq 'nether.nethercrystals') {
-      # T127G-W-I3b (D102): ruled deferral with concrete blockers (recce R3).
-      $it.rationale = 'NetherCrystals (L601): requires the BlocksGT.CrystalOres 16-variant block family (not migrated) AND the Crystalline Crag biome gate (no 1.21.1 vanilla Nether equivalent; no GT Nether biomes exist) plus the 1500-step adjacent single-touch growth loop; deferred with concrete blockers per D102 - revisit with the GT Nether biome/compatibility phase, not silently PHASE_13 (vanilla Nether is in scope by T127G)'
-      $it.decision = 'D102'
-    }
     if ($category -eq 'fluid-spring-non-overworld' -and $e.symbol -eq 'nether.fluid.lava') {
       # T127G-W-I3a (D101): the Nether lava spring migrated into
       # gt6modern:nether_lava_spring this batch (body-only per D096).
@@ -195,6 +190,11 @@ foreach ($e in ($audit.netherDecor | Sort-Object line)) {
     $it.rationale = 'pure-Nether decoration; migrated into gt6modern:nether_clay_red (clay) / gt6modern:nether_netherquartz (quartz scatter) by W-I3a (D101)'
     $it.decision = 'D101'
     $it.deferredBatch = $null
+  }
+  if ($e.symbol -eq 'nether.nethercrystals') {
+    # T127G-W-I3b (D102): ruled deferral with concrete blockers (recce R3).
+    $it.rationale = 'NetherCrystals (L601): requires the BlocksGT.CrystalOres 16-variant block family (not migrated) AND the Crystalline Crag biome gate (no 1.21.1 vanilla Nether equivalent; no GT Nether biomes exist) plus the 1500-step adjacent single-touch growth loop; deferred with concrete blockers per D102 - revisit with the GT Nether biome/compatibility phase, not silently PHASE_13 (vanilla Nether is in scope by T127G)'
+    $it.decision = 'D102'
   }
   $items.Add($it)
 }

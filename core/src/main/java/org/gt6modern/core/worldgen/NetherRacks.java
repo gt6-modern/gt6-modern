@@ -28,7 +28,7 @@ public final class NetherRacks {
         "gt6modern:nether_rocks"
     );
 
-    /** Legacy WorldgenRacks L620 nextBoolean() dice. */
+    /** Legacy WorldgenRacks L54 nextBoolean() dice. */
     public static final int CHUNK_DICE_ONE_IN = 2;
 
     private NetherRacks() {
@@ -43,7 +43,7 @@ public final class NetherRacks {
     }
 
     /**
-     * T120-verbatim branch table (legacy WorldgenRacks L665-L734): payload for
+     * T120-verbatim branch table (legacy WorldgenRacks L65-L90): payload for
      * the drawn branch and the contact classification. Debris/flint sub-branches
      * draw their own 1/4 or gravel check for full determinism.
      */

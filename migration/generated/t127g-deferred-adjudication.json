@@ -2560,11 +2560,12 @@
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1"
       },
       "ruling": "PHASE_13_COMPAT",
-      "rationale": "pure-Nether decoration; deferred to the Nether dimension batch W-I",
+      "rationale": "NetherCrystals (L601): requires the BlocksGT.CrystalOres 16-variant block family (not migrated) AND the Crystalline Crag biome gate (no 1.21.1 vanilla Nether equivalent; no GT Nether biomes exist) plus the 1500-step adjacent single-touch growth loop; deferred with concrete blockers per D102 - revisit with the GT Nether biome/compatibility phase, not silently PHASE_13 (vanilla Nether is in scope by T127G)",
       "dims": [
         "GEN_NETHER"
       ],
-      "deferredBatch": "W-I"
+      "deferredBatch": "W-I",
+      "decision": "D102"
     },
     {
       "id": "sb-657",

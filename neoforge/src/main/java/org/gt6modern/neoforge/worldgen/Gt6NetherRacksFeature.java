@@ -20,18 +20,18 @@ import org.gt6modern.core.worldgen.NetherRacks;
 /**
  * T127G-W-I3b (D102): NeoForge adapter for the legacy {@code WorldgenRacks}
  * pass ("nether.rocks", Loader_Worldgen.java L619,
- * WorldgenRacks.java L40-L78).
+ * WorldgenRacks.java L52-L92).
  *
  * <p>Legacy semantics carried over: the per-chunk 50% dice
- * (L41 nextBoolean()); checkForMajorWorldgen resolves to the empty set (D097
+ * (L54 nextBoolean()); checkForMajorWorldgen resolves to the empty set (D097
  * precedent, recorded in D102 — no modern major-worldgen registry exists);
- * sixteen column attempts, each a random (x, z) in the chunk (L43-L44); the
+ * sixteen column attempts, each a random (x, z) in the chunk (L57-L58); the
  * scan starts at {@code rng(bedrock-at-ceiling ? 200 : 80) + 47} and walks
- * down at most 40 cells (L45), breaking on liquid/farmland, skipping air, and
- * requiring a grass/ground/sand/rock contact material (L47-L48) with an
- * easily replaceable cell above (L49, the modern air check); the rack payload
+ * down at most 40 cells (L59), breaking on liquid/farmland, skipping air, and
+ * requiring a grass/ground/sand/rock contact material (L60-L63) with an
+ * easily replaceable cell above (L64, the modern air check); the rack payload
  * is the T120-verbatim 24-branch table of {@link NetherRacks.BranchTable}
- * (L52-L76), with the debris 1/4 sub-roll drawn from the same stream.</p>
+ * (L65-L90), with the debris 1/4 sub-roll drawn from the same stream.</p>
  *
  * <p>The 1.21.1 Nether ceiling is y127 (legacy y255 bedrock probe re-anchored
  * per the recce Q2): {@code bedrock(x, 255, z)} becomes a bedrock probe at
@@ -67,7 +67,7 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
             chunk.x,
             chunk.z
         ));
-        // Legacy L41: the 50% chunk dice.
+        // Legacy L54: the 50% chunk dice.
         if (random.nextBoolean()) {
             return false;
         }
@@ -82,11 +82,11 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
         boolean placedAny = false;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        // Legacy L43: sixteen column attempts.
+        // Legacy L57: sixteen column attempts.
         for (int attempt = 0; attempt < 16; attempt++) {
             int x = chunk.getMinBlockX() + random.nextInt(16);
             int z = chunk.getMinBlockZ() + random.nextInt(16);
-            // Legacy L45: ceiling-bedrock column ? 200 : 80 band, +47, down
+            // Legacy L59: ceiling-bedrock column ? 200 : 80 band, +47, down
             // at most 40 cells. The 1.21.1 ceiling probe is maxBuild-1
             // (legacy y255 bedrock, recce Q2 re-anchor).
             probe.set(x, maxBuild - 1, z);
@@ -96,15 +96,15 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
             for (int y = Math.min(maxBuild - 1, bandTop); y > floor; y--) {
                 probe.set(x, y, z);
                 BlockState contact = level.getBlockState(probe);
-                // Legacy L46: stop the column at liquid or farmland.
+                // Legacy L61: stop the column at liquid or farmland.
                 if (!contact.getFluidState().isEmpty() || contact.is(Blocks.FARMLAND)) {
                     break;
                 }
-                // Legacy L47: skip air.
+                // Legacy L62: skip air.
                 if (contact.isAir()) {
                     continue;
                 }
-                // Legacy L48: grass/ground/sand/rock contact materials only.
+                // Legacy L63: grass/ground/sand/rock contact materials only.
                 // 1.21.1 removed Material; the natural-full-cube predicate
                 // (full collision shape, non-liquid) is the faithful
                 // translation of that material class set in the Nether
