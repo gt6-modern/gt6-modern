@@ -82,6 +82,10 @@ public final class Gt6Worldgen {
         NETHER_LAVA_SPRING = FEATURES.register(
             "nether_lava_spring", Gt6NetherLavaSpringFeature::new
         );
+    // T127G-W-I3b (D102): the Nether surface rack (legacy WorldgenRacks,
+    // Loader_Worldgen.java L619).
+    public static final DeferredHolder<Feature<?>, Gt6NetherRacksFeature>
+        NETHER_RACKS = FEATURES.register("nether_rocks", Gt6NetherRacksFeature::new);
 
     private Gt6Worldgen() {
     }

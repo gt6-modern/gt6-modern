@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": "gt6modern:nether_rocks",
+  "step": "underground_ores"
+}

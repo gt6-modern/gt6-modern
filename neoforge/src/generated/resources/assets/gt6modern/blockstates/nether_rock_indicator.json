@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "variant=ancient_debris_raw_ore": {
+      "model": "gt6modern:block/nether_rock_indicator_ancient_debris_raw_ore"
+    },
+    "variant=ancient_debris_rock": {
+      "model": "gt6modern:block/nether_rock_indicator_ancient_debris_rock"
+    },
+    "variant=basalt_rock": {
+      "model": "gt6modern:block/nether_rock_indicator_basalt_rock"
+    },
+    "variant=blackstone_rock": {
+      "model": "gt6modern:block/nether_rock_indicator_blackstone_rock"
+    },
+    "variant=empty": {
+      "model": "gt6modern:block/nether_rock_indicator_empty"
+    },
+    "variant=flint": {
+      "model": "gt6modern:block/nether_rock_indicator_flint"
+    },
+    "variant=gloomstone_gem": {
+      "model": "gt6modern:block/nether_rock_indicator_gloomstone_gem"
+    },
+    "variant=glowstone_gem": {
+      "model": "gt6modern:block/nether_rock_indicator_glowstone_gem"
+    },
+    "variant=nether_quartz_gem": {
+      "model": "gt6modern:block/nether_rock_indicator_nether_quartz_gem"
+    },
+    "variant=obsidian_rock": {
+      "model": "gt6modern:block/nether_rock_indicator_obsidian_rock"
+    }
+  }
+}
