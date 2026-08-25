@@ -26,6 +26,7 @@
 | T127G-W-I2 下界基岩矿批（纯 Nether 6 + GEN_FLOOR 33 隶属） | dsh-glm | agent/dsh-glm/t127g-w-i2 | ACTIVE | 2026-08-25 | — | — | 勘察 W-I-B；依赖 W-I1 宿主/审计地基（rebase 其 PR 后开工）；muffin netherrack 特判 + trail 至水线31（D099 预声明）；子树：core worldgen、neoforge worldgen/data/tests、migration ledger 计数断言同步 |
 | T127G-W-I3 下界装饰+泉+地表岩石批（nether.clay.red / nether.netherquartz / nether.fluid.lava / nether.rocks） | dsh-glm | agent/dsh-glm/t127g-w-i3 | ACTIVE | 2026-08-25 | — | — | 勘察 W-I-C 四条低/中风险；NetherCrystals 明确不做（另立子批）；依赖 W-I1/W-I2 地基（merge PR 分支）；子树：core worldgen、neoforge block/worldgen/data/tests、migration ledger |
 | T127G-W-I3b 下界地表岩石批 + NetherCrystals 裁定 | dsh-glm | agent/dsh-glm/t127g-w-i3b | DONE（实现完成待验收证据后 PR） | 2026-08-25 | 2026-08-25 | ~5h | nether.rocks 迁移（D102：24 分支表 verbatim、y127 重锚、R6 装饰边界、nether_rock_indicator 十变体、debris 载荷零掉落）；NetherCrystals 裁具体阻塞延后（CrystalOres 族+Crystalline Crag 群系缺失）；账本 17/140；Overworld/Nether digest 双基线不变（rack 为未跟踪装饰，仅摘要闭合） |
+| T127G-W-END End 维度批（小矿 End 隶属 9 + 大矿脉 End 隶属 5 + endstone 载体） | dsh-deepseek-impl-end | agent/dsh-deepseek/t127g-w-end | ACTIVE | 2026-08-26 | — | — | 预声明 D103（End Y verbatim 裁定；end.bumblehives 1 条随生物域延后）；子树：core material/worldgen、neoforge registration/worldgen/data/tests、migration/generated/t127g-deferred-adjudication.json |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
