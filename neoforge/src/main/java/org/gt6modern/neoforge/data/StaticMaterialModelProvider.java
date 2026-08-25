@@ -65,6 +65,25 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     blockModelPath(family.smallDeepslateId())
                 ));
             }
+            // T127G-W-I1 (D099): netherrack has its own exact small-ore
+            // carrier and host texture; normal stone/deepslate output above
+            // remains unchanged.
+            if (family.hasNetherrackSmallOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    netherrackOreModel(family.material()),
+                    blockModelPath(family.netherrackSmallId())
+                ));
+            }
+            // T127G-W-I2 (D100): normal netherrack-hosted carriers for the
+            // Nether bedrock-ore catalog primaries.
+            if (family.hasNetherrackOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    netherrackOreModel(family.material()),
+                    blockModelPath(family.netherrackOreId())
+                ));
+            }
         }
         // T127G task 7 (D093): stone-layer blocks are host cubes tinted with
         // the rock material color (stone host above, deepslate host below).
@@ -158,6 +177,19 @@ public final class StaticMaterialModelProvider implements DataProvider {
         boolean deepslate
     ) {
         String host = deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone";
+        return oreModel(material, host);
+    }
+
+    private static JsonObject netherrackOreModel(
+        org.gt6modern.core.material.Material material
+    ) {
+        return oreModel(material, "minecraft:block/netherrack");
+    }
+
+    private static JsonObject oreModel(
+        org.gt6modern.core.material.Material material,
+        String host
+    ) {
         var profile = StarterMaterialTextureCatalog.profile(material);
 
         JsonObject textures = new JsonObject();

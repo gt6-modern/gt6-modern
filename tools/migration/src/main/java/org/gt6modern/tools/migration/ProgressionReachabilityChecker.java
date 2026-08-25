@@ -619,6 +619,6 @@ public final class ProgressionReachabilityChecker {
         }
         report.add("cycles", cycles);
 
-        return GSON.toJson(report) + System.lineSeparator();
+        return GSON.toJson(report) + "\n";
     }
 }

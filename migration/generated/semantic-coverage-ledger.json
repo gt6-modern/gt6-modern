@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 9,
+  "resolutionBatchCount": 11,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -87828,7 +87828,17 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 761,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L761 clean-install GEN_NETHER registration (probability 2000) is represented by the NetherBedrockOres catalog reusing the D099-registered Efrine identity; the bedrock muffin adds the normal netherrack carrier lane.",
+      "testEvidence": [
+        "SmallOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.ferberite-64adf7fddda53544",
@@ -87846,7 +87856,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 763,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L763 clean-install GEN_NETHER registration (probability 8000) is represented by the NetherBedrockOres catalog with the T120-locked Firestone primary (heat 3000/3700 verbatim) and the exact netherrack carrier lanes.",
+      "testEvidence": [
+        "NetherBedrockOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.galena-fdb97eca7a73d815",
@@ -87864,7 +87883,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 760,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L760 clean-install GEN_NETHER registration (probability 4000) is represented by the NetherBedrockOres catalog with the T120-locked Gloomstone primary and the exact netherrack carrier lanes.",
+      "testEvidence": [
+        "NetherBedrockOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.glowstone-782cfc3ecb7e5ff2",
@@ -87873,7 +87901,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 759,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L759 clean-install GEN_NETHER registration (probability 4000) is represented by the NetherBedrockOres catalog with the T120-locked Glowstone primary (composition/heat verbatim) and the exact netherrack carrier lanes.",
+      "testEvidence": [
+        "NetherBedrockOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.gold.a-8bf943a1aee328ad",
@@ -87954,7 +87991,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 762,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L762 clean-install GEN_NETHER registration (probability 2000) is represented by the NetherBedrockOres catalog with the T120-locked Nether Quartz primary and the exact netherrack carrier lanes.",
+      "testEvidence": [
+        "NetherBedrockOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.octine-67ac47fbcc94e51e",
@@ -88125,7 +88171,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 758,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "Loader_Worldgen.java L758 clean-install GEN_NETHER registration (probability 4000, flowerless indicator-rocks constructor) is represented by the pure-core NetherBedrockOres catalog with the T120-locked Void Quartz primary and the exact netherrack carrier lanes.",
+      "testEvidence": [
+        "NetherBedrockOreMaterialsTest",
+        "NetherBedrockOresTest",
+        "NetherBedrockOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-bedrock-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.wolframite-6479cb7665b999bf",
@@ -88656,7 +88711,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 851,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L851 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 5..250, amount 16, Cinnabar primary and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.coal-45d91ea9394d6301",
@@ -88746,7 +88810,17 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 850,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L850 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 90..120, amount 8, the T120-locked Efrine identity and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "SmallOreMaterialsTest",
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.endium-61bb906072000a95",
@@ -88944,7 +89018,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 849,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_small_ores",
+      "decision": "D099",
+      "evidence": "Loader_Worldgen.java L849 clean-install GEN_NETHER registration is represented by the pure-core NetherSmallOres catalog with verbatim Y 10..120, amount 32, Niter primary and the exact netherrack small-carrier lane.",
+      "testEvidence": [
+        "NetherSmallOresTest",
+        "OreBlockResolverTest",
+        "NetherSmallOreWorldgenResourcesTest"
+      ],
+      "reviewSource": "t127g-nether-small-ores"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.ordo-1e9b71ace8e6e289",

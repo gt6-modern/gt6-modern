@@ -31,6 +31,24 @@ import java.util.Set;
  */
 public final class SmallOreMaterials {
 
+    // MT.Efrine, legacy id 8747, MT.java L1835:
+    // metalore (8747, "Efrine", 80,107,72, UNBURNABLE,
+    // MAGNETIC_PASSIVE, WITHER_PROOF, MOLTEN, WASHING_MERCURY)
+    //   .qual(3, 9.0, 500, 3).aspects(...).heat(MeteoricSteel)
+    // MeteoricSteel (MT.java L1738) copies Steel's 2046/3134 K boundaries
+    // with +200 K on each side, hence 2246/3334 K. This focused slice keeps
+    // only the modeled form/magnetic capabilities required by T127G-W-I1.
+    public static final Material EFRINE = Material.simple(
+        MaterialId.gt6Modern("efrine"),
+        new ThermalProperties(2246, 3334),
+        new RgbaColor(80, 107, 72, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MAGNETIC_PASSIVE
+        )
+    );
+
     // MT.Amber, legacy id 8310, MT.java L1439:
     // valgem ( 8310, "Amber" , SET_RUBY , 255, 180, 0, 127 , MORTAR, CRYSTALLISABLE ).lens(DYE_INDEX_Orange ) .aspects(TC.VITREUS, 1, TC.VINCULUM , 2).qual(3, 4.0, 256, 3).heat(473)
     public static final Material AMBER = Material.simple(
@@ -160,6 +178,16 @@ public final class SmallOreMaterials {
     }
 
     public static List<Material> values() {
-        return List.of(AMBER, CRAPONITE, EUDIALYTE, MALACHITE, POLLUCITE, PYRITE, SULFUR, NIKOLITE);
+        return List.of(
+            AMBER,
+            CRAPONITE,
+            EUDIALYTE,
+            MALACHITE,
+            POLLUCITE,
+            PYRITE,
+            SULFUR,
+            NIKOLITE,
+            EFRINE
+        );
     }
 }

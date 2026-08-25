@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -17,6 +18,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.BedrockOreCatalog;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
+import org.gt6modern.core.worldgen.NetherWorldgenSemantics;
 import org.gt6modern.core.worldgen.WorldgenLocation;
 
 /**
@@ -92,6 +94,15 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             chunk.x,
             chunk.z
         ));
+        // T127G-W-I2 (D100): legacy trails walk up to WD.waterLevel, which is
+        // Y=31 in the skyless Nether (WD.java L429-L430) - the 1.7.10 lava
+        // sea surface. 1.21.1's getSeaLevel() carries no Nether definition,
+        // so the Nether reads the explicit D100 constant instead. The floor
+        // anchor stays minBuildHeight (the Nether bedrock floor; the y127
+        // ceiling never participates, matching legacy generateVein).
+        int trailWaterLevel = serverLevel.dimension() == Level.NETHER
+            ? NetherWorldgenSemantics.WATER_LEVEL
+            : level.getSeaLevel();
         java.util.List<BedrockOreDefinition> winners = catalog.roll(
             location, random::nextInt
         );
@@ -99,7 +110,7 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         for (BedrockOreDefinition winner : winners) {
             BedrockOrePlacementPlanner.plan(
-                winner, floorY, level.getSeaLevel(), random::nextInt
+                winner, floorY, trailWaterLevel, random::nextInt
             ).blocks().forEach(block -> {
                 // FLOOR kinds stay deferred (D091); ORE positions are normal
                 // deepslate-hosted ores, SMALL_ORE positions (muffin scatter

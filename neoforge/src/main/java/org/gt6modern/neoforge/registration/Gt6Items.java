@@ -56,6 +56,9 @@ public final class Gt6Items {
         registerMaterialFormItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> DEEPSLATE_ORE_ITEMS =
         registerDeepslateOreItems();
+    // T127G-W-I2 (D100): normal netherrack-hosted ore BlockItems.
+    private static final Map<ResourceLocation, Supplier<? extends Item>> NETHERRACK_ORE_ITEMS =
+        registerNetherrackOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> SMALL_ORE_ITEMS =
         registerSmallOreItems();
     // T127G task 10 (D097): BlockItems for the decoration blocks (the
@@ -426,16 +429,31 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
+    /** T127G-W-I2 (D100): netherrack-hosted ore items (Nether bedrock catalog). */
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerNetherrackOreItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            if (!family.hasNetherrackOre()) {
+                continue;
+            }
+            ResourceLocation id = family.netherrackOreId();
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(),
+                Gt6Blocks.oreBlocks().get(id),
+                new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate netherrack ore Item: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
     /** T127G task 6 (D092): host-aware small-ore block items. */
     private static Map<ResourceLocation, Supplier<? extends Item>> registerSmallOreItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
-            if (!family.hasSmallOre()) {
-                continue;
-            }
-            for (ResourceLocation id : List.of(
-                family.smallStoneId(), family.smallDeepslateId()
-            )) {
+            for (ResourceLocation id : family.smallOreIds()) {
                 Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                     id.getPath(),
                     Gt6Blocks.oreBlocks().get(id),
@@ -459,6 +477,19 @@ public final class Gt6Items {
                 items.put(
                     family.smallDeepslateId(),
                     SMALL_ORE_ITEMS.get(family.smallDeepslateId())
+                );
+            }
+            if (family.hasNetherrackSmallOre()) {
+                items.put(
+                    family.netherrackSmallId(),
+                    SMALL_ORE_ITEMS.get(family.netherrackSmallId())
+                );
+            }
+            // T127G-W-I2 (D100): normal netherrack carriers.
+            if (family.hasNetherrackOre()) {
+                items.put(
+                    family.netherrackOreId(),
+                    NETHERRACK_ORE_ITEMS.get(family.netherrackOreId())
                 );
             }
         }
@@ -535,6 +566,16 @@ public final class Gt6Items {
             if (!entry.getKey().equals(actualId)) {
                 throw new IllegalStateException(
                     "Deepslate ore Item registry mismatch; expected " + entry.getKey()
+                        + " but found " + actualId
+                );
+            }
+        }
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
+                : NETHERRACK_ORE_ITEMS.entrySet()) {
+            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
+            if (!entry.getKey().equals(actualId)) {
+                throw new IllegalStateException(
+                    "Netherrack ore Item registry mismatch; expected " + entry.getKey()
                         + " but found " + actualId
                 );
             }

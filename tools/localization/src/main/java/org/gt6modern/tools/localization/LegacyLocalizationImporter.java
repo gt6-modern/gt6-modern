@@ -309,7 +309,7 @@ public final class LegacyLocalizationImporter {
 
     private static IllegalArgumentException usage(String problem) {
         return new IllegalArgumentException(
-            problem + System.lineSeparator()
+            problem + "\n"
                 + "Usage: --input <GregTech.lang> --mapping <mapping.json> "
                 + "--catalog <en_us.json> --output <zh_cn.json> --report <report.json>"
         );
@@ -352,7 +352,7 @@ public final class LegacyLocalizationImporter {
         if (parent != null) {
             Files.createDirectories(parent);
         }
-        Files.writeString(path, GSON.toJson(value) + System.lineSeparator(), StandardCharsets.UTF_8);
+        Files.writeString(path, GSON.toJson(value) + "\n", StandardCharsets.UTF_8);
     }
 
     private static String sha256(String value) {

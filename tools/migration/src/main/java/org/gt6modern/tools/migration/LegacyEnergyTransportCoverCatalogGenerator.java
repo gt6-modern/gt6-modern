@@ -840,7 +840,7 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
     }
 
     private static String json(JsonObject value) {
-        return GSON.toJson(value) + System.lineSeparator();
+        return GSON.toJson(value) + "\n";
     }
 
     private record EnergyInfo(

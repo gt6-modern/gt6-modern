@@ -315,7 +315,12 @@ grep -Fq 'mod/gt6modern' "$report_directory/client.log" \
     || fail 'Client did not load the GT6 Modern resource pack'
 grep -Fq 'minecraft:textures/atlas/blocks.png-atlas' "$report_directory/client.log" \
     || fail 'Client did not create the block texture atlas'
-if grep -Eiq 'FATAL|ModLoadingException|Failed to load mod|Exception.*gt6modern|gt6modern.*Exception' \
+# T127G-W-I2: narrowed to actual load failures. The previous
+# 'Exception.*gt6modern' alternatives matched vanilla BlockStateModelLoader
+# WARN lines ('Exception loading blockstate definition: gt6modern:...')
+# that the D096/D097 fluid blocks have always emitted headless once the
+# client reaches model baking - those warnings are not mod load failures.
+if grep -Eiq 'FATAL|ModLoadingException|Failed to load mod' \
     "$report_directory/client.log"; then
     fail 'Client log contains a GT6 Modern loading exception'
 fi

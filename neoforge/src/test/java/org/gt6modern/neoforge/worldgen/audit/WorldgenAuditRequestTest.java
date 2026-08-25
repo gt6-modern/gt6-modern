@@ -73,6 +73,34 @@ class WorldgenAuditRequestTest {
         );
     }
 
+    /**
+     * T127G-W-I2 (D100): the audit window dimension is request-owned and
+     * fails closed for unaudited dimensions; the default stays Overworld.
+     */
+    @Test
+    void dimensionIsRequestOwnedAndFailsClosed() {
+        WorldgenAuditRequest request = WorldgenAuditRequest
+            .fromEnvironment(baselineEnvironment()).orElseThrow();
+        assertEquals(
+            org.gt6modern.core.registry.NamespacedId.parse("minecraft:overworld"),
+            request.dimension()
+        );
+
+        Map<String, String> nether = baselineEnvironment();
+        nether.put(WorldgenAuditRequest.DIMENSION_ENV, "minecraft:the_nether");
+        assertEquals(
+            org.gt6modern.core.registry.NamespacedId.parse("minecraft:the_nether"),
+            WorldgenAuditRequest.fromEnvironment(nether).orElseThrow().dimension()
+        );
+
+        Map<String, String> end = baselineEnvironment();
+        end.put(WorldgenAuditRequest.DIMENSION_ENV, "minecraft:the_end");
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> WorldgenAuditRequest.fromEnvironment(end)
+        );
+    }
+
     private static Map<String, String> baselineEnvironment() {
         Map<String, String> environment = new HashMap<>();
         environment.put(WorldgenAuditRequest.MODE_ENV, "vanilla_baseline");

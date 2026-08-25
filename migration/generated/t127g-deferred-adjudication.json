@@ -1267,12 +1267,12 @@
                                         "symbol":  "ore.bedrock.voidquartz",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.glowstone",
@@ -1283,12 +1283,12 @@
                                         "symbol":  "ore.bedrock.glowstone",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.gloomstone",
@@ -1299,12 +1299,12 @@
                                         "symbol":  "ore.bedrock.gloomstone",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.efrine",
@@ -1315,12 +1315,12 @@
                                         "symbol":  "ore.bedrock.efrine",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.netherquartz",
@@ -1331,12 +1331,12 @@
                                         "symbol":  "ore.bedrock.netherquartz",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.firestone",
@@ -1347,12 +1347,12 @@
                                         "symbol":  "ore.bedrock.firestone",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); deferred to the Nether dimension batch W-I",
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "pure-Nether bedrock ore (voidquartz/glowstone family); migrated into gt6modern:nether_bedrock_ores by W-I2 (D100)",
                       "dims":  [
                                    "GEN_NETHER"
                                ],
-                      "deferredBatch":  "W-I"
+                      "decision":  "D100"
                   },
                   {
                       "id":  "boax-ore.bedrock.ancientdebris",
@@ -3515,9 +3515,9 @@
                                         "symbol":  "GEN_FLOOR membership list",
                                         "commit":  "3703e40308c8c030763fd6297dea8b210d2a77b1"
                                     },
-                      "ruling":  "PHASE_13_COMPAT",
-                      "rationale":  "GEN_FLOOR includes GEN_NETHER (and Moon/Twilight/...); the bedrock-ore floor scope is Overworld-only in the modern port, so the Nether membership stays with the Nether dimension batch",
-                      "deferredBatch":  "W-I"
+                      "ruling":  "MIGRATED_NOW",
+                      "rationale":  "GEN_FLOOR includes GEN_NETHER (and Moon/Twilight/...); the Nether dimension slice of the 33 unconditional GEN_FLOOR bedrock registrations is duplicated into gt6modern:nether_bedrock_ores by W-I2 (D100); the non-vanilla dimensions (Moon/Twilight/Candy/CW2...) stay PHASE_13",
+                      "decision":  "D100"
                   },
                   {
                       "id":  "ss-stonelayers",
@@ -3703,8 +3703,8 @@
                     "byRuling":  {
                                      "DEFERRED-MACHINE":  12,
                                      "DEFERRED-MATERIAL":  48,
-                                     "MIGRATED_NOW":  6,
-                                     "PHASE_13_COMPAT":  151
+                                     "MIGRATED_NOW":  13,
+                                     "PHASE_13_COMPAT":  144
                                  },
                     "byCategory":  {
                                        "bedrock-ore-conditional":  1,

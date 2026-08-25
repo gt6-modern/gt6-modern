@@ -46,6 +46,19 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     Gt6Blocks.oreBlocks().get(family.smallDeepslateId()).get()
                 );
             }
+            if (family.hasNetherrackSmallOre()) {
+                staticMaterialOre(
+                    family.netherrackSmallId(),
+                    Gt6Blocks.oreBlocks().get(family.netherrackSmallId()).get()
+                );
+            }
+            // T127G-W-I2 (D100): netherrack normal-ore carriers.
+            if (family.hasNetherrackOre()) {
+                staticMaterialOre(
+                    family.netherrackOreId(),
+                    Gt6Blocks.oreBlocks().get(family.netherrackOreId()).get()
+                );
+            }
         }
         // T127G task 7 (D093): stone-layer blockstates + items (models come
         // from StaticMaterialModelProvider's tinted host cubes).

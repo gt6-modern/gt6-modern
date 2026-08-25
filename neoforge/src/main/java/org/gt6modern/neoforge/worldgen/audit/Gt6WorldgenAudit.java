@@ -17,6 +17,7 @@ import java.util.TreeSet;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -74,7 +75,13 @@ public final class Gt6WorldgenAudit {
         WorldgenAuditRequest request
     ) {
         try {
-            run(event.getServer().getLevel(Level.OVERWORLD), request);
+            // T127G-W-I2 (D100): the audit window dimension is
+            // request-owned (overworld or the_nether).
+            ResourceKey<Level> dimensionKey = request.dimension()
+                .equals(WorldgenLocationAdapter.adapt(Level.NETHER.location()))
+                ? Level.NETHER
+                : Level.OVERWORLD;
+            run(event.getServer().getLevel(dimensionKey), request);
         } catch (Throwable throwable) {
             LOGGER.error("GT6 worldgen audit failed", throwable);
             writeFailure(request.outputDirectory(), throwable);
@@ -83,7 +90,10 @@ public final class Gt6WorldgenAudit {
 
     static void run(ServerLevel level, WorldgenAuditRequest request) throws Exception {
         if (level == null) {
-            throw new IllegalStateException("Dedicated server has no Overworld level");
+            throw new IllegalStateException(
+                "Dedicated server has no audited level for dimension "
+                    + request.dimension()
+            );
         }
         WorldgenAuditBounds bounds = request.bounds(
             level.getMinBuildHeight(),

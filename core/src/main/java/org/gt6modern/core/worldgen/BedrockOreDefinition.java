@@ -46,7 +46,19 @@ public record BedrockOreDefinition(
     public record IndicatorFlower(Palette palette, int meta) {
         public enum Palette {
             FLOWERS_A,
-            FLOWERS_B
+            FLOWERS_B,
+            /**
+             * T127G-W-I2 (D100): the six pure-Nether registrations
+             * (Loader_Worldgen.java L758-L763) use the constructor without a
+             * flower argument, so their legacy {@code mIndicatorFlowers} is
+             * {@code false} while {@code mIndicatorRocks} stays true.
+             */
+            NONE
+        }
+
+        /** Sentinel for registrations that carry no indicator flower. */
+        public static IndicatorFlower none() {
+            return new IndicatorFlower(Palette.NONE, 0);
         }
 
         public IndicatorFlower {

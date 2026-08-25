@@ -6,6 +6,7 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.material.MaterialId;
@@ -64,6 +65,11 @@ public final class OreBlockResolver {
 
     public static Optional<OreHostRock> classifyHost(BlockState host) {
         Objects.requireNonNull(host, "host");
+        // D099: legacy Loader_Ores/WD.setSmallOre binds this lane to exact
+        // vanilla netherrack. Do not widen to basalt, blackstone or a tag.
+        if (host.is(Blocks.NETHERRACK)) {
+            return Optional.of(OreHostRock.NETHERRACK);
+        }
         if (host.is(BlockTags.STONE_ORE_REPLACEABLES)) {
             return Optional.of(OreHostRock.STONE);
         }
@@ -77,6 +83,10 @@ public final class OreBlockResolver {
         MaterialId material,
         OreHostRock hostRock
     ) {
+        // T127G-W-I2 (D100): the Nether bedrock-ore catalog primaries now
+        // carry normal netherrack-hosted ores (the legacy
+        // BlocksGT.oreNetherrack lane), so this host resolves like the
+        // others; absent materials still fall through to Optional.empty.
         return lookupOreBlock(material, hostRock, "");
     }
 
@@ -98,6 +108,7 @@ public final class OreBlockResolver {
         String orePath = switch (hostRock) {
             case STONE -> prefix + material.value().path() + "_ore";
             case DEEPSLATE -> "deepslate_" + prefix + material.value().path() + "_ore";
+            case NETHERRACK -> "netherrack_" + prefix + material.value().path() + "_ore";
         };
         ResourceLocation blockId = ResourceLocation.fromNamespaceAndPath(
             Gt6ModernCore.MOD_ID,

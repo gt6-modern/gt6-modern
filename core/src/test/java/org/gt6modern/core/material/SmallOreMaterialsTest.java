@@ -9,8 +9,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 6 (D092) + task 11 (D098): the 8 small-ore primaries (task 11
- * adds nikolite) locked to the T120 material catalog
+ * T127G task 6 (D092) + task 11 (D098) + W-I1 (D099): the 9 small-ore
+ * primaries (task 11 adds nikolite; W-I1 adds Efrine) locked to the T120 material catalog
  * catalog (migration/generated/material-catalog.json by legacySymbol; MT.java
  * lines cited per entry in SmallOreMaterials).
  */
@@ -20,7 +20,7 @@ class SmallOreMaterialsTest {
         assertEquals(
             List.of(
                 "amber", "craponite", "eudialyte", "malachite", "pollucite",
-                "pyrite", "sulfur", "nikolite"
+                "pyrite", "sulfur", "nikolite", "efrine"
             ),
             SmallOreMaterials.values().stream()
                 .map(material -> material.id().value().path())
@@ -34,6 +34,24 @@ class SmallOreMaterialsTest {
                 material.id().toString()
             );
         }
+    }
+
+    @Test
+    void efrineIsTheT120MetaloreIdentity() {
+        // MT.java L1835: metalore 8747, RGBA 80/107/72/255,
+        // heat(MeteoricSteel). MT.java L1738 derives Meteoric Steel from
+        // Steel 2046/3134 K + 200 K on each boundary.
+        assertMaterial(
+            SmallOreMaterials.EFRINE,
+            "efrine",
+            2246,
+            3334,
+            new RgbaColor(80, 107, 72, 255),
+            List.of()
+        );
+        assertEquals(MaterialKind.SIMPLE, SmallOreMaterials.EFRINE.kind());
+        assertTrue(SmallOreMaterials.EFRINE.hasTag(MaterialTags.MAGNETIC_PASSIVE));
+        assertFalse(SmallOreMaterials.EFRINE.hasTag(MaterialTags.INGOT_FORMS));
     }
 
     @Test

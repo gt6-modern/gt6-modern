@@ -10,6 +10,8 @@ import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.worldgen.NetherBedrockOres;
+import org.gt6modern.core.worldgen.NetherSmallOres;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
 
 /**
@@ -27,14 +29,47 @@ public final class StarterOreBlockFamilies {
         ResourceLocation stoneId,
         ResourceLocation deepslateId,
         ResourceLocation smallStoneId,
-        ResourceLocation smallDeepslateId
+        ResourceLocation smallDeepslateId,
+        ResourceLocation netherrackSmallId,
+        ResourceLocation netherrackOreId
     ) {
         public boolean hasSmallOre() {
             return smallStoneId != null;
         }
+
+        public boolean hasNetherrackSmallOre() {
+            return netherrackSmallId != null;
+        }
+
+        /**
+         * T127G-W-I2 (D100): normal netherrack-hosted ore carrier
+         * ({@code netherrack_<m>_ore}) for the Nether bedrock-ore catalog
+         * primaries - the modern equivalent of the legacy
+         * {@code BlocksGT.oreNetherrack} lane (WD.setOre, WD.java L744-L757).
+         */
+        public boolean hasNetherrackOre() {
+            return netherrackOreId != null;
+        }
+
+        /** Stable host order used by registration, tags and generated resources. */
+        public List<ResourceLocation> smallOreIds() {
+            java.util.ArrayList<ResourceLocation> ids = new java.util.ArrayList<>();
+            if (hasSmallOre()) {
+                ids.add(smallStoneId);
+                ids.add(smallDeepslateId);
+            }
+            if (hasNetherrackSmallOre()) {
+                ids.add(netherrackSmallId);
+            }
+            return List.copyOf(ids);
+        }
     }
 
     private static final Set<String> SMALL_ORE_MATERIAL_PATHS = smallOrePaths();
+    private static final Set<String> NETHERRACK_SMALL_ORE_MATERIAL_PATHS =
+        netherrackSmallOrePaths();
+    private static final Set<String> NETHERRACK_ORE_MATERIAL_PATHS =
+        netherrackOrePaths();
 
     private static final List<Family> FAMILIES = StarterMaterials.createRegistry().values()
         .stream()
@@ -57,12 +92,35 @@ public final class StarterOreBlockFamilies {
         return Set.copyOf(paths);
     }
 
+    private static Set<String> netherrackSmallOrePaths() {
+        Set<String> paths = new HashSet<>();
+        for (var definition : NetherSmallOres.catalog().definitions()) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+        // T127G-W-I2 (D100): the Nether bedrock deposits also place small
+        // ores (muffin scatter + upward trails) through WD.setSmallOre.
+        for (var definition : NetherBedrockOres.catalog().definitions()) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+        return Set.copyOf(paths);
+    }
+
+    private static Set<String> netherrackOrePaths() {
+        Set<String> paths = new HashSet<>();
+        for (var definition : NetherBedrockOres.catalog().definitions()) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+        return Set.copyOf(paths);
+    }
+
     private static Family family(Material material) {
         ResourceLocation stoneId = RegistryNames.materialFormItem(
             new MaterialFormVariant(material, StarterMaterialForms.ORE)
         );
         String path = material.id().value().path();
         boolean small = SMALL_ORE_MATERIAL_PATHS.contains(path);
+        boolean netherrackSmall = NETHERRACK_SMALL_ORE_MATERIAL_PATHS.contains(path);
+        boolean netherrackOre = NETHERRACK_ORE_MATERIAL_PATHS.contains(path);
         return new Family(
             material,
             stoneId,
@@ -78,6 +136,16 @@ public final class StarterOreBlockFamilies {
             small
                 ? ResourceLocation.fromNamespaceAndPath(
                     Gt6ModernCore.MOD_ID, "deepslate_small_" + path + "_ore"
+                )
+                : null,
+            netherrackSmall
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "netherrack_small_" + path + "_ore"
+                )
+                : null,
+            netherrackOre
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "netherrack_" + path + "_ore"
                 )
                 : null
         );
