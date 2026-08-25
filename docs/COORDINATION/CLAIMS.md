@@ -24,6 +24,7 @@
 | T127G-W-CLOSEOUT 条件门控矿 + 延后项收口裁定（Task 11） | dsh-glm | agent/dsh-glm/t127g-w-closeout | DONE 7f921d4（待 verifier→PR） | 2026-08-24 | 2026-08-24 | ~5h | 认领 f4f4376；账本 migration/generated/t127g-deferred-adjudication.json 217 条（MIGRATED_NOW 6 / DEFERRED-MATERIAL 48 / DEFERRED-MACHINE 12 / PHASE_13_COMPAT 151，D098）；实现仅 6 条 MIGRATED_NOW（nikolite + 5 GEN_GEMS，小矿 57→63）；AncientDebris 门控反转裁定 parity-by-absence；审计重基线 digest 1e5c265f…（+781 矿石）|
 | T127G-W-I1 下界小矿石宿主批（Niter/Efrine/Cinnabar） | codex-gpt5 | agent/codex-gpt5/t127g-w-i1-nether-small-ores | DONE 5c0c051（PR #6 待维护者审查，未合并） | 2026-08-25 | 2026-08-25 | ~1.5h（4 轮独立审查，3 修复轮） | D099；3 条纯 Nether 小矿、Efrine、exact netherrack 宿主/资源/固定种子 6,975；remote Docker 48-task build green；review round 4 APPROVED（0 C/I/M）；不含下界基岩矿、泉、岩石、蜂巢、装饰及其他维度 |
 | T127G-W-I2 下界基岩矿批（纯 Nether 6 + GEN_FLOOR 33 隶属） | dsh-glm | agent/dsh-glm/t127g-w-i2 | ACTIVE | 2026-08-25 | — | — | 勘察 W-I-B；依赖 W-I1 宿主/审计地基（rebase 其 PR 后开工）；muffin netherrack 特判 + trail 至水线31（D099 预声明）；子树：core worldgen、neoforge worldgen/data/tests、migration ledger 计数断言同步 |
+| T127G-W-I3 下界装饰+泉+地表岩石批（nether.clay.red / nether.netherquartz / nether.fluid.lava / nether.rocks） | dsh-glm | agent/dsh-glm/t127g-w-i3 | ACTIVE | 2026-08-25 | — | — | 勘察 W-I-C 四条低/中风险；NetherCrystals 明确不做（另立子批）；依赖 W-I1/W-I2 地基（merge PR 分支）；子树：core worldgen、neoforge block/worldgen/data/tests、migration ledger |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
