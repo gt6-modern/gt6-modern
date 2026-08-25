@@ -125,7 +125,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(3_063, Gt6Blocks.selfDroppingBlockIds().size()); // D100 (W-I2): +84 netherrack/bedrock carriers on top of D099's 2,979
+        assertEquals(3_064, Gt6Blocks.selfDroppingBlockIds().size()); // D101 (W-I3a): +1 red clay on top of D100's 3,063
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

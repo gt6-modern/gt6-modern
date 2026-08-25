@@ -114,6 +114,9 @@ public final class StarterTranslations {
         put(translations, chinese, "sand_granitic_mineral", "Granitic Black Sand", "花岗岩黑沙");
         // Peat (BlockDiggable.java L38 "Turf").
         put(translations, chinese, "peat", "Turf", "泥炭");
+        // Red Clay (BlockDiggable.java L39 "Red Clay"; W-I3a, D101 — the
+        // zh name is a verbatim translation pending the T127H review).
+        put(translations, chinese, "red_clay", "Red Clay", "红粘土");
         // Ground logs.
         put(translations, chinese, "log_dry", "Dry Log", "干燥的原木");
         put(translations, chinese, "log_rotten", "Rotten Log", "腐朽的原木");

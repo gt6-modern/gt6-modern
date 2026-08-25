@@ -432,6 +432,10 @@ public final class Gt6Blocks {
         // Peat (BlocksGT.Diggables meta 2).
         registerSimpleDecor(blocks, "peat",
             BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL));
+        // Red Clay (BlocksGT.Diggables meta 3; NetherClay replaces netherrack
+        // with it at the lava-surface band, WD.java L429-L430 waterLevel 31).
+        registerSimpleDecor(blocks, "red_clay",
+            BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL));
         // The four ground logs (BlocksGT.Log1 metas 0-3).
         for (var variant : org.gt6modern.core.worldgen.OverworldGroundLogs.VARIANTS) {
             registerLogDecor(blocks, variant.blockId().path());
@@ -660,12 +664,13 @@ public final class Gt6Blocks {
                     + FLUID_BODY_BLOCKS.size()
             );
         }
-        // T127G task 10 (D097): 31 decoration blocks (prismarine 2, sands
-        // 3, peat 1, ground logs 4, tree logs+leaves 18, plants 3) + 3
-        // surface-water fluid blocks (no BlockItems).
-        if (DECOR_BLOCKS.size() != 31) {
+        // T127G task 10 (D097) + W-I3a (D101): 32 decoration blocks
+        // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree
+        // logs+leaves 18, plants 3) + 3 surface-water fluid blocks (no
+        // BlockItems).
+        if (DECOR_BLOCKS.size() != 32) {
             throw new IllegalStateException(
-                "Expected 31 decoration Blocks, found " + DECOR_BLOCKS.size()
+                "Expected 32 decoration Blocks, found " + DECOR_BLOCKS.size()
             );
         }
         if (SURFACE_WATER_BLOCKS.size() != 3) {

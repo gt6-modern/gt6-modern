@@ -144,8 +144,11 @@ function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$categor
     $it = New-Adj ($idPrefix + $e.symbol) $category (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ($rationaleBase + " (" + ($e.dims -join '/') + ")")
     $it.dims = $e.dims
     if ($category -eq 'fluid-spring-non-overworld' -and $e.symbol -eq 'nether.fluid.lava') {
-      $it.deferredBatch = 'W-I'
-      $it.rationale = 'Nether lava spring; deferred to the Nether dimension batch W-I'
+      # T127G-W-I3a (D101): the Nether lava spring migrated into
+      # gt6modern:nether_lava_spring this batch (body-only per D096).
+      $it.ruling = 'MIGRATED_NOW'
+      $it.rationale = 'Nether lava spring (1/100, 500 mB body-only); migrated into gt6modern:nether_lava_spring by W-I3a (D101)'
+      $it.decision = 'D101'
     }
     if ($category -eq 'bumble-hive-non-overworld') {
       $it.specialCase = 'entity-domain: hive population involves the bee entity domain beyond the block placement'
@@ -172,6 +175,14 @@ foreach ($e in ($audit.netherDecor | Sort-Object line)) {
   $it = New-Adj ("nd-" + $e.symbol) 'nether-decor' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'pure-Nether decoration; deferred to the Nether dimension batch W-I'
   $it.dims = $e.dims
   $it.deferredBatch = 'W-I'
+  if ($e.symbol -eq 'nether.clay.red' -or $e.symbol -eq 'nether.netherquartz') {
+    # T127G-W-I3a (D101): red clay and the quartz scatter migrated into
+    # gt6modern:nether_clay_red / gt6modern:nether_netherquartz this batch.
+    $it.ruling = 'MIGRATED_NOW'
+    $it.rationale = 'pure-Nether decoration; migrated into gt6modern:nether_clay_red (clay) / gt6modern:nether_netherquartz (quartz scatter) by W-I3a (D101)'
+    $it.decision = 'D101'
+    $it.deferredBatch = $null
+  }
   $items.Add($it)
 }
 
@@ -352,10 +363,10 @@ foreach ($k in @($byRuling.Keys | Sort-Object)) { $sortedRuling[$k] = $byRuling[
 $sortedCategory = [ordered]@{}
 foreach ($k in @($byCategory.Keys | Sort-Object)) { $sortedCategory[$k] = $byCategory[$k] }
 
-Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 13
+Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 16
 Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
 Assert-Count 'DEFERRED-MACHINE total' $sortedRuling['DEFERRED-MACHINE'] 12
-Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 144
+Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 141
 
 $out = [ordered]@{
   schemaVersion = 1
