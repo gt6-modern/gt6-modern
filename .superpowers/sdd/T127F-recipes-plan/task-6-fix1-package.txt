@@ -1,0 +1,388 @@
+2cf7fb6 T127F batch E review fix: D083 furnace-mirror rationale correction + CokeOven static rescue in ledger 009
+ .../core/material/FurnaceMirrorCandidateTest.java  |  11 +-
+ docs/DECISIONS.md                                  |   1 +
+ docs/LEGACY_MAPPING.md                             |   2 +-
+ docs/PARITY_MATRIX.md                              |   2 +-
+ migration/generated/semantic-coverage-ledger.json  | 273 +++++++++++---------
+ migration/generated/vanilla-recipe-changes.json    |   4 +-
+ .../009-t127f-deformation-vanilla-recipes.json     | 281 ++++++++++++---------
+ .../generate-deformation-vanilla-resolutions.ps1   |  24 +-
+ .../migration/VanillaRecipeChangesGenerator.java   |  16 +-
+ .../DeformationVanillaResolutionLedgerTest.java    |  60 ++++-
+ 10 files changed, 418 insertions(+), 256 deletions(-)
+diff --git a/core/src/test/java/org/gt6modern/core/material/FurnaceMirrorCandidateTest.java b/core/src/test/java/org/gt6modern/core/material/FurnaceMirrorCandidateTest.java
+index 7cfd243..03dc0c0 100644
+--- a/core/src/test/java/org/gt6modern/core/material/FurnaceMirrorCandidateTest.java
++++ b/core/src/test/java/org/gt6modern/core/material/FurnaceMirrorCandidateTest.java
+@@ -8,24 +8,27 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import java.util.List;
+ import org.junit.jupiter.api.Test;
+ 
+ /**
+  * T127F batch E: locks the furnace-mirror candidate set derived from the
+  * legacy {@code Loader_Recipes_Furnace.java} semantics.
+  *
+  * <p>Legacy GT6 mirrors the vanilla furnace table and re-adds proper smelting
+  * through {@code Listener_Furnace_Smelting} (L143-L170): every material with
+  * {@code TD.Processing.FURNACE} gets dust-family -> ingot entries. The modern
+- * mirror itself stays deferred (D083: 1.21.1 smelting JSON results cannot
+- * carry data components, so component-backed {@code gt6modern:form_*} items
+- * cannot be targeted); this test locks the candidate set the future mirror
+- * batch will consume, so catalog drift cannot silently change it.</p>
++ * mirror itself stays deferred (D083, corrected): the blocker is the INPUT
++ * side — 1.21.1 vanilla smelting ingredients cannot filter by data component
++ * value, so the component-backed single-item {@code gt6modern:form_dust}/
++ * {@code form_ingot} ids cannot be routed per material; the result side has
++ * supported components since 1.20.5 and is not the blocker. This test locks
++ * the candidate set the future mirror batch will consume, so catalog drift
++ * cannot silently change it.</p>
+  */
+ class FurnaceMirrorCandidateTest {
+     private static List<String> furnaceMirrorCandidates() {
+         return StarterMaterials.createRegistry().values().stream()
+             .filter(material -> material.hasTag(MaterialTags.FURNACE_SMELTABLE))
+             .filter(material -> material.hasTag(MaterialTags.DUST_FORMS))
+             .filter(material -> material.hasTag(MaterialTags.INGOT_FORMS))
+             .map(material -> material.id().toString())
+             .sorted()
+             .toList();
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 00fc8b8..1889ddc 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -516,10 +516,11 @@ Do not record routine implementation details.
+ ### D084 — CR vanilla crafting rewrites are inventoried as a machine-readable manifest, not a runtime rewrite
+ 
+ - **Status:** Accepted
+ - **Date:** 2026-08-23
+ - **Task:** T127F (batch E)
+ - **Context:** Legacy GT6 rewrites the 1.7.10 crafting table at load time through `gregapi/util/CR.java`: `CR.remove(...)` deletes recipes by exact input grid, `RECIPES_TO_DELATE` + the `DEL_OTHER_RECIPES*` flags delete colliding recipes by output, and `CR.shaped/shapeless(...)` register GT replacements (bucket from plates, anvil, compass, iron door/bars, …) plus new vanilla-item recipes. In 1.21.1 the equivalent mechanism is datapack recipe management (override/delete `minecraft` recipe ids under `data/<ns>/recipe/`), and the mod does not own the vanilla recipe manager at runtime.
+ - **Decision:** (1) New deterministic `VanillaRecipeChangesGenerator` (`tools/migration`) parses the pinned legacy loaders (`Loader_Recipes_Vanilla/Other/Woods/Food/OreDict/Temporary.java`) and emits `migration/generated/vanilla-recipe-changes.json` (+summary): three categories — delete (82 `CR.remove` grid deletions), modify (38 `DEL_OTHER*`-flagged replacements), add (91 vanilla-output `CR.shaped/shapeless` additions) — each entry carrying change id, legacy file/line, grid/output text, dynamic-slot markers, 1.7.10→1.21.1 vanilla item mappings (`Blocks./Items.` token → `minecraft:` id) and `inferredVanillaRecipeIds` anchors for the outputs with stable vanilla recipe ids; unmapped tokens keep their legacy spelling. GT material-form-output crafting recipes without DEL flags (336) are explicitly out of scope (future crafting batch) and counted in the manifest. (2) No runtime rewrite and no datapack changes are implemented in this batch: the manifest is a migration input; the landing strategy (override/delete vanilla ids in the `gt6modern` datapack generated by datagen, decision per id at implementation time) is deferred to the vanilla-interaction implementation batch. (3) The manifest is tracked and verified (`generateVanillaRecipeChanges`/`verifyVanillaRecipeChanges`, wired into `check`).
+ - **Legacy behavior:** `gregapi/util/CR.java` L55–L100 (`RECIPES_TO_DELATE`, `CLASSES_NATIVE/SPECIAL`, `stopBuffering` grid-scan deletion), L129–L148 (CR.MIR/BUF/REV/…/DEL_OTHER_RECIPES/DEL_OTHER_RECIPES_IF_SAME_NBT/DEL_OTHER_SHAPED_RECIPES/DEL_OTHER_NATIVE_RECIPES flag semantics); `Loader_Recipes_Vanilla.java` L43–L161 (reeds/bone/quartz/glowstone grid deletions, bucket/anvil/compass/clock/iron door/iron bars replacements, paper/book/furnace re-adds); `Loader_Recipes_Other.java` L354–L394 (alloy two-dust grid deletions incl. Cu+Sn/Cu+Zn/Fe+dust families); `Loader_Recipes_Furnace.java` smelting-table rewrite walk (mirrored policy recorded in the manifest `furnaceMirrorPolicy`, blocked per D083).
+ - **Intentional differences:** The legacy runtime mutation of the shared `CraftingManager` list has no modern equivalent and is deliberately not approximated; per-recipe datapack decisions (including which replacement variants stay configurable as legacy `ConfigsGT.RECIPES` toggles) are deferred rather than silently defaulted. Vanilla recipe ids are inferred for outputs with unambiguous 1.21.1 anchors only; grid-anchored deletions keep their legacy grid text as the authoritative reference.
+ - **Tests or evidence:** `VanillaRecipeChangesGeneratorTest` (determinism + tracked-file verification, schema invariants: unique change ids, modify⇒DEL flag, add⇒no flag, well-formed `minecraft:` ids, locked totals 82/38/91 + 336 out-of-scope, spot checks reeds/bucket/pressure-plate rows, D083/D084 policy notes), generator run twice with identical SHA-256.
++- **Correction (task-6 review Important-1 + Important-2, fixed in the review-fix commit):** (1) The original D083 text (and the task-6 report plus the manifest `furnaceMirrorPolicy`) claimed the vanilla furnace mirror is blocked because "1.21.1 smelting JSON results cannot carry data components". That platform claim is wrong: since 1.20.5 (including 1.21.1) recipe results use the ItemStack codec and support a `components` field. The true and sufficient blocker is the INPUT side, exactly as the task-6 report identified: vanilla smelting ingredients match only by item id/tag and cannot filter by data component value, so the component-backed single-item `gt6modern:form_dust`/`form_ingot` ids cannot be routed per material (copper dust would smelt into any material's ingot). The deferral verdict is unchanged; the `furnaceMirrorPolicy`/`scopeNote` manifest texts and the `FurnaceMirrorCandidateTest` javadoc now state the input-side reason so a future per-material-item-id or component-aware-recipe solution is not evaluated against a false premise. (2) The 009 ledger initially classified the fully constant CokeOven coal/lignite/oilshale family (`Loader_Recipes_Other.java` L775–L815, 39 rows: `addRecipe1(T, 0, dur, <known-prefix>.mat(MT.Coal|Lignite|Oilshale, n), NF, MT.Creosote|Oil.liquid(...), <known-prefix>.mat(MT.CoalCoke|LigniteCoke|Asphalt, n))`) as `dynamic-handler`/R1, because the batch B extractor flags every bare-prefix `.mat(MT.X, n)` literal as a dynamic argument. Following the batch C Pyrotheum precedent (007 correctionNote), the ledger script now rescues CokeOven rows whose every dynamic argument is a known-prefix `.mat` literal into the static blocker pipeline: the family lands as 24 form-pending (gem/chunkGt/billet/oreRaw/blockRaw/blockIngot/blockGem rows) + 15 material-pending (nugget/ingot/crushed/crushedTiny/dust rows; blockers Coal/CoalCoke/Lignite/LigniteCoke/Oilshale/Asphalt), while the Creosote and Oil fluid bindings already resolve in the T127C catalog. Recount: dynamic-handler 479 → 440, form-pending 131 → 155, material-pending 38 → 53 (total stays 998, migratable stays 0). Migration conclusion unchanged, but the family is now correctly routed: once the coal-family materials join the catalog it is the cleanest first migration candidate of this domain. An estimated ~165 further fully-constant rows (Nanofab/Massfab/Mixer-alloy etc.) match the same rescue pattern and stay for a follow-up batch rather than being reclassified wholesale in a fix commit.
+diff --git a/docs/LEGACY_MAPPING.md b/docs/LEGACY_MAPPING.md
+index 7419a38..c43a0f7 100644
+--- a/docs/LEGACY_MAPPING.md
++++ b/docs/LEGACY_MAPPING.md
+@@ -130,12 +130,12 @@ For important migrations, include:
+ - legacy invariant;
+ - target type/path;
+ - test that proves behavior;
+ - source revision and applicable license;
+ - decision ID if intentionally changed.
+ 
+ | `gregtech/loaders/b/Loader_MultiTileEntities.java` (all 1,354 live `aRegistry.add` rows, 26 MultiTileEntity families) and `gregtech/tileentity/{energy,multiblocks,sensors,tanks,inventories,tools,misc}` | complete machine catalog and family shells | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127E/D075: deterministic `LegacyMachineCatalogGenerator` groups every live registration into 26 behavior families (basic_processing, burning_box_generator, boiler_tank, steam_engine, energy_converter, battery_box, crystal_charger, laser_chain, gear_box, multiblock_energy/processor/storage/part, nuclear_reactor, sensor, portal, computer, autotool, tool_machine, fluid_pump, storage_item, fluid_tank, placeable, flux/buildcraft compat, transport). Pure-core `EnergyMachineState` keeps whole-packet conservation with explicit overflow loss; `neoforge` MachineBlock/MachineBlockEntity shells share per-family BlockEntityTypes, expose native packet capability and persist schema-1 buffer state. 1,354 machine blocks get catalog-driven blockstate/model/loot; abstract/GUI classes are MODERN_REPLACEMENT and Flux/BuildCraft-only classes stay PHASE_13_COMPAT. |
+ | `gregtech/loaders/b/Loader_OreProcessing.java` (listener skeleton, `OreProcessing_Ore/Maceration/GlassTube/PlantSqueezing/Decomposition/Shapeless/CraftFrom`, 15 T120 call sites) and `gregtech/loaders/c/Loader_Recipes_Ores.java` (280 T120 call sites: Sluice/Bath/Centrifuge/MagneticSeparator/Sifting/Mixer/Drying/Smelter static rows and per-material loops) | ore-processing recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T127F-C/D079 (+T127F-D2/D081 rerun): every one of the 295 call sites plus the `gt.recipe.crusher` list entry is arbitrated in `migration/resolutions/007-t127f-ore-processing-recipes.json` (T128 ledger, PARTIALLY_MIGRATED): 71 dynamic-handler (R1 listener/loop expansion), 29 form-fluid-item-pending (static Bath Pyrotheum rows L193-221: chunkGt form + Pyrotheum fluid + IL.TE_Slag_Rich item), 43 form-pending, 121 material-pending, 30 item-symbol-pending, 1 fake ByProductList recipe (R2, not migrated). After the D081 processed-ore form extension reclassified form-pending 95 -> 43 into material-pending 69 -> 121, still no static entry of the two files is expressible (remaining blockers: gem/rockGt/chunkGt/blockDust forms, stone-family materials, IL./ST. item symbols, dynamic handlers), so the only migrated data remains the reviewed Crusher slice. |
+ | `gregapi/recipes/handlers/RecipeMapHandlerCrushing.java` (hand-expanded T120 slice), `gregapi/recipes/handlers/RecipeMapHandlerPrefixShredding.java`, `gregtech/loaders/c/Loader_Recipes_Handlers.java` (L64–172 Crusher/Shredder/Sluice handler rows, L672–673 Sluice Petrotheum rows), `gregapi/data/RM.java` (`RM.pulverizing` L977 cross-mod mirrors, `RM.mortarize` L957 Mortar+Shredder) | ore→crushed→dust chain generation rules | `TRANSLATE_MODEL` / `DROP_PENDING` | T127F-C/D079: the complete legacy ore→crushed→dust chain is generated at runtime by Prefix×Material handlers (`RecipeMapHandlerPrefixShredding`, `RecipeMapHandlerCrushing`, `OreProcessing_Maceration`→`RM.pulverizing` which in the pinned commit feeds only IC2/TE/Railcraft mirrors, not GT maps). The four T120-reviewed Crusher recipes are carried unchanged through `migration/reviewed/batch-002-ore-processing.json` (kind `processing-recipes`, per-recipe legacy provenance, values locked by `OreProcessingRecipeChainTest`); rule-based handler expansion stays deferred to a rule-DSL batch (R1). |
+ | `gregtech/loaders/c/Loader_Recipes_Chem.java` (402 T120 call sites: Mixer/HeatMixer/BurnMixer/Electrolyzer/Bath/Autoclave/Centrifuge/Distillery/DistillationTower/CryoDistillationTower/SteamCracking/CatalyticCracking/Roasting/Drying/Injector/Fermenter/Lightning static rows and loops), `gregtech/loaders/c/Loader_Recipes_Alloys.java` (5 sites: Smelter annealing + `mix(...)` fluid alloy loops), `gregtech/loaders/c/Loader_Recipes_Decomp.java` (8 sites) | chemistry/fluid recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T127F-D/D080 (+review-fix, +T127F-D2/D081-D082): all 415 call sites arbitrated in `migration/resolutions/008-t127f-chem-fluids-recipes.json` (T128 ledger, PARTIALLY_MIGRATED): 23 migrated-fluid-slice (the reviewed `batch-003-chem-fluids` fluid-only rows under the D080 FL.make/material-unit arbitration, incl. the five review-fix rows L154/L179-L182 unlocked by the case-sensitive MT symbol lookup), 12 migrated-generalized-slice (the reviewed `batch-004-autoclave-bauxite` chance-bearing item+fluid rows L274-L285 through `ProcessingRecipe.generalized` under D082, incl. verbatim mChances {10000,5000,5000} and EUt 0 steam-carried energy), 194 dynamic-handler (R1), 5 form-pending, 121 material-pending, 1 item-symbol-pending, 38 circuit-selector-pending (`ST.tag`), 6 item-input-pending, 15 fluid-not-in-catalog-pending (vanilla water family / IC2-RC cross-mod fluids), 0 migratable remaining. Remaining chance-bearing rows (DistillationTower L352-360, CryoDistillation L363-365, Roasting L446-459) stay arbitrated on dynamic arguments, missing Ice/Ash materials or item-free output shapes. |
+-| `gregtech/loaders/c/Loader_Recipes_Other.java` (416 T120 call sites: Mixer alloys/CokeOven/Massfab/Fusion/Bath/Loom/LaserEngraver/Nanofab/Squeezer/Juicer static rows and loops), `gregtech/loaders/c/Loader_Recipes_Extruder.java` (175 sites: Module generator × Shape template rows + wax/glass/Sn loops), `gregtech/loaders/c/Loader_Recipes_Furnace.java` (7 sites + the vanilla-table walk and Listener_Furnace_Smelting), `gregtech/loaders/c/Loader_Recipes_Vanilla.java` (71 sites: Mortar/Shredder/Sifting vanilla-item rows) | deformation + vanilla interaction recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `DROP_PENDING` | T127F-E/D083: all 998 call sites arbitrated in `migration/resolutions/009-t127f-deformation-vanilla-recipes.json` (T128 ledger, PARTIALLY_MIGRATED, zero migrated): 479 dynamic-handler (R1 — including the metal deformation matrix itself, which lives in `Loader_Recipes_Handlers.java` RecipeMapHandlerPrefix registrations, not in these files), 192 no-catalog-extraction (multi-item addRecipeX ST.array rows), 131 form-pending (plate/stick/bolt/foil/gearGt/…), 137 item-symbol-pending (IL.Shape_*/IL.Module_*/IL.Compound_*/ST.make), 38 material-pending, 20 circuit-selector-pending, 1 fluid-not-in-catalog-pending, 0 migratable. The vanilla furnace mirror (RecipeMapFurnace + Listener_Furnace_Smelting dust→ingot re-adds) stays deferred: 1.21.1 smelting JSON results cannot carry data components (D083); the current candidate set {copper, tin, bronze} is locked by `FurnaceMirrorCandidateTest`. |
++| `gregtech/loaders/c/Loader_Recipes_Other.java` (416 T120 call sites: Mixer alloys/CokeOven/Massfab/Fusion/Bath/Loom/LaserEngraver/Nanofab/Squeezer/Juicer static rows and loops), `gregtech/loaders/c/Loader_Recipes_Extruder.java` (175 sites: Module generator × Shape template rows + wax/glass/Sn loops), `gregtech/loaders/c/Loader_Recipes_Furnace.java` (7 sites + the vanilla-table walk and Listener_Furnace_Smelting), `gregtech/loaders/c/Loader_Recipes_Vanilla.java` (71 sites: Mortar/Shredder/Sifting vanilla-item rows) | deformation + vanilla interaction recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `DROP_PENDING` | T127F-E/D083 (+task-6 review fixes): all 998 call sites arbitrated in `migration/resolutions/009-t127f-deformation-vanilla-recipes.json` (T128 ledger, PARTIALLY_MIGRATED, zero migrated): 440 dynamic-handler (R1 — including the metal deformation matrix itself, which lives in `Loader_Recipes_Handlers.java` RecipeMapHandlerPrefix registrations, not in these files), 192 no-catalog-extraction (multi-item addRecipeX ST.array rows), 155 form-pending (plate/stick/bolt/foil/gearGt/…), 137 item-symbol-pending (IL.Shape_*/IL.Module_*/IL.Compound_*/ST.make), 53 material-pending, 20 circuit-selector-pending, 1 fluid-not-in-catalog-pending, 0 migratable. Task-6 review Important-2: the fully constant CokeOven coal/lignite/oilshale family (L775–L815, 39 rows) is rescued from the extractor's dynamic-argument flag (batch C Pyrotheum precedent) into 24 form-pending + 15 material-pending — the cleanest first migration candidate once the coal-family materials join the catalog. The vanilla furnace mirror (RecipeMapFurnace + Listener_Furnace_Smelting dust→ingot re-adds) stays deferred on the INPUT side: vanilla smelting ingredients cannot filter component-backed form item ids by MATERIAL_ID (the result side supports components since 1.20.5, per the D083 correction); the current candidate set {copper, tin, bronze} is locked by `FurnaceMirrorCandidateTest`. |
+ | `gregapi/util/CR.java` (`CR.remove`, `RECIPES_TO_DELATE`, `DEL_OTHER_RECIPES*` flags, `stopBuffering`) and the CR.* crafting-change call sites of `Loader_Recipes_Vanilla/Other/Woods/Food/OreDict/Temporary.java` | vanilla crafting-table rewrite manifest | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `DROP_PENDING` | T127F-E/D084: no runtime crafting rewrite is ported; `VanillaRecipeChangesGenerator` inventories every legacy CR change site into the tracked machine-readable `migration/generated/vanilla-recipe-changes.json` (delete 82 grid removals / modify 38 DEL_OTHER*-flagged replacements / add 91 vanilla-output additions, plus 336 out-of-scope GT-output crafting calls), each with legacy file/line, grid/output text, 1.7.10→1.21.1 vanilla item mappings and recipe-id anchors where stable. Datapack-era landing (override/delete `minecraft` recipe ids from the generated gt6modern datapack) is deferred to the implementation batch. |
+diff --git a/docs/PARITY_MATRIX.md b/docs/PARITY_MATRIX.md
+index b20d7e4..ccd979b 100644
+--- a/docs/PARITY_MATRIX.md
++++ b/docs/PARITY_MATRIX.md
+@@ -27,21 +27,21 @@ Statuses:
+ | Ore/material forms | `TESTED` | M1→M6 | T013/T127B/D071: seven starter forms remain tested; the complete catalog evaluates 452 legacy definitions into 78,655 valid variants over 326 active forms using exact capability rules, never a Cartesian product |
+ | Material/form quantities | `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
+ | Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
+ | Material-form items | `TESTED` | M1→M6 | T021/T103/T122/T127B/D071: 133 starter/batch direct IDs remain compatible; 326 component-backed containers expose all 78,655 valid variants, reject unsupported pairs and avoid registry expansion |
+ | Starter ore blocks | `TESTED` | M1→M6 | T022/T103/T110/D008/D055/D057/D058: all eight normal/deepslate Copper/Iron/Gold/Tin Blocks + BlockItems load, self-drop safely, are the active first GT6 vein identities and use host-aware colored GT6 ore masks; final loot/Fortune semantics remain deferred |
+ | Tags | `TESTED` | M1→M6 | T023/T103/T122/T127B-T127C/D009/D063/D071-D072: earlier common material tags remain; every complete form, standalone item and standalone block has generated semantic tags, while all 681 owned fluids belong to the complete catalog plus phase-specific liquid/gas/plasma tags |
+ | Datagen | `TESTED` | M1→M6 | T024/T034/T103/T110/T122-T127D: deterministic generation produces 8,244 tracked resources and 5,078-key `en_us`/`zh_cn` parity, including every complete fluid resource plus all 1,096 transport blockstates, block/item models and loot tables; reviewed-output verification is in `check` |
+ | Recipe model | `TESTED` | M2→M5 | T030/T034/T103/T127F-A/D012/D016/D057/D077: generalized ProcessingRecipe (multi-input/templates, fluids, chance outputs, map-typed special value, map-bound energy) with the exact four-recipe starter set pure-core tested |
+ | Ore-processing recipe migration | `CORE_MODEL` | M5 | T127F-C/D079: first reviewed recipe batch (`batch-002-ore-processing`, processing-recipes kind with per-recipe provenance) regenerates the locked four-recipe Crusher slice byte-identically through the reviewed-batch pipeline and datagen; all 296 ore-domain T120 entries are arbitrated in resolutions 007 (295 deferral gaps: dynamic-handler 71, form-fluid-item 29, form 43, material 121, item-symbol 30, fake 1 — counts re-run after the D081 form extension) pending the rule-DSL batch (R1) |
+ | Chemistry/fluid recipe migration | `CORE_MODEL` | M5 | T127F-D/D080 (+review-fix): first fluid-domain reviewed batch (`batch-003-chem-fluids`, new `fluid-processing-recipes` kind) migrates 23 fluid-only recipes (Smelter annealing, Mixer chemistry incl. NO oxidation and the UF4 calciothermic family, SteamCracking, Centrifuge isotopes + UF6 enrichment, Drying) with FL.make/material-unit amount arbitration and full-catalog fluid validation in decode; T127F-D2/D081-D082 add the chemistry material/form catalog extension and `batch-004-autoclave-bauxite` (new `generalized-recipes` kind): twelve chance-bearing item+fluid Autoclave recipes migrate through `ProcessingRecipe.generalized` with verbatim mChances {10000,5000,5000}, steam/distilled-water mB amounts and EUt 0 (steam-carried energy); all 415 chem-domain T120 entries arbitrated in resolutions 008 (migrated 23+12, dynamic-handler 194, material 121, circuit-selector 38, form 5, fluid-not-in-catalog 15, item-input 6, item-symbol 1, migratable 0) pending R1/material/form/circuit batches |
+-| Deformation + vanilla interaction migration | `CORE_MODEL` | M5 | T127F-E/D083-D084: zero recipes migrate — an exhaustive scan of all 998 deformation/vanilla-domain T120 entries (resolutions 009: dynamic-handler 479 incl. the entire metal deformation matrix which legacy registers via `Loader_Recipes_Handlers.java` prefix handlers, no-catalog-extraction 192, form-pending 131, item-symbol-pending 137 incl. Extruder IL.Shape_*/IL.Module_* templates and IL.Compound_* alloy outputs, material 38, circuit-selector 20, fluid 1, migratable 0) proves no static row is expressible with the current 11-form/32-material/component-item model; the vanilla furnace mirror (Listener_Furnace_Smelting dust→ingot re-adds, candidate set {copper,tin,bronze} locked by `FurnaceMirrorCandidateTest`) stays deferred because 1.21.1 smelting results cannot carry data components; the CR.* vanilla crafting rewrites are inventoried machine-readably in `migration/generated/vanilla-recipe-changes.json` (delete 82 / modify 38 / add 91) instead of a runtime rewrite, pending the datapack-era implementation batch |
++| Deformation + vanilla interaction migration | `CORE_MODEL` | M5 | T127F-E/D083-D084 (+task-6 review fixes): zero recipes migrate — an exhaustive scan of all 998 deformation/vanilla-domain T120 entries (resolutions 009: dynamic-handler 440 incl. the entire metal deformation matrix which legacy registers via `Loader_Recipes_Handlers.java` prefix handlers, no-catalog-extraction 192, form-pending 155, item-symbol-pending 137 incl. Extruder IL.Shape_*/IL.Module_* templates and IL.Compound_* alloy outputs, material 53, circuit-selector 20, fluid 1, migratable 0) proves no static row is expressible with the current 11-form/32-material/component-item model; the fully constant CokeOven coal family (L775-815, 39 rows) is rescued from the extractor's dynamic-argument flag into 24 form-pending + 15 material-pending (cleanest first migration candidate once coal-family materials join the catalog); the vanilla furnace mirror (Listener_Furnace_Smelting dust→ingot re-adds, candidate set {copper,tin,bronze} locked by `FurnaceMirrorCandidateTest`) stays deferred because vanilla smelting INGREDIENTS cannot filter component-backed form item ids by MATERIAL_ID (input-side blocker; the result side supports components since 1.20.5 — D083 correction); the CR.* vanilla crafting rewrites are inventoried machine-readably in `migration/generated/vanilla-recipe-changes.json` (delete 82 / modify 38 / add 91) instead of a runtime rewrite, pending the datapack-era implementation batch |
+ | Recipe matching | `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
+ | Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
+ | Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
+ | Fluid recipe model/reload | `TESTED` | M5→M6 | T062/T127F-D/D029/D080: exact 3:1:4 molten Bronze Mixer definition plus the 23 reviewed chemistry/fluid recipes (24 total) with selector, deterministic matching, JSON/datagen and transactional reload tested against the complete T127C fluid catalog; powered fluid machines wait for EU wiring |
+ | Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
+ | First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
+ | Machine inventory/storage adapter | `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
+ | First real Crusher processor | `TESTED` | M3→M5 | T043/T053/T103/D020/D025/D057: all four ore recipes run server-authoritatively; production requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
+ | Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
+ | Persistent schema migration | `TESTED` | M4 | T070/D030: shared adjacent-version hooks migrate Crusher 1 -> 2 and Engine 1 -> 2 -> 3; missing, skipped, invalid and future schemas fail closed; no 1.7.10 world conversion |
+diff --git a/tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1 b/tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1
+index 3066830..732e6c6 100644
+--- a/tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1
++++ b/tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1
+@@ -151,21 +151,38 @@ foreach ($k in $domainKeys) {
+             Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/fake-recipe-not-migrated' `
+                 "NEI-only fake recipe at $legacyRef; fake/NEI display recipes are excluded from the core model per the T127F plan (R2) and remain a display-layer gap." `
+                 @('LegacyRecipeCatalogGeneratorTest')
+         } else { throw "no catalog match for $($k.entryKey)" }
+         continue
+     }
+ 
+     $c = $catalog[$catalogKey]
+     $text = ($c.args | ForEach-Object { $_.text }) -join ' | '
+     $compact = $text -replace '\s', ''
+-    if ($c.status -ne 'resolved') {
++
++    # Task-6 review Important-2 (batch C Pyrotheum precedent): the CokeOven
++    # coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815) is
++    # fully constant, but the batch B extractor flags every bare-prefix
++    # `nugget.mat(MT.Coal, 9)` literal as a dynamic argument. Rescue rows
++    # whose every dynamic argument is a known-prefix .mat(MT.X, n) literal
++    # and whose receiver is RM.CokeOven into the static blocker pipeline.
++    $constantPrefixPattern = '^\s*([a-z][A-Za-z0-9_]*)\s*\.mat\s*\(\s*MT\.[A-Za-z_][A-Za-z0-9_.]*\s*,\s*[0-9]+\s*\)\s*$'
++    $allKnownPrefixes = $coreForms + $pendingFormTokens
++    $rescuedStatic = $false
++    if ($c.status -eq 'unresolved' -and $c.unresolvedReason -eq 'dynamic-argument' -and $c.receiver -eq 'RM.CokeOven') {
++        $trulyDynamic = @($c.args | Where-Object { $_.dynamic -eq $true } | Where-Object {
++            $m = [regex]::Match($_.text, $constantPrefixPattern)
++            -not ($m.Success -and $allKnownPrefixes -contains $m.Groups[1].Value)
++        })
++        if ($trulyDynamic.Count -eq 0) { $rescuedStatic = $true }
++    }
++    if ($c.status -ne 'resolved' -and -not $rescuedStatic) {
+         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/dynamic-handler' `
+             "Call site $legacyRef is not statically resolvable (catalog unresolvedReason=$($c.unresolvedReason)); GT6 expands this family at runtime, deferred to the rule-DSL batch (R1)." `
+             @('LegacyRecipeCatalogGeneratorTest')
+         continue
+     }
+ 
+     # ---- static resolved row: collect concrete blockers ----
+     $blockForms = @()
+     foreach ($f in $pendingFormTokens) {
+         if ($compact -match "(^|[^A-Za-z0-9_])$f([^A-Za-z0-9_]|$)" -or $compact -match "OP\.$f") { $blockForms += $f }
+@@ -221,20 +238,23 @@ foreach ($k in $domainKeys) {
+     })
+ 
+     $blockerParts = @()
+     if ($blockForms.Count)   { $blockerParts += "form(s): $($blockForms -join ', ')" }
+     if ($blockMats.Count)    { $blockerParts += "material(s) outside the reviewed core set: $($blockMats -join ', ')" }
+     if ($blockItemSymbol)    { $blockerParts += 'vanilla/cross-mod concrete item via ST.make(Blocks/Items) or IL.* with no modern item identity' }
+     if ($blockCircuit)       { $blockerParts += 'ST.tag programmable-circuit item input has no modern item identity yet' }
+     if ($blockItems)         { $blockerParts += 'consumed OM.dust/OM.ingot/OP.*.mat item inputs need the material/form item batches' }
+     if ($missingFluids.Count){ $blockerParts += "fluid(s) without a T127C catalog binding: $($missingFluids -join ', ')" }
+     $blockers = $blockerParts -join '; '
++    if ($rescuedStatic) {
++        $blockers += '. [Rescued static row: fully constant CokeOven call site mis-flagged dynamic-argument by the batch B extractor - task-6 review Important-2, batch C Pyrotheum precedent; Creosote/Oil fluid bindings resolve in T127C, so this family is the cleanest first migration candidate once the coal-family materials join the catalog]'
++    }
+ 
+     if ($blockForms.Count) {
+         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/form-pending' `
+             "Concrete static call at $legacyRef blocked primarily by legacy prefix form(s) outside the core form catalog (the deformation output forms plate/stick/bolt/foil/gearGt/... are unregistered; see D083). Blockers: $blockers." `
+             @('LegacyRecipeCatalogGeneratorTest','DeformationVanillaResolutionLedgerTest')
+     } elseif ($blockMats.Count) {
+         Add-Entry $k.entryKey 'migration/generated/recipe-catalog.json' 'T127F-E/material-pending' `
+             "Concrete static call at $legacyRef references material symbol(s) outside the current reviewed material catalog. Blockers: $blockers." `
+             @('LegacyRecipeCatalogGeneratorTest','DeformationVanillaResolutionLedgerTest')
+     } elseif ($blockItemSymbol) {
+@@ -267,19 +287,19 @@ foreach ($c2 in ($counts.Keys | Sort-Object)) { $summary[$c2] = $counts[$c2] }
+ $out = [ordered]@{
+     schemaVersion = 1
+     batchId = '009-t127f-deformation-vanilla-recipes'
+     legacyCommit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
+     reviewStatus = 'APPROVED_FOR_COVERAGE'
+     taskId = 'T127F-batch-E'
+     domain = 'Deformation + vanilla interaction domain: Loader_Recipes_Other.java + Loader_Recipes_Extruder.java + Loader_Recipes_Furnace.java + Loader_Recipes_Vanilla.java (catalog ids -> legacy file:line)'
+     reviewedBatch = $null
+     catalog = 'migration/generated/recipe-catalog.json'
+     generatedBy = 'tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1'
+-    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because 1.21.1 smelting JSON results cannot carry data components, so component-backed gt6modern:form_* items cannot be targeted (D083). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084).'
++    correctionNote = 'Batch E outcome (D083/D084): zero recipes migrate. The metal deformation matrix itself (ingot->plate/stick/bolt/foil/gearGt via Bender/Lathe/Wiremill/RollingMill/Anvil) is registered by dynamic RecipeMapHandlerPrefix handlers in Loader_Recipes_Handlers.java and belongs to the rule-DSL batch (R1); the static rows of this domain are all blocked by unregistered output forms, standalone IL.*/ST.make item I/O (incl. the Extruder IL.Shape_*/IL.Module_* templates), stone-family materials, or the ST.tag circuit selector. The vanilla furnace mirror (RecipeMapFurnace mirroring the vanilla smelting tables + Listener_Furnace_Smelting re-adds) stays deferred because vanilla smelting ingredients cannot filter the component-backed single-item gt6modern:form_* ids by MATERIAL_ID (input-side blocker; D083 correction — the result side does support components since 1.20.5). The CR.* vanilla crafting-table rewrites are inventoried machine-readably in migration/generated/vanilla-recipe-changes.json instead of a runtime rewrite (D084). Task-6 review Important-2: the fully constant CokeOven coal/lignite/oilshale family (Loader_Recipes_Other.java L775-L815, 39 rows) was initially misclassified as dynamic-handler because the batch B extractor flags bare-prefix .mat(MT.X, n) literals as dynamic arguments; following the batch C Pyrotheum precedent these rows are rescued into the static blocker pipeline (coal-family material/form blockers; Creosote and Oil fluids resolve in the T127C catalog), making this family the cleanest first migration candidate once the coal-family materials join the catalog. An estimated ~165 further fully-constant rows (Nanofab/Massfab/Mixer-alloy/etc.) match the same rescue pattern and stay for a follow-up batch.'
+     decisionSummary = $summary
+     entries = $sorted
+ }
+ $json = $out | ConvertTo-Json -Depth 6
+ $json = $json.Replace('\u003e', '>').Replace('\u003c', '<').Replace('\u0026', '&').Replace('\u0027', "'")
+ [System.IO.File]::WriteAllText("$root\migration\resolutions\009-t127f-deformation-vanilla-recipes.json", $json + "`n")
+ "total entries: $($sorted.Count)"
+ $summary | Format-Table | Out-String
+diff --git a/tools/migration/src/main/java/org/gt6modern/tools/migration/VanillaRecipeChangesGenerator.java b/tools/migration/src/main/java/org/gt6modern/tools/migration/VanillaRecipeChangesGenerator.java
+index a975a2d..465019e 100644
+--- a/tools/migration/src/main/java/org/gt6modern/tools/migration/VanillaRecipeChangesGenerator.java
++++ b/tools/migration/src/main/java/org/gt6modern/tools/migration/VanillaRecipeChangesGenerator.java
+@@ -28,21 +28,23 @@ import java.util.TreeMap;
+  * colliding vanilla recipe for the same output), and further {@code CR.*}
+  * calls added new vanilla-item recipes. This generator does NOT implement any
+  * runtime rewriting (decision D084): it inventories every {@code CR.remove} /
+  * {@code DEL_OTHER*}-flagged / vanilla-output {@code CR.shaped|shapeless} call
+  * site in the pinned legacy loader files and emits the delete / modify / add
+  * manifest that a later datapack-era implementation batch consumes.</p>
+  *
+  * <p>Out of scope by design (recorded in the manifest {@code scopeNote}):
+  * crafting recipes whose output is a GT material-form item (those belong to
+  * the future crafting-migration batch) and the vanilla furnace mirror (its
+- * modern carrier is blocked by component-backed item identity, see D083).</p>
++ * modern carrier is blocked on the ingredient side: vanilla smelting
++ * ingredients cannot filter component-backed form item ids by MATERIAL_ID,
++ * see D083 and the correction therein).</p>
+  */
+ public final class VanillaRecipeChangesGenerator {
+     private static final String OUTPUT_JSON = "migration/generated/vanilla-recipe-changes.json";
+     private static final String SUMMARY_JSON = "migration/generated/vanilla-recipe-changes-summary.json";
+     private static final String LOADERS_ROOT = "legacy-reference/src/main/java/gregtech/loaders/c";
+     private static final List<String> SCANNED_FILES = List.of(
+         "Loader_Recipes_Food.java",
+         "Loader_Recipes_OreDict.java",
+         "Loader_Recipes_Other.java",
+         "Loader_Recipes_Temporary.java",
+@@ -288,29 +290,33 @@ public final class VanillaRecipeChangesGenerator {
+         manifest.addProperty("legacyCommit", legacyCommit);
+         manifest.addProperty("generatedBy", "VanillaRecipeChangesGenerator");
+         manifest.addProperty(
+             "scopeNote",
+             "Inventory of legacy GT6 vanilla crafting-table rewrites (CR.remove / DEL_OTHER*-flagged"
+                 + " CR.shaped|shapeless replacements / vanilla-output CR additions) in the pinned legacy"
+                 + " loaders. This manifest is a machine-readable migration input only: no runtime recipe"
+                 + " rewriting is implemented in GT6 Modern (D084; datapack-era landing deferred to the"
+                 + " implementation batch). GT material-form-output crafting recipes without DEL_OTHER"
+                 + " flags are out of scope (future crafting batch), as is the vanilla furnace mirror"
+-                + " (blocked by component-backed item identity, D083).");
++                + " (blocked on the ingredient side: vanilla smelting ingredients cannot filter"
++                + " component-backed form item ids by MATERIAL_ID, D083).");
+         manifest.addProperty(
+             "furnaceMirrorPolicy",
+             "Loader_Recipes_Furnace.java mirrors the vanilla FurnaceRecipes tables, deletes every"
+                 + " recipe whose input and output both resolve through the OreDict and re-adds proper"
+                 + " GT smelting via the Listener_Furnace_Smelting OreDict listener (L143-L170) plus the"
+-                + " ANY.Clay direct additions (L132-L140). The modern mirror stays deferred: 1.21.1"
+-                + " smelting JSON results cannot carry data components, so component-backed"
+-                + " gt6modern:form_* items cannot be targeted (D083).");
++                + " ANY.Clay direct additions (L132-L140). The modern mirror stays deferred on the"
++                + " INPUT side: 1.21.1 smelting ingredients cannot filter by data component value, so"
++                + " the component-backed single-item gt6modern:form_* ids cannot be routed per"
++                + " material (copper dust would smelt into any material's ingot). The result side"
++                + " supports components since 1.20.5 (ItemStack codec components field) and is NOT a"
++                + " blocker (D083 correction).");
+         JsonObject counts = new JsonObject();
+         counts.addProperty("delete", deletes.size());
+         counts.addProperty("modify", modifies.size());
+         counts.addProperty("add", adds.size());
+         manifest.add("categoryCounts", counts);
+         JsonObject perFile = new JsonObject();
+         byFile.forEach(perFile::addProperty);
+         manifest.add("callsPerFile", perFile);
+         manifest.addProperty("outOfScopeGtOutputCraftingCalls", ignoredGtOutputCrafting);
+         JsonObject changes = new JsonObject();
+diff --git a/tools/migration/src/test/java/org/gt6modern/tools/migration/DeformationVanillaResolutionLedgerTest.java b/tools/migration/src/test/java/org/gt6modern/tools/migration/DeformationVanillaResolutionLedgerTest.java
+index e0ca47d..2bb5882 100644
+--- a/tools/migration/src/test/java/org/gt6modern/tools/migration/DeformationVanillaResolutionLedgerTest.java
++++ b/tools/migration/src/test/java/org/gt6modern/tools/migration/DeformationVanillaResolutionLedgerTest.java
+@@ -35,25 +35,29 @@ class DeformationVanillaResolutionLedgerTest {
+             String decision = element.getAsJsonObject().get("decision").getAsString();
+             actual.merge(decision, 1, Integer::sum);
+         }
+         JsonObject summary = ledger.getAsJsonObject("decisionSummary");
+         assertEquals(actual.size(), summary.size());
+         summary.entrySet().forEach(entry ->
+             assertEquals(entry.getValue().getAsInt(), actual.get(entry.getKey()), entry.getKey())
+         );
+         // All 998 T120 call sites of the four domain files are arbitrated.
+         assertEquals(998, actual.values().stream().mapToInt(Integer::intValue).sum());
+-        assertEquals(479, actual.get("T127F-E/dynamic-handler").intValue());
++        // Task-6 review Important-2: the fully constant CokeOven coal family
++        // (L775-L815, 39 rows) is rescued from the extractor's dynamic-argument
++        // flag into the static blocker pipeline: dynamic 479 -> 440,
++        // form 131 -> 155, material 38 -> 53.
++        assertEquals(440, actual.get("T127F-E/dynamic-handler").intValue());
+         assertEquals(192, actual.get("T127F-E/no-catalog-extraction").intValue());
+-        assertEquals(131, actual.get("T127F-E/form-pending").intValue());
++        assertEquals(155, actual.get("T127F-E/form-pending").intValue());
+         assertEquals(137, actual.get("T127F-E/item-symbol-pending").intValue());
+-        assertEquals(38, actual.get("T127F-E/material-pending").intValue());
++        assertEquals(53, actual.get("T127F-E/material-pending").intValue());
+         assertEquals(20, actual.get("T127F-E/circuit-selector-pending").intValue());
+         assertEquals(1, actual.get("T127F-E/fluid-not-in-catalog-pending").intValue());
+         // Nothing may sit in the free-migratable bucket: every row must carry
+         // a real blocker or be migrated (batch E migrated none, D083).
+         assertEquals(0, actual.getOrDefault("T127F-E/migratable-not-yet-selected", 0).intValue());
+     }
+ 
+     @Test
+     void noCatalogExtractionRowsAreTheMultiItemAddRecipeXCalls() throws IOException {
+         JsonObject ledger = loadLedger();
+@@ -92,35 +96,85 @@ class DeformationVanillaResolutionLedgerTest {
+         assertEquals(
+             "T127F-E/material-pending",
+             decisionOf(ledger, "loader_recipes_other.java-127-")
+         );
+         assertTrue(evidenceOf(ledger, "loader_recipes_other.java-127-").contains("RefinedObsidian"));
+         // The furnace loader rows are OreDict-listener loop context (R1).
+         assertEquals(
+             "T127F-E/dynamic-handler",
+             decisionOf(ledger, "loader_recipes_furnace.java-71-")
+         );
++        // Task-6 review Important-2: the constant CokeOven coal rows are
++        // rescued static rows, not R1 — material-pending with Coal/CoalCoke
++        // blockers (nugget 9 Coal -> ingot CoalCoke, Creosote U2), while the
++        // gem/block-prefix rows land form-pending.
++        assertEquals(
++            "T127F-E/material-pending",
++            decisionOf(ledger, "loader_recipes_other.java-776-")
++        );
++        String evidence776 = evidenceOf(ledger, "loader_recipes_other.java-776-");
++        assertTrue(evidence776.contains("Coal"), evidence776);
++        assertTrue(evidence776.contains("Rescued static row"), evidence776);
++        assertEquals(
++            "T127F-E/form-pending",
++            decisionOf(ledger, "loader_recipes_other.java-775-")
++        );
++    }
++
++    @Test
++    void rescuedCokeOvenFamilyIsLocked() throws IOException {
++        JsonObject ledger = loadLedger();
++        int rescued = 0;
++        int formPending = 0;
++        int materialPending = 0;
++        for (var element : ledger.getAsJsonArray("entries")) {
++            JsonObject entry = element.getAsJsonObject();
++            if (!entry.get("evidence").getAsString().contains("Rescued static row")) {
++                continue;
++            }
++            rescued++;
++            assertTrue(entry.get("sourceEntryKey").getAsString().contains("loader_recipes_other.java"));
++            int line = Integer.parseInt(entry.get("sourceEntryKey").getAsString()
++                .replaceFirst(".*\\.java-(\\d+)-c\\d+.*", "$1"));
++            assertTrue(line >= 775 && line <= 815, "CokeOven family range: " + line);
++            if (entry.get("decision").getAsString().equals("T127F-E/form-pending")) {
++                formPending++;
++            } else if (entry.get("decision").getAsString().equals("T127F-E/material-pending")) {
++                materialPending++;
++            }
++        }
++        // Coal L775-789 + Lignite L791-805 + Oilshale L807-815 = 39 rows:
++        // 24 form-pending (gem/chunkGt/billet/oreRaw/block* prefixes) and
++        // 15 material-pending (core-form rows blocked on Coal/CoalCoke/
++        // Lignite/LigniteCoke/Oilshale/Asphalt; Creosote/Oil resolve).
++        assertEquals(39, rescued);
++        assertEquals(24, formPending);
++        assertEquals(15, materialPending);
+     }
+ 
+     @Test
+     void ledgerRecordsItsGeneratorAndBatchOutcome() throws IOException {
+         JsonObject ledger = loadLedger();
+         assertEquals(
+             "tools/migration/scripts/generate-deformation-vanilla-resolutions.ps1",
+             ledger.get("generatedBy").getAsString()
+         );
+         assertTrue(ledger.get("reviewedBatch").isJsonNull(),
+             "batch-005 stays uncreated: zero expressible rows (D083)");
+         String note = ledger.get("correctionNote").getAsString();
+         assertTrue(note.contains("D083"));
+         assertTrue(note.contains("D084"));
+         assertTrue(note.contains("vanilla-recipe-changes.json"));
++        // Task-6 review corrections are recorded in the ledger itself.
++        assertTrue(note.contains("Important-2"));
++        assertTrue(note.contains("CokeOven"));
++        assertTrue(note.contains("ingredient"));
+         assertEquals("T127F-batch-E", ledger.get("taskId").getAsString());
+     }
+ 
+     @Test
+     void entriesCoverEachDomainKeyExactlyOnce() throws IOException {
+         JsonObject ledger = loadLedger();
+         Set<String> keys = new HashSet<>();
+         for (var element : ledger.getAsJsonArray("entries")) {
+             String key = element.getAsJsonObject().get("sourceEntryKey").getAsString();
+             assertTrue(keys.add(key), "duplicate ledger entry " + key);

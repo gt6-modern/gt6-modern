@@ -143,6 +143,19 @@ function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$categor
   foreach ($e in ($arr | Sort-Object line)) {
     $it = New-Adj ($idPrefix + $e.symbol) $category (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ($rationaleBase + " (" + ($e.dims -join '/') + ")")
     $it.dims = $e.dims
+    if ($category -eq 'surface-rocks-non-overworld' -and $e.symbol -eq 'nether.rocks') {
+      # T127G-W-I3b (D102): the Nether surface rack migrated into
+      # gt6modern:nether_rocks (decorative rack blocks; R6 boundary).
+      $it.ruling = 'MIGRATED_NOW'
+      $it.rationale = 'Nether surface rack (legacy WorldgenRacks L619, MTE 32757 lane, 24-branch payload table); migrated into gt6modern:nether_rocks by W-I3b (D102); the rack and payloads are decorative content, no ore registration (R6 boundary vs D098 parity-by-absence)'
+      $it.decision = 'D102'
+      $it.deferredBatch = $null
+    }
+    if ($category -eq 'nether-decor' -and $e.symbol -eq 'nether.nethercrystals') {
+      # T127G-W-I3b (D102): ruled deferral with concrete blockers (recce R3).
+      $it.rationale = 'NetherCrystals (L601): requires the BlocksGT.CrystalOres 16-variant block family (not migrated) AND the Crystalline Crag biome gate (no 1.21.1 vanilla Nether equivalent; no GT Nether biomes exist) plus the 1500-step adjacent single-touch growth loop; deferred with concrete blockers per D102 - revisit with the GT Nether biome/compatibility phase, not silently PHASE_13 (vanilla Nether is in scope by T127G)'
+      $it.decision = 'D102'
+    }
     if ($category -eq 'fluid-spring-non-overworld' -and $e.symbol -eq 'nether.fluid.lava') {
       # T127G-W-I3a (D101): the Nether lava spring migrated into
       # gt6modern:nether_lava_spring this batch (body-only per D096).
@@ -363,10 +376,10 @@ foreach ($k in @($byRuling.Keys | Sort-Object)) { $sortedRuling[$k] = $byRuling[
 $sortedCategory = [ordered]@{}
 foreach ($k in @($byCategory.Keys | Sort-Object)) { $sortedCategory[$k] = $byCategory[$k] }
 
-Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 16
+Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 17
 Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
 Assert-Count 'DEFERRED-MACHINE total' $sortedRuling['DEFERRED-MACHINE'] 12
-Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 141
+Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 140
 
 $out = [ordered]@{
   schemaVersion = 1

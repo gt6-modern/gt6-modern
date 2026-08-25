@@ -1,0 +1,357 @@
+c2841dc Reclassify static Pyrotheum ore rows as form-fluid-item pending; check in ledger script
+ docs/DECISIONS.md                                  |   3 +-
+ docs/LEGACY_MAPPING.md                             |   2 +-
+ docs/PARITY_MATRIX.md                              |   2 +-
+ migration/generated/semantic-coverage-ledger.json  | 116 +++++++-------
+ .../007-t127f-ore-processing-recipes.json          | 121 +++++++--------
+ .../generate-ore-processing-resolutions.ps1        | 167 +++++++++++++++++++++
+ .../OreProcessingResolutionLedgerTest.java         | 103 +++++++++++++
+ 7 files changed, 394 insertions(+), 120 deletions(-)
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index a0e0c47..d81f357 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -455,14 +455,15 @@ Do not record routine implementation details.
+ - **Legacy behavior:** Signature families and flag positions verified line-by-line against `Recipe.java` L163–279; fake/hidden semantics follow `addFakeRecipe` and the extended `aFakeRecipe` parameter.
+ - **Intentional differences:** The catalog is a lossless call-site record, not a semantic recipe set — chance-vs-input overload ambiguity at argument index 3/7 is resolved only for literal `long`/`new long[]{...}` values (never guessed), per-argument `dynamic` marking uses a conservative bare-lowercase-identifier heuristic, and chained setters (`.setSpecialNumber(...)` etc.) are not extracted in this batch. The raw 11-argument signature template applies only to literal `RM.<Map>` receivers: `addRecipe` calls on other receivers (`GameRegistry`, `ArcFurnaceRecipe`, `CrusherRecipe`, parameter passthroughs) are classified `signatureFamily:"unknown"` with no signature fields extracted, since their argument positions are unrelated to the RM RecipeMap contract. Brace-less single-statement loop bodies (`for (...) stmt;`) are tracked as loop regions the same way braced bodies are.
+ - **Tests or evidence:** `LegacyRecipeCatalogGeneratorTest` (multi-line joining, comment immunity, chance arrays, fluid `FL.make` resolution, unresolved reasons incl. loop/parameter-receiver/dynamic, brace-less loop-body classification, non-RM raw-receiver suppression with RM raw still parsed, full-tree determinism with the tracked zero-diff verify task `verifyRecipeCatalog`).
+ 
+ ### D079 — First reviewed ore-processing recipe batch carries only the locked Crusher slice; the static remainder of the ore files is arbitrated as deferral gaps
+ 
+ - **Status:** Accepted
+ - **Date:** 2026-08-23
+ - **Task:** T127F (batch C)
+ - **Context:** The ore-processing domain (`Loader_Recipes_Ores.java` + `Loader_OreProcessing.java`) is the first reviewed recipe batch target. The batch B catalog shows 57 statically resolved entries in the two files (50 Sifting dirt/grass rows, 3 Smelter Monazite, 3 Drying Biotite/SluiceSand, 1 Centrifuge DarkAsh); inspection of all 294 catalog entries found none expressible with the current core catalogs: every row depends on materials outside the 25-material reviewed set (Ash, Sand, Stone, SluiceSand, Basalt, RareEarth, Monazite, Biotite, …), forms outside the 7-form set (crushedPurified, crushedCentrifuged(±Tiny), gem family, blockDust, rockGt, chunkGt, dustDiv72), vanilla/cross-mod concrete items (`IL.*`/`ST.*`), or per-material runtime data. The genuine ore→crushed→dust chain is generated at runtime by `RecipeMapHandlerCrushing`/`RecipeMapHandlerPrefixShredding` Prefix×Material handlers and `IOreDictListenerEvent` callbacks (R1); `OreProcessing_Maceration`→`RM.pulverizing` in the pinned commit registers only IC2/TE/Railcraft mirror recipes, not GT machine recipes.
+-- **Decision:** (1) `ReviewedContentGenerator` gains a second reviewed-batch kind `processing-recipes` (recipes-only, per-recipe `legacyProvenance` with reviewBasis/legacyFile/legacyLines/registrationSite, provenance mandatory and never guessed); the four T120-reviewed Crusher recipes move from `batch-001-metals.json` to `migration/reviewed/batch-002-ore-processing.json` with values locked (ratios 1 ore→2 crushed/dust, durations 128/384/384/128 ticks, 16 KU/t via the existing Crusher KU/RU machine-catalog join; guaranteed outputs keep legacy chance semantics 10000‱ = guaranteed). Generated `GeneratedReviewedProcessingRecipes.java` and the four datagen crusher JSONs are byte-identical to before. (2) All 295 T120 call sites of the two files plus the `gt.recipe.crusher` list entry are arbitrated in `migration/resolutions/007-t127f-ore-processing-recipes.json` (T128 ledger schema, PARTIALLY_MIGRATED) with machine-readable deferral decisions: `dynamic-handler` 100, `form-pending` 95, `material-pending` 69, `item-symbol-pending` 30, `fake-recipe-not-migrated` 1, `carried-crusher-slice` 1.
++- **Decision:** (1) `ReviewedContentGenerator` gains a second reviewed-batch kind `processing-recipes` (recipes-only, per-recipe `legacyProvenance` with reviewBasis/legacyFile/legacyLines/registrationSite, provenance mandatory and never guessed); the four T120-reviewed Crusher recipes move from `batch-001-metals.json` to `migration/reviewed/batch-002-ore-processing.json` with values locked (ratios 1 ore→2 crushed/dust, durations 128/384/384/128 ticks, 16 KU/t via the existing Crusher KU/RU machine-catalog join; guaranteed outputs keep legacy chance semantics 10000‱ = guaranteed). Generated `GeneratedReviewedProcessingRecipes.java` and the four datagen crusher JSONs are byte-identical to before. (2) All 295 T120 call sites of the two files plus the `gt.recipe.crusher` list entry are arbitrated in `migration/resolutions/007-t127f-ore-processing-recipes.json` (T128 ledger schema, PARTIALLY_MIGRATED) with machine-readable deferral decisions: `dynamic-handler` 71, `form-fluid-item-pending` 29, `form-pending` 95, `material-pending` 69, `item-symbol-pending` 30, `fake-recipe-not-migrated` 1, `carried-crusher-slice` 1. The table is drafted by the checked-in `tools/migration/scripts/generate-ore-processing-resolutions.ps1` (deterministic; classification priority dynamic > form+fluid+item > form > material > item).
+ - **Legacy behavior:** `RecipeMapHandlerCrushing` L78–137 (crushed→dust→gem output fallback, `128 * stackSize * max(1, toolQuality+1)` duration, 16 EUt, prefix byproducts at 10000‱), `Loader_Recipes_Handlers.java` L77 registration, `RM.java` L135 Crusher map; verified per file during this batch.
+ - **Intentional differences:** No dynamic handler expansion is migrated or invented in this batch (R1 gap by policy); the per-material Crusher expansion beyond Cu/Au/Fe/Sn stays deferred because `mOreMultiplier`/`mToolQuality` are not yet in the modern material catalog; cross-mod mirror registration via `RM.pulverizing` is not GT6 machine behavior and is not ported.
++- **Correction (task-3 review Important-1, fixed in the review-fix commit):** the initial ledger draft classified the 29 straight-line static Bath Pyrotheum rows (`Loader_Recipes_Ores.java` L193–221, concrete `MT.*` materials + in-catalog `crushed` form) as `dynamic-handler` because their only dynamic tokens are the local aliases `tStack`/`tPyrotheum` assigned once at L191–192 from concrete `OP.chunkGt`/`MT.Pyrotheum.liquid` expressions; that evidence text ("expands per material at runtime") contradicted the legacy source. Those rows are now `form-fluid-item-pending` with evidence naming the real blockers (missing `chunkGt` form, unbound Pyrotheum fluid, `IL.TE_Slag_Rich`/`IL.IE_Slag` item symbol): dynamic-handler 100 → 71, form-fluid-item-pending 0 → 29. This also supersedes the original task-3 report self-review item 1, which had described L193–211 as "unresolved-but-concrete" while the ledger said dynamic — the ledger is now consistent with the source. The classification script is checked in (`tools/migration/scripts/generate-ore-processing-resolutions.ps1`) so the taxonomy is reproducible.
+ - **Tests or evidence:** `OreProcessingRecipeChainTest` (per-material ratio/duration/power, guaranteed-chance semantics, energy binding, exact four-recipe set), `ReviewedContentGeneratorTest` (determinism across both batch kinds, `recipeBatchIds` manifest, provenance-mandatory rejection); `generateReviewedContent` and `generateSemanticCoverage` regenerate deterministically with the tracked verify tasks green.
+diff --git a/docs/LEGACY_MAPPING.md b/docs/LEGACY_MAPPING.md
+index 8b7162e..c3d1049 100644
+--- a/docs/LEGACY_MAPPING.md
++++ b/docs/LEGACY_MAPPING.md
+@@ -127,12 +127,12 @@ Add one row per meaningful legacy class/symbol or cohesive group:
+ |---|---|---:|---|
+ 
+ For important migrations, include:
+ - legacy invariant;
+ - target type/path;
+ - test that proves behavior;
+ - source revision and applicable license;
+ - decision ID if intentionally changed.
+ 
+ | `gregtech/loaders/b/Loader_MultiTileEntities.java` (all 1,354 live `aRegistry.add` rows, 26 MultiTileEntity families) and `gregtech/tileentity/{energy,multiblocks,sensors,tanks,inventories,tools,misc}` | complete machine catalog and family shells | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127E/D075: deterministic `LegacyMachineCatalogGenerator` groups every live registration into 26 behavior families (basic_processing, burning_box_generator, boiler_tank, steam_engine, energy_converter, battery_box, crystal_charger, laser_chain, gear_box, multiblock_energy/processor/storage/part, nuclear_reactor, sensor, portal, computer, autotool, tool_machine, fluid_pump, storage_item, fluid_tank, placeable, flux/buildcraft compat, transport). Pure-core `EnergyMachineState` keeps whole-packet conservation with explicit overflow loss; `neoforge` MachineBlock/MachineBlockEntity shells share per-family BlockEntityTypes, expose native packet capability and persist schema-1 buffer state. 1,354 machine blocks get catalog-driven blockstate/model/loot; abstract/GUI classes are MODERN_REPLACEMENT and Flux/BuildCraft-only classes stay PHASE_13_COMPAT. |
+-| `gregtech/loaders/b/Loader_OreProcessing.java` (listener skeleton, `OreProcessing_Ore/Maceration/GlassTube/PlantSqueezing/Decomposition/Shapeless/CraftFrom`, 15 T120 call sites) and `gregtech/loaders/c/Loader_Recipes_Ores.java` (280 T120 call sites: Sluice/Bath/Centrifuge/MagneticSeparator/Sifting/Mixer/Drying/Smelter static rows and per-material loops) | ore-processing recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T127F-C/D079: every one of the 295 call sites plus the `gt.recipe.crusher` list entry is arbitrated in `migration/resolutions/007-t127f-ore-processing-recipes.json` (T128 ledger, PARTIALLY_MIGRATED): 100 dynamic-handler (R1 listener/loop expansion), 95 form-pending, 69 material-pending, 30 item-symbol-pending, 1 fake ByProductList recipe (R2, not migrated). No static entry of the two files is expressible with the current 25-material/7-form core catalogs, so the only migrated data remains the reviewed Crusher slice. |
++| `gregtech/loaders/b/Loader_OreProcessing.java` (listener skeleton, `OreProcessing_Ore/Maceration/GlassTube/PlantSqueezing/Decomposition/Shapeless/CraftFrom`, 15 T120 call sites) and `gregtech/loaders/c/Loader_Recipes_Ores.java` (280 T120 call sites: Sluice/Bath/Centrifuge/MagneticSeparator/Sifting/Mixer/Drying/Smelter static rows and per-material loops) | ore-processing recipe domain arbitration | `KEEP_LOGIC` / `TRANSLATE_MODEL` | T127F-C/D079: every one of the 295 call sites plus the `gt.recipe.crusher` list entry is arbitrated in `migration/resolutions/007-t127f-ore-processing-recipes.json` (T128 ledger, PARTIALLY_MIGRATED): 71 dynamic-handler (R1 listener/loop expansion), 29 form-fluid-item-pending (static Bath Pyrotheum rows L193-221: chunkGt form + Pyrotheum fluid + IL.TE_Slag_Rich item), 95 form-pending, 69 material-pending, 30 item-symbol-pending, 1 fake ByProductList recipe (R2, not migrated). No static entry of the two files is expressible with the current 25-material/7-form core catalogs, so the only migrated data remains the reviewed Crusher slice. |
+ | `gregapi/recipes/handlers/RecipeMapHandlerCrushing.java` (hand-expanded T120 slice), `gregapi/recipes/handlers/RecipeMapHandlerPrefixShredding.java`, `gregtech/loaders/c/Loader_Recipes_Handlers.java` (L64–172 Crusher/Shredder/Sluice handler rows, L672–673 Sluice Petrotheum rows), `gregapi/data/RM.java` (`RM.pulverizing` L977 cross-mod mirrors, `RM.mortarize` L957 Mortar+Shredder) | ore→crushed→dust chain generation rules | `TRANSLATE_MODEL` / `DROP_PENDING` | T127F-C/D079: the complete legacy ore→crushed→dust chain is generated at runtime by Prefix×Material handlers (`RecipeMapHandlerPrefixShredding`, `RecipeMapHandlerCrushing`, `OreProcessing_Maceration`→`RM.pulverizing` which in the pinned commit feeds only IC2/TE/Railcraft mirrors, not GT maps). The four T120-reviewed Crusher recipes are carried unchanged through `migration/reviewed/batch-002-ore-processing.json` (kind `processing-recipes`, per-recipe legacy provenance, values locked by `OreProcessingRecipeChainTest`); rule-based handler expansion stays deferred to a rule-DSL batch (R1). |
+diff --git a/docs/PARITY_MATRIX.md b/docs/PARITY_MATRIX.md
+index ccec63b..70516df 100644
+--- a/docs/PARITY_MATRIX.md
++++ b/docs/PARITY_MATRIX.md
+@@ -25,21 +25,21 @@ Statuses:
+ | Material IDs/registries | `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
+ | Material properties / catalog | `TESTED` | M1→M6 | T011–T012/T103/T121/T127A-T127B/D070-D071: the complete catalog resolves all 1,497 live MT declarations, 160 aliases and 382 factory profiles with zero unmapped identities; 1,373 base-owned material identities participate in capability-derived forms |
+ | Ore/material forms | `TESTED` | M1→M6 | T013/T127B/D071: seven starter forms remain tested; the complete catalog evaluates 452 legacy definitions into 78,655 valid variants over 326 active forms using exact capability rules, never a Cartesian product |
+ | Material/form quantities | `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
+ | Platform registry adapter | `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
+ | Material-form items | `TESTED` | M1→M6 | T021/T103/T122/T127B/D071: 133 starter/batch direct IDs remain compatible; 326 component-backed containers expose all 78,655 valid variants, reject unsupported pairs and avoid registry expansion |
+ | Starter ore blocks | `TESTED` | M1→M6 | T022/T103/T110/D008/D055/D057/D058: all eight normal/deepslate Copper/Iron/Gold/Tin Blocks + BlockItems load, self-drop safely, are the active first GT6 vein identities and use host-aware colored GT6 ore masks; final loot/Fortune semantics remain deferred |
+ | Tags | `TESTED` | M1→M6 | T023/T103/T122/T127B-T127C/D009/D063/D071-D072: earlier common material tags remain; every complete form, standalone item and standalone block has generated semantic tags, while all 681 owned fluids belong to the complete catalog plus phase-specific liquid/gas/plasma tags |
+ | Datagen | `TESTED` | M1→M6 | T024/T034/T103/T110/T122-T127D: deterministic generation produces 8,244 tracked resources and 5,078-key `en_us`/`zh_cn` parity, including every complete fluid resource plus all 1,096 transport blockstates, block/item models and loot tables; reviewed-output verification is in `check` |
+ | Recipe model | `TESTED` | M2→M5 | T030/T034/T103/T127F-A/D012/D016/D057/D077: generalized ProcessingRecipe (multi-input/templates, fluids, chance outputs, map-typed special value, map-bound energy) with the exact four-recipe starter set pure-core tested |
+-| Ore-processing recipe migration | `CORE_MODEL` | M5 | T127F-C/D079: first reviewed recipe batch (`batch-002-ore-processing`, processing-recipes kind with per-recipe provenance) regenerates the locked four-recipe Crusher slice byte-identically through the reviewed-batch pipeline and datagen; all 296 ore-domain T120 entries are arbitrated in resolutions 007 (295 deferral gaps: dynamic-handler/form/material/item-symbol pending) pending the rule-DSL batch (R1) |
++| Ore-processing recipe migration | `CORE_MODEL` | M5 | T127F-C/D079: first reviewed recipe batch (`batch-002-ore-processing`, processing-recipes kind with per-recipe provenance) regenerates the locked four-recipe Crusher slice byte-identically through the reviewed-batch pipeline and datagen; all 296 ore-domain T120 entries are arbitrated in resolutions 007 (295 deferral gaps: dynamic-handler 71, form-fluid-item 29, form 95, material 69, item-symbol 30, fake 1) pending the rule-DSL batch (R1) |
+ | Recipe matching | `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
+ | Minecraft recipe adapter | `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
+ | Recipe serialization/reload | `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
+ | Fluid recipe model/reload | `TESTED` | M5 | T062/D029: exact 3:1:4 molten Bronze Mixer definition, selector, 4 ticks, 16 RU/t, deterministic matching, JSON/datagen and transactional reload tested; powered Mixer waits for RU |
+ | Basic machine state machine | `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
+ | First processing BlockEntity | `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
+ | Machine inventory/storage adapter | `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
+ | First real Crusher processor | `TESTED` | M3→M5 | T043/T053/T103/D020/D025/D057: all four ore recipes run server-authoritatively; production requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
+ | Save/reload mid-process | `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
+ | Persistent schema migration | `TESTED` | M4 | T070/D030: shared adjacent-version hooks migrate Crusher 1 -> 2 and Engine 1 -> 2 -> 3; missing, skipped, invalid and future schemas fail closed; no 1.7.10 world conversion |
+diff --git a/tools/migration/scripts/generate-ore-processing-resolutions.ps1 b/tools/migration/scripts/generate-ore-processing-resolutions.ps1
+new file mode 100644
+index 0000000..1768ca9
+--- /dev/null
++++ b/tools/migration/scripts/generate-ore-processing-resolutions.ps1
+@@ -0,0 +1,167 @@
++# Generate migration/resolutions/007-t127f-ore-processing-recipes.json.
++#
++# T127F batch C arbitration-table draft generator (checked in after the task-3
++# review; see D079 correction note). Deterministic: reads
++# migration/generated/recipe-catalog.json + legacy-inventory.json and classifies
++# every Loader_Recipes_Ores.java / Loader_OreProcessing.java T120 call site.
++#
++# Classification priority (recorded in D079):
++#   1. dynamic-handler        - listener/loop variables expand per material at runtime
++#   2. form-fluid-item-pending- straight-line static rows blocked simultaneously by a
++#                               missing form, a missing fluid binding and an IL./ST.
++#                               concrete-item symbol (the L193-221 Pyrotheum family,
++#                               whose only "dynamic" tokens are the local aliases
++#                               tStack/tPyrotheum defined from concrete expressions)
++#   3. form-pending           - static row uses a legacy prefix form outside the core
++#                               form catalog
++#   4. material-pending       - static row references materials outside the reviewed
++#                               material catalog
++#   5. item-symbol-pending    - static row binds vanilla/cross-mod items via IL./ST.
++#
++# Usage: powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-ore-processing-resolutions.ps1
++$ErrorActionPreference = 'Stop'
++$root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
++$cat = Get-Content "$root\migration\generated\recipe-catalog.json" -Raw | ConvertFrom-Json
++$inv = Get-Content "$root\migration\generated\legacy-inventory.json" -Raw | ConvertFrom-Json
++
++# T120 recipe keys for the two ore files
++$oreKeys = @($inv.categories.recipes | Where-Object {
++    $_.entryKey -match 'loader_recipes_ores\.java|loader_oreprocessing\.java' })
++"ore inventory keys: $($oreKeys.Count)"
++
++# catalog entries keyed by (shortfile, line, method)
++$catalog = @{}
++foreach ($c in $cat.recipeCalls) {
++    if ($c.source.path -match 'Loader_Recipes_Ores\.java|Loader_OreProcessing\.java') {
++        $short = ($c.source.path -replace '.*[/\\]', '')
++        $key = "$short|$($c.source.line)|$($c.method)"
++        if ($catalog.ContainsKey($key)) { throw "dup catalog key $key" }
++        $catalog[$key] = $c
++    }
++}
++"catalog entries: $($catalog.Count)"
++
++# modern material map (legacy MT leaf -> modern id)
++$modern = @{
++  'Cu'='copper'; 'Fe'='iron'; 'Au'='gold'; 'Sn'='tin'; 'Bronze'='bronze';
++  'Al'='aluminium'; 'Sb'='antimony'; 'Bi'='bismuth'; 'Cr'='chromium'; 'Co'='cobalt';
++  'Ir'='iridium'; 'Pb'='lead'; 'Li'='lithium'; 'Mg'='magnesium'; 'Mn'='manganese';
++  'Mo'='molybdenum'; 'Nd'='neodymium'; 'Ni'='nickel'; 'Os'='osmium'; 'Pd'='palladium';
++  'Pt'='platinum'; 'Ag'='silver'; 'Ti'='titanium'; 'W'='tungsten'; 'Zn'='zinc'
++}
++$modernForms = @('crushed','crushedTiny','dust','dustTiny','dustSmall','ore','oreRaw','ingot','nugget')
++# Runtime variables that truly expand per material. The straight-line aliases
++# tStack/tPyrotheum (assigned once at Loader_Recipes_Ores.java L191-192 from
++# concrete OP.chunkGt / MT.Pyrotheum.liquid expressions) are deliberately NOT
++# dynamic: their rows are static calls (task-3 review Important-1).
++$dynamicVars = '(^|[^A-Za-z0-9_.])(aMat|tMat|aEvent|tMaterial|aMaterial|aPrefix|aOreStack|tSluiceProducts|tWater|tFluid|tStackOutputs|tComponents|tRecipeMap|mTargetRecipeMap|tMagnetList|tDust|tCrushed|tCrushedTiny|tPurified|tPurifiedTiny|tRefined|tRefinedTiny|tByProduct\w*|tByproduct\w*|tPersulfate|tFirestone|tWax|tMat1|tMat2|tMat3|tFluid1|tFluid2|tFluid3|tGem)([^A-Za-z0-9_]|$)'
++
++$entries = New-Object System.Collections.Generic.List[object]
++$counts = @{}
++
++foreach ($k in $oreKeys) {
++    if ($k.entryKey -match '-([A-Za-z_0-9]+\.java)-(\d+)-c\d+-([a-z0-9]+)-') {
++        $fileToken = $Matches[1]; $lineNo = [int]$Matches[2]; $method = $Matches[3]
++    } else { throw "unparsed key $($k.entryKey)" }
++    $catalogKey = $null
++    foreach ($ck in $catalog.Keys) {
++        $parts = $ck.Split('|')
++        if ($parts[1] -eq $lineNo.ToString() -and $parts[0].ToLower() -eq $fileToken.ToLower()) { $catalogKey = $ck; break }
++    }
++    $decision = $null; $evidence = $null
++    if (-not $catalogKey) {
++        if ($method -eq 'addfakerecipe') {
++            $decision = 'T127F-C/fake-recipe-not-migrated'
++            $evidence = 'NEI-only ByProductList fake recipe (Loader_OreProcessing.java L338); fake/NEI display recipes are excluded from the core model per the T127F plan (R2) and remain a display-layer gap.'
++        } else { throw "no catalog match for $($k.entryKey)" }
++    } else {
++        $c = $catalog[$catalogKey]
++        $unresolved = $c.unresolvedReason
++        $text = ($c.args | ForEach-Object { $_.text }) -join ' | '
++        $line = $c.source.line
++        $file = ($c.source.path -replace '.*[/\\]', '')
++        $legacyRef = "${file}:$line"
++        if ($text -match $dynamicVars) {
++            $decision = 'T127F-C/dynamic-handler'
++            $evidence = "Call site $legacyRef expands per material at runtime (listener/loop variables; catalog unresolvedReason=$unresolved). GT6 generates this family through RecipeMapHandler*/IOreDictListenerEvent, so static extraction cannot enumerate it; deferred to the rule-DSL batch (R1)."
++        } else {
++            $forms = @()
++            foreach ($f in @('crushedPurifiedTiny','crushedPurified','crushedCentrifugedTiny','crushedCentrifuged','crushedTiny','crushed','blockDust','dustSmall','dustTiny','dustDiv72','dust','rockGt','chunkGt','gemLegendary','gemExquisite','gemFlawless','gemFlawed','gemChipped','gem','oreRaw','ingot','nugget','plate','stick','rawOreChunk','crystal','bouleGt')) {
++                if ($text -match "(^|[^A-Za-z0-9_])$f([^A-Za-z0-9_]|$)" -or $text -match "OP\.$f") { $forms += $f }
++            }
++            $blockingForms = @($forms | Where-Object { $modernForms -notcontains $_ } | Select-Object -Unique)
++            $hasFluidAlias = $text -match 'tPyrotheum'
++            $hasItemSymbol = $text -match '(^|[^A-Za-z0-9_.])(IL|ST)\.'
++            if ($blockingForms.Count -gt 0 -and $hasFluidAlias -and $hasItemSymbol) {
++                $decision = 'T127F-C/form-fluid-item-pending'
++                $evidence = "Straight-line static call at $legacyRef with concrete materials and the in-catalog crushed form; the catalog marks it dynamic-argument only because outputs reuse the local aliases tStack/tPyrotheum (assigned at L191-192 from concrete OP.chunkGt/MT.Pyrotheum.liquid expressions), so it is NOT runtime-generated. Real blockers: output form(s) missing from the core form catalog ($($blockingForms -join ', ')), fluid Pyrotheum has no reviewed core fluid binding (batch D scope), and the slag output binds the cross-mod item IL.TE_Slag_Rich.get(1, IL.IE_Slag.get(1))."
++            } elseif ($blockingForms.Count -gt 0) {
++                $decision = 'T127F-C/form-pending'
++                $evidence = "Concrete static call at $legacyRef but outputs/inputs use legacy prefix form(s) not yet present in the core form catalog: $($blockingForms -join ', '). Blocked until the form batch adds them."
++            } else {
++                $mats = @([regex]::Matches($text, 'MT\.([A-Za-z_][A-Za-z0-9_]*)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
++                $blockingMats = @($mats | Where-Object { -not $modern.ContainsKey($_) })
++                if ($blockingMats.Count -gt 0) {
++                    $decision = 'T127F-C/material-pending'
++                    $evidence = "Concrete static call at $legacyRef references material symbol(s) outside the current reviewed material catalog: $($blockingMats -join ', '). Blocked until the owning material batch lands."
++                } elseif ($hasItemSymbol) {
++                    $decision = 'T127F-C/item-symbol-pending'
++                    $evidence = "Concrete static call at $legacyRef binds vanilla or cross-mod concrete items via IL./ST. symbols with no modern item identity yet; blocked until those items exist."
++                } elseif ($text -match 'FL\.[A-Za-z_0-9]+|MT\.[A-Za-z_0-9.]*\.(liquid|gas|fluid|plasma)') {
++                    $decision = 'T127F-C/fluid-binding-pending'
++                    $evidence = "Concrete static call at $legacyRef is expressible in item terms but its fluid inputs/outputs still need a reviewed core fluid binding (batch D scope)."
++                } else {
++                    $decision = 'T127F-C/migratable-not-yet-selected'
++                    $evidence = "Concrete static call at $legacyRef appears expressible with current catalogs but was not selected for batch C; queued for the next reviewed batch."
++                }
++            }
++        }
++    }
++    if (-not $decision) { throw "no decision for $($k.entryKey)" }
++    if (-not $counts.ContainsKey($decision)) { $counts[$decision] = 0 }
++    $counts[$decision]++
++    $entries.Add([ordered]@{
++        sourceEntryKey = $k.entryKey
++        resolution = 'PARTIALLY_MIGRATED'
++        target = 'migration/generated/recipe-catalog.json'
++        decision = $decision
++        evidence = $evidence
++        testEvidence = @('LegacyRecipeCatalogGeneratorTest')
++    })
++}
++
++# the crusher map recipe-list key carried by batch-002
++$entries.Add([ordered]@{
++    sourceEntryKey = 'recipes/gt.recipe.crusher-0036f6fa75545c74'
++    resolution = 'PARTIALLY_MIGRATED'
++    target = 'migration/reviewed/batch-002-ore-processing.json'
++    decision = 'T127F-C/carried-crusher-slice'
++    evidence = 'The T120-reviewed hand expansion of RecipeMapHandlerCrushing for Copper/Gold/Iron/Tin is regenerated unchanged (ratios/duration/EUt locked) through the processing-recipe batch pipeline; per-material expansion to the remaining catalog materials stays deferred (needs mOreMultiplier/mToolQuality per material).'
++    testEvidence = @('OreProcessingRecipeChainTest', 'ReviewedContentGeneratorTest')
++})
++if (-not $counts.ContainsKey('T127F-C/carried-crusher-slice')) { $counts['T127F-C/carried-crusher-slice'] = 0 }
++$counts['T127F-C/carried-crusher-slice']++
++
++$sorted = $entries | Sort-Object { $_.sourceEntryKey }
++$summary = [ordered]@{}
++foreach ($c in ($counts.Keys | Sort-Object)) { $summary[$c] = $counts[$c] }
++
++$out = [ordered]@{
++    schemaVersion = 1
++    batchId = '007-t127f-ore-processing-recipes'
++    legacyCommit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
++    reviewStatus = 'APPROVED_FOR_COVERAGE'
++    taskId = 'T127F-batch-C'
++    domain = 'Ore processing chain: Loader_Recipes_Ores.java + Loader_OreProcessing.java (catalog ids -> legacy file:line)'
++    reviewedBatch = 'migration/reviewed/batch-002-ore-processing.json'
++    catalog = 'migration/generated/recipe-catalog.json'
++    generatedBy = 'tools/migration/scripts/generate-ore-processing-resolutions.ps1'
++    correctionNote = 'Task-3 review Important-1: the 29 straight-line static Bath Pyrotheum rows (Loader_Recipes_Ores.java L193-221) were initially misclassified as dynamic-handler because their only dynamic tokens are the local aliases tStack/tPyrotheum; they are now T127F-C/form-fluid-item-pending (blockers: chunkGt form, Pyrotheum fluid, IL.TE_Slag_Rich item). dynamic-handler 100 -> 71.'
++    decisionSummary = $summary
++    entries = $sorted
++}
++$json = $out | ConvertTo-Json -Depth 6
++$json = $json.Replace('\u003e', '>').Replace('\u003c', '<').Replace('\u0026', '&').Replace('\u0027', "'")
++[System.IO.File]::WriteAllText("$root\migration\resolutions\007-t127f-ore-processing-recipes.json", $json + "`n")
++"total entries: $($sorted.Count)"
++$summary | Format-Table | Out-String
+diff --git a/tools/migration/src/test/java/org/gt6modern/tools/migration/OreProcessingResolutionLedgerTest.java b/tools/migration/src/test/java/org/gt6modern/tools/migration/OreProcessingResolutionLedgerTest.java
+new file mode 100644
+index 0000000..4be48a3
+--- /dev/null
++++ b/tools/migration/src/test/java/org/gt6modern/tools/migration/OreProcessingResolutionLedgerTest.java
+@@ -0,0 +1,103 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.tools.migration;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import com.google.gson.JsonObject;
++import com.google.gson.JsonParser;
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.HashMap;
++import java.util.Map;
++import java.util.regex.Matcher;
++import java.util.regex.Pattern;
++import org.junit.jupiter.api.Test;
++
++/**
++ * T127F batch C review fix (Important-1): locks the arbitration-table classification of the
++ * ore-processing domain so static rows are never mislabeled as runtime-generated.
++ *
++ * <p>The 29 straight-line static Bath Pyrotheum rows of
++ * {@code Loader_Recipes_Ores.java} L193–221 use concrete materials and the in-catalog
++ * {@code crushed} form; their only "dynamic" tokens are the local aliases
++ * {@code tStack}/{@code tPyrotheum} assigned once at L191–192 from concrete
++ * {@code OP.chunkGt}/{@code MT.Pyrotheum.liquid} expressions. Their real blockers are the
++ * missing {@code chunkGt} form, the unbound Pyrotheum fluid and the
++ * {@code IL.TE_Slag_Rich}/{@code IL.IE_Slag} item symbols.</p>
++ */
++class OreProcessingResolutionLedgerTest {
++    private static final Pattern LINE = Pattern.compile(
++        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores\\.java-(\\d+)-c\\d+-[a-z0-9]+-[0-9a-f]+"
++    );
++
++    @Test
++    void staticPyrotheumRowsAreFormFluidItemPendingNotDynamic() throws IOException {
++        JsonObject ledger = loadLedger();
++        int corrected = 0;
++        for (var element : ledger.getAsJsonArray("entries")) {
++            JsonObject entry = element.getAsJsonObject();
++            Matcher matcher = LINE.matcher(entry.get("sourceEntryKey").getAsString());
++            if (!matcher.matches()) {
++                continue;
++            }
++            int line = Integer.parseInt(matcher.group(1));
++            String decision = entry.get("decision").getAsString();
++            String evidence = entry.get("evidence").getAsString();
++            if (line >= 193 && line <= 221) {
++                assertEquals("T127F-C/form-fluid-item-pending", decision, "line " + line);
++                assertTrue(evidence.contains("chunkGt"), "line " + line);
++                assertTrue(evidence.contains("Pyrotheum"), "line " + line);
++                assertTrue(evidence.contains("TE_Slag_Rich"), "line " + line);
++                assertTrue(evidence.contains("NOT runtime-generated"), "line " + line);
++                corrected++;
++            } else {
++                assertFalse(decision.equals("T127F-C/form-fluid-item-pending")
++                    && !evidence.contains("chunkGt"), "line " + line);
++            }
++        }
++        assertEquals(29, corrected);
++    }
++
++    @Test
++    void decisionSummaryMatchesEntryCounts() throws IOException {
++        JsonObject ledger = loadLedger();
++        Map<String, Integer> actual = new HashMap<>();
++        for (var element : ledger.getAsJsonArray("entries")) {
++            String decision = element.getAsJsonObject().get("decision").getAsString();
++            actual.merge(decision, 1, Integer::sum);
++        }
++        JsonObject summary = ledger.getAsJsonObject("decisionSummary");
++        assertEquals(actual.size(), summary.size());
++        summary.entrySet().forEach(entry ->
++            assertEquals(entry.getValue().getAsInt(), actual.get(entry.getKey()), entry.getKey())
++        );
++        assertEquals(296, actual.values().stream().mapToInt(Integer::intValue).sum());
++        assertEquals(71, actual.get("T127F-C/dynamic-handler").intValue());
++        assertEquals(29, actual.get("T127F-C/form-fluid-item-pending").intValue());
++        assertEquals(95, actual.get("T127F-C/form-pending").intValue());
++        assertEquals(69, actual.get("T127F-C/material-pending").intValue());
++        assertEquals(30, actual.get("T127F-C/item-symbol-pending").intValue());
++    }
++
++    @Test
++    void ledgerRecordsTheCorrectionAndItsGenerator() throws IOException {
++        JsonObject ledger = loadLedger();
++        assertEquals(
++            "tools/migration/scripts/generate-ore-processing-resolutions.ps1",
++            ledger.get("generatedBy").getAsString()
++        );
++        assertTrue(ledger.get("correctionNote").getAsString().contains("dynamic-handler 100 -> 71"));
++    }
++
++    private static JsonObject loadLedger() throws IOException {
++        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
++        return JsonParser.parseString(Files.readString(
++            root.resolve("migration/resolutions/007-t127f-ore-processing-recipes.json"),
++            StandardCharsets.UTF_8
++        )).getAsJsonObject();
++    }
++}
