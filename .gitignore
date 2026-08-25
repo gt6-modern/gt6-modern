@@ -12,3 +12,4 @@ tmp_out_energy/
 /gametest_run*.txt
 /tasks_check.txt
 .tmp/
+.superpowers/
