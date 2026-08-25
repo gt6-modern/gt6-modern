@@ -27,6 +27,7 @@
 | T127G-W-I3 下界装饰+泉+地表岩石批 | dsh-glm | agent/dsh-glm/t127g-w-i3 | DONE 49d4b132（3a 部分；3b rocks/crystals 另立） | 2026-08-25 | 2026-08-25 | ~6h | 3a：红粘土/下界石英/熔岩泉（D101）；Nether digest 85fff1ae 差分精确闭合（+20,426 石英/−51 小矿宿主竞争/−28 金矿泉覆写）；Overworld 1e5c265f 逐位不变；WSL Docker 验收通过（JAR 696b187e）；审计暴露并修复石英载体 id 拼写 no-op；rocks/crystals 留 W-I3b |
 | T127G-W-I3b 下界地表岩石批 + NetherCrystals 裁定 | dsh-glm | agent/dsh-glm/t127g-w-i3b | DONE（PR #9；2026-08-26 由 dsh-deepseek 接手解决 main 冲突，merge commit 82546430） | 2026-08-25 | 2026-08-25 | ~5h | nether.rocks 迁移（D102：24 分支表 verbatim、y127 重锚、R6 装饰边界、nether_rock_indicator 十变体、debris 载荷零掉落）；NetherCrystals 裁具体阻塞延后（CrystalOres 族+Crystalline Crag 群系缺失）；账本 17/140；Overworld/Nether digest 双基线不变（rack 为未跟踪装饰，仅摘要闭合） |
 | T127G-W-END End 维度批（小矿 End 隶属 9 + 大矿脉 End 隶属 5 + endstone 载体） | dsh-deepseek-impl-end | agent/dsh-deepseek/t127g-w-end | ACTIVE | 2026-08-26 | — | — | 预声明 D103（End Y verbatim 裁定；end.bumblehives 1 条随生物域延后）；子树：core material/worldgen、neoforge registration/worldgen/data/tests、migration/generated/t127g-deferred-adjudication.json |
+| T127G-W-J/W-K GT6 自有维度 center.* 裁定 + DungeonGT 结构裁定/迁移 | dsh-deepseek-impl-wj | agent/dsh-deepseek/t127g-w-jk | ACTIVE | 2026-08-26 | — | — | 预声明 D104（center 5 条默认 F 裁 INTENTIONAL_DROP；DungeonGT 补账本条目并裁定延后）；与 W-END 的 D103 不冲突；子树：tools/migration、migration/generated/t127g-deferred-adjudication.json、docs/DECISIONS/LEGACY_MAPPING |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
