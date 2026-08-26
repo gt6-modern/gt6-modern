@@ -85,8 +85,10 @@ The block resolver accepts only GT6 Modern-owned ore identities after the host
 check. A stone host maps to `gt6modern:<material>_ore`; a deepslate host maps to
 `gt6modern:deepslate_<material>_ore`. No material, including Copper, Iron or
 Gold, falls back to a vanilla ore block. A missing owned variant returns no
-placement, and no Netherrack or untagged mod-rock fallback exists. T103
-registers all eight normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
+placement. D099 later adds an exact vanilla-Netherrack branch only for the
+three reviewed Nether small-ore carriers; there is still no broad Netherrack,
+Blackstone, Basalt or untagged mod-rock fallback. T103 registers all eight
+normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
 catalogs fail explicitly until a future design can sample stable candidate
 biomes without querying unavailable world-generation neighbours.
 
@@ -363,8 +365,10 @@ The block resolver accepts only GT6 Modern-owned ore identities after the host
 check. A stone host maps to `gt6modern:<material>_ore`; a deepslate host maps to
 `gt6modern:deepslate_<material>_ore`. No material, including Copper, Iron or
 Gold, falls back to a vanilla ore block. A missing owned variant returns no
-placement, and no Netherrack or untagged mod-rock fallback exists. T103
-registers all eight normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
+placement. D099 later adds an exact vanilla-Netherrack branch only for the
+three reviewed Nether small-ore carriers; there is still no broad Netherrack,
+Blackstone, Basalt or untagged mod-rock fallback. T103 registers all eight
+normal/deepslate Copper/Iron/Gold/Tin blocks. Biome-scoped
 catalogs fail explicitly until a future design can sample stable candidate
 biomes without querying unavailable world-generation neighbours.
 
@@ -584,9 +588,9 @@ Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
 signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
 [−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
 
-Block family: the 57 primaries derive host-aware `small_<m>_ore` /
-`deepslate_small_<m>_ore` blocks at legacy hardness 1.0 (Loader_Ores.java
-L69) with `c:small_ores/<m>` item tags; drops stay the D008 self-drop
+Block family: the reviewed Overworld primaries derive host-aware
+`small_<m>_ore` / `deepslate_small_<m>_ore` blocks at legacy hardness 1.0
+(Loader_Ores.java L69) with `c:small_ores/<m>` item tags; drops stay the D008 self-drop
 placeholder (the legacy crushed/gem-quality selector of Drops_SmallOre.java
 is deferred with the loot batch). 7 new T120-locked primaries (amber,
 craponite, eudialyte, malachite, pollucite, pyrite, sulfur) and ORE_FORMS
@@ -596,9 +600,10 @@ references) is the lesson recorded in D092.
 
 Adapter: `gt6modern:small_ore` rolls per chunk with the same (seed,
 dimension, catalog, chunk) mixing family as the bedrock ores and resolves
-host-aware through OreBlockResolver.resolveSmall; non-stone/deepslate hosts
-are skipped (legacy WD.setSmallOre replaced only stone-family hosts; the
-gravel/sand/netherrack/endstone small-ore variants stay deferred). D091
+host-aware through OreBlockResolver.resolveSmall. The Overworld catalog still
+uses only stone/deepslate hosts; D099 adds exact vanilla Netherrack only for
+the three reviewed Nether entries. Gravel, sand, End Stone, broad Nether tags
+and other mod rocks remain deferred and produce no fallback carrier. D091
 handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
@@ -606,6 +611,41 @@ flowers/rocks remain deferred, as do the 23 condition-gated entries, the
 End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
 materials (of the ~61-material legacy census; the 20 registered ones
 migrated in legacy-id order).
+
+## T127G-W-I1 Nether small-ore host lane (D099)
+
+The focused W-I1 slice contains exactly the three unconditional pure-Nether
+registrations at `Loader_Worldgen.java` L849-L851, in that order:
+
+- Niter: legacy Y `[10,120)`, amount 32;
+- Efrine: legacy Y `[90,120)`, amount 8;
+- Cinnabar: legacy Y `[5,250)`, amount 16.
+
+`NetherSmallOres` reuses the D092 `SmallOreCatalog` count formula and x→y→z
+draw order, scopes the catalog only to `minecraft:the_nether`, and preserves
+those Y values without remapping. The legacy and modern reviewed Nether bands
+both use `0..127` as the reviewed terrain body inside the larger modern build
+envelope. Values above 127 remain legal, unremapped planner attempts through
+Y=249; ordinary above-terrain positions contain air or another non-Netherrack
+host, so exact-Netherrack host resolution rejects them at placement. They are
+not clipped at Y=127 by the modern build height.
+
+The resolver's new `NETHERRACK` host is deliberately an exact
+`minecraft:netherrack` check. It maps only the three reviewed paths:
+`netherrack_small_niter_ore`, `netherrack_small_efrine_ore`, and
+`netherrack_small_cinnabar_ore`. Blackstone, Basalt and modded Nether blocks
+do not qualify. Efrine joins the material registry with its legacy id/color,
+MeteoricSteel-relative heat and ORE_FORMS/DUST_FORMS/MAGNETIC_PASSIVE tags;
+its no-composition `metalore` constructor maps to the modern SIMPLE kind. It
+therefore has normal stone/deepslate ORE_FORMS blocks but no Overworld small
+carrier.
+
+Activation is additive: the configured and placed feature
+`gt6modern:nether_small_ores` is attached to `#minecraft:is_nether` at
+`underground_ores`. No modifier removes vanilla Nether Gold, Quartz or Ancient
+Debris. T128 resolution batch 010 closes only these three audit keys. The 17
+shared-Nether membership proposals described in the 2026-08-24 W-I recce,
+along with the remaining Nether large-vein/floor/decor work, stay deferred.
 
 ## Stone layers (W-F first slice, D093)
 

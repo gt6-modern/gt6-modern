@@ -210,6 +210,11 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:deepslate_thorium_ore")
             )
         );
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:netherrack_small_efrine_ore")
+            )
+        );
         // T127G task 6 (D092 + final ruling): the 7 small-ore primaries (incl.
         // ORE_FORMS for pyrite/sulfur) plus zinc/bismuth extraTags and the 20
         // GEN_GEMS flag materials (incl. peridot) extend the derived set to
@@ -218,11 +223,13 @@ class WorldgenAuditPolicyTest {
         // 114 = 348); task 9 (D096) adds 5 inline-site primaries
         // (122 x 2 + 114 = 358); task 11 (D098) registers nikolite and adds
         // the 5 registered GEN_GEMS primaries to the small-ore catalog
-        // (123 x 2 + 126 = 372). Site materials outside the small-ore
+        // (123 x 2 + 126 = 372). D099 adds the Efrine normal-host pair and
+        // exactly three Netherrack small carriers (372 + 2 + 3 = 377).
+        // Site materials outside the small-ore
         // catalog keep failing small placement and fall through, mirroring
         // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            372,
+            377,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked

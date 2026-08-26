@@ -22,13 +22,14 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * <p>Legacy semantics carried over (WorldgenOresSmall.java L59-63): every
  * matching chunk generates {@code max(1, amount/2 + rnd(1+amount)/2)} single
  * small-ore blocks per definition at uniform random positions inside the
- * remapped Y band, in catalog registration order from one shared
- * chunk-coordinate-derived roll stream. Small ores have no probability gate,
- * no weight competition and no grid — they are the early-game acquisition
- * path. Blocks resolve host-aware through {@code small_<m>_ore} /
- * {@code deepslate_small_<m>_ore} (the same family the bedrock-ore trails
- * use); positions whose host is not stone/deepslate-replaceable are skipped
- * (legacy {@code WD.setSmallOre} replaced only stone-family hosts).</p>
+ * catalog Y band, in registration order from one shared
+ * chunk-coordinate-derived roll stream. The D092 Overworld catalog stores
+ * remapped bands; D099's Nether catalog stores the legacy Y values verbatim.
+ * Small ores have no probability gate, no weight competition and no grid —
+ * they are the early-game acquisition path. Blocks resolve host-aware through
+ * the stone/deepslate carriers used by the Overworld and bedrock-trail lanes,
+ * or through D099's three exact-Netherrack carriers. Any other host, including
+ * air above the Nether terrain body, Basalt and Blackstone, is skipped.</p>
  */
 public final class Gt6SmallOreFeature extends Feature<Gt6SmallOreFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;

@@ -179,7 +179,8 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G task 6 small-ore extension (D092). Placeholder shape family:
+        // T127G task 6 small-ore extension (D092), task 11 (D098) and the
+        // W-I1 Efrine addition (D099). Placeholder shape family:
         // the legacy SET_RUBY/SET_FLINT/SET_LAPIS gem shape sets are not
         // ported yet (same D081 placeholder policy).
         for (org.gt6modern.core.material.Material material
