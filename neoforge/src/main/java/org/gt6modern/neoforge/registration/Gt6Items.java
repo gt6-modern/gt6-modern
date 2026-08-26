@@ -330,7 +330,7 @@ public final class Gt6Items {
             Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
                 id.getPath(),
                 () -> new MachineBlockItem(
-                    (MachineBlock) block.get(), entry, new Item.Properties()
+                    block.get(), entry, new Item.Properties()
                 )
             );
             if (items.putIfAbsent(id, item) != null) {
