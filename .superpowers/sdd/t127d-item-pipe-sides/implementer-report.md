@@ -44,6 +44,20 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   test assertion failure.
 - PASS: `git diff --check`
 
+## R2 remote-gate remediation
+
+- The R1 topology oracle incorrectly used `COVER_CONTROLLER` as though a
+  stopped controller blocked physical connections. That cover gates host item
+  access only. The oracle now installs `SHUTTER`, whose stopped state is the
+  existing connection-blocking cover contract: after a side mask is cycled,
+  same-family connection remains allowed; a stopped shutter then denies it.
+- No production transport or attachment semantics changed.
+- PASS: `gradlew.bat :neoforge:compileTestJava --console=plain --no-daemon`.
+- ATTEMPTED: targeted `:neoforge:test --tests
+  org.gt6modern.neoforge.transport.BrassItemPipeBlockEntityTest` compiled test
+  sources, then again stopped before assertions because NeoForge could not
+  start Gradle Test Executor 1 (`InvocationTargetException`).
+
 ## Review notes
 
 - Compliance: ✅ task-only write surface and no shared governance mutation.

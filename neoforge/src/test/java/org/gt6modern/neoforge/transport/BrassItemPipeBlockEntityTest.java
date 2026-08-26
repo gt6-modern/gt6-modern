@@ -53,7 +53,7 @@ class BrassItemPipeBlockEntityTest {
 
         first.attachments().install(
             AttachmentSide.EAST,
-            Gt6Attachments.COVER_CONTROLLER.defaultAttachment()
+            Gt6Attachments.SHUTTER.defaultAttachment()
         );
         assertTrue(first.attachments().refreshHostState(side -> 0));
         assertFalse(first.canConnectTransport(Direction.EAST, second));
