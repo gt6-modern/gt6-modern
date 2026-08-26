@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +29,8 @@ import org.junit.jupiter.api.Test;
 
 class PoweredCrusherTest {
     private static final RecipeIndex RECIPES = new RecipeIndex(StarterProcessingRecipes.all());
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 
     @Test
     void crusherCannotStartOrAdvanceWithoutRealKu() {
@@ -75,9 +80,65 @@ class PoweredCrusherTest {
             crusher.tickPoweredProcessing(RECIPES);
         }
 
+        assertEquals(ProcessingPhase.AWAITING_COMPLETION, crusher.processingState().phase());
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(crusher, Direction.WEST, 16);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertEquals(ProcessingPhase.AWAITING_COMPLETION, crusher.processingState().phase());
+        sendPacket(crusher, Direction.WEST, -16);
+        crusher.tickPoweredProcessing(RECIPES);
         assertEquals(ProcessingPhase.IDLE, crusher.processingState().phase());
         assertEquals(2, crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
         assertEquals(0, crusher.kineticEnergy().storedUnits());
+    }
+
+    @Test
+    void pushOnlyDepletionAndReloadCannotCompleteButLaterPullCompletesOnce() {
+        CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+        for (long tick = 0; tick < StarterProcessingRecipes.COPPER_ORE.durationTicks(); tick++) {
+            sendPacket(crusher, Direction.WEST, 16);
+            crusher.tickPoweredProcessing(RECIPES);
+        }
+        assertEquals(ProcessingPhase.AWAITING_COMPLETION, crusher.processingState().phase());
+        assertTrue(crusher.kineticEnergy().storedUnits() == 0);
+        CompoundTag persisted = crusher.saveMachineData(REGISTRIES);
+        CrusherBlockEntity restored = crusherFacing(Direction.EAST);
+        restored.loadMachineData(persisted, REGISTRIES);
+        restored.tickPoweredProcessing(RECIPES);
+        assertTrue(restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(restored, Direction.WEST, 16);
+        restored.tickPoweredProcessing(RECIPES);
+        assertTrue(restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(restored, Direction.WEST, -16);
+        restored.tickPoweredProcessing(RECIPES);
+        assertEquals(2, restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+        restored.tickPoweredProcessing(RECIPES);
+        assertEquals(2, restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+    }
+
+    @Test
+    void blockedFirstPullRequiresAnotherPushToPullAfterOutputRecovery() {
+        CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+        for (long tick = 0; tick < StarterProcessingRecipes.COPPER_ORE.durationTicks(); tick++) {
+            sendPacket(crusher, Direction.WEST, 16);
+            crusher.tickPoweredProcessing(RECIPES);
+        }
+        crusher.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 63));
+        sendPacket(crusher, Direction.WEST, -16);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertEquals(ProcessingPhase.OUTPUT_BLOCKED, crusher.processingState().phase());
+
+        crusher.inventory().outputView().extractItem(0, 63, false);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(crusher, Direction.WEST, 16);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(crusher, Direction.WEST, -16);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertEquals(2, crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
     }
 
     @Test
@@ -128,5 +189,11 @@ class PoweredCrusherTest {
                 : Optional.empty(),
             output -> new ItemStack(Items.COBBLESTONE, Math.toIntExact(output.itemCount()))
         );
+    }
+
+    private static void sendPacket(CrusherBlockEntity crusher, Direction side, long signedSize) {
+        assertEquals(1, crusher.kineticHandler(side).receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, signedSize, 1), false
+        ));
     }
 }

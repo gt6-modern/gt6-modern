@@ -199,10 +199,9 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
                 .map(requirement -> requirement.unitsPerTick())
                 .orElse(0L);
             boolean powered = required > 0 && kineticEnergy.consumeExact(required, false);
-            ProcessingPhase priorPhase = processing.state().phase();
             storage.tick(processing, powered, pullAfterPush);
             awaitingPull = processing.state().phase() == ProcessingPhase.AWAITING_COMPLETION
-                || (priorPhase == ProcessingPhase.AWAITING_COMPLETION && !pullAfterPush);
+                || processing.state().phase() == ProcessingPhase.OUTPUT_BLOCKED;
         }
         lastObservedKineticPhase = kineticEnergy.lastPhase().orElse(null);
         if (!processing.state().equals(before) || kineticEnergy.storedUnits() != energyBefore) {
