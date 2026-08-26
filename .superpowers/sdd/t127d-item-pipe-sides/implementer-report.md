@@ -4,6 +4,7 @@
 
 - Branch: `agent/codex-terra-b/t127d-item-pipe-sides`
 - Base: `bbd203901effa6146fefb827618fa6f26663fe59`
+- R4 product/test HEAD: `51433e49fddb4daf7094e10bdeb7cb7f4fe16da8`
 - Legacy evidence: `MultiTileEntityPipeItem` toggles `mDisabledInputs` and
   `mDisabledOutputs`, refuses item-pipe-to-item-pipe configuration, and gates
   directional item transfer.
@@ -86,9 +87,10 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   output-disabled and closed states retain the source stack. This makes removal
   or inversion of the active output-mask guard observable.
 - I-1 topology and open-path invariants: a cycled item-pipe face remains
-  transport-connectable to the same family, while a cover controller still
-  independently denies that connection. The active endpoint test also asserts
-  return-side suppression and the one-stack-per-second counter window.
+  transport-connectable to the same family; a controller supplies stopped host
+  state and a stopped Shutter independently denies that connection. The active
+  endpoint test also asserts return-side suppression and the one-stack-per-
+  second counter window.
 - I-1 interaction wiring: the protected block entry point now delegates to a
   minimal production `useWithoutItem` access seam. Tests invoke that production
   method and assert attachment-first short-circuiting, exact adjacent lookup,
@@ -109,3 +111,21 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   (`InvocationTargetException` / the existing ModDev startup issue), before
   test assertions ran.
 - PASS: `git diff --check`
+
+## R4 final persistence remediation
+
+- `loadPipeData` now parses and validates schema, direction, counter and masks
+  into locals and deserializes inventory into a temporary handler before
+  committing any live field. Rejected loads therefore retain all prior live
+  state.
+- The malformed-state matrix starts with a distinctive Gold stack, independent
+  masks, received side and charged counter; every future/incomplete schema,
+  missing/invalid mask, invalid direction and negative/excess counter tag also
+  carries a different valid inventory. Each rejection asserts the entire saved
+  state remains identical, including inventory count, masks, received side and
+  counter window/capacity.
+- PASS: `gradlew.bat :neoforge:compileTestJava :neoforge:jar --console=plain --no-daemon`.
+- ATTEMPTED: targeted `:neoforge:test --tests
+  org.gt6modern.neoforge.transport.BrassItemPipeBlockEntityTest` compiled all
+  sources but stopped before assertions at the local NeoForge Gradle Test
+  Executor startup `InvocationTargetException`.
