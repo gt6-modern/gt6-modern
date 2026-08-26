@@ -5,6 +5,7 @@ import java.util.Objects;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
 
@@ -18,7 +19,7 @@ import org.gt6modern.core.machine.MachineFamily;
 public final class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
 
-    public MachineBlockItem(MachineBlock block, MachineCatalogEntry entry, Properties properties) {
+    public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {
         super(block, properties);
         this.entry = Objects.requireNonNull(entry, "entry");
     }

@@ -112,10 +112,39 @@ class GeneratedStarterResourcesTest {
         // T127G-W-F1 (D094): +1 surface-rock block key.
         // D100 contributes the W-I2 material/carrier keys; D105 adds four
         // colored clay block keys; D101 adds red_clay; D102 adds the rack.
-        assertEquals(6_285, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_285, coverage.get("translated_keys").getAsInt());
+        // T127E-MEASURING-POT adds the parameterized measuring-pot limit key.
+        assertEquals(6_286, coverage.get("canonical_keys").getAsInt());
+        assertEquals(6_286, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void measuringPotResourcesAndBilingualLimitKeyAreExact() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Limit: %1$s L", enUs.get("message.gt6modern.measuring_pot.limit").getAsString());
+        assertEquals("限额：%1$s L", zhCn.get("message.gt6modern.measuring_pot.limit").getAsString());
+        for (int legacyId : new int[] {32738, 32743, 32744, 32077}) {
+            String path = "machine/fluid_tank/" + legacyId;
+            JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + path + ".json");
+            assertEquals("gt6modern:block/" + path,
+                blockstate.getAsJsonObject("variants").getAsJsonObject("").get("model").getAsString());
+            JsonObject model = loadJson("/assets/gt6modern/models/block/" + path + ".json");
+            JsonObject element = model.getAsJsonArray("elements").get(0).getAsJsonObject();
+            assertEquals(4, element.getAsJsonArray("from").get(0).getAsInt());
+            assertEquals(0, element.getAsJsonArray("from").get(1).getAsInt());
+            assertEquals(4, element.getAsJsonArray("from").get(2).getAsInt());
+            assertEquals(12, element.getAsJsonArray("to").get(0).getAsInt());
+            assertEquals(8, element.getAsJsonArray("to").get(1).getAsInt());
+            assertEquals(12, element.getAsJsonArray("to").get(2).getAsInt());
+            assertEquals("gt6modern:block/" + path,
+                loadJson("/assets/gt6modern/models/item/" + path + ".json").get("parent").getAsString());
+            assertEquals("gt6modern:" + path,
+                loadJson("/data/gt6modern/loot_table/blocks/" + path + ".json")
+                    .getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries")
+                    .get(0).getAsJsonObject().get("name").getAsString());
+        }
     }
 
     @Test

@@ -12,6 +12,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
@@ -20,6 +21,11 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<MeasuringPotBlockEntity>> MEASURING_POT =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "measuring_pot",
+            () -> new BlockEntityType<>(MeasuringPotBlockEntity::new, Gt6Blocks.measuringPotBlocks(), null)
+        );
     public static final Supplier<BlockEntityType<CatalogTransportBlockEntity>>
         CATALOG_TRANSPORT = Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "catalog_transport",
@@ -131,6 +137,11 @@ public final class Gt6BlockEntities {
                     "gt6modern", "catalog_material_form"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_MATERIAL_FORM.get()))) {
                 throw new IllegalStateException("Catalog material-form BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "measuring_pot"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(MEASURING_POT.get()))) {
+                throw new IllegalStateException("Measuring Pot BlockEntity registry mismatch");
             }
             if (!Gt6Blocks.KINETIC_CRUSHER_ID.equals(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(KINETIC_CRUSHER.get())
