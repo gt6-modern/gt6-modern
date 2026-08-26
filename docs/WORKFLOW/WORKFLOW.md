@@ -89,7 +89,7 @@
 4. 与 writer 和 integrator 身份都不同的 Sol high verifier 针对 H 给出 `MERGE_READY`，`Critical = 0`、`Important = 0`，无未解决的必需证据 `⚠️`；Minor 已修复或按现行规则明确记入账本延后；
 5. exact HEAD 的任务验收、独立 generate/verify、双跑 datagen（如适用）、`gradle test` 与单独 `gradle build`、运行时/专服/客户端/世界生成门禁（按任务触发）全部通过，且报告数字与产物一致；
 6. PR 描述记录 brief/report/review 路径、验证摘要、B/H 与 writer/verifier/integrator 身份；没有 scope expansion、未披露风险、未授权破坏性操作或门禁绕过；
-7. 独立 verifier 结论必须以 remote-reachable 的 tracked review report，或绑定精确 B/H、可由 API 回读的 PR comment 留下可审计证据；仅存在于默认不入库 `.superpowers` 的本地文件不够。PR comment 路径须记录 comment ID/URL 与规范化 body hash，integrator 在合并前重新回读并匹配；若 GitHub 允许不同账号提交 formal approval，还须由 API 回读为 `APPROVED`。仓库共用一个 GitHub 提交账号时不得伪造或声称 formal approval，但在本治理授权下，身份分离的 agent/session review artifact 可满足普通实现任务的独立审查门禁；
+7. 独立 verifier 结论必须以 remote-reachable 的 tracked review report，或绑定精确 B/H、可由 API 回读的 PR comment 留下可审计证据；仅存在于默认不入库 `.superpowers` 的本地文件不够。Tracked 路径须记录 remote refname、exact commit OID、report path 与 blob OID；comment 路径须记录 comment ID/URL，以及对 API JSON 字段解码后的**原始 body 字符串**直接做 UTF-8 编码所得字节的 SHA-256（不 trim、不改换行）。integrator 在合并前重新 fetch/API 回读并逐项匹配；若 GitHub 允许不同账号提交 formal approval，还须由 API 回读为 `APPROVED`。仓库共用一个 GitHub 提交账号时不得伪造或声称 formal approval，但在本治理授权下，身份分离的 agent/session review artifact 可满足普通实现任务的独立审查门禁；
 8. integrator 按下述 base/head CAS 事务合并。H、B、remote main、review artifact/formal approval（如有）或验证产物任一变化时，原批准失效，返回 latest-main 集成、受影响验证与 fresh review。
 
 自动合并授权**不适用**：
@@ -104,7 +104,7 @@
 
 当前私有仓库没有可依赖的 GitHub native auto-merge、branch protection 或 merge queue；“自动合并”指 Sol high integrator 在门禁满足后主动执行以下 fail-closed 事务，而不是开启 GitHub `--auto`：
 
-1. 获取单一 integration mutex，记录 `B = VALIDATED_BASE`、`H = REVIEWED_HEAD`、remote-reachable review artifact 的 ref 或 PR comment ID/URL/body hash、validation artifact hash、writer/verifier/integrator agent/session identity 与实际 GitHub actor。
+1. 获取单一 integration mutex，记录 `B = VALIDATED_BASE`、`H = REVIEWED_HEAD`；tracked review artifact 记录 remote refname + exact commit OID + report path + blob OID，PR comment artifact 记录 comment ID/URL + 按上述原始 UTF-8 body 规则计算的 SHA-256；另记录 validation artifact hash、writer/verifier/integrator agent/session identity 与实际 GitHub actor。
 2. 在独立 clean integration checkout 中立即 fetch；要求 remote main **仍严格等于 B**、PR head **仍严格等于 H**，并以 `git merge-base --is-ancestor B H` 证明 H 已包含 B。`CLEAN` / `MERGEABLE` 只作辅助信息，不能替代这些检查。
 3. 从 exact B 与 H 构造普通 `--no-ff` merge commit M；要求 M 的父提交包含 B/H，且 M tree 与 H tree 完全相同。然后以普通、非 force push 将 M 推到 main；若 remote main 已前进，push 必须被 non-fast-forward 拒绝并退回 fixer。
 4. 不使用 `--admin`、`--auto`、force、rebase 或 GitHub 冲突编辑器。网络超时/未知结果先重读 PR state、mergedAt、mergeCommit 和 remote main：只有 remote main 仍等于 B、PR 仍 OPEN 且 H/review artifact/formal approval（如有）全部未变时才允许记录一次重试；remote main 等于预期 M 时只做 post-read，不再写产品合并；remote main 既非 B 也非 M 时立即 `BLOCKED`/退回 fixer。
@@ -119,7 +119,7 @@
 - `CONVENTIONS.md` — 代码规范与已知反模式（implementer/fixer 硬约束）。
 - `roles/implementer.md` / `roles/verifier.md` / `roles/fixer.md` / `roles/integrator.md` — 常设角色分派模板。
 - 触发式角色不设常驻模板：验收门由控制者按 qa 脚本组织；debugger 失败时以 systematic-debugging 方法临时唤起。
-- 会话本地（默认不入库）：`.superpowers/sdd/<plan>/` 下的 brief/report/diff 包/账本。它们可用于实现与复审，但 final merge verdict 必须另行发布到 remote-reachable tracked ref 或可回读并校验 body hash 的 PR comment。
+- 会话本地（默认不入库）：`.superpowers/sdd/<plan>/` 下的 brief/report/diff 包/账本。它们可用于实现与复审，但 final merge verdict 必须另行发布到 remote-reachable tracked ref（固定 commit/blob）或可回读并按原始 UTF-8 body 规则校验 SHA-256 的 PR comment。
 
 ## 多 agent 并行（异地/异构）
 
@@ -127,7 +127,7 @@
 
 ### 跨 agent PR 审批
 
-其他 owner（外部 agent/人类）提交的 PR，由当前控制者会话承担审批编排：控制者**分派一个独立 Sol high verifier** 审查（同一三重核对标准：规格/代码/文档数字；该 PR 的 owner 不得自审）。verifier 对精确 B/H 输出 `MERGE_READY`/`CHANGES_REQUESTED`；integrator 将 verdict 发布为 remote-reachable tracked report，或带 verifier identity/B/H 的 PR comment，并记录 comment ID/URL 与规范化 body hash。具备不同授权 GitHub 身份时 verifier 还可提交 formal approve/request changes。满足「全部门禁后的自动合并授权」时由独立 Sol high integrator 自动合并；否则保持 PR 开放并上报 owner。审查输入 = PR diff + PR 描述中的任务声明 + 本仓 WORKFLOW/CONVENTIONS 约束。共用 GitHub 账号时不得把 agent review artifact 伪报成 GitHub formal approval，但也不得因此省略独立 agent/session 审查。
+其他 owner（外部 agent/人类）提交的 PR，由当前控制者会话承担审批编排：控制者**分派一个独立 Sol high verifier** 审查（同一三重核对标准：规格/代码/文档数字；该 PR 的 owner 不得自审）。verifier 对精确 B/H 输出 `MERGE_READY`/`CHANGES_REQUESTED`；integrator 将 verdict 发布为 remote-reachable tracked report，并记录 refname/commit/path/blob，或发布为带 verifier identity/B/H 的 PR comment，并记录 comment ID/URL 与按原始 UTF-8 body 规则计算的 SHA-256。具备不同授权 GitHub 身份时 verifier 还可提交 formal approve/request changes。满足「全部门禁后的自动合并授权」时由独立 Sol high integrator 自动合并；否则保持 PR 开放并上报 owner。审查输入 = PR diff + PR 描述中的任务声明 + 本仓 WORKFLOW/CONVENTIONS 约束。共用 GitHub 账号时不得把 agent review artifact 伪报成 GitHub formal approval，但也不得因此省略独立 agent/session 审查。
 
 ## 与 SDD 技能的关系
 

@@ -40,13 +40,13 @@
 
 ## 输出
 
-写入 `.superpowers/sdd/<plan>/task-N-review.md` 并回传全文：A 结论、B 发现清单（供 fixer 逐字转发的粒度）、C 结果。不重跑实现者已跑且报告有证据的测试（抽查测试语义即可）；可在小范围内独立复跑关键验证（如 :core:test 子集）作佐证。本地文件是工作证据，不是单独的 merge artifact；final verdict 还须由 integrator 发布到 remote-reachable tracked ref 或 PR comment 并记录 comment ID/URL/body hash。
+写入 `.superpowers/sdd/<plan>/task-N-review.md` 并回传全文：A 结论、B 发现清单（供 fixer 逐字转发的粒度）、C 结果。不重跑实现者已跑且报告有证据的测试（抽查测试语义即可）；可在小范围内独立复跑关键验证（如 :core:test 子集）作佐证。本地文件是工作证据，不是单独的 merge artifact；final verdict 还须由 integrator 发布到 remote-reachable tracked ref（记录 refname/commit/path/blob），或 PR comment（记录 ID/URL 与 API 解码后原始 UTF-8 body SHA-256）。
 
 结论必须明确写 `MERGE_READY` 或 `CHANGES_REQUESTED`，并列出 verifier identity、`VALIDATED_BASE`、`REVIEWED_HEAD` 与 `Critical / Important / Minor / ⚠️` 数量。只有 B 是验证开始时读取的最新 main、H 基于 B、`Critical = 0`、`Important = 0`、没有未解决的必需证据 `⚠️`，且 Minor 已修复或明确延后时，才可给 `MERGE_READY`。
 
 ## 边界
 
 - 只读分析 + 必要的小范围复跑；不修改生产代码。
-- 不 merge，也不让 integrator 把 agent review artifact 伪报成 GitHub formal approval。结论须进入 remote-reachable tracked report，或由 integrator 发布为可 API 回读的 PR comment，并明确 verifier agent/session identity 与精确 B/H、记录 comment ID/URL/body hash；使用共用 GitHub 账号发布 comment 不等于 formal approval，但在治理授权下可作为普通实现任务的独立技术审查证据。若仓库要求不同账号的 formal review，则还必须使用已授权且可审计的独立 GitHub 身份；若 verifier 曾为该 HEAD 编写任何产品或冲突修复，不得审查该 HEAD。
+- 不 merge，也不让 integrator 把 agent review artifact 伪报成 GitHub formal approval。结论须进入 remote-reachable tracked report并固定 refname/commit/path/blob，或由 integrator 发布为可 API 回读的 PR comment，并明确 verifier agent/session identity 与精确 B/H、记录 comment ID/URL及 API 解码后原始 UTF-8 body SHA-256；使用共用 GitHub 账号发布 comment 不等于 formal approval，但在治理授权下可作为普通实现任务的独立技术审查证据。若仓库要求不同账号的 formal review，则还必须使用已授权且可审计的独立 GitHub 身份；若 verifier 曾为该 HEAD 编写任何产品或冲突修复，不得审查该 HEAD。
 - 不消费实现者的改进建议（那是控制者的采编职责），但可对其技术内容表态。
 - 审查范围 = 本任务 diff + 其直接接口；跨批累积问题留给终审。
