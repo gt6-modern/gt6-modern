@@ -4,6 +4,7 @@ set -Eeuo pipefail
 
 script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd -- "$script_directory/.." && pwd)"
+source "$script_directory/client-log-policy.sh"
 acceptance_root="$repository_root/neoforge/build/acceptance"
 runtime_root="$acceptance_root/runtime"
 server_directory="$runtime_root/server"
@@ -234,6 +235,7 @@ on_exit() {
 trap on_exit EXIT
 
 cd "$repository_root"
+bash "$script_directory/tests/client-log-policy-test.sh"
 case "$acceptance_root" in
     "$repository_root"/neoforge/build/acceptance) ;;
     *) fail "Unsafe acceptance directory: $acceptance_root" ;;
@@ -315,13 +317,10 @@ grep -Fq 'mod/gt6modern' "$report_directory/client.log" \
     || fail 'Client did not load the GT6 Modern resource pack'
 grep -Fq 'minecraft:textures/atlas/blocks.png-atlas' "$report_directory/client.log" \
     || fail 'Client did not create the block texture atlas'
-# T127G-W-I2: narrowed to actual load failures. The previous
-# 'Exception.*gt6modern' alternatives matched vanilla BlockStateModelLoader
-# WARN lines ('Exception loading blockstate definition: gt6modern:...')
-# that the D096/D097 fluid blocks have always emitted headless once the
-# client reaches model baking - those warnings are not mod load failures.
-if grep -Eiq 'FATAL|ModLoadingException|Failed to load mod' \
-    "$report_directory/client.log"; then
+# T127G-W-I2 fixer R1: retain generic GT6 exception detection and remove only
+# the reviewed WARN/BlockStateModelLoader false-positive shape.
+if gt6_client_log_has_failure "$report_directory/client.log" \
+    > "$report_directory/client-log-failures.log"; then
     fail 'Client log contains a GT6 Modern loading exception'
 fi
 client_status='passed'

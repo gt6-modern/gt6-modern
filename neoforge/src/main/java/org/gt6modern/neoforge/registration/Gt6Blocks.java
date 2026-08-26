@@ -59,6 +59,9 @@ public final class Gt6Blocks {
     // water, river water, dirty water) bound to the T127C fluids.
     private static final Map<ResourceLocation, Supplier<Block>> SURFACE_WATER_BLOCKS =
         registerSurfaceWaterBlocks();
+    // T127G-W-F2b (D105): four clean-install colored clay-pit targets.
+    private static final Map<ResourceLocation, Supplier<Block>> COLORED_CLAY_PIT_BLOCKS =
+        registerColoredClayPitBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation SURFACE_ROCK_ID =
@@ -161,6 +164,29 @@ public final class Gt6Blocks {
     /** T127G task 10 (D097): the surface-water fluid blocks (audit access). */
     public static Map<ResourceLocation, Supplier<Block>> surfaceWaterBlocks() {
         return SURFACE_WATER_BLOCKS;
+    }
+
+    /** T127G-W-F2b colored clay-pit target blocks, in pinned legacy order. */
+    public static Map<ResourceLocation, Supplier<Block>> coloredClayPitBlocks() {
+        return COLORED_CLAY_PIT_BLOCKS;
+    }
+
+    /** The existing catalog drop item for each colored clay-pit block. */
+    public static Map<ResourceLocation, ResourceLocation> coloredClayPitDrops() {
+        Map<ResourceLocation, ResourceLocation> drops = new LinkedHashMap<>();
+        org.gt6modern.core.worldgen.OverworldColoredClayPits.definitions().forEach(definition ->
+            drops.put(
+                ResourceLocation.fromNamespaceAndPath(
+                    definition.targetBlock().namespace(),
+                    definition.targetBlock().path()
+                ),
+                ResourceLocation.fromNamespaceAndPath(
+                    definition.dropItem().namespace(),
+                    definition.dropItem().path()
+                )
+            )
+        );
+        return Collections.unmodifiableMap(drops);
     }
 
     /** The decoration block for a core catalog id, or null. */
@@ -318,6 +344,26 @@ public final class Gt6Blocks {
             );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerColoredClayPitBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        org.gt6modern.core.worldgen.OverworldColoredClayPits.definitions().forEach(definition -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                definition.targetBlock().namespace(),
+                definition.targetBlock().path()
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
+                id.getPath(),
+                BlockBehaviour.Properties.of()
+                    .strength(0.5F, 0.5F)
+                    .sound(SoundType.GRAVEL)
+            );
+            if (blocks.putIfAbsent(id, block) != null) {
+                throw new IllegalStateException("Duplicate colored clay-pit Block: " + id);
             }
         });
         return Collections.unmodifiableMap(blocks);
@@ -537,26 +583,32 @@ public final class Gt6Blocks {
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
-            registerOreBlock(blocks, family.stoneId());
-            registerOreBlock(blocks, family.deepslateId());
+            registerOreBlock(blocks, family.stoneId(), 3.0F, 3.0F);
+            registerOreBlock(blocks, family.deepslateId(), 3.0F, 3.0F);
             // T127G task 6 (D092): legacy small ores are soft single blocks
             // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
             // ore family's 3.0).
             if (family.hasSmallOre()) {
-                registerSmallOreBlock(blocks, family.smallStoneId());
-                registerSmallOreBlock(blocks, family.smallDeepslateId());
+                registerSmallOreBlock(blocks, family.smallStoneId(), 1.0F, 1.0F);
+                registerSmallOreBlock(blocks, family.smallDeepslateId(), 1.0F, 1.0F);
             }
             // T127G-W-I1 (D099): exact netherrack carrier lane. These ids are
-            // independent of the Overworld small-carrier eligibility.
+            // independent of the Overworld small-carrier eligibility and keep
+            // Loader_Ores.java L71's softer 0.5/0.5 base strength.
             if (family.hasNetherrackSmallOre()) {
-                registerSmallOreBlock(blocks, family.netherrackSmallId());
+                registerSmallOreBlock(
+                    blocks,
+                    family.netherrackSmallId(),
+                    0.5F,
+                    0.5F
+                );
             }
             // T127G-W-I2 (D100): normal netherrack-hosted ore carriers for
             // the Nether bedrock-ore catalog primaries (legacy
-            // BlocksGT.oreNetherrack lane); same 3.0 hardness family as the
-            // other normal ores.
+            // BlocksGT.oreNetherrack lane). Loader_Ores.java L63 gives the
+            // dedicated Netherrack carrier the host's 0.5/0.5 strength.
             if (family.hasNetherrackOre()) {
-                registerOreBlock(blocks, family.netherrackOreId());
+                registerOreBlock(blocks, family.netherrackOreId(), 0.5F, 0.5F);
             }
         }
         return Collections.unmodifiableMap(blocks);
@@ -564,12 +616,14 @@ public final class Gt6Blocks {
 
     private static void registerSmallOreBlock(
         Map<ResourceLocation, Supplier<Block>> blocks,
-        ResourceLocation id
+        ResourceLocation id,
+        float destroyTime,
+        float explosionResistance
     ) {
         Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
             id.getPath(),
             BlockBehaviour.Properties.of()
-                .strength(1.0F, 1.0F)
+                .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
         Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
@@ -582,12 +636,14 @@ public final class Gt6Blocks {
 
     private static void registerOreBlock(
         Map<ResourceLocation, Supplier<Block>> blocks,
-        ResourceLocation id
+        ResourceLocation id,
+        float destroyTime,
+        float explosionResistance
     ) {
         Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
             id.getPath(),
             BlockBehaviour.Properties.of()
-                .strength(3.0F, 3.0F)
+                .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
         Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
@@ -674,6 +730,22 @@ public final class Gt6Blocks {
                     + SURFACE_WATER_BLOCKS.size()
             );
         }
+        if (COLORED_CLAY_PIT_BLOCKS.size() != 4) {
+            throw new IllegalStateException(
+                "Expected 4 colored clay-pit Blocks, found "
+                    + COLORED_CLAY_PIT_BLOCKS.size()
+            );
+        }
+        COLORED_CLAY_PIT_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException("Colored clay-pit Block mismatch: " + id);
+            }
+            if (block.get().asItem() != Gt6Items.coloredClayPitBlockItems().get(id).get()) {
+                throw new IllegalStateException(
+                    "Colored clay-pit Block does not resolve to its BlockItem: " + id
+                );
+            }
+        });
         DECOR_BLOCKS.forEach((id, block) -> {
             if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
                 throw new IllegalStateException(

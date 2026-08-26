@@ -9,7 +9,8 @@ public record ClayPitCandidate(int schedulingChunkX, int schedulingChunkZ)
         implements Comparable<ClayPitCandidate> {
     public static final int SHAPE_SIZE_BLOCKS = 48;
     public static final int ANCHOR_OFFSET_BLOCKS = -16;
-    private static final long FEATURE_SALT = 0x6f73_50dd_4a4f_2c89L;
+    /** Existing W-F2a salt; kept public and byte-for-byte stable for data-pack reuse. */
+    public static final long VANILLA_SELECTION_SALT = 0x6f73_50dd_4a4f_2c89L;
 
     public int anchorBlockX() {
         return Math.addExact(Math.multiplyExact(schedulingChunkX, 16), ANCHOR_OFFSET_BLOCKS);
@@ -28,8 +29,15 @@ public record ClayPitCandidate(int schedulingChunkX, int schedulingChunkZ)
     }
 
     public boolean isSelected(long worldSeed, int chance, int divider) {
+        return isSelected(worldSeed, chance, divider, VANILLA_SELECTION_SALT);
+    }
+
+    public boolean isSelected(long worldSeed, int chance, int divider, long selectionSalt) {
         if (chance < 0 || divider <= 0 || chance > divider) {
             throw new IllegalArgumentException("Chance must be between zero and divider");
+        }
+        if (selectionSalt == 0L) {
+            throw new IllegalArgumentException("Selection salt must not be zero");
         }
         if (chance == 0) {
             return false;
@@ -37,7 +45,7 @@ public record ClayPitCandidate(int schedulingChunkX, int schedulingChunkZ)
         if (chance == divider) {
             return true;
         }
-        long seed = mix64(worldSeed ^ FEATURE_SALT);
+        long seed = mix64(worldSeed ^ selectionSalt);
         seed = mix64(seed ^ (long) schedulingChunkX * 0x632b_e59b_d9b4_e019L);
         seed = mix64(seed ^ (long) schedulingChunkZ * 0x9e37_79b9_7f4a_7c15L);
         return Long.remainderUnsigned(seed, divider) < chance;

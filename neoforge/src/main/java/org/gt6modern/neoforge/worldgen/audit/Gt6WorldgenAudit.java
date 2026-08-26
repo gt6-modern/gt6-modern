@@ -40,6 +40,7 @@ import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionAccumulator;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionSnapshot;
 import org.gt6modern.core.worldgen.audit.WorldgenVeinIdentity;
+import org.gt6modern.neoforge.worldgen.Gt6BedrockOreCatalogs;
 import org.gt6modern.neoforge.worldgen.Gt6OreVeinCatalogs;
 import org.gt6modern.neoforge.worldgen.WorldgenLocationAdapter;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
@@ -251,15 +252,15 @@ public final class Gt6WorldgenAudit {
         WorldgenDistributionAccumulator accumulator
     ) {
         ResourceLocation catalogLocation = request.catalogId().orElseThrow();
-        OreVeinCatalog catalog = Gt6OreVeinCatalogs.find(catalogLocation)
-            .orElseThrow(() -> new IllegalStateException(
-                "Worldgen audit catalog is not registered: " + catalogLocation
-            ));
-        if (!catalog.isBiomeAgnostic()) {
-            throw new IllegalStateException(
-                "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
-            );
+        Optional<OreVeinCatalog> plannedCatalog = resolvePlannedVeinCatalog(
+            catalogLocation
+        );
+        if (plannedCatalog.isEmpty()) {
+            // Bedrock-ore placement is already measured by the bounded block scan.
+            // Unlike large veins, it has no region identity to add to the report.
+            return;
         }
+        OreVeinCatalog catalog = plannedCatalog.orElseThrow();
         int maximumSize = catalog.definitions().stream()
             .map(definition -> definition.horizontalSizeBlocks())
             .max(Comparator.naturalOrder())
@@ -310,6 +311,37 @@ public final class Gt6WorldgenAudit {
                 ))
             );
         }
+    }
+
+    /**
+     * Resolves the configured runtime catalog and returns it only when the
+     * large-vein planner has region identities to record. Bedrock catalogs are
+     * still validated fail-closed, but their placed blocks are the audit datum.
+     */
+    static Optional<OreVeinCatalog> resolvePlannedVeinCatalog(
+        ResourceLocation catalogLocation
+    ) {
+        Optional<OreVeinCatalog> oreVeinCatalog = Gt6OreVeinCatalogs.find(
+            catalogLocation
+        );
+        if (oreVeinCatalog.isPresent()) {
+            if (!oreVeinCatalog.orElseThrow().isBiomeAgnostic()) {
+                throw new IllegalStateException(
+                    "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
+                );
+            }
+            return oreVeinCatalog;
+        }
+        var bedrockOreCatalog = Gt6BedrockOreCatalogs.find(catalogLocation)
+            .orElseThrow(() -> new IllegalStateException(
+                "Worldgen audit catalog is not registered: " + catalogLocation
+            ));
+        if (!bedrockOreCatalog.isBiomeAgnostic()) {
+            throw new IllegalStateException(
+                "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
+            );
+        }
+        return Optional.empty();
     }
 
     private static boolean intersectsBounds(

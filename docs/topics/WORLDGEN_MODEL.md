@@ -282,6 +282,8 @@ deferred. D100 (W-I2) migrates the six pure-Nether registrations
 (L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
 GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
 catalog with the explicit Nether water level 31 as the trail bound; the
+dimension-specific host selection at legacy L195-L196 makes its normal and
+small muffin/trail carriers exact-Netherrack rather than deepslate. The
 non-vanilla GEN_FLOOR lists (Moon/Twilight/...) stay deferred.
 
 # GT6 Modern World-Generation Model
@@ -633,9 +635,11 @@ registrations at `Loader_Worldgen.java` L849-L851, in that order:
 `NetherSmallOres` reuses the D092 `SmallOreCatalog` count formula and x→y→z
 draw order, scopes the catalog only to `minecraft:the_nether`, and preserves
 those Y values without remapping. The legacy and modern reviewed Nether bands
-both use the `0..127` vertical frame; values above 127 remain legal planner
-draws and are clipped by the world height at placement, matching the legacy
-attempt semantics.
+both use `0..127` as the reviewed terrain body inside the larger modern build
+envelope. Values above 127 remain legal, unremapped planner attempts through
+Y=249; ordinary above-terrain positions contain air or another non-Netherrack
+host, so exact-Netherrack host resolution rejects them at placement. They are
+not clipped at Y=127 by the modern build height.
 
 The resolver's new `NETHERRACK` host is deliberately an exact
 `minecraft:netherrack` check. It maps only the three reviewed paths:

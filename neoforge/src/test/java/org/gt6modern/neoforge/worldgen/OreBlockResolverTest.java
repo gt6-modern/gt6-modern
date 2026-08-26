@@ -72,7 +72,7 @@ class OreBlockResolverTest {
     }
 
     @Test
-    void vanillaNetherrackUsesOnlyTheThreeReviewedSmallCarriers() {
+    void vanillaNetherrackUsesTheReviewedWidenedCarrierSet() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
         for (MaterialId material : new MaterialId[] {
             MaterialId.gt6Modern("niter"),

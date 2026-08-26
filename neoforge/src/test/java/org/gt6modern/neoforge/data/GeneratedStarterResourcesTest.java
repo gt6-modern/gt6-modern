@@ -110,8 +110,10 @@ class GeneratedStarterResourcesTest {
         // T127G task 5 (D091): +84 keys (12 bedrock-ore primaries x 7 entries).
         // T127G task 7 (D093): +16 keys (8 rock layer blocks x 2 hosts).
         // T127G-W-F1 (D094): +1 surface-rock block key.
-        assertEquals(6_279, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_279, coverage.get("translated_keys").getAsInt());
+        // D100 contributes the W-I2 material/carrier keys; D105 adds four
+        // colored clay block keys on the integrated tree.
+        assertEquals(6_283, coverage.get("canonical_keys").getAsInt());
+        assertEquals(6_283, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }

@@ -93,6 +93,19 @@ class Gt6WorldgenTest {
     }
 
     @Test
+    void netherSmallOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        assertEquals(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_small_ores"),
+            Gt6SmallOreCatalogs.netherSmallOresId()
+        );
+        assertSame(
+            org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
+            Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.netherSmallOresId())
+                .orElseThrow()
+        );
+    }
+
+    @Test
     void bedrockOreFeatureHasAStableModernRegistryIdentity() {
         ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
             "gt6modern",
@@ -119,6 +132,22 @@ class Gt6WorldgenTest {
             org.gt6modern.core.worldgen.OverworldBedrockOres.catalog(),
             Gt6BedrockOreCatalogs.find(Gt6BedrockOreCatalogs.overworldBedrockOresId())
                 .orElseThrow()
+        );
+    }
+
+    @Test
+    void netherBedrockOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", "nether_bedrock_ores"
+        );
+        assertEquals(id, Gt6BedrockOreCatalogs.netherBedrockOresId());
+        assertSame(
+            org.gt6modern.core.worldgen.NetherBedrockOres.catalog(),
+            Gt6BedrockOreCatalogs.find(id).orElseThrow()
+        );
+        assertEquals(
+            39,
+            Gt6BedrockOreCatalogs.find(id).orElseThrow().definitions().size()
         );
     }
 }
