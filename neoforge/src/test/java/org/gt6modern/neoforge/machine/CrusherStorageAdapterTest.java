@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.machine;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.world.item.ItemStack;
@@ -79,6 +80,23 @@ class CrusherStorageAdapterTest {
         blocked.insertOutputExact(new ItemStack(Items.RAW_COPPER, 63));
         assertFalse(storage(blocked).tryStart(new ProcessingStateMachine(), COPPER));
         assertEquals(1, blocked.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
+    @Test
+    void outputScalingOverflowFailsBeforeInputConsumption() {
+        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 2), false);
+        ProcessingRecipe overflowing = new ProcessingRecipe(
+            COPPER.id(), COPPER.recipeMapId(), COPPER.input(),
+            java.util.List.of(new org.gt6modern.core.form.MaterialFormStack(
+                COPPER.outputs().getFirst().variant(), Long.MAX_VALUE
+            )), COPPER.durationTicks(), COPPER.requiredPower()
+        );
+        assertThrows(ArithmeticException.class, () -> storage(inventory).tryStart(
+            new ProcessingStateMachine(), overflowing
+        ));
+        assertEquals(2, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
     }
 
     private static CrusherStorageAdapter storage(CrusherInventory inventory) {
