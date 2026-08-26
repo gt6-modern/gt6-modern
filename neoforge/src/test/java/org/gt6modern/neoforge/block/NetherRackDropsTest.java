@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,8 +21,6 @@ class NetherRackDropsTest {
     @Test
     void allTenVariantsReturnTheirExactReviewedPayloads() {
         Map<NetherRackVariant, ExpectedForm> forms = Map.of(
-            NetherRackVariant.NETHER_QUARTZ_GEM,
-                new ExpectedForm("nether_quartz", "gem"),
             NetherRackVariant.GLOWSTONE_GEM,
                 new ExpectedForm("glowstone", "gem"),
             NetherRackVariant.GLOOMSTONE_GEM,
@@ -47,11 +46,18 @@ class NetherRackDropsTest {
             assertEquals(1, stack.getCount());
         });
 
+        assertSame(
+            Items.QUARTZ,
+            NetherRackDrops.single(NetherRackVariant.NETHER_QUARTZ_GEM).getItem()
+        );
         assertSame(Items.FLINT, NetherRackDrops.single(NetherRackVariant.FLINT).getItem());
         assertTrue(NetherRackDrops.single(NetherRackVariant.EMPTY).isEmpty());
         assertTrue(forms.keySet().stream().map(NetherRackDrops::single).noneMatch(stack ->
             stack.is(Items.OBSIDIAN) || stack.is(Items.BASALT)
                 || stack.is(Items.BLACKSTONE) || stack.is(Items.ANCIENT_DEBRIS)
+        ));
+        assertFalse(org.gt6modern.core.content.CompleteContentCatalog.loadDefault().supports(
+            MaterialId.gt6Modern("nether_quartz"), "gem"
         ));
     }
 

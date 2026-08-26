@@ -17,14 +17,14 @@ import org.gt6modern.neoforge.item.MaterialFormStacks;
  * carried item drops. The rack is DECORATIVE CONTENT (R6 boundary, D098): its
  * drops are loose cosmetic items, never an ore registration lane.
  *
- * <p>Three payloads resolve to GT material forms (nether_quartz / glowstone /
- * gloomstone gems). Obsidian / Basalt / Blackstone / Ancient Debris use the
+ * <p>Nether Quartz unifies to the vanilla quartz item; Glowstone and
+ * Gloomstone use their reviewed {@code gem} forms. Obsidian / Basalt /
+ * Blackstone / Ancient Debris use the
  * existing component-backed {@code rock_gt} form, while the reviewed debris
- * raw-ore branch uses {@code ore_raw}. Flint is the only vanilla-item payload.
+ * raw-ore branch uses {@code ore_raw}. Flint uses its vanilla item identity.
  * These decorative payloads do not create an ore-worldgen registration lane.
  */
 public final class NetherRackDrops {
-    private static final MaterialId NETHER_QUARTZ = MaterialId.gt6Modern("nether_quartz");
     private static final MaterialId GLOWSTONE = MaterialId.gt6Modern("glowstone");
     private static final MaterialId GLOOMSTONE = MaterialId.gt6Modern("gloomstone");
     private static final MaterialId OBSIDIAN = MaterialId.gt6Modern("obsidian");
@@ -78,7 +78,9 @@ public final class NetherRackDrops {
             throw new IllegalArgumentException("Nether-rack payload count must be positive");
         }
         return switch (variant) {
-            case NETHER_QUARTZ_GEM -> MaterialFormStacks.create(NETHER_QUARTZ, "gem", count);
+            // Legacy OP.gem/MT.NetherQuartz unifies to the vanilla quartz item;
+            // the reviewed catalog deliberately has no nether_quartz/gem form.
+            case NETHER_QUARTZ_GEM -> new ItemStack(Items.QUARTZ, count);
             case GLOWSTONE_GEM -> MaterialFormStacks.create(GLOWSTONE, "gem", count);
             case GLOOMSTONE_GEM -> MaterialFormStacks.create(GLOOMSTONE, "gem", count);
             case OBSIDIAN_ROCK -> MaterialFormStacks.create(OBSIDIAN, "rock_gt", count);

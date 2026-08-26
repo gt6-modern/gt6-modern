@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Random;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.worldgen.NetherRacks;
 import org.gt6modern.neoforge.block.NetherRackBlock;
@@ -76,7 +75,8 @@ class Gt6NetherRacksFeatureTest {
 
     @Test
     void productionPlacementAndSurvivalAcceptSoulSandAndSoulSoil() {
-        NetherRackBlock rack = new NetherRackBlock(BlockBehaviour.Properties.of());
+        NetherRackBlock rack = org.gt6modern.neoforge.registration.Gt6Blocks
+            .NETHER_ROCK_INDICATOR.get();
         for (Block support : List.of(Blocks.SOUL_SAND, Blocks.SOUL_SOIL)) {
             FakeAccess access = new FakeAccess(support.defaultBlockState());
             assertTrue(Gt6NetherRacksFeature.placeRackOnContact(
@@ -93,7 +93,8 @@ class Gt6NetherRacksFeatureTest {
 
     @Test
     void productionPlacementFailsClosedForTargetWriteLiquidAndContactMutations() {
-        NetherRackBlock rack = new NetherRackBlock(BlockBehaviour.Properties.of());
+        NetherRackBlock rack = org.gt6modern.neoforge.registration.Gt6Blocks
+            .NETHER_ROCK_INDICATOR.get();
         FakeAccess blocked = new FakeAccess(Blocks.NETHERRACK.defaultBlockState());
         blocked.target = Blocks.FIRE.defaultBlockState();
         assertFalse(Gt6NetherRacksFeature.placeRackOnContact(
