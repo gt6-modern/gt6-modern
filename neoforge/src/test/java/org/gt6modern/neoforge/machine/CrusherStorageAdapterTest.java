@@ -27,9 +27,10 @@ class CrusherStorageAdapterTest {
         inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 2), false);
 
         assertTrue(storage.tryStart(machine, COPPER));
-        assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).isEmpty());
+        assertEquals(COPPER.durationTicks() * 2, machine.state().durationTicks());
         assertFalse(storage.tryStart(machine, COPPER));
-        assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).isEmpty());
     }
 
     @Test

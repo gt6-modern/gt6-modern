@@ -5,5 +5,7 @@ package org.gt6modern.core.machine;
 public enum ProcessingPhase {
     IDLE,
     PROCESSING,
+    /** Work is complete but a machine-specific completion condition has not yet occurred. */
+    AWAITING_COMPLETION,
     OUTPUT_BLOCKED
 }

@@ -86,9 +86,6 @@ public final class KineticEnergyBuffer {
         }
         if (!simulate) {
             storedUnits -= requestedUnits;
-            if (storedUnits == 0) {
-                lastPhase = null;
-            }
         }
         return true;
     }
