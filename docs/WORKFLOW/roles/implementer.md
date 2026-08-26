@@ -4,8 +4,9 @@
 
 - 模型：`gpt-5.6-terra`，reasoning `medium`。
 - 同一控制者最多并行两席 implementer/fixer；每席只负责一个已认领任务。
-- 每席必须使用独立任务分支、独立 Git worktree/checkout、独立远端 scratch；禁止写另一席的工作树、分支或未提交产物。
-- fixer 占用原任务席位；进入审查等待时，控制者可并行运行只读 verifier，但不得让第三个 writer 开工。
+- 每席必须使用独立任务分支、独立 Git worktree/checkout、独立远端 scratch、独立可写 Gradle cache 和唯一 container prefix/label；禁止写另一席的工作树、分支、cache 或未提交产物。
+- fixer 占用原任务席位；任务进入 `IN_REVIEW`、`FIXING` 或 `MERGE_PENDING` 后仍不释放该席。控制者可并行运行只读 verifier，但不得让第三个 writer 开工。
+- 开工前必须取得 controller 写入的 dispatch manifest 与 CLAIMS 行；其中包含 seat、pinned base、主要写面、共享面所有者、合并顺序、heartbeat 与资源租约。缺任一项回 `NEEDS_CONTEXT`。
 
 ## 分派方式
 
@@ -23,18 +24,19 @@
 
 1. **开工建分支/工作树**：`git checkout -b agent/<agent-id>/<task>`（分支名以 CLAIMS 认领行为准），并确认当前 worktree 仅归本席使用；此后所有代码提交都在该分支。
 2. **分支提交**：每次 commit 后立即 `git push origin agent/<agent-id>/<task>`——push 目标永远是分支名，**绝不 `git push origin HEAD:main` 或 `git push` 于 main 检出态**。
-3. **豁免例外**：仅 `docs/COORDINATION/**`、`docs/WORKFLOW/**`、`HANDOFF.md`、`docs/PLANS/**` 的修改可推 main，且必须：先 `git fetch origin` → 只 `git add <豁免文件>` → 单独提交 → push；同提交混入任何非豁免文件即违规。
+3. **非规范事实豁免**：只有 CLAIMS 的认领/heartbeat/状态/elapsed/merge-SHA 回填、冻结报告、HANDOFF 指针与计划进度等不改变约束含义的事实更新可按 CONVENTIONS 的窄豁免直推 main。`AGENTS.md`、`docs/WORKFLOW/**`、CLAIMS 协议/状态机字段以及任何改变权限、门禁、角色或流程语义的内容都是治理修改，必须走专属分支 + PR + 独立治理审查 + owner 明确批准；路径本身不构成豁免。
 
-**防呆自检**：每次 push 前跑 `git branch --show-current` 与 `git diff --cached --name-only`——发现自己不在任务分支、或暂存区出现非豁免文件，立即停止写入并上报控制者。
+**防呆自检**：每次 push 前跑 `git branch --show-current` 与 `git diff --cached --name-only`——代码/治理提交必须在专属分支；非规范事实豁免必须只含允许字段。任一不符立即停止写入并上报控制者。
 
 ## 职责
 
 1. 读三件套 + AGENTS.md 后，如缺关键上下文 → 回 `NEEDS_CONTEXT`（说明缺什么），不要猜。
 2. 实现只做简报范围内的任务；发现相邻未来工作 → 记入报告「建议后续」，不越界实现。
 3. 旧版行为先查证（`rg` legacy-reference，只读），后编码。
-4. 测试：按 CONVENTIONS §5；`gradle test build` 全绿是提交前置。
-5. 提交：按上方「提交三步」（任务分支 → push 分支 → 豁免例外），身份与卫生规则见 CONVENTIONS §6。
-6. 写完整报告（简报指定路径）+ 强制自评段（见下）。
+4. 测试：按 CONVENTIONS §5；进入 `IN_REVIEW`/开 PR 前，exact product/test HEAD 必须有 `gradle test` 与独立 `gradle build` 全绿证据。本席缺运行时时，只能如实标 `UNVALIDATED_REMOTE` 并 push clean exact HEAD 给 controller 的隔离 builder；不得把编译或未启动的测试写成 PASS。
+5. 提交：按上方「提交三步」（任务分支 → push 分支 → 非规范事实豁免），身份与卫生规则见 CONVENTIONS §6。
+6. 每次进入 `IN_REVIEW`、收到修复、重新进入 `MERGE_PENDING` 或等待超过 heartbeat 周期时，只更新本任务 CLAIMS 的事实状态；不得把状态提前写成 `DONE`。
+7. 写完整报告（简报指定路径）+ 强制自评段（见下）。
 
 ## 强制自评段（报告尾部，缺失视为未完成）
 
@@ -52,6 +54,6 @@
 
 - 不做自己未受命的重构；不升级依赖版本。
 - 发现自己在 main 检出态（`git branch --show-current` 输出 main）时立即停止一切写入并上报控制者。
-- 发现另一 implementer/fixer 正在写当前 worktree/分支，或实际改动跨入其声明主要子树且 brief 未规定合并顺序时，立即停止写入并上报控制者。
+- 发现另一 implementer/fixer 正在写当前 worktree/分支/cache，或两个任务的主要写面同时包含同一个 generator、全局 ledger 或 registry，立即停止写入并上报控制者；这种主写面重叠不得仅靠“后合并再生成”放行。
 - 疑虑宁可如实上报（DONE_WITH_CONCERNS），不藏。
 - 测试失败自行修复到绿；无法修复 → `BLOCKED` + 症状与已试路径。

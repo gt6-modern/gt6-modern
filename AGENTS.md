@@ -80,7 +80,8 @@ Examples:
 ## Branch and PR discipline
 
 - Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/COORDINATION/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
-- **Exception**: non-code changes (documentation, reports, comments) may be pushed directly to `main`.
+- **Exception**: routine non-normative coordination/status updates, frozen reports, handoff pointers and comments may be pushed directly to `main` when the narrower rules in `docs/WORKFLOW/CONVENTIONS.md` are met.
+- **Governance is not exempt**: any normative rule/protocol change in `AGENTS.md`, `docs/WORKFLOW/**`, or the protocol/rule sections of `docs/COORDINATION/CLAIMS.md` requires a dedicated branch, PR, independent governance review and explicit owner approval. File path alone never grants a direct-main exemption.
 
 ## Mandatory working method
 

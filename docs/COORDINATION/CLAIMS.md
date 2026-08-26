@@ -1,13 +1,13 @@
 # 多 Agent 协调协议（CLAIMS）
 
-适用于多个独立 agent（可能异地、不同 harness）并行开发本仓库的场景。协议刻意保持最小：**唯一的硬约束是任务认领广播**，其余由 git 历史与 PR 流程承载。
+适用于多个独立 agent（可能异地、不同 harness）并行开发本仓库的场景。CLAIMS 是最小跨 agent 协调面；硬约束包括认领广播、writer 席位/生命周期、隔离边界、heartbeat/安全转交与串行集成顺序，其余证据由 git 历史与 PR 流程承载。
 
 ## 四条规则
 
-1. **开工前认领**：在 `CLAIMS.md` 表中追加一行（任务 + 分支 + agent 标识 + 日期），commit 并 push。若远端已有他人认领同任务，改为协商（issue 评论）或换任务——**先到先得，以远端 CLAIMS.md 为准**。
-2. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号；产出推到认领时声明的分支并开 PR 到 main。
-3. **完全自主**：除认领冲突外，任务选择、批次划分、实现方式由各 agent 自行安排（仍须遵守 `AGENTS.md` 与 `docs/WORKFLOW/CONVENTIONS.md`）。
-4. **两席试点上限**：同一控制者最多同时持有两个 implementer/fixer `ACTIVE` 席位；每行必须声明不同任务分支、主要子树与预计合并顺序，并使用独立 worktree/checkout。fixer 继续占用原席位；main 一次只集成一个 PR，后合并方负责在最新 main 上重算共享生成物并重新过门禁。模型分层与自动合并条件见 `docs/WORKFLOW/WORKFLOW.md`。
+1. **开工前认领**：在 `CLAIMS.md` 表中追加一行并 push；除任务/分支/agent/日期外，双席试点行的 Note 必须含 `controller`、`seat=A|B`、`base`、`primary`、`shared-owner`、`order=A->B`、`heartbeat=<ISO-8601>`、`branch-deadline=<ISO-8601>`。若远端已有他人认领同任务，改为协商或换任务——**先到先得，以远端 CLAIMS.md 为准**。
+2. **生命周期更新**：状态依次使用 `IMPLEMENTING` / `IN_REVIEW` / `FIXING` / `MERGE_PENDING`；这些状态全部占用 writer 席位。只有产品 PR 实际合并后的 `DONE <merge-sha>`、`ABANDONED`，或记录 writer 已停止且 exact HEAD 已冻结的真正无 writer `PAUSED` 才释放席位。把任务转交给 successor 时，必须在同一远端协调更新中直接保持为新 owner 的 `FIXING`，不得经过释放席位的中间状态。开 PR、首次提交完成或等待 review 都不释放席位。
+3. **约束内自主**：满足认领、席位、隔离、heartbeat、共享面所有权和串行集成约束后，任务选择、批次划分、实现方式由各 agent 自行安排（仍须遵守 `AGENTS.md` 与 `docs/WORKFLOW/CONVENTIONS.md`）。
+4. **两席试点上限**：同一 controller 最多同时持有两个占用中 implementer/fixer 席位；每席使用独立 branch/worktree/scratch/cache/container prefix。两个任务的主要写面不得包含同一个 generator、全局 ledger 或 registry；main 一次只集成一个 PR，后合并方负责在实际 merge commit 上重算共享生成物并重新过门禁。模型分层与自动合并条件见 `docs/WORKFLOW/WORKFLOW.md`。
 
 ## 认领表格式
 
@@ -36,9 +36,16 @@
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
 - Agent：稳定标识（区分异地 agent）；
 - Branch：认领时声明，产出只进该分支；
-- Status：`ACTIVE` / `DONE <commit>[, PR #n]` / `ABANDONED <reason>`；
+- Status：试点新行使用 `IMPLEMENTING` / `IN_REVIEW` / `FIXING` / `MERGE_PENDING` / `PAUSED <head>` / `DONE <merge-sha>[, PR #n]` / `ABANDONED <reason>`；转交后的当前状态仍是占席的 `FIXING`，转交历史写入 Note；历史 `ACTIVE` 行按下述过渡规则处理；
 - Claimed / Done：认领日 / 完成日（精确到日即可，同一日内多批可加小时）；
 - Elapsed：Claimed→Done 跨度（含修复轮次数可注记，如 `~4h（3 修复轮）`）——用于识别长挂任务（超过 2 天的 ACTIVE 值得在 issue 里催办或协商接管）。
+
+## Heartbeat、失联与安全转交
+
+- 新 claim 的远端任务分支须在认领后 **4 小时**内出现；占用中的席位至少每 **24 小时**更新一次 ISO-8601 heartbeat 和远端 exact HEAD。
+- 分支逾期或 heartbeat 逾期只会把任务标为 `STALE_CANDIDATE`，**不会自动释放或授权接管**。通知 claimant 后进入 **24 小时 owner grace**；只有 owner 明确写入 `ABANDONED`，或授权下述原子转交，才能换人。
+- 转交/替换 fixer 时，controller 必须先停止并撤销旧 writer identity/session 的写能力、冻结旧远端 HEAD；再以**同一远端协调提交**保留原 seat，把 Agent/Branch/base/heartbeat 改成 successor，并将当前状态直接写为占席的 `FIXING`，Note 记录 `transferred-from`、`frozen-head` 和新资源租约。更新 push 成功且 successor 重读远端行确认 `FIXING` 占席后，才把重新租约的 branch/worktree/cache 交给它；整个过程没有可被第三任务认领的空席。
+- 本治理规则生效前已有的 `ACTIVE` 行视为 `ACTIVE_NEEDS_CONFIRMATION`：不得自动纳入双席试点，也不得因远端分支不存在而接管。owner 必须逐行确认、转交或放弃并补齐 controller/seat/base/heartbeat/order 后，试点才能 dispatch。
 
 ## 冲突与边界
 
