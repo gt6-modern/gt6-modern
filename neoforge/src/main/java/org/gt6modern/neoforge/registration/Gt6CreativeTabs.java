@@ -41,6 +41,7 @@ public final class Gt6CreativeTabs {
                 addAll(Gt6Items.catalogTransportItems(), added, output);
                 addAll(Gt6Items.materialFormItems(), added, output);
                 addAll(Gt6Items.oreBlockItems(), added, output);
+                addAll(Gt6Items.coloredClayPitBlockItems(), added, output);
                 addAll(Gt6Items.fluidBuckets(), added, output);
                 accept(Gt6Items.KINETIC_CRUSHER, added, output);
                 accept(Gt6Items.BRONZE_STEAM_ENGINE, added, output);

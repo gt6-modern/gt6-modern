@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -22,7 +23,7 @@ import org.gt6modern.core.worldgen.ClayPitCandidate;
 import org.gt6modern.core.worldgen.ClayPitColumnScanner;
 import org.gt6modern.core.worldgen.ClayPitShape;
 
-/** Current-chunk replay adapter for the legacy vanilla clay pit. */
+/** Current-chunk replay adapter shared by the legacy vanilla and colored clay pits. */
 public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfiguration> {
     static final int LEGACY_INITIAL_LAST_BLOCK_Y = 71;
     static final TagKey<Biome> CLAY_PIT_ELIGIBLE = TagKey.create(
@@ -39,6 +40,11 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
         WorldGenLevel level = context.level();
         ChunkPos currentChunk = new ChunkPos(context.origin());
         ClayPitFeatureConfiguration config = context.config();
+        Block targetBlock = BuiltInRegistries.BLOCK.getOptional(config.targetBlock())
+            .orElseThrow(() -> new IllegalArgumentException(
+                "Unknown clay-pit target block: " + config.targetBlock()
+            ));
+        BlockState targetState = targetBlock.defaultBlockState();
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         boolean selectedCandidate = false;
 
@@ -46,7 +52,12 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
             currentChunk.x,
             currentChunk.z
         )) {
-            if (!candidate.isSelected(level.getSeed(), config.chance(), config.divider())
+            if (!candidate.isSelected(
+                level.getSeed(),
+                config.chance(),
+                config.divider(),
+                config.selectionSalt()
+            )
                 || !isPlainsOrSavanna(context, candidate)) {
                 continue;
             }
@@ -70,7 +81,7 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
                     )) {
                         continue;
                     }
-                    placeColumn(level, config, target, x, z);
+                    placeColumn(level, config, targetState, target, x, z);
                 }
             }
         }
@@ -86,8 +97,13 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
     }
 
     static ClayPitColumnScanner.BlockKind classify(BlockState state) {
+        return classify(state, Blocks.CLAY.defaultBlockState());
+    }
+
+    static ClayPitColumnScanner.BlockKind classify(BlockState state, BlockState targetState) {
         return classify(
             state,
+            targetState,
             state.is(BlockTags.SAND),
             state.is(BlockTags.BASE_STONE_OVERWORLD)
         );
@@ -95,11 +111,15 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
 
     static ClayPitColumnScanner.BlockKind classify(
         BlockState state,
+        BlockState targetState,
         boolean sand,
         boolean baseStoneOverworld
     ) {
-        if (state.is(Blocks.CLAY)) {
+        if (state.equals(targetState)) {
             return ClayPitColumnScanner.BlockKind.TARGET_CLAY;
+        }
+        if (state.is(Blocks.CLAY)) {
+            return ClayPitColumnScanner.BlockKind.VANILLA_CLAY;
         }
         if (!state.canOcclude()
             || !Block.isShapeFullBlock(
@@ -150,6 +170,7 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
     private static void placeColumn(
         WorldGenLevel level,
         ClayPitFeatureConfiguration config,
+        BlockState targetState,
         BlockPos.MutableBlockPos target,
         int x,
         int z
@@ -174,7 +195,7 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
             target.set(x, y, z);
             BlockState state = level.getBlockState(target);
             ClayPitColumnScanner.Decision decision = ClayPitColumnScanner.decide(
-                classify(state),
+                classify(state, targetState),
                 generatedLayers,
                 protectsCoveredDirt(above)
             );
@@ -184,7 +205,7 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
                     if (level.ensureCanWrite(target)) {
                         level.setBlock(
                             target,
-                            Blocks.CLAY.defaultBlockState(),
+                            targetState,
                             Block.UPDATE_CLIENTS
                         );
                     }

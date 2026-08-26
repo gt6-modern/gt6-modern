@@ -62,6 +62,9 @@ public final class Gt6Items {
     // surface-water fluid blocks deliberately have none).
     private static final Map<ResourceLocation, Supplier<? extends Item>> DECOR_ITEMS =
         registerDecorItems();
+    // T127G-W-F2b (D105): ordinary BlockItems for the four colored clay targets.
+    private static final Map<ResourceLocation, Supplier<? extends Item>> COLORED_CLAY_PIT_ITEMS =
+        registerColoredClayPitItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
     // T127G task 7 (D093): stone-layer block items (8 rocks x 2 hosts).
@@ -176,6 +179,10 @@ public final class Gt6Items {
     /** T127G task 10 (D097): the decoration BlockItems. */
     public static Map<ResourceLocation, Supplier<? extends Item>> decorBlockItems() {
         return DECOR_ITEMS;
+    }
+
+    public static Map<ResourceLocation, Supplier<? extends Item>> coloredClayPitBlockItems() {
+        return COLORED_CLAY_PIT_ITEMS;
     }
 
     public static Map<ResourceLocation, Supplier<? extends Item>> catalogFormItems() {
@@ -397,6 +404,19 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerColoredClayPitItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> {
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), block, new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate colored clay-pit Item: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
     private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {
@@ -509,6 +529,7 @@ public final class Gt6Items {
                 || CATALOG_STANDALONE_ITEMS.size() != 1_397
                 || CATALOG_BLOCK_ITEMS.size() != 101
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
+                || COLORED_CLAY_PIT_ITEMS.size() != 4
                 || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()
                 || CATALOG_MACHINE_BLOCK_ITEMS.size() != MachineCatalog.loadDefault().size()) {
             throw new IllegalStateException("Incomplete catalog Item registration");
@@ -517,6 +538,7 @@ public final class Gt6Items {
         validateItems(CATALOG_STANDALONE_ITEMS);
         validateItems(CATALOG_BLOCK_ITEMS);
         validateItems(CATALOG_TRANSPORT_ITEMS);
+        validateItems(COLORED_CLAY_PIT_ITEMS);
         validateItems(CATALOG_MACHINE_BLOCK_ITEMS);
         validateItems(FLUID_BUCKETS);
         for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry

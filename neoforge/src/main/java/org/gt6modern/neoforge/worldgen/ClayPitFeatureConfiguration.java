@@ -3,16 +3,24 @@ package org.gt6modern.neoforge.worldgen;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Objects;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+import org.gt6modern.core.worldgen.ClayPitCandidate;
 
-/** Data-pack-facing parameters for the reviewed vanilla-clay pit. */
+/** Data-pack-facing parameters shared by the reviewed vanilla and colored clay pits. */
 public record ClayPitFeatureConfiguration(
     int chance,
     int divider,
     int maximumLayers,
     int upperSeaLevelOffset,
-    int lowerSeaLevelOffset
+    int lowerSeaLevelOffset,
+    ResourceLocation targetBlock,
+    long selectionSalt
 ) implements FeatureConfiguration {
+    private static final ResourceLocation VANILLA_CLAY = ResourceLocation.withDefaultNamespace(
+        "clay"
+    );
     public static final Codec<ClayPitFeatureConfiguration> CODEC =
         RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(0, Integer.MAX_VALUE).fieldOf("chance")
@@ -24,10 +32,17 @@ public record ClayPitFeatureConfiguration(
             Codec.intRange(0, 64).optionalFieldOf("upper_sea_level_offset", 16)
                 .forGetter(ClayPitFeatureConfiguration::upperSeaLevelOffset),
             Codec.intRange(0, 64).optionalFieldOf("lower_sea_level_offset", 8)
-                .forGetter(ClayPitFeatureConfiguration::lowerSeaLevelOffset)
+                .forGetter(ClayPitFeatureConfiguration::lowerSeaLevelOffset),
+            ResourceLocation.CODEC.optionalFieldOf("target_block", VANILLA_CLAY)
+                .forGetter(ClayPitFeatureConfiguration::targetBlock),
+            Codec.LONG.optionalFieldOf(
+                "selection_salt",
+                ClayPitCandidate.VANILLA_SELECTION_SALT
+            ).forGetter(ClayPitFeatureConfiguration::selectionSalt)
         ).apply(instance, ClayPitFeatureConfiguration::new));
 
     public ClayPitFeatureConfiguration {
+        Objects.requireNonNull(targetBlock, "targetBlock");
         if (chance < 0 || divider <= 0 || chance > divider) {
             throw new IllegalArgumentException("Chance must be between zero and divider");
         }
@@ -37,6 +52,12 @@ public record ClayPitFeatureConfiguration(
         if (upperSeaLevelOffset < 0 || upperSeaLevelOffset > 64
             || lowerSeaLevelOffset < 0 || lowerSeaLevelOffset > 64) {
             throw new IllegalArgumentException("Sea-level offsets must be between 0 and 64");
+        }
+        if (targetBlock.equals(ResourceLocation.withDefaultNamespace("air"))) {
+            throw new IllegalArgumentException("Clay-pit target block must not be air");
+        }
+        if (selectionSalt == 0L) {
+            throw new IllegalArgumentException("Clay-pit selection salt must not be zero");
         }
     }
 }

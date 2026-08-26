@@ -15,7 +15,7 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(6_149, Gt6ItemStateAudit.declarations().size()); // task 11 (D098): +19 nikolite item states
+        assertEquals(6_153, Gt6ItemStateAudit.declarations().size()); // W-F2b (D105): +4
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -37,7 +37,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(132, counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(136, counts.get(ItemStateOwnership.STATELESS_BLOCK));
     }
 
     @Test

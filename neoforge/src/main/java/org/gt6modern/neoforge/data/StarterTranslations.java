@@ -36,6 +36,7 @@ public final class StarterTranslations {
         addDeepslateOreTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
+        addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
     }
@@ -135,6 +136,18 @@ public final class StarterTranslations {
             "block.gt6modern." + path,
             chinese ? chineseName : english
         );
+    }
+
+    /** T127G-W-F2b (D105): legacy BlockDiggable L52/L55-L57 names. */
+    private static void addColoredClayPitTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "brown_clay", "Brown Clay", "棕色黏土");
+        put(translations, chinese, "yellow_clay", "Yellow Clay (Bentonite)", "黄色黏土（膨润土）");
+        put(translations, chinese, "blue_clay", "Blue Clay (Palygorskite)", "蓝色黏土（坡缕石）");
+        put(translations, chinese, "white_clay", "White Clay (Kaolinite)", "白色黏土（高岭石）");
     }
 
     private static void addStoneLayerTranslations(Map<String, String> translations, String locale) {
