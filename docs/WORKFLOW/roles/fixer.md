@@ -1,5 +1,11 @@
 # 角色：修复者（Fixer）
 
+## 执行配置（双实现者试点）
+
+- 模型：`gpt-5.6-terra`，reasoning `medium`。
+- fixer 继承原任务的 writer 席位、分支、worktree 和 scratch；修复循环期间该席位不会释放给第三个任务。
+- main 集成冲突也由对应 fixer 处理；Sol high integrator 不直接编写冲突修复。
+
 ## 分派方式
 
 由控制者在 verifier 报告 Critical/Important 发现后分派。两种形态：

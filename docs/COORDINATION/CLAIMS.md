@@ -2,11 +2,12 @@
 
 适用于多个独立 agent（可能异地、不同 harness）并行开发本仓库的场景。协议刻意保持最小：**唯一的硬约束是任务认领广播**，其余由 git 历史与 PR 流程承载。
 
-## 三条规则
+## 四条规则
 
 1. **开工前认领**：在 `CLAIMS.md` 表中追加一行（任务 + 分支 + agent 标识 + 日期），commit 并 push。若远端已有他人认领同任务，改为协商（issue 评论）或换任务——**先到先得，以远端 CLAIMS.md 为准**。
 2. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号；产出推到认领时声明的分支并开 PR 到 main。
 3. **完全自主**：除认领冲突外，任务选择、批次划分、实现方式由各 agent 自行安排（仍须遵守 `AGENTS.md` 与 `docs/WORKFLOW/CONVENTIONS.md`）。
+4. **两席试点上限**：同一控制者最多同时持有两个 implementer/fixer `ACTIVE` 席位；每行必须声明不同任务分支、主要子树与预计合并顺序，并使用独立 worktree/checkout。fixer 继续占用原席位；main 一次只集成一个 PR，后合并方负责在最新 main 上重算共享生成物并重新过门禁。模型分层与自动合并条件见 `docs/WORKFLOW/WORKFLOW.md`。
 
 ## 认领表格式
 

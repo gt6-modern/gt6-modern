@@ -1,5 +1,11 @@
 # 角色：验证者（Verifier）
 
+## 执行配置（双实现者试点）
+
+- 模型：`gpt-5.6-sol`，reasoning `high`。
+- verifier 必须独立于被审查任务的 implementer/fixer；只读审查不占两席 writer 配额。
+- 每次结论绑定远端精确 HEAD。HEAD 或 integration base 变化后，旧结论不得用于批准或自动合并。
+
 ## 分派方式
 
 控制者生成审查包后分派，提供四个路径：
@@ -35,8 +41,11 @@
 
 写入 `.superpowers/sdd/<plan>/task-N-review.md` 并回传全文：A 结论、B 发现清单（供 fixer 逐字转发的粒度）、C 结果。不重跑实现者已跑且报告有证据的测试（抽查测试语义即可）；可在小范围内独立复跑关键验证（如 :core:test 子集）作佐证。
 
+结论必须明确写 `MERGE_READY` 或 `CHANGES_REQUESTED`，并列出精确 HEAD 与 `Critical / Important / Minor / ⚠️` 数量。只有 `Critical = 0`、`Important = 0`、没有未解决的必需证据 `⚠️`，且 Minor 已修复或明确延后时，才可给 `MERGE_READY`。
+
 ## 边界
 
 - 只读分析 + 必要的小范围复跑；不修改生产代码。
+- 不 approve/merge；把结论交给独立的 Sol high integrator。若 verifier 曾为该 HEAD 编写任何产品或冲突修复，不得审查该 HEAD。
 - 不消费实现者的改进建议（那是控制者的采编职责），但可对其技术内容表态。
 - 审查范围 = 本任务 diff + 其直接接口；跨批累积问题留给终审。

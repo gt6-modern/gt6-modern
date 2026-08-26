@@ -31,6 +31,7 @@
 - **生成与验证必须两次独立 Gradle 调用**（任务图不保证 generate 先于 verify）。
 - 涉及 datagen：连续运行两次，第二次必须零写入。
 - 每个 implementer/fixer 完成前：`gradle test build` 全绿是提交前置条件。
+- 双实现者试点下，远端构建任务总和不得超过 16 vCPU / 32 GiB；两席并发默认每席上限 8 vCPU / 16 GiB。每席使用独立 scratch/cache 写入边界和 `--rm` 临时容器，不启动、覆盖或删除既有 GT6 镜像与已停容器。
 
 ## 5. 测试规则
 
@@ -45,7 +46,10 @@
 - 远端：`origin = git@github.com:gt6-modern/gt6-modern.git`（SSH，规范全名；历史 Purrunion/* 路径为 GitHub 重定向）。DSH 沙箱下 git 经 `sh.exe` 包装 ssh 会触发命名管道 EPERM——推送/拉取前设置 `$env:GIT_SSH="C:\Windows\System32\OpenSSH\ssh.exe"` 直连 Windows OpenSSH。
 - **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。
 - **分支纪律**：代码改动一律在任务分支（`agent/<agent-id>/<task>`，如 `agent/dsh-glm/t127g-w-f`）上进行并 push 该分支。**任何任务/修复轮不得直推 main**。多 agent 场景下分支名在 CLAIMS 认领行声明。
-- **合并流程**：任务分支完成后，由控制者（或任务 agent 在控制者指令下）**发起 PR（合并请求）到 main**：PR 描述含任务简报路径、verifier 结论路径、分支统计摘要。PR 合并前置：①verifier 审查通过（或定向复审可关）；②CI/本地 `gradle test build` 全绿。控制者代理合并（本地 merge 或 gh/github_pr_create 均可），合并即任务终态，CLAIMS 的 Done/Elapsed 随合并回填。
+- **并行隔离**：双实现者试点的两个 writer 必须使用不同任务分支、不同 Git worktree/checkout、不同远端 scratch；同一分支始终只有一个 writer。认领 Note 必须声明主要子树和预计合并顺序。共享全局生成物/账本时，由后合并方在最新 main 上重新生成，禁止两席互相复制未提交产物。
+- **合并流程**：任务分支完成后，由控制者（或任务 agent 在控制者指令下）**发起 PR（合并请求）到 main**：PR 描述含任务简报路径、verifier 结论路径、分支统计摘要和精确 HEAD。普通实现任务满足 WORKFLOW「全部门禁后的自动合并授权」后，由 Sol high integrator 在不再次请求 owner 的情况下 fresh approve 并使用 expected-head 保护合并；main 一次只合并一个 PR。后合并 PR 必须先集成最新 main、重跑受影响门禁并取得新 HEAD 的 fresh Sol high review。合并即任务终态，CLAIMS 的 Done/Elapsed 随合并回填。
+- **集成冲突回退**：Sol high integrator 不直接改生产代码。PR 冲突、测试失败或审查发现退回该任务的 Terra medium implementer/fixer 处理并 push；任何新 HEAD 都使旧批准失效。禁止 force push、在 GitHub 端用未审查内容解决冲突，或让 integrator 审查自己写的修复。
+- **自动合并例外**：治理/协调协议、许可证/来源策略、依赖基线、发布、权限/密钥、破坏性基础设施操作、scope expansion 与门禁绕过仍需 owner 明确审核。本次双实现者治理 PR 不得自动合并。
 - **协调文档豁免**：`docs/COORDINATION/**`、`docs/WORKFLOW/**`、`HANDOFF.md`、`docs/PLANS/**` 等协调面/流程文档的修改可直接提交并推送 main（认领、裁定、规则更新需要立即对所有 agent 可见，走分支会延迟协调效果）。**豁免操作规程**：先 `git fetch origin` → 只 `git add <豁免路径>` → 单独提交 → push main；同一提交混入任何非豁免文件即违规。同文件冲突时 fetch+融合两侧保留。
 - **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（豁免提交应只含豁免文件）——任一不符立即中止。
 - 多 agent 并行时先读 `docs/COORDINATION/CLAIMS.md`（认领广播协议）。
