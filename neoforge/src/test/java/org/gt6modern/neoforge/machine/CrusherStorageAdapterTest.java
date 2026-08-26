@@ -83,6 +83,19 @@ class CrusherStorageAdapterTest {
     }
 
     @Test
+    void tierOneFallsBackToLargestBatchThatFitsExistingOutputCapacity() {
+        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 5), false);
+        inventory.insertOutputExact(new ItemStack(Items.RAW_COPPER, 58));
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+
+        assertTrue(storage(inventory).tryStart(machine, COPPER));
+        assertEquals(COPPER.durationTicks() * 3, machine.state().durationTicks());
+        assertEquals(6, machine.state().pendingOutputs().getFirst().itemCount());
+        assertEquals(2, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
+    @Test
     void outputScalingOverflowFailsBeforeInputConsumption() {
         CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
         inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 2), false);

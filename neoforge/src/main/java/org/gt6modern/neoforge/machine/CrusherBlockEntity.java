@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.energy.KineticEnergyBuffer;
 import org.gt6modern.core.energy.KineticPhase;
@@ -292,27 +293,29 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
             throw new IllegalArgumentException("Incomplete Crusher persistent state");
         }
 
-        ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(
-            machine.getCompound(PROCESSING)
-        );
+        ItemStackHandler restoredInventory = new ItemStackHandler(CrusherInventory.SLOT_COUNT);
+        restoredInventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
+        ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(machine.getCompound(PROCESSING));
         var restoredKinetic = KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY));
         KineticEnergyBuffer validatedKinetic = new KineticEnergyBuffer(16, 32, 64, 64);
         validatedKinetic.restore(restoredKinetic);
-        inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
-        processing.restoreState(restored);
-        kineticEnergy.restore(restoredKinetic);
         if (!machine.contains(AWAITING_PULL, Tag.TAG_BYTE)) {
             throw new IllegalArgumentException("Missing Crusher completion gate");
         }
-        awaitingPull = machine.getBoolean(AWAITING_PULL);
-        lastObservedKineticPhase = machine.contains(LAST_KU_PHASE, Tag.TAG_STRING)
+        boolean restoredAwaitingPull = machine.getBoolean(AWAITING_PULL);
+        KineticPhase restoredLastObservedPhase = machine.contains(LAST_KU_PHASE, Tag.TAG_STRING)
             ? KineticPhase.parse(machine.getString(LAST_KU_PHASE)) : null;
         boolean gatePhase = restored.phase() == ProcessingPhase.AWAITING_COMPLETION
             || restored.phase() == ProcessingPhase.OUTPUT_BLOCKED;
-        if (awaitingPull != gatePhase || (gatePhase && lastObservedKineticPhase == null)
-            || (!gatePhase && lastObservedKineticPhase != null)) {
+        if (restoredAwaitingPull != gatePhase || (gatePhase && restoredLastObservedPhase == null)
+            || (!gatePhase && restoredLastObservedPhase != null)) {
             throw new IllegalArgumentException("Invalid Crusher completion gate state");
         }
+        inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
+        processing.restoreState(restored);
+        kineticEnergy.restore(restoredKinetic);
+        awaitingPull = restoredAwaitingPull;
+        lastObservedKineticPhase = restoredLastObservedPhase;
     }
 
     private static int syncInt(long value) {

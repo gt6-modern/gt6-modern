@@ -117,6 +117,26 @@ class KineticEnergyBufferTest {
         assertEquals(Optional.of(KineticPhase.PULL), restored.lastPhase());
     }
 
+    @Test
+    void simulationWholePacketsAndDepletionPreserveTheEstablishedPhase() {
+        KineticEnergyBuffer buffer = crusherBuffer();
+        assertEquals(1, buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 32, 1), false));
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertEquals(1, buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -32, 1), true));
+        assertEquals(32, buffer.storedUnits());
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertTrue(buffer.consumeExact(32, false));
+        assertEquals(0, buffer.storedUnits());
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertEquals(1, buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 64, 1), false));
+        assertEquals(64, buffer.storedUnits());
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertTrue(buffer.consumeExact(64, false));
+        KineticEnergyBuffer restored = crusherBuffer();
+        restored.restore(buffer.snapshot());
+        assertEquals(Optional.of(KineticPhase.PUSH), restored.lastPhase());
+    }
+
     private static KineticEnergyBuffer crusherBuffer() {
         return new KineticEnergyBuffer(16, 32, 64, 64);
     }

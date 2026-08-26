@@ -44,7 +44,11 @@ final class CrusherStateMigrations {
 
     private static CompoundTag addCompletionGate(CompoundTag source) {
         CompoundTag migrated = source.copy();
-        migrated.putBoolean("awaiting_pull", false);
+        CompoundTag processing = migrated.getCompound("processing");
+        boolean blocked = processing.contains("phase", Tag.TAG_STRING)
+            && "OUTPUT_BLOCKED".equals(processing.getString("phase"));
+        migrated.putBoolean("awaiting_pull", blocked);
+        if (blocked) migrated.putString("last_ku_phase", "push");
         migrated.putInt(SCHEMA_VERSION, 3);
         return migrated;
     }

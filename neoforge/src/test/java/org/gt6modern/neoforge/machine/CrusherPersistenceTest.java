@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -105,6 +106,60 @@ class CrusherPersistenceTest {
         CrusherBlockEntity migrated = crusher();
         migrated.loadMachineData(legacySchema, REGISTRIES);
         assertEquals(0, migrated.kineticEnergy().storedUnits());
+    }
+
+    @Test
+    void schemaTwoMigrationMapsOnlyBlockedCompletionStateToTheConservativeGate() {
+        for (ProcessingPhase phase : new ProcessingPhase[] {
+            ProcessingPhase.IDLE, ProcessingPhase.PROCESSING, ProcessingPhase.OUTPUT_BLOCKED
+        }) {
+            CompoundTag schemaTwo = crusher().saveMachineData(REGISTRIES);
+            schemaTwo.putInt("schema_version", 2);
+            schemaTwo.remove("awaiting_pull");
+            schemaTwo.remove("last_ku_phase");
+            schemaTwo.getCompound("processing").putString("phase", phase.name());
+            CompoundTag migrated = CrusherStateMigrations.migrate(schemaTwo);
+            assertEquals(3, migrated.getInt("schema_version"));
+            assertEquals(phase == ProcessingPhase.OUTPUT_BLOCKED, migrated.getBoolean("awaiting_pull"));
+            if (phase == ProcessingPhase.OUTPUT_BLOCKED) {
+                assertEquals("push", migrated.getString("last_ku_phase"));
+            } else {
+                assertFalse(migrated.contains("last_ku_phase"));
+            }
+        }
+    }
+
+    @Test
+    void malformedCompletionMetadataCannotPartiallyReplaceLiveMachineState() {
+        CrusherBlockEntity live = crusher();
+        live.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+        live.tickProcessing(RECIPES, 16);
+        CompoundTag before = live.saveMachineData(REGISTRIES);
+        CrusherBlockEntity source = crusher();
+        source.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 2), false);
+        source.tickProcessing(RECIPES, 16);
+        source.kineticEnergy().receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -16, 1), false
+        );
+        CompoundTag differentButOtherwiseValid = source.saveMachineData(REGISTRIES);
+
+        CompoundTag missing = differentButOtherwiseValid.copy();
+        missing.remove("awaiting_pull");
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(missing, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
+
+        CompoundTag wrongType = differentButOtherwiseValid.copy();
+        wrongType.putString("awaiting_pull", "false");
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(wrongType, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
+
+        CompoundTag inconsistent = differentButOtherwiseValid.copy();
+        CompoundTag processing = inconsistent.getCompound("processing");
+        processing.putString("phase", ProcessingPhase.OUTPUT_BLOCKED.name());
+        processing.putLong("progress", processing.getLong("duration"));
+        inconsistent.putBoolean("awaiting_pull", false);
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(inconsistent, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
     }
 
     private static CrusherBlockEntity crusher() {

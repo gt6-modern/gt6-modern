@@ -177,6 +177,28 @@ class PoweredCrusherTest {
     }
 
     @Test
+    void fourWayProcessingReloadUsesRealSignedKuWithoutChangingFrozenBatch() {
+        CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
+        for (int tick = 0; tick < 32; tick++) {
+            sendPacket(crusher, Direction.WEST, tick % 2 == 0 ? 16 : -16);
+            crusher.tickPoweredProcessing(RECIPES);
+        }
+        assertEquals(ProcessingPhase.PROCESSING, crusher.processingState().phase());
+        assertEquals(32, crusher.processingState().progressTicks());
+        assertEquals(512, crusher.processingState().durationTicks());
+        assertEquals(1, crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        CompoundTag saved = crusher.saveMachineData(REGISTRIES);
+        CrusherBlockEntity restored = crusherFacing(Direction.EAST);
+        restored.loadMachineData(saved, REGISTRIES);
+        sendPacket(restored, Direction.WEST, 16);
+        restored.tickPoweredProcessing(RECIPES);
+        assertEquals(33, restored.processingState().progressTicks());
+        assertEquals(512, restored.processingState().durationTicks());
+        assertEquals(1, restored.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
+    @Test
     void fourWayBlockedReloadRequiresFreshPushToPull() {
         CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
         crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
