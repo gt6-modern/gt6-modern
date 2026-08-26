@@ -326,6 +326,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
 tasks.named('check') {

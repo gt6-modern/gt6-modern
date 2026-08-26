@@ -93,6 +93,19 @@ class Gt6WorldgenTest {
     }
 
     @Test
+    void netherSmallOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        assertEquals(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_small_ores"),
+            Gt6SmallOreCatalogs.netherSmallOresId()
+        );
+        assertSame(
+            org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
+            Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.netherSmallOresId())
+                .orElseThrow()
+        );
+    }
+
+    @Test
     void bedrockOreFeatureHasAStableModernRegistryIdentity() {
         ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
             "gt6modern",
@@ -120,5 +133,49 @@ class Gt6WorldgenTest {
             Gt6BedrockOreCatalogs.find(Gt6BedrockOreCatalogs.overworldBedrockOresId())
                 .orElseThrow()
         );
+    }
+
+    @Test
+    void netherBedrockOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", "nether_bedrock_ores"
+        );
+        assertEquals(id, Gt6BedrockOreCatalogs.netherBedrockOresId());
+        assertSame(
+            org.gt6modern.core.worldgen.NetherBedrockOres.catalog(),
+            Gt6BedrockOreCatalogs.find(id).orElseThrow()
+        );
+        assertEquals(
+            39,
+            Gt6BedrockOreCatalogs.find(id).orElseThrow().definitions().size()
+        );
+    }
+
+    @Test
+    void netherClayFeatureHasAStableModernRegistryIdentity() {
+        assertFeatureIdentity("nether_clay_red", Gt6Worldgen.NETHER_CLAY.get());
+    }
+
+    @Test
+    void netherQuartzFeatureHasAStableModernRegistryIdentity() {
+        assertFeatureIdentity("nether_netherquartz", Gt6Worldgen.NETHER_QUARTZ.get());
+    }
+
+    @Test
+    void netherLavaSpringFeatureHasAStableModernRegistryIdentity() {
+        assertFeatureIdentity(
+            "nether_lava_spring", Gt6Worldgen.NETHER_LAVA_SPRING.get()
+        );
+    }
+
+    private static void assertFeatureIdentity(
+        String path,
+        net.minecraft.world.level.levelgen.feature.Feature<?> feature
+    ) {
+        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", path
+        );
+        assertSame(feature, BuiltInRegistries.FEATURE.get(expected));
+        assertEquals(expected, BuiltInRegistries.FEATURE.getKey(feature));
     }
 }

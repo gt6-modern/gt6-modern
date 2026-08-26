@@ -2,6 +2,7 @@
 package org.gt6modern.core.worldgen.audit;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -243,6 +244,22 @@ class WorldgenAuditPolicyTest {
             6,
             WorldgenAuditPolicy.GT6_SPRING_FLUID_BODIES.size()
         );
+        // W-I3a/D101: red clay is a generated decoration block and must
+        // participate in the deterministic audit digest; vanilla lava stays
+        // intentionally untracked because it is shared with vanilla Nether.
+        org.junit.jupiter.api.Assertions.assertEquals(
+            35,
+            WorldgenAuditPolicy.GT6_DECOR_BLOCKS.size()
+        );
+        assertTrue(WorldgenAuditPolicy.GT6_DECOR_BLOCKS.contains(
+            NamespacedId.parse("gt6modern:red_clay")
+        ));
+        assertTrue(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
+            NamespacedId.parse("gt6modern:red_clay")
+        ));
+        assertFalse(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
+            NamespacedId.parse("minecraft:lava")
+        ));
         assertTrue(
             WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
                 NamespacedId.parse("gt6modern:watergeothermal")

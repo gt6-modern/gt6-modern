@@ -9,7 +9,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * T127G-W-I3 (D101): the Nether red-clay registration (legacy
  * {@code WorldgenNetherClay}, Loader_Worldgen.java L599, {@code GEN_NETHER}).
  *
- * <p>Legacy semantics (WorldgenNetherClay.java L34-L44): a single
+ * <p>Legacy semantics (WorldgenNetherClay.java L47-L56): a single
  * {@code NoiseGenerator} instance per world; for every column whose noise at
  * {@code (x, 42, z, 8)} equals zero, the blocks at the lava-surface band
  * ({@code WD.waterLevel+3 .. WD.waterLevel+2}) that are netherrack are
@@ -29,6 +29,11 @@ import org.gt6modern.core.registry.NamespacedId;
 public final class NetherClay {
     public static final NamespacedId CATALOG_ID = NamespacedId.parse(
         "gt6modern:nether_clay_red"
+    );
+
+    /** BlocksGT.Diggables meta 3 modern target, distinct from the feature id. */
+    public static final NamespacedId TARGET_BLOCK_ID = NamespacedId.parse(
+        "gt6modern:red_clay"
     );
 
     /** Legacy {@code get(x, 42, z, 8)} frequency 8 -> ~1/8 columns. */

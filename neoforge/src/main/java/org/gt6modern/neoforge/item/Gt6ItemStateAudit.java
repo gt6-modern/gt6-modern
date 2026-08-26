@@ -142,6 +142,13 @@ public final class Gt6ItemStateAudit {
                 CATALOG_BLOCK_RATIONALE
             )
         ));
+        Gt6Items.coloredClayPitBlockItems().keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.STATELESS_BLOCK,
+                CATALOG_BLOCK_RATIONALE
+            )
+        ));
         declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,

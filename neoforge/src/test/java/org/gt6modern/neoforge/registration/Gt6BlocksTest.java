@@ -97,6 +97,57 @@ class Gt6BlocksTest {
     }
 
     @Test
+    void everyNetherrackCarrierUsesTheLegacyHostStrength() {
+        Set<ResourceLocation> normalNetherrack = StarterOreBlockFamilies.entries().stream()
+            .filter(StarterOreBlockFamilies.Family::hasNetherrackOre)
+            .map(StarterOreBlockFamilies.Family::netherrackOreId)
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        Set<ResourceLocation> smallNetherrack = StarterOreBlockFamilies.entries().stream()
+            .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre)
+            .map(StarterOreBlockFamilies.Family::netherrackSmallId)
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+
+        assertEquals(38, normalNetherrack.size());
+        assertEquals(39, smallNetherrack.size());
+        java.util.stream.Stream.concat(
+            normalNetherrack.stream(), smallNetherrack.stream()
+        ).forEach(id -> {
+            var block = Gt6Blocks.oreBlocks().get(id).get();
+            assertEquals(0.5F, block.defaultDestroyTime(), id.toString());
+            assertEquals(0.5F, block.getExplosionResistance(), id.toString());
+        });
+    }
+
+    @Test
+    void stoneAndDeepslateCarrierSentinelsKeepTheirSeparateStrengths() {
+        for (String path : new String[] {
+            "small_copper_ore", "deepslate_small_copper_ore"
+        }) {
+            var block = Gt6Blocks.oreBlocks().get(id(path)).get();
+            assertEquals(1.0F, block.defaultDestroyTime(), path);
+            assertEquals(1.0F, block.getExplosionResistance(), path);
+        }
+        for (String path : new String[] {
+            "copper_ore", "deepslate_copper_ore"
+        }) {
+            var block = Gt6Blocks.oreBlocks().get(id(path)).get();
+            assertEquals(3.0F, block.defaultDestroyTime(), path);
+            assertEquals(3.0F, block.getExplosionResistance(), path);
+        }
+    }
+
+    @Test
+    void redClayUsesTheLegacyDiggableStrengthNotVanillaClayStrength() {
+        var redClay = Gt6Blocks.decorBlock(
+            org.gt6modern.core.registry.NamespacedId.parse("gt6modern:red_clay")
+        );
+        assertEquals(0.5F, redClay.defaultDestroyTime());
+        assertEquals(0.5F, redClay.getExplosionResistance());
+        assertEquals(0.6F, net.minecraft.world.level.block.Blocks.CLAY.defaultDestroyTime());
+        assertEquals(0.6F, net.minecraft.world.level.block.Blocks.CLAY.getExplosionResistance());
+    }
+
+    @Test
     void catalogTransportSentinelHasSeparateBlockAndItemModels() throws Exception {
         assertResourceContains(
             "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
@@ -174,5 +225,9 @@ class Gt6BlocksTest {
                 () -> resource + " does not contain " + expected
             );
         }
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath("gt6modern", path);
     }
 }

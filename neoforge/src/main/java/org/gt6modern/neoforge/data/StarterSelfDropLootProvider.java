@@ -36,7 +36,22 @@ public final class StarterSelfDropLootProvider implements DataProvider {
             var dropId = "sticks".equals(blockId.getPath())
                 ? net.minecraft.resources.ResourceLocation.parse("minecraft:stick")
                 : blockId;
-            writes.add(DataProvider.saveStable(cache, selfDrop(dropId), target));
+            writes.add(DataProvider.saveStable(cache, blockDrop(dropId, dropId, 1), target));
+        }
+        // T127G-W-F2b (D105): each legacy BlockDiggable clay block drops
+        // four existing colored-clay-ball catalog items (BlockDiggable L115-L124).
+        for (var entry : Gt6Blocks.coloredClayPitDrops().entrySet()) {
+            ResourceLocation blockId = entry.getKey();
+            Path target = output.getOutputFolder(PackOutput.Target.DATA_PACK)
+                .resolve(Gt6ModernCore.MOD_ID)
+                .resolve("loot_table")
+                .resolve("blocks")
+                .resolve(blockId.getPath() + ".json");
+            writes.add(DataProvider.saveStable(
+                cache,
+                blockDrop(blockId, entry.getValue(), 4),
+                target
+            ));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -46,7 +61,11 @@ public final class StarterSelfDropLootProvider implements DataProvider {
         return "Starter self-drop loot: " + Gt6ModernCore.MOD_ID;
     }
 
-    private static JsonObject selfDrop(ResourceLocation blockId) {
+    private static JsonObject blockDrop(
+        ResourceLocation randomSequenceId,
+        ResourceLocation dropId,
+        int count
+    ) {
         JsonObject survivesExplosion = new JsonObject();
         survivesExplosion.addProperty("condition", "minecraft:survives_explosion");
         JsonArray conditions = new JsonArray();
@@ -54,7 +73,15 @@ public final class StarterSelfDropLootProvider implements DataProvider {
 
         JsonObject item = new JsonObject();
         item.addProperty("type", "minecraft:item");
-        item.addProperty("name", blockId.toString());
+        item.addProperty("name", dropId.toString());
+        if (count != 1) {
+            JsonObject setCount = new JsonObject();
+            setCount.addProperty("function", "minecraft:set_count");
+            setCount.addProperty("count", count);
+            JsonArray functions = new JsonArray();
+            functions.add(setCount);
+            item.add("functions", functions);
+        }
         JsonArray entries = new JsonArray();
         entries.add(item);
 
@@ -73,7 +100,7 @@ public final class StarterSelfDropLootProvider implements DataProvider {
             "random_sequence",
             ResourceLocation.fromNamespaceAndPath(
                 Gt6ModernCore.MOD_ID,
-                "blocks/" + blockId.getPath()
+                "blocks/" + randomSequenceId.getPath()
             ).toString()
         );
         return table;

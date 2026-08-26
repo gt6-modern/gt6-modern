@@ -21,6 +21,8 @@ class NetherDecorCatalogsTest {
         assertEquals(34, NetherClay.UPPER_Y);
         // Legacy noise.get(x, 42, z, 8): ~1/8 columns.
         assertEquals(8, NetherClay.NOISE_FREQUENCY);
+        assertEquals("gt6modern:nether_clay_red", NetherClay.CATALOG_ID.toString());
+        assertEquals("gt6modern:red_clay", NetherClay.TARGET_BLOCK_ID.toString());
         // The stable column predicate is deterministic and ~1/8 dense.
         assertFalse(NetherClay.columnHasClay(42L, 0, 0) != NetherClay.columnHasClay(42L, 0, 0));
         int hits = 0;

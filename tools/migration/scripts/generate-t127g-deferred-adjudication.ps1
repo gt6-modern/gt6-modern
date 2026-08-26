@@ -17,6 +17,7 @@
 # Usage: powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-t127g-deferred-adjudication.ps1
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
+. (Join-Path $root 'tools/migration/scripts/lib/canonical-json.ps1')
 $commit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
 $loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
 $mtFile = 'src/main/java/gregapi/data/MT.java'
@@ -35,6 +36,32 @@ function New-Ref([string]$file, [int]$line, [string]$symbol) {
 function New-Adj([string]$id, [string]$category, $ref, [string]$ruling, [string]$rationale) {
   return [ordered]@{ id = $id; category = $category; legacyRef = $ref; ruling = $ruling; rationale = $rationale }
 }
+function Sort-Gt6ByLine($values) {
+  $sorted = [System.Collections.Generic.SortedDictionary[string, object]]::new(
+    [StringComparer]::Ordinal
+  )
+  $index = 0
+  foreach ($value in $values) {
+    $line = [Convert]::ToInt64($value.line, [Globalization.CultureInfo]::InvariantCulture)
+    $tie = if ($null -ne $value.symbol) {
+      [string]$value.symbol
+    } elseif ($null -ne $value.sym) {
+      [string]$value.sym
+    } else {
+      ''
+    }
+    $key = $line.ToString('D10', [Globalization.CultureInfo]::InvariantCulture) +
+      '|' + $tie + '|' + $index.ToString('D10', [Globalization.CultureInfo]::InvariantCulture)
+    $sorted.Add($key, $value)
+    $index++
+  }
+  return @($sorted.Values)
+}
+function Sort-Gt6OrdinalStrings($values) {
+  [string[]]$sorted = @($values | ForEach-Object { [string]$_ })
+  [Array]::Sort($sorted, [StringComparer]::Ordinal)
+  return $sorted
+}
 
 $items = New-Object System.Collections.Generic.List[object]
 
@@ -50,7 +77,7 @@ $modNames = @{
 $condGated = @($audit.smallOres | Where-Object { -not $_.template -and $_.enabledRaw -ne 'T' })
 Assert-Count 'conditional-gated small ores' $condGated.Count 23
 $modGatedCount = 0
-foreach ($e in ($condGated | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $condGated)) {
   $gate = ($e.enabledRaw -replace '\s+', '')
   $ref = New-Ref $loaderFile $e.line $e.symbol
   if ($gate -eq '!IL.Ancient_Debris.exists()') {
@@ -84,7 +111,7 @@ function Test-NonOverworld($e) { @($e.dimClasses | Where-Object { $_ -eq 'overwo
 # --- 2. small-ore-non-overworld (15) ----------------------------------------
 $smallNonOw = @($audit.smallOres | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
 Assert-Count 'non-Overworld small ores' $smallNonOw.Count 15
-foreach ($e in ($smallNonOw | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $smallNonOw)) {
   $it = New-Adj ("smallax-" + $e.symbol) 'small-ore-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("pure non-Overworld dimension slice (" + ($e.dims -join '/') + "); out of the modern Overworld-only worldgen scope")
   $it.dims = $e.dims
   if ($e.dims.Count -eq 1 -and $e.dims[0] -eq 'GEN_NETHER') {
@@ -97,7 +124,7 @@ foreach ($e in ($smallNonOw | Sort-Object line)) {
 # --- 3. large-vein-non-overworld (9) ----------------------------------------
 $largeDefer = @($audit.largeVeins | Where-Object { $_.batch -match 'DEFER' })
 Assert-Count 'deferred non-Overworld large veins' $largeDefer.Count 9
-foreach ($e in ($largeDefer | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $largeDefer)) {
   $it = New-Adj ("lvax-" + $e.symbol) 'large-vein-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("non-Overworld large vein (audit batch '" + $e.batch + "'); out of the modern Overworld-only scope")
   $it.dims = $e.dims
   $it.deferredBatch = $e.batch
@@ -107,7 +134,7 @@ foreach ($e in ($largeDefer | Sort-Object line)) {
 # --- 4. bedrock-ore-non-overworld (13) + 5. hexorium conditional (1) --------
 $bedNonOw = @($audit.bedrockOres | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
 Assert-Count 'non-Overworld bedrock ores' $bedNonOw.Count 13
-foreach ($e in ($bedNonOw | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $bedNonOw)) {
   $it = New-Adj ("boax-" + $e.symbol) 'bedrock-ore-non-overworld' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("pure non-Overworld bedrock ore (" + ($e.dims -join '/') + "); out of the modern Overworld-only scope")
   $it.dims = $e.dims
   if (@($e.dims | Where-Object { $_ -ne 'GEN_NETHER' }).Count -eq 0) {
@@ -130,7 +157,7 @@ $items.Add($it)
 $vanilla = @($audit.vanillaStyleOres)
 Assert-Count 'vanilla-style ores' $vanilla.Count 35
 Assert-Count 'vanilla-style ores all GEN_TWILIGHT' @($vanilla | Where-Object { @($_.dims | Where-Object { $_ -ne 'GEN_TWILIGHT' }).Count -eq 0 }).Count 35
-foreach ($e in ($vanilla | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $vanilla)) {
   $it = New-Adj ("vs-" + $e.symbol) 'vanilla-style-ore' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'Twilight-Forest-hosted vanilla-style ore; target dimension absent from the modern 1.21.1 scope'
   $it.dims = $e.dims
   $items.Add($it)
@@ -140,7 +167,7 @@ foreach ($e in ($vanilla | Sort-Object line)) {
 function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$category, [int]$expected, [string]$rationaleBase) {
   $arr = @($audit.$catKey | Where-Object { -not $_.template -and $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
   Assert-Count $category $arr.Count $expected
-  foreach ($e in ($arr | Sort-Object line)) {
+  foreach ($e in (Sort-Gt6ByLine $arr)) {
     $it = New-Adj ($idPrefix + $e.symbol) $category (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ($rationaleBase + " (" + ($e.dims -join '/') + ")")
     $it.dims = $e.dims
     if ($category -eq 'surface-rocks-non-overworld' -and $e.symbol -eq 'nether.rocks') {
@@ -171,7 +198,7 @@ Add-SimpleCategory 'bumbleHives'   'bh-' 'bumble-hive-non-overworld'   9  'non-O
 # --- 10. plant-conditional (5 TC twilight plants) ---------------------------
 $plants = @($audit.plants | Where-Object { $_.symbol -like 'twilight.plant.tc_*' })
 Assert-Count 'TC twilight plants' $plants.Count 5
-foreach ($e in ($plants | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $plants)) {
   $it = New-Adj ("pl-" + $e.symbol) 'plant-conditional' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'Thaumcraft plant gated by MD.TC.mLoaded inside GEN_TWILIGHT; both the mod and the dimension are absent from the modern 1.21.1 scope'
   $it.gate = 'MD.TC.mLoaded'
   $it.dims = $e.dims
@@ -179,7 +206,7 @@ foreach ($e in ($plants | Sort-Object line)) {
 }
 
 # --- 11. nether-decor (3) ----------------------------------------------------
-foreach ($e in ($audit.netherDecor | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $audit.netherDecor)) {
   $it = New-Adj ("nd-" + $e.symbol) 'nether-decor' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'pure-Nether decoration; deferred to the Nether dimension batch W-I'
   $it.dims = $e.dims
   $it.deferredBatch = 'W-I'
@@ -202,7 +229,7 @@ foreach ($e in ($audit.netherDecor | Sort-Object line)) {
 # --- 12. stone-blob foreign (4) + default-disabled registrations (8) --------
 $blobForeign = @($audit.stoneBlobs | Where-Object { $_.enabledRaw -eq 'T' -and (Test-NonOverworld $_) })
 Assert-Count 'pure foreign stone-blob templates' $blobForeign.Count 4
-foreach ($e in ($blobForeign | Sort-Object line)) {
+foreach ($e in (Sort-Gt6ByLine $blobForeign)) {
   $it = New-Adj ("sb-" + $e.line) 'stone-blob' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ("foreign-dimension stone-blob template (" + ($e.dims -join '/') + "); out of the modern Overworld-only scope")
   $it.dims = $e.dims
   $it.specialCase = 'template loop over foreign stone sets'
@@ -213,11 +240,12 @@ $disabledRefs = @(
   @{ line = 656; symbol = 'nether.stone.<material> template' },
   @{ line = 594; symbol = 'pit.clay.red' }
 )
-foreach ($d in ($disabledRefs | Sort-Object line)) {
+foreach ($d in (Sort-Gt6ByLine $disabledRefs)) {
   $it = New-Adj ("dd-" + $d.line) 'default-disabled-registration' (New-Ref $loaderFile $d.line $d.symbol) 'PHASE_13_COMPAT' 'legacy default F; parity by absence; config surface batch'
   $items.Add($it)
 }
-foreach ($e in ($audit.specialStructures | Where-Object { $_.symbol -like 'center.*' } | Sort-Object line)) {
+$centerStructures = @($audit.specialStructures | Where-Object { $_.symbol -like 'center.*' })
+foreach ($e in (Sort-Gt6ByLine $centerStructures)) {
   $it = New-Adj ("dd-" + $e.symbol) 'default-disabled-registration' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'legacy default F (test-world center structures); parity by absence; config surface batch'
   $it.specialCase = 'debug/test structures, not gameplay content'
   $items.Add($it)
@@ -246,7 +274,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
 Assert-Count 'flag census total materials' $census.Count 61
 $registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $regCount = 0
-foreach ($m in ($census | Sort-Object line)) {
+foreach ($m in (Sort-Gt6ByLine $census)) {
   $modernPath = ($m.name.ToLower() -replace ' ', '_')
   if ($registeredSyms -contains $m.sym) {
     $regCount++
@@ -372,9 +400,9 @@ foreach ($it in $items) {
   $byCategory[$it.category]++
 }
 $sortedRuling = [ordered]@{}
-foreach ($k in @($byRuling.Keys | Sort-Object)) { $sortedRuling[$k] = $byRuling[$k] }
+foreach ($k in (Sort-Gt6OrdinalStrings $byRuling.Keys)) { $sortedRuling[$k] = $byRuling[$k] }
 $sortedCategory = [ordered]@{}
-foreach ($k in @($byCategory.Keys | Sort-Object)) { $sortedCategory[$k] = $byCategory[$k] }
+foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] = $byCategory[$k] }
 
 Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 17
 Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
@@ -390,10 +418,9 @@ $out = [ordered]@{
   summary       = [ordered]@{ totalItems = $items.Count; byRuling = $sortedRuling; byCategory = $sortedCategory }
 }
 
-$json = ($out | ConvertTo-Json -Depth 8)
-$json = $json -replace "`r`n", "`n"
 $dest = Join-Path $root 'migration\generated\t127g-deferred-adjudication.json'
-# UTF-8 without BOM, LF endings; [IO.File] works identically on PowerShell 5.1 and 7+.
-[System.IO.File]::WriteAllText($dest, $json + "`n", [System.Text.UTF8Encoding]::new($false))
+# Canonical, ordinal object ordering and a deliberately narrow value domain make
+# the tracked bytes identical across Windows PowerShell 5.1 and PowerShell 7+.
+Write-Gt6CanonicalJsonFile $out $dest
 Write-Host ("wrote {0} ({1} items)" -f $dest, $items.Count)
 Write-Host ("byRuling: " + (($sortedRuling.GetEnumerator() | ForEach-Object { "{0}={1}" -f $_.Key, $_.Value }) -join '  '))

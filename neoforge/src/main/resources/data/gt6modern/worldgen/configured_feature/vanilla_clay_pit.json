@@ -4,6 +4,8 @@
     "chance": 1,
     "divider": 320,
     "maximum_layers": 7,
+    "selection_salt": 8030851471896423561,
+    "target_block": "minecraft:clay",
     "upper_sea_level_offset": 16,
     "lower_sea_level_offset": 8
   }

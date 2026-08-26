@@ -75,7 +75,8 @@ public final class WorldgenAuditPolicy {
      * the three surface-water fluid blocks, the prismarine pylon pair,
      * the three GT sand variants, peat, the four ground logs, the nine
      * tree log/leaves pairs, and the sticks/glowtus/bush plant blocks
-     * (34 blocks). Tracked so the audit digest covers the decoration
+     * Red clay from W-I3a joins these 34 blocks, for 35 total. Tracked so
+     * the audit digest covers the decoration
      * placements; counted separately from ore by the qa scripts.
      */
     public static final Set<NamespacedId> GT6_DECOR_BLOCKS = ids(
@@ -112,7 +113,8 @@ public final class WorldgenAuditPolicy {
         "gt6modern:bluespruce_leaves",
         "gt6modern:sticks",
         "gt6modern:glowtus",
-        "gt6modern:bush"
+        "gt6modern:bush",
+        "gt6modern:red_clay"
     );
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
     /**
