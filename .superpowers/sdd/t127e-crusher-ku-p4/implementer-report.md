@@ -49,6 +49,16 @@ DONE_WITH_CONCERNS
   conservation and require the correct later pull transition.
 - Persistence: schema 3 validates completion-gate/processing-phase combinations fail closed.
 
+## R3 regression disposition
+
+Remote full test at `5e0e0dba` found one failure in the old multiplayer blocked-reload
+test: its synthetic `tickProcessing` path persisted an impossible OUTPUT_BLOCKED gate state.
+The fail-closed schema-3 validation remains unchanged. The test now drives real signed KU:
+progress packets, a first pull blocked by full output, reload, then a fresh push-to-pull
+completion, preserving exactly-once output semantics.
+
+- PASS: `:neoforge:test --tests MultiplayerAbuseAndDuplicationTest --tests PoweredCrusherTest --tests CrusherPersistenceTest --no-daemon --max-workers=8`
+
 ## Untested scope
 
 - Full root `test` and `build`, and the broader NeoForge Crusher processor/persistence
