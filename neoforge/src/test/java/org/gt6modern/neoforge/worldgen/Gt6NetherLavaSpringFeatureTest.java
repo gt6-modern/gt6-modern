@@ -8,8 +8,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,14 +32,40 @@ class Gt6NetherLavaSpringFeatureTest {
     @Test
     void floorGateReadsOnlyTheChunkCenterAtMinimumBuildHeight() {
         FakeAccess access = new FakeAccess();
-        access.bedrock = true;
+        access.floorState = Blocks.BEDROCK.defaultBlockState();
 
         assertTrue(Gt6NetherLavaSpringFeature.hasBedrockFloor(access, 16, -32, -64));
         assertEquals("24,-64,-24", access.lastBedrockRead);
         assertEquals(1, access.bedrockReads);
 
-        access.bedrock = false;
+        access.floorState = Blocks.NETHERRACK.defaultBlockState();
         assertFalse(Gt6NetherLavaSpringFeature.hasBedrockFloor(access, 16, -32, -64));
+    }
+
+    @Test
+    void exactFloorAndSealStatesUseVanillaBlockIdentities() {
+        assertTrue(Gt6NetherLavaSpringFeature.isExactBedrock(
+            Blocks.BEDROCK.defaultBlockState()
+        ));
+        for (BlockState rejected : List.of(
+                Blocks.AIR.defaultBlockState(),
+                Blocks.CAVE_AIR.defaultBlockState(),
+                Blocks.VOID_AIR.defaultBlockState(),
+                Blocks.NETHERRACK.defaultBlockState(),
+                Blocks.BASALT.defaultBlockState(),
+                Blocks.BLACKSTONE.defaultBlockState(),
+                Blocks.STONE.defaultBlockState(),
+                Blocks.DEEPSLATE.defaultBlockState())) {
+            assertFalse(Gt6NetherLavaSpringFeature.isExactBedrock(rejected));
+        }
+
+        BlockState seal = Gt6NetherLavaSpringFeature.netherrackSealState();
+        assertSame(Blocks.NETHERRACK, seal.getBlock());
+        assertEquals(
+            "minecraft:netherrack",
+            BuiltInRegistries.BLOCK.getKey(seal.getBlock()).toString()
+        );
+        assertFalse(seal.is(Blocks.DEEPSLATE));
     }
 
     @Test
@@ -65,14 +93,15 @@ class Gt6NetherLavaSpringFeatureTest {
         assertEquals(556, access.bodyWrites);
         assertEquals(812, access.sealWrites);
         assertEquals(556, access.finalBlocks.values().stream()
-            .filter("lava"::equals).count());
+            .filter(state -> state.is(Blocks.LAVA)).count());
         assertEquals(256, access.finalBlocks.values().stream()
-            .filter("netherrack"::equals).count());
-        assertEquals("netherrack", access.finalBlocks.get("0,1,0"));
-        assertEquals("lava", access.finalBlocks.get("1,1,1"));
-        assertEquals("netherrack", access.finalBlocks.get("6,7,6"));
+            .filter(state -> state.is(Blocks.NETHERRACK)).count());
+        assertSame(Blocks.NETHERRACK, access.finalBlocks.get("0,1,0").getBlock());
+        assertSame(Blocks.LAVA, access.finalBlocks.get("1,1,1").getBlock());
+        assertSame(Blocks.NETHERRACK, access.finalBlocks.get("6,7,6").getBlock());
         assertNull(access.finalBlocks.get("5,7,5"));
-        assertTrue(access.finalBlocks.keySet().stream().noneMatch(key -> key.contains("deepslate")));
+        assertTrue(access.finalBlocks.values().stream()
+            .noneMatch(state -> state.is(Blocks.DEEPSLATE)));
     }
 
     @Test
@@ -133,20 +162,20 @@ class Gt6NetherLavaSpringFeatureTest {
 
     private static final class FakeAccess
             implements Gt6NetherLavaSpringFeature.LavaPlacementAccess {
-        private boolean bedrock;
+        private BlockState floorState = Blocks.NETHERRACK.defaultBlockState();
         private boolean writable = true;
         private boolean bodyWriteSucceeds = true;
         private int bedrockReads;
         private String lastBedrockRead;
         private int sealWrites;
         private int bodyWrites;
-        private final Map<String, String> finalBlocks = new HashMap<>();
+        private final Map<String, BlockState> finalBlocks = new HashMap<>();
 
         @Override
-        public boolean isBedrock(int x, int y, int z) {
+        public BlockState blockState(int x, int y, int z) {
             bedrockReads++;
             lastBedrockRead = key(x, y, z);
-            return bedrock;
+            return floorState;
         }
 
         @Override
@@ -160,9 +189,14 @@ class Gt6NetherLavaSpringFeatureTest {
         }
 
         @Override
-        public boolean setNetherrack(int x, int y, int z) {
+        public boolean setSeal(
+            int x,
+            int y,
+            int z,
+            BlockState sealState
+        ) {
             sealWrites++;
-            finalBlocks.put(key(x, y, z), "netherrack");
+            finalBlocks.put(key(x, y, z), sealState);
             return true;
         }
 
@@ -170,7 +204,7 @@ class Gt6NetherLavaSpringFeatureTest {
         public boolean setBody(int x, int y, int z, BlockState bodyState) {
             bodyWrites++;
             if (bodyWriteSucceeds) {
-                finalBlocks.put(key(x, y, z), "lava");
+                finalBlocks.put(key(x, y, z), bodyState);
             }
             return bodyWriteSucceeds;
         }

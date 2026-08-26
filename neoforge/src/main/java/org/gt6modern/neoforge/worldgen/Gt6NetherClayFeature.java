@@ -51,8 +51,8 @@ public final class Gt6NetherClayFeature extends Feature<NoneFeatureConfiguration
         BlockState clayState = clay.defaultBlockState();
         ClayPlacementAccess access = new ClayPlacementAccess() {
             @Override
-            public boolean isNetherrack(int x, int y, int z) {
-                return level.getBlockState(new BlockPos(x, y, z)).is(Blocks.NETHERRACK);
+            public BlockState blockState(int x, int y, int z) {
+                return level.getBlockState(new BlockPos(x, y, z));
             }
 
             @Override
@@ -92,12 +92,18 @@ public final class Gt6NetherClayFeature extends Feature<NoneFeatureConfiguration
         );
     }
 
+    /** Production-used exact-host predicate for the legacy Nether clay pass. */
+    static boolean isExactNetherrack(BlockState state) {
+        return state.is(Blocks.NETHERRACK);
+    }
+
     /** Production-used seam for the exact legacy y34-then-y33 column pass. */
     static boolean placeSelectedColumn(ClayPlacementAccess access, int x, int z) {
         boolean replaced = false;
         // Legacy L41: for (tY = upper; tY >= lower; tY--).
         for (int y = NetherClay.UPPER_Y; y >= NetherClay.LOWER_Y; y--) {
-            if (!access.isNetherrack(x, y, z) || !access.canWrite(x, y, z)) {
+            if (!isExactNetherrack(access.blockState(x, y, z))
+                || !access.canWrite(x, y, z)) {
                 continue;
             }
             replaced |= access.setRedClay(x, y, z);
@@ -106,7 +112,7 @@ public final class Gt6NetherClayFeature extends Feature<NoneFeatureConfiguration
     }
 
     interface ClayPlacementAccess {
-        boolean isNetherrack(int x, int y, int z);
+        BlockState blockState(int x, int y, int z);
 
         boolean canWrite(int x, int y, int z);
 

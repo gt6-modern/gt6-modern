@@ -18,8 +18,9 @@ import org.gt6modern.core.fluid.FluidId;
  *
  * <p>The dedicated {@code Gt6NetherLavaSpringFeature} keeps the D096 body-only
  * policy with a Nether biome modifier; no new block is required
- * (the body is the vanilla lava block, resolved by {@code Gt6FluidSpringFeature}
- * when the configured body id is {@code minecraft:lava}).</p>
+ * (the body is the vanilla lava block, resolved directly by
+ * {@code Gt6NetherLavaSpringFeature} when the configured body id is
+ * {@code minecraft:lava}).</p>
  */
 public final class NetherLavaSprings {
     /**

@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.worldgen.NetherClay;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
@@ -36,53 +38,85 @@ class Gt6NetherClayFeatureTest {
     }
 
     @Test
+    void exactHostIdentityAcceptsOnlyVanillaNetherrack() {
+        assertTrue(Gt6NetherClayFeature.isExactNetherrack(
+            Blocks.NETHERRACK.defaultBlockState()
+        ));
+        for (BlockState rejected : List.of(
+                Blocks.AIR.defaultBlockState(),
+                Blocks.CAVE_AIR.defaultBlockState(),
+                Blocks.VOID_AIR.defaultBlockState(),
+                Blocks.BASALT.defaultBlockState(),
+                Blocks.BLACKSTONE.defaultBlockState(),
+                Blocks.STONE.defaultBlockState(),
+                Blocks.DEEPSLATE.defaultBlockState())) {
+            assertFalse(Gt6NetherClayFeature.isExactNetherrack(rejected));
+        }
+    }
+
+    @Test
     void selectedColumnVisitsY34ThenY33AndWritesOnlyExactNetherrack() {
-        FakeAccess access = new FakeAccess("netherrack", true, true);
+        FakeAccess access = new FakeAccess(
+            Blocks.NETHERRACK.defaultBlockState(), true, true
+        );
 
         assertTrue(Gt6NetherClayFeature.placeSelectedColumn(access, 7, 11));
         assertEquals(List.of(34, 33), access.checkedYs);
         assertEquals(List.of(34, 33), access.writtenYs);
 
-        for (String rejected : List.of(
-                "air", "basalt", "blackstone", "deepslate", "stone")) {
+        for (BlockState rejected : List.of(
+                Blocks.AIR.defaultBlockState(),
+                Blocks.CAVE_AIR.defaultBlockState(),
+                Blocks.VOID_AIR.defaultBlockState(),
+                Blocks.BASALT.defaultBlockState(),
+                Blocks.BLACKSTONE.defaultBlockState(),
+                Blocks.DEEPSLATE.defaultBlockState(),
+                Blocks.STONE.defaultBlockState())) {
             FakeAccess rejectedAccess = new FakeAccess(rejected, true, true);
             assertFalse(
-                Gt6NetherClayFeature.placeSelectedColumn(rejectedAccess, 7, 11),
-                rejected
+                Gt6NetherClayFeature.placeSelectedColumn(rejectedAccess, 7, 11)
             );
-            assertTrue(rejectedAccess.writtenYs.isEmpty(), rejected);
+            assertTrue(rejectedAccess.writtenYs.isEmpty());
         }
     }
 
     @Test
     void unwritableOrFailedWritesReturnFalse() {
-        FakeAccess unwritable = new FakeAccess("netherrack", false, true);
+        FakeAccess unwritable = new FakeAccess(
+            Blocks.NETHERRACK.defaultBlockState(), false, true
+        );
         assertFalse(Gt6NetherClayFeature.placeSelectedColumn(unwritable, 0, 0));
         assertTrue(unwritable.writtenYs.isEmpty());
 
-        FakeAccess failedWrite = new FakeAccess("netherrack", true, false);
+        FakeAccess failedWrite = new FakeAccess(
+            Blocks.NETHERRACK.defaultBlockState(), true, false
+        );
         assertFalse(Gt6NetherClayFeature.placeSelectedColumn(failedWrite, 0, 0));
         assertEquals(List.of(34, 33), failedWrite.writtenYs);
     }
 
     private static final class FakeAccess
             implements Gt6NetherClayFeature.ClayPlacementAccess {
-        private final String block;
+        private final BlockState blockState;
         private final boolean writable;
         private final boolean writeSucceeds;
         private final List<Integer> checkedYs = new ArrayList<>();
         private final List<Integer> writtenYs = new ArrayList<>();
 
-        private FakeAccess(String block, boolean writable, boolean writeSucceeds) {
-            this.block = block;
+        private FakeAccess(
+            BlockState blockState,
+            boolean writable,
+            boolean writeSucceeds
+        ) {
+            this.blockState = blockState;
             this.writable = writable;
             this.writeSucceeds = writeSucceeds;
         }
 
         @Override
-        public boolean isNetherrack(int x, int y, int z) {
+        public BlockState blockState(int x, int y, int z) {
             checkedYs.add(y);
-            return "netherrack".equals(block);
+            return blockState;
         }
 
         @Override

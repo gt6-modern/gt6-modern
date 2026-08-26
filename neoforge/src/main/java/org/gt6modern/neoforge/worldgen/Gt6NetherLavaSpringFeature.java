@@ -58,8 +58,8 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         int floorY = level.getMinBuildHeight();
         LavaPlacementAccess access = new LavaPlacementAccess() {
             @Override
-            public boolean isBedrock(int x, int y, int z) {
-                return level.getBlockState(new BlockPos(x, y, z)).is(Blocks.BEDROCK);
+            public BlockState blockState(int x, int y, int z) {
+                return level.getBlockState(new BlockPos(x, y, z));
             }
 
             @Override
@@ -74,10 +74,15 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
             }
 
             @Override
-            public boolean setNetherrack(int x, int y, int z) {
+            public boolean setSeal(
+                int x,
+                int y,
+                int z,
+                BlockState sealState
+            ) {
                 return level.setBlock(
                     new BlockPos(x, y, z),
-                    Blocks.NETHERRACK.defaultBlockState(),
+                    sealState,
                     Block.UPDATE_CLIENTS
                 );
             }
@@ -146,7 +151,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                         && access.canWrite(x, sealY, z)) {
                         // Legacy L69: netherrack in the Nether (never
                         // deepslate, D100).
-                        access.setNetherrack(x, sealY, z);
+                        access.setSeal(x, sealY, z, netherrackSealState());
                     }
                     if (i > 0) {
                         int bodyY = floorY + i;
@@ -170,7 +175,17 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         int minZ,
         int floorY
     ) {
-        return access.isBedrock(minX + 8, floorY, minZ + 8);
+        return isExactBedrock(access.blockState(minX + 8, floorY, minZ + 8));
+    }
+
+    /** Production-used exact floor-host predicate for the dedicated spring. */
+    static boolean isExactBedrock(BlockState state) {
+        return state.is(Blocks.BEDROCK);
+    }
+
+    /** Production-used seal state for the legacy Nether-only branch. */
+    static BlockState netherrackSealState() {
+        return Blocks.NETHERRACK.defaultBlockState();
     }
 
     static boolean passesProbability(Random random, int probability) {
@@ -186,13 +201,13 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
     }
 
     interface LavaPlacementAccess {
-        boolean isBedrock(int x, int y, int z);
+        BlockState blockState(int x, int y, int z);
 
         boolean isSolid(int x, int y, int z);
 
         boolean canWrite(int x, int y, int z);
 
-        boolean setNetherrack(int x, int y, int z);
+        boolean setSeal(int x, int y, int z, BlockState sealState);
 
         boolean setBody(int x, int y, int z, BlockState bodyState);
     }
