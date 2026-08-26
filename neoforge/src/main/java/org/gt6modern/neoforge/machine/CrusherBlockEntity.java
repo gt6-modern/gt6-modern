@@ -22,8 +22,10 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.energy.KineticEnergyBuffer;
+import org.gt6modern.core.energy.KineticPhase;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingStateMachine;
 import org.gt6modern.core.machine.ProcessingStateSnapshot;
@@ -41,12 +43,14 @@ import org.gt6modern.neoforge.energy.KineticPacketEnergyAdapter;
 
 /** Server-authoritative platform owner for the first Crusher state machine. */
 public final class CrusherBlockEntity extends BlockEntity implements MenuProvider {
-    static final int PERSISTENCE_SCHEMA_VERSION = 2;
+    static final int PERSISTENCE_SCHEMA_VERSION = 3;
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String INVENTORY = "inventory";
     private static final String PROCESSING = "processing";
     private static final String KINETIC_ENERGY = "kinetic_energy";
+    private static final String AWAITING_PULL = "awaiting_pull";
+    private static final String LAST_KU_PHASE = "last_ku_phase";
 
     private final ProcessingStateMachine processing = new ProcessingStateMachine();
     private final CrusherInventory inventory;
@@ -79,6 +83,8 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         }
     };
     private long observedServerTicks;
+    private boolean awaitingPull;
+    private KineticPhase lastObservedKineticPhase;
 
     public CrusherBlockEntity(BlockPos pos, BlockState state) {
         this(Gt6BlockEntities.KINETIC_CRUSHER.get(), pos, state);
@@ -184,6 +190,9 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
                 ))
                 .ifPresent(recipe -> storage.tryStart(processing, recipe));
         }
+        boolean pullAfterPush = awaitingPull
+            && lastObservedKineticPhase == KineticPhase.PUSH
+            && kineticEnergy.lastPhase().orElse(null) == KineticPhase.PULL;
         if (processing.state().phase() != ProcessingPhase.IDLE) {
             long required = processing.state().selectedRecipeId()
                 .flatMap(recipes::findById)
@@ -191,8 +200,11 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
                 .map(requirement -> requirement.unitsPerTick())
                 .orElse(0L);
             boolean powered = required > 0 && kineticEnergy.consumeExact(required, false);
-            storage.tick(processing, powered);
+            storage.tick(processing, powered, pullAfterPush);
+            awaitingPull = processing.state().phase() == ProcessingPhase.AWAITING_COMPLETION
+                || processing.state().phase() == ProcessingPhase.OUTPUT_BLOCKED;
         }
+        lastObservedKineticPhase = kineticEnergy.lastPhase().orElse(null);
         if (!processing.state().equals(before) || kineticEnergy.storedUnits() != energyBefore) {
             setChanged();
         }
@@ -266,6 +278,10 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         machine.put(INVENTORY, inventory.serializeNBT(registries));
         machine.put(PROCESSING, ProcessingSnapshotNbt.write(processing.state()));
         machine.put(KINETIC_ENERGY, KineticEnergyNbt.write(kineticEnergy.snapshot()));
+        machine.putBoolean(AWAITING_PULL, awaitingPull);
+        if (awaitingPull && lastObservedKineticPhase != null) {
+            machine.putString(LAST_KU_PHASE, lastObservedKineticPhase.persistentName());
+        }
         return machine;
     }
 
@@ -277,15 +293,29 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
             throw new IllegalArgumentException("Incomplete Crusher persistent state");
         }
 
-        ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(
-            machine.getCompound(PROCESSING)
-        );
+        ItemStackHandler restoredInventory = new ItemStackHandler(CrusherInventory.SLOT_COUNT);
+        restoredInventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
+        ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(machine.getCompound(PROCESSING));
         var restoredKinetic = KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY));
         KineticEnergyBuffer validatedKinetic = new KineticEnergyBuffer(16, 32, 64, 64);
         validatedKinetic.restore(restoredKinetic);
+        if (!machine.contains(AWAITING_PULL, Tag.TAG_BYTE)) {
+            throw new IllegalArgumentException("Missing Crusher completion gate");
+        }
+        boolean restoredAwaitingPull = machine.getBoolean(AWAITING_PULL);
+        KineticPhase restoredLastObservedPhase = machine.contains(LAST_KU_PHASE, Tag.TAG_STRING)
+            ? KineticPhase.parse(machine.getString(LAST_KU_PHASE)) : null;
+        boolean gatePhase = restored.phase() == ProcessingPhase.AWAITING_COMPLETION
+            || restored.phase() == ProcessingPhase.OUTPUT_BLOCKED;
+        if (restoredAwaitingPull != gatePhase || (gatePhase && restoredLastObservedPhase == null)
+            || (!gatePhase && restoredLastObservedPhase != null)) {
+            throw new IllegalArgumentException("Invalid Crusher completion gate state");
+        }
         inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
         processing.restoreState(restored);
         kineticEnergy.restore(restoredKinetic);
+        awaitingPull = restoredAwaitingPull;
+        lastObservedKineticPhase = restoredLastObservedPhase;
     }
 
     private static int syncInt(long value) {

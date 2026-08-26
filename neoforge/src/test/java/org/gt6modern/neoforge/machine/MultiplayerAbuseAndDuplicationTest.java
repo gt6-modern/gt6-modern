@@ -19,6 +19,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
@@ -71,9 +73,10 @@ class MultiplayerAbuseAndDuplicationTest {
     void chunkUnloadReloadAtBlockedCompletionCommitsPendingOutputOnce() {
         CrusherBlockEntity crusher = crusher();
         crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
-        crusher.tickProcessing(RECIPES, 16);
+        sendPacket(crusher, 16); crusher.tickPoweredProcessing(RECIPES);
         crusher.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 63));
-        runTicks(crusher, StarterProcessingRecipes.COPPER_ORE.durationTicks() - 1);
+        for (int tick = 1; tick < StarterProcessingRecipes.COPPER_ORE.durationTicks(); tick++) { sendPacket(crusher, 16); crusher.tickPoweredProcessing(RECIPES); }
+        sendPacket(crusher, -16); crusher.tickPoweredProcessing(RECIPES);
         assertEquals(ProcessingPhase.OUTPUT_BLOCKED, crusher.processingState().phase());
 
         CompoundTag unloadedState = crusher.saveMachineData(REGISTRIES);
@@ -84,7 +87,8 @@ class MultiplayerAbuseAndDuplicationTest {
             63,
             reloaded.inventory().outputView().extractItem(0, 63, false).getCount()
         );
-        reloaded.tickProcessing(RECIPES, 16);
+        sendPacket(reloaded, 16); reloaded.tickPoweredProcessing(RECIPES);
+        sendPacket(reloaded, -16); reloaded.tickPoweredProcessing(RECIPES);
         assertEquals(2, reloaded.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
 
         CompoundTag completedState = reloaded.saveMachineData(REGISTRIES);
@@ -143,6 +147,10 @@ class MultiplayerAbuseAndDuplicationTest {
         for (long tick = 0; tick < count; tick++) {
             crusher.tickProcessing(RECIPES, 16);
         }
+    }
+
+    private static void sendPacket(CrusherBlockEntity crusher, long size) {
+        assertEquals(1, crusher.kineticHandler(Direction.SOUTH).receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, size, 1), false));
     }
 
     private static CrusherBlockEntity crusher() {

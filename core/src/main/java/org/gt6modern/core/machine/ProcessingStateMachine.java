@@ -8,7 +8,7 @@ import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 
 /**
- * Pure-core lifecycle for one non-parallel processing machine.
+ * Pure-core lifecycle for one processing machine.
  *
  * <p>The platform owns inventory transactions. It preflights storage, calls {@link #tryStart}, and
  * commits the declared recipe input in the same server-thread operation. It may accept a
@@ -42,21 +42,35 @@ public final class ProcessingStateMachine {
 
     /** Starts only when the supplied semantic storage snapshot contains the recipe input. */
     public boolean tryStart(ProcessingRecipe recipe, MaterialFormStack availableInput) {
+        return tryStart(recipe, availableInput, 1);
+    }
+
+    /** Starts one bounded batch, scaling only work and buffered deterministic outputs. */
+    public boolean tryStart(ProcessingRecipe recipe, MaterialFormStack availableInput, int batchCount) {
         Objects.requireNonNull(recipe, "recipe");
         Objects.requireNonNull(availableInput, "availableInput");
         if (state.phase() != ProcessingPhase.IDLE) {
             throw new IllegalStateException("Cannot start a recipe while processing is active");
         }
+        if (batchCount <= 0) {
+            throw new IllegalArgumentException("Batch count must be positive");
+        }
+        long requiredInput = Math.multiplyExact(recipe.input().itemCount(), batchCount);
         if (!availableInput.variant().equals(recipe.input().variant())
-            || availableInput.itemCount() < recipe.input().itemCount()) {
+            || availableInput.itemCount() < requiredInput) {
             return false;
         }
+        List<MaterialFormStack> outputs = recipe.outputs().stream()
+            .map(output -> new MaterialFormStack(
+                output.variant(), Math.multiplyExact(output.itemCount(), batchCount)
+            ))
+            .toList();
         state = new ProcessingStateSnapshot(
             ProcessingPhase.PROCESSING,
             Optional.of(recipe.id()),
-            recipe.outputs(),
+            outputs,
             0,
-            recipe.durationTicks()
+            Math.multiplyExact(recipe.durationTicks(), batchCount)
         );
         return true;
     }
@@ -66,6 +80,18 @@ public final class ProcessingStateMachine {
      * preflighted; otherwise the full-progress state remains explicitly blocked.
      */
     public ProcessingTickResult tick(boolean workAvailable, boolean outputsFit) {
+        return tick(workAvailable, outputsFit, true);
+    }
+
+    /**
+     * Advances one tick and, once work is complete, requires the caller's explicit completion
+     * signal before exposing buffered outputs.
+     */
+    public ProcessingTickResult tick(
+        boolean workAvailable,
+        boolean outputsFit,
+        boolean completionAllowed
+    ) {
         if (state.phase() == ProcessingPhase.IDLE) {
             return result(ProcessingTickEvent.IDLE, List.of());
         }
@@ -73,8 +99,16 @@ public final class ProcessingStateMachine {
             return result(ProcessingTickEvent.PAUSED, List.of());
         }
 
+        if (state.phase() == ProcessingPhase.AWAITING_COMPLETION) {
+            if (!completionAllowed) {
+                return result(ProcessingTickEvent.PAUSED, List.of());
+            }
+            return outputsFit ? complete() : blockOutput();
+        }
         if (state.phase() == ProcessingPhase.OUTPUT_BLOCKED) {
-            return outputsFit ? complete() : result(ProcessingTickEvent.OUTPUT_BLOCKED, List.of());
+            return outputsFit && completionAllowed
+                ? complete()
+                : result(ProcessingTickEvent.OUTPUT_BLOCKED, List.of());
         }
 
         long nextProgress = state.progressTicks() + 1;
@@ -90,13 +124,24 @@ public final class ProcessingStateMachine {
         }
 
         state = new ProcessingStateSnapshot(
-            ProcessingPhase.OUTPUT_BLOCKED,
+            ProcessingPhase.AWAITING_COMPLETION,
             state.selectedRecipeId(),
             state.pendingOutputs(),
             state.durationTicks(),
             state.durationTicks()
         );
-        return outputsFit ? complete() : result(ProcessingTickEvent.OUTPUT_BLOCKED, List.of());
+        if (!completionAllowed) {
+            return result(ProcessingTickEvent.PAUSED, List.of());
+        }
+        return outputsFit ? complete() : blockOutput();
+    }
+
+    private ProcessingTickResult blockOutput() {
+        state = new ProcessingStateSnapshot(
+            ProcessingPhase.OUTPUT_BLOCKED,
+            state.selectedRecipeId(), state.pendingOutputs(), state.progressTicks(), state.durationTicks()
+        );
+        return result(ProcessingTickEvent.OUTPUT_BLOCKED, List.of());
     }
 
     private ProcessingTickResult complete() {

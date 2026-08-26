@@ -42,8 +42,9 @@ public record ProcessingStateSnapshot(
             if (phase == ProcessingPhase.PROCESSING && progressTicks >= durationTicks) {
                 throw new IllegalArgumentException("Processing state must be below its duration");
             }
-            if (phase == ProcessingPhase.OUTPUT_BLOCKED && progressTicks != durationTicks) {
-                throw new IllegalArgumentException("Blocked output state must be at full progress");
+            if ((phase == ProcessingPhase.OUTPUT_BLOCKED || phase == ProcessingPhase.AWAITING_COMPLETION)
+                && progressTicks != durationTicks) {
+                throw new IllegalArgumentException("Completed processing state must be at full progress");
             }
         }
     }

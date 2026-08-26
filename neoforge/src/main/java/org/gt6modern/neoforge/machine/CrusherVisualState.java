@@ -20,6 +20,7 @@ public enum CrusherVisualState implements StringRepresentable {
         return switch (phase) {
             case IDLE -> IDLE;
             case PROCESSING -> PROCESSING;
+            case AWAITING_COMPLETION -> PROCESSING;
             case OUTPUT_BLOCKED -> OUTPUT_BLOCKED;
         };
     }

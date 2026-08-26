@@ -15,6 +15,7 @@ import org.gt6modern.core.recipe.ProcessingRecipe;
 
 /** Applies pure-core start and completion transitions to Crusher storage without interleaving. */
 public final class CrusherStorageAdapter {
+    static final int TIER_ONE_PARALLEL_CAP = 4;
     private final CrusherInventory inventory;
     private final Function<MaterialFormStack, ItemStack> outputAdapter;
 
@@ -34,22 +35,42 @@ public final class CrusherStorageAdapter {
         }
 
         Optional<MaterialFormStack> input = inventory.semanticInput();
-        if (input.isEmpty() || !outputsFit(recipe.outputs())) {
+        if (input.isEmpty()) {
             return false;
         }
-        if (!machine.tryStart(recipe, input.orElseThrow())) {
-            return false;
+        MaterialFormStack available = input.orElseThrow();
+        int maximumByInput = Math.toIntExact(Math.min(
+            TIER_ONE_PARALLEL_CAP,
+            available.itemCount() / recipe.input().itemCount()
+        ));
+        for (int batchCount = maximumByInput; batchCount >= 1; batchCount--) {
+            List<MaterialFormStack> outputs = scaledOutputs(recipe.outputs(), batchCount);
+            if (!outputsFit(outputs)) {
+                continue;
+            }
+            if (machine.tryStart(recipe, available, batchCount)) {
+                inventory.consumeInputExact(Math.toIntExact(
+                    Math.multiplyExact(recipe.input().itemCount(), batchCount)
+                ));
+                return true;
+            }
         }
-
-        inventory.consumeInputExact(Math.toIntExact(recipe.input().itemCount()));
-        return true;
+        return false;
     }
 
     public ProcessingTickResult tick(ProcessingStateMachine machine, boolean workAvailable) {
+        return tick(machine, workAvailable, true);
+    }
+
+    public ProcessingTickResult tick(
+        ProcessingStateMachine machine,
+        boolean workAvailable,
+        boolean completionAllowed
+    ) {
         Objects.requireNonNull(machine, "machine");
         boolean outputsFit = machine.state().phase() != ProcessingPhase.IDLE
             && outputsFit(machine.state().pendingOutputs());
-        ProcessingTickResult result = machine.tick(workAvailable, outputsFit);
+        ProcessingTickResult result = machine.tick(workAvailable, outputsFit, completionAllowed);
         if (result.event() == ProcessingTickEvent.COMPLETED) {
             insertOutputsExact(result.completedOutputs());
         }
@@ -61,6 +82,15 @@ public final class CrusherStorageAdapter {
             throw new IllegalArgumentException("Starter Crusher storage supports one output stack");
         }
         return inventory.canAcceptOutput(outputAdapter.apply(outputs.getFirst()));
+    }
+
+    private static List<MaterialFormStack> scaledOutputs(
+        List<MaterialFormStack> outputs,
+        int batchCount
+    ) {
+        return outputs.stream().map(output -> new MaterialFormStack(
+            output.variant(), Math.multiplyExact(output.itemCount(), batchCount)
+        )).toList();
     }
 
     private void insertOutputsExact(List<MaterialFormStack> outputs) {
