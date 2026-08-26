@@ -7,7 +7,7 @@ READY_FOR_REVIEW R4 (awaiting controller-owned exact-HEAD remote validation)
 ## Base and head
 
 - Base: `bbd203901effa6146fefb827618fa6f26663fe59`
-- Product/test handoff head: `73987399b687a2783bfa32342752e7e53ba6f5ef`
+- Product/test handoff head: `6b5190166bd9b42e8d00bf1500ac2b07e28a50cc`
 
 ## Changed
 
@@ -72,7 +72,7 @@ completion, preserving exactly-once output semantics.
   32/64 whole packets, depletion and snapshot phase preservation.
 - M-1: this report is bound to the immutable R4 handoff head above. The prior
   remote full-suite/build evidence applies only to `7996b972`; the controller
-  must record separate exact-`73987399` remote `test` and `build` outcomes.
+  must record separate exact-`6b519016` remote `test` and `build` outcomes.
 
 ## Untested scope
 
