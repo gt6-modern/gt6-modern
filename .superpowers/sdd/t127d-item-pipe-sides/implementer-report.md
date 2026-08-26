@@ -129,3 +129,16 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   org.gt6modern.neoforge.transport.BrassItemPipeBlockEntityTest` compiled all
   sources but stopped before assertions at the local NeoForge Gradle Test
   Executor startup `InvocationTargetException`.
+
+## Latest-main integration
+
+- `VALIDATED_BASE`: `ccfd13c5a472a7fc1e33b24dc438baccc5ca23ec`.
+- Integrated the merged Seat A Crusher work by an ordinary merge commit
+  `2774df6539fd1bdba25251cb9cbd2d0da8bfd948` (parents
+  `940f031e0345cf508cdcee41707da21f29b693dc` and
+  `ccfd13c5a472a7fc1e33b24dc438baccc5ca23ec`). No conflicts occurred.
+- The final product tree retains only the Seat B Brass item-pipe production,
+  test, topic, and this report paths when compared with the validated base.
+- This Windows seat did not run Java/Gradle validation after integration;
+  status is `UNVALIDATED_REMOTE`. The controller must run full `test` and a
+  separate `build` on 192.168.88.9 at the final pushed commit.
