@@ -8,7 +8,7 @@ import java.util.Locale;
  * rack (legacy WorldgenRacks, Loader_Worldgen.java L619, MTE block 32757).
  * Mirrors the 24-branch switch verbatim. Every payload is DECORATIVE CONTENT
  * of a surface rack (R6 boundary, D098): racks drop the corresponding GT
- * material form (or flint item) but register NO ore block and open NO ore
+ * material form or reviewed vanilla item but register NO ore block and open NO ore
  * registration lane. A rack carrying an AncientDebris raw-ore/rock payload is
  * explicitly NOT a NetherBedrockOre / small-ore registration and therefore does
  * not violate D098's parity-by-absence ruling for ancientdebris.
