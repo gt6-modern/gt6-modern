@@ -256,61 +256,81 @@ class BrassItemPipeBlockEntityTest {
     @Test
     void futureOrIncompleteStateFailsClosed() {
         BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
-        CompoundTag future = pipe.savePipeData(REGISTRIES);
+        pipe.itemHandler(Direction.SOUTH).insertItem(
+            0,
+            new ItemStack(Items.GOLD_INGOT, 13),
+            false
+        );
+        pipe.cycleSideConfiguration(Direction.NORTH);
+        pipe.cycleSideConfiguration(Direction.EAST);
+        pipe.cycleSideConfiguration(Direction.EAST);
+        pipe.incrementTransferCounter(60);
+        CompoundTag expected = pipe.savePipeData(REGISTRIES);
+
+        CompoundTag future = malformedState(expected);
         future.putInt("schema_version", 3);
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(future, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, future);
 
-        CompoundTag incomplete = new CompoundTag();
-        incomplete.putInt("schema_version", 1);
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(incomplete, REGISTRIES)
-        );
+        CompoundTag incomplete = malformedState(expected);
+        incomplete.remove("inventory");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, incomplete);
 
-        CompoundTag invalidMask = pipe.savePipeData(REGISTRIES);
+        CompoundTag invalidMask = malformedState(expected);
         invalidMask.putInt("disabled_inputs", 64);
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(invalidMask, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, invalidMask);
 
-        CompoundTag missingInputMask = pipe.savePipeData(REGISTRIES);
+        CompoundTag missingInputMask = malformedState(expected);
         missingInputMask.remove("disabled_inputs");
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(missingInputMask, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingInputMask);
 
-        CompoundTag missingOutputMask = pipe.savePipeData(REGISTRIES);
+        CompoundTag missingOutputMask = malformedState(expected);
         missingOutputMask.remove("disabled_outputs");
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(missingOutputMask, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingOutputMask);
 
-        CompoundTag invalidDirection = pipe.savePipeData(REGISTRIES);
+        CompoundTag invalidDirection = malformedState(expected);
         invalidDirection.putString("received_from", "diagonal");
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(invalidDirection, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, invalidDirection);
 
-        CompoundTag negativeCounter = pipe.savePipeData(REGISTRIES);
+        CompoundTag negativeCounter = malformedState(expected);
         negativeCounter.putInt("transfers", -1);
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> pipe.loadPipeData(negativeCounter, REGISTRIES)
-        );
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, negativeCounter);
 
-        CompoundTag excessCounter = pipe.savePipeData(REGISTRIES);
+        CompoundTag excessCounter = malformedState(expected);
         excessCounter.putInt("transfers", 2);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, excessCounter);
+    }
+
+    private static void assertRejectedStateLeavesPipeUnchanged(
+        BrassItemPipeBlockEntity pipe,
+        CompoundTag expected,
+        CompoundTag malformed
+    ) {
         assertThrows(
             IllegalArgumentException.class,
-            () -> pipe.loadPipeData(excessCounter, REGISTRIES)
+            () -> pipe.loadPipeData(malformed, REGISTRIES)
         );
+        assertEquals(expected, pipe.savePipeData(REGISTRIES));
+        assertEquals(13, pipe.itemHandler(null).getStackInSlot(0).getCount());
+        assertTrue(pipe.itemHandler(null).getStackInSlot(0).is(Items.GOLD_INGOT));
+        assertEquals(Direction.SOUTH, pipe.receivedFrom());
+        assertEquals(sideMask(Direction.EAST), pipe.disabledInputs());
+        assertEquals(sideMask(Direction.NORTH), pipe.disabledOutputs());
+        assertFalse(pipe.capacityAvailable(60));
+    }
+
+    private static CompoundTag malformedState(CompoundTag expected) {
+        BrassItemPipeBlockEntity replacement = pipe(BlockPos.ZERO);
+        replacement.itemHandler(null).insertItem(
+            0,
+            new ItemStack(Items.DIAMOND, 31),
+            false
+        );
+        CompoundTag malformed = expected.copy();
+        malformed.put(
+            "inventory",
+            replacement.savePipeData(REGISTRIES).getCompound("inventory").copy()
+        );
+        return malformed;
     }
 
     @Test

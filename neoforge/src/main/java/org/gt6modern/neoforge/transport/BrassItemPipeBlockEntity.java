@@ -322,31 +322,40 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             || !data.contains(TRANSFERS, Tag.TAG_INT)) {
             throw new IllegalArgumentException("Incomplete Brass Item Pipe state");
         }
-        inventory.deserializeNBT(registries, data.getCompound(INVENTORY));
-        receivedFrom = data.contains(RECEIVED_FROM, Tag.TAG_STRING)
+        Direction loadedReceivedFrom = data.contains(RECEIVED_FROM, Tag.TAG_STRING)
             ? Direction.byName(data.getString(RECEIVED_FROM))
             : null;
-        if (data.contains(RECEIVED_FROM, Tag.TAG_STRING) && receivedFrom == null) {
+        if (data.contains(RECEIVED_FROM, Tag.TAG_STRING) && loadedReceivedFrom == null) {
             throw new IllegalArgumentException("Invalid saved item-pipe side");
         }
-        counterWindow = data.getLong(COUNTER_WINDOW);
-        transfersThisWindow = data.getInt(TRANSFERS);
-        if (transfersThisWindow < 0
-            || transfersThisWindow > TRANSFER_CAPACITY_PER_SECOND) {
+        long loadedCounterWindow = data.getLong(COUNTER_WINDOW);
+        int loadedTransfers = data.getInt(TRANSFERS);
+        if (loadedTransfers < 0 || loadedTransfers > TRANSFER_CAPACITY_PER_SECOND) {
             throw new IllegalArgumentException("Invalid item-pipe transfer counter");
         }
+        int loadedDisabledInputs;
+        int loadedDisabledOutputs;
         if (schema == 1) {
-            disabledInputs = 0;
-            disabledOutputs = 0;
+            loadedDisabledInputs = 0;
+            loadedDisabledOutputs = 0;
         } else {
             if (!data.contains(DISABLED_INPUTS, Tag.TAG_INT)
                 || !data.contains(DISABLED_OUTPUTS, Tag.TAG_INT)) {
                 throw new IllegalArgumentException("Incomplete item-pipe side configuration");
             }
-            disabledInputs = data.getInt(DISABLED_INPUTS);
-            disabledOutputs = data.getInt(DISABLED_OUTPUTS);
-            validateSideMasks(disabledInputs, disabledOutputs);
+            loadedDisabledInputs = data.getInt(DISABLED_INPUTS);
+            loadedDisabledOutputs = data.getInt(DISABLED_OUTPUTS);
+            validateSideMasks(loadedDisabledInputs, loadedDisabledOutputs);
         }
+        ItemStackHandler loadedInventory = new ItemStackHandler(1);
+        loadedInventory.deserializeNBT(registries, data.getCompound(INVENTORY));
+
+        inventory.setStackInSlot(0, loadedInventory.getStackInSlot(0));
+        receivedFrom = loadedReceivedFrom;
+        counterWindow = loadedCounterWindow;
+        transfersThisWindow = loadedTransfers;
+        disabledInputs = loadedDisabledInputs;
+        disabledOutputs = loadedDisabledOutputs;
     }
 
     @Override
