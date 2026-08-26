@@ -4,14 +4,17 @@ package org.gt6modern.neoforge.transport;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -36,15 +39,19 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     public static final long STEP_SIZE = 32_768;
     public static final int TRANSFER_CAPACITY_PER_SECOND = 1;
     private static final int ATTEMPT_INTERVAL_TICKS = 10;
-    private static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final int PERSISTENCE_SCHEMA_VERSION = 2;
     private static final String PIPE_DATA = "gt6modern_item_pipe";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String INVENTORY = "inventory";
     private static final String RECEIVED_FROM = "received_from";
     private static final String COUNTER_WINDOW = "counter_window";
     private static final String TRANSFERS = "transfers";
+    private static final String DISABLED_INPUTS = "disabled_inputs";
+    private static final String DISABLED_OUTPUTS = "disabled_outputs";
     private static final String ATTACHMENTS = "gt6modern_attachments";
     private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
+    private static final String SIDE_CONFIGURATION = "gt6modern_item_pipe_sides";
+    private static final int VALID_SIDE_MASK = 0b11_1111;
 
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
@@ -58,6 +65,8 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         this::attachmentChanged
     );
     private Direction receivedFrom;
+    private int disabledInputs;
+    private int disabledOutputs;
     private long counterWindow = Long.MIN_VALUE;
     private int transfersThisWindow;
     private long observedServerTicks;
@@ -106,6 +115,37 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
 
     public long observedServerTicks() {
         return observedServerTicks;
+    }
+
+    /**
+     * Cycles one face through the legacy empty-hand temporary-tool states:
+     * open, input-only, output-only and closed. Physical connectivity is not
+     * part of this state; these masks gate transfer direction only.
+     */
+    void cycleSideConfiguration(Direction side) {
+        int bit = sideBit(side);
+        boolean inputDisabled = (disabledInputs & bit) != 0;
+        boolean outputDisabled = (disabledOutputs & bit) != 0;
+        if (!inputDisabled && !outputDisabled) {
+            disabledOutputs |= bit;
+        } else if (!inputDisabled) {
+            disabledInputs |= bit;
+            disabledOutputs &= ~bit;
+        } else if (!outputDisabled) {
+            disabledOutputs |= bit;
+        } else {
+            disabledInputs &= ~bit;
+            disabledOutputs &= ~bit;
+        }
+        sideConfigurationChanged();
+    }
+
+    int disabledInputs() {
+        return disabledInputs;
+    }
+
+    int disabledOutputs() {
+        return disabledOutputs;
     }
 
     public static void serverTick(
@@ -189,12 +229,32 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         IItemHandler source,
         Direction excludedSide
     ) {
+        return sendToAdjacentInventory(source, excludedSide, side -> {
+            BlockPos neighborPosition = getBlockPos().relative(side);
+            BlockEntity neighbor = level.getBlockEntity(neighborPosition);
+            if (neighbor instanceof TypedTransportNodeHost typed
+                && transportType().familyId().equals(typed.transportType().familyId())) {
+                return null;
+            }
+            return level.getCapability(
+                Capabilities.ItemHandler.BLOCK,
+                neighborPosition,
+                side.getOpposite()
+            );
+        });
+    }
+
+    int sendToAdjacentInventory(
+        IItemHandler source,
+        Direction excludedSide,
+        Function<Direction, IItemHandler> destinationForSide
+    ) {
         ItemStack candidate = source.getStackInSlot(0);
         if (candidate.isEmpty()) {
             return 0;
         }
         for (Direction side : Direction.values()) {
-            if (side == excludedSide) {
+            if (side == excludedSide || isOutputDisabled(side)) {
                 continue;
             }
             if (!attachments.allowsItemExtract(
@@ -203,17 +263,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
                 )) {
                 continue;
             }
-            BlockPos neighborPosition = getBlockPos().relative(side);
-            BlockEntity neighbor = level.getBlockEntity(neighborPosition);
-            if (neighbor instanceof TypedTransportNodeHost typed
-                && transportType().familyId().equals(typed.transportType().familyId())) {
-                continue;
-            }
-            IItemHandler destination = level.getCapability(
-                Capabilities.ItemHandler.BLOCK,
-                neighborPosition,
-                side.getOpposite()
-            );
+            IItemHandler destination = destinationForSide.apply(side);
             if (destination != null) {
                 int moved = TransactionalItemTransfer.move(source, 0, destination, 64);
                 if (moved > 0) {
@@ -224,12 +274,12 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         return 0;
     }
 
-    private boolean capacityAvailable(long gameTime) {
+    boolean capacityAvailable(long gameTime) {
         prepareCounterWindow(gameTime);
         return transfersThisWindow < TRANSFER_CAPACITY_PER_SECOND;
     }
 
-    private void incrementTransferCounter(long gameTime) {
+    void incrementTransferCounter(long gameTime) {
         prepareCounterWindow(gameTime);
         transfersThisWindow = Math.addExact(transfersThisWindow, 1);
         setChanged();
@@ -243,6 +293,10 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         }
     }
 
+    Direction receivedFrom() {
+        return receivedFrom;
+    }
+
     CompoundTag savePipeData(HolderLookup.Provider registries) {
         CompoundTag data = new CompoundTag();
         data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
@@ -252,13 +306,16 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         }
         data.putLong(COUNTER_WINDOW, counterWindow);
         data.putInt(TRANSFERS, transfersThisWindow);
+        data.putInt(DISABLED_INPUTS, disabledInputs);
+        data.putInt(DISABLED_OUTPUTS, disabledOutputs);
         return data;
     }
 
     void loadPipeData(CompoundTag data, HolderLookup.Provider registries) {
-        if (data.getInt(SCHEMA_VERSION) != PERSISTENCE_SCHEMA_VERSION) {
+        int schema = data.getInt(SCHEMA_VERSION);
+        if (schema != 1 && schema != PERSISTENCE_SCHEMA_VERSION) {
             throw new IllegalArgumentException(
-                "Unsupported Brass Item Pipe schema: " + data.getInt(SCHEMA_VERSION)
+                "Unsupported Brass Item Pipe schema: " + schema
             );
         }
         if (!data.contains(INVENTORY, Tag.TAG_COMPOUND)
@@ -266,19 +323,67 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             || !data.contains(TRANSFERS, Tag.TAG_INT)) {
             throw new IllegalArgumentException("Incomplete Brass Item Pipe state");
         }
-        inventory.deserializeNBT(registries, data.getCompound(INVENTORY));
-        receivedFrom = data.contains(RECEIVED_FROM, Tag.TAG_STRING)
+        if (data.contains(RECEIVED_FROM) && !data.contains(RECEIVED_FROM, Tag.TAG_STRING)) {
+            throw new IllegalArgumentException("Invalid saved item-pipe side type");
+        }
+        Direction loadedReceivedFrom = data.contains(RECEIVED_FROM, Tag.TAG_STRING)
             ? Direction.byName(data.getString(RECEIVED_FROM))
             : null;
-        if (data.contains(RECEIVED_FROM, Tag.TAG_STRING) && receivedFrom == null) {
+        if (data.contains(RECEIVED_FROM, Tag.TAG_STRING) && loadedReceivedFrom == null) {
             throw new IllegalArgumentException("Invalid saved item-pipe side");
         }
-        counterWindow = data.getLong(COUNTER_WINDOW);
-        transfersThisWindow = data.getInt(TRANSFERS);
-        if (transfersThisWindow < 0
-            || transfersThisWindow > TRANSFER_CAPACITY_PER_SECOND) {
+        long loadedCounterWindow = data.getLong(COUNTER_WINDOW);
+        int loadedTransfers = data.getInt(TRANSFERS);
+        if (loadedTransfers < 0 || loadedTransfers > TRANSFER_CAPACITY_PER_SECOND) {
             throw new IllegalArgumentException("Invalid item-pipe transfer counter");
         }
+        int loadedDisabledInputs;
+        int loadedDisabledOutputs;
+        if (schema == 1) {
+            loadedDisabledInputs = 0;
+            loadedDisabledOutputs = 0;
+        } else {
+            if (!data.contains(DISABLED_INPUTS, Tag.TAG_INT)
+                || !data.contains(DISABLED_OUTPUTS, Tag.TAG_INT)) {
+                throw new IllegalArgumentException("Incomplete item-pipe side configuration");
+            }
+            loadedDisabledInputs = data.getInt(DISABLED_INPUTS);
+            loadedDisabledOutputs = data.getInt(DISABLED_OUTPUTS);
+            validateSideMasks(loadedDisabledInputs, loadedDisabledOutputs);
+        }
+        ItemStackHandler loadedInventory = readInventory(data.getCompound(INVENTORY), registries);
+
+        inventory.setStackInSlot(0, loadedInventory.getStackInSlot(0));
+        receivedFrom = loadedReceivedFrom;
+        counterWindow = loadedCounterWindow;
+        transfersThisWindow = loadedTransfers;
+        disabledInputs = loadedDisabledInputs;
+        disabledOutputs = loadedDisabledOutputs;
+    }
+
+    private static ItemStackHandler readInventory(
+        CompoundTag savedInventory,
+        HolderLookup.Provider registries
+    ) {
+        if (!savedInventory.contains("Size", Tag.TAG_INT)
+            || savedInventory.getInt("Size") != 1
+            || !savedInventory.contains("Items", Tag.TAG_LIST)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory");
+        }
+        ListTag items = savedInventory.getList("Items", Tag.TAG_COMPOUND);
+        if (items.size() > 1) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory slots");
+        }
+        if (items.size() == 1 && (!items.getCompound(0).contains("Slot", Tag.TAG_INT)
+            || items.getCompound(0).getInt("Slot") != 0)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory slot");
+        }
+        ItemStackHandler loadedInventory = new ItemStackHandler(1);
+        loadedInventory.deserializeNBT(registries, savedInventory);
+        if (!loadedInventory.serializeNBT(registries).equals(savedInventory)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory entry");
+        }
+        return loadedInventory;
     }
 
     @Override
@@ -304,12 +409,14 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        tag.put(SIDE_CONFIGURATION, sideConfigurationTag());
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         applyAttachmentVisuals(tag);
+        applySideConfigurationUpdate(tag);
     }
 
     @Override
@@ -349,6 +456,67 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         }
     }
 
+    private void sideConfigurationChanged() {
+        setChanged();
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+    }
+
+    private CompoundTag sideConfigurationTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt(DISABLED_INPUTS, disabledInputs);
+        tag.putInt(DISABLED_OUTPUTS, disabledOutputs);
+        return tag;
+    }
+
+    private void applySideConfigurationUpdate(CompoundTag tag) {
+        if (!tag.contains(SIDE_CONFIGURATION, Tag.TAG_COMPOUND)) {
+            return;
+        }
+        CompoundTag configuration = tag.getCompound(SIDE_CONFIGURATION);
+        if (!configuration.contains(DISABLED_INPUTS, Tag.TAG_INT)
+            || !configuration.contains(DISABLED_OUTPUTS, Tag.TAG_INT)) {
+            return;
+        }
+        int inputs = configuration.getInt(DISABLED_INPUTS);
+        int outputs = configuration.getInt(DISABLED_OUTPUTS);
+        try {
+            validateSideMasks(inputs, outputs);
+        } catch (IllegalArgumentException ignored) {
+            return;
+        }
+        disabledInputs = inputs;
+        disabledOutputs = outputs;
+    }
+
+    private boolean isInputDisabled(Direction side) {
+        return (disabledInputs & sideBit(side)) != 0;
+    }
+
+    private boolean isOutputDisabled(Direction side) {
+        return (disabledOutputs & sideBit(side)) != 0;
+    }
+
+    private static void validateSideMasks(int inputs, int outputs) {
+        if ((inputs & ~VALID_SIDE_MASK) != 0 || (outputs & ~VALID_SIDE_MASK) != 0) {
+            throw new IllegalArgumentException("Invalid item-pipe side mask");
+        }
+    }
+
+    private static int sideBit(Direction side) {
+        return switch (java.util.Objects.requireNonNull(side, "side")) {
+            case DOWN -> 0b00_0001;
+            case UP -> 0b00_0010;
+            case NORTH -> 0b00_0100;
+            case SOUTH -> 0b00_1000;
+            case WEST -> 0b01_0000;
+            case EAST -> 0b10_0000;
+        };
+    }
+
     private Map<Direction, IItemHandler> createSidedHandlers() {
         Map<Direction, IItemHandler> handlers = new EnumMap<>(Direction.class);
         for (Direction side : Direction.values()) {
@@ -380,7 +548,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if (!attachments.allowsItemInsert(
+            if (isInputDisabled(side) || !attachments.allowsItemInsert(
                     AttachmentDirections.attachmentSide(side),
                     stack
                 )) {
@@ -399,7 +567,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             ItemStack candidate = inventory.getStackInSlot(slot);
-            if (!attachments.allowsItemExtract(
+            if (isOutputDisabled(side) || !attachments.allowsItemExtract(
                     AttachmentDirections.attachmentSide(side),
                     candidate
                 )) {
@@ -415,7 +583,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return attachments.allowsItemInsert(
+            return !isInputDisabled(side) && attachments.allowsItemInsert(
                 AttachmentDirections.attachmentSide(side),
                 stack
             ) && inventory.isItemValid(slot, stack);
