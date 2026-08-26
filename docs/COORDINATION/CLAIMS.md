@@ -12,6 +12,7 @@
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
+| GOV-PARALLEL-2 双实现者试点治理 | codex-sol-high-governance | agent/codex/gov-two-implementers-pilot | ACTIVE | 2026-08-27 | — | — | 仅修改工作流/角色规则；提案：最多 2 个 Terra medium implementer/fixer + Sol high 独立审查/串行集成 + 全部门禁后自动合并；本治理 PR 自身须由 owner 审核，不得自动合并，不认领或启动实现任务 |
 | T127G-W-A 大矿脉主世界批（31/41，余额 9 异维度待裁定） | dsh-glm-main | （历史 main 直推；分支纪律自此表更新起生效） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~1d | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 3+4 两批 |
 | T127G-W-F2a 原版粘土矿坑 | workbuddy-senior-dev | workbuddy-t127g-w-f2a-clay-pit | DONE d3609da, PR #2 | 2026-08-23 | 2026-08-23 | ~2h | 认领提交 e527ac4；仅迁 pit.clay.vanilla；独立 clay-pit Feature/测试；独立 verifier APPROVED |
 | T127G-W-F2b 主世界彩色粘土矿坑（brown/yellow/blue/white） | codex-gpt5 | agent/codex-gpt5/t127g-w-f2b-colored-clay-pits | DONE 7dd9fac4（PR #10 merged 430775e9；独立复审 R3 APPROVED 0C/0I/0M） | 2026-08-26 | 2026-08-26 | ~4h20m（3 修复轮，含 PR #6 后集成） | 复用 W-F2a 48×48/1÷320/七层语义，四条默认启用注册各自独立盐；补齐现代块身份、四球掉落、资源与确定性测试；不含默认关闭 red、PFAA 四条及 Nether PR #8；组合树 610 tests 全绿、runData 第二轮零写入；复审报告 `.superpowers/sdd/t127g-w-f2b-colored-clay-pits/task-f2b-review-r3.md` |
