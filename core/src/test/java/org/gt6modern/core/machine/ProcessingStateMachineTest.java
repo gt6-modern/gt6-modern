@@ -110,6 +110,33 @@ class ProcessingStateMachineTest {
     }
 
     @Test
+    void parallelBatchScalesOnlyWorkAndDeterministicOutputs() {
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+        MaterialFormStack fourInputs = new MaterialFormStack(COPPER.input().variant(), 4);
+
+        assertTrue(machine.tryStart(COPPER, fourInputs, 4));
+        assertEquals(COPPER.durationTicks() * 4, machine.state().durationTicks());
+        assertEquals(COPPER.outputs().getFirst().itemCount() * 4,
+            machine.state().pendingOutputs().getFirst().itemCount());
+        assertFalse(new ProcessingStateMachine().tryStart(COPPER, fourInputs, 5));
+    }
+
+    @Test
+    void completedWorkWaitsForExplicitCompletionSignalWithoutReplay() {
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+        assertTrue(machine.tryStart(COPPER, COPPER.input()));
+        for (long tick = 0; tick < COPPER.durationTicks(); tick++) {
+            machine.tick(true, true, false);
+        }
+        assertEquals(ProcessingPhase.AWAITING_COMPLETION, machine.state().phase());
+        assertEquals(ProcessingTickEvent.PAUSED, machine.tick(true, true, false).event());
+
+        ProcessingStateMachine restored = ProcessingStateMachine.restore(machine.state());
+        assertEquals(ProcessingTickEvent.COMPLETED, restored.tick(true, true, true).event());
+        assertEquals(ProcessingTickEvent.IDLE, restored.tick(true, true, true).event());
+    }
+
+    @Test
     void rejectsMalformedSnapshots() {
         MaterialFormStack output = COPPER.outputs().getFirst();
         assertThrows(IllegalArgumentException.class, () -> new ProcessingStateSnapshot(

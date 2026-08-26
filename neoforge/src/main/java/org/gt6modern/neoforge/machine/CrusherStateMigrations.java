@@ -17,6 +17,7 @@ final class CrusherStateMigrations {
             CrusherStateMigrations::readVersion
         )
             .step(1, CrusherStateMigrations::addEmptyKineticBuffer)
+            .step(2, CrusherStateMigrations::addCompletionGate)
             .build();
 
     private CrusherStateMigrations() {
@@ -39,5 +40,33 @@ final class CrusherStateMigrations {
         migrated.put(KINETIC_ENERGY, KineticEnergyNbt.write(empty.snapshot()));
         migrated.putInt(SCHEMA_VERSION, 2);
         return migrated;
+    }
+
+    private static CompoundTag addCompletionGate(CompoundTag source) {
+        CompoundTag migrated = source.copy();
+        CompoundTag processing = migrated.getCompound("processing");
+        String phase = processing.contains("phase", Tag.TAG_STRING)
+            ? processing.getString("phase") : "";
+        boolean gatePhase = "AWAITING_COMPLETION".equals(phase)
+            || "OUTPUT_BLOCKED".equals(phase);
+        migrated.putBoolean("awaiting_pull", gatePhase);
+        if (gatePhase) {
+            String observed = legalPhase(migrated, "last_ku_phase")
+                ? migrated.getString("last_ku_phase")
+                : legalPhase(migrated.getCompound(KINETIC_ENERGY), "last_phase")
+                    ? migrated.getCompound(KINETIC_ENERGY).getString("last_phase")
+                    : "pull";
+            migrated.putString("last_ku_phase", observed);
+        } else {
+            migrated.remove("last_ku_phase");
+        }
+        migrated.putInt(SCHEMA_VERSION, 3);
+        return migrated;
+    }
+
+    private static boolean legalPhase(CompoundTag tag, String key) {
+        if (!tag.contains(key, Tag.TAG_STRING)) return false;
+        String phase = tag.getString(key);
+        return "push".equals(phase) || "pull".equals(phase);
     }
 }

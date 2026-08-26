@@ -19,8 +19,5 @@ public record KineticEnergySnapshot(
         if (storedUnits < 0) {
             throw new IllegalArgumentException("Stored KU must not be negative");
         }
-        if (storedUnits == 0 && lastPhase.isPresent()) {
-            throw new IllegalArgumentException("An empty KU buffer cannot retain a packet phase");
-        }
     }
 }
