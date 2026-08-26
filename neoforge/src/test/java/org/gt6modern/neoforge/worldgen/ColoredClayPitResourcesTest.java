@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,8 +21,15 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.worldgen.ColoredClayPitDefinition;
 import org.gt6modern.core.worldgen.OverworldColoredClayPits;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -56,6 +62,24 @@ class ColoredClayPitResourcesTest {
             assertSame(Gt6Items.catalogStandaloneItems().get(dropId).get(),
                 BuiltInRegistries.ITEM.get(dropId));
             assertTrue(block.defaultBlockState().canOcclude());
+            assertEquals(
+                0.5F,
+                block.defaultBlockState().getDestroySpeed(
+                    EmptyBlockGetter.INSTANCE,
+                    BlockPos.ZERO
+                )
+            );
+            assertEquals(0.5F, block.getExplosionResistance());
+            assertEquals(0.5F, Blocks.DIRT.defaultBlockState().getDestroySpeed(
+                EmptyBlockGetter.INSTANCE,
+                BlockPos.ZERO
+            ));
+            assertEquals(0.5F, Blocks.DIRT.getExplosionResistance());
+            assertEquals(0.6F, Blocks.CLAY.defaultBlockState().getDestroySpeed(
+                EmptyBlockGetter.INSTANCE,
+                BlockPos.ZERO
+            ));
+            assertEquals(0.6F, Blocks.CLAY.getExplosionResistance());
         }
     }
 
@@ -112,9 +136,71 @@ class ColoredClayPitResourcesTest {
             assertEquals("gt6modern:" + feature, modifier.get("features").getAsString());
             assertEquals("top_layer_modification", modifier.get("step").getAsString());
         }
-        assertNull(getResource(
-            "/data/gt6modern/worldgen/configured_feature/red_clay_pit.json"
-        ));
+    }
+
+    @Test
+    void resourceTreeContainsExactlyTheReviewedClayPitGraphs() throws IOException {
+        Path repository = repositoryRoot();
+        Set<String> expectedModifiers = Set.of(
+            "add_vanilla_clay_pit.json",
+            "add_vanilla_clay_pit_01_brown.json",
+            "add_vanilla_clay_pit_02_yellow.json",
+            "add_vanilla_clay_pit_03_blue.json",
+            "add_vanilla_clay_pit_04_white.json"
+        );
+        Set<String> expectedFeatures = Set.of(
+            "vanilla_clay_pit.json",
+            "brown_clay_pit.json",
+            "yellow_clay_pit.json",
+            "blue_clay_pit.json",
+            "white_clay_pit.json"
+        );
+        Set<String> expectedColoredFeatures = Set.of(
+            "brown_clay_pit.json",
+            "yellow_clay_pit.json",
+            "blue_clay_pit.json",
+            "white_clay_pit.json"
+        );
+        Path dataRoot = repository.resolve("neoforge/src/main/resources/data/gt6modern");
+
+        assertEquals(
+            expectedModifiers,
+            matchingJsonFiles(
+                dataRoot.resolve("neoforge/biome_modifier"),
+                json -> json.has("features")
+                    && json.get("features").toString().contains("clay_pit")
+            )
+        );
+        Set<String> configuredFeatures = matchingJsonFiles(
+            dataRoot.resolve("worldgen/configured_feature"),
+            json -> json.has("type")
+                && json.get("type").getAsString().equals("gt6modern:vanilla_clay_pit")
+        );
+        assertEquals(expectedFeatures, configuredFeatures);
+        assertEquals(
+            expectedColoredFeatures,
+            configuredFeatures.stream()
+                .filter(name -> !name.equals("vanilla_clay_pit.json"))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet())
+        );
+        Set<String> placedFeatures = matchingJsonFiles(
+            dataRoot.resolve("worldgen/placed_feature"),
+            json -> json.has("feature")
+                && json.get("feature").getAsString().contains("clay_pit")
+        );
+        assertEquals(expectedFeatures, placedFeatures);
+        assertEquals(
+            expectedColoredFeatures,
+            placedFeatures.stream()
+                .filter(name -> !name.equals("vanilla_clay_pit.json"))
+                .collect(java.util.stream.Collectors.toUnmodifiableSet())
+        );
+
+        try (Stream<Path> resources = Files.walk(dataRoot)) {
+            resources.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .forEach(path -> assertNoExcludedClayPitIdentity(dataRoot, path));
+        }
     }
 
     @Test
@@ -157,18 +243,40 @@ class ColoredClayPitResourcesTest {
             JsonObject loot = loadJson(
                 "/data/gt6modern/loot_table/blocks/" + blockPath + ".json"
             );
+            assertEquals(Set.of("type", "pools", "random_sequence"), loot.keySet());
+            assertEquals("minecraft:block", loot.get("type").getAsString());
+            assertEquals("gt6modern:blocks/" + blockPath,
+                loot.get("random_sequence").getAsString());
+            assertEquals(1, loot.getAsJsonArray("pools").size());
             JsonObject pool = loot.getAsJsonArray("pools").get(0).getAsJsonObject();
+            assertEquals(
+                Set.of("bonus_rolls", "conditions", "entries", "rolls"),
+                pool.keySet()
+            );
+            assertEquals(0.0F, pool.get("bonus_rolls").getAsFloat());
+            assertEquals(1.0F, pool.get("rolls").getAsFloat());
+            assertEquals(1, pool.getAsJsonArray("conditions").size());
+            assertEquals(
+                Set.of("condition"),
+                pool.getAsJsonArray("conditions").get(0).getAsJsonObject().keySet()
+            );
             assertEquals(
                 "minecraft:survives_explosion",
                 pool.getAsJsonArray("conditions").get(0).getAsJsonObject()
                     .get("condition").getAsString()
             );
+            assertEquals(1, pool.getAsJsonArray("entries").size());
             JsonObject entry = pool.getAsJsonArray("entries").get(0).getAsJsonObject();
+            assertEquals(Set.of("type", "functions", "name"), entry.keySet());
+            assertEquals("minecraft:item", entry.get("type").getAsString());
             assertEquals(definition.dropItem().toString(), entry.get("name").getAsString());
+            assertEquals(1, entry.getAsJsonArray("functions").size());
+            JsonObject function = entry.getAsJsonArray("functions").get(0).getAsJsonObject();
+            assertEquals(Set.of("count", "function"), function.keySet());
+            assertEquals("minecraft:set_count", function.get("function").getAsString());
             assertEquals(
                 4,
-                entry.getAsJsonArray("functions").get(0).getAsJsonObject()
-                    .get("count").getAsInt()
+                function.get("count").getAsInt()
             );
         }
     }
@@ -209,6 +317,45 @@ class ColoredClayPitResourcesTest {
             return JsonParser.parseReader(
                 new InputStreamReader(input, StandardCharsets.UTF_8)
             ).getAsJsonObject();
+        }
+    }
+
+    private static Set<String> matchingJsonFiles(
+        Path directory,
+        Predicate<JsonObject> predicate
+    ) throws IOException {
+        Set<String> names = new TreeSet<>();
+        try (Stream<Path> resources = Files.list(directory)) {
+            for (Path path : resources.filter(Files::isRegularFile).toList()) {
+                JsonObject json = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                if (predicate.test(json)) {
+                    names.add(path.getFileName().toString());
+                }
+            }
+        }
+        return names;
+    }
+
+    private static void assertNoExcludedClayPitIdentity(Path dataRoot, Path path) {
+        try {
+            String evidence = dataRoot.relativize(path) + "\n" + Files.readString(path);
+            String normalized = evidence.toLowerCase(java.util.Locale.ROOT);
+            boolean excludedIdentity = normalized.contains("red_clay")
+                || normalized.contains("pit.clay.red")
+                || normalized.contains("pfaa")
+                || normalized.contains("nether");
+            boolean clayPitResource = normalized.contains("clay_pit")
+                || normalized.contains("pit.clay")
+                || normalized.contains("clay") && excludedIdentity;
+            if (!clayPitResource) {
+                return;
+            }
+            assertFalse(normalized.contains("red_clay"), evidence);
+            assertFalse(normalized.contains("pit.clay.red"), evidence);
+            assertFalse(normalized.contains("pfaa"), evidence);
+            assertFalse(normalized.contains("nether"), evidence);
+        } catch (IOException exception) {
+            throw new AssertionError("Could not inspect clay-pit resource " + path, exception);
         }
     }
 

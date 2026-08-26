@@ -5,11 +5,44 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.worldgen.OverworldColoredClayPits;
 import org.gt6modern.core.worldgen.ClayPitColumnScanner;
 import org.junit.jupiter.api.Test;
 
 class VanillaClayPitFeatureTest {
+    @Test
+    void targetResolutionCannotInvokePlacementForUnknownOrAirStates() {
+        AtomicInteger mutations = new AtomicInteger();
+        for (ResourceLocation invalid : List.of(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "not_registered"),
+            ResourceLocation.withDefaultNamespace("air"),
+            ResourceLocation.withDefaultNamespace("cave_air"),
+            ResourceLocation.withDefaultNamespace("void_air")
+        )) {
+            assertFalse(ClayPitTargetResolver.placeIfValid(invalid, state -> {
+                mutations.incrementAndGet();
+                return true;
+            }));
+        }
+        assertEquals(0, mutations.get());
+
+        org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks();
+        for (var definition : OverworldColoredClayPits.definitions()) {
+            ResourceLocation id = ResourceLocation.parse(definition.targetBlock().toString());
+            assertTrue(ClayPitTargetResolver.placeIfValid(id, state -> {
+                assertEquals(id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+                mutations.incrementAndGet();
+                return true;
+            }));
+        }
+        assertEquals(4, mutations.get());
+    }
+
     @Test
     void legacyScanBoundsUseTheHighestWaterBlockRatherThanTheFillBoundary() {
         assertEquals(78, VanillaClayPitFeature.upperScanY(320, 63, 16));

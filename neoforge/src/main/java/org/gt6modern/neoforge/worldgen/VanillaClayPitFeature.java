@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
@@ -37,14 +36,19 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
 
     @Override
     public boolean place(FeaturePlaceContext<ClayPitFeatureConfiguration> context) {
+        return ClayPitTargetResolver.placeIfValid(
+            context.config().targetBlock(),
+            targetState -> placeResolved(context, targetState)
+        );
+    }
+
+    private static boolean placeResolved(
+        FeaturePlaceContext<ClayPitFeatureConfiguration> context,
+        BlockState targetState
+    ) {
         WorldGenLevel level = context.level();
         ChunkPos currentChunk = new ChunkPos(context.origin());
         ClayPitFeatureConfiguration config = context.config();
-        Block targetBlock = BuiltInRegistries.BLOCK.getOptional(config.targetBlock())
-            .orElseThrow(() -> new IllegalArgumentException(
-                "Unknown clay-pit target block: " + config.targetBlock()
-            ));
-        BlockState targetState = targetBlock.defaultBlockState();
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         boolean selectedCandidate = false;
 

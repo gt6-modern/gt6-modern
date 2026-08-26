@@ -359,7 +359,7 @@ public final class Gt6Blocks {
             Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
                 id.getPath(),
                 BlockBehaviour.Properties.of()
-                    .strength(0.6F, 0.6F)
+                    .strength(0.5F, 0.5F)
                     .sound(SoundType.GRAVEL)
             );
             if (blocks.putIfAbsent(id, block) != null) {

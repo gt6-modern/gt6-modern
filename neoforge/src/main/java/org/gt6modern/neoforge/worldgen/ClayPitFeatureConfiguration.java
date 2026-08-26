@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.worldgen;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
@@ -21,6 +22,11 @@ public record ClayPitFeatureConfiguration(
     private static final ResourceLocation VANILLA_CLAY = ResourceLocation.withDefaultNamespace(
         "clay"
     );
+    private static final Codec<Long> NON_ZERO_SALT_CODEC = Codec.LONG.validate(salt ->
+        salt == 0L
+            ? DataResult.error(() -> "Clay-pit selection salt must not be zero")
+            : DataResult.success(salt)
+    );
     public static final Codec<ClayPitFeatureConfiguration> CODEC =
         RecordCodecBuilder.create(instance -> instance.group(
             Codec.intRange(0, Integer.MAX_VALUE).fieldOf("chance")
@@ -33,9 +39,9 @@ public record ClayPitFeatureConfiguration(
                 .forGetter(ClayPitFeatureConfiguration::upperSeaLevelOffset),
             Codec.intRange(0, 64).optionalFieldOf("lower_sea_level_offset", 8)
                 .forGetter(ClayPitFeatureConfiguration::lowerSeaLevelOffset),
-            ResourceLocation.CODEC.optionalFieldOf("target_block", VANILLA_CLAY)
+            ClayPitTargetResolver.CODEC.optionalFieldOf("target_block", VANILLA_CLAY)
                 .forGetter(ClayPitFeatureConfiguration::targetBlock),
-            Codec.LONG.optionalFieldOf(
+            NON_ZERO_SALT_CODEC.optionalFieldOf(
                 "selection_salt",
                 ClayPitCandidate.VANILLA_SELECTION_SALT
             ).forGetter(ClayPitFeatureConfiguration::selectionSalt)
@@ -53,9 +59,7 @@ public record ClayPitFeatureConfiguration(
             || lowerSeaLevelOffset < 0 || lowerSeaLevelOffset > 64) {
             throw new IllegalArgumentException("Sea-level offsets must be between 0 and 64");
         }
-        if (targetBlock.equals(ResourceLocation.withDefaultNamespace("air"))) {
-            throw new IllegalArgumentException("Clay-pit target block must not be air");
-        }
+        ClayPitTargetResolver.requireValid(targetBlock);
         if (selectionSalt == 0L) {
             throw new IllegalArgumentException("Clay-pit selection salt must not be zero");
         }
