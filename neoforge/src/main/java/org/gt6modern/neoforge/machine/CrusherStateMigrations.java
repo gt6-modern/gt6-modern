@@ -17,6 +17,7 @@ final class CrusherStateMigrations {
             CrusherStateMigrations::readVersion
         )
             .step(1, CrusherStateMigrations::addEmptyKineticBuffer)
+            .step(2, CrusherStateMigrations::addCompletionGate)
             .build();
 
     private CrusherStateMigrations() {
@@ -38,6 +39,13 @@ final class CrusherStateMigrations {
         KineticEnergyBuffer empty = new KineticEnergyBuffer(16, 32, 64, 64);
         migrated.put(KINETIC_ENERGY, KineticEnergyNbt.write(empty.snapshot()));
         migrated.putInt(SCHEMA_VERSION, 2);
+        return migrated;
+    }
+
+    private static CompoundTag addCompletionGate(CompoundTag source) {
+        CompoundTag migrated = source.copy();
+        migrated.putBoolean("awaiting_pull", false);
+        migrated.putInt(SCHEMA_VERSION, 3);
         return migrated;
     }
 }

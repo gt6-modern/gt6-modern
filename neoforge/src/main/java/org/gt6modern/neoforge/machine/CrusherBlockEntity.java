@@ -42,7 +42,7 @@ import org.gt6modern.neoforge.energy.KineticPacketEnergyAdapter;
 
 /** Server-authoritative platform owner for the first Crusher state machine. */
 public final class CrusherBlockEntity extends BlockEntity implements MenuProvider {
-    static final int PERSISTENCE_SCHEMA_VERSION = 2;
+    static final int PERSISTENCE_SCHEMA_VERSION = 3;
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String INVENTORY = "inventory";
@@ -278,7 +278,7 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         machine.put(PROCESSING, ProcessingSnapshotNbt.write(processing.state()));
         machine.put(KINETIC_ENERGY, KineticEnergyNbt.write(kineticEnergy.snapshot()));
         machine.putBoolean(AWAITING_PULL, awaitingPull);
-        if (lastObservedKineticPhase != null) {
+        if (awaitingPull && lastObservedKineticPhase != null) {
             machine.putString(LAST_KU_PHASE, lastObservedKineticPhase.persistentName());
         }
         return machine;
@@ -301,10 +301,18 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         inventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
         processing.restoreState(restored);
         kineticEnergy.restore(restoredKinetic);
+        if (!machine.contains(AWAITING_PULL, Tag.TAG_BYTE)) {
+            throw new IllegalArgumentException("Missing Crusher completion gate");
+        }
         awaitingPull = machine.getBoolean(AWAITING_PULL);
         lastObservedKineticPhase = machine.contains(LAST_KU_PHASE, Tag.TAG_STRING)
-            ? KineticPhase.parse(machine.getString(LAST_KU_PHASE))
-            : kineticEnergy.lastPhase().orElse(null);
+            ? KineticPhase.parse(machine.getString(LAST_KU_PHASE)) : null;
+        boolean gatePhase = restored.phase() == ProcessingPhase.AWAITING_COMPLETION
+            || restored.phase() == ProcessingPhase.OUTPUT_BLOCKED;
+        if (awaitingPull != gatePhase || (gatePhase && lastObservedKineticPhase == null)
+            || (!gatePhase && lastObservedKineticPhase != null)) {
+            throw new IllegalArgumentException("Invalid Crusher completion gate state");
+        }
     }
 
     private static int syncInt(long value) {
