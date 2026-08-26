@@ -8,6 +8,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.MeasuringPotState;
+import org.gt6modern.core.fluid.FluidId;
 import org.junit.jupiter.api.Test;
 
 class MeasuringPotFluidTankTest {
@@ -59,5 +60,27 @@ class MeasuringPotFluidTankTest {
         tooLarge.putLong("amount_mb", 1_001);
         assertThrows(IllegalArgumentException.class, () -> restored.load(tooLarge));
         assertTrue(restored.getFluidInTank(0).is(Fluids.LAVA));
+    }
+
+    @Test
+    void emptyFluidSentinelCannotRestoreOrSilentlyDrainCoreContents() {
+        MeasuringPotState state = new MeasuringPotState();
+        MeasuringPotFluidTank tank = new MeasuringPotFluidTank(state, () -> {});
+        assertFalse(tank.isFluidValid(0, FluidStack.EMPTY));
+        assertFalse(new MeasuringPotFluidAdapter().isResolvable(FluidId.parse("minecraft:empty")));
+        assertEquals(800, tank.fill(new FluidStack(Fluids.LAVA, 800), IFluidHandler.FluidAction.EXECUTE));
+        state.setLimit(100);
+
+        CompoundTag malformed = tank.save();
+        malformed.putString("fluid_id", "minecraft:empty");
+        assertThrows(IllegalArgumentException.class, () -> tank.load(malformed));
+
+        assertEquals(100, state.limitMb());
+        assertTrue(tank.getFluidInTank(0).is(Fluids.LAVA));
+        assertEquals(800, tank.getFluidInTank(0).getAmount());
+        FluidStack drained = tank.drain(800, IFluidHandler.FluidAction.EXECUTE);
+        assertTrue(drained.is(Fluids.LAVA));
+        assertEquals(800, drained.getAmount());
+        assertTrue(state.contents().isEmpty());
     }
 }

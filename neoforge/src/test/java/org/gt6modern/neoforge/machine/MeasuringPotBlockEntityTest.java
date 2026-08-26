@@ -59,6 +59,10 @@ class MeasuringPotBlockEntityTest {
         unknownFluid.getCompound("gt6modern_measuring_pot").putString("fluid_id", "example:removed_fluid");
         assertUnchangedAfterLoad(restored, unknownFluid);
 
+        CompoundTag emptyFluid = saved.copy();
+        emptyFluid.getCompound("gt6modern_measuring_pot").putString("fluid_id", "minecraft:empty");
+        assertUnchangedAfterLoad(restored, emptyFluid);
+
         CompoundTag incomplete = saved.copy();
         incomplete.getCompound("gt6modern_measuring_pot").remove("amount_mb");
         assertUnchangedAfterLoad(restored, incomplete);

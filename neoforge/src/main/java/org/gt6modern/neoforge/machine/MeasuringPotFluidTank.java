@@ -52,15 +52,20 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         if (requested.isEmpty()) return FluidStack.EMPTY;
         FluidVolume volume = requested.orElseThrow();
         long drained = state.extract(volume.fluidId(), volume.amountMb(), action == FluidAction.SIMULATE);
+        FluidStack result = drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(volume.withAmount(drained));
         if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
-        return drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(volume.withAmount(drained));
+        return result;
     }
     @Override public FluidStack drain(int maxDrain, FluidAction action) {
         if (maxDrain <= 0 || state.contents().isEmpty()) return FluidStack.EMPTY;
         FluidVolume contents = state.contents().orElseThrow();
-        long drained = state.extract(contents.fluidId(), maxDrain, action == FluidAction.SIMULATE);
+        long requested = Math.min(maxDrain, contents.amountMb());
+        // Resolve the returned platform stack before mutating core state: a bad identity may fail,
+        // but it must never turn a successful drain into an empty result after deleting contents.
+        FluidStack result = adapter.toPlatform(contents.withAmount(requested));
+        long drained = state.extract(contents.fluidId(), requested, action == FluidAction.SIMULATE);
         if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
-        return drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(contents.withAmount(drained));
+        return drained == 0 ? FluidStack.EMPTY : result;
     }
 
     CompoundTag save() {
