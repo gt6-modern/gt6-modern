@@ -115,6 +115,21 @@ public final class WorldgenAuditPolicy {
         "gt6modern:bush"
     );
     public static final Set<NamespacedId> ALL_TRACKED_ORES;
+    /**
+     * T127G-W-I2 (D100): dimensions the fixed-seed audit lane accepts. The
+     * Overworld keeps the full replacement assertions; the Nether window
+     * redefines the vanilla stance (vanilla nether quartz/gold/debris are
+     * untracked and allowed - legacy was additive on top of vanilla) and
+     * requires only that the Overworld vanilla families stay absent and the
+     * GT6 carriers appear in GT6_REPLACEMENT mode.
+     */
+    public static final Set<NamespacedId> AUDITED_DIMENSIONS = Set.of(
+        NamespacedId.parse("minecraft:overworld"),
+        NamespacedId.parse("minecraft:the_nether")
+    );
+    public static final NamespacedId NETHER_DIMENSION = NamespacedId.parse(
+        "minecraft:the_nether"
+    );
 
     static {
         TreeSet<NamespacedId> all = new TreeSet<>(VANILLA_OVERWORLD_METAL_ORES);
@@ -133,10 +148,11 @@ public final class WorldgenAuditPolicy {
 
     public static List<String> violations(WorldgenDistributionSnapshot snapshot) {
         TreeSet<String> violations = new TreeSet<>();
-        if (!snapshot.dimensionId().equals(NamespacedId.parse("minecraft:overworld"))) {
-            violations.add("audit_dimension_must_be_minecraft_overworld");
+        boolean nether = snapshot.dimensionId().equals(NETHER_DIMENSION);
+        if (!AUDITED_DIMENSIONS.contains(snapshot.dimensionId())) {
+            violations.add("audit_dimension_unsupported");
         }
-        if (snapshot.blockTotal(List.of(NETHER_GOLD_ORE)) != 0) {
+        if (!nether && snapshot.blockTotal(List.of(NETHER_GOLD_ORE)) != 0) {
             violations.add("nether_gold_ore_present_in_overworld_bounds");
         }
         long vanillaTotal = snapshot.blockTotal(VANILLA_OVERWORLD_METAL_ORES);
@@ -144,6 +160,40 @@ public final class WorldgenAuditPolicy {
             VANILLA_NOISE_VEIN_RAW_BLOCKS
         );
         long gt6Total = snapshot.blockTotal(GT6_REPLACEMENT_ORES);
+        if (nether) {
+            // D100 Nether stance: vanilla Nether ores (quartz/gold/debris)
+            // are deliberately untracked and allowed (legacy additive
+            // semantics); only the Overworld vanilla families must never
+            // leak into the Nether window and the GT6 carriers must appear
+            // in GT6_REPLACEMENT mode. Nether windows carry no large-vein
+            // identities (no ORE_NETHER vein list was migrated), so the
+            // overworld vein assertions do not apply.
+            if (vanillaTotal != 0) {
+                violations.add("nether_contains_vanilla_overworld_metal_ore");
+            }
+            if (snapshot.blockTotal(VANILLA_OVERWORLD_COAL_ORES) != 0) {
+                violations.add("nether_contains_vanilla_overworld_coal_ore");
+            }
+            if (snapshot.blockTotal(VANILLA_OVERWORLD_GEM_ORES) != 0) {
+                violations.add("nether_contains_vanilla_overworld_gem_ore");
+            }
+            if (vanillaNoiseVeinRawTotal != 0) {
+                violations.add("nether_contains_vanilla_noise_vein_raw_block");
+            }
+            switch (snapshot.mode()) {
+                case VANILLA_BASELINE -> {
+                    if (gt6Total != 0) {
+                        violations.add("vanilla_baseline_contains_gt6_replacement_ore");
+                    }
+                }
+                case GT6_REPLACEMENT -> {
+                    if (gt6Total == 0) {
+                        violations.add("replacement_contains_no_gt6_ore");
+                    }
+                }
+            }
+            return List.copyOf(violations);
+        }
         switch (snapshot.mode()) {
             case VANILLA_BASELINE -> {
                 if (vanillaTotal == 0) {
@@ -221,6 +271,16 @@ public final class WorldgenAuditPolicy {
                 : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {
             String path = definition.primaryMaterial().value().path();
             ids.add(NamespacedId.parse("gt6modern:netherrack_small_" + path + "_ore"));
+        }
+        // T127G-W-I2 (D100): the Nether bedrock-ore catalog primaries carry
+        // both netherrack small carriers (muffin scatter + trails) and the
+        // normal netherrack carriers (muffin ore blob, legacy
+        // BlocksGT.oreNetherrack lane).
+        for (var definition
+                : org.gt6modern.core.worldgen.NetherBedrockOres.catalog().definitions()) {
+            String path = definition.primaryMaterial().value().path();
+            ids.add(NamespacedId.parse("gt6modern:netherrack_small_" + path + "_ore"));
+            ids.add(NamespacedId.parse("gt6modern:netherrack_" + path + "_ore"));
         }
         return Set.copyOf(ids);
     }

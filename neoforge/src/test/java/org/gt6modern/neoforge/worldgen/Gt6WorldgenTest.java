@@ -134,4 +134,20 @@ class Gt6WorldgenTest {
                 .orElseThrow()
         );
     }
+
+    @Test
+    void netherBedrockOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", "nether_bedrock_ores"
+        );
+        assertEquals(id, Gt6BedrockOreCatalogs.netherBedrockOresId());
+        assertSame(
+            org.gt6modern.core.worldgen.NetherBedrockOres.catalog(),
+            Gt6BedrockOreCatalogs.find(id).orElseThrow()
+        );
+        assertEquals(
+            39,
+            Gt6BedrockOreCatalogs.find(id).orElseThrow().definitions().size()
+        );
+    }
 }

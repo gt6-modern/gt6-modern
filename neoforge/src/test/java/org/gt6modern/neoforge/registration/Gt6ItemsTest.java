@@ -18,12 +18,13 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(895, Gt6Items.materialFormItems().size());
+        assertEquals(925, Gt6Items.materialFormItems().size()); // D100 (W-I2): +30 forms (6 per new Nether material)
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
-        // the Efrine normal pair and three exact-Netherrack small carriers.
-        assertEquals(377, Gt6Items.oreBlockItems().size());
+        // the Efrine normal pair and three exact-Netherrack small carriers;
+        // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
+        assertEquals(461, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G task 10 (D097): 31 decoration BlockItems (prismarine 2,

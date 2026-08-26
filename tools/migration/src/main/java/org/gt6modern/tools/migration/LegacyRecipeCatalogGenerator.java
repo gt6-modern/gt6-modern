@@ -913,7 +913,7 @@ public final class LegacyRecipeCatalogGenerator {
     }
 
     private static String json(JsonObject value) {
-        return GSON.toJson(value) + System.lineSeparator();
+        return GSON.toJson(value) + "\n";
     }
 
     private record Cli(String operation, Path repoRoot) {

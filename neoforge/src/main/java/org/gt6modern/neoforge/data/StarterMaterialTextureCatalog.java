@@ -191,6 +191,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
+        // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
+        // are not ported yet (same D081 placeholder policy).
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.NetherBedrockOreMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Nether bedrock-ore material texture set: " + material.id()
+                );
+            }
+        }
         // T127G task 7 stone-layer extension (D093). Placeholder shape family:
         // the legacy stone shape sets are not ported yet (same D081 placeholder
         // policy); the rocks derive no item textures this batch, only the

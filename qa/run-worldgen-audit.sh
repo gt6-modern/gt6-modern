@@ -15,6 +15,17 @@ maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
 maximum_total_ms="${GT6_WORLDGEN_AUDIT_MAX_TOTAL_MS:-180000}"
 maximum_chunk_ms="${GT6_WORLDGEN_AUDIT_MAX_CHUNK_MS:-30000}"
 audit_mode="${GT6_WORLDGEN_AUDIT_MODE:-vanilla_baseline}"
+# T127G-W-I2 (D100): audit window dimension (minecraft:overworld|the_nether).
+audit_dimension="${GT6_WORLDGEN_AUDIT_DIMENSION:-minecraft:overworld}"
+case "$audit_dimension" in
+    minecraft:overworld|minecraft:the_nether) ;;
+    *)
+        printf '[GT6 worldgen audit] ERROR: Unsupported audit dimension: %s\n' "$audit_dimension" >&2
+        exit 2
+        ;;
+esac
+is_overworld_audit=0
+[[ $audit_dimension == 'minecraft:overworld' ]] && is_overworld_audit=1
 audit_catalog=''
 grid_spacing="${GT6_WORLDGEN_AUDIT_GRID_SPACING:-3}"
 run_prefix='baseline'
@@ -115,6 +126,7 @@ run_audit() {
     (
         cd "$repository_root"
         GT6_WORLDGEN_AUDIT_MODE="$audit_mode" \
+        GT6_WORLDGEN_AUDIT_DIMENSION="$audit_dimension" \
         GT6_WORLDGEN_AUDIT_OUTPUT="$output_directory" \
         GT6_WORLDGEN_AUDIT_CONFIG_DIGEST="$configuration_digest" \
         GT6_WORLDGEN_AUDIT_CATALOG="$audit_catalog" \
@@ -168,6 +180,12 @@ rm -rf -- "$audit_root"
 mkdir -p "$report_root"
 
 configuration_text="minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$audit_mode;seed=$audit_seed;chunks=$minimum_chunk..$maximum_chunk;y_band=32;structures=false;max_bg_threads=1"
+# D100: the Overworld configuration text (and therefore its digest) stays
+# byte-identical to the pre-W-I2 baseline; only non-default dimensions are
+# named in the text.
+if [[ $is_overworld_audit -eq 0 ]]; then
+    configuration_text+=";dimension=$audit_dimension"
+fi
 if [[ $audit_mode == 'gt6_replacement' ]]; then
     configuration_text+=";catalog=$audit_catalog;grid_spacing=$grid_spacing"
 fi
@@ -189,7 +207,8 @@ perl -MJSON::PP - \
     "$report_root/summary.zh_CN.md" \
     "$maximum_total_ms" \
     "$maximum_chunk_ms" \
-    "$audit_mode" <<'PERL'
+    "$audit_mode" \
+    "$audit_dimension" <<'PERL'
 use strict;
 use warnings;
 use utf8;
@@ -204,7 +223,8 @@ sub read_json {
 }
 
 my ($first_path, $second_path, $output_path, $markdown_path,
-    $maximum_total_ms, $maximum_chunk_ms, $expected_mode) = @ARGV;
+    $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension) = @ARGV;
+my $is_overworld_audit = ($audit_dimension // 'minecraft:overworld') eq 'minecraft:overworld' ? 1 : 0;
 my $first = read_json($first_path);
 my $second = read_json($second_path);
 my $first_surface_path = $first_path;
@@ -310,18 +330,21 @@ $spring_fluid_bodies += $totals{$_} for grep { $spring_fluid{$_} } keys %totals;
 my $decor_blocks = 0;
 $decor_blocks += $totals{$_} for grep { $decor_block{$_} } keys %totals;
 if ($expected_mode eq 'vanilla_baseline') {
-    die "Vanilla baseline contains no tracked Overworld ore\n" unless $vanilla > 0;
+    die "Vanilla baseline contains no tracked Overworld ore\n"
+        unless !$is_overworld_audit || $vanilla > 0;
     die "Vanilla baseline unexpectedly contains GT6 ore\n" unless $gt6 == 0;
 } else {
     die "GT6 replacement still contains vanilla Overworld ore\n" unless $vanilla == 0;
     die "GT6 replacement contains no GT6 ore\n" unless $gt6 > 0;
-    die "GT6 replacement contains no vein identities\n" unless @{$first->{veins}};
+    die "GT6 replacement contains no vein identities\n"
+        unless !$is_overworld_audit || @{$first->{veins}};
     die "GT6 replacement deterministic digests differ\n" unless $exact_digest_match;
     my $json = JSON::PP->new->canonical;
     die "GT6 replacement vein identities differ\n"
         unless $json->encode($first->{veins}) eq $json->encode($second->{veins});
     die "GT6 replacement contains no surface rocks\n"
-        unless $first_surface->{observed_surface_rocks} > 0;
+        unless !$is_overworld_audit
+        || $first_surface->{observed_surface_rocks} > 0;
     die "GT6 replacement surface-rock counts differ\n"
         unless $first_surface->{observed_surface_rocks}
             == $second_surface->{observed_surface_rocks};
@@ -375,6 +398,7 @@ my $combined = {
     first_performance => $first->{performance},
     second_performance => $second->{performance},
     mode => $expected_mode,
+    dimension => $audit_dimension,
 };
 open my $output, '>:encoding(UTF-8)', $output_path
     or die "Cannot write $output_path: $!\n";
@@ -388,6 +412,7 @@ print {$markdown} $expected_mode eq 'vanilla_baseline'
     : "# GT6 Modern T103 替代世界生成审计\n\n";
 print {$markdown} "- 结果：通过\n";
 print {$markdown} "- 固定种子：$first->{seed}\n";
+print {$markdown} "- audit dimension: $audit_dimension\n";
 print {$markdown} "- 两次生成区块数：各 $first->{bounds}->{chunk_count}\n";
 print {$markdown} "- 第一次摘要：`$first->{deterministic_digest}`\n";
 print {$markdown} "- 第二次摘要：`$second->{deterministic_digest}`\n";

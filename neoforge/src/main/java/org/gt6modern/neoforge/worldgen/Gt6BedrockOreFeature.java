@@ -5,9 +5,11 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -17,6 +19,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.BedrockOreCatalog;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
+import org.gt6modern.core.worldgen.NetherWorldgenSemantics;
 import org.gt6modern.core.worldgen.WorldgenLocation;
 
 /**
@@ -30,7 +33,8 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * and the indicator flowers/rocks (no modern plant/multi-tile surface
  * decoration yet). Since D092 the small-ore positions (muffin scatter +
  * upward trails) place through the host-aware small-ore family; the
- * extractable muffin ORE positions stay deepslate-hosted normal ores.</p>
+ * extractable muffin ORE positions resolve through the dimension-specific
+ * host at the target (deepslate in the Overworld, Netherrack in the Nether).</p>
  */
 public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -77,7 +81,7 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
 
         // Legacy gate (WorldgenOresBedrock.java L183-185): the deposit requires
         // an existing bedrock block at the chunk center of the floor layer.
-        int floorY = level.getMinBuildHeight();
+        int floorY = floorAnchorY(level.getMinBuildHeight());
         BlockPos floorCenter = new BlockPos(
             chunk.getMinBlockX() + 8, floorY, chunk.getMinBlockZ() + 8
         );
@@ -92,6 +96,15 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             chunk.x,
             chunk.z
         ));
+        // T127G-W-I2 (D100): legacy trails walk up to WD.waterLevel, which is
+        // Y=31 in the skyless Nether (WD.java L429-L430) - the 1.7.10 lava
+        // sea surface. 1.21.1's getSeaLevel() carries no Nether definition,
+        // so the Nether reads the explicit D100 constant instead. The floor
+        // anchor stays minBuildHeight (the Nether bedrock floor; the y127
+        // ceiling never participates, matching legacy generateVein).
+        int trailWaterLevel = trailWaterLevel(
+            serverLevel.dimension(), level.getSeaLevel()
+        );
         java.util.List<BedrockOreDefinition> winners = catalog.roll(
             location, random::nextInt
         );
@@ -99,11 +112,11 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         for (BedrockOreDefinition winner : winners) {
             BedrockOrePlacementPlanner.plan(
-                winner, floorY, level.getSeaLevel(), random::nextInt
+                winner, floorY, trailWaterLevel, random::nextInt
             ).blocks().forEach(block -> {
-                // FLOOR kinds stay deferred (D091); ORE positions are normal
-                // deepslate-hosted ores, SMALL_ORE positions (muffin scatter
-                // + trails) use the D092 small-ore family.
+                // FLOOR kinds stay deferred (D091); ORE and SMALL_ORE resolve
+                // against the actual target host (deepslate in the Overworld,
+                // exact Netherrack in the Nether).
                 boolean small = block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE;
                 if (!small && block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
                     return;
@@ -132,6 +145,16 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             });
         }
         return placed[0];
+    }
+
+    static int floorAnchorY(int minimumBuildHeight) {
+        return minimumBuildHeight;
+    }
+
+    static int trailWaterLevel(ResourceKey<Level> dimension, int seaLevel) {
+        return Level.NETHER.equals(dimension)
+            ? NetherWorldgenSemantics.WATER_LEVEL
+            : seaLevel;
     }
 
     private static long chunkSeed(

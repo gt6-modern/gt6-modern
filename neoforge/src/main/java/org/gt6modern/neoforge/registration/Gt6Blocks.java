@@ -583,8 +583,8 @@ public final class Gt6Blocks {
     private static Map<ResourceLocation, Supplier<Block>> registerOreBlocks() {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
-            registerOreBlock(blocks, family.stoneId());
-            registerOreBlock(blocks, family.deepslateId());
+            registerOreBlock(blocks, family.stoneId(), 3.0F, 3.0F);
+            registerOreBlock(blocks, family.deepslateId(), 3.0F, 3.0F);
             // T127G task 6 (D092): legacy small ores are soft single blocks
             // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
             // ore family's 3.0).
@@ -602,6 +602,13 @@ public final class Gt6Blocks {
                     0.5F,
                     0.5F
                 );
+            }
+            // T127G-W-I2 (D100): normal netherrack-hosted ore carriers for
+            // the Nether bedrock-ore catalog primaries (legacy
+            // BlocksGT.oreNetherrack lane). Loader_Ores.java L63 gives the
+            // dedicated Netherrack carrier the host's 0.5/0.5 strength.
+            if (family.hasNetherrackOre()) {
+                registerOreBlock(blocks, family.netherrackOreId(), 0.5F, 0.5F);
             }
         }
         return Collections.unmodifiableMap(blocks);
@@ -629,12 +636,14 @@ public final class Gt6Blocks {
 
     private static void registerOreBlock(
         Map<ResourceLocation, Supplier<Block>> blocks,
-        ResourceLocation id
+        ResourceLocation id,
+        float destroyTime,
+        float explosionResistance
     ) {
         Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
             id.getPath(),
             BlockBehaviour.Properties.of()
-                .strength(3.0F, 3.0F)
+                .strength(destroyTime, explosionResistance)
                 .sound(SoundType.STONE)
         );
         Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
@@ -684,9 +693,13 @@ public final class Gt6Blocks {
         // placement and fall through (legacy oreSmall surface).
         // D099: Efrine adds two normal host ores and the Nether catalog adds
         // exactly three netherrack small carriers: 372 + 2 + 3 = 377.
-        if (ORE_BLOCKS.size() != 377) {
+        // D100 (W-I2): five pure-Nether bedrock primaries add their host
+        // pairs, the 38 Nether-bedrock material paths add normal
+        // netherrack carriers and 36 more small netherrack carriers:
+        // 377 + 10 + 38 + 36 = 461.
+        if (ORE_BLOCKS.size() != 461) {
             throw new IllegalStateException(
-                "Expected 377 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 461 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

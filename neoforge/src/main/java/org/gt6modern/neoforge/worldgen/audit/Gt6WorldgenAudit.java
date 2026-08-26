@@ -17,6 +17,7 @@ import java.util.TreeSet;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -39,6 +40,7 @@ import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionAccumulator;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionSnapshot;
 import org.gt6modern.core.worldgen.audit.WorldgenVeinIdentity;
+import org.gt6modern.neoforge.worldgen.Gt6BedrockOreCatalogs;
 import org.gt6modern.neoforge.worldgen.Gt6OreVeinCatalogs;
 import org.gt6modern.neoforge.worldgen.WorldgenLocationAdapter;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
@@ -74,7 +76,13 @@ public final class Gt6WorldgenAudit {
         WorldgenAuditRequest request
     ) {
         try {
-            run(event.getServer().getLevel(Level.OVERWORLD), request);
+            // T127G-W-I2 (D100): the audit window dimension is
+            // request-owned (overworld or the_nether).
+            ResourceKey<Level> dimensionKey = request.dimension()
+                .equals(WorldgenLocationAdapter.adapt(Level.NETHER.location()))
+                ? Level.NETHER
+                : Level.OVERWORLD;
+            run(event.getServer().getLevel(dimensionKey), request);
         } catch (Throwable throwable) {
             LOGGER.error("GT6 worldgen audit failed", throwable);
             writeFailure(request.outputDirectory(), throwable);
@@ -83,7 +91,10 @@ public final class Gt6WorldgenAudit {
 
     static void run(ServerLevel level, WorldgenAuditRequest request) throws Exception {
         if (level == null) {
-            throw new IllegalStateException("Dedicated server has no Overworld level");
+            throw new IllegalStateException(
+                "Dedicated server has no audited level for dimension "
+                    + request.dimension()
+            );
         }
         WorldgenAuditBounds bounds = request.bounds(
             level.getMinBuildHeight(),
@@ -241,15 +252,15 @@ public final class Gt6WorldgenAudit {
         WorldgenDistributionAccumulator accumulator
     ) {
         ResourceLocation catalogLocation = request.catalogId().orElseThrow();
-        OreVeinCatalog catalog = Gt6OreVeinCatalogs.find(catalogLocation)
-            .orElseThrow(() -> new IllegalStateException(
-                "Worldgen audit catalog is not registered: " + catalogLocation
-            ));
-        if (!catalog.isBiomeAgnostic()) {
-            throw new IllegalStateException(
-                "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
-            );
+        Optional<OreVeinCatalog> plannedCatalog = resolvePlannedVeinCatalog(
+            catalogLocation
+        );
+        if (plannedCatalog.isEmpty()) {
+            // Bedrock-ore placement is already measured by the bounded block scan.
+            // Unlike large veins, it has no region identity to add to the report.
+            return;
         }
+        OreVeinCatalog catalog = plannedCatalog.orElseThrow();
         int maximumSize = catalog.definitions().stream()
             .map(definition -> definition.horizontalSizeBlocks())
             .max(Comparator.naturalOrder())
@@ -300,6 +311,37 @@ public final class Gt6WorldgenAudit {
                 ))
             );
         }
+    }
+
+    /**
+     * Resolves the configured runtime catalog and returns it only when the
+     * large-vein planner has region identities to record. Bedrock catalogs are
+     * still validated fail-closed, but their placed blocks are the audit datum.
+     */
+    static Optional<OreVeinCatalog> resolvePlannedVeinCatalog(
+        ResourceLocation catalogLocation
+    ) {
+        Optional<OreVeinCatalog> oreVeinCatalog = Gt6OreVeinCatalogs.find(
+            catalogLocation
+        );
+        if (oreVeinCatalog.isPresent()) {
+            if (!oreVeinCatalog.orElseThrow().isBiomeAgnostic()) {
+                throw new IllegalStateException(
+                    "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
+                );
+            }
+            return oreVeinCatalog;
+        }
+        var bedrockOreCatalog = Gt6BedrockOreCatalogs.find(catalogLocation)
+            .orElseThrow(() -> new IllegalStateException(
+                "Worldgen audit catalog is not registered: " + catalogLocation
+            ));
+        if (!bedrockOreCatalog.isBiomeAgnostic()) {
+            throw new IllegalStateException(
+                "Worldgen audit cannot safely evaluate biome-scoped catalogs yet"
+            );
+        }
+        return Optional.empty();
     }
 
     private static boolean intersectsBounds(

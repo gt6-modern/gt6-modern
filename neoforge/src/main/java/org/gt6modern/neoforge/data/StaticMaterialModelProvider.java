@@ -75,6 +75,15 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     blockModelPath(family.netherrackSmallId())
                 ));
             }
+            // T127G-W-I2 (D100): normal netherrack-hosted carriers for the
+            // Nether bedrock-ore catalog primaries.
+            if (family.hasNetherrackOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    netherrackOreModel(family.material()),
+                    blockModelPath(family.netherrackOreId())
+                ));
+            }
         }
         // T127G task 7 (D093): stone-layer blocks are host cubes tinted with
         // the rock material color (stone host above, deepslate host below).

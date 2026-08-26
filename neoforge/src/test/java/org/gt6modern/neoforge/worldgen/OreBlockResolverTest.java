@@ -61,8 +61,10 @@ class OreBlockResolverTest {
     void unapprovedHostAndUnknownMaterialAreNotReplaced() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
 
+        // T127G-W-I2 (D100): copper is a Nether bedrock-ore primary and now
+        // carries a netherrack carrier; tin is not, so it stays absent.
         assertTrue(resolver.resolve(
-            StarterMaterials.COPPER_ID, Blocks.NETHERRACK.defaultBlockState()
+            StarterMaterials.TIN_ID, Blocks.NETHERRACK.defaultBlockState()
         ).isEmpty());
         assertTrue(
             resolver.resolve(MaterialId.gt6Modern("unknown"), OreHostRock.STONE).isEmpty()
@@ -70,7 +72,7 @@ class OreBlockResolverTest {
     }
 
     @Test
-    void vanillaNetherrackUsesOnlyTheThreeReviewedSmallCarriers() {
+    void vanillaNetherrackUsesTheReviewedWidenedCarrierSet() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
         for (MaterialId material : new MaterialId[] {
             MaterialId.gt6Modern("niter"),
@@ -83,10 +85,25 @@ class OreBlockResolverTest {
                 resolver.resolveSmall(material, Blocks.NETHERRACK.defaultBlockState())
                     .orElseThrow().getBlock()
             );
-            assertTrue(resolver.resolve(
-                material, Blocks.NETHERRACK.defaultBlockState()
-            ).isEmpty(), "normal ore lookup must stay absent for " + material);
         }
+        // T127G-W-I2 (D100): Niter and Efrine are also Nether bedrock-ore
+        // catalog primaries, so their normal netherrack carriers resolve;
+        // Cinnabar is not, so its normal lookup stays absent.
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("netherrack_niter_ore")).get(),
+            resolver.resolve(
+                MaterialId.gt6Modern("niter"), Blocks.NETHERRACK.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("netherrack_efrine_ore")).get(),
+            resolver.resolve(
+                SmallOreMaterials.EFRINE.id(), Blocks.NETHERRACK.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertTrue(resolver.resolve(
+            MaterialId.gt6Modern("cinnabar"), Blocks.NETHERRACK.defaultBlockState()
+        ).isEmpty(), "cinnabar normal ore lookup must stay absent");
         assertTrue(resolver.resolveSmall(
             MaterialId.gt6Modern("niter"), Blocks.BASALT.defaultBlockState()
         ).isEmpty());

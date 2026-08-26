@@ -23,10 +23,16 @@ class Gt6BlocksTest {
     private static final Set<String> ORE_PATHS =
         StarterOreBlockFamilies.entries().stream()
             .flatMap(family -> java.util.stream.Stream.concat(
-                java.util.stream.Stream.of(
-                    family.stoneId().getPath(), family.deepslateId().getPath()
+                java.util.stream.Stream.concat(
+                    java.util.stream.Stream.of(
+                        family.stoneId().getPath(), family.deepslateId().getPath()
+                    ),
+                    family.smallOreIds().stream().map(ResourceLocation::getPath)
                 ),
-                family.smallOreIds().stream().map(ResourceLocation::getPath)
+                // T127G-W-I2 (D100): netherrack normal carriers.
+                family.hasNetherrackOre()
+                    ? java.util.stream.Stream.of(family.netherrackOreId().getPath())
+                    : java.util.stream.Stream.empty()
             ))
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
@@ -38,7 +44,9 @@ class Gt6BlocksTest {
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
         );
-        assertEquals(377, Gt6Blocks.oreBlocks().size());
+        // D100 (W-I2): +10 new-family hosts, +38 netherrack normal, +36
+        // netherrack small carriers (Efrine/Niter already existed).
+        assertEquals(461, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -55,7 +63,11 @@ class Gt6BlocksTest {
             "deepslate_columbite_ore", "sapphire_ore",
             "efrine_ore", "deepslate_efrine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
-            "netherrack_small_cinnabar_ore"
+            "netherrack_small_cinnabar_ore",
+            // T127G-W-I2 (D100): netherrack normal + duplicated bedrock slice.
+            "netherrack_diamond_ore", "netherrack_chalcopyrite_ore",
+            "netherrack_glowstone_ore", "netherrack_firestone_ore",
+            "netherrack_small_gold_ore"
         }) {
             org.junit.jupiter.api.Assertions.assertTrue(
                 ORE_PATHS.contains(anchor),
@@ -85,7 +97,29 @@ class Gt6BlocksTest {
     }
 
     @Test
-    void smallOreStrengthDistinguishesStoneAndNetherrackCarriers() {
+    void everyNetherrackCarrierUsesTheLegacyHostStrength() {
+        Set<ResourceLocation> normalNetherrack = StarterOreBlockFamilies.entries().stream()
+            .filter(StarterOreBlockFamilies.Family::hasNetherrackOre)
+            .map(StarterOreBlockFamilies.Family::netherrackOreId)
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        Set<ResourceLocation> smallNetherrack = StarterOreBlockFamilies.entries().stream()
+            .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre)
+            .map(StarterOreBlockFamilies.Family::netherrackSmallId)
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+
+        assertEquals(38, normalNetherrack.size());
+        assertEquals(39, smallNetherrack.size());
+        java.util.stream.Stream.concat(
+            normalNetherrack.stream(), smallNetherrack.stream()
+        ).forEach(id -> {
+            var block = Gt6Blocks.oreBlocks().get(id).get();
+            assertEquals(0.5F, block.defaultDestroyTime(), id.toString());
+            assertEquals(0.5F, block.getExplosionResistance(), id.toString());
+        });
+    }
+
+    @Test
+    void stoneAndDeepslateCarrierSentinelsKeepTheirSeparateStrengths() {
         for (String path : new String[] {
             "small_copper_ore", "deepslate_small_copper_ore"
         }) {
@@ -94,13 +128,11 @@ class Gt6BlocksTest {
             assertEquals(1.0F, block.getExplosionResistance(), path);
         }
         for (String path : new String[] {
-            "netherrack_small_niter_ore",
-            "netherrack_small_efrine_ore",
-            "netherrack_small_cinnabar_ore"
+            "copper_ore", "deepslate_copper_ore"
         }) {
             var block = Gt6Blocks.oreBlocks().get(id(path)).get();
-            assertEquals(0.5F, block.defaultDestroyTime(), path);
-            assertEquals(0.5F, block.getExplosionResistance(), path);
+            assertEquals(3.0F, block.defaultDestroyTime(), path);
+            assertEquals(3.0F, block.getExplosionResistance(), path);
         }
     }
 
@@ -133,7 +165,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(2_979, Gt6Blocks.selfDroppingBlockIds().size()); // W-I1 (D099): +2 Efrine normal hosts +3 netherrack small carriers
+        assertEquals(3_063, Gt6Blocks.selfDroppingBlockIds().size()); // D100 (W-I2): +84 netherrack/bedrock carriers on top of D099's 2,979
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

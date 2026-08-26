@@ -1,6 +1,7 @@
 {
   "values": [
     "gt6modern:redstone_ore",
-    "gt6modern:deepslate_redstone_ore"
+    "gt6modern:deepslate_redstone_ore",
+    "gt6modern:netherrack_redstone_ore"
   ]
 }
