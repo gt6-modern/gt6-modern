@@ -20,6 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import java.util.function.BooleanSupplier;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -47,8 +48,17 @@ public final class MeasuringPotBlock extends BaseEntityBlock {
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         // Legacy player container use is allowed from the clicked side, while automation is top-only.
-        FluidUtil.interactWithFluidHandler(player, hand, level, pos, net.minecraft.core.Direction.UP);
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        return heldFluidInteraction(level.isClientSide, () -> FluidUtil.interactWithFluidHandler(
+            player, hand, level, pos, net.minecraft.core.Direction.UP
+        ));
+    }
+
+    /** Keeps client prediction non-mutating; the executing transfer is server authority only. */
+    static ItemInteractionResult heldFluidInteraction(boolean clientSide, BooleanSupplier serverTransfer) {
+        if (clientSide) return ItemInteractionResult.sidedSuccess(true);
+        serverTransfer.getAsBoolean();
+        // A held stack is consumed by this interaction even when it has no transferable fluid.
+        return ItemInteractionResult.sidedSuccess(false);
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,

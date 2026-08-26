@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.neoforge.machine.MachineBlockItem;
+import org.gt6modern.neoforge.machine.MachineBlock;
+import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineFamily;
 import org.junit.jupiter.api.Test;
@@ -13,11 +15,25 @@ import org.junit.jupiter.api.Test;
 class MeasuringPotRegistrationTest {
     @Test
     void exactlyFourFluidTankCatalogEntriesAreDedicatedPots() {
+        Set<Integer> literalPotIds = Set.of(32738, 32743, 32744, 32077);
         var pots = MachineCatalog.loadDefault().entries().stream()
-            .filter(Gt6Blocks::isMeasuringPot).toList();
-        assertEquals(Set.of(32738, 32743, 32744, 32077), pots.stream().map(p -> p.legacyId()).collect(java.util.stream.Collectors.toSet()));
+            .filter(p -> literalPotIds.contains(p.legacyId())).toList();
+        assertEquals(literalPotIds, pots.stream().map(p -> p.legacyId()).collect(java.util.stream.Collectors.toSet()));
         assertTrue(pots.stream().allMatch(p -> p.family() == MachineFamily.FLUID_TANK));
-        assertEquals(84, Gt6Blocks.machineBlockIdsByFamily().get(MachineFamily.FLUID_TANK).size());
+        var genericFluidTankIds = Gt6Blocks.machineBlockIdsByFamily().get(MachineFamily.FLUID_TANK);
+        assertEquals(84, genericFluidTankIds.size());
+        for (var entry : MachineCatalog.loadDefault().entries()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path());
+            if (literalPotIds.contains(entry.legacyId())) {
+                assertInstanceOf(MeasuringPotBlock.class, Gt6Blocks.machineBlocks().get(id).get());
+                assertTrue(Gt6BlockEntities.MEASURING_POT.get().isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
+                assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
+            } else if (entry.family() == MachineFamily.FLUID_TANK) {
+                assertInstanceOf(MachineBlock.class, Gt6Blocks.machineBlocks().get(id).get());
+                assertFalse(Gt6BlockEntities.MEASURING_POT.get().isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
+                assertTrue(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
+            }
+        }
         assertEquals(MachineCatalog.loadDefault().size(), Gt6Blocks.machineBlocks().size());
     }
 

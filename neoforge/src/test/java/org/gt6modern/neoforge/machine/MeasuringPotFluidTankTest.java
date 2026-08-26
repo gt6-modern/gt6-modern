@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 class MeasuringPotFluidTankTest {
     @Test
-    void simulationAgreesWithExecutionAndRejectsMixing() {
+    void acceptsRegisteredFluidsWhileEmptyAndRejectsOnlyActualMixing() {
         MeasuringPotFluidTank tank = new MeasuringPotFluidTank(new MeasuringPotState(), () -> {});
         FluidStack water = new FluidStack(Fluids.WATER, 600);
         assertEquals(600, tank.fill(water, IFluidHandler.FluidAction.SIMULATE));
@@ -20,6 +20,12 @@ class MeasuringPotFluidTankTest {
         assertEquals(600, tank.fill(water, IFluidHandler.FluidAction.EXECUTE));
         assertEquals(0, tank.fill(new FluidStack(Fluids.LAVA, 1), IFluidHandler.FluidAction.SIMULATE));
         assertEquals(600, tank.drain(1_000, IFluidHandler.FluidAction.SIMULATE).getAmount());
+
+        MeasuringPotFluidTank lavaPot = new MeasuringPotFluidTank(new MeasuringPotState(), () -> {});
+        assertEquals(600, lavaPot.fill(new FluidStack(Fluids.LAVA, 600), IFluidHandler.FluidAction.SIMULATE));
+        assertEquals(600, lavaPot.fill(new FluidStack(Fluids.LAVA, 600), IFluidHandler.FluidAction.EXECUTE));
+        assertTrue(lavaPot.getFluidInTank(0).is(Fluids.LAVA));
+        assertEquals(0, lavaPot.fill(water, IFluidHandler.FluidAction.SIMULATE));
     }
 
     @Test
@@ -38,5 +44,20 @@ class MeasuringPotFluidTankTest {
         incomplete.remove("amount_mb");
         assertThrows(IllegalArgumentException.class, () -> restored.load(incomplete));
         assertEquals(800, restored.getFluidInTank(0).getAmount());
+
+        CompoundTag unknown = saved.copy();
+        unknown.putString("fluid_id", "example:removed_fluid");
+        assertThrows(IllegalArgumentException.class, () -> restored.load(unknown));
+        assertEquals(800, restored.getFluidInTank(0).getAmount());
+
+        CompoundTag lava = saved.copy();
+        lava.putString("fluid_id", "minecraft:lava");
+        restored.load(lava);
+        assertTrue(restored.getFluidInTank(0).is(Fluids.LAVA));
+
+        CompoundTag tooLarge = saved.copy();
+        tooLarge.putLong("amount_mb", 1_001);
+        assertThrows(IllegalArgumentException.class, () -> restored.load(tooLarge));
+        assertTrue(restored.getFluidInTank(0).is(Fluids.LAVA));
     }
 }

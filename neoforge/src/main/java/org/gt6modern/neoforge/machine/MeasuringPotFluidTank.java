@@ -10,7 +10,6 @@ import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.machine.MeasuringPotSnapshot;
 import org.gt6modern.core.machine.MeasuringPotState;
-import org.gt6modern.neoforge.fluid.FluidStackAdapter;
 
 /** Platform handler and strict NBT adapter for a {@link MeasuringPotState}. */
 final class MeasuringPotFluidTank implements IFluidHandler {
@@ -21,7 +20,7 @@ final class MeasuringPotFluidTank implements IFluidHandler {
 
     private final MeasuringPotState state;
     private final Runnable changed;
-    private final FluidStackAdapter adapter = new FluidStackAdapter();
+    private final MeasuringPotFluidAdapter adapter = new MeasuringPotFluidAdapter();
 
     MeasuringPotFluidTank(MeasuringPotState state, Runnable changed) {
         this.state = state;
@@ -86,6 +85,9 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         Optional<FluidVolume> contents = hasFluid
             ? Optional.of(new FluidVolume(FluidId.parse(tag.getString(FLUID)), tag.getLong(AMOUNT)))
             : Optional.empty();
+        if (contents.isPresent() && !adapter.isResolvable(contents.orElseThrow().fluidId())) {
+            throw new IllegalArgumentException("Unknown measuring pot fluid");
+        }
         state.restore(new MeasuringPotSnapshot(tag.getInt(SCHEMA), tag.getLong(LIMIT), contents));
     }
 
