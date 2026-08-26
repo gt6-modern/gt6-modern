@@ -87,7 +87,7 @@ public final class WorldgenAuditPolicy {
         "gt6modern:prismarine_dark",
         "gt6modern:prismarine_light",
         "gt6modern:sand_magnetite",
-        "gt6modern:sand_basalt_mineral",
+        "gt6modern:sand_basaltic_mineral",
         "gt6modern:sand_granitic_mineral",
         "gt6modern:peat",
         "gt6modern:log_dry",
