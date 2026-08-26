@@ -112,8 +112,9 @@ class GeneratedStarterResourcesTest {
         // T127G-W-F1 (D094): +1 surface-rock block key.
         // D100 contributes the W-I2 material/carrier keys; D105 adds four
         // colored clay block keys; D101 adds red_clay; D102 adds the rack.
-        assertEquals(6_285, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_285, coverage.get("translated_keys").getAsInt());
+        // T127E-MEASURING-POT adds the parameterized measuring-pot limit key.
+        assertEquals(6_286, coverage.get("canonical_keys").getAsInt());
+        assertEquals(6_286, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
