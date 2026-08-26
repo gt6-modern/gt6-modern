@@ -2139,6 +2139,8 @@
     },
     {
       "category": "surface-rocks-non-overworld",
+      "decision": "D102",
+      "deferredBatch": null,
       "dims": [
         "GEN_NETHER"
       ],
@@ -2149,8 +2151,8 @@
         "line": 619,
         "symbol": "nether.rocks"
       },
-      "rationale": "non-Overworld surface-rock decoration; out of the modern Overworld-only scope (GEN_NETHER)",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "Nether surface rack (Loader L619; WorldgenRacks L52-L96; MTE 32757 lane): logical-ceiling scan, reviewed Nether contacts and the 24-branch payload table migrate into gt6modern:nether_rocks by W-I3b (D102); existing rock_gt forms and the reviewed ancient_debris/ore_raw variant are decorative rack contents, not an ore-worldgen registration (R6 boundary vs D098 parity-by-absence)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "surface-rocks-non-overworld",
@@ -2547,7 +2549,8 @@
     },
     {
       "category": "nether-decor",
-      "deferredBatch": "W-I",
+      "decision": "D102",
+      "deferredBatch": "T127G-W-I3b-followup",
       "dims": [
         "GEN_NETHER"
       ],
@@ -2558,8 +2561,9 @@
         "line": 601,
         "symbol": "nether.nethercrystals"
       },
-      "rationale": "pure-Nether decoration; deferred to the Nether dimension batch W-I",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "NetherCrystals (Loader L601; WorldgenNetherCrystals L48-L70) is base-Nether content: Crystalline Crag is an exclusion, not a dependency. It needs the absent reviewed 12-variant BlocksGT.CrystalOres family (BlockCrystalOres L43-L46) plus the unported ceiling-search and 1500-attempt air-only exact-one-neighbor growth adapter (L58-L68); deferred in scope per D102 until both are reviewed.",
+      "ruling": "DEFERRED-MATERIAL",
+      "unlockMaterial": "gt6modern:crystal_ores_12_family"
     },
     {
       "category": "stone-blob",
@@ -3726,9 +3730,9 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 12,
-      "DEFERRED-MATERIAL": 48,
-      "MIGRATED_NOW": 16,
-      "PHASE_13_COMPAT": 141
+      "DEFERRED-MATERIAL": 49,
+      "MIGRATED_NOW": 17,
+      "PHASE_13_COMPAT": 139
     },
     "totalItems": 217
   }

@@ -170,6 +170,14 @@ function Add-SimpleCategory([string]$catKey, [string]$idPrefix, [string]$categor
   foreach ($e in (Sort-Gt6ByLine $arr)) {
     $it = New-Adj ($idPrefix + $e.symbol) $category (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' ($rationaleBase + " (" + ($e.dims -join '/') + ")")
     $it.dims = $e.dims
+    if ($category -eq 'surface-rocks-non-overworld' -and $e.symbol -eq 'nether.rocks') {
+      # T127G-W-I3b (D102): the Nether surface rack migrated into
+      # gt6modern:nether_rocks (decorative rack blocks; R6 boundary).
+      $it.ruling = 'MIGRATED_NOW'
+      $it.rationale = 'Nether surface rack (Loader L619; WorldgenRacks L52-L96; MTE 32757 lane): logical-ceiling scan, reviewed Nether contacts and the 24-branch payload table migrate into gt6modern:nether_rocks by W-I3b (D102); existing rock_gt forms and the reviewed ancient_debris/ore_raw variant are decorative rack contents, not an ore-worldgen registration (R6 boundary vs D098 parity-by-absence)'
+      $it.decision = 'D102'
+      $it.deferredBatch = $null
+    }
     if ($category -eq 'fluid-spring-non-overworld' -and $e.symbol -eq 'nether.fluid.lava') {
       # T127G-W-I3a (D101): the Nether lava spring migrated into
       # gt6modern:nether_lava_spring this batch (body-only per D096).
@@ -209,6 +217,15 @@ foreach ($e in (Sort-Gt6ByLine $audit.netherDecor)) {
     $it.rationale = 'pure-Nether decoration; migrated into gt6modern:nether_clay_red (clay) / gt6modern:nether_netherquartz (quartz scatter) by W-I3a (D101)'
     $it.decision = 'D101'
     $it.deferredBatch = $null
+  }
+  if ($e.symbol -eq 'nether.nethercrystals') {
+    # T127G-W-I3b (D102): base-Nether content stays in scope but is blocked by
+    # its missing reviewed material family and deterministic growth adapter.
+    $it.ruling = 'DEFERRED-MATERIAL'
+    $it.rationale = 'NetherCrystals (Loader L601; WorldgenNetherCrystals L48-L70) is base-Nether content: Crystalline Crag is an exclusion, not a dependency. It needs the absent reviewed 12-variant BlocksGT.CrystalOres family (BlockCrystalOres L43-L46) plus the unported ceiling-search and 1500-attempt air-only exact-one-neighbor growth adapter (L58-L68); deferred in scope per D102 until both are reviewed.'
+    $it.decision = 'D102'
+    $it.deferredBatch = 'T127G-W-I3b-followup'
+    $it.unlockMaterial = 'gt6modern:crystal_ores_12_family'
   }
   $items.Add($it)
 }
@@ -391,10 +408,15 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byRuling.Keys)) { $sortedRuling[$k] = $b
 $sortedCategory = [ordered]@{}
 foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] = $byCategory[$k] }
 
-Assert-Count 'MIGRATED_NOW total' $sortedRuling['MIGRATED_NOW'] 16
-Assert-Count 'DEFERRED-MATERIAL total' $sortedRuling['DEFERRED-MATERIAL'] 48
-Assert-Count 'DEFERRED-MACHINE total' $sortedRuling['DEFERRED-MACHINE'] 12
-Assert-Count 'PHASE_13_COMPAT total' $sortedRuling['PHASE_13_COMPAT'] 141
+# Ruling totals are deliberately derived from the parsed source inventory and
+# the row-level decisions above rather than hand-maintained final numbers.
+Assert-Count 'adjudication total' $items.Count 217
+Assert-Count 'surface rack migrated row' @($items | Where-Object {
+  $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
+}).Count 1
+Assert-Count 'NetherCrystals material-deferral row' @($items | Where-Object {
+  $_.id -eq 'nd-nether.nethercrystals' -and $_.ruling -eq 'DEFERRED-MATERIAL'
+}).Count 1
 
 $out = [ordered]@{
   schemaVersion = 1

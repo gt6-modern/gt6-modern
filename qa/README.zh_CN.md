@@ -210,10 +210,20 @@ GT6_WORLDGEN_AUDIT_MODE=gt6_replacement bash qa/run-worldgen-audit.sh
 硬门要求六种原版主世界铜/铁/金矿、原版噪声矿脉的 Raw Copper/Raw Iron
 Block 全部为零，GT6 矿石和确定性矿脉身份非空，并且两次逐块摘要完全一致。
 T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独立摘要完全一致；
-矿石摘要通过不能替代这条地表岩石证据。
-本轮 169 chunks 两次均得到同一摘要、70,691 个 GT6 矿石、25 个矿脉身份和
-零原版目标方块。为排除 Minecraft 世界生成调度噪声，只有这个复现 lane
-把 `max.bg.threads` 固定为 1；正常编译仍可使用 Docker 的 16 CPU / 32 GiB。
+矿石摘要通过不能替代这条地表岩石证据。W-I2 以后可用
+`GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_nether` 和
+`GT6_WORLDGEN_AUDIT_CATALOG=gt6modern:nether_bedrock_ores` 审计下界；W-I3b
+把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 36
+个装饰 ID 由跨驱动精确集合测试锁定。
+
+当前 W-I3b 固定窗口中，Overworld 两次摘要均为 `1e5c265f...`，统计
+353,587 个 GT6 矿石、3,336 个泉体、103,819 个装饰和 57 个地表岩石；
+禁用下界 rack modifier 不改变任何 Overworld 桶。Nether final 两次摘要均为
+`fcd6200c...`，禁用 rack 的两次摘要均为 `b4311cfb...`；两者矿石都为
+24,320，装饰从 7,495 增至 8,003，唯一逐方块差异是 508 个
+`gt6modern:nether_rock_indicator`。为排除 Minecraft 世界生成调度噪声，
+只有这个复现 lane 把 `max.bg.threads` 固定为 1；正常编译仍可使用 Docker 的
+16 CPU / 32 GiB。
 
 ## 如何增加新阶段测试
 

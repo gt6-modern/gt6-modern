@@ -434,6 +434,8 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
+                // W-I3b (D102): the Nether rack (zh placeholder pending T127H).
+                translations.put("block.gt6modern.nether_rock_indicator", "Nether Surface Rack");
                 // T127G task 9 (D096): fluid-spring body blocks.
                 translations.put("block.gt6modern.liquid_extra_heavy_oil", "Extra Heavy Oil");
                 translations.put("block.gt6modern.liquid_heavy_oil", "Heavy Oil");
@@ -621,6 +623,7 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
                 translations.put("block.gt6modern.surface_rock", "地表岩石");
+                translations.put("block.gt6modern.nether_rock_indicator", "下界地表岩架");
                 // T127G task 9 (D096): fluid-spring body blocks.
                 translations.put("block.gt6modern.liquid_extra_heavy_oil", "超重质原油");
                 translations.put("block.gt6modern.liquid_heavy_oil", "重质原油");

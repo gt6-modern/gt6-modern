@@ -67,7 +67,8 @@ capabilities when deciding which material/form objects really exist.
 
 T127B keeps that decision in `CompleteContentCatalog`: 452 reviewed form
 definitions and 78,655 capability-derived material/form variants are pure Java
-data; T127G-W-F1 adds one reviewed call-site exception for 78,656 total. The
+data; T127G-W-F1 and T127G-W-I3b add two reviewed worldgen call-site exceptions
+for 78,657 total. The
 NeoForge registry does not mirror the variant table. It owns one container per
 active form and stores the selected namespaced material in a Data Component.
 Placeable form containers move the same identity into a versioned BlockEntity

@@ -30,8 +30,8 @@ class LegacyFormContentCatalogGeneratorTest {
         )).getAsJsonObject();
         assertEquals(452, summary.get("formDefinitionCount").getAsInt());
         assertEquals(326, summary.get("activeFormCount").getAsInt());
-        assertEquals(78_656, summary.get("materialFormVariantCount").getAsInt());
-        assertEquals(1, summary.get("reviewedVariantAdditionCount").getAsInt());
+        assertEquals(78_657, summary.get("materialFormVariantCount").getAsInt());
+        assertEquals(2, summary.get("reviewedVariantAdditionCount").getAsInt());
         assertEquals(1_397, summary.get("standaloneItemCount").getAsInt());
         assertEquals(101, summary.get("standaloneBlockCount").getAsInt());
         String resource = first.files().get(

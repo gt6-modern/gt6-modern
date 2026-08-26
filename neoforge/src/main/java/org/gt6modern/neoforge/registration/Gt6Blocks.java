@@ -77,6 +77,21 @@ public final class Gt6Blocks {
                     .noOcclusion()
             )
         );
+    // T127G-W-I3b (D102): the Nether surface rack (legacy MTE 32757 lane).
+    public static final ResourceLocation NETHER_ROCK_INDICATOR_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "nether_rock_indicator");
+    public static final Supplier<org.gt6modern.neoforge.block.NetherRackBlock>
+        NETHER_ROCK_INDICATOR =
+        Gt6Registries.BLOCKS.register(
+            NETHER_ROCK_INDICATOR_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.NetherRackBlock(
+                BlockBehaviour.Properties.of()
+                    .strength(0.25F, 0.0F)
+                    .sound(SoundType.STONE)
+                    .noCollission()
+                    .noOcclusion()
+            )
+        );
     public static final ResourceLocation KINETIC_CRUSHER_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "kinetic_crusher");
     public static final Supplier<CrusherBlock> KINETIC_CRUSHER =

@@ -9,6 +9,13 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_F1_WORLDGEN",
       "reason": "WorldgenRocks.java L63 emits OP.oreRaw.mat(MT.MeteoricIron, 1); raw_ore_chunk is a different prefix and is not an equivalent payload."
+    },
+    {
+      "batchId": "t127g-w-i3b-nether-racks",
+      "materialId": "gt6modern:ancient_debris",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3B_WORLDGEN",
+      "reason": "WorldgenRacks.java L68-L71 stores OP.oreRaw.mat(MT.AncientDebris, 1) in the decorative rack on the 1-in-4 debris sub-roll; raw_ore_chunk is a different prefix and is not an equivalent payload."
     }
   ]
 }
