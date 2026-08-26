@@ -15,6 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.InteractionResult;
@@ -279,6 +280,10 @@ class BrassItemPipeBlockEntityTest {
         invalidMask.putInt("disabled_inputs", 64);
         assertRejectedStateLeavesPipeUnchanged(pipe, expected, invalidMask);
 
+        CompoundTag invalidOutputMask = malformedState(expected);
+        invalidOutputMask.putInt("disabled_outputs", 64);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, invalidOutputMask);
+
         CompoundTag missingInputMask = malformedState(expected);
         missingInputMask.remove("disabled_inputs");
         assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingInputMask);
@@ -290,6 +295,63 @@ class BrassItemPipeBlockEntityTest {
         CompoundTag invalidDirection = malformedState(expected);
         invalidDirection.putString("received_from", "diagonal");
         assertRejectedStateLeavesPipeUnchanged(pipe, expected, invalidDirection);
+
+        CompoundTag wrongDirectionType = malformedState(expected);
+        wrongDirectionType.putInt("received_from", Direction.NORTH.ordinal());
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, wrongDirectionType);
+
+        CompoundTag missingCounterWindow = malformedState(expected);
+        missingCounterWindow.remove("counter_window");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingCounterWindow);
+
+        CompoundTag wrongCounterWindowType = malformedState(expected);
+        wrongCounterWindowType.putInt("counter_window", 3);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, wrongCounterWindowType);
+
+        CompoundTag missingTransfers = malformedState(expected);
+        missingTransfers.remove("transfers");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingTransfers);
+
+        CompoundTag wrongTransfersType = malformedState(expected);
+        wrongTransfersType.putLong("transfers", 1L);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, wrongTransfersType);
+
+        CompoundTag emptyInventory = malformedState(expected);
+        emptyInventory.put("inventory", new CompoundTag());
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, emptyInventory);
+
+        CompoundTag missingInventorySize = malformedState(expected);
+        missingInventorySize.getCompound("inventory").remove("Size");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingInventorySize);
+
+        CompoundTag wrongInventorySizeType = malformedState(expected);
+        wrongInventorySizeType.getCompound("inventory").putString("Size", "one");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, wrongInventorySizeType);
+
+        CompoundTag missingInventoryItems = malformedState(expected);
+        missingInventoryItems.getCompound("inventory").remove("Items");
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, missingInventoryItems);
+
+        CompoundTag wrongInventoryItemsType = malformedState(expected);
+        wrongInventoryItemsType.getCompound("inventory").put("Items", new CompoundTag());
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, wrongInventoryItemsType);
+
+        CompoundTag outOfRangeInventorySlot = malformedState(expected);
+        ListTag outOfRangeItems = new ListTag();
+        CompoundTag outOfRangeEntry = new CompoundTag();
+        outOfRangeEntry.putInt("Slot", 1);
+        outOfRangeItems.add(outOfRangeEntry);
+        outOfRangeInventorySlot.getCompound("inventory").put("Items", outOfRangeItems);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, outOfRangeInventorySlot);
+
+        CompoundTag unparseableInventoryEntry = malformedState(expected);
+        ListTag unparseableItems = new ListTag();
+        CompoundTag unparseableEntry = new CompoundTag();
+        unparseableEntry.putInt("Slot", 0);
+        unparseableEntry.putString("id", "gt6modern:not_an_item");
+        unparseableItems.add(unparseableEntry);
+        unparseableInventoryEntry.getCompound("inventory").put("Items", unparseableItems);
+        assertRejectedStateLeavesPipeUnchanged(pipe, expected, unparseableInventoryEntry);
 
         CompoundTag negativeCounter = malformedState(expected);
         negativeCounter.putInt("transfers", -1);

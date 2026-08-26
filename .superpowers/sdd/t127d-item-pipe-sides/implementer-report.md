@@ -142,3 +142,22 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
 - This Windows seat did not run Java/Gradle validation after integration;
   status is `UNVALIDATED_REMOTE`. The controller must run full `test` and a
   separate `build` on 192.168.88.9 at the final pushed commit.
+
+## R5 final-review persistence remediation
+
+- I-1: `loadPipeData` now validates the one-slot inventory envelope before it
+  can be committed: `Size == 1`, an `Items` list, at most one slot-0 entry,
+  and canonical re-serialization equality after temporary-handler decode.
+  This rejects missing/wrong `Size` or `Items`, empty compounds, out-of-range
+  slots, and entries that decode permissively to a different inventory.
+- I-2: a present `received_from` value with a non-string NBT type is now
+  rejected rather than treated as absent.
+- The malformed-state matrix additionally covers invalid output masks,
+  missing/wrong-type counter fields, wrong-type `received_from`, and the
+  inventory structural/semantic cases above. Every case reuses the complete
+  live-state equality oracle, so it would expose either partial commit or
+  silent Gold-to-empty/Diamond substitution.
+- `git diff --check` passed. `gradlew.bat :neoforge:compileTestJava
+  --console=plain --no-daemon` was attempted but did not start because this
+  Windows seat has neither `JAVA_HOME` nor `java` on `PATH`; status remains
+  `UNVALIDATED_REMOTE` and no local test result is claimed.

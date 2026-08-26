@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -322,6 +323,9 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             || !data.contains(TRANSFERS, Tag.TAG_INT)) {
             throw new IllegalArgumentException("Incomplete Brass Item Pipe state");
         }
+        if (data.contains(RECEIVED_FROM) && !data.contains(RECEIVED_FROM, Tag.TAG_STRING)) {
+            throw new IllegalArgumentException("Invalid saved item-pipe side type");
+        }
         Direction loadedReceivedFrom = data.contains(RECEIVED_FROM, Tag.TAG_STRING)
             ? Direction.byName(data.getString(RECEIVED_FROM))
             : null;
@@ -347,8 +351,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             loadedDisabledOutputs = data.getInt(DISABLED_OUTPUTS);
             validateSideMasks(loadedDisabledInputs, loadedDisabledOutputs);
         }
-        ItemStackHandler loadedInventory = new ItemStackHandler(1);
-        loadedInventory.deserializeNBT(registries, data.getCompound(INVENTORY));
+        ItemStackHandler loadedInventory = readInventory(data.getCompound(INVENTORY), registries);
 
         inventory.setStackInSlot(0, loadedInventory.getStackInSlot(0));
         receivedFrom = loadedReceivedFrom;
@@ -356,6 +359,31 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         transfersThisWindow = loadedTransfers;
         disabledInputs = loadedDisabledInputs;
         disabledOutputs = loadedDisabledOutputs;
+    }
+
+    private static ItemStackHandler readInventory(
+        CompoundTag savedInventory,
+        HolderLookup.Provider registries
+    ) {
+        if (!savedInventory.contains("Size", Tag.TAG_INT)
+            || savedInventory.getInt("Size") != 1
+            || !savedInventory.contains("Items", Tag.TAG_LIST)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory");
+        }
+        ListTag items = savedInventory.getList("Items", Tag.TAG_COMPOUND);
+        if (items.size() > 1) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory slots");
+        }
+        if (items.size() == 1 && (!items.getCompound(0).contains("Slot", Tag.TAG_INT)
+            || items.getCompound(0).getInt("Slot") != 0)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory slot");
+        }
+        ItemStackHandler loadedInventory = new ItemStackHandler(1);
+        loadedInventory.deserializeNBT(registries, savedInventory);
+        if (!loadedInventory.serializeNBT(registries).equals(savedInventory)) {
+            throw new IllegalArgumentException("Invalid Brass Item Pipe inventory entry");
+        }
+        return loadedInventory;
     }
 
     @Override
