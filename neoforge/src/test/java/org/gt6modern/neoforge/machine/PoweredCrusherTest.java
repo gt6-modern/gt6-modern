@@ -177,6 +177,24 @@ class PoweredCrusherTest {
     }
 
     @Test
+    void fourWayBlockedReloadRequiresFreshPushToPull() {
+        CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
+        for (int tick = 0; tick < 512; tick++) { sendPacket(crusher, Direction.WEST, 16); crusher.tickPoweredProcessing(RECIPES); }
+        crusher.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 63));
+        sendPacket(crusher, Direction.WEST, -16); crusher.tickPoweredProcessing(RECIPES);
+        assertEquals(ProcessingPhase.OUTPUT_BLOCKED, crusher.processingState().phase());
+        CompoundTag saved = crusher.saveMachineData(REGISTRIES);
+        CrusherBlockEntity restored = crusherFacing(Direction.EAST); restored.loadMachineData(saved, REGISTRIES);
+        restored.inventory().outputView().extractItem(0, 63, false);
+        sendPacket(restored, Direction.WEST, 16); restored.tickPoweredProcessing(RECIPES);
+        assertTrue(restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(restored, Direction.WEST, -16); restored.tickPoweredProcessing(RECIPES);
+        assertEquals(8, restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+        assertEquals(1, restored.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
+    @Test
     void steamEngineOfferIsConservedAcrossReceiverAndWork() {
         BronzeSteamEngine engine = new BronzeSteamEngine();
         engine.restore(new SteamEngineSnapshot(
