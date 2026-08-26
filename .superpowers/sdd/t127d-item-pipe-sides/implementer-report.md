@@ -58,6 +58,18 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   sources, then again stopped before assertions because NeoForge could not
   start Gradle Test Executor 1 (`InvocationTargetException`).
 
+## R3 remote-gate remediation
+
+- The R2 Shutter oracle omitted the independent `COVER_CONTROLLER` that puts
+  the attachment host into its stopped state. It now follows the established
+  transport test seam: a North controller and East shutter, then zero signal,
+  so the East shutter is the asserted physical connection gate after a side
+  mask cycle. This is a test-only correction; no production semantics changed.
+- ATTEMPTED: `gradlew.bat :neoforge:test --tests
+  org.gt6modern.neoforge.transport.BrassItemPipeBlockEntityTest --console=plain
+  --no-daemon` compiled test sources, then stopped before assertions at the
+  known NeoForge Gradle Test Executor startup `InvocationTargetException`.
+
 ## Review notes
 
 - Compliance: ✅ task-only write surface and no shared governance mutation.

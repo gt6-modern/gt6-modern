@@ -52,6 +52,10 @@ class BrassItemPipeBlockEntityTest {
         assertFalse(first.canConnectTransport(Direction.WEST, fluid));
 
         first.attachments().install(
+            AttachmentSide.NORTH,
+            Gt6Attachments.COVER_CONTROLLER.defaultAttachment()
+        );
+        first.attachments().install(
             AttachmentSide.EAST,
             Gt6Attachments.SHUTTER.defaultAttachment()
         );
