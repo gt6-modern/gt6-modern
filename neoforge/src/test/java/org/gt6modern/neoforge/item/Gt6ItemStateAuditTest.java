@@ -15,7 +15,9 @@ class Gt6ItemStateAuditTest {
     @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
-        assertEquals(6_159, Gt6ItemStateAudit.declarations().size()); // W-I1 (D099): +6 forms +2 normal hosts +3 netherrack carriers, with ore-form overlap
+        // W-I1 (D099): +6 forms +2 normal hosts +3 Netherrack carriers, with
+        // ore-form overlap; W-F2b (D105): +4 colored-clay BlockItems.
+        assertEquals(6_163, Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -37,7 +39,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(132, counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(136, counts.get(ItemStateOwnership.STATELESS_BLOCK));
     }
 
     @Test

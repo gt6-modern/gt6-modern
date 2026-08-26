@@ -81,6 +81,11 @@ class StarterWorldgenResourcesTest {
         assertEquals(1, clayConfig.get("chance").getAsInt());
         assertEquals(320, clayConfig.get("divider").getAsInt());
         assertEquals(7, clayConfig.get("maximum_layers").getAsInt());
+        assertEquals("minecraft:clay", clayConfig.get("target_block").getAsString());
+        assertEquals(
+            org.gt6modern.core.worldgen.ClayPitCandidate.VANILLA_SELECTION_SALT,
+            clayConfig.get("selection_salt").getAsLong()
+        );
         assertEquals(16, clayConfig.get("upper_sea_level_offset").getAsInt());
         assertEquals(8, clayConfig.get("lower_sea_level_offset").getAsInt());
 

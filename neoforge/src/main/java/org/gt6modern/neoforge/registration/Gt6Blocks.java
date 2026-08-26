@@ -59,6 +59,9 @@ public final class Gt6Blocks {
     // water, river water, dirty water) bound to the T127C fluids.
     private static final Map<ResourceLocation, Supplier<Block>> SURFACE_WATER_BLOCKS =
         registerSurfaceWaterBlocks();
+    // T127G-W-F2b (D105): four clean-install colored clay-pit targets.
+    private static final Map<ResourceLocation, Supplier<Block>> COLORED_CLAY_PIT_BLOCKS =
+        registerColoredClayPitBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation SURFACE_ROCK_ID =
@@ -161,6 +164,29 @@ public final class Gt6Blocks {
     /** T127G task 10 (D097): the surface-water fluid blocks (audit access). */
     public static Map<ResourceLocation, Supplier<Block>> surfaceWaterBlocks() {
         return SURFACE_WATER_BLOCKS;
+    }
+
+    /** T127G-W-F2b colored clay-pit target blocks, in pinned legacy order. */
+    public static Map<ResourceLocation, Supplier<Block>> coloredClayPitBlocks() {
+        return COLORED_CLAY_PIT_BLOCKS;
+    }
+
+    /** The existing catalog drop item for each colored clay-pit block. */
+    public static Map<ResourceLocation, ResourceLocation> coloredClayPitDrops() {
+        Map<ResourceLocation, ResourceLocation> drops = new LinkedHashMap<>();
+        org.gt6modern.core.worldgen.OverworldColoredClayPits.definitions().forEach(definition ->
+            drops.put(
+                ResourceLocation.fromNamespaceAndPath(
+                    definition.targetBlock().namespace(),
+                    definition.targetBlock().path()
+                ),
+                ResourceLocation.fromNamespaceAndPath(
+                    definition.dropItem().namespace(),
+                    definition.dropItem().path()
+                )
+            )
+        );
+        return Collections.unmodifiableMap(drops);
     }
 
     /** The decoration block for a core catalog id, or null. */
@@ -318,6 +344,26 @@ public final class Gt6Blocks {
             );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
+            }
+        });
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerColoredClayPitBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        org.gt6modern.core.worldgen.OverworldColoredClayPits.definitions().forEach(definition -> {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                definition.targetBlock().namespace(),
+                definition.targetBlock().path()
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
+                id.getPath(),
+                BlockBehaviour.Properties.of()
+                    .strength(0.5F, 0.5F)
+                    .sound(SoundType.GRAVEL)
+            );
+            if (blocks.putIfAbsent(id, block) != null) {
+                throw new IllegalStateException("Duplicate colored clay-pit Block: " + id);
             }
         });
         return Collections.unmodifiableMap(blocks);
@@ -671,6 +717,22 @@ public final class Gt6Blocks {
                     + SURFACE_WATER_BLOCKS.size()
             );
         }
+        if (COLORED_CLAY_PIT_BLOCKS.size() != 4) {
+            throw new IllegalStateException(
+                "Expected 4 colored clay-pit Blocks, found "
+                    + COLORED_CLAY_PIT_BLOCKS.size()
+            );
+        }
+        COLORED_CLAY_PIT_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException("Colored clay-pit Block mismatch: " + id);
+            }
+            if (block.get().asItem() != Gt6Items.coloredClayPitBlockItems().get(id).get()) {
+                throw new IllegalStateException(
+                    "Colored clay-pit Block does not resolve to its BlockItem: " + id
+                );
+            }
+        });
         DECOR_BLOCKS.forEach((id, block) -> {
             if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
                 throw new IllegalStateException(

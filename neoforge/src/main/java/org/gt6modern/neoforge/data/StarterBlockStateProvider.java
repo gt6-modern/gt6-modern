@@ -26,6 +26,10 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
         ));
+        // T127G-W-F2b (D105): exact imported legacy clay textures.
+        Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
+            block.get(), models().cubeAll(id.getPath(), modLoc("block/" + id.getPath()))
+        ));
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));
