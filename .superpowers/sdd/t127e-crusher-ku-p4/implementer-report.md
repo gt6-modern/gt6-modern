@@ -7,7 +7,7 @@ READY_FOR_REVIEW R4 (awaiting controller-owned exact-HEAD remote validation)
 ## Base and head
 
 - Base: `bbd203901effa6146fefb827618fa6f26663fe59`
-- Product/test handoff head: `6b5190166bd9b42e8d00bf1500ac2b07e28a50cc`
+- Product/test handoff head: `a6585a73c6d550441fbed92196194ef54855939f`
 
 ## Changed
 
@@ -61,12 +61,16 @@ completion, preserving exactly-once output semantics.
 
 ## R4 verifier-findings disposition
 
-- I-1: schema-2 migration now maps only valid `OUTPUT_BLOCKED` to the conservative
-  pending-pull state with an observed `push`; IDLE and PROCESSING remain ungated.
-  The direct migration matrix covers all three phases.
+- I-1: schema-2 migration now normalizes gate state from the persisted processing
+  phase, preserves a valid persisted observed phase before the persisted KU phase,
+  and falls back to `pull` only when neither exists. This cannot manufacture a
+  stored-current-PULL/observed-PUSH transition. The blocked-reload oracle keeps
+  16 KU with current PULL across reload and proves a no-packet tick cannot commit.
 - I-2: inventory, processing, KU and completion metadata are now all parsed and
   validated into temporary values before the first live write. The malformed
-  gate matrix proves the live serialized state remains structurally unchanged.
+  gate matrix uses distinct unconsumed live/source inventories, progress and KU,
+  then proves missing/wrong/inconsistent and extra gate metadata leave all live
+  serialized state structurally unchanged.
 - I-3: tests now prove output-capacity fallback from five inputs to the largest
   fitting batch, a four-way real signed-KU PROCESSING reload, and KU simulation,
   32/64 whole packets, depletion and snapshot phase preservation.
