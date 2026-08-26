@@ -21,7 +21,7 @@ import org.gt6modern.core.worldgen.NetherRacks;
 /**
  * T127G-W-I3b (D102): NeoForge adapter for the legacy {@code WorldgenRacks}
  * pass ("nether.rocks", Loader_Worldgen.java L619,
- * WorldgenRacks.java L52-L92).
+ * WorldgenRacks.java L52-L96).
  *
  * <p>Legacy semantics carried over: the per-chunk 50% dice
  * (L54 nextBoolean()); checkForMajorWorldgen resolves to the empty set (D097
@@ -68,24 +68,12 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
             chunk.x,
             chunk.z
         ));
-        // Legacy L54: the 50% chunk dice.
-        if (random.nextBoolean()) {
-            return false;
-        }
         var rackSupplier = org.gt6modern.neoforge.registration.Gt6Blocks
             .NETHER_ROCK_INDICATOR;
         if (rackSupplier == null) {
             return false;
         }
         Block rack = rackSupplier.get();
-        int maxBuild = level.getMaxBuildHeight();
-        int minBuild = level.getMinBuildHeight();
-        int ceilingY = logicalCeilingY(
-            minBuild,
-            level.getLevel().dimensionType().logicalHeight()
-        );
-        boolean placedAny = false;
-        BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         RackPlacementAccess access = new RackPlacementAccess() {
             @Override
             public BlockState blockState(int x, int y, int z) {
@@ -115,21 +103,54 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
                 );
             }
         };
+        return placeRacksInChunk(
+            access,
+            chunk.getMinBlockX(),
+            chunk.getMinBlockZ(),
+            level.getMinBuildHeight(),
+            level.getMaxBuildHeight(),
+            level.getLevel().dimensionType().logicalHeight(),
+            rack,
+            random
+        );
+    }
+
+    /**
+     * Production-used deterministic scheduler seam. The runtime {@link #place}
+     * method delegates its complete legacy gate, draw schedule, logical-ceiling
+     * probe, scan, and placement pass here so focused tests observe the same
+     * execution path rather than parallel arithmetic helpers.
+     */
+    static boolean placeRacksInChunk(
+        RackPlacementAccess access,
+        int chunkMinX,
+        int chunkMinZ,
+        int minBuildHeight,
+        int maxBuildHeight,
+        int logicalHeight,
+        Block rack,
+        Random random
+    ) {
+        // Legacy L54: the 50% chunk dice short-circuits every later draw/read.
+        if (random.nextBoolean()) {
+            return false;
+        }
+        int ceilingY = logicalCeilingY(minBuildHeight, logicalHeight);
+        boolean placedAny = false;
         // Legacy L57: sixteen column attempts.
         for (int attempt = 0; attempt < 16; attempt++) {
-            int x = chunk.getMinBlockX() + random.nextInt(16);
-            int z = chunk.getMinBlockZ() + random.nextInt(16);
+            int x = chunkMinX + random.nextInt(16);
+            int z = chunkMinZ + random.nextInt(16);
             // Legacy L59: ceiling-bedrock column ? 200 : 80 band, +47, down
             // at most 40 cells. The probe uses the logical, not physical,
             // dimension ceiling (vanilla Nether y127 rather than y255).
-            probe.set(x, ceilingY, z);
-            boolean ceilingBedrock = level.getBlockState(probe).is(Blocks.BEDROCK);
+            boolean ceilingBedrock = access.blockState(x, ceilingY, z)
+                .is(Blocks.BEDROCK);
             int bandTop = bandTop(random, ceilingBedrock);
-            int startY = scanStartY(maxBuild, bandTop);
-            int floor = scanFloorExclusive(minBuild, startY);
+            int startY = scanStartY(maxBuildHeight, bandTop);
+            int floor = scanFloorExclusive(minBuildHeight, startY);
             for (int y = startY; y > floor; y--) {
-                probe.set(x, y, z);
-                BlockState contact = level.getBlockState(probe);
+                BlockState contact = access.blockState(x, y, z);
                 // Legacy L61: stop the column at liquid or farmland.
                 if (!contact.getFluidState().isEmpty() || contact.is(Blocks.FARMLAND)) {
                     break;

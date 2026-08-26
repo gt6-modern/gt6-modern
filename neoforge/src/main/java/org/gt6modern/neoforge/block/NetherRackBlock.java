@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -102,16 +103,51 @@ public final class NetherRackBlock extends Block {
         BlockState state, Direction direction, BlockState neighborState,
         LevelAccessor level, BlockPos pos, BlockPos neighborPos
     ) {
-        if (!state.canSurvive(level, pos)) {
-            if (level instanceof Level concreteLevel && !concreteLevel.isClientSide) {
-                ItemStack payload = automaticRemovalPayload(state, false);
-                if (!payload.isEmpty()) {
-                    Block.popResource(concreteLevel, pos, payload);
+        BlockState lifecycleState = updateShape(
+            state,
+            level.getBlockState(pos.below()),
+            hasLiquidNeighbor(level, pos),
+            new AutomaticRemovalAccess() {
+                @Override
+                public boolean serverSide() {
+                    return level instanceof Level concreteLevel
+                        && !concreteLevel.isClientSide;
+                }
+
+                @Override
+                public void pop(ItemStack payload) {
+                    if (level instanceof Level concreteLevel) {
+                        Block.popResource(concreteLevel, pos, payload);
+                    }
                 }
             }
-            return Blocks.AIR.defaultBlockState();
+        );
+        if (lifecycleState.isAir()) {
+            return lifecycleState;
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    /**
+     * Production-used neighbor-update seam. The real block override supplies
+     * the actual support, liquid-neighbor state, side, and pop sink.
+     */
+    BlockState updateShape(
+        BlockState state,
+        BlockState support,
+        boolean liquidNeighbor,
+        AutomaticRemovalAccess access
+    ) {
+        if (canSurviveOn(support, liquidNeighbor)) {
+            return state;
+        }
+        if (access.serverSide()) {
+            ItemStack payload = automaticRemovalPayload(state, false);
+            if (!payload.isEmpty()) {
+                access.pop(payload);
+            }
+        }
+        return Blocks.AIR.defaultBlockState();
     }
 
     @Override
@@ -119,8 +155,16 @@ public final class NetherRackBlock extends Block {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
         int fortuneLevel = tool == null
             ? 0 : NetherRackDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
-        ItemStack payload = NetherRackDrops.breakStack(
-            variant(state), fortuneLevel, builder.getLevel().getRandom());
+        return getDrops(state, fortuneLevel, builder.getLevel().getRandom());
+    }
+
+    /** Production-used block-drop seam after the real loot context resolves Fortune. */
+    List<ItemStack> getDrops(
+        BlockState state,
+        int fortuneLevel,
+        RandomSource random
+    ) {
+        ItemStack payload = NetherRackDrops.breakStack(variant(state), fortuneLevel, random);
         return payload.isEmpty() ? List.of() : List.of(payload);
     }
 
@@ -133,15 +177,40 @@ public final class NetherRackBlock extends Block {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit
     ) {
-        if (level.isClientSide) {
+        return useWithoutItem(state, new PickupAccess() {
+            @Override
+            public boolean clientSide() {
+                return level.isClientSide;
+            }
+
+            @Override
+            public boolean removeBlock() {
+                return level.removeBlock(pos, false);
+            }
+
+            @Override
+            public boolean give(ItemStack payload) {
+                return player.addItem(payload);
+            }
+
+            @Override
+            public void pop(ItemStack payload) {
+                Block.popResource(level, pos, payload);
+            }
+        });
+    }
+
+    /** Production-used right-click seam supplied by the real block override. */
+    InteractionResult useWithoutItem(BlockState state, PickupAccess access) {
+        if (access.clientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (!level.removeBlock(pos, false)) {
+        if (!access.removeBlock()) {
             return InteractionResult.FAIL;
         }
         ItemStack payload = pickupPayload(state);
-        if (!payload.isEmpty() && !player.addItem(payload)) {
-            Block.popResource(level, pos, payload);
+        if (!payload.isEmpty() && !access.give(payload)) {
+            access.pop(payload);
         }
         return InteractionResult.CONSUME;
     }
@@ -163,5 +232,21 @@ public final class NetherRackBlock extends Block {
             }
         }
         return false;
+    }
+
+    interface AutomaticRemovalAccess {
+        boolean serverSide();
+
+        void pop(ItemStack payload);
+    }
+
+    interface PickupAccess {
+        boolean clientSide();
+
+        boolean removeBlock();
+
+        boolean give(ItemStack payload);
+
+        void pop(ItemStack payload);
     }
 }

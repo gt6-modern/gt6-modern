@@ -11,7 +11,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * per-chunk 50% dice gates the whole pass (legacy aRandom.nextBoolean());
  * (2) checkForMajorWorldgen is the empty-set deferral precedent (D097) - the
  * modern port keeps no major-worldgen registry, so that predicate resolves to
- * false and never adds an extra skip (recorded honestly in D101); (3) one
+ * false and never adds an extra skip (recorded honestly in D102, following
+ * the D097 precedent); (3) one
  * candidate column is drawn per attempt and the first solid, non-liquid,
  * non-air contact above the scanned band carries a 32757-style indicator rack
  * whose payload is chosen by the T120-verbatim 24-branch switch (branches
