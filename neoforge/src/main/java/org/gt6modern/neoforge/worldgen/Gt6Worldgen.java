@@ -68,6 +68,20 @@ public final class Gt6Worldgen {
             "overworld_surface_rocks",
             OverworldSurfaceRockFeature::new
         );
+    // T127G-W-I3a (D101): the Nether decoration slice. nether_clay_red and
+    // nether_netherquartz are per-column passes over the lava-surface band
+    // and the dual noise bands; nether_lava_spring is the single L797
+    // Nether spring (netherrack wall sealing, D100).
+    public static final DeferredHolder<Feature<?>, Gt6NetherClayFeature>
+        NETHER_CLAY = FEATURES.register("nether_clay_red", Gt6NetherClayFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6NetherQuartzFeature>
+        NETHER_QUARTZ = FEATURES.register(
+            "nether_netherquartz", Gt6NetherQuartzFeature::new
+        );
+    public static final DeferredHolder<Feature<?>, Gt6NetherLavaSpringFeature>
+        NETHER_LAVA_SPRING = FEATURES.register(
+            "nether_lava_spring", Gt6NetherLavaSpringFeature::new
+        );
 
     private Gt6Worldgen() {
     }

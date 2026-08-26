@@ -293,8 +293,9 @@ $springFluidIds = @(
     'gt6modern:liquid_medium_oil', 'gt6modern:liquid_light_oil',
     'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal'
 )
-# T127G task 10 (D097): decoration blocks (water/prismarine/sands/peat/
-# logs/leaves/plants) are tracked for digest coverage but are not ore.
+# T127G task 10 + W-I3a (D097/D101): decoration blocks (water/prismarine/
+# sands/peat/logs/leaves/plants/red clay) are tracked for digest coverage
+# but are not ore.
 $decorBlockIds = @(
     'gt6modern:sea_water', 'gt6modern:riverwater', 'gt6modern:water_dirty',
     'gt6modern:prismarine_dark', 'gt6modern:prismarine_light',
@@ -311,7 +312,8 @@ $decorBlockIds = @(
     'gt6modern:coconut_log', 'gt6modern:coconut_leaves',
     'gt6modern:rainbowood_log', 'gt6modern:rainbowood_leaves',
     'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
-    'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush'
+    'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush',
+    'gt6modern:red_clay'
 )
 foreach ($key in $totals.Keys) {
     if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key) -and -not $decorBlockIds.Contains($key)) {

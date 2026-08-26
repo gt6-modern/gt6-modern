@@ -300,8 +300,9 @@ my @spring_fluid_ids = (
     'gt6modern:gas_natural_gas', 'gt6modern:watergeothermal',
 );
 my %spring_fluid = map { $_ => 1 } @spring_fluid_ids;
-# T127G task 10 (D097): decoration blocks (water/prismarine/sands/peat/
-# logs/leaves/plants) are tracked for digest coverage but are not ore.
+# T127G task 10 + W-I3a (D097/D101): decoration blocks (water/prismarine/
+# sands/peat/logs/leaves/plants/red clay) are tracked for digest coverage
+# but are not ore.
 my @decor_ids = (
     'gt6modern:sea_water', 'gt6modern:riverwater', 'gt6modern:water_dirty',
     'gt6modern:prismarine_dark', 'gt6modern:prismarine_light',
@@ -319,6 +320,7 @@ my @decor_ids = (
     'gt6modern:rainbowood_log', 'gt6modern:rainbowood_leaves',
     'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
     'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush',
+    'gt6modern:red_clay',
 );
 my %decor_block = map { $_ => 1 } @decor_ids;
 my $gt6 = 0;

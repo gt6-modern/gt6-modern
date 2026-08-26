@@ -16,8 +16,9 @@ class Gt6ItemStateAuditTest {
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
-        // shared by both sets = 6,268. D105 then adds four colored clay blocks.
-        assertEquals(6_272, Gt6ItemStateAudit.declarations().size());
+        // shared by both sets = 6,268. D105 adds four colored clay blocks;
+        // D101 (W-I3a) adds red clay.
+        assertEquals(6_273, Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -39,7 +40,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(136, counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(137, counts.get(ItemStateOwnership.STATELESS_BLOCK));
     }
 
     @Test

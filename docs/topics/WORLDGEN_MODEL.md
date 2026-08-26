@@ -907,8 +907,8 @@ contact-position biome (vegetation) or the column biome (black
 sand/turf) — the legacy chunk biome-NAME-set unions collapse to a
 single biome in the tag model.
 
-**Audit.** The 34 new blocks (3 water + 2 prismarine + 3 sands + peat +
-4 ground logs + 18 tree logs/leaves + 3 plants) are tracked in
+**Audit.** The 34 task-10 blocks (3 water + 2 prismarine + 3 sands + peat +
+4 ground logs + 18 tree logs/leaves + 3 plants), plus W-I3a red clay, are tracked in
 `GT6_DECOR_BLOCKS` so the deterministic digest covers decoration
 generation; both audit drivers count them separately from the ore total
 (`decor_blocks` summary field).

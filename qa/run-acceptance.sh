@@ -111,19 +111,25 @@ start_acceptance_server() {
     ) > "$log_file" 2>&1 &
     server_pid=$!
 
-    for _ in $(seq 1 180); do
+    # GT6_ACCEPTANCE_SERVER_SECONDS (default 180): the gradle
+    # --no-daemon cold start plus first-world creation can exceed 180s on a
+    # loaded box (two identical 180s timeouts observed 2026-08-25 after the
+    # W-I3a implementation/branch update; the first run of the same commit passed the server
+    # phases) — same rationale as GT6_ACCEPTANCE_CLIENT_SECONDS.
+    server_wait_seconds="${GT6_ACCEPTANCE_SERVER_SECONDS:-180}"
+    for _ in $(seq 1 "$server_wait_seconds"); do
         if grep -Fq 'Done (' "$log_file"; then
             log "Dedicated server ready (PID $server_pid)"
             return 0
         fi
         if ! kill -0 "$server_pid" 2>/dev/null; then
             tail -n 100 "$log_file" >&2 || true
-            fail 'Dedicated server exited before reaching Done'
+            fail "Dedicated server exited before reaching Done"
         fi
         sleep 1
     done
     tail -n 100 "$log_file" >&2 || true
-    fail 'Dedicated server did not reach Done within 180 seconds'
+    fail "Dedicated server did not reach Done within ${server_wait_seconds} seconds"
 }
 
 stop_acceptance_server() {

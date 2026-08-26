@@ -37,6 +37,11 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 import org.junit.jupiter.api.Test;
 
 class ColoredClayPitResourcesTest {
+    private static final Set<String> REVIEWED_NETHER_CLAY_RESOURCES = Set.of(
+        "neoforge/biome_modifier/add_nether_clay_red.json",
+        "worldgen/configured_feature/nether_clay_red.json",
+        "worldgen/placed_feature/nether_clay_red.json"
+    );
     private static final Map<String, AssetLock> ASSET_LOCKS = Map.of(
         "brown", new AssetLock(505, "da41a22d561d56ab77557c3aba8c8dee8e659dd7fe4fe57db9297a00c96323a0"),
         "yellow", new AssetLock(428, "3fb4ce6729fd5ca99dcd64d7cbf22de82b59caa3e833736fdeb33672b543a67c"),
@@ -338,7 +343,8 @@ class ColoredClayPitResourcesTest {
 
     private static void assertNoExcludedClayPitIdentity(Path dataRoot, Path path) {
         try {
-            String evidence = dataRoot.relativize(path) + "\n" + Files.readString(path);
+            String relativePath = dataRoot.relativize(path).toString().replace('\\', '/');
+            String evidence = relativePath + "\n" + Files.readString(path);
             String normalized = evidence.toLowerCase(java.util.Locale.ROOT);
             boolean excludedIdentity = normalized.contains("red_clay")
                 || normalized.contains("pit.clay.red")
@@ -348,6 +354,9 @@ class ColoredClayPitResourcesTest {
                 || normalized.contains("pit.clay")
                 || normalized.contains("clay") && excludedIdentity;
             if (!clayPitResource) {
+                return;
+            }
+            if (REVIEWED_NETHER_CLAY_RESOURCES.contains(relativePath)) {
                 return;
             }
             assertFalse(normalized.contains("red_clay"), evidence);

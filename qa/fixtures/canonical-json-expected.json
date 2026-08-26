@@ -1,0 +1,22 @@
+{
+  "array": [
+    null,
+    true,
+    false,
+    -9223372036854775808,
+    18446744073709551615,
+    {
+      "a": 0,
+      "z": 2147483647
+    }
+  ],
+  "escaped": "quote:\" slash:\\ cr:\r lf:\n tab:\t control:\u0001",
+  "nested": {
+    "alpha": "A",
+    "beta": [
+      1,
+      2
+    ]
+  },
+  "nonAscii": "\u4e2d\u6587"
+}
