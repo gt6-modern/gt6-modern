@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78656,
+  "materialFormVariantCount": 78657,
   "standaloneItemCount": 1397,
   "standaloneBlockCount": 101,
   "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
@@ -13238,7 +13238,7 @@
     },
     {
       "materialId": "gt6modern:ancient_debris",
-      "variantCount": 76,
+      "variantCount": 77,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -13289,6 +13289,7 @@
         "ingot_triple",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -96920,6 +96921,13 @@
     }
   ],
   "reviewedVariantAdditions": [
+    {
+      "batchId": "t127g-w-i3b-nether-racks",
+      "materialId": "gt6modern:ancient_debris",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3B_WORLDGEN",
+      "reason": "WorldgenRacks.java L68-L71 stores OP.oreRaw.mat(MT.AncientDebris, 1) in the decorative rack on the 1-in-4 debris sub-roll; raw_ore_chunk is a different prefix and is not an equivalent payload."
+    },
     {
       "batchId": "t127g-w-f1-surface-rocks",
       "materialId": "gt6modern:meteoric_iron",
