@@ -4,11 +4,11 @@ package org.gt6modern.core.worldgen;
 import java.util.Locale;
 
 /**
- * T127G-W-I3 (D101): reviewed payload identities carried by the Nether surface
+ * T127G-W-I3b (D102): reviewed payload identities carried by the Nether surface
  * rack (legacy WorldgenRacks, Loader_Worldgen.java L619, MTE block 32757).
  * Mirrors the 24-branch switch verbatim. Every payload is DECORATIVE CONTENT
  * of a surface rack (R6 boundary, D098): racks drop the corresponding GT
- * material form (or vanilla block) but register NO ore block and open NO ore
+ * material form (or flint item) but register NO ore block and open NO ore
  * registration lane. A rack carrying an AncientDebris raw-ore/rock payload is
  * explicitly NOT a NetherBedrockOre / small-ore registration and therefore does
  * not violate D098's parity-by-absence ruling for ancientdebris.

@@ -25,9 +25,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.gt6modern.neoforge.worldgen.NetherRackContacts;
 
 /**
- * T127G-W-I3 (D101): low, non-colliding Nether surface-rack indicator block that
+ * T127G-W-I3b (D102): low, non-colliding Nether surface-rack indicator block that
  * carries one reviewed rack payload (modern port of legacy MTE 32757 rack).
  */
 public final class NetherRackBlock extends Block {
@@ -85,8 +86,15 @@ public final class NetherRackBlock extends Block {
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos supportPos = pos.below();
-        return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, Direction.UP)
-            && !hasLiquidNeighbor(level, pos);
+        return canSurviveOn(
+            level.getBlockState(supportPos),
+            hasLiquidNeighbor(level, pos)
+        );
+    }
+
+    /** Production-used support rule shared with the worldgen placement seam. */
+    public static boolean canSurviveOn(BlockState support, boolean liquidNeighbor) {
+        return NetherRackContacts.classify(support).isPresent() && !liquidNeighbor;
     }
 
     @Override
@@ -95,6 +103,12 @@ public final class NetherRackBlock extends Block {
         LevelAccessor level, BlockPos pos, BlockPos neighborPos
     ) {
         if (!state.canSurvive(level, pos)) {
+            if (level instanceof Level concreteLevel && !concreteLevel.isClientSide) {
+                ItemStack payload = automaticRemovalPayload(state, false);
+                if (!payload.isEmpty()) {
+                    Block.popResource(concreteLevel, pos, payload);
+                }
+            }
             return Blocks.AIR.defaultBlockState();
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
@@ -105,8 +119,9 @@ public final class NetherRackBlock extends Block {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
         int fortuneLevel = tool == null
             ? 0 : NetherRackDrops.fortuneLevel(tool, builder.getLevel().registryAccess());
-        return List.of(NetherRackDrops.breakStack(
-            variant(state), fortuneLevel, builder.getLevel().getRandom()));
+        ItemStack payload = NetherRackDrops.breakStack(
+            variant(state), fortuneLevel, builder.getLevel().getRandom());
+        return payload.isEmpty() ? List.of() : List.of(payload);
     }
 
     @Override
@@ -124,11 +139,21 @@ public final class NetherRackBlock extends Block {
         if (!level.removeBlock(pos, false)) {
             return InteractionResult.FAIL;
         }
-        ItemStack payload = NetherRackDrops.single(variant(state));
+        ItemStack payload = pickupPayload(state);
         if (!payload.isEmpty() && !player.addItem(payload)) {
             Block.popResource(level, pos, payload);
         }
         return InteractionResult.CONSUME;
+    }
+
+    /** Exact one-item right-click payload, also used by automatic removal. */
+    static ItemStack pickupPayload(BlockState state) {
+        return NetherRackDrops.single(variant(state));
+    }
+
+    /** Client updates never spawn items; the server emits one payload once. */
+    static ItemStack automaticRemovalPayload(BlockState state, boolean clientSide) {
+        return clientSide ? ItemStack.EMPTY : pickupPayload(state);
     }
 
     private static boolean hasLiquidNeighbor(BlockGetter level, BlockPos pos) {

@@ -66,6 +66,7 @@ class NetherDecorWorldgenResourcesTest {
             "gt6modern:nether_bedrock_ores",
             "gt6modern:nether_clay_red",
             "gt6modern:nether_netherquartz",
+            "gt6modern:nether_rocks",
             "gt6modern:nether_lava_spring",
             "gt6modern:nether_small_ores"
         );
@@ -82,6 +83,7 @@ class NetherDecorWorldgenResourcesTest {
             "add_nether_bedrock_ores.json",
             "add_nether_clay_red.json",
             "add_nether_quartz_scatter.json",
+            "add_nether_quartz_surface_rocks.json",
             "add_nether_r_lava_spring.json",
             "add_nether_small_ores.json"
         ), discovered);

@@ -4,7 +4,7 @@ package org.gt6modern.core.worldgen;
 import org.gt6modern.core.registry.NamespacedId;
 
 /**
- * T127G-W-I3 (D101): the Nether surface-rack registration (legacy
+ * T127G-W-I3b (D102): the Nether surface-rack registration (legacy
  * WorldgenRacks, Loader_Worldgen.java L619, GEN_NETHER).
  *
  * <p>Legacy semantics carried over as pure, deterministic core logic: (1) a

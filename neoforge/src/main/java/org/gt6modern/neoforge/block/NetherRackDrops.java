@@ -9,23 +9,29 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.worldgen.SurfaceRockHarvest;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 
 /**
- * T127G-W-I3 (D101): maps the reviewed Nether surface-rack payloads to their
+ * T127G-W-I3b (D102): maps the reviewed Nether surface-rack payloads to their
  * carried item drops. The rack is DECORATIVE CONTENT (R6 boundary, D098): its
  * drops are loose cosmetic items, never an ore registration lane.
  *
  * <p>Three payloads resolve to GT material forms (nether_quartz / glowstone /
- * gloomstone gems). Obsidian / Basalt / Blackstone drop their vanilla blocks.
- * Flint drops the vanilla item. The AncientDebris payloads carry no registered
- * GT material (ancient_debris is parity-by-absence per D098) and therefore drop
- * nothing - the debris content is purely cosmetic loose rock within the rack.
+ * gloomstone gems). Obsidian / Basalt / Blackstone / Ancient Debris use the
+ * existing component-backed {@code rock_gt} form, while the reviewed debris
+ * raw-ore branch uses {@code ore_raw}. Flint is the only vanilla-item payload.
+ * These decorative payloads do not create an ore-worldgen registration lane.
  */
 public final class NetherRackDrops {
     private static final MaterialId NETHER_QUARTZ = MaterialId.gt6Modern("nether_quartz");
     private static final MaterialId GLOWSTONE = MaterialId.gt6Modern("glowstone");
     private static final MaterialId GLOOMSTONE = MaterialId.gt6Modern("gloomstone");
+    private static final MaterialId OBSIDIAN = MaterialId.gt6Modern("obsidian");
+    private static final MaterialId BASALT = MaterialId.gt6Modern("basalt");
+    private static final MaterialId BLACKSTONE = MaterialId.gt6Modern("blackstone");
+    private static final MaterialId ANCIENT_DEBRIS =
+        MaterialId.gt6Modern("ancient_debris");
 
     private NetherRackDrops() {
     }
@@ -43,7 +49,19 @@ public final class NetherRackDrops {
         if (fortuneLevel < 0) {
             throw new IllegalArgumentException("Fortune level must not be negative");
         }
-        return stack(variant, 1 + random.nextInt(1 + fortuneLevel));
+        return breakStack(variant, fortuneLevel, random.nextInt(1 + fortuneLevel));
+    }
+
+    /** Deterministic seam for legacy {@code 1 + rng(1 + Fortune)}. */
+    public static ItemStack breakStack(
+        NetherRackVariant variant,
+        int fortuneLevel,
+        int randomRoll
+    ) {
+        return stack(
+            variant,
+            SurfaceRockHarvest.breakDropCount(fortuneLevel, randomRoll)
+        );
     }
 
     public static int fortuneLevel(ItemStack tool, RegistryAccess registryAccess) {
@@ -57,17 +75,21 @@ public final class NetherRackDrops {
     public static ItemStack stack(NetherRackVariant variant, int count) {
         Objects.requireNonNull(variant, "variant");
         if (count <= 0) {
-            return ItemStack.EMPTY;
+            throw new IllegalArgumentException("Nether-rack payload count must be positive");
         }
         return switch (variant) {
             case NETHER_QUARTZ_GEM -> MaterialFormStacks.create(NETHER_QUARTZ, "gem", count);
             case GLOWSTONE_GEM -> MaterialFormStacks.create(GLOWSTONE, "gem", count);
             case GLOOMSTONE_GEM -> MaterialFormStacks.create(GLOOMSTONE, "gem", count);
-            case OBSIDIAN_ROCK -> new ItemStack(Items.OBSIDIAN, count);
-            case BASALT_ROCK -> new ItemStack(Items.BASALT, count);
-            case BLACKSTONE_ROCK -> new ItemStack(Items.BLACKSTONE, count);
+            case OBSIDIAN_ROCK -> MaterialFormStacks.create(OBSIDIAN, "rock_gt", count);
+            case BASALT_ROCK -> MaterialFormStacks.create(BASALT, "rock_gt", count);
+            case BLACKSTONE_ROCK -> MaterialFormStacks.create(BLACKSTONE, "rock_gt", count);
             case FLINT -> new ItemStack(Items.FLINT, count);
-            case ANCIENT_DEBRIS_RAW_ORE, ANCIENT_DEBRIS_ROCK, EMPTY -> ItemStack.EMPTY;
+            case ANCIENT_DEBRIS_RAW_ORE ->
+                MaterialFormStacks.create(ANCIENT_DEBRIS, "ore_raw", count);
+            case ANCIENT_DEBRIS_ROCK ->
+                MaterialFormStacks.create(ANCIENT_DEBRIS, "rock_gt", count);
+            case EMPTY -> ItemStack.EMPTY;
         };
     }
 }

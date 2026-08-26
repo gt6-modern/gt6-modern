@@ -168,6 +168,11 @@ class Gt6WorldgenTest {
         );
     }
 
+    @Test
+    void netherRackFeatureHasAStableModernRegistryIdentity() {
+        assertFeatureIdentity("nether_rocks", Gt6Worldgen.NETHER_RACKS.get());
+    }
+
     private static void assertFeatureIdentity(
         String path,
         net.minecraft.world.level.levelgen.feature.Feature<?> feature

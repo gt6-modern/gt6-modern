@@ -15,7 +15,7 @@ class CompleteContentCatalogTest {
 
         assertEquals(452, catalog.forms().size());
         assertEquals(326, catalog.activeForms().size());
-        assertEquals(78_656, catalog.variantCount());
+        assertEquals(78_657, catalog.variantCount());
         assertEquals(1_397, catalog.standaloneItems().size());
         assertEquals(101, catalog.standaloneBlocks().size());
         assertTrue(catalog.supports(MaterialId.gt6Modern("copper"), "ingot"));
@@ -25,6 +25,14 @@ class CompleteContentCatalogTest {
             MaterialId.gt6Modern("meteoric_iron"),
             "ore_raw"
         ));
+        assertTrue(catalog.supports(
+            MaterialId.gt6Modern("ancient_debris"),
+            "ore_raw"
+        ));
+        assertEquals(
+            "9*U4",
+            catalog.form("rock_gt").orElseThrow().materialAmountExpression()
+        );
         assertTrue(catalog.standaloneItems().stream().allMatch(item ->
             !item.obtainability().isBlank() && !item.commonTag().isBlank()
                 && !item.enUs().isBlank() && !item.zhCn().isBlank()

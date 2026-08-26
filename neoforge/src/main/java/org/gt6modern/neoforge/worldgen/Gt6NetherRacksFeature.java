@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.Random;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -28,18 +29,18 @@ import org.gt6modern.core.worldgen.NetherRacks;
  * sixteen column attempts, each a random (x, z) in the chunk (L57-L58); the
  * scan starts at {@code rng(bedrock-at-ceiling ? 200 : 80) + 47} and walks
  * down at most 40 cells (L59), breaking on liquid/farmland, skipping air, and
- * requiring a grass/ground/sand/rock contact material (L60-L63) with an
+ * requiring a reviewed grass/ground/sand/rock contact (L60-L63) with an
  * easily replaceable cell above (L64, the modern air check); the rack payload
  * is the T120-verbatim 24-branch table of {@link NetherRacks.BranchTable}
  * (L65-L90), with the debris 1/4 sub-roll drawn from the same stream.</p>
  *
  * <p>The 1.21.1 Nether ceiling is y127 (legacy y255 bedrock probe re-anchored
- * per the recce Q2): {@code bedrock(x, 255, z)} becomes a bedrock probe at
- * the level's maximum build height minus one.</p>
+ * per the recce Q2): the probe is {@code minBuildHeight + logicalHeight - 1},
+ * deliberately independent of the dimension's larger physical build height.</p>
  *
  * <p>R6 boundary (D098/D102): the rack and its payload are decorative
- * content — no ore registration; a debris payload drops nothing (the ancient
- * debris material is parity-by-absence) and does not violate D098.</p>
+ * content — no ore registration. Debris payloads are reviewed loose material
+ * forms and do not violate D098's small/bedrock-worldgen parity-by-absence.</p>
  */
 public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -79,21 +80,54 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
         Block rack = rackSupplier.get();
         int maxBuild = level.getMaxBuildHeight();
         int minBuild = level.getMinBuildHeight();
+        int ceilingY = logicalCeilingY(
+            minBuild,
+            level.getLevel().dimensionType().logicalHeight()
+        );
         boolean placedAny = false;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        RackPlacementAccess access = new RackPlacementAccess() {
+            @Override
+            public BlockState blockState(int x, int y, int z) {
+                return level.getBlockState(new BlockPos(x, y, z));
+            }
+
+            @Override
+            public boolean canWrite(int x, int y, int z) {
+                return level.ensureCanWrite(new BlockPos(x, y, z));
+            }
+
+            @Override
+            public boolean hasLiquidNeighbor(int x, int y, int z) {
+                BlockPos position = new BlockPos(x, y, z);
+                for (Direction direction : LIQUID_NEIGHBOR_DIRECTIONS) {
+                    if (!level.getFluidState(position.relative(direction)).isEmpty()) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            @Override
+            public boolean setBlock(int x, int y, int z, BlockState state) {
+                return level.setBlock(
+                    new BlockPos(x, y, z), state, Block.UPDATE_CLIENTS
+                );
+            }
+        };
         // Legacy L57: sixteen column attempts.
         for (int attempt = 0; attempt < 16; attempt++) {
             int x = chunk.getMinBlockX() + random.nextInt(16);
             int z = chunk.getMinBlockZ() + random.nextInt(16);
             // Legacy L59: ceiling-bedrock column ? 200 : 80 band, +47, down
-            // at most 40 cells. The 1.21.1 ceiling probe is maxBuild-1
-            // (legacy y255 bedrock, recce Q2 re-anchor).
-            probe.set(x, maxBuild - 1, z);
+            // at most 40 cells. The probe uses the logical, not physical,
+            // dimension ceiling (vanilla Nether y127 rather than y255).
+            probe.set(x, ceilingY, z);
             boolean ceilingBedrock = level.getBlockState(probe).is(Blocks.BEDROCK);
-            int bandTop = random.nextInt(ceilingBedrock ? 200 : 80) + 47;
-            int floor = Math.max(minBuild, bandTop - 40);
-            for (int y = Math.min(maxBuild - 1, bandTop); y > floor; y--) {
+            int bandTop = bandTop(random, ceilingBedrock);
+            int startY = scanStartY(maxBuild, bandTop);
+            int floor = scanFloorExclusive(minBuild, startY);
+            for (int y = startY; y > floor; y--) {
                 probe.set(x, y, z);
                 BlockState contact = level.getBlockState(probe);
                 // Legacy L61: stop the column at liquid or farmland.
@@ -104,34 +138,72 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
                 if (contact.isAir()) {
                     continue;
                 }
-                // Legacy L63: grass/ground/sand/rock contact materials only.
-                // 1.21.1 removed Material; the natural-full-cube predicate
-                // (full collision shape, non-liquid) is the faithful
-                // translation of that material class set in the Nether
-                // (D102 intentional-difference note).
-                if (!contact.isCollisionShapeFullBlock(level, probe)) {
+                // Legacy L63: explicit modern translation of the four
+                // grass/ground/sand/rock material classes.
+                if (NetherRackContacts.classify(contact).isEmpty()) {
                     continue;
                 }
-                target.set(x, y + 1, z);
-                if (!level.getBlockState(target).isAir() || !level.ensureCanWrite(target)) {
-                    // Legacy WD.easyRep: the cell above must be replaceable.
-                    break;
-                }
-                NetherRackPayload payload = NetherRacks.BranchTable.payloadFor(
-                    random.nextInt(NetherRacks.BranchTable.BRANCH_COUNT),
-                    classifyContact(contact),
-                    random::nextInt
-                );
-                BlockState state = rackState(rack, payload);
-                if (state != null
-                    && state.canSurvive(level, target)
-                    && level.setBlock(target, state, Block.UPDATE_CLIENTS)) {
+                if (placeRackOnContact(access, x, y, z, rack, random)) {
                     placedAny = true;
                 }
                 break;
             }
         }
         return placedAny;
+    }
+
+    private static final Direction[] LIQUID_NEIGHBOR_DIRECTIONS = {
+        Direction.UP, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST
+    };
+
+    static int logicalCeilingY(int minBuildHeight, int logicalHeight) {
+        if (logicalHeight <= 0) {
+            throw new IllegalArgumentException("Logical height must be positive");
+        }
+        return Math.addExact(minBuildHeight, logicalHeight - 1);
+    }
+
+    static int bandTop(Random random, boolean ceilingBedrock) {
+        return 47 + random.nextInt(ceilingBedrock ? 200 : 80);
+    }
+
+    static int scanStartY(int maxBuildHeight, int bandTop) {
+        return Math.min(maxBuildHeight - 1, bandTop);
+    }
+
+    static int scanFloorExclusive(int minBuildHeight, int startY) {
+        return Math.max(minBuildHeight, startY - 40);
+    }
+
+    /**
+     * Production-used platform seam: checks the real support classifier,
+     * target air/writeability, liquid survival, branch draw and state write.
+     */
+    static boolean placeRackOnContact(
+        RackPlacementAccess access,
+        int x,
+        int contactY,
+        int z,
+        Block rack,
+        Random random
+    ) {
+        BlockState support = access.blockState(x, contactY, z);
+        if (NetherRackContacts.classify(support).isEmpty()) {
+            return false;
+        }
+        int targetY = contactY + 1;
+        if (!access.blockState(x, targetY, z).isAir()
+            || !access.canWrite(x, targetY, z)
+            || !org.gt6modern.neoforge.block.NetherRackBlock.canSurviveOn(
+                support, access.hasLiquidNeighbor(x, targetY, z))) {
+            return false;
+        }
+        NetherRackPayload payload = NetherRacks.BranchTable.payloadFor(
+            random.nextInt(NetherRacks.BranchTable.BRANCH_COUNT),
+            NetherRackContacts.classify(support).orElseThrow(),
+            random::nextInt
+        );
+        return access.setBlock(x, targetY, z, rackState(rack, payload));
     }
 
     private static BlockState rackState(Block rack, NetherRackPayload payload) {
@@ -142,20 +214,21 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
         );
     }
 
-    /** The contact classes the legacy 24-branch table keys on. */
+    /** Compatibility seam retained for focused classifier callers. */
     static NetherRacks.Contact classifyContact(BlockState contact) {
-        if (contact.is(Blocks.NETHER_BRICKS)) {
-            return NetherRacks.Contact.NETHER_BRICK;
-        }
-        if (contact.is(Blocks.SOUL_SAND) || contact.is(Blocks.SOUL_SOIL)) {
-            // Legacy also matched the NeLi/NePl soul soil items; vanilla
-            // soul_soil is the 1.21.1 equivalent.
-            return NetherRacks.Contact.SOUL_SAND;
-        }
-        if (contact.is(Blocks.GRAVEL)) {
-            return NetherRacks.Contact.GRAVEL;
-        }
-        return NetherRacks.Contact.OTHER_ROCK;
+        return NetherRackContacts.classify(contact).orElseThrow(() ->
+            new IllegalArgumentException("Ineligible Nether rack contact")
+        );
+    }
+
+    interface RackPlacementAccess {
+        BlockState blockState(int x, int y, int z);
+
+        boolean canWrite(int x, int y, int z);
+
+        boolean hasLiquidNeighbor(int x, int y, int z);
+
+        boolean setBlock(int x, int y, int z, BlockState state);
     }
 
     private static long chunkSeed(

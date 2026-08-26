@@ -244,11 +244,12 @@ class WorldgenAuditPolicyTest {
             6,
             WorldgenAuditPolicy.GT6_SPRING_FLUID_BODIES.size()
         );
-        // W-I3a/D101: red clay is a generated decoration block and must
-        // participate in the deterministic audit digest; vanilla lava stays
-        // intentionally untracked because it is shared with vanilla Nether.
+        // W-I3a/D101 red clay and W-I3b/D102 Nether racks are generated
+        // decoration blocks and must participate in the deterministic audit
+        // digest; vanilla lava stays intentionally untracked because it is
+        // shared with vanilla Nether.
         org.junit.jupiter.api.Assertions.assertEquals(
-            35,
+            36,
             WorldgenAuditPolicy.GT6_DECOR_BLOCKS.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_DECOR_BLOCKS.contains(
@@ -256,6 +257,12 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
             NamespacedId.parse("gt6modern:red_clay")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_DECOR_BLOCKS.contains(
+            NamespacedId.parse("gt6modern:nether_rock_indicator")
+        ));
+        assertTrue(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
+            NamespacedId.parse("gt6modern:nether_rock_indicator")
         ));
         assertFalse(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
             NamespacedId.parse("minecraft:lava")

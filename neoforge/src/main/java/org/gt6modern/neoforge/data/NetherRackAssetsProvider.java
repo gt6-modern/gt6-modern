@@ -14,7 +14,7 @@ import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.worldgen.NetherRackPayload;
 
 /**
- * T127G-W-I3 (D101): generates the blockstate and low-profile models for the
+ * T127G-W-I3b (D102): generates the blockstate and low-profile models for the
  * reviewed Nether surface-rack payloads (decorative, R6 boundary / D098).
  */
 public final class NetherRackAssetsProvider implements DataProvider {
