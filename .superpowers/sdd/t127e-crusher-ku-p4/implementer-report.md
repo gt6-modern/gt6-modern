@@ -2,7 +2,7 @@
 
 ## Status
 
-READY_FOR_REVIEW R4 (awaiting controller-owned exact-HEAD remote validation)
+READY_FOR_REVIEW R4 (writer local Gradle unavailable; controller-owned exact-HEAD remote validation passed)
 
 ## Base and head
 
@@ -74,15 +74,17 @@ completion, preserving exactly-once output semantics.
 - I-3: tests now prove output-capacity fallback from five inputs to the largest
   fitting batch, a four-way real signed-KU PROCESSING reload, and KU simulation,
   32/64 whole packets, depletion and snapshot phase preservation.
-- M-1: this report is bound to the immutable R4 handoff head above. The prior
-  remote full-suite/build evidence applies only to `7996b972`; the controller
-  must record separate exact-`6b519016` remote `test` and `build` outcomes.
+- M-1: this report is bound to product/test head
+  `a6585a73c6d550441fbed92196194ef54855939f` and final report-only branch
+  head `6ee2d34ff50fe88ec2cf237ce1eea19fd545f91b`. Controller-owned remote
+  Docker validation on that exact final branch passed: full `test` 637 tests,
+  0 failures, 0 errors, exit 0; separate `build` 48 tasks, exit 0.
 
 ## Untested scope
 
-- This fixer environment has no Java runtime (`JAVA_HOME` and `java` absent),
-  so no local Gradle command was claimable for R4. Controller-owned remote Docker
-  validation is required on the exact R4 head before merge review.
+- This writer environment has no Java runtime (`JAVA_HOME` and `java` absent),
+  so no local Gradle command was run or claimed for R4. The controller has
+  completed the exact-HEAD remote Docker validation recorded above.
 
 ## Self-assessment
 
