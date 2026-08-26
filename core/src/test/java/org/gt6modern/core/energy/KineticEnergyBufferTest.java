@@ -102,6 +102,21 @@ class KineticEnergyBufferTest {
         );
     }
 
+    @Test
+    void depletedBufferRetainsOnlyLastAcceptedPhaseAcrossSnapshot() {
+        KineticEnergyBuffer buffer = crusherBuffer();
+        buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 16, 1), false);
+        assertTrue(buffer.consumeExact(16, false));
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertEquals(0, buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -15, 1), false));
+        assertEquals(Optional.of(KineticPhase.PUSH), buffer.lastPhase());
+        assertEquals(1, buffer.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -16, 1), false));
+        assertEquals(Optional.of(KineticPhase.PULL), buffer.lastPhase());
+        KineticEnergyBuffer restored = crusherBuffer();
+        restored.restore(buffer.snapshot());
+        assertEquals(Optional.of(KineticPhase.PULL), restored.lastPhase());
+    }
+
     private static KineticEnergyBuffer crusherBuffer() {
         return new KineticEnergyBuffer(16, 32, 64, 64);
     }

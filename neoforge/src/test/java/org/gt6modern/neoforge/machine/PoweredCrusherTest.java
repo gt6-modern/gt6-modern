@@ -142,6 +142,26 @@ class PoweredCrusherTest {
     }
 
     @Test
+    void fourWayBatchUsesSixteenKuPerTickAndCompletesOnlyOnLaterPull() {
+        CrusherBlockEntity crusher = crusherFacing(Direction.EAST);
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
+        long duration = StarterProcessingRecipes.COPPER_ORE.durationTicks() * 4;
+        for (long tick = 0; tick < duration; tick++) {
+            sendPacket(crusher, Direction.WEST, 16);
+            crusher.tickPoweredProcessing(RECIPES);
+            assertEquals(tick + 1, crusher.processingState().progressTicks());
+            assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        }
+        assertEquals(1, crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertEquals(ProcessingPhase.AWAITING_COMPLETION, crusher.processingState().phase());
+        crusher.tickPoweredProcessing(RECIPES);
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+        sendPacket(crusher, Direction.WEST, -16);
+        crusher.tickPoweredProcessing(RECIPES);
+        assertEquals(8, crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+    }
+
+    @Test
     void steamEngineOfferIsConservedAcrossReceiverAndWork() {
         BronzeSteamEngine engine = new BronzeSteamEngine();
         engine.restore(new SteamEngineSnapshot(
