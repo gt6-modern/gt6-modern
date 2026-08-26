@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -60,8 +61,115 @@ class BrassItemPipeBlockEntityTest {
     }
 
     @Test
+    void everyFaceCyclesIndependentLegacyInputAndOutputGates() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        for (Direction side : Direction.values()) {
+            IItemHandler handler = pipe.itemHandler(side);
+            ItemStack offered = new ItemStack(Items.COPPER_INGOT, 1);
+
+            assertTrue(handler.insertItem(0, offered, false).isEmpty());
+            assertEquals(1, handler.extractItem(0, 1, false).getCount());
+
+            pipe.cycleSideConfiguration(side); // input-only: output disabled
+            assertEquals(0, pipe.disabledInputs());
+            assertEquals(sideMask(side), pipe.disabledOutputs());
+            assertTrue(handler.insertItem(0, offered, false).isEmpty());
+            assertTrue(handler.extractItem(0, 1, false).isEmpty());
+            assertEquals(1, pipe.itemHandler(null).getStackInSlot(0).getCount());
+            assertEquals(1, pipe.itemHandler(null).extractItem(0, 1, false).getCount());
+
+            pipe.cycleSideConfiguration(side); // output-only: input disabled
+            assertEquals(sideMask(side), pipe.disabledInputs());
+            assertEquals(0, pipe.disabledOutputs());
+            assertEquals(1, handler.insertItem(0, offered, false).getCount());
+            pipe.itemHandler(null).insertItem(0, offered, false);
+            assertEquals(1, handler.extractItem(0, 1, false).getCount());
+
+            pipe.cycleSideConfiguration(side); // closed
+            assertEquals(sideMask(side), pipe.disabledInputs());
+            assertEquals(sideMask(side), pipe.disabledOutputs());
+            assertEquals(1, handler.insertItem(0, offered, false).getCount());
+            assertTrue(handler.extractItem(0, 1, false).isEmpty());
+
+            pipe.cycleSideConfiguration(side); // open
+            assertEquals(0, pipe.disabledInputs());
+            assertEquals(0, pipe.disabledOutputs());
+            assertTrue(handler.extractItem(0, 1, false).isEmpty());
+        }
+    }
+
+    @Test
+    void sideConfigurationsRemainIndependentAcrossFaces() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+
+        pipe.cycleSideConfiguration(Direction.NORTH);
+        pipe.cycleSideConfiguration(Direction.EAST);
+        pipe.cycleSideConfiguration(Direction.EAST);
+
+        assertEquals(sideMask(Direction.EAST), pipe.disabledInputs());
+        assertEquals(sideMask(Direction.NORTH), pipe.disabledOutputs());
+    }
+
+    @Test
+    void sideInteractionPrioritizesAttachmentsRefusesPipesAndIsServerAuthoritative() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+
+        assertEquals(
+            InteractionResult.CONSUME,
+            BrassItemPipeBlock.configureSideAfterAttachment(
+                InteractionResult.CONSUME,
+                pipe,
+                null,
+                Direction.NORTH,
+                false
+            )
+        );
+        assertEquals(0, pipe.disabledInputs());
+        assertEquals(0, pipe.disabledOutputs());
+
+        assertEquals(
+            InteractionResult.PASS,
+            BrassItemPipeBlock.configureSideAfterAttachment(
+                InteractionResult.PASS,
+                pipe,
+                pipe(BlockPos.ZERO.north()),
+                Direction.NORTH,
+                false
+            )
+        );
+        assertEquals(0, pipe.disabledOutputs());
+
+        assertEquals(
+            InteractionResult.SUCCESS,
+            BrassItemPipeBlock.configureSideAfterAttachment(
+                InteractionResult.PASS,
+                pipe,
+                null,
+                Direction.NORTH,
+                true
+            )
+        );
+        assertEquals(0, pipe.disabledOutputs());
+
+        assertEquals(
+            InteractionResult.SUCCESS,
+            BrassItemPipeBlock.configureSideAfterAttachment(
+                InteractionResult.PASS,
+                pipe,
+                null,
+                Direction.NORTH,
+                false
+            )
+        );
+        assertEquals(sideMask(Direction.NORTH), pipe.disabledOutputs());
+    }
+
+    @Test
     void itemAndRoutingCounterStateRoundTripWithoutDuplication() {
         BrassItemPipeBlockEntity original = pipe(BlockPos.ZERO);
+        original.cycleSideConfiguration(Direction.NORTH);
+        original.cycleSideConfiguration(Direction.EAST);
+        original.cycleSideConfiguration(Direction.EAST);
         original.itemHandler(Direction.UP).insertItem(
             0,
             new ItemStack(Items.IRON_INGOT, 17),
@@ -74,13 +182,31 @@ class BrassItemPipeBlockEntityTest {
 
         assertEquals(17, restored.itemHandler(null).getStackInSlot(0).getCount());
         assertTrue(restored.itemHandler(null).getStackInSlot(0).is(Items.IRON_INGOT));
+        assertEquals(sideMask(Direction.EAST), restored.disabledInputs());
+        assertEquals(sideMask(Direction.NORTH), restored.disabledOutputs());
+    }
+
+    @Test
+    void schemaOneDefaultsBothDirectionMasksToOpen() {
+        BrassItemPipeBlockEntity original = pipe(BlockPos.ZERO);
+        original.cycleSideConfiguration(Direction.NORTH);
+        CompoundTag schemaOne = original.savePipeData(REGISTRIES);
+        schemaOne.putInt("schema_version", 1);
+        schemaOne.remove("disabled_inputs");
+        schemaOne.remove("disabled_outputs");
+
+        BrassItemPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadPipeData(schemaOne, REGISTRIES);
+
+        assertEquals(0, restored.disabledInputs());
+        assertEquals(0, restored.disabledOutputs());
     }
 
     @Test
     void futureOrIncompleteStateFailsClosed() {
         BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
         CompoundTag future = pipe.savePipeData(REGISTRIES);
-        future.putInt("schema_version", 2);
+        future.putInt("schema_version", 3);
         assertThrows(
             IllegalArgumentException.class,
             () -> pipe.loadPipeData(future, REGISTRIES)
@@ -91,6 +217,13 @@ class BrassItemPipeBlockEntityTest {
         assertThrows(
             IllegalArgumentException.class,
             () -> pipe.loadPipeData(incomplete, REGISTRIES)
+        );
+
+        CompoundTag invalidMask = pipe.savePipeData(REGISTRIES);
+        invalidMask.putInt("disabled_inputs", 64);
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(invalidMask, REGISTRIES)
         );
     }
 
@@ -201,5 +334,16 @@ class BrassItemPipeBlockEntityTest {
             position,
             Blocks.FURNACE.defaultBlockState()
         );
+    }
+
+    private static int sideMask(Direction side) {
+        return switch (side) {
+            case DOWN -> 0b00_0001;
+            case UP -> 0b00_0010;
+            case NORTH -> 0b00_0100;
+            case SOUTH -> 0b00_1000;
+            case WEST -> 0b01_0000;
+            case EAST -> 0b10_0000;
+        };
     }
 }

@@ -103,7 +103,46 @@ public final class BrassItemPipeBlock extends BaseEntityBlock {
         Player player,
         BlockHitResult hit
     ) {
-        return SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+        InteractionResult attachmentResult = SideAttachmentInteractions.useWithoutItem(
+            level,
+            pos,
+            player,
+            hit
+        );
+        BlockEntity blockEntity = level.getBlockEntity(pos);
+        return configureSideAfterAttachment(
+            attachmentResult,
+            blockEntity instanceof BrassItemPipeBlockEntity pipe ? pipe : null,
+            level.getBlockEntity(pos.relative(hit.getDirection())),
+            hit.getDirection(),
+            level.isClientSide
+        );
+    }
+
+    static InteractionResult configureSideAfterAttachment(
+        InteractionResult attachmentResult,
+        BrassItemPipeBlockEntity pipe,
+        BlockEntity adjacent,
+        Direction side,
+        boolean clientSide
+    ) {
+        if (attachmentResult != InteractionResult.PASS) {
+            return attachmentResult;
+        }
+        if (pipe == null || isItemPipe(adjacent)) {
+            return InteractionResult.PASS;
+        }
+        if (!clientSide) {
+            pipe.cycleSideConfiguration(side);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    private static boolean isItemPipe(BlockEntity blockEntity) {
+        return blockEntity instanceof TypedTransportNodeHost typed
+            && StarterTransportTypes.ITEM_PIPE_FAMILY.equals(
+                typed.transportType().familyId()
+            );
     }
 
     @Override
