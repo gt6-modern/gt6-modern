@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import java.util.Optional;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.machine.MeasuringPotSnapshot;
+import org.gt6modern.core.machine.MeasuringPotState;
+import org.gt6modern.neoforge.fluid.FluidStackAdapter;
+
+/** Platform handler and strict NBT adapter for a {@link MeasuringPotState}. */
+final class MeasuringPotFluidTank implements IFluidHandler {
+    private static final String SCHEMA = "schema_version";
+    private static final String LIMIT = "limit_mb";
+    private static final String FLUID = "fluid_id";
+    private static final String AMOUNT = "amount_mb";
+
+    private final MeasuringPotState state;
+    private final Runnable changed;
+    private final FluidStackAdapter adapter = new FluidStackAdapter();
+
+    MeasuringPotFluidTank(MeasuringPotState state, Runnable changed) {
+        this.state = state;
+        this.changed = changed;
+    }
+
+    @Override public int getTanks() { return 1; }
+    @Override public FluidStack getFluidInTank(int index) {
+        requireTank(index);
+        return state.contents().map(adapter::toPlatform).orElse(FluidStack.EMPTY);
+    }
+    @Override public int getTankCapacity(int index) {
+        requireTank(index);
+        return Math.toIntExact(state.limitMb());
+    }
+    @Override public boolean isFluidValid(int index, FluidStack stack) {
+        requireTank(index);
+        return adapter.toCore(stack).isPresent();
+    }
+    @Override public int fill(FluidStack stack, FluidAction action) {
+        Optional<FluidVolume> volume = adapter.toCore(stack);
+        if (volume.isEmpty()) return 0;
+        int accepted = Math.toIntExact(state.insert(volume.orElseThrow(), action == FluidAction.SIMULATE));
+        if (accepted > 0 && action == FluidAction.EXECUTE) changed.run();
+        return accepted;
+    }
+    @Override public FluidStack drain(FluidStack stack, FluidAction action) {
+        Optional<FluidVolume> requested = adapter.toCore(stack);
+        if (requested.isEmpty()) return FluidStack.EMPTY;
+        FluidVolume volume = requested.orElseThrow();
+        long drained = state.extract(volume.fluidId(), volume.amountMb(), action == FluidAction.SIMULATE);
+        if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
+        return drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(volume.withAmount(drained));
+    }
+    @Override public FluidStack drain(int maxDrain, FluidAction action) {
+        if (maxDrain <= 0 || state.contents().isEmpty()) return FluidStack.EMPTY;
+        FluidVolume contents = state.contents().orElseThrow();
+        long drained = state.extract(contents.fluidId(), maxDrain, action == FluidAction.SIMULATE);
+        if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
+        return drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(contents.withAmount(drained));
+    }
+
+    CompoundTag save() {
+        MeasuringPotSnapshot snapshot = state.snapshot();
+        CompoundTag tag = new CompoundTag();
+        tag.putInt(SCHEMA, snapshot.schemaVersion());
+        tag.putLong(LIMIT, snapshot.limitMb());
+        snapshot.contents().ifPresent(volume -> {
+            tag.putString(FLUID, volume.fluidId().toString());
+            tag.putLong(AMOUNT, volume.amountMb());
+        });
+        return tag;
+    }
+
+    void load(CompoundTag tag) {
+        if (!tag.contains(SCHEMA, Tag.TAG_INT) || !tag.contains(LIMIT, Tag.TAG_LONG)) {
+            throw new IllegalArgumentException("Incomplete measuring pot persistent state");
+        }
+        boolean hasFluid = tag.contains(FLUID, Tag.TAG_STRING);
+        boolean hasAmount = tag.contains(AMOUNT, Tag.TAG_LONG);
+        if (hasFluid != hasAmount) throw new IllegalArgumentException("Incomplete measuring pot fluid state");
+        Optional<FluidVolume> contents = hasFluid
+            ? Optional.of(new FluidVolume(FluidId.parse(tag.getString(FLUID)), tag.getLong(AMOUNT)))
+            : Optional.empty();
+        state.restore(new MeasuringPotSnapshot(tag.getInt(SCHEMA), tag.getLong(LIMIT), contents));
+    }
+
+    private static void requireTank(int index) {
+        if (index != 0) throw new IndexOutOfBoundsException("Fluid tank index: " + index);
+    }
+}

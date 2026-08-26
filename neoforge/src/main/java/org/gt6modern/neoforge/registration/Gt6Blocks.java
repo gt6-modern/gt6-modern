@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.registration;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -16,6 +17,7 @@ import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
+import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
@@ -30,6 +32,9 @@ import org.gt6modern.neoforge.block.SurfaceRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
+        32738, 32743, 32744, 32077
+    );
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
     private static final CompleteTransportCatalog COMPLETE_TRANSPORT_CATALOG =
@@ -254,6 +259,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isMeasuringPot(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -275,7 +281,16 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> new MachineBlock(
+                () -> isMeasuringPot(entry) ? new MeasuringPotBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
                             parseFloat(entry.hardness(), 4.0F),
@@ -290,6 +305,24 @@ public final class Gt6Blocks {
             }
         }
         return Collections.unmodifiableMap(blocks);
+    }
+
+    public static boolean isMeasuringPot(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static Set<Block> measuringPotBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isMeasuringPot(entry)) {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    entry.id().namespace(), entry.id().path()
+                );
+                result.add(MACHINE_BLOCKS.get(id).get());
+            }
+        }
+        return Set.copyOf(result);
     }
 
     private static float parseFloat(String value, float fallback) {
