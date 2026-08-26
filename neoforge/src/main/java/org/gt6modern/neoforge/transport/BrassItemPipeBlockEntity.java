@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.transport;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -227,6 +228,26 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         IItemHandler source,
         Direction excludedSide
     ) {
+        return sendToAdjacentInventory(source, excludedSide, side -> {
+            BlockPos neighborPosition = getBlockPos().relative(side);
+            BlockEntity neighbor = level.getBlockEntity(neighborPosition);
+            if (neighbor instanceof TypedTransportNodeHost typed
+                && transportType().familyId().equals(typed.transportType().familyId())) {
+                return null;
+            }
+            return level.getCapability(
+                Capabilities.ItemHandler.BLOCK,
+                neighborPosition,
+                side.getOpposite()
+            );
+        });
+    }
+
+    int sendToAdjacentInventory(
+        IItemHandler source,
+        Direction excludedSide,
+        Function<Direction, IItemHandler> destinationForSide
+    ) {
         ItemStack candidate = source.getStackInSlot(0);
         if (candidate.isEmpty()) {
             return 0;
@@ -241,17 +262,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
                 )) {
                 continue;
             }
-            BlockPos neighborPosition = getBlockPos().relative(side);
-            BlockEntity neighbor = level.getBlockEntity(neighborPosition);
-            if (neighbor instanceof TypedTransportNodeHost typed
-                && transportType().familyId().equals(typed.transportType().familyId())) {
-                continue;
-            }
-            IItemHandler destination = level.getCapability(
-                Capabilities.ItemHandler.BLOCK,
-                neighborPosition,
-                side.getOpposite()
-            );
+            IItemHandler destination = destinationForSide.apply(side);
             if (destination != null) {
                 int moved = TransactionalItemTransfer.move(source, 0, destination, 64);
                 if (moved > 0) {
@@ -262,12 +273,12 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
         return 0;
     }
 
-    private boolean capacityAvailable(long gameTime) {
+    boolean capacityAvailable(long gameTime) {
         prepareCounterWindow(gameTime);
         return transfersThisWindow < TRANSFER_CAPACITY_PER_SECOND;
     }
 
-    private void incrementTransferCounter(long gameTime) {
+    void incrementTransferCounter(long gameTime) {
         prepareCounterWindow(gameTime);
         transfersThisWindow = Math.addExact(transfersThisWindow, 1);
         setChanged();
@@ -279,6 +290,10 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             counterWindow = window;
             transfersThisWindow = 0;
         }
+    }
+
+    Direction receivedFrom() {
+        return receivedFrom;
     }
 
     CompoundTag savePipeData(HolderLookup.Provider registries) {

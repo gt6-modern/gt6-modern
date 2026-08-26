@@ -23,8 +23,8 @@ T080 component snapshot. Nodes whose one-second transfer capacity is already
 spent are excluded before routing. Routes are ordered by total step cost and
 then stable node identity, and retain the exact predecessor path.
 
-The entry BlockEntity owns one schema-v1 saved slot. Once per half-second it may
-attempt routing, but each pipe on a successful route is charged against a strict
+The entry BlockEntity owns one schema-v2 saved slot (schema-v1 data migrates with
+all side masks open). Once per half-second it may attempt routing, but each pipe on a successful route is charged against a strict
 one-stack-movement-per-second window. The stack moves directly from the entry
 buffer to an `IItemHandler` adjacent to the selected reachable output pipe, as
 in the legacy network scan; intermediate pipes do not become item owners.

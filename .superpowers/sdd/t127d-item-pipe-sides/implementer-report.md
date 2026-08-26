@@ -51,3 +51,35 @@ PARITY, DECISIONS, or LEGACY_MAPPING files were modified.
   assertions were observed in this seat. The targeted test classes compiled.
 - Risk: interaction tests exercise the extracted decision seam; a reviewer
   should run the NeoForge runtime suite in a healthy ModDev environment.
+
+## R1 verifier remediation
+
+- I-1 active endpoint oracle: `sendToAdjacentInventory` now delegates to a
+  package-visible production-bound endpoint loop. Its test executes open,
+  input-only, output-only and closed states against a real `ItemStackHandler`;
+  output-disabled and closed states retain the source stack. This makes removal
+  or inversion of the active output-mask guard observable.
+- I-1 topology and open-path invariants: a cycled item-pipe face remains
+  transport-connectable to the same family, while a cover controller still
+  independently denies that connection. The active endpoint test also asserts
+  return-side suppression and the one-stack-per-second counter window.
+- I-1 interaction wiring: the protected block entry point now delegates to a
+  minimal production `useWithoutItem` access seam. Tests invoke that production
+  method and assert attachment-first short-circuiting, exact adjacent lookup,
+  pipe refusal, client non-mutation and server mutation.
+- I-1 persistence: schema-2 round-trip now reasserts inventory conservation,
+  received-from return suppression and transfer counter state. Malformed tests
+  cover both missing masks, invalid direction, negative/excess counter, future
+  schema and invalid mask bits.
+- M-1: `BRASS_ITEM_PIPE.md` now says schema v2 and records schema-v1
+  default-open migration.
+
+## R1 validation
+
+- PASS: `gradlew.bat :neoforge:compileTestJava :neoforge:jar --console=plain --no-daemon`
+- ATTEMPTED, environment-blocked: targeted `:neoforge:test --tests
+  org.gt6modern.neoforge.transport.BrassItemPipeBlockEntityTest` again compiled
+  all sources but failed when NeoForge could not start Gradle Test Executor 1
+  (`InvocationTargetException` / the existing ModDev startup issue), before
+  test assertions ran.
+- PASS: `git diff --check`

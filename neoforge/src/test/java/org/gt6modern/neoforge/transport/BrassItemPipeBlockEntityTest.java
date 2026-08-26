@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
@@ -15,8 +19,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.transport.StarterTransportTypes;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
@@ -39,8 +47,16 @@ class BrassItemPipeBlockEntityTest {
         );
 
         assertEquals(StarterTransportTypes.BRASS_ITEM_PIPE, first.transportType());
+        first.cycleSideConfiguration(Direction.EAST);
         assertTrue(first.canConnectTransport(Direction.EAST, second));
         assertFalse(first.canConnectTransport(Direction.WEST, fluid));
+
+        first.attachments().install(
+            AttachmentSide.EAST,
+            Gt6Attachments.COVER_CONTROLLER.defaultAttachment()
+        );
+        assertTrue(first.attachments().refreshHostState(side -> 0));
+        assertFalse(first.canConnectTransport(Direction.EAST, second));
     }
 
     @Test
@@ -113,55 +129,71 @@ class BrassItemPipeBlockEntityTest {
     @Test
     void sideInteractionPrioritizesAttachmentsRefusesPipesAndIsServerAuthoritative() {
         BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        BlockHitResult north = hit(Direction.NORTH);
 
+        SideInteractionAccess cover = access(InteractionResult.CONSUME, false, pipe);
         assertEquals(
             InteractionResult.CONSUME,
-            BrassItemPipeBlock.configureSideAfterAttachment(
-                InteractionResult.CONSUME,
-                pipe,
-                null,
-                Direction.NORTH,
-                false
-            )
+            BrassItemPipeBlock.useWithoutItem(BlockPos.ZERO, north, cover)
         );
+        assertEquals(1, cover.attachmentCalls);
+        assertTrue(cover.lookups.isEmpty());
         assertEquals(0, pipe.disabledInputs());
         assertEquals(0, pipe.disabledOutputs());
 
+        SideInteractionAccess adjacentPipe = access(InteractionResult.PASS, false, pipe);
+        adjacentPipe.blockEntities.put(BlockPos.ZERO.north(), pipe(BlockPos.ZERO.north()));
         assertEquals(
             InteractionResult.PASS,
-            BrassItemPipeBlock.configureSideAfterAttachment(
-                InteractionResult.PASS,
-                pipe,
-                pipe(BlockPos.ZERO.north()),
-                Direction.NORTH,
-                false
-            )
+            BrassItemPipeBlock.useWithoutItem(BlockPos.ZERO, north, adjacentPipe)
+        );
+        assertEquals(List.of(BlockPos.ZERO, BlockPos.ZERO.north()), adjacentPipe.lookups);
+        assertEquals(0, pipe.disabledOutputs());
+
+        SideInteractionAccess client = access(InteractionResult.PASS, true, pipe);
+        assertEquals(
+            InteractionResult.SUCCESS,
+            BrassItemPipeBlock.useWithoutItem(BlockPos.ZERO, north, client)
         );
         assertEquals(0, pipe.disabledOutputs());
 
+        SideInteractionAccess server = access(InteractionResult.PASS, false, pipe);
         assertEquals(
             InteractionResult.SUCCESS,
-            BrassItemPipeBlock.configureSideAfterAttachment(
-                InteractionResult.PASS,
-                pipe,
-                null,
-                Direction.NORTH,
-                true
-            )
-        );
-        assertEquals(0, pipe.disabledOutputs());
-
-        assertEquals(
-            InteractionResult.SUCCESS,
-            BrassItemPipeBlock.configureSideAfterAttachment(
-                InteractionResult.PASS,
-                pipe,
-                null,
-                Direction.NORTH,
-                false
-            )
+            BrassItemPipeBlock.useWithoutItem(BlockPos.ZERO, north, server)
         );
         assertEquals(sideMask(Direction.NORTH), pipe.disabledOutputs());
+    }
+
+    @Test
+    void activeEndpointEmissionHonorsAllModesAndOpenPathInvariants() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        ItemStackHandler destination = new ItemStackHandler(1);
+
+        assertEquals(1, emitNorth(pipe, destination, null));
+        assertEquals(1, destination.getStackInSlot(0).getCount());
+
+        pipe.cycleSideConfiguration(Direction.NORTH); // input-only
+        destination.setStackInSlot(0, ItemStack.EMPTY);
+        assertEquals(0, emitNorth(pipe, destination, null));
+        assertEquals(1, pipe.itemHandler(null).getStackInSlot(0).getCount());
+
+        pipe.cycleSideConfiguration(Direction.NORTH); // output-only
+        assertEquals(1, emitNorth(pipe, destination, null));
+
+        pipe.cycleSideConfiguration(Direction.NORTH); // closed
+        destination.setStackInSlot(0, ItemStack.EMPTY);
+        assertEquals(0, emitNorth(pipe, destination, null));
+        assertEquals(1, pipe.itemHandler(null).getStackInSlot(0).getCount());
+
+        pipe.cycleSideConfiguration(Direction.NORTH); // open
+        assertEquals(0, emitNorth(pipe, destination, Direction.NORTH));
+        assertEquals(1, pipe.itemHandler(null).getStackInSlot(0).getCount());
+
+        assertTrue(pipe.capacityAvailable(20));
+        pipe.incrementTransferCounter(20);
+        assertFalse(pipe.capacityAvailable(20));
+        assertTrue(pipe.capacityAvailable(40));
     }
 
     @Test
@@ -175,6 +207,7 @@ class BrassItemPipeBlockEntityTest {
             new ItemStack(Items.IRON_INGOT, 17),
             false
         );
+        original.incrementTransferCounter(40);
 
         CompoundTag saved = original.savePipeData(REGISTRIES);
         BrassItemPipeBlockEntity restored = pipe(BlockPos.ZERO);
@@ -184,6 +217,20 @@ class BrassItemPipeBlockEntityTest {
         assertTrue(restored.itemHandler(null).getStackInSlot(0).is(Items.IRON_INGOT));
         assertEquals(sideMask(Direction.EAST), restored.disabledInputs());
         assertEquals(sideMask(Direction.NORTH), restored.disabledOutputs());
+        assertEquals(Direction.UP, restored.receivedFrom());
+        assertFalse(restored.capacityAvailable(40));
+        assertTrue(restored.capacityAvailable(60));
+
+        ItemStackHandler excludedDestination = new ItemStackHandler(1);
+        assertEquals(
+            0,
+            restored.sendToAdjacentInventory(
+                restored.itemHandler(null),
+                restored.receivedFrom(),
+                side -> side == Direction.UP ? excludedDestination : null
+            )
+        );
+        assertEquals(17, restored.itemHandler(null).getStackInSlot(0).getCount());
     }
 
     @Test
@@ -224,6 +271,41 @@ class BrassItemPipeBlockEntityTest {
         assertThrows(
             IllegalArgumentException.class,
             () -> pipe.loadPipeData(invalidMask, REGISTRIES)
+        );
+
+        CompoundTag missingInputMask = pipe.savePipeData(REGISTRIES);
+        missingInputMask.remove("disabled_inputs");
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(missingInputMask, REGISTRIES)
+        );
+
+        CompoundTag missingOutputMask = pipe.savePipeData(REGISTRIES);
+        missingOutputMask.remove("disabled_outputs");
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(missingOutputMask, REGISTRIES)
+        );
+
+        CompoundTag invalidDirection = pipe.savePipeData(REGISTRIES);
+        invalidDirection.putString("received_from", "diagonal");
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(invalidDirection, REGISTRIES)
+        );
+
+        CompoundTag negativeCounter = pipe.savePipeData(REGISTRIES);
+        negativeCounter.putInt("transfers", -1);
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(negativeCounter, REGISTRIES)
+        );
+
+        CompoundTag excessCounter = pipe.savePipeData(REGISTRIES);
+        excessCounter.putInt("transfers", 2);
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> pipe.loadPipeData(excessCounter, REGISTRIES)
         );
     }
 
@@ -326,6 +408,70 @@ class BrassItemPipeBlockEntityTest {
         );
         assertTrue(east.extractItem(0, 7, false).isEmpty());
         assertEquals(7, east.getStackInSlot(0).getCount());
+    }
+
+    private static int emitNorth(
+        BrassItemPipeBlockEntity pipe,
+        ItemStackHandler destination,
+        Direction excludedSide
+    ) {
+        if (pipe.itemHandler(null).getStackInSlot(0).isEmpty()) {
+            pipe.itemHandler(null).insertItem(
+                0,
+                new ItemStack(Items.COPPER_INGOT),
+                false
+            );
+        }
+        return pipe.sendToAdjacentInventory(
+            pipe.itemHandler(null),
+            excludedSide,
+            side -> side == Direction.NORTH ? destination : null
+        );
+    }
+
+    private static BlockHitResult hit(Direction side) {
+        return new BlockHitResult(Vec3.ZERO, side, BlockPos.ZERO, false);
+    }
+
+    private static SideInteractionAccess access(
+        InteractionResult attachmentResult,
+        boolean clientSide,
+        BrassItemPipeBlockEntity pipe
+    ) {
+        SideInteractionAccess access = new SideInteractionAccess(attachmentResult, clientSide);
+        access.blockEntities.put(BlockPos.ZERO, pipe);
+        return access;
+    }
+
+    private static final class SideInteractionAccess
+            implements BrassItemPipeBlock.SideConfigurationInteractionAccess {
+        private final InteractionResult attachmentResult;
+        private final boolean clientSide;
+        private final Map<BlockPos, BlockEntity> blockEntities = new HashMap<>();
+        private final List<BlockPos> lookups = new ArrayList<>();
+        private int attachmentCalls;
+
+        private SideInteractionAccess(InteractionResult attachmentResult, boolean clientSide) {
+            this.attachmentResult = attachmentResult;
+            this.clientSide = clientSide;
+        }
+
+        @Override
+        public InteractionResult useSideAttachment() {
+            attachmentCalls++;
+            return attachmentResult;
+        }
+
+        @Override
+        public BlockEntity blockEntityAt(BlockPos pos) {
+            lookups.add(pos);
+            return blockEntities.get(pos);
+        }
+
+        @Override
+        public boolean isClientSide() {
+            return clientSide;
+        }
     }
 
     private static BrassItemPipeBlockEntity pipe(BlockPos position) {

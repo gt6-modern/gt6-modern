@@ -103,39 +103,53 @@ public final class BrassItemPipeBlock extends BaseEntityBlock {
         Player player,
         BlockHitResult hit
     ) {
-        InteractionResult attachmentResult = SideAttachmentInteractions.useWithoutItem(
-            level,
-            pos,
-            player,
-            hit
-        );
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-        return configureSideAfterAttachment(
-            attachmentResult,
-            blockEntity instanceof BrassItemPipeBlockEntity pipe ? pipe : null,
-            level.getBlockEntity(pos.relative(hit.getDirection())),
-            hit.getDirection(),
-            level.isClientSide
-        );
+        return useWithoutItem(pos, hit, new SideConfigurationInteractionAccess() {
+            @Override
+            public InteractionResult useSideAttachment() {
+                return SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+            }
+
+            @Override
+            public BlockEntity blockEntityAt(BlockPos target) {
+                return level.getBlockEntity(target);
+            }
+
+            @Override
+            public boolean isClientSide() {
+                return level.isClientSide;
+            }
+        });
     }
 
-    static InteractionResult configureSideAfterAttachment(
-        InteractionResult attachmentResult,
-        BrassItemPipeBlockEntity pipe,
-        BlockEntity adjacent,
-        Direction side,
-        boolean clientSide
+    static InteractionResult useWithoutItem(
+        BlockPos pos,
+        BlockHitResult hit,
+        SideConfigurationInteractionAccess access
     ) {
+        InteractionResult attachmentResult = access.useSideAttachment();
         if (attachmentResult != InteractionResult.PASS) {
             return attachmentResult;
         }
+        BlockEntity blockEntity = access.blockEntityAt(pos);
+        BrassItemPipeBlockEntity pipe = blockEntity instanceof BrassItemPipeBlockEntity typed
+            ? typed
+            : null;
+        BlockEntity adjacent = access.blockEntityAt(pos.relative(hit.getDirection()));
         if (pipe == null || isItemPipe(adjacent)) {
             return InteractionResult.PASS;
         }
-        if (!clientSide) {
-            pipe.cycleSideConfiguration(side);
+        if (!access.isClientSide()) {
+            pipe.cycleSideConfiguration(hit.getDirection());
         }
         return InteractionResult.SUCCESS;
+    }
+
+    interface SideConfigurationInteractionAccess {
+        InteractionResult useSideAttachment();
+
+        BlockEntity blockEntityAt(BlockPos pos);
+
+        boolean isClientSide();
     }
 
     private static boolean isItemPipe(BlockEntity blockEntity) {
