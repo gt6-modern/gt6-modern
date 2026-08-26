@@ -55,6 +55,22 @@ class CrusherPersistenceTest {
     }
 
     @Test
+    void fourWayProcessingReloadRetainsScaledWorkAndInputConservation() {
+        CrusherBlockEntity original = crusher();
+        original.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
+        for (int tick = 0; tick < 32; tick++) original.tickProcessing(RECIPES, 16);
+        assertEquals(512, original.processingState().durationTicks());
+        assertEquals(32, original.processingState().progressTicks());
+        assertEquals(1, original.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        CompoundTag saved = original.saveMachineData(REGISTRIES);
+        CrusherBlockEntity restored = crusher();
+        restored.loadMachineData(saved, REGISTRIES);
+        assertEquals(original.processingState(), restored.processingState());
+        for (int tick = 32; tick < 512; tick++) restored.tickProcessing(RECIPES, 16);
+        assertEquals(8, restored.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
+    }
+
+    @Test
     void unknownSchemaFailsBeforePersistentStateIsAccepted() {
         CrusherBlockEntity crusher = crusher();
         CompoundTag persisted = crusher.saveMachineData(REGISTRIES);
