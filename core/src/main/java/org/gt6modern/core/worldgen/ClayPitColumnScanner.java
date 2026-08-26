@@ -16,7 +16,7 @@ public final class ClayPitColumnScanner {
             case DIRT -> generatedLayers == 0 && coveredDirt
                 ? Decision.SKIP
                 : Decision.PLACE;
-            case SAND -> Decision.PLACE;
+            case SAND, VANILLA_CLAY -> Decision.PLACE;
             case ROCK_OR_GRAVEL -> generatedLayers == 0 ? Decision.SKIP : Decision.PLACE;
             case OTHER_SOLID -> generatedLayers == 0 ? Decision.SKIP : Decision.STOP;
         };
@@ -24,6 +24,7 @@ public final class ClayPitColumnScanner {
 
     public enum BlockKind {
         TARGET_CLAY,
+        VANILLA_CLAY,
         DIRT,
         SAND,
         ROCK_OR_GRAVEL,

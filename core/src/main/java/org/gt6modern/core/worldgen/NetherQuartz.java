@@ -7,7 +7,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * T127G-W-I3 (D101): the Nether quartz scatter registration (legacy
  * {@code WorldgenNetherQuartz}, Loader_Worldgen.java L600, {@code GEN_NETHER}).
  *
- * <p>Legacy semantics (WorldgenNetherQuartz.java L34-L46): two independent
+ * <p>Legacy semantics (WorldgenNetherQuartz.java L47-L56): two independent
  * noise bands at {@code 40 + noise.get(x, 0|64, z, 200)} - i.e. roughly
  * y40 with a +/-~200 spread - and at each band column, if the block at that
  * Y is netherrack it is replaced by {@code BlocksGT.RockOres} meta 8 (Nether

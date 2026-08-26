@@ -17,13 +17,13 @@ import org.gt6modern.core.worldgen.NetherQuartz;
 /**
  * T127G-W-I3a (D101): NeoForge adapter for the legacy
  * {@code WorldgenNetherQuartz} pass ("nether.netherquartz",
- * Loader_Worldgen.java L600, WorldgenNetherQuartz.java L34-L46).
+ * Loader_Worldgen.java L600, WorldgenNetherQuartz.java L47-L56).
  *
  * <p>Legacy semantics carried over: for every column, two band Y values
  * {@code 40 + noise.get(x, 0|64, z, 200)} (0..199 spread, so y40..y239);
  * if the block at the band Y is netherrack, it becomes the Nether Quartz
  * surface ore ({@code BlocksGT.RockOres} meta 8). The modern target is the
- * {@code netherrack_netherquartz_ore} carrier (the W-I2 D100 normal
+ * {@code netherrack_nether_quartz_ore} carrier (the W-I2 D100 normal
  * netherrack-hosted lane for the NetherQuartz material). Band Y values
  * beyond the level height simply find no netherrack (the legacy
  * out-of-height getBlock returned air and the write was skipped).</p>

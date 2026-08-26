@@ -5,11 +5,44 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.worldgen.OverworldColoredClayPits;
 import org.gt6modern.core.worldgen.ClayPitColumnScanner;
 import org.junit.jupiter.api.Test;
 
 class VanillaClayPitFeatureTest {
+    @Test
+    void targetResolutionCannotInvokePlacementForUnknownOrAirStates() {
+        AtomicInteger mutations = new AtomicInteger();
+        for (ResourceLocation invalid : List.of(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "not_registered"),
+            ResourceLocation.withDefaultNamespace("air"),
+            ResourceLocation.withDefaultNamespace("cave_air"),
+            ResourceLocation.withDefaultNamespace("void_air")
+        )) {
+            assertFalse(ClayPitTargetResolver.placeIfValid(invalid, state -> {
+                mutations.incrementAndGet();
+                return true;
+            }));
+        }
+        assertEquals(0, mutations.get());
+
+        org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks();
+        for (var definition : OverworldColoredClayPits.definitions()) {
+            ResourceLocation id = ResourceLocation.parse(definition.targetBlock().toString());
+            assertTrue(ClayPitTargetResolver.placeIfValid(id, state -> {
+                assertEquals(id, BuiltInRegistries.BLOCK.getKey(state.getBlock()));
+                mutations.incrementAndGet();
+                return true;
+            }));
+        }
+        assertEquals(4, mutations.get());
+    }
+
     @Test
     void legacyScanBoundsUseTheHighestWaterBlockRatherThanTheFillBoundary() {
         assertEquals(78, VanillaClayPitFeature.upperScanY(320, 63, 16));
@@ -48,11 +81,21 @@ class VanillaClayPitFeatureTest {
         );
         assertEquals(
             ClayPitColumnScanner.BlockKind.SAND,
-            VanillaClayPitFeature.classify(Blocks.RED_SAND.defaultBlockState(), true, false)
+            VanillaClayPitFeature.classify(
+                Blocks.RED_SAND.defaultBlockState(),
+                Blocks.CLAY.defaultBlockState(),
+                true,
+                false
+            )
         );
         assertEquals(
             ClayPitColumnScanner.BlockKind.ROCK_OR_GRAVEL,
-            VanillaClayPitFeature.classify(Blocks.STONE.defaultBlockState(), false, true)
+            VanillaClayPitFeature.classify(
+                Blocks.STONE.defaultBlockState(),
+                Blocks.CLAY.defaultBlockState(),
+                false,
+                true
+            )
         );
         assertEquals(
             ClayPitColumnScanner.BlockKind.NON_SOLID,
@@ -65,6 +108,31 @@ class VanillaClayPitFeatureTest {
         assertEquals(
             ClayPitColumnScanner.BlockKind.OTHER_SOLID,
             VanillaClayPitFeature.classify(Blocks.IRON_BLOCK.defaultBlockState())
+        );
+    }
+
+    @Test
+    void onlyTheConfiguredTargetStateCountsAsExistingClay() {
+        var brown = org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks()
+            .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "brown_clay"
+            )).get().defaultBlockState();
+        var yellow = org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks()
+            .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "yellow_clay"
+            )).get().defaultBlockState();
+
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.TARGET_CLAY,
+            VanillaClayPitFeature.classify(brown, brown)
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.VANILLA_CLAY,
+            VanillaClayPitFeature.classify(Blocks.CLAY.defaultBlockState(), brown)
+        );
+        assertEquals(
+            ClayPitColumnScanner.BlockKind.OTHER_SOLID,
+            VanillaClayPitFeature.classify(yellow, brown)
         );
     }
 

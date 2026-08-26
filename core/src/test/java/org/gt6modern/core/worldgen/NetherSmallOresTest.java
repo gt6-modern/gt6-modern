@@ -66,6 +66,41 @@ class NetherSmallOresTest {
     }
 
     @Test
+    void scriptedTraceLocksCountThenDistinctXThenYThenZDraws() {
+        SmallOreDefinition niter = NetherSmallOres.catalog().definitions().get(0);
+        SmallOreCatalog oneEntry = new SmallOreCatalog(List.of(
+            new SmallOreDefinition(
+                niter.id(),
+                true,
+                niter.minimumYInclusive(),
+                niter.maximumYExclusive(),
+                1,
+                niter.primaryMaterial(),
+                niter.placementScope()
+            )
+        ));
+        List<Integer> expectedBounds = List.of(2, 16, 110, 16);
+        List<Integer> scriptedDraws = List.of(1, 3, 7, 11);
+        int[] call = {0};
+
+        List<SmallOreCatalog.PlannedSmallOre> planned = oneEntry.plan(
+            location("minecraft:the_nether"),
+            bound -> {
+                int index = call[0]++;
+                assertTrue(index < scriptedDraws.size(), "unexpected extra RNG draw");
+                assertEquals(expectedBounds.get(index), bound, "RNG bound at call " + index);
+                return scriptedDraws.get(index);
+            }
+        );
+
+        assertEquals(scriptedDraws.size(), call[0], "scripted RNG must be exhausted");
+        assertEquals(1, planned.size());
+        assertEquals(3, planned.get(0).localX());
+        assertEquals(17, planned.get(0).y());
+        assertEquals(11, planned.get(0).localZ());
+    }
+
+    @Test
     void fixedSeedSweepIsDeterministicAndLocksPerMaterialTotals() {
         List<SmallOreCatalog.PlannedSmallOre> first = sweep(new Random(602_214_076_000L));
         List<SmallOreCatalog.PlannedSmallOre> second = sweep(new Random(602_214_076_000L));

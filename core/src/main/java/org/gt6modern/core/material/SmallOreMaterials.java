@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * T127G task 6 (D092) small-ore material catalog: the minimal set of legacy
- * identities required by the 37 fixed Overworld unconditional small-ore
- * registrations (Loader_Worldgen.java L800-L835, L848) that were still
- * missing after the D089/D091 batches (the other 30 fixed-entry primaries already exist; the 20 GEN_GEMS flag primaries all predate this batch).
+ * T127G small-ore material catalog: the minimal legacy identities required by
+ * the reviewed D092/D098 Overworld small-ore slices and D099's focused Nether
+ * slice that were still missing after earlier material batches. The other
+ * reviewed primaries already exist in their owning material catalogs.
  *
  * <p>Every entry is locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}, identities by

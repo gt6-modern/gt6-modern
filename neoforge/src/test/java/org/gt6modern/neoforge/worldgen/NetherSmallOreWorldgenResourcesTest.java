@@ -2,19 +2,32 @@
 package org.gt6modern.neoforge.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** Data-pack activation contract for the focused T127G-W-I1 Nether slice. */
 class NetherSmallOreWorldgenResourcesTest {
+    private static final Set<String> PROTECTED_VANILLA_NETHER_FEATURES = Set.of(
+        "minecraft:ore_gold_nether",
+        "minecraft:ore_quartz_nether",
+        "minecraft:ore_ancient_debris_large",
+        "minecraft:ore_ancient_debris_small"
+    );
+
     @Test
     void configuredPlacedAndModifierResourcesTargetOnlyTheNetherCatalog()
             throws IOException {
@@ -43,17 +56,116 @@ class NetherSmallOreWorldgenResourcesTest {
     }
 
     @Test
-    void noVanillaNetherOreRemovalResourceIsAdded() {
-        for (String name : new String[] {
-            "remove_vanilla_nether_ores",
-            "remove_vanilla_nether_gold",
-            "remove_vanilla_nether_quartz",
-            "remove_vanilla_ancient_debris"
-        }) {
-            assertNull(getClass().getResourceAsStream(
-                "/data/gt6modern/neoforge/biome_modifier/" + name + ".json"
-            ), name);
+    void noRemoveFeaturesModifierTargetsAnyNetherBiomeRegardlessOfFileName()
+            throws IOException {
+        Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"))
+            .resolve("neoforge/src");
+        try (var resources = Files.walk(sourceRoot)) {
+            for (Path resource : resources
+                    .filter(Files::isRegularFile)
+                    .filter(NetherSmallOreWorldgenResourcesTest::isBiomeModifierJson)
+                    .sorted()
+                    .toList()) {
+                JsonObject modifier = JsonParser.parseString(Files.readString(
+                    resource, StandardCharsets.UTF_8
+                )).getAsJsonObject();
+                assertNoProtectedNetherFeatureRemoval(modifier, resource.toString());
+            }
         }
+    }
+
+    @Test
+    void syntheticAlternateNetherTagRemovalFailsGuard() {
+        JsonObject modifier = JsonParser.parseString("""
+            {
+              "type": "neoforge:remove_features",
+              "biomes": "#c:is_nether",
+              "features": [
+                "minecraft:ore_gold_nether",
+                "minecraft:ore_quartz_nether",
+                "minecraft:ore_ancient_debris_large",
+                "minecraft:ore_ancient_debris_small"
+              ],
+              "steps": "underground_ores"
+            }
+            """).getAsJsonObject();
+        List<String> expectedProtectedFeatures = List.of(
+            "minecraft:ore_gold_nether",
+            "minecraft:ore_quartz_nether",
+            "minecraft:ore_ancient_debris_large",
+            "minecraft:ore_ancient_debris_small"
+        );
+
+        assertThrows(
+            AssertionError.class,
+            () -> assertNoProtectedNetherFeatureRemoval(modifier, "synthetic array")
+        );
+        assertEquals(
+            Set.copyOf(expectedProtectedFeatures),
+            PROTECTED_VANILLA_NETHER_FEATURES,
+            "guard IDs must match the independent literal oracle"
+        );
+        for (String protectedFeature : expectedProtectedFeatures) {
+            JsonObject singleFeature = modifier.deepCopy();
+            singleFeature.addProperty("features", protectedFeature);
+            assertThrows(
+                AssertionError.class,
+                () -> assertNoProtectedNetherFeatureRemoval(
+                    singleFeature,
+                    "synthetic string: " + protectedFeature
+                )
+            );
+        }
+    }
+
+    private static boolean isBiomeModifierJson(Path resource) {
+        String path = resource.toString().replace('\\', '/');
+        return path.contains("/data/")
+            && path.contains("/neoforge/biome_modifier/")
+            && path.endsWith(".json");
+    }
+
+    private static boolean targetsNether(JsonElement selector) {
+        return containsAnyString(selector, Set.of(
+            "#minecraft:is_nether",
+            "minecraft:nether_wastes",
+            "minecraft:soul_sand_valley",
+            "minecraft:crimson_forest",
+            "minecraft:warped_forest",
+            "minecraft:basalt_deltas"
+        ));
+    }
+
+    private static boolean isForbiddenRemoveFeaturesModifier(JsonObject modifier) {
+        return "neoforge:remove_features".equals(modifier.get("type").getAsString())
+            && (targetsNether(modifier.get("biomes"))
+                || containsAnyString(
+                    modifier.get("features"),
+                    PROTECTED_VANILLA_NETHER_FEATURES
+                ));
+    }
+
+    private static void assertNoProtectedNetherFeatureRemoval(
+        JsonObject modifier,
+        String source
+    ) {
+        assertFalse(
+            isForbiddenRemoveFeaturesModifier(modifier),
+            () -> "Protected Nether remove_features modifier is forbidden: " + source
+        );
+    }
+
+    private static boolean containsAnyString(JsonElement selector, Set<String> values) {
+        if (selector == null) {
+            return false;
+        }
+        if (selector.isJsonArray()) {
+            return selector.getAsJsonArray().asList().stream()
+                .anyMatch(element -> containsAnyString(element, values));
+        }
+        return selector.isJsonPrimitive()
+            && selector.getAsJsonPrimitive().isString()
+            && values.contains(selector.getAsString());
     }
 
     private static JsonObject load(String path) throws IOException {

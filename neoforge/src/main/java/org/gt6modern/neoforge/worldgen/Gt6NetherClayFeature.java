@@ -8,6 +8,7 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -16,7 +17,7 @@ import org.gt6modern.core.worldgen.NetherClay;
 /**
  * T127G-W-I3a (D101): NeoForge adapter for the legacy
  * {@code WorldgenNetherClay} pass ("nether.clay.red",
- * Loader_Worldgen.java L599, WorldgenNetherClay.java L34-L44).
+ * Loader_Worldgen.java L599, WorldgenNetherClay.java L47-L56).
  *
  * <p>Legacy semantics carried over: for every column whose noise value at
  * {@code (x, 42, z, 8)} is zero (~1/8 of columns), the netherrack cells at
@@ -38,20 +39,35 @@ public final class Gt6NetherClayFeature extends Feature<NoneFeatureConfiguration
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        if (level.getLevel().dimension() != Level.NETHER) {
+        if (!supportsDimension(level.getLevel().dimension())) {
             return false;
         }
         ChunkPos chunk = new ChunkPos(context.origin());
         long worldSeed = level.getSeed();
-        Block clay = org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
-            NetherClay.CATALOG_ID
-        );
+        Block clay = resolveTargetBlock();
         if (clay == null) {
             return false;
         }
         BlockState clayState = clay.defaultBlockState();
+        ClayPlacementAccess access = new ClayPlacementAccess() {
+            @Override
+            public boolean isNetherrack(int x, int y, int z) {
+                return level.getBlockState(new BlockPos(x, y, z)).is(Blocks.NETHERRACK);
+            }
+
+            @Override
+            public boolean canWrite(int x, int y, int z) {
+                return level.ensureCanWrite(new BlockPos(x, y, z));
+            }
+
+            @Override
+            public boolean setRedClay(int x, int y, int z) {
+                return level.setBlock(
+                    new BlockPos(x, y, z), clayState, Block.UPDATE_CLIENTS
+                );
+            }
+        };
         boolean replaced = false;
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         for (int i = 0; i < 16; i++) {
             for (int j = 0; j < 16; j++) {
                 int x = chunk.getMinBlockX() + i;
@@ -60,19 +76,40 @@ public final class Gt6NetherClayFeature extends Feature<NoneFeatureConfiguration
                 if (!NetherClay.columnHasClay(worldSeed, x, z)) {
                     continue;
                 }
-                // Legacy L41: for (tY = upper; tY >= lower; tY--).
-                for (int y = NetherClay.UPPER_Y; y >= NetherClay.LOWER_Y; y--) {
-                    target.set(x, y, z);
-                    if (!level.getBlockState(target).is(Blocks.NETHERRACK)) {
-                        continue;
-                    }
-                    if (level.ensureCanWrite(target)) {
-                        level.setBlock(target, clayState, Block.UPDATE_CLIENTS);
-                        replaced = true;
-                    }
-                }
+                replaced |= placeSelectedColumn(access, x, z);
             }
         }
         return replaced;
+    }
+
+    static boolean supportsDimension(ResourceKey<Level> dimension) {
+        return Level.NETHER.equals(dimension);
+    }
+
+    static Block resolveTargetBlock() {
+        return org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
+            NetherClay.TARGET_BLOCK_ID
+        );
+    }
+
+    /** Production-used seam for the exact legacy y34-then-y33 column pass. */
+    static boolean placeSelectedColumn(ClayPlacementAccess access, int x, int z) {
+        boolean replaced = false;
+        // Legacy L41: for (tY = upper; tY >= lower; tY--).
+        for (int y = NetherClay.UPPER_Y; y >= NetherClay.LOWER_Y; y--) {
+            if (!access.isNetherrack(x, y, z) || !access.canWrite(x, y, z)) {
+                continue;
+            }
+            replaced |= access.setRedClay(x, y, z);
+        }
+        return replaced;
+    }
+
+    interface ClayPlacementAccess {
+        boolean isNetherrack(int x, int y, int z);
+
+        boolean canWrite(int x, int y, int z);
+
+        boolean setRedClay(int x, int y, int z);
     }
 }

@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.Random;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -50,17 +51,48 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        if (level.getLevel().dimension() != Level.NETHER) {
+        if (!supportsDimension(level.getLevel().dimension())) {
             return false;
         }
         ChunkPos chunk = new ChunkPos(context.origin());
         int floorY = level.getMinBuildHeight();
-        BlockPos center = new BlockPos(
-            chunk.getMinBlockX() + 8, floorY, chunk.getMinBlockZ() + 8
-        );
+        LavaPlacementAccess access = new LavaPlacementAccess() {
+            @Override
+            public boolean isBedrock(int x, int y, int z) {
+                return level.getBlockState(new BlockPos(x, y, z)).is(Blocks.BEDROCK);
+            }
+
+            @Override
+            public boolean isSolid(int x, int y, int z) {
+                BlockPos position = new BlockPos(x, y, z);
+                return level.getBlockState(position).isSolidRender(level, position);
+            }
+
+            @Override
+            public boolean canWrite(int x, int y, int z) {
+                return level.ensureCanWrite(new BlockPos(x, y, z));
+            }
+
+            @Override
+            public boolean setNetherrack(int x, int y, int z) {
+                return level.setBlock(
+                    new BlockPos(x, y, z),
+                    Blocks.NETHERRACK.defaultBlockState(),
+                    Block.UPDATE_CLIENTS
+                );
+            }
+
+            @Override
+            public boolean setBody(int x, int y, int z, BlockState bodyState) {
+                return level.setBlock(
+                    new BlockPos(x, y, z), bodyState, Block.UPDATE_CLIENTS
+                );
+            }
+        };
         // Legacy L66-L67: the spring requires bedrock at the chunk center
         // of the floor layer (Nether bedrock floor y0).
-        if (!level.getBlockState(center).is(Blocks.BEDROCK)) {
+        if (!hasBedrockFloor(
+                access, chunk.getMinBlockX(), chunk.getMinBlockZ(), floorY)) {
             return false;
         }
         Random random = new Random(chunkSeed(
@@ -73,11 +105,19 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
             chunk.z
         ));
         for (FluidSpringDefinition spring : NetherLavaSprings.springs()) {
-            if (random.nextInt(spring.probability()) != 0) {
+            if (!passesProbability(random, spring.probability())) {
                 continue;
             }
-            placeBody(level, chunk, floorY, spring);
-            return true;
+            Block bodyBlock = resolveBodyBlock(spring);
+            return bodyBlock != null && placeBody(
+                access,
+                chunk.getMinBlockX(),
+                chunk.getMaxBlockX(),
+                chunk.getMinBlockZ(),
+                chunk.getMaxBlockZ(),
+                floorY,
+                bodyBlock.defaultBlockState()
+            );
         }
         return false;
     }
@@ -88,50 +128,73 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
      * shrinking square seals non-opaque blocks above the body with
      * netherrack and fills the body cell (i > 0) with vanilla lava.
      */
-    private static void placeBody(
-        WorldGenLevel level,
-        ChunkPos chunk,
+    static boolean placeBody(
+        LavaPlacementAccess access,
+        int minX,
+        int maxX,
+        int minZ,
+        int maxZ,
         int floorY,
-        FluidSpringDefinition spring
+        BlockState bodyState
     ) {
-        Block bodyBlock;
-        if ("minecraft".equals(spring.bodyBlock().namespace())) {
-            bodyBlock = "lava".equals(spring.bodyBlock().path())
-                ? Blocks.LAVA
-                : null;
-        } else {
-            bodyBlock = org.gt6modern.neoforge.registration.Gt6Blocks
-                .fluidBodyBlock(spring.bodyBlock());
-        }
-        if (bodyBlock == null) {
-            return;
-        }
-        BlockState bodyState = bodyBlock.defaultBlockState();
-        BlockState sealState = Blocks.NETHERRACK.defaultBlockState();
-        int minX = chunk.getMinBlockX();
-        int minZ = chunk.getMinBlockZ();
-        int maxX = chunk.getMaxBlockX();
-        int maxZ = chunk.getMaxBlockZ();
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        boolean bodyPlaced = false;
         for (int i = 0; i <= 6; i++) {
             for (int x = minX + i; x <= maxX - i; x++) {
                 for (int z = minZ + i; z <= maxZ - i; z++) {
-                    target.set(x, floorY + i + 1, z);
-                    BlockState above = level.getBlockState(target);
-                    if (!above.isSolidRender(level, target) && level.ensureCanWrite(target)) {
+                    int sealY = floorY + i + 1;
+                    if (!access.isSolid(x, sealY, z)
+                        && access.canWrite(x, sealY, z)) {
                         // Legacy L69: netherrack in the Nether (never
                         // deepslate, D100).
-                        level.setBlock(target, sealState, Block.UPDATE_CLIENTS);
+                        access.setNetherrack(x, sealY, z);
                     }
                     if (i > 0) {
-                        target.set(x, floorY + i, z);
-                        if (level.ensureCanWrite(target)) {
-                            level.setBlock(target, bodyState, Block.UPDATE_CLIENTS);
+                        int bodyY = floorY + i;
+                        if (access.canWrite(x, bodyY, z)) {
+                            bodyPlaced |= access.setBody(x, bodyY, z, bodyState);
                         }
                     }
                 }
             }
         }
+        return bodyPlaced;
+    }
+
+    static boolean supportsDimension(ResourceKey<Level> dimension) {
+        return Level.NETHER.equals(dimension);
+    }
+
+    static boolean hasBedrockFloor(
+        LavaPlacementAccess access,
+        int minX,
+        int minZ,
+        int floorY
+    ) {
+        return access.isBedrock(minX + 8, floorY, minZ + 8);
+    }
+
+    static boolean passesProbability(Random random, int probability) {
+        return random.nextInt(probability) == 0;
+    }
+
+    static Block resolveBodyBlock(FluidSpringDefinition spring) {
+        if ("minecraft".equals(spring.bodyBlock().namespace())) {
+            return "lava".equals(spring.bodyBlock().path()) ? Blocks.LAVA : null;
+        }
+        return org.gt6modern.neoforge.registration.Gt6Blocks
+            .fluidBodyBlock(spring.bodyBlock());
+    }
+
+    interface LavaPlacementAccess {
+        boolean isBedrock(int x, int y, int z);
+
+        boolean isSolid(int x, int y, int z);
+
+        boolean canWrite(int x, int y, int z);
+
+        boolean setNetherrack(int x, int y, int z);
+
+        boolean setBody(int x, int y, int z, BlockState bodyState);
     }
 
     private static long chunkSeed(

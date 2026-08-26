@@ -9,15 +9,15 @@ import org.gt6modern.core.fluid.FluidId;
  * {@code WorldgenFluidSpring}, Loader_Worldgen.java L797, {@code GEN_NETHER}).
  *
  * <p>Legacy values (L797: {@code nether.fluid.lava, T, Blocks.lava, 0, 100,
- * 1, FL.Lava.make(500), GEN_NETHER}): per-chunk probability 1/100 (legacy
- * {@code mProbability = 0} means the {@code 1/(0+1)} ladder resolves to a 1/100
- * draw via the shared {@code mProbability+1} divisor documented in D096),
+ * 1, FL.Lava.make(500), GEN_NETHER}): metadata is 0 and the next constructor
+ * argument is the probability 100, consumed directly by
+ * {@code random.nextInt(mProbability)} (WorldgenFluidSpring L51-L62),
  * 500 mB spring fluid payload (body-only per D096 - the TE is deferred),
  * indicator type 1 (the D096(e) lava-fix value, WorldgenFluidSpring
  * constructor order L51), vanilla lava body block (meta 0).</p>
  *
- * <p>The spring reuses the D096 {@code Gt6FluidSpringFeature} with a Nether
- * biome modifier and the same body-only placement; no new block is required
+ * <p>The dedicated {@code Gt6NetherLavaSpringFeature} keeps the D096 body-only
+ * policy with a Nether biome modifier; no new block is required
  * (the body is the vanilla lava block, resolved by {@code Gt6FluidSpringFeature}
  * when the configured body id is {@code minecraft:lava}).</p>
  */
