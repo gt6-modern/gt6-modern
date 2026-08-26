@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
@@ -60,10 +61,38 @@ class OreBlockResolverTest {
     void unapprovedHostAndUnknownMaterialAreNotReplaced() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
 
-        assertTrue(resolver.resolve(StarterMaterials.COPPER_ID, Blocks.NETHERRACK.defaultBlockState()).isEmpty());
+        assertTrue(resolver.resolve(
+            StarterMaterials.COPPER_ID, Blocks.NETHERRACK.defaultBlockState()
+        ).isEmpty());
         assertTrue(
             resolver.resolve(MaterialId.gt6Modern("unknown"), OreHostRock.STONE).isEmpty()
         );
+    }
+
+    @Test
+    void vanillaNetherrackUsesOnlyTheThreeReviewedSmallCarriers() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (MaterialId material : new MaterialId[] {
+            MaterialId.gt6Modern("niter"),
+            SmallOreMaterials.EFRINE.id(),
+            MaterialId.gt6Modern("cinnabar")
+        }) {
+            String path = "netherrack_small_" + material.value().path() + "_ore";
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id(path)).get(),
+                resolver.resolveSmall(material, Blocks.NETHERRACK.defaultBlockState())
+                    .orElseThrow().getBlock()
+            );
+            assertTrue(resolver.resolve(
+                material, Blocks.NETHERRACK.defaultBlockState()
+            ).isEmpty(), "normal ore lookup must stay absent for " + material);
+        }
+        assertTrue(resolver.resolveSmall(
+            MaterialId.gt6Modern("niter"), Blocks.BASALT.defaultBlockState()
+        ).isEmpty());
+        assertTrue(resolver.resolveSmall(
+            MaterialId.gt6Modern("niter"), Blocks.BLACKSTONE.defaultBlockState()
+        ).isEmpty());
     }
 
     private static Block block(

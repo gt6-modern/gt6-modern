@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * T127G task 6 (D092) small-ore material catalog: the minimal set of legacy
- * identities required by the 37 fixed Overworld unconditional small-ore
- * registrations (Loader_Worldgen.java L800-L835, L848) that were still
- * missing after the D089/D091 batches (the other 30 fixed-entry primaries already exist; the 20 GEN_GEMS flag primaries all predate this batch).
+ * T127G small-ore material catalog: the minimal legacy identities required by
+ * the reviewed D092/D098 Overworld small-ore slices and D099's focused Nether
+ * slice that were still missing after earlier material batches. The other
+ * reviewed primaries already exist in their owning material catalogs.
  *
  * <p>Every entry is locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}, identities by
@@ -30,6 +30,24 @@ import java.util.Set;
  * the D081 precedent that components are owned by their own batches.</p>
  */
 public final class SmallOreMaterials {
+
+    // MT.Efrine, legacy id 8747, MT.java L1835:
+    // metalore (8747, "Efrine", 80,107,72, UNBURNABLE,
+    // MAGNETIC_PASSIVE, WITHER_PROOF, MOLTEN, WASHING_MERCURY)
+    //   .qual(3, 9.0, 500, 3).aspects(...).heat(MeteoricSteel)
+    // MeteoricSteel (MT.java L1738) copies Steel's 2046/3134 K boundaries
+    // with +200 K on each side, hence 2246/3334 K. This focused slice keeps
+    // only the modeled form/magnetic capabilities required by T127G-W-I1.
+    public static final Material EFRINE = Material.simple(
+        MaterialId.gt6Modern("efrine"),
+        new ThermalProperties(2246, 3334),
+        new RgbaColor(80, 107, 72, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MAGNETIC_PASSIVE
+        )
+    );
 
     // MT.Amber, legacy id 8310, MT.java L1439:
     // valgem ( 8310, "Amber" , SET_RUBY , 255, 180, 0, 127 , MORTAR, CRYSTALLISABLE ).lens(DYE_INDEX_Orange ) .aspects(TC.VITREUS, 1, TC.VINCULUM , 2).qual(3, 4.0, 256, 3).heat(473)
@@ -160,6 +178,16 @@ public final class SmallOreMaterials {
     }
 
     public static List<Material> values() {
-        return List.of(AMBER, CRAPONITE, EUDIALYTE, MALACHITE, POLLUCITE, PYRITE, SULFUR, NIKOLITE);
+        return List.of(
+            AMBER,
+            CRAPONITE,
+            EUDIALYTE,
+            MALACHITE,
+            POLLUCITE,
+            PYRITE,
+            SULFUR,
+            NIKOLITE,
+            EFRINE
+        );
     }
 }
