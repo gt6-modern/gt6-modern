@@ -11,14 +11,14 @@
 
 1. `docs/WORKFLOW/WORKFLOW.md` 与 `CONVENTIONS.md`；
 2. 任务 brief、implementer/fixer report、自评与 exact-base diff 包；
-3. 独立 Sol high verifier 对精确 `VALIDATED_BASE=B` 与 `REVIEWED_HEAD=H` 的最终 review artifact，以及 formal GitHub approval（不同账号且仓库支持时）；
+3. 独立 Sol high verifier 对精确 `VALIDATED_BASE=B` 与 `REVIEWED_HEAD=H` 的 remote-reachable final review artifact（tracked ref，或已记录 comment ID/URL/body hash 的 PR comment），以及 formal GitHub approval（不同账号且仓库支持时）；
 4. PR 的 head/base、可用 reviewDecision、mergeability、CI/验收与 CLAIMS 状态。
 
 ## 职责
 
-1. dispatch 前检查四槽拓扑、两席隔离 manifest、总计 16 vCPU / 32 GiB 资源上限，以及独立 verifier agent/session identity 与 review artifact 落点；不得把共享 GitHub 账号误当成可以省略独立审查。
+1. dispatch 前检查四槽拓扑、两席隔离 manifest、总计 16 vCPU / 32 GiB 资源上限，以及独立 verifier agent/session identity 与 remote-reachable review artifact 落点；不得把共享 GitHub 账号误当成可以省略独立审查。
 2. 确认 WORKFLOW「全部门禁后的自动合并授权」逐项满足；任何一项缺失都保持 PR 开放并退回对应角色。
-3. 取得串行合并锁后重新 fetch，要求远端 main **仍等于 B**、PR head **仍等于 H**、B 是 H 的祖先、远端为 `CLEAN` / `MERGEABLE`，且 review artifact、可用 reviewDecision、CI/验收满足门禁。任一不符使旧结论失效并退回 Terra medium fixer；不得自行改代码。
+3. 取得串行合并锁后重新 fetch，要求远端 main **仍等于 B**、PR head **仍等于 H**、B 是 H 的祖先、远端为 `CLEAN` / `MERGEABLE`；重新读取 tracked review ref 或 PR comment 并匹配记录的 ID/URL/body hash，且可用 reviewDecision、CI/验收满足门禁。任一不符使旧结论失效并退回 Terra medium fixer；不得自行改代码。
 4. 在干净集成 checkout 从精确 B 与 H 构造普通 `--no-ff` merge commit M；验证 M 的双亲依次为 B/H 且 `tree(M) == tree(H)`，证明集成者没有夹带修改。
 5. 以普通、非 force 的 fast-forward push 将 M 写入 main。若 main 在事务间前进，push 必须失败并回到第 3 步；不得使用 admin bypass、force、rebase 或网页冲突编辑器。
 6. 响应不确定时先读取远端 main、M 与 PR 状态再决定是否重试，禁止盲目重复写入。成功后确认远端 main=M、PR 已归并、实际 merge commit 可读，再更新 CLAIMS 的 Done/Elapsed；后一个 PR 必须基于这个实际 M 重新验证。

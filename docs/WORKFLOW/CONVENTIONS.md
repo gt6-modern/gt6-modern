@@ -25,9 +25,9 @@
 
 ## 4. 构建与验证调用
 
-- 本机沙箱下 Gradle wrapper 不可用，直连：
-  `& "C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat" test build --console=plain --no-daemon`
-  （或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp/`。）
+- 本机沙箱下 Gradle wrapper 不可用时可直连，但 `test` 与 `build` 仍须两次独立调用：
+  `& "C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat" test --console=plain --no-daemon`
+  然后单独运行同一路径的 `build --console=plain --no-daemon`（或把 `GRADLE_USER_HOME` 重定向到工作区 `.tmp/`）。
 - **生成与验证必须两次独立 Gradle 调用**（任务图不保证 generate 先于 verify）。
 - 涉及 datagen：连续运行两次，第二次必须零写入。
 - 每个 implementer/fixer 的 exact product/test HEAD 在进入 `IN_REVIEW` 或开 PR 前必须有 `gradle test` 与**单独一次** `gradle build` 全绿证据。优先由 writer 在本席运行；若本席明确缺 Java/Gradle/平台运行时，可把 clean exact HEAD 以 `UNVALIDATED_REMOTE` 提交并 push 供 controller 的隔离 builder 验证，但不得宣称测试通过或任务完成。controller 必须把 builder 的 exact HEAD、命令、计数/退出码写入 report/manifest；失败仍退回同席 fixer，新 HEAD 重新验证。
