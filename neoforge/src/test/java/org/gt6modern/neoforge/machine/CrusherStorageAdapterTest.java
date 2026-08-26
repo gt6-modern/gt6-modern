@@ -61,6 +61,26 @@ class CrusherStorageAdapterTest {
         assertEquals(2, inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).getCount());
     }
 
+    @Test
+    void tierOneSelectsZeroThroughFourAndNeverFive() {
+        for (int inputs = 1; inputs <= 5; inputs++) {
+            CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+            CrusherStorageAdapter storage = storage(inventory);
+            ProcessingStateMachine machine = new ProcessingStateMachine();
+            inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, inputs), false);
+            assertTrue(storage.tryStart(machine, COPPER));
+            int selected = Math.min(inputs, 4);
+            assertEquals(COPPER.durationTicks() * selected, machine.state().durationTicks());
+            assertEquals(2L * selected, machine.state().pendingOutputs().getFirst().itemCount());
+            assertEquals(inputs - selected, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        }
+        CrusherInventory blocked = CrusherInventoryTest.inventory(new AtomicInteger());
+        blocked.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE), false);
+        blocked.insertOutputExact(new ItemStack(Items.RAW_COPPER, 63));
+        assertFalse(storage(blocked).tryStart(new ProcessingStateMachine(), COPPER));
+        assertEquals(1, blocked.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+    }
+
     private static CrusherStorageAdapter storage(CrusherInventory inventory) {
         return new CrusherStorageAdapter(
             inventory,
