@@ -14,6 +14,7 @@
 |---|---|---|---|---|---|---|---|
 | T127G-W-A 大矿脉主世界批（31/41，余额 9 异维度待裁定） | dsh-glm-main | （历史 main 直推；分支纪律自此表更新起生效） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~1d | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 3+4 两批 |
 | T127G-W-F2a 原版粘土矿坑 | workbuddy-senior-dev | workbuddy-t127g-w-f2a-clay-pit | DONE d3609da, PR #2 | 2026-08-23 | 2026-08-23 | ~2h | 认领提交 e527ac4；仅迁 pit.clay.vanilla；独立 clay-pit Feature/测试；独立 verifier APPROVED |
+| T127G-W-F2b 主世界彩色粘土矿坑（brown/yellow/blue/white） | codex-gpt5 | agent/codex-gpt5/t127g-w-f2b-colored-clay-pits | ACTIVE | 2026-08-26 | — | — | 复用 W-F2a 48×48/1÷320/七层语义，四条默认启用注册各自独立盐；补齐现代块身份、四球掉落、资源与确定性测试；不含默认关闭 red、PFAA 四条及 Nether PR #8；子树：core worldgen、neoforge block/worldgen/data/tests、docs decisions/mapping |
 | T127G-W-C 基岩矿批（47 固定：GEN_FLOOR 34 + 纯异维度 13） | dsh-glm-main | （历史 main 直推） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~3h | Task 5（D091）：GEN_FLOOR 无条件 33 条；余额：HEX 1 + 异维度 13 + Nether 隶属 + 地板方块/指示花延后 |
 | T127G-W-B 小矿石批 | dsh-glm-main | （历史 main 直推） | DONE 2c4f993 | 2026-08-23 | 2026-08-23 | ~4h（3 修复轮） | Task 6（D092）：57 条 = 37 固定 + 20 GEN_GEMS 旗标（含 peridot，id 升序）；余额：~41 未注册旗标材料 + 23 条件门控 + 异维度延后 |
 | T127G-W-F 岩层首批 | dsh-glm-main | agent/dsh-glm/t127g-w-f | DONE 0c0134e, merged f22f9d6→main | 2026-08-23 | 2026-08-23 | ~6h（1 修复轮） | Task 7：Overworld 岩层本体 8 岩型（D093），噪声对拍 200k 零 bit 差归档 qa/；StoneLayerOres 244 条剥离 Task 8；分支纪律+PR 合并流程首战 |
