@@ -2,12 +2,12 @@
 
 ## Status
 
-DONE_WITH_CONCERNS
+READY_FOR_REVIEW R4 (awaiting controller-owned exact-HEAD remote validation)
 
 ## Base and head
 
 - Base: `bbd203901effa6146fefb827618fa6f26663fe59`
-- Product/test evidence head: `43369be98ef2554ccdc59bbf0d1b7c643ba9d3d2`
+- Product/test handoff head: `73987399b687a2783bfa32342752e7e53ba6f5ef`
 
 ## Changed
 
@@ -59,10 +59,26 @@ completion, preserving exactly-once output semantics.
 
 - PASS: `:neoforge:test --tests MultiplayerAbuseAndDuplicationTest --tests PoweredCrusherTest --tests CrusherPersistenceTest --no-daemon --max-workers=8`
 
+## R4 verifier-findings disposition
+
+- I-1: schema-2 migration now maps only valid `OUTPUT_BLOCKED` to the conservative
+  pending-pull state with an observed `push`; IDLE and PROCESSING remain ungated.
+  The direct migration matrix covers all three phases.
+- I-2: inventory, processing, KU and completion metadata are now all parsed and
+  validated into temporary values before the first live write. The malformed
+  gate matrix proves the live serialized state remains structurally unchanged.
+- I-3: tests now prove output-capacity fallback from five inputs to the largest
+  fitting batch, a four-way real signed-KU PROCESSING reload, and KU simulation,
+  32/64 whole packets, depletion and snapshot phase preservation.
+- M-1: this report is bound to the immutable R4 handoff head above. The prior
+  remote full-suite/build evidence applies only to `7996b972`; the controller
+  must record separate exact-`73987399` remote `test` and `build` outcomes.
+
 ## Untested scope
 
-- Full root `test` and `build`, and the broader NeoForge Crusher processor/persistence
-  suites, were not run before handoff.
+- This fixer environment has no Java runtime (`JAVA_HOME` and `java` absent),
+  so no local Gradle command was claimable for R4. Controller-owned remote Docker
+  validation is required on the exact R4 head before merge review.
 
 ## Self-assessment
 
