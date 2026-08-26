@@ -222,8 +222,10 @@ class PoweredCrusherTest {
         crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 5), false);
         for (int tick = 0; tick < 512; tick++) { sendPacket(crusher, Direction.WEST, 16); crusher.tickPoweredProcessing(RECIPES); }
         crusher.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 63));
-        sendPacket(crusher, Direction.WEST, -16); crusher.tickPoweredProcessing(RECIPES);
+        sendPacket(crusher, Direction.WEST, -32); crusher.tickPoweredProcessing(RECIPES);
         CompoundTag schemaTwo = crusher.saveMachineData(REGISTRIES);
+        assertEquals(16, crusher.kineticEnergy().storedUnits());
+        assertEquals("pull", schemaTwo.getCompound("kinetic_energy").getString("last_phase"));
         schemaTwo.putInt("schema_version", 2);
         schemaTwo.remove("awaiting_pull");
         schemaTwo.remove("last_ku_phase");

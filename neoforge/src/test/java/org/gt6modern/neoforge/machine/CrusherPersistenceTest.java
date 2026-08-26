@@ -122,7 +122,7 @@ class CrusherPersistenceTest {
             assertEquals(3, migrated.getInt("schema_version"));
             assertEquals(phase == ProcessingPhase.OUTPUT_BLOCKED, migrated.getBoolean("awaiting_pull"));
             if (phase == ProcessingPhase.OUTPUT_BLOCKED) {
-                assertEquals("push", migrated.getString("last_ku_phase"));
+                assertEquals("pull", migrated.getString("last_ku_phase"));
             } else {
                 assertFalse(migrated.contains("last_ku_phase"));
             }
@@ -130,14 +130,33 @@ class CrusherPersistenceTest {
     }
 
     @Test
+    void schemaTwoMigrationPreservesAValidObservedPhaseBeforeConsultingCurrentKu() {
+        CompoundTag schemaTwo = crusher().saveMachineData(REGISTRIES);
+        schemaTwo.putInt("schema_version", 2);
+        schemaTwo.getCompound("processing").putString("phase", ProcessingPhase.OUTPUT_BLOCKED.name());
+        schemaTwo.getCompound("processing").putLong("progress", schemaTwo.getCompound("processing").getLong("duration"));
+        schemaTwo.putString("last_ku_phase", "push");
+        schemaTwo.getCompound("kinetic_energy").putString("last_phase", "pull");
+        assertEquals("push", CrusherStateMigrations.migrate(schemaTwo).getString("last_ku_phase"));
+    }
+
+    @Test
     void malformedCompletionMetadataCannotPartiallyReplaceLiveMachineState() {
         CrusherBlockEntity live = crusher();
-        live.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+        live.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 2), false);
         live.tickProcessing(RECIPES, 16);
+        live.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+        live.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 5));
+        live.kineticEnergy().receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 16, 1), false
+        );
         CompoundTag before = live.saveMachineData(REGISTRIES);
         CrusherBlockEntity source = crusher();
-        source.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 2), false);
+        source.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 3), false);
         source.tickProcessing(RECIPES, 16);
+        source.tickProcessing(RECIPES, 16);
+        source.inventory().inputView().insertItem(0, new ItemStack(Items.STONE, 2), false);
+        source.inventory().insertOutputExact(new ItemStack(Items.COBBLESTONE, 13));
         source.kineticEnergy().receive(
             new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -16, 1), false
         );
@@ -159,6 +178,25 @@ class CrusherPersistenceTest {
         processing.putLong("progress", processing.getLong("duration"));
         inconsistent.putBoolean("awaiting_pull", false);
         assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(inconsistent, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
+
+        CompoundTag missingLastPhase = differentButOtherwiseValid.copy();
+        CompoundTag completed = missingLastPhase.getCompound("processing");
+        completed.putString("phase", ProcessingPhase.AWAITING_COMPLETION.name());
+        completed.putLong("progress", completed.getLong("duration"));
+        missingLastPhase.putBoolean("awaiting_pull", true);
+        missingLastPhase.remove("last_ku_phase");
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(missingLastPhase, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
+
+        CompoundTag wrongLastPhase = missingLastPhase.copy();
+        wrongLastPhase.putString("last_ku_phase", "sideways");
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(wrongLastPhase, REGISTRIES));
+        assertEquals(before, live.saveMachineData(REGISTRIES));
+
+        CompoundTag extraLastPhase = differentButOtherwiseValid.copy();
+        extraLastPhase.putString("last_ku_phase", "push");
+        assertThrows(IllegalArgumentException.class, () -> live.loadMachineData(extraLastPhase, REGISTRIES));
         assertEquals(before, live.saveMachineData(REGISTRIES));
     }
 
