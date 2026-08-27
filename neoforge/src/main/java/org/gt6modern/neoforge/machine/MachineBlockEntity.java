@@ -107,7 +107,7 @@ public final class MachineBlockEntity extends BlockEntity {
             accepted, emitted, 0, capacity, production,
             entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
         ));
-        this.solar = isElectricSolarPanel(entry) ? new SolarPanelState(Long.parseLong(entry.output())) : null;
+        this.solar = isElectricSolarPanel(entry) ? new SolarPanelState(expectedSolarOutput(entry)) : null;
     }
 
     public MachineCatalogEntry entry() {
@@ -127,13 +127,14 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     /**
-     * Native GT packet boundary for energy families. {@code side} is currently ignored:
-     * a single family-wide handler is exposed on every face (placeholder semantics;
-     * sided routing is not wired to catalog entries yet).
+     * Native GT packet receiver boundary.  Generic catalog machines retain their
+     * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (!isEnergyFamily(entry.family())) return null;
-        if (solar != null && side != null && side != facing()) return null;
+        // GT energy handlers are receive-only. Solar generation actively queries its
+        // neighbour during the server tick and must never masquerade as a receiver.
+        if (solar != null) return null;
         return nativeHandler;
     }
 
@@ -143,6 +144,20 @@ public final class MachineBlockEntity extends BlockEntity {
         solar.setStopped(stopped);
         setChanged();
         return true;
+    }
+
+    /** Invalidates the legacy top-sky cache after a neighbouring block changes. */
+    public void invalidateSolarSkyCache() {
+        if (solar == null) return;
+        solar.invalidateSkyCache();
+        setChanged();
+    }
+
+    /** Server-side caller for the validated empty-hand solar-panel control. */
+    public boolean toggleSolarStoppedByPlayer() {
+        if (solar == null) return false;
+        setSolarStopped(!solar.snapshot().stopped());
+        return solar.snapshot().stopped();
     }
 
     public SolarPanelSnapshot solarState() {
@@ -186,16 +201,20 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickSolar(Level level) {
         SolarPanelSnapshot before = solar.snapshot();
-        boolean refreshSky = !before.skyKnown() || observedServerTicks % 600 == 5;
+        if (before.stopped()) {
+            lastEmittedUnits = 0;
+            return;
+        }
+        boolean refreshSky = shouldRefreshSolarSky(observedServerTicks, before.skyKnown());
+        boolean skyVisible = refreshSky ? level.canSeeSky(getBlockPos().above()) : before.skyVisible();
         SolarPanelEnvironment environment = new SolarPanelEnvironment(
-            level.canSeeSky(getBlockPos().above()), level.isThundering(),
+            skyVisible, level.isThundering(),
             level.dimension().location().getNamespace().equals("twilightforest"),
             level.isDay(), level.isRaining(),
             level.getBiome(getBlockPos()).value().getModifiedClimateSettings().downfall() > 0
         );
         // The legacy panel offers its freshly generated amount in one packet only to front.
-        long offered = SolarPanelState.generated(environment,
-            refreshSky ? environment.skyVisible() : before.skyVisible(), before.outputPerTick());
+        long offered = SolarPanelState.generated(environment, skyVisible, before.outputPerTick());
         boolean emitted = false;
         if (!before.stopped() && offered >= before.minimumOutput()) {
             Gt6EnergyHandler receiver = level.getCapability(
@@ -218,6 +237,28 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
         return entry.legacyId() == 10050 || entry.legacyId() == 10051;
+    }
+
+    static boolean shouldRefreshSolarSky(long serverTicks, boolean skyKnown) {
+        return !skyKnown || serverTicks % 600 == 5;
+    }
+
+    private static long expectedSolarOutput(MachineCatalogEntry entry) {
+        long literal = switch (entry.legacyId()) {
+            case 10050 -> 8;
+            case 10051 -> 16;
+            default -> throw new IllegalArgumentException("not an electric solar panel: " + entry.id());
+        };
+        final long catalogOutput;
+        try {
+            catalogOutput = Long.parseLong(entry.output());
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("solar catalog output is not numeric: " + entry.id(), exception);
+        }
+        if (catalogOutput != literal) {
+            throw new IllegalArgumentException("solar catalog output tier mismatch: " + entry.id());
+        }
+        return catalogOutput;
     }
 
     private java.util.List<Gt6EnergyHandler> receivers(Level level) {
@@ -337,12 +378,35 @@ public final class MachineBlockEntity extends BlockEntity {
             buffer.restore(snapshot);
         }
         if (solar != null && machine.contains(SOLAR, Tag.TAG_COMPOUND)) {
-            CompoundTag solarTag = machine.getCompound(SOLAR);
-            solar = new SolarPanelState(new SolarPanelSnapshot(
-                solarTag.getInt(SCHEMA), solarTag.getLong("output"), solarTag.getLong(ENERGY),
-                solarTag.getBoolean("stopped"), solarTag.getBoolean("active"), solarTag.getBoolean("emitted"),
-                solarTag.getBoolean("sky_known"), solarTag.getBoolean("sky_visible")
-            ));
+            try {
+                solar = new SolarPanelState(readSolar(machine.getCompound(SOLAR), expectedSolarOutput(entry)));
+            } catch (IllegalArgumentException exception) {
+                // A corrupt nested payload must not crash chunk loading or be trusted to
+                // manufacture a higher tier.  Fail closed until a player explicitly resumes it.
+                solar = new SolarPanelState(expectedSolarOutput(entry));
+                solar.setStopped(true);
+                LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
+            }
         }
+    }
+
+    private static SolarPanelSnapshot readSolar(CompoundTag tag, long expectedOutput) {
+        require(tag, SCHEMA, Tag.TAG_INT);
+        require(tag, "output", Tag.TAG_LONG);
+        require(tag, ENERGY, Tag.TAG_LONG);
+        require(tag, "stopped", Tag.TAG_BYTE);
+        require(tag, "active", Tag.TAG_BYTE);
+        require(tag, "emitted", Tag.TAG_BYTE);
+        require(tag, "sky_known", Tag.TAG_BYTE);
+        require(tag, "sky_visible", Tag.TAG_BYTE);
+        if (tag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported solar schema");
+        if (tag.getLong("output") != expectedOutput) throw new IllegalArgumentException("solar output tier mismatch");
+        return new SolarPanelSnapshot(1, expectedOutput, tag.getLong(ENERGY),
+            tag.getBoolean("stopped"), tag.getBoolean("active"), tag.getBoolean("emitted"),
+            tag.getBoolean("sky_known"), tag.getBoolean("sky_visible"));
+    }
+
+    private static void require(CompoundTag tag, String key, int type) {
+        if (!tag.contains(key, type)) throw new IllegalArgumentException("missing solar field " + key);
     }
 }

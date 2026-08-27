@@ -13,8 +13,10 @@ class SolarPanelStateTest {
         assertEquals(8, SolarPanelState.generated(CLEAR_DAY, true, 8));
         assertEquals(16, SolarPanelState.generated(CLEAR_DAY, true, 16));
         assertEquals(0, SolarPanelState.generated(new SolarPanelEnvironment(true, true, false, true, false, true), true, 16));
+        assertEquals(0, SolarPanelState.generated(new SolarPanelEnvironment(true, true, true, true, false, true), true, 16));
         assertEquals(8, SolarPanelState.generated(new SolarPanelEnvironment(true, false, true, false, true, true), true, 16));
         assertEquals(2, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, true, true, true), true, 16));
+        assertEquals(16, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, true, true, false), true, 16));
         assertEquals(2, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, false, false, true), true, 16));
         assertEquals(0, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, false, true, true), true, 16));
     }
@@ -49,5 +51,15 @@ class SolarPanelStateTest {
         SolarPanelState restored = new SolarPanelState(panel.snapshot());
         assertTrue(restored.snapshot().stopped());
         assertFalse(restored.snapshot().emittedEnergy());
+    }
+
+    @Test void resumingInvalidatesCachedSkyImmediately() {
+        SolarPanelState panel = new SolarPanelState(8);
+        panel.tick(CLEAR_DAY, true, false);
+        panel.setStopped(true);
+        panel.setStopped(false);
+        assertFalse(panel.snapshot().skyKnown());
+        panel.tick(new SolarPanelEnvironment(false, false, false, true, false, true), false, false);
+        assertEquals(0, panel.snapshot().storedEnergy());
     }
 }

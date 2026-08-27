@@ -21,5 +21,10 @@ public final class Gt6Network {
             ToggleSteamEnginePayload.STREAM_CODEC,
             ToggleSteamEnginePayload::handle
         );
+        event.registrar(PROTOCOL_VERSION).playToServer(
+            ToggleSolarPanelPayload.TYPE,
+            ToggleSolarPanelPayload.STREAM_CODEC,
+            ToggleSolarPanelPayload::handle
+        );
     }
 }

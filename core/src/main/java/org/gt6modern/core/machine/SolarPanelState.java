@@ -18,8 +18,9 @@ public final class SolarPanelState {
     public SolarPanelSnapshot snapshot() { return snapshot; }
 
     public void setStopped(boolean stopped) {
+        boolean resumed = snapshot.stopped() && !stopped;
         snapshot = copy(snapshot.storedEnergy(), stopped, snapshot.active(), snapshot.emittedEnergy(),
-            snapshot.skyKnown(), snapshot.skyVisible());
+            resumed ? false : snapshot.skyKnown(), snapshot.skyVisible());
     }
 
     public void invalidateSkyCache() {

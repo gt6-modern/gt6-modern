@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -91,14 +92,15 @@ class MachineBlockEntityTest {
     }
 
     @Test
-    void solarCatalogIdsUseLiteralOutputTiersAndExposeOnlyTheirFront() {
+    void solarCatalogIdsUseLiteralOutputTiersAndNeverExposeReceiveOnlyCapability() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         MachineCatalogEntry silicon = catalog.getByLegacyId(10050).getFirst();
         MachineCatalogEntry germanium = catalog.getByLegacyId(10051).getFirst();
         assertEquals("8", silicon.output());
         assertEquals("16", germanium.output());
         MachineBlockEntity panel = entity(silicon);
-        assertNotNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.NORTH));
+        assertNull(panel.nativeEnergyHandler(null));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.NORTH));
         assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.SOUTH));
         assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.UP));
     }
@@ -109,10 +111,70 @@ class MachineBlockEntityTest {
         assertTrue(panel.setSolarStopped(true));
         CompoundTag tag = new CompoundTag();
         panel.saveAdditional(tag, registries());
+        CompoundTag solar = tag.getCompound("gt6modern_machine").getCompound("solar");
+        solar.putLong("energy", 7);
+        solar.putBoolean("active", true);
+        solar.putBoolean("emitted", true);
+        solar.putBoolean("sky_known", true);
+        solar.putBoolean("sky_visible", false);
+        MachineBlockEntity restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertEquals(new org.gt6modern.core.machine.SolarPanelSnapshot(1, 8, 7, true, true, true, true, false),
+            restored.solarState());
+    }
+
+    @Test
+    void corruptSolarNestedStateFailsClosedAndCannotEscalateTheCatalogTier() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        CompoundTag tag = new CompoundTag();
+        panel.saveAdditional(tag, registries());
+        CompoundTag solar = tag.getCompound("gt6modern_machine").getCompound("solar");
+        solar.putLong("output", 16);
         MachineBlockEntity restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
         restored.loadAdditional(tag, registries());
         assertTrue(restored.solarState().stopped());
         assertEquals(8, restored.solarState().outputPerTick());
+        solar.putLong("output", 8);
+        solar.putInt("schema_version", 2);
+        restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertTrue(restored.solarState().stopped());
+    }
+
+    @Test
+    void catalogHasExactlyTwoSolarPanelsAndNoOtherMachineGetsSolarState() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        long solarEntries = catalog.entries().stream()
+            .filter(entry -> entry.legacyId() == 10050 || entry.legacyId() == 10051).count();
+        assertEquals(2, solarEntries);
+        assertEquals(1_354, catalog.size());
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            MachineBlockEntity machine = entity(entry);
+            if (entry.legacyId() == 10050 || entry.legacyId() == 10051) {
+                assertNotNull(machine.solarState(), entry.id().toString());
+            } else {
+                assertNull(machine.solarState(), entry.id().toString());
+            }
+        }
+    }
+
+    @Test
+    void solarSkyCacheScheduleIsInitialThenExactlyEverySixHundredTicksAtLegacyOffsetFive() {
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(1, false));
+        assertFalse(MachineBlockEntity.shouldRefreshSolarSky(4, true));
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(5, true));
+        assertFalse(MachineBlockEntity.shouldRefreshSolarSky(604, true));
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(605, true));
+    }
+
+    @Test
+    void playerToggleStopsThenResumesAndInvalidatesTheSkyCache() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        assertTrue(panel.toggleSolarStoppedByPlayer());
+        assertTrue(panel.solarState().stopped());
+        assertFalse(panel.toggleSolarStoppedByPlayer());
+        assertFalse(panel.solarState().stopped());
+        assertFalse(panel.solarState().skyKnown());
     }
 
     @Test
