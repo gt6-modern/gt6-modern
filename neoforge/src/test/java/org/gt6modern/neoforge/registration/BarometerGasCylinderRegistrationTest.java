@@ -34,7 +34,7 @@ class BarometerGasCylinderRegistrationTest {
                     .isValid(block.defaultBlockState()));
                 assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK)
                     .isValid(block.defaultBlockState()));
-            } else if (!Gt6Blocks.isMeasuringPot(entry)) {
+            } else if (!Gt6Blocks.isMeasuringPot(entry) && !Gt6Blocks.isPorcelainCup(entry)) {
                 assertInstanceOf(MachineBlock.class, block);
                 assertFalse(Gt6BlockEntities.BAROMETER_GAS_CYLINDER.get()
                     .isValid(block.defaultBlockState()));
