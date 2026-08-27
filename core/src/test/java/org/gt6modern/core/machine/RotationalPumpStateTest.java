@@ -123,19 +123,30 @@ class RotationalPumpStateTest {
     }
 
     @Test
-    void scanIncludesPlusMinus64Excludes65AndDrainsInLifoOrder() {
+    void crossScanIncludesAllFour64EndpointsExcludes65AndCatchesEachExpansionMutation() {
         RotationalPumpScanPlan plan = new RotationalPumpScanPlan();
         RotationalPumpScanPlan.PumpPosition origin = new RotationalPumpScanPlan.PumpPosition(0, 60, 0);
         plan.begin(origin, 1);
-        for (int i = 0; i < 65; i++) plan.scanNextLayer(pos -> pos.y() == 60 && pos.z() == 0 && pos.x() >= -65 && pos.x() <= 65);
+        for (int i = 0; i < 130 && plan.hasScanWork(); i++) plan.scanNextLayer(pos ->
+            pos.y() == 60 && (pos.x() == 0 || pos.z() == 0)
+                && Math.abs(pos.x()) <= 65 && Math.abs(pos.z()) <= 65
+        );
         assertTrue(plan.checkedCount() <= 129 * 129);
-        boolean sawPlus64 = false;
+        Set<RotationalPumpScanPlan.PumpPosition> drained = new java.util.HashSet<>();
         RotationalPumpScanPlan.PumpPosition item;
         while ((item = plan.pollDrain()) != null) {
             assertTrue(Math.abs(item.x()) <= 64);
-            if (item.x() == 64) sawPlus64 = true;
+            assertTrue(Math.abs(item.z()) <= 64);
+            drained.add(item);
         }
-        assertTrue(sawPlus64);
+        assertTrue(drained.contains(origin.offset(64, 0, 0)), "+X expansion must reach +64");
+        assertTrue(drained.contains(origin.offset(-64, 0, 0)), "-X expansion must reach -64");
+        assertTrue(drained.contains(origin.offset(0, 0, 64)), "+Z expansion must reach +64");
+        assertTrue(drained.contains(origin.offset(0, 0, -64)), "-Z expansion must reach -64");
+        assertFalse(drained.contains(origin.offset(65, 0, 0)));
+        assertFalse(drained.contains(origin.offset(-65, 0, 0)));
+        assertFalse(drained.contains(origin.offset(0, 0, 65)));
+        assertFalse(drained.contains(origin.offset(0, 0, -65)));
     }
 
     @Test

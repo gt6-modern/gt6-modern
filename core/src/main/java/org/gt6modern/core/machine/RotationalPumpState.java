@@ -48,7 +48,7 @@ public final class RotationalPumpState {
 
     /**
      * Accepts only whole packets in the legacy input/2..input*2 window. Like legacy {@code doInject}, the final whole
-     * packet is rounded up and may exceed 8192 RU by at most {@code inputRu - 1}; it is not a hard capacity clamp.
+     * packet is rounded up and may exceed 8192 RU by at most {@code 2 * inputRu - 1}; it is not a hard capacity clamp.
      */
     public long receiveRu(long packetSize, long packetCount, boolean simulate) {
         if (packetSize == Long.MIN_VALUE || packetCount <= 0) return 0;
