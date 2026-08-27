@@ -21,10 +21,14 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Runtime capability and full-component portable transfer coverage for exact jug 32740. */
@@ -71,6 +75,9 @@ public final class CeramicJugGameTests {
             throw new GameTestAssertException("filled jug without synchronized stack limit placed");
         }
 
+        assertRejectedFluidPlacement(helper, player, anchor, jugPos, "nitrogen", "gas");
+        assertRejectedFluidPlacement(helper, player, anchor, jugPos, "sulfuric_acid", "acid");
+
         player.setItemInHand(InteractionHand.MAIN_HAND, jugItem);
         player.setShiftKeyDown(false);
         if (jugItem.useOn(context(helper, player, anchor)).consumesAction()) {
@@ -105,6 +112,29 @@ public final class CeramicJugGameTests {
             "jug drop lost placed contents"
         );
         helper.succeed();
+    }
+
+    private static void assertRejectedFluidPlacement(
+        GameTestHelper helper, Player player, BlockPos anchor, BlockPos jugPos,
+        String fluidPath, String reason
+    ) {
+        FluidStack invalidFluid = new FluidStack(
+            Gt6Fluids.source(FluidId.parse("gt6modern:" + fluidPath)).get(), 1_000
+        );
+        invalidFluid.set(DataComponents.CUSTOM_NAME, Component.literal("rejected " + reason));
+        ItemStack invalidJug = new ItemStack(Gt6Items.catalogMachineBlockItems().get(JUG).get());
+        invalidJug.set(
+            Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),
+            SimpleFluidContent.copyOf(invalidFluid)
+        );
+        invalidJug.set(DataComponents.MAX_STACK_SIZE, 1);
+        player.setItemInHand(InteractionHand.MAIN_HAND, invalidJug);
+        invalidJug.useOn(context(helper, player, anchor));
+        if (!helper.getBlockState(jugPos).isAir() || invalidJug.getCount() != 1) {
+            throw new GameTestAssertException(
+                "component-bearing " + reason + " jug placed or lost its item"
+            );
+        }
     }
 
     private static UseOnContext context(GameTestHelper helper, Player player, BlockPos anchor) {

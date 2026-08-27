@@ -72,7 +72,11 @@ public final class CeramicJugFluidTank implements IFluidHandler {
         if (!tag.contains(SCHEMA, Tag.TAG_INT) || !tag.contains(CONTENTS, Tag.TAG_COMPOUND)) {
             throw new IllegalArgumentException("Incomplete ceramic jug persistent state");
         }
-        FluidStack restored = FluidStack.parseOptional(registries, tag.getCompound(CONTENTS));
+        CompoundTag encodedContents = tag.getCompound(CONTENTS);
+        FluidStack restored = encodedContents.isEmpty() ? FluidStack.EMPTY
+            : FluidStack.parse(registries, encodedContents).orElseThrow(() ->
+                new IllegalArgumentException("Unparseable ceramic jug fluid")
+            );
         Optional<CeramicJugFluid> classified = restored.isEmpty() ? Optional.empty() : classify(restored);
         if (!restored.isEmpty() && classified.isEmpty()) throw new IllegalArgumentException("Unacceptable jug fluid");
         CeramicJugSnapshot snapshot = new CeramicJugSnapshot(tag.getInt(SCHEMA), classified);

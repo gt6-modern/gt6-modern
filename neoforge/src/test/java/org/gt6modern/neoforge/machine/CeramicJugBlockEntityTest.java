@@ -78,6 +78,15 @@ class CeramicJugBlockEntityTest {
         FluidStack unchanged = restored.fluidHandler(Direction.UP).getFluidInTank(0);
         assertEquals(2_000, unchanged.getAmount());
         assertTrue(unchanged.is(Fluids.LAVA));
+
+        CompoundTag malformedFluid = saved.copy();
+        malformedFluid.getCompound("gt6modern_ceramic_jug")
+            .getCompound("contents")
+            .putString("id", "gt6modern:not_a_fluid");
+        restored.loadAdditional(malformedFluid, registries());
+        FluidStack stillUnchanged = restored.fluidHandler(Direction.UP).getFluidInTank(0);
+        assertEquals(2_000, stillUnchanged.getAmount());
+        assertTrue(stillUnchanged.is(Fluids.LAVA));
     }
 
     private static RegistryAccess registries() {
