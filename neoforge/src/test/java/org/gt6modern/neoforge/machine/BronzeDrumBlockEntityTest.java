@@ -107,14 +107,61 @@ class BronzeDrumBlockEntityTest {
         assertComponentAmount(tank, opening, 1_500);
     }
 
+    @Test void actualRegisteredNewDrumsBindTheirOwnPoliciesAndStrictTemperatures() {
+        BronzeDrumBlockEntity invar = drum(32064), stainless = drum(32716);
+        assertEquals(250, invar.fluidHandler(null).fill(fluid("molten_nickel", 250), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(250, stainless.fluidHandler(null).fill(fluid("molten_nickel", 250), IFluidHandler.FluidAction.EXECUTE));
+        for (int id : java.util.List.of(32064, 32716)) {
+            BronzeDrumBlockEntity drum = drum(id);
+            IFluidHandler tank = drum.fluidHandler(null);
+            assertEquals(1_000, tank.fill(fluid("nitrogen", 1_000), IFluidHandler.FluidAction.EXECUTE));
+            assertEquals(0, newTank(id).fill(fluid("steam", 1), IFluidHandler.FluidAction.EXECUTE));
+            assertEquals(0, newTank(id).fill(fluid("heliumplasma", 1), IFluidHandler.FluidAction.EXECUTE));
+            assertEquals(0, newTank(id).fill(fluid("cryotheum", 1), IFluidHandler.FluidAction.EXECUTE));
+        }
+        assertEquals(0, newTank(32064).fill(fluid("hydrochloric_acid", 1_000), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(1_000, newTank(32716).fill(fluid("hydrochloric_acid", 1_000), IFluidHandler.FluidAction.EXECUTE));
+    }
+
+    @Test void newDrumsKeepMachineBoundNbtAndTerminalSessionsOnActualBlocks() {
+        for (int id : java.util.List.of(32064, 32716)) {
+            BronzeDrumBlockEntity drum = drum(id);
+            IFluidHandler tank = drum.fluidHandler(null);
+            FluidStack opening = fluid("nitrogen", 1_000);
+            opening.set(DataComponents.CUSTOM_NAME, Component.literal("exact " + id));
+            assertEquals(1_000, tank.fill(opening, IFluidHandler.FluidAction.EXECUTE));
+            FluidCapNozzleTransactionalTarget session = drum.openFluidCapNozzleTarget(Direction.NORTH);
+            assertNull(drum.openFluidCapNozzleTarget(Direction.SOUTH));
+            assertEquals(500, session.capnozzleFill(opening.copyWithAmount(500), true));
+            assertComponentAmount(tank, opening, 1_000);
+            assertEquals(500, session.capnozzleFill(opening.copyWithAmount(500), false));
+            session.rollbackExactly();
+            assertComponentAmount(tank, opening, 1_000);
+            FluidCapNozzleTransactionalTarget newer = drum.openFluidCapNozzleTarget(Direction.SOUTH);
+            assertEquals(500, newer.capnozzleFill(opening.copyWithAmount(500), false));
+            session.commit();
+            newer.commit();
+            assertComponentAmount(tank, opening, 1_500);
+            CompoundTag saved = new CompoundTag(); drum.saveAdditional(saved, registries());
+            CompoundTag wrong = saved.copy();
+            wrong.getCompound("gt6modern_bronze_drum").putString("machine_id", "gt6modern:machine/fluid_tank/" + (id == 32064 ? 32716 : 32064));
+            drum.loadAdditional(wrong, registries());
+            assertComponentAmount(tank, opening, 1_500);
+        }
+    }
+
     private static BronzeDrumBlockEntity drum() {
+        return drum(32102);
+    }
+    private static BronzeDrumBlockEntity drum(int legacyId) {
         var entry = org.gt6modern.core.machine.MachineCatalog.loadDefault().entries().stream()
-            .filter(candidate -> candidate.legacyId() == 32102).findFirst().orElseThrow();
+            .filter(candidate -> candidate.legacyId() == legacyId).findFirst().orElseThrow();
         var block = (BronzeDrumBlock) Gt6Blocks.machineBlocks().get(
             ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())
         ).get();
         return new BronzeDrumBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
+    private static IFluidHandler newTank(int legacyId) { return drum(legacyId).fluidHandler(null); }
 
     private static FluidStack fluid(String path, int amount) {
         return new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), amount);
