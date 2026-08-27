@@ -322,14 +322,18 @@ foreach ($c in $curated) {
   $items.Add($it)
 }
 
-# --- 16. pylon-embedding (MnO2 / Pyrolusite, D097(b)) -----------------------
-$it = New-Adj 'py-manganese_dioxide' 'pylon-embedding' (New-Ref $loaderFile 484 'deep-ocean light pylon roll set') 'DEFERRED-MATERIAL' 'light-pylon embedding roll needs the MnO2 material in the registry (D097(b) material-readiness slicing)'
-$it.unlockMaterial = 'manganese_dioxide'
-$it.modernRef = 'DeepOceanPylonPlanner (task 10, dark pylon path only)'
+# --- 16. pylon-embedding (MnO2 / Pyrolusite, D097(b) + D117) ----------------
+# D117 correction: legacy MT.MnO2 is the material named Pyrolusite (MT.java
+# L1090), and OREMATS.Pyrolusite is an alias of that same object (L3698).
+# The modern T120-verbatim pyrolusite material has been registered since D089,
+# so both historical deferral rows are now satisfied by one implementation.
+$it = New-Adj 'py-manganese_dioxide' 'pylon-embedding' (New-Ref 'src/main/java/gregtech/worldgen/WorldgenDeepOcean.java' 85 'light pylon MT.MnO2 upper-cell roll') 'MIGRATED_NOW' 'T127G-W-H1 D117: MT.MnO2 is the legacy Pyrolusite identity; light noise 14/15 now consumes all 203 one-in-eight rolls and embeds the registered pyrolusite ore at passing upper cells'
+$it.decision = 'D117'
+$it.modernRef = 'DeepOceanPylonPlanner + Gt6DeepOceanPylonFeature'
 $items.Add($it)
-$it = New-Adj 'py-pyrolusite' 'pylon-embedding' (New-Ref $loaderFile 484 'deep-ocean light pylon roll set') 'DEFERRED-MATERIAL' 'light-pylon embedding roll needs the Pyrolusite material in the registry (D097(b) material-readiness slicing)'
-$it.unlockMaterial = 'pyrolusite'
-$it.modernRef = 'DeepOceanPylonPlanner (task 10, dark pylon path only)'
+$it = New-Adj 'py-pyrolusite' 'pylon-embedding' (New-Ref 'src/main/java/gregapi/data/MT.java' 3698 'OREMATS.Pyrolusite aliases MT.MnO2') 'MIGRATED_NOW' 'T127G-W-H1 D117: the Pyrolusite alias resolves to the same registered modern pyrolusite target used by the restored light-pylon roll path'
+$it.decision = 'D117'
+$it.modernRef = 'LargeVeinMaterials.PYROLUSITE + Gt6DeepOceanPylonFeature'
 $items.Add($it)
 
 # --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
@@ -426,8 +430,8 @@ Assert-Count 'Glowtus-only D109 migrated row' @($items | Where-Object {
 Assert-Count 'D109 must not leave Glowtus deferred' @($items | Where-Object {
   $_.id -eq 'mc-glowtus-light' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D109' $byRuling['MIGRATED_NOW'] 20
-Assert-Count 'DEFERRED-MATERIAL total after D109' $byRuling['DEFERRED-MATERIAL'] 48
+Assert-Count 'MIGRATED_NOW total after D117' $byRuling['MIGRATED_NOW'] 22
+Assert-Count 'DEFERRED-MATERIAL total after D117' $byRuling['DEFERRED-MATERIAL'] 46
 Assert-Count 'DEFERRED-MACHINE total after D109' $byRuling['DEFERRED-MACHINE'] 10
 Assert-Count 'PHASE_13_COMPAT total after D109' $byRuling['PHASE_13_COMPAT'] 139
 

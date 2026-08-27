@@ -3366,31 +3366,31 @@
     },
     {
       "category": "pylon-embedding",
+      "decision": "D117",
       "id": "py-manganese_dioxide",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 484,
-        "symbol": "deep-ocean light pylon roll set"
+        "file": "src/main/java/gregtech/worldgen/WorldgenDeepOcean.java",
+        "line": 85,
+        "symbol": "light pylon MT.MnO2 upper-cell roll"
       },
-      "modernRef": "DeepOceanPylonPlanner (task 10, dark pylon path only)",
-      "rationale": "light-pylon embedding roll needs the MnO2 material in the registry (D097(b) material-readiness slicing)",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "manganese_dioxide"
+      "modernRef": "DeepOceanPylonPlanner + Gt6DeepOceanPylonFeature",
+      "rationale": "T127G-W-H1 D117: MT.MnO2 is the legacy Pyrolusite identity; light noise 14/15 now consumes all 203 one-in-eight rolls and embeds the registered pyrolusite ore at passing upper cells",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "pylon-embedding",
+      "decision": "D117",
       "id": "py-pyrolusite",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 484,
-        "symbol": "deep-ocean light pylon roll set"
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 3698,
+        "symbol": "OREMATS.Pyrolusite aliases MT.MnO2"
       },
-      "modernRef": "DeepOceanPylonPlanner (task 10, dark pylon path only)",
-      "rationale": "light-pylon embedding roll needs the Pyrolusite material in the registry (D097(b) material-readiness slicing)",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "pyrolusite"
+      "modernRef": "LargeVeinMaterials.PYROLUSITE + Gt6DeepOceanPylonFeature",
+      "rationale": "T127G-W-H1 D117: the Pyrolusite alias resolves to the same registered modern pyrolusite target used by the restored light-pylon roll path",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3729,8 +3729,8 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 10,
-      "DEFERRED-MATERIAL": 48,
-      "MIGRATED_NOW": 20,
+      "DEFERRED-MATERIAL": 46,
+      "MIGRATED_NOW": 22,
       "PHASE_13_COMPAT": 139
     },
     "totalItems": 217
