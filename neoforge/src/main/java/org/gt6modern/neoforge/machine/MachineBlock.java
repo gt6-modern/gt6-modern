@@ -2,8 +2,13 @@
 package org.gt6modern.neoforge.machine;
 
 import com.mojang.serialization.MapCodec;
+import java.util.Objects;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -14,9 +19,12 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 
 /** Catalog-driven world shell for every T127E machine variant. */
 public final class MachineBlock extends BaseEntityBlock {
@@ -84,6 +92,46 @@ public final class MachineBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return entry == null ? null : new MachineBlockEntity(pos, state, machineId);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(
+        BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
+    ) {
+        if (!isElectricSolarPanel()) return InteractionResult.PASS;
+        return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
+    }
+
+    /**
+     * Shared client interaction path for the two electric solar panels.  Keeping the packet
+     * dispatch decision here makes the side boundary explicit: the client requests a toggle,
+     * while the server only returns the matching interaction result and waits for the validated
+     * payload handler.
+     */
+    static InteractionResult useSolarPanelWithoutItem(
+        boolean clientSide,
+        BlockPos pos,
+        Consumer<ToggleSolarPanelPayload> sendToServer
+    ) {
+        Objects.requireNonNull(pos, "pos");
+        Objects.requireNonNull(sendToServer, "sendToServer");
+        if (clientSide) sendToServer.accept(new ToggleSolarPanelPayload(pos));
+        return InteractionResult.sidedSuccess(clientSide);
+    }
+
+    @Override
+    protected void neighborChanged(
+        BlockState state, Level level, BlockPos pos, Block changedBlock, BlockPos changedPos,
+        boolean moving
+    ) {
+        super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            machine.invalidateSolarSkyCache();
+        }
+    }
+
+    private boolean isElectricSolarPanel() {
+        return entry != null && (entry.legacyId() == 10050 || entry.legacyId() == 10051);
     }
 
     @SuppressWarnings("unchecked")

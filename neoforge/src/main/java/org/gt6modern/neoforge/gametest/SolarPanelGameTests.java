@@ -1,0 +1,129 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+/** Real-level/ticker regression coverage for electric solar panel receiver dispatch and sky invalidation. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class SolarPanelGameTests {
+    private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    private static final ResourceLocation SOLAR = ResourceLocation.parse("gt6modern:machine/burning_box_generator/10050");
+    private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/energy_converter/10040");
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 160)
+    public void frontReceiverConsumesAndRoofNeighbourImmediatelyBlocksThenRestores(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        BlockPos front = solarPos.north();
+        BlockPos rear = solarPos.south();
+        helper.getLevel().setDayTime(1_000);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            assertFrontOnlyDelta(helper, front, rear, solar, 16, "front receiver did not receive solar EU");
+            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch");
+            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("successful front dispatch did not clear offer");
+            helper.setBlock(solarPos.above(), Blocks.STONE);
+        }).thenIdle(2).thenExecute(() -> {
+            if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("roof neighbour update did not immediately force zero output");
+            assertFrontOnlyDelta(helper, front, rear, solar, 16, "roofed panel leaked to front receiver");
+            if (solar.lastEmittedUnits() != 0) throw new GameTestAssertException("roofed panel recorded an emit");
+            helper.setBlock(solarPos.above(), Blocks.AIR);
+        }).thenIdle(2).thenExecute(() -> {
+            assertFrontOnlyDelta(helper, front, rear, solar, 32, "removing roof did not immediately restore sky generation");
+            if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("unroofed panel did not record an emit");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 80)
+    public void nonFrontReceiverNeverConsumesAndRejectedOfferStaysBuffered(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        BlockPos wrongSide = solarPos.south();
+        helper.getLevel().setDayTime(1_000);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        helper.setBlock(wrongSide, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            if (solar.solarState().storedEnergy() != 8) throw new GameTestAssertException("rejected offer was cleared");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void registeredSolarBlockExposesNoReceiveCapabilityOnAnyLookupPath(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        BlockPos absolute = helper.absolutePos(solarPos);
+        for (Direction side : Direction.values()) {
+            if (helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, absolute, side) != null) {
+                throw new GameTestAssertException("solar exposed receive capability on " + side);
+            }
+        }
+        if (helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, absolute, null) != null) {
+            throw new GameTestAssertException("solar exposed unsided receive capability");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void emptyHandInteractionUsesValidatedServerToggleAndRejectsHeldItems(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        Player mock = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos absolute = helper.absolutePos(solarPos);
+        mock.setPos(Vec3.atCenterOf(absolute));
+        helper.useBlock(solarPos, mock); // production MachineBlock empty-hand interaction path
+        if (!ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, absolute) || !solar.solarState().stopped()) {
+            throw new GameTestAssertException("empty-hand validated payload did not stop solar panel");
+        }
+        mock.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        if (ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, absolute) || !solar.solarState().stopped()) {
+            throw new GameTestAssertException("held main-hand item bypassed solar empty-hand gate");
+        }
+        mock.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        BlockPos nonSolarPos = solarPos.east();
+        helper.setBlock(nonSolarPos, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        if (ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, helper.absolutePos(nonSolarPos))) {
+            throw new GameTestAssertException("non-solar machine accepted a solar toggle payload");
+        }
+        helper.succeed();
+    }
+
+    private static void assertFrontOnlyDelta(GameTestHelper helper, BlockPos front, BlockPos rear,
+                                             MachineBlockEntity solar, long expectedDelta, String message) {
+        long frontRoom = remainingRoom(helper, front, Direction.SOUTH);
+        long rearRoom = remainingRoom(helper, rear, Direction.NORTH);
+        if (rearRoom - frontRoom != expectedDelta) {
+            throw new GameTestAssertException(message + ": expected delta " + expectedDelta + ", got " + (rearRoom - frontRoom));
+        }
+    }
+
+    private static long remainingRoom(GameTestHelper helper, BlockPos pos, Direction side) {
+        Gt6EnergyHandler receiver = helper.getLevel().getCapability(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pos), side
+        );
+        if (receiver == null) throw new GameTestAssertException("expected registered energy receiver");
+        return receiver.receive(new org.gt6modern.core.energy.EnergyPacket(receiver.energyType(), 1, Long.MAX_VALUE / 2), true).acceptedPackets();
+    }
+}

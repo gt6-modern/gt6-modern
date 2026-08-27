@@ -2,7 +2,9 @@
 package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -23,7 +25,10 @@ class MachineBlockEntityTest {
     @Test
     void energyFamilyShellBuildsFromCatalog() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
-        MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.BURNING_BOX_GENERATOR).get(0);
+        MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.BURNING_BOX_GENERATOR).stream()
+            .filter(candidate -> !MachineBlockEntity.isElectricSolarPanel(candidate))
+            .findFirst()
+            .orElseThrow();
         MachineBlockEntity entity = new MachineBlockEntity(
             net.minecraft.world.level.block.entity.BlockEntityType.FURNACE,
             BlockPos.ZERO,
@@ -87,6 +92,90 @@ class MachineBlockEntityTest {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
         assertEquals(1_354, catalog.size());
+    }
+
+    @Test
+    void solarCatalogIdsUseLiteralOutputTiersAndNeverExposeReceiveOnlyCapability() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        MachineCatalogEntry silicon = catalog.getByLegacyId(10050).getFirst();
+        MachineCatalogEntry germanium = catalog.getByLegacyId(10051).getFirst();
+        assertEquals("8", silicon.output());
+        assertEquals("16", germanium.output());
+        MachineBlockEntity panel = entity(silicon);
+        assertNull(panel.nativeEnergyHandler(null));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.NORTH));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.SOUTH));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.UP));
+    }
+
+    @Test
+    void solarStoppedStatePersistsWithoutUsingGenericBufferAsItsSourceOfTruth() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        assertTrue(panel.setSolarStopped(true));
+        CompoundTag tag = new CompoundTag();
+        panel.saveAdditional(tag, registries());
+        CompoundTag solar = tag.getCompound("gt6modern_machine").getCompound("solar");
+        solar.putLong("energy", 7);
+        solar.putBoolean("active", true);
+        solar.putBoolean("emitted", true);
+        solar.putBoolean("sky_known", true);
+        solar.putBoolean("sky_visible", false);
+        MachineBlockEntity restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertEquals(new org.gt6modern.core.machine.SolarPanelSnapshot(1, 8, 7, true, true, true, true, false),
+            restored.solarState());
+    }
+
+    @Test
+    void corruptSolarNestedStateFailsClosedAndCannotEscalateTheCatalogTier() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        CompoundTag tag = new CompoundTag();
+        panel.saveAdditional(tag, registries());
+        CompoundTag solar = tag.getCompound("gt6modern_machine").getCompound("solar");
+        solar.putLong("output", 16);
+        MachineBlockEntity restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertTrue(restored.solarState().stopped());
+        assertEquals(8, restored.solarState().outputPerTick());
+        solar.putLong("output", 8);
+        solar.putInt("schema_version", 2);
+        restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertTrue(restored.solarState().stopped());
+    }
+
+    @Test
+    void catalogHasExactlyTwoSolarPanelsAndNoOtherMachineGetsSolarState() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        long solarEntries = catalog.entries().stream()
+            .filter(MachineBlockEntity::isElectricSolarPanel).count();
+        assertEquals(2, solarEntries);
+        assertEquals(1_354, catalog.size());
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            assertEquals(entry.legacyId() == 10050 || entry.legacyId() == 10051,
+                MachineBlockEntity.isElectricSolarPanel(entry), entry.id().toString());
+        }
+        assertNotNull(entity(catalog.getByLegacyId(10050).getFirst()).solarState());
+        assertNotNull(entity(catalog.getByLegacyId(10051).getFirst()).solarState());
+    }
+
+    @Test
+    void solarSkyCacheScheduleIsInitialThenExactlyEverySixHundredTicksAtLegacyOffsetFive() {
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(1, false));
+        assertFalse(MachineBlockEntity.shouldRefreshSolarSky(4, true));
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(5, true));
+        assertFalse(MachineBlockEntity.shouldRefreshSolarSky(604, true));
+        assertTrue(MachineBlockEntity.shouldRefreshSolarSky(605, true));
+    }
+
+    @Test
+    void playerToggleStopsThenResumesAndInvalidatesTheSkyCache() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        assertTrue(panel.toggleSolarStoppedByPlayer());
+        assertTrue(panel.solarState().stopped());
+        assertFalse(panel.toggleSolarStoppedByPlayer());
+        assertFalse(panel.solarState().stopped());
+        assertFalse(panel.solarState().skyKnown());
     }
 
     @Test
