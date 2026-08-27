@@ -16,6 +16,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
+import org.gt6modern.neoforge.machine.BarometerGasCylinderBlock;
 import org.gt6modern.neoforge.machine.FluidTapBlock;
 import org.gt6modern.neoforge.machine.FluidNozzleBlock;
 import org.gt6modern.neoforge.machine.FluidFunnelBlock;
@@ -57,6 +58,8 @@ public final class Gt6Blocks {
     private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
         32738, 32743, 32744, 32077
     );
+    private static final java.util.Set<Integer> BAROMETER_GAS_CYLINDER_LEGACY_IDS =
+        java.util.Set.of(32055, 32056, 32057, 32078);
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
@@ -300,7 +303,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry) || isRotationalPump(entry)
+            if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isRotationalPump(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
@@ -327,6 +330,15 @@ public final class Gt6Blocks {
                     BlockBehaviour.Properties.of()
                         .strength(
                             parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isBarometerGasCylinder(entry) ? new BarometerGasCylinderBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
                             parseFloat(entry.resistance(), 6.0F)
                         )
                         .sound(SoundType.METAL)
@@ -384,6 +396,11 @@ public final class Gt6Blocks {
             && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
     }
 
+    public static boolean isBarometerGasCylinder(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && BAROMETER_GAS_CYLINDER_LEGACY_IDS.contains(entry.legacyId());
+    }
+
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_PUMP
             && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
@@ -424,6 +441,18 @@ public final class Gt6Blocks {
                 );
                 result.add(MACHINE_BLOCKS.get(id).get());
             }
+        }
+        return Set.copyOf(result);
+    }
+
+    public static Set<Block> barometerGasCylinderBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isBarometerGasCylinder(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
         }
         return Set.copyOf(result);
     }

@@ -14,6 +14,13 @@ class BarometerGasCylinderStateTest {
     void exactFourLegacyDefinitionsPreserveProofAndTemperatureLiterals() {
         assertEquals(List.of(32055, 32056, 32057, 32078),
             BarometerGasCylinderDefinition.all().stream().map(BarometerGasCylinderDefinition::legacyId).toList());
+        assertEquals(List.of(
+            "gt6modern:machine/fluid_tank/32055",
+            "gt6modern:machine/fluid_tank/32056",
+            "gt6modern:machine/fluid_tank/32057",
+            "gt6modern:machine/fluid_tank/32078"
+        ), BarometerGasCylinderDefinition.all().stream()
+            .map(BarometerGasCylinderDefinition::id).toList());
         assertEquals(1_996, BarometerGasCylinderDefinition.STEEL.maximumTemperatureKelvin());
         assertEquals(950, BarometerGasCylinderDefinition.STAINLESS_STEEL.maximumTemperatureKelvin());
         assertEquals(3_645, BarometerGasCylinderDefinition.TUNGSTEN.maximumTemperatureKelvin());

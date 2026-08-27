@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
+import org.gt6modern.neoforge.machine.BarometerGasCylinderBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
@@ -30,6 +31,15 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "measuring_pot",
             () -> new BlockEntityType<>(MeasuringPotBlockEntity::new, Gt6Blocks.measuringPotBlocks(), null)
+        );
+    public static final Supplier<BlockEntityType<BarometerGasCylinderBlockEntity>>
+        BAROMETER_GAS_CYLINDER = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "barometer_gas_cylinder",
+            () -> new BlockEntityType<>(
+                BarometerGasCylinderBlockEntity::new,
+                Gt6Blocks.barometerGasCylinderBlocks(),
+                null
+            )
         );
     public static final Supplier<BlockEntityType<RotationalPumpBlockEntity>> ROTATIONAL_PUMP =
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
@@ -154,6 +164,15 @@ public final class Gt6BlockEntities {
                     "gt6modern", "measuring_pot"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(MEASURING_POT.get()))) {
                 throw new IllegalStateException("Measuring Pot BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "barometer_gas_cylinder"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                    BAROMETER_GAS_CYLINDER.get()
+                ))) {
+                throw new IllegalStateException(
+                    "Barometer Gas Cylinder BlockEntity registry mismatch"
+                );
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "rotational_pump"

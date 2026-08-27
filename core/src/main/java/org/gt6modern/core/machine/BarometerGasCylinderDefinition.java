@@ -17,13 +17,13 @@ public record BarometerGasCylinderDefinition(
 
     // Loader_MultiTileEntities.java:2101-2104; each temperature is material melting point - 50 K.
     public static final BarometerGasCylinderDefinition STEEL =
-        new BarometerGasCylinderDefinition(32055, "gt6:barometer_gas_cylinder_steel", 1_996, false, false);
+        new BarometerGasCylinderDefinition(32055, "gt6modern:machine/fluid_tank/32055", 1_996, false, false);
     public static final BarometerGasCylinderDefinition STAINLESS_STEEL =
-        new BarometerGasCylinderDefinition(32056, "gt6:barometer_gas_cylinder_stainless_steel", 950, true, false);
+        new BarometerGasCylinderDefinition(32056, "gt6modern:machine/fluid_tank/32056", 950, true, false);
     public static final BarometerGasCylinderDefinition TUNGSTEN =
-        new BarometerGasCylinderDefinition(32057, "gt6:barometer_gas_cylinder_tungsten", 3_645, true, true);
+        new BarometerGasCylinderDefinition(32057, "gt6modern:machine/fluid_tank/32057", 3_645, true, true);
     public static final BarometerGasCylinderDefinition TANTALUM_HAFNIUM_CARBIDE =
-        new BarometerGasCylinderDefinition(32078, "gt6:barometer_gas_cylinder_tantalum_hafnium_carbide", 4_213, false, true);
+        new BarometerGasCylinderDefinition(32078, "gt6modern:machine/fluid_tank/32078", 4_213, false, true);
 
     public BarometerGasCylinderDefinition {
         if (legacyId <= 0 || id == null || id.isBlank() || maximumTemperatureKelvin <= 0) {

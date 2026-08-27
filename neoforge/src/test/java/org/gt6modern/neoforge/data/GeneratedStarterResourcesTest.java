@@ -114,7 +114,8 @@ class GeneratedStarterResourcesTest {
         // colored clay block keys; D101 adds red_clay; D102 adds the rack.
         // T127E-MEASURING-POT adds the parameterized measuring-pot limit key;
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
-        int expected = 6_287 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
+        int expected = 6_288 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
@@ -147,6 +148,16 @@ class GeneratedStarterResourcesTest {
                     .getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries")
                     .get(0).getAsJsonObject().get("name").getAsString());
         }
+    }
+
+    @Test
+    void barometerGasCylinderLimitKeyIsBilingual() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Gas cylinder limit: %1$s mB",
+            enUs.get("message.gt6modern.barometer_gas_cylinder.limit").getAsString());
+        assertEquals("气瓶限额：%1$s mB",
+            zhCn.get("message.gt6modern.barometer_gas_cylinder.limit").getAsString());
     }
 
     @Test
