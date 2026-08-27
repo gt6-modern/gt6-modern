@@ -145,6 +145,7 @@ public final class StarterTranslations {
         // Plants.
         put(translations, chinese, "sticks", "Sticks", "树枝");
         put(translations, chinese, "glowtus", "Glowtus", "发光莲花");
+        put(translations, chinese, "fluid_spring_indicator_grass", "Fluid Spring Indicator Grass", "流体泉指示草");
         put(translations, chinese, "bush", "Bush", "灌木丛");
     }
 
