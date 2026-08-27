@@ -81,20 +81,13 @@ public final class FluidCapNozzleBlock extends Block {
             if (executeHandler == null) return;
             var result = FluidCapNozzleTransfer.transfer(definition, held, executeHandler, target);
             if (!sameResult(preview, result)) {
-                if (result.transferredMb() > 0) rollbackTarget(target, result.transferredFluid());
                 throw new IllegalStateException("Held gas container changed after cap nozzle preflight");
             }
-            if (replaceHand) {
-                player.setItemInHand(hand, result.producedContainer().isEmpty()
-                    ? result.remainingHeld() : result.producedContainer());
-                return;
-            }
-            ItemStack output = result.producedContainer().copy();
-            if (!output.isEmpty() && !(player.getInventory().add(output) && output.isEmpty())) {
-                rollbackTarget(target, result.transferredFluid());
-                return;
-            }
-            held.shrink(1); // Legacy consumes full-container inputs in creative too.
+            if (!commitPlayerResult(
+                    player.getInventory(), held, result,
+                    replacement -> player.setItemInHand(hand, replacement)
+                )) return;
+            target.commit();
         }
     }
 
@@ -102,7 +95,13 @@ public final class FluidCapNozzleBlock extends Block {
         return FluidUtil.getFluidHandler(held.copyWithCount(1)).orElse(null);
     }
     static boolean canCommitOutput(Inventory inventory, ItemStack output) {
-        return output.isEmpty() || inventory.getSlotWithRemainingSpace(output) >= 0 || inventory.getFreeSlot() >= 0;
+        if (output.isEmpty()) return true;
+        int mergeSlot = inventory.getSlotWithRemainingSpace(output);
+        if (mergeSlot >= 0) {
+            ItemStack existing = inventory.getItem(mergeSlot);
+            return existing.getMaxStackSize() - existing.getCount() >= output.getCount();
+        }
+        return inventory.getFreeSlot() >= 0 && output.getCount() <= output.getMaxStackSize();
     }
     static boolean sameResult(FluidCapNozzleTransfer.Result expected, FluidCapNozzleTransfer.Result actual) {
         return expected.transferredMb() == actual.transferredMb()
@@ -113,10 +112,35 @@ public final class FluidCapNozzleBlock extends Block {
     private static boolean sameStack(ItemStack expected, ItemStack actual) {
         return ItemStack.isSameItemSameComponents(expected, actual) && expected.getCount() == actual.getCount();
     }
-    private static void rollbackTarget(FluidCapNozzleTransactionalTarget target, FluidStack inserted) {
-        FluidStack removed = target.removeExactly(inserted);
-        if (!FluidCapNozzleTransfer.same(inserted, removed)) {
-            throw new IllegalStateException("Fluid cap nozzle target rollback failed");
+
+    static boolean commitPlayerResult(
+        Inventory inventory,
+        ItemStack held,
+        FluidCapNozzleTransfer.Result result,
+        java.util.function.Consumer<ItemStack> replaceHand
+    ) {
+        if (held.getCount() == 1) {
+            replaceHand.accept(result.producedContainer().isEmpty()
+                ? result.remainingHeld() : result.producedContainer());
+            return true;
         }
+        ItemStack output = result.producedContainer().copy();
+        if (!insertOutputExactly(inventory, output)) return false;
+        held.shrink(1); // Legacy consumes full-container inputs in creative too.
+        return true;
+    }
+
+    private static boolean insertOutputExactly(Inventory inventory, ItemStack output) {
+        if (output.isEmpty()) return true;
+        if (!canCommitOutput(inventory, output)) return false;
+        int mergeSlot = inventory.getSlotWithRemainingSpace(output);
+        if (mergeSlot >= 0) {
+            inventory.getItem(mergeSlot).grow(output.getCount());
+            return true;
+        }
+        int freeSlot = inventory.getFreeSlot();
+        if (freeSlot < 0) return false;
+        inventory.setItem(freeSlot, output.copy());
+        return true;
     }
 }

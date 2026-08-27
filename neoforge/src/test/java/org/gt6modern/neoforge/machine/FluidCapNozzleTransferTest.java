@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -19,9 +20,11 @@ import org.gt6modern.core.machine.FluidCapNozzleDefinition;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.junit.jupiter.api.Test;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
 class FluidCapNozzleTransferTest {
     private static final FluidCapNozzleDefinition PLASTIC = FluidCapNozzleDefinition.forLegacyId(32059);
+    private static final FluidCapNozzleDefinition STAINLESS = FluidCapNozzleDefinition.forLegacyId(32060);
 
     @Test
     void legacyHorizontalAttachmentRejectsBothVerticalPlacementFaces() {
@@ -39,10 +42,12 @@ class FluidCapNozzleTransferTest {
     void gasAndPlasmaPassButLiquidAndAcidCannotOpenTheTarget() {
         assertTrue(FluidCapNozzleTransfer.isAllowed(PLASTIC, fluid("gt6modern:heliumplasma", 1000)));
         assertFalse(FluidCapNozzleTransfer.isAllowed(PLASTIC, fluid("gt6modern:cryotheum", 1000)));
-        assertFalse(FluidCapNozzleTransfer.isAllowed(PLASTIC, fluid("gt6modern:sulfuric_acid", 1000)));
+        FluidStack acidGas = fluid("gt6modern:hydrosulfuric_acid", 1000);
+        assertFalse(FluidCapNozzleTransfer.isAllowed(PLASTIC, acidGas));
+        assertTrue(FluidCapNozzleTransfer.isAllowed(STAINLESS, acidGas));
         Target target = new Target(1000, 1000, false);
         var result = FluidCapNozzleTransfer.transfer(PLASTIC, new ItemStack(Items.BUCKET),
-            new Container(fluid("gt6modern:sulfuric_acid", 1000), false, 1000, false), target);
+            new Container(acidGas, false, 1000, false), target);
         assertEquals(0, result.transferredMb());
         assertEquals(0, target.calls);
     }
@@ -99,6 +104,41 @@ class FluidCapNozzleTransferTest {
     }
 
     @Test
+    void zeroReportingMutatingTargetAndUncommittedCloseRestoreTheOpeningSnapshot() {
+        ZeroReportingMutatingTarget liar = new ZeroReportingMutatingTarget();
+        Container source = new Container(
+            fluid("gt6modern:heliumplasma", 1000), false, 1000, false
+        );
+        assertEquals(0, FluidCapNozzleTransfer.transfer(
+            PLASTIC, new ItemStack(Items.BUCKET), source, liar
+        ).transferredMb());
+        assertEquals(0, liar.storedMb);
+        assertEquals(1, liar.rollbacks);
+        assertEquals(1000, source.amount());
+
+        Target uncommitted = new Target(1000, 1000, false);
+        assertEquals(1000, FluidCapNozzleTransfer.transfer(
+            PLASTIC,
+            new ItemStack(Items.BUCKET),
+            new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false),
+            uncommitted
+        ).transferredMb());
+        uncommitted.close();
+        assertEquals(0, uncommitted.storedMb);
+
+        Target committed = new Target(1000, 1000, false);
+        assertEquals(1000, FluidCapNozzleTransfer.transfer(
+            PLASTIC,
+            new ItemStack(Items.BUCKET),
+            new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false),
+            committed
+        ).transferredMb());
+        committed.commit();
+        committed.close();
+        assertEquals(1000, committed.storedMb);
+    }
+
+    @Test
     void resultRetainsFluidIdentityComponentsAndDefensivelyCopiesIt() {
         FluidStack named = fluid("gt6modern:heliumplasma", 1000);
         named.set(DataComponents.CUSTOM_NAME, Component.literal("cap identity"));
@@ -120,13 +160,50 @@ class FluidCapNozzleTransferTest {
     }
 
     @Test
-    void executeExceptionRollsBackTargetAndPreservesInput() {
+    void playerCommitCoversSingleStackedAndInventoryFullWithoutPrematureConsumption() {
+        var result = new FluidCapNozzleTransfer.Result(
+            fluid("gt6modern:heliumplasma", 1000),
+            new ItemStack(Items.BUCKET),
+            new ItemStack(Items.GLASS_BOTTLE)
+        );
+        Inventory full = new Inventory(null);
+        for (int slot = 0; slot < full.getContainerSize(); slot++) {
+            full.setItem(slot, new ItemStack(Items.STONE, 64));
+        }
+        ItemStack blockedHeld = new ItemStack(Items.BUCKET, 2);
+        assertFalse(FluidCapNozzleBlock.canCommitOutput(full, result.producedContainer()));
+        assertFalse(FluidCapNozzleBlock.commitPlayerResult(
+            full, blockedHeld, result, ignored -> { throw new AssertionError("not single"); }
+        ));
+        assertEquals(2, blockedHeld.getCount());
+
+        Inventory available = new Inventory(null);
+        ItemStack stackedHeld = new ItemStack(Items.BUCKET, 2);
+        assertTrue(FluidCapNozzleBlock.canCommitOutput(available, result.producedContainer()));
+        assertTrue(FluidCapNozzleBlock.commitPlayerResult(
+            available, stackedHeld, result, ignored -> { throw new AssertionError("not single"); }
+        ));
+        assertEquals(1, stackedHeld.getCount());
+        assertEquals(1, available.countItem(Items.GLASS_BOTTLE));
+
+        AtomicReference<ItemStack> replacement = new AtomicReference<>();
+        ItemStack singleHeld = new ItemStack(Items.BUCKET);
+        assertTrue(FluidCapNozzleBlock.commitPlayerResult(
+            new Inventory(null), singleHeld, result, replacement::set
+        ));
+        assertTrue(replacement.get().is(Items.GLASS_BOTTLE));
+        assertEquals(1, replacement.get().getCount());
+    }
+
+    @Test
+    void mutateThenThrowExecuteRestoresOpeningTargetSnapshotAndPreservesInput() {
         Container container = new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false);
         Target target = new Target(1000, 1000, true);
         assertThrows(IllegalStateException.class, () -> FluidCapNozzleTransfer.transfer(
             PLASTIC, new ItemStack(Items.BUCKET), container, target));
         assertEquals(1000, container.amount());
         assertEquals(0, target.storedMb);
+        assertEquals(1, target.rollbacks);
     }
 
     private static FluidStack fluid(String id, int amount) {
@@ -140,19 +217,43 @@ class FluidCapNozzleTransferTest {
         private FluidStack stored = FluidStack.EMPTY;
         private int storedMb;
         private int calls;
+        private int rollbacks;
+        private boolean committed;
         Target(int previewLimit, int executeLimit, boolean throwOnExecute) {
             this.previewLimit = previewLimit; this.executeLimit = executeLimit; this.throwOnExecute = throwOnExecute;
         }
         @Override public int capnozzleFill(FluidStack stack, boolean simulate) {
             calls++;
-            if (!simulate && throwOnExecute) throw new IllegalStateException("changed");
             int accepted = Math.min(simulate ? previewLimit : executeLimit, stack.getAmount());
             if (!simulate && accepted > 0) { stored = stack.copyWithAmount(accepted); storedMb += accepted; }
+            if (!simulate && throwOnExecute) throw new IllegalStateException("changed after write");
             return accepted;
         }
-        @Override public FluidStack removeExactly(FluidStack stack) {
-            if (!FluidStack.isSameFluidSameComponents(stored, stack) || storedMb < stack.getAmount()) return FluidStack.EMPTY;
-            storedMb -= stack.getAmount(); if (storedMb == 0) stored = FluidStack.EMPTY; return stack.copy();
+        @Override public void commit() { committed = true; }
+        @Override public void rollbackExactly() {
+            if (committed) return;
+            stored = FluidStack.EMPTY;
+            storedMb = 0;
+            rollbacks++;
+        }
+    }
+
+    private static final class ZeroReportingMutatingTarget
+        implements FluidCapNozzleTransactionalTarget {
+        private int storedMb;
+        private int rollbacks;
+        private boolean committed;
+
+        @Override public int capnozzleFill(FluidStack stack, boolean simulate) {
+            if (simulate) return stack.getAmount();
+            storedMb += stack.getAmount();
+            return 0;
+        }
+        @Override public void commit() { committed = true; }
+        @Override public void rollbackExactly() {
+            if (committed) return;
+            storedMb = 0;
+            rollbacks++;
         }
     }
 

@@ -45,7 +45,15 @@ public final class FluidCapNozzleTransfer {
         if (held.isEmpty()) return Result.none(held);
         FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
         if (!isAllowed(definition, offered)) return Result.none(held);
-        int accepted = Math.max(0, Math.min(offered.getAmount(), target.capnozzleFill(offered, true)));
+        int accepted;
+        try {
+            accepted = Math.max(0, Math.min(
+                offered.getAmount(), target.capnozzleFill(offered, true)
+            ));
+        } catch (RuntimeException failure) {
+            rollbackTarget(target, failure);
+            throw failure;
+        }
         if (accepted <= 0) return Result.none(held);
         if (accepted < offered.getAmount() && held.getCount() != 1) return Result.none(held);
         FluidStack requested = offered.copyWithAmount(accepted);
@@ -72,24 +80,39 @@ public final class FluidCapNozzleTransfer {
         if (held.isEmpty()) return Result.none(held);
         FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
         if (!isAllowed(definition, offered)) return Result.none(held);
-        int accepted = Math.max(0, Math.min(offered.getAmount(), target.capnozzleFill(offered, true)));
+        int accepted;
+        try {
+            accepted = Math.max(0, Math.min(
+                offered.getAmount(), target.capnozzleFill(offered, true)
+            ));
+        } catch (RuntimeException failure) {
+            rollbackTarget(target, failure);
+            throw failure;
+        }
         if (accepted <= 0 || accepted < offered.getAmount() && held.getCount() != 1) return Result.none(held);
         FluidStack requested = offered.copyWithAmount(accepted);
-        int executed = Math.max(0, Math.min(requested.getAmount(), target.capnozzleFill(requested, false)));
+        int executed;
+        try {
+            executed = Math.max(0, Math.min(
+                requested.getAmount(), target.capnozzleFill(requested, false)
+            ));
+        } catch (RuntimeException failure) {
+            rollbackTarget(target, failure);
+            throw failure;
+        }
         if (executed != requested.getAmount()) {
-            if (executed > 0) rollbackTarget(target, requested.copyWithAmount(executed));
+            rollbackTarget(target);
             return Result.none(held);
         }
         FluidStack drained;
         try {
             drained = container.drain(requested, IFluidHandler.FluidAction.EXECUTE);
         } catch (RuntimeException failure) {
-            rollbackTarget(target, requested);
+            rollbackTarget(target, failure);
             throw failure;
         }
         if (!same(requested, drained)) {
-            rollbackSource(container, drained);
-            rollbackTarget(target, requested);
+            rollbackBoth(container, drained, target);
             return Result.none(held);
         }
         if (accepted == offered.getAmount()) {
@@ -100,9 +123,18 @@ public final class FluidCapNozzleTransfer {
         return new Result(requested, container.getContainer(), ItemStack.EMPTY);
     }
 
-    private static void rollbackTarget(FluidCapNozzleTransactionalTarget target, FluidStack inserted) {
-        FluidStack removed = target.removeExactly(inserted);
-        if (!same(inserted, removed)) throw new IllegalStateException("Fluid cap nozzle target rollback failed");
+    private static void rollbackTarget(FluidCapNozzleTransactionalTarget target) {
+        target.rollbackExactly();
+    }
+
+    private static void rollbackTarget(
+        FluidCapNozzleTransactionalTarget target, RuntimeException original
+    ) {
+        try {
+            target.rollbackExactly();
+        } catch (RuntimeException rollbackFailure) {
+            original.addSuppressed(rollbackFailure);
+        }
     }
 
     private static void rollbackSource(IFluidHandlerItem container, FluidStack drained) {
@@ -110,6 +142,26 @@ public final class FluidCapNozzleTransfer {
         if (container.fill(drained, IFluidHandler.FluidAction.EXECUTE) != drained.getAmount()) {
             throw new IllegalStateException("Fluid cap nozzle container rollback failed");
         }
+    }
+
+    private static void rollbackBoth(
+        IFluidHandlerItem container,
+        FluidStack drained,
+        FluidCapNozzleTransactionalTarget target
+    ) {
+        RuntimeException failure = null;
+        try {
+            rollbackSource(container, drained);
+        } catch (RuntimeException sourceFailure) {
+            failure = sourceFailure;
+        }
+        try {
+            rollbackTarget(target);
+        } catch (RuntimeException targetFailure) {
+            if (failure == null) failure = targetFailure;
+            else failure.addSuppressed(targetFailure);
+        }
+        if (failure != null) throw failure;
     }
 
     static boolean same(FluidStack expected, FluidStack actual) {

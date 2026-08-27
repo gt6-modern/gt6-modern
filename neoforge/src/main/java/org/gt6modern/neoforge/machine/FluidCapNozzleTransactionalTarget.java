@@ -10,7 +10,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public interface FluidCapNozzleTransactionalTarget extends AutoCloseable {
     int capnozzleFill(FluidStack stack, boolean simulate);
 
-    FluidStack removeExactly(FluidStack stack);
+    /** Commits every mutation since this session's opening snapshot; this marker must not throw. */
+    void commit();
 
-    @Override default void close() { }
+    /** Restores the exact opening snapshot; repeated calls must be safe. */
+    void rollbackExactly();
+
+    /** An uncommitted session always rolls back, including mutate-then-throw hosts. */
+    @Override default void close() { rollbackExactly(); }
 }
