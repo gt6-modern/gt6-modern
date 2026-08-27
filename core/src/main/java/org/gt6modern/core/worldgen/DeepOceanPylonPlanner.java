@@ -41,12 +41,12 @@ public final class DeepOceanPylonPlanner {
         if (noiseValue == 12 || noiseValue == 13) {
             return planTower(true, random);
         }
-        if (noiseValue >= 14) {
-            // MnO2 (Pyrolusite, MT.java L1090) is not in the modern
-            // material registry yet; the light pylon's per-cell ore
-            // embedding is sliced off and the pylon body placed without
-            // ore (D096-style material-readiness slicing, D097).
-            return planTowerBodyOnly(false);
+        if (noiseValue == 14 || noiseValue == 15) {
+            // Legacy WorldgenDeepOcean.java L84-L96: the light branch has
+            // the identical double-pyramid body and one nextInt(8) per
+            // body as the dark branch. Only the platform ore target differs
+            // (MnO2/Pyrolusite instead of Garnierite).
+            return planTower(false, random);
         }
         // 0-7: "Keep Deep Ocean Normal."; 8-11: "Corals maybe?" - both
         // return F in legacy.
@@ -67,40 +67,6 @@ public final class DeepOceanPylonPlanner {
         ring(placements, random, dark, 5, 8, 1);
         ring(placements, random, dark, 2, 5, 2);
         ring(placements, random, dark, 0, 2, 3);
-        return placements;
-    }
-
-    /** The pylon body without any ore rolls (MnO2 sliced, D097). */
-    static List<Placement> planTowerBodyOnly(boolean dark) {
-        List<Placement> placements = new ArrayList<>();
-        for (int l = 8; l < 11; l++) {
-            placements.add(new Placement(0, +l, 0, dark, false));
-            placements.add(new Placement(0, -l, 0, dark, false));
-        }
-        for (int l = 5; l < 8; l++) {
-            for (int m = -1; m <= 1; m++) {
-                for (int n = -1; n <= 1; n++) {
-                    placements.add(new Placement(m, +l, n, dark, false));
-                    placements.add(new Placement(m, -l, n, dark, false));
-                }
-            }
-        }
-        for (int l = 2; l < 5; l++) {
-            for (int m = -2; m <= 2; m++) {
-                for (int n = -2; n <= 2; n++) {
-                    placements.add(new Placement(m, +l, n, dark, false));
-                    placements.add(new Placement(m, -l, n, dark, false));
-                }
-            }
-        }
-        for (int l = 0; l < 2; l++) {
-            for (int m = -3; m <= 3; m++) {
-                for (int n = -3; n <= 3; n++) {
-                    placements.add(new Placement(m, +l, n, dark, false));
-                    placements.add(new Placement(m, -l, n, dark, false));
-                }
-            }
-        }
         return placements;
     }
 

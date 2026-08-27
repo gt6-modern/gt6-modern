@@ -2,9 +2,9 @@
 package org.gt6modern.core.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
@@ -59,17 +59,27 @@ class DeepOceanPylonPlannerTest {
     }
 
     @Test
-    void lightPylonBodyIsOrelessUntilMnO2Registers() {
-        // D097: the 14/15 MnO2 (Pyrolusite) embedding is sliced off; the
-        // tower body still places and consumes no RNG.
-        CountingRandom random = new CountingRandom();
-        List<DeepOceanPylonPlanner.Placement> placements =
+    void lightPylonMatchesIndependentSeededLegacyOracle() {
+        // Legacy WorldgenDeepOcean.java L84-L96: 14/15 use the same 406-cell,
+        // 203-roll sequence as 12/13. This independent literal loop oracle
+        // catches a body-only implementation that retains the geometry but
+        // skips all light-branch RNG consumption and ore sites.
+        long seed = 0x5A17C0DEL;
+        CountingSeededRandom random = new CountingSeededRandom(seed);
+        List<DeepOceanPylonPlanner.Placement> actual =
             DeepOceanPylonPlanner.plan(14, random);
-        assertEquals(0, random.rolls);
-        assertEquals(406, placements.size());
-        assertTrue(placements.stream().noneMatch(p -> p.darkPrismarine()));
-        assertTrue(placements.stream().noneMatch(DeepOceanPylonPlanner.Placement::oreRoll));
-        assertFalse(placements.isEmpty());
+
+        List<DeepOceanPylonPlanner.Placement> expected = legacyLightOracle(seed);
+        assertEquals(406, actual.size());
+        assertEquals(203, random.rolls);
+        assertEquals(expected, actual);
+        assertTrue(actual.stream().noneMatch(DeepOceanPylonPlanner.Placement::darkPrismarine));
+        assertEquals(
+            expected.stream().filter(DeepOceanPylonPlanner.Placement::oreRoll).count(),
+            actual.stream().filter(DeepOceanPylonPlanner.Placement::oreRoll).count()
+        );
+        assertEquals(DeepOceanPylonPlanner.plan(14, new Random(seed)),
+            DeepOceanPylonPlanner.plan(15, new Random(seed)));
     }
 
     /** A nextInt that always returns 0 (every legacy roll passes). */
@@ -80,6 +90,48 @@ class DeepOceanPylonPlannerTest {
         public int nextInt(int bound) {
             rolls++;
             return 0;
+        }
+    }
+
+    private static final class CountingSeededRandom extends Random {
+        int rolls;
+
+        private CountingSeededRandom(long seed) {
+            super(seed);
+        }
+
+        @Override
+        public int nextInt(int bound) {
+            rolls++;
+            return super.nextInt(bound);
+        }
+    }
+
+    private static List<DeepOceanPylonPlanner.Placement> legacyLightOracle(long seed) {
+        Random random = new Random(seed);
+        List<DeepOceanPylonPlanner.Placement> placements = new ArrayList<>();
+        appendLegacyLightLayer(placements, random, 8, 11, 0);
+        appendLegacyLightLayer(placements, random, 5, 8, 1);
+        appendLegacyLightLayer(placements, random, 2, 5, 2);
+        appendLegacyLightLayer(placements, random, 0, 2, 3);
+        return placements;
+    }
+
+    private static void appendLegacyLightLayer(
+        List<DeepOceanPylonPlanner.Placement> placements,
+        Random random,
+        int firstLevel,
+        int exclusiveLastLevel,
+        int radius
+    ) {
+        for (int l = firstLevel; l < exclusiveLastLevel; l++) {
+            for (int m = -radius; m <= radius; m++) {
+                for (int n = -radius; n <= radius; n++) {
+                    boolean ore = random.nextInt(8) == 0;
+                    placements.add(new DeepOceanPylonPlanner.Placement(m, l, n, false, ore));
+                    placements.add(new DeepOceanPylonPlanner.Placement(m, -l, n, false, false));
+                }
+            }
         }
     }
 }

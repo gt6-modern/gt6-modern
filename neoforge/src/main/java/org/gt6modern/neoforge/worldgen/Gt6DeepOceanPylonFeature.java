@@ -3,7 +3,6 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.Random;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
@@ -16,6 +15,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.DeepOceanPylonPlanner;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /**
  * T127G task 10 (D097): NeoForge adapter for the legacy
@@ -26,9 +26,9 @@ import org.gt6modern.core.worldgen.StoneLayerNoise;
  * {@code (3+rnd(9), 30+rnd(9), 3+rnd(9))} must sit in water; the cellular
  * noise at {@code NoiseGenerator(minX+8, 32, minZ+8, 16)} (the
  * bit-identical {@link StoneLayerNoise} port) selects the variant; the
- * dark pylons (12/13) embed Garnierite at the rolled upper cells, the
- * light pylons (14/15) place their body without the MnO2 embedding
- * (material-readiness slicing, D097). The anchor Y stays the legacy
+ * dark pylons (12/13) embed Garnierite at the rolled upper cells, while
+ * light pylons (14/15) embed Pyrolusite at their corresponding rolled upper
+ * cells. The anchor Y stays the legacy
  * absolute 30-38 band (deep-ocean water column above the floor).</p>
  */
 public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfiguration> {
@@ -62,14 +62,16 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
             return false;
         }
         boolean dark = variant == 12 || variant == 13;
-        Block prismarine = org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
-            NamespacedId.parse(dark ? "gt6modern:prismarine_dark" : "gt6modern:prismarine_light")
+        Block prismarine = Gt6Blocks.decorBlock(
+            NamespacedId.parse(
+                dark ? "gt6modern:prismarine_dark" : "gt6modern:prismarine_light"
+            )
         );
         if (prismarine == null) {
             return false;
         }
         BlockState prismarineState = prismarine.defaultBlockState();
-        BlockState oreState = dark ? garnieriteOre(level) : null;
+        BlockState oreState = resolveOreTarget(dark);
         boolean placed = false;
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         for (var placement : placements) {
@@ -91,16 +93,12 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
         return placed;
     }
 
-    /**
-     * The Garnierite normal-ore block of the host under the pylon cell
-     * (legacy {@code ores_normal[14].placeBlock(... MT.OREMATS.Garnierite
-     * ...)} resolves host-aware in the modern block family; stone-host is
-     * the deep-ocean default).
-     */
-    private static BlockState garnieriteOre(WorldGenLevel level) {
-        Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
-            ResourceLocation.fromNamespaceAndPath("gt6modern", "garnierite_ore")
+    /** Resolves the legacy normal-ore target for the selected pylon colour. */
+    static BlockState resolveOreTarget(boolean dark) {
+        String path = dark ? "garnierite_ore" : "pyrolusite_ore";
+        java.util.function.Supplier<Block> supplier = Gt6Blocks.oreBlocks().get(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", path)
         );
-        return block == null ? null : block.defaultBlockState();
+        return supplier == null ? null : supplier.get().defaultBlockState();
     }
 }
