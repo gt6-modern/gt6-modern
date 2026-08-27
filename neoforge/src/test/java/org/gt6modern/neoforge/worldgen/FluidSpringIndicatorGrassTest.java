@@ -8,6 +8,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.Random;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,6 +36,26 @@ class FluidSpringIndicatorGrassTest {
             FluidSpringIndicatorGrassBlock.Kind.fromIndicatorType(3));
         assertEquals(true, Gt6FluidSpringFeature.isPlantableIndicatorGrass(Blocks.GRASS_BLOCK.defaultBlockState()));
         assertEquals(true, Gt6FluidSpringFeature.isPlantableIndicatorGrass(block.defaultBlockState()));
+        assertEquals(FluidSpringIndicatorGrassBlock.Kind.YELLOW, Gt6FluidSpringFeature.indicatorState(1).getValue(FluidSpringIndicatorGrassBlock.KIND));
+        assertEquals(FluidSpringIndicatorGrassBlock.Kind.BROWN, Gt6FluidSpringFeature.indicatorState(2).getValue(FluidSpringIndicatorGrassBlock.KIND));
+        assertEquals(FluidSpringIndicatorGrassBlock.Kind.GREEN, Gt6FluidSpringFeature.indicatorState(3).getValue(FluidSpringIndicatorGrassBlock.KIND));
+    }
+
+    @Test void bodyAndGrassUseOneProductionRngInLegacyOrder() {
+        TraceRandom random = new TraceRandom(912345L);
+        FluidSpringPlacementOrchestrator.place(random,
+            r -> FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
+                public boolean isSolid(int x, int y, int z) { return true; } public boolean canWrite(int x, int y, int z) { return false; }
+                public boolean setSeal(int x, int y, int z) { return false; } public boolean setBody(int x, int y, int z) { return false; }
+                public boolean isBedrock(int x, int y, int z) { return false; } public boolean placeSpring(int x, int y, int z, org.gt6modern.core.worldgen.FluidSpringDefinition s) { return false; }
+            }, 0, 15, 0, 15, 0, r, org.gt6modern.core.worldgen.OverworldFluidSprings.springs().getFirst()),
+            r -> org.gt6modern.core.worldgen.FluidSpringGrassPlanner.place(new org.gt6modern.core.worldgen.FluidSpringGrassPlanner.Access() {
+                public org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) { return org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE; }
+                public void placeIndicator(int x, int y, int z, int type) { }
+            }, 0, 0, 256, 62, 1, r));
+        assertEquals(228, random.bounds.size());
+        assertEquals(java.util.Collections.nCopies(216, 16), random.bounds.subList(0, 216));
+        assertEquals(java.util.Collections.nCopies(12, 8), random.bounds.subList(216, 228));
     }
 
     @Test void threeStateResourcesLockTextureSlotsAndNoItemOrLoot() throws Exception {
@@ -59,4 +81,5 @@ class FluidSpringIndicatorGrassTest {
     private static JsonObject load(String path) throws Exception { try (InputStream in = FluidSpringIndicatorGrassTest.class.getResourceAsStream(path)) { assertNotNull(in, path); return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject(); } }
     private static boolean resource(String path) { return FluidSpringIndicatorGrassTest.class.getResource(path) != null; }
     private static Path root() { return Path.of(System.getProperty("gt6modern.repoRoot")); }
+    private static final class TraceRandom extends Random { final java.util.List<Integer> bounds = new ArrayList<>(); TraceRandom(long seed) { super(seed); } @Override public int nextInt(int bound) { bounds.add(bound); return super.nextInt(bound); } }
 }
