@@ -61,6 +61,7 @@ public final class PorcelainCupItemFluidHandler implements IFluidHandlerItem {
         ).copy();
         return !contents.isEmpty()
             && contents.getAmount() <= PorcelainCupDefinition.CAPACITY_MB
+            && new PorcelainCupFluidAdapter().toCore(contents).isPresent()
             && PorcelainCupFluidPolicy.allows(contents);
     }
 

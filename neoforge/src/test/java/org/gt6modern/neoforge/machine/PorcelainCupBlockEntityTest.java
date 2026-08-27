@@ -50,8 +50,26 @@ class PorcelainCupBlockEntityTest {
         assertTrue(contents.is(Fluids.WATER));
         assertEquals(Component.literal("keep item metadata"), dropped.get(DataComponents.CUSTOM_NAME));
 
+        ItemStack malformed = dropped.copy();
+        FluidStack namedWater = new FluidStack(Fluids.WATER, 250);
+        namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("component-bearing"));
+        malformed.set(
+            Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),
+            net.neoforged.neoforge.fluids.SimpleFluidContent.copyOf(namedWater)
+        );
+        assertDoesNotThrow(() -> restored.loadFromItem(malformed));
+        FluidStack afterMalformedItem = restored.fluidHandler(Direction.SOUTH).getFluidInTank(0);
+        assertEquals(250, afterMalformedItem.getAmount());
+        assertTrue(afterMalformedItem.is(Fluids.WATER));
+
         CompoundTag saved = new CompoundTag();
         original.saveAdditional(saved, null);
+        assertEquals(250, restored.fluidHandler(Direction.DOWN).drain(
+            250, IFluidHandler.FluidAction.EXECUTE
+        ).getAmount());
+        assertEquals(250, restored.fluidHandler(Direction.DOWN).fill(
+            new FluidStack(Fluids.LAVA, 250), IFluidHandler.FluidAction.EXECUTE
+        ));
         CompoundTag wrongMachine = saved.copy();
         wrongMachine.getCompound("gt6modern_porcelain_cup").putString(
             "machine_id", "gt6modern:machine/fluid_tank/32740"
@@ -59,6 +77,6 @@ class PorcelainCupBlockEntityTest {
         restored.loadAdditional(wrongMachine, null);
         FluidStack unchanged = restored.fluidHandler(Direction.DOWN).getFluidInTank(0);
         assertEquals(250, unchanged.getAmount());
-        assertTrue(unchanged.is(Fluids.WATER));
+        assertTrue(unchanged.is(Fluids.LAVA));
     }
 }

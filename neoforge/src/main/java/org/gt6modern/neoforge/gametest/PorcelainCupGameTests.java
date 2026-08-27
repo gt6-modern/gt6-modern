@@ -9,6 +9,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -20,10 +21,12 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Runtime capability and portable state-transfer coverage for exact cup 32739. */
@@ -72,6 +75,20 @@ public final class PorcelainCupGameTests {
             );
         }
 
+        ItemStack componentBearing = cupItem.copy();
+        FluidStack namedWater = new FluidStack(
+            net.minecraft.world.level.material.Fluids.WATER, 250
+        );
+        namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("not representable"));
+        componentBearing.set(
+            Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(), SimpleFluidContent.copyOf(namedWater)
+        );
+        player.setItemInHand(InteractionHand.MAIN_HAND, componentBearing);
+        componentBearing.useOn(context(helper, player, anchor));
+        if (!helper.getBlockState(cupPos).isAir() || componentBearing.getCount() != 1) {
+            throw new GameTestAssertException("component-bearing filled cup placed");
+        }
+
         player.setItemInHand(InteractionHand.MAIN_HAND, cupItem);
 
         player.setShiftKeyDown(false);
@@ -85,10 +102,16 @@ public final class PorcelainCupGameTests {
         if (!helper.getBlockState(cupPos).is(Gt6Blocks.machineBlocks().get(CUP).get())) {
             throw new GameTestAssertException("placed block is not exact cup 32739");
         }
-        var blockHandler = helper.getLevel().getCapability(
-            Capabilities.FluidHandler.BLOCK, helper.absolutePos(cupPos), Direction.NORTH
+        for (Direction direction : Direction.values()) {
+            var blockHandler = helper.getLevel().getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(cupPos), direction
+            );
+            assertWater(blockHandler, "placed cup lost portable contents on " + direction);
+        }
+        var unsidedHandler = helper.getLevel().getCapability(
+            Capabilities.FluidHandler.BLOCK, helper.absolutePos(cupPos), null
         );
-        assertWater(blockHandler, "placed cup lost portable contents");
+        assertWater(unsidedHandler, "placed cup lost portable contents on unsided access");
 
         var blockEntity = helper.getBlockEntity(cupPos);
         List<ItemStack> drops = Block.getDrops(

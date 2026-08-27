@@ -43,8 +43,12 @@ public final class PorcelainCupBlockEntity extends BlockEntity implements FluidT
         SimpleFluidContent content = stack.getOrDefault(
             Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(), SimpleFluidContent.EMPTY
         );
-        tank.loadPortable(content.copy());
-        setChanged();
+        try {
+            tank.loadPortable(content.copy());
+            setChanged();
+        } catch (IllegalArgumentException ignored) {
+            // A malformed portable component must not crash placement or replace live contents.
+        }
     }
 
     public void writeToItem(ItemStack stack) {

@@ -12,7 +12,9 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.machine.PorcelainCupState;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.junit.jupiter.api.Test;
 
@@ -37,6 +39,16 @@ class PorcelainCupFluidTankTest {
         assertEquals(1, changes.get());
         assertEquals(0, tank.fill(new FluidStack(Fluids.LAVA, 1), IFluidHandler.FluidAction.EXECUTE));
         assertEquals(250, tank.getFluidInTank(0).getAmount());
+    }
+
+    @Test
+    void registeredCatalogClassifierCoversEveryProofAndTemperatureRejection() {
+        assertEquals(250, freshCatalogFill("distilled_water"));
+        assertEquals(0, freshCatalogFill("nitrogen"), "GAS must be rejected");
+        assertEquals(0, freshCatalogFill("heliumplasma"), "PLASMA must be rejected");
+        assertEquals(0, freshCatalogFill("sulfuric_acid"), "acid LIQUID must be rejected");
+        assertEquals(0, freshCatalogFill("hotheavywater"), "power-conducting LIQUID must be rejected");
+        assertEquals(0, freshCatalogFill("molten_alumina"), ">1800 K LIQUID must be rejected");
     }
 
     @Test
@@ -79,6 +91,14 @@ class PorcelainCupFluidTankTest {
         ItemStack duplicated = cup.copy();
         duplicated.setCount(2);
         assertFalse(PorcelainCupItemFluidHandler.isValidPlacementState(duplicated));
+        ItemStack componentBearing = cup.copy();
+        FluidStack namedWater = new FluidStack(Fluids.WATER, 250);
+        namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("not core-representable"));
+        componentBearing.set(
+            Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),
+            net.neoforged.neoforge.fluids.SimpleFluidContent.copyOf(namedWater)
+        );
+        assertFalse(PorcelainCupItemFluidHandler.isValidPlacementState(componentBearing));
 
         PorcelainCupItemFluidHandler reloaded = new PorcelainCupItemFluidHandler(cup);
         assertEquals(250, reloaded.getFluidInTank(0).getAmount());
@@ -111,5 +131,15 @@ class PorcelainCupFluidTankTest {
         assertEquals(250, stale.drain(250, IFluidHandler.FluidAction.EXECUTE).getAmount());
         assertTrue(writer.getFluidInTank(0).isEmpty());
         assertNull(cup.get(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get()));
+    }
+
+    private static int freshCatalogFill(String path) {
+        PorcelainCupFluidTank tank = new PorcelainCupFluidTank(
+            new PorcelainCupState(), PorcelainCupFluidPolicy::allows, () -> { }
+        );
+        return tank.fill(
+            new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), 250),
+            IFluidHandler.FluidAction.EXECUTE
+        );
     }
 }
