@@ -442,7 +442,7 @@ public final class Gt6Blocks {
             Supplier<Block> block = Gt6Registries.BLOCKS.register(id.getPath(), () ->
                 new org.gt6modern.neoforge.block.NetherCrystalOreBlock(
                     BlockBehaviour.Properties.of().strength(0.3F, 1.5F).sound(SoundType.GLASS)
-                        .requiresCorrectToolForDrops(), material
+                        .requiresCorrectToolForDrops().noLootTable(), material
                 )
             );
             if (blocks.putIfAbsent(id, block) != null) throw new IllegalStateException("Duplicate crystal Block: " + id);

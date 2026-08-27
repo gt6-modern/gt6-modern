@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.block;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.Codec;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
@@ -18,9 +19,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 /** One stable modern block identity for one legacy CrystalOres material meta. */
 public final class NetherCrystalOreBlock extends Block {
-    public static final MapCodec<NetherCrystalOreBlock> CODEC = MapCodec.unit(() ->
-        new NetherCrystalOreBlock(BlockBehaviour.Properties.of(), "arsenopyrite")
-    );
+    /** Material is part of the serialized block definition; no variant silently decodes as arsenopyrite. */
+    public static final MapCodec<NetherCrystalOreBlock> CODEC = Codec.STRING.fieldOf("material")
+        .xmap(NetherCrystalOreBlock::registered, NetherCrystalOreBlock::material);
     private final String material;
     public NetherCrystalOreBlock(BlockBehaviour.Properties properties, String material) {
         super(properties); this.material = material;
@@ -28,6 +29,7 @@ public final class NetherCrystalOreBlock extends Block {
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
+        if (tool == null || !tool.isCorrectToolForDrops(state)) return List.of();
         RegistryAccess access = builder.getLevel().registryAccess();
         int fortune = tool == null ? 0 : tool.getEnchantmentLevel(access.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE));
         return List.of(NetherCrystalOreDrops.rawOre(material, fortune, builder.getLevel().getRandom()));
@@ -37,4 +39,12 @@ public final class NetherCrystalOreBlock extends Block {
         return NetherCrystalOreDrops.xp(level.getRandom().nextInt(4));
     }
     public String material() { return material; }
+    private static NetherCrystalOreBlock registered(String material) {
+        var supplier = org.gt6modern.neoforge.registration.Gt6Blocks.netherCrystalBlocks().get(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_crystal_" + material));
+        if (supplier == null || !(supplier.get() instanceof NetherCrystalOreBlock crystal)) {
+            throw new IllegalArgumentException("Unknown Nether crystal material: " + material);
+        }
+        return crystal;
+    }
 }

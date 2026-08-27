@@ -113,8 +113,9 @@ class GeneratedStarterResourcesTest {
         // D100 contributes the W-I2 material/carrier keys; D105 adds four
         // colored clay block keys; D101 adds red_clay; D102 adds the rack.
         // T127E-MEASURING-POT adds the parameterized measuring-pot limit key.
-        assertEquals(6_286, coverage.get("canonical_keys").getAsInt());
-        assertEquals(6_286, coverage.get("translated_keys").getAsInt());
+        int expected = 6_286 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        assertEquals(expected, coverage.get("canonical_keys").getAsInt());
+        assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
     }
