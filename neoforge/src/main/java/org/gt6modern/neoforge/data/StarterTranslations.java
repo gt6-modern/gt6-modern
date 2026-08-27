@@ -601,6 +601,10 @@ public final class StarterTranslations {
                     "The steam engine cannot accept steam right now."
                 );
                 translations.put("message.gt6modern.measuring_pot.limit", "Limit: %1$s L");
+                translations.put(
+                    "message.gt6modern.barometer_gas_cylinder.limit",
+                    "Gas cylinder limit: %1$s mB"
+                );
                 translations.put("block.gt6modern.kinetic_crusher", "Kinetic Crusher");
                 translations.put("gui.gt6modern.machine.progress", "Progress: %1$s / %2$s");
                 translations.put(
@@ -795,6 +799,10 @@ public final class StarterTranslations {
                     "蒸汽机当前无法接收蒸汽。"
                 );
                 translations.put("message.gt6modern.measuring_pot.limit", "限额：%1$s L");
+                translations.put(
+                    "message.gt6modern.barometer_gas_cylinder.limit",
+                    "气瓶限额：%1$s mB"
+                );
                 translations.put("block.gt6modern.kinetic_crusher", "动能粉碎机");
                 translations.put("gui.gt6modern.machine.progress", "进度：%1$s / %2$s");
                 translations.put(
