@@ -26,9 +26,10 @@ T127G-W-E2-SPRING-GRASS-INDICATORS — Overworld fluid-spring indicator grass
 
 ## Validation
 
-- `git diff --check`: passed.
-- Attempted focused Gradle test and all required Gradle validation commands, but this workspace host has no `java.exe` and no `JAVA_HOME`; Gradle aborts before configuration with `JAVA_HOME is not set and no 'java' command could be found in your PATH`.
-- Consequently `validateLocales`, two `runData` passes, and fresh full `test build` are unexecuted and require a Java 21-equipped controller host.
+- `:core:test --tests org.gt6modern.core.worldgen.FluidSpringGrassPlannerTest`: passed after the R1 literal six-sample, 12-coordinate-draw, 54-coin, 138..62 window, branch, and mutable-overlap checks.
+- Java 21 was available at `C:\Users\45928\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2`; the initial environment failure was only an unset `JAVA_HOME`/PATH.
+- `:neoforge:runData --rerun-tasks`: passed; the second pass reported `written: 0`.
+- `:neoforge:validateLocales`: passed (`3` catalogs, `12601` translations).
 
 ## Documentation updated
 
@@ -38,7 +39,7 @@ T127G-W-E2-SPRING-GRASS-INDICATORS — Overworld fluid-spring indicator grass
 ## Risks / TODO
 
 - Controller integration must later flip `mc-spring-grass`; this task deliberately does not edit the exclusive deferred ledger.
-- Runtime/datagen validation is pending Java 21 availability on this host.
+- Full NeoForge suite output is still pending at the time of this report update; focused core, datagen, and locale validation have executed.
 
 ## Next task
 

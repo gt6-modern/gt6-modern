@@ -45,8 +45,9 @@ import org.gt6modern.core.worldgen.OverworldFluidSprings;
  * write-order the latch only gated.</p>
  *
  * <p>D106 additionally installs initialized, generated-only spring source
- * BlockEntities at successful floor rolls. Indicator grass remains deferred
- * because no modern GT grass surface exists.</p>
+ * BlockEntities at successful floor rolls. T127G-W-E2 then consumes the
+ * completed body RNG stream for legacy indicator grass. Finite-fluid behavior
+ * and foreign-dimension springs remain outside this slice.</p>
  */
 public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -178,7 +179,9 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                 if (!state.isSolidRender(level, pos)) return FluidSpringGrassPlanner.CellKind.NON_OPAQUE;
                 if (state.is(BlockTags.LOGS)) return FluidSpringGrassPlanner.CellKind.WOOD;
                 if (state.is(BlockTags.LEAVES)) return FluidSpringGrassPlanner.CellKind.LEAVES;
-                return state.is(Blocks.GRASS_BLOCK) ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS
+                return (state.is(Blocks.GRASS_BLOCK) || state.is(
+                    org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get()
+                )) ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS
                     : FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE;
             }
             @Override public void placeIndicator(int x, int y, int z, int type) {
@@ -188,8 +191,10 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                         .defaultBlockState().setValue(org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.KIND,
                             org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.Kind.fromIndicatorType(type)), Block.UPDATE_CLIENTS);
             }
+        // WD.waterLevel() is the top water cell (62), while modern sea level
+        // is the boundary immediately above it (63).
         }, chunk.getMinBlockX(), chunk.getMinBlockZ(), level.getMaxBuildHeight(),
-            level.getSeaLevel(), indicatorType, random);
+            level.getSeaLevel() - 1, indicatorType, random);
     }
 
     interface SpringWorldAccess {

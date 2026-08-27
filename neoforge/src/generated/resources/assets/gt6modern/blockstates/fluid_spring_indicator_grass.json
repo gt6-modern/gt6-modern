@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "kind=brown": {
+      "model": "gt6modern:block/fluid_spring_indicator_grass_brown"
+    },
+    "kind=green": {
+      "model": "gt6modern:block/fluid_spring_indicator_grass_green"
+    },
+    "kind=yellow": {
+      "model": "gt6modern:block/fluid_spring_indicator_grass_yellow"
+    }
+  }
+}
