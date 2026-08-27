@@ -70,6 +70,9 @@ public final class Gt6Items {
         registerColoredClayPitItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> NETHER_CRYSTAL_ITEMS =
         registerNetherCrystalItems();
+    public static Map<ResourceLocation, Supplier<? extends Item>> netherCrystalBlockItems() {
+        return NETHER_CRYSTAL_ITEMS;
+    }
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
     // T127G task 7 (D093): stone-layer block items (8 rocks x 2 hosts).

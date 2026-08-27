@@ -18,6 +18,7 @@ import org.gt6modern.core.worldgen.NetherCrystalCatalog;
 import org.gt6modern.core.worldgen.NetherCrystalGrowth;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.core.registry.NamespacedId;
 
 /** Exact base-Nether port of legacy {@code WorldgenNetherCrystals} L48-L70. */
 public final class Gt6NetherCrystalsFeature extends Feature<NoneFeatureConfiguration> {
@@ -27,7 +28,9 @@ public final class Gt6NetherCrystalsFeature extends Feature<NoneFeatureConfigura
         WorldGenLevel level = context.level();
         if (level.getLevel().dimension() != Level.NETHER) return false;
         ChunkPos chunk = new ChunkPos(context.origin());
-        Random random = new Random(seed(level.getSeed(), chunk.x, chunk.z));
+        Random random = new Random(Gt6NetherRacksFeature.chunkSeed(level.getSeed(),
+            WorldgenLocationAdapter.adapt(Level.NETHER.location()),
+            NamespacedId.parse("gt6modern:nether_crystals"), chunk.x, chunk.z));
         return placeChunk(level, chunk.getMinBlockX(), chunk.getMinBlockZ(),
             level.getMinBuildHeight(), level.getMinBuildHeight() + level.getLevel().dimensionType().logicalHeight(),
             level.getSeed(), random);
@@ -48,14 +51,14 @@ public final class Gt6NetherCrystalsFeature extends Feature<NoneFeatureConfigura
         Block crystal = crystal(meta);
         if (crystal == null || !level.ensureCanWrite(new BlockPos(x, seedY, z))) return false;
         BlockState state = crystal.defaultBlockState();
-        level.setBlock(new BlockPos(x, seedY, z), state, Block.UPDATE_CLIENTS);
+        if (!level.setBlock(new BlockPos(x, seedY, z), state, Block.UPDATE_CLIENTS)) return false;
         NetherCrystalGrowth.grow(x, seedY, z, random::nextInt, new NetherCrystalGrowth.Access() {
             @Override public boolean isAir(int tx, int ty, int tz) {
                 return ty >= minY && ty < logicalCeilingExclusive && level.getBlockState(new BlockPos(tx, ty, tz)).isAir();
             }
             @Override public int crystalNeighbors(int tx, int ty, int tz) {
                 int count = 0;
-                for (Direction direction : Direction.values()) if (level.getBlockState(new BlockPos(tx, ty, tz).relative(direction)).getBlock() == crystal) count++;
+                for (Direction direction : Direction.values()) if (isCrystal(level.getBlockState(new BlockPos(tx, ty, tz).relative(direction)).getBlock())) count++;
                 return count;
             }
             @Override public void placeCrystal(int tx, int ty, int tz) {
@@ -77,5 +80,7 @@ public final class Gt6NetherCrystalsFeature extends Feature<NoneFeatureConfigura
         var supplier = Gt6Blocks.netherCrystalBlocks().get(ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_crystal_" + material));
         return supplier == null ? null : supplier.get();
     }
-    private static long seed(long worldSeed, int x, int z) { return worldSeed ^ ((long) x * 341873128712L) ^ ((long) z * 132897987541L) ^ 0x4e65746865724372L; }
+    static boolean isCrystal(Block block) {
+        return Gt6Blocks.netherCrystalBlocks().values().stream().anyMatch(supplier -> supplier.get() == block);
+    }
 }

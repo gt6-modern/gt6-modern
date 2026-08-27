@@ -55,6 +55,9 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
         org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks()
             .forEach((id, block) -> tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(ResourceKey.create(Registries.BLOCK, id)));
+        org.gt6modern.neoforge.registration.Gt6Blocks.netherCrystalBlocks()
+            .forEach((id, block) -> tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ResourceKey.create(Registries.BLOCK, id)));
     }
 
     private void add(String tagPath, String blockPath) {
