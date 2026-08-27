@@ -44,6 +44,7 @@ public record ToggleSolarPanelPayload(BlockPos targetPos) implements CustomPacke
             || !player.isAlive() || player.isSpectator()
             || player.distanceToSqr(Vec3.atCenterOf(pos)) > 64.0 || !level.mayInteract(player, pos)
             || !(level.getBlockEntity(pos) instanceof MachineBlockEntity panel)) return false;
+        if (panel.solarState() == null) return false;
         panel.toggleSolarStoppedByPlayer();
         return true;
     }

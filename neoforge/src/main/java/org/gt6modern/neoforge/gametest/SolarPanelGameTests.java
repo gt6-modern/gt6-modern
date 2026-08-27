@@ -101,6 +101,12 @@ public final class SolarPanelGameTests {
         if (ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, absolute) || !solar.solarState().stopped()) {
             throw new GameTestAssertException("held main-hand item bypassed solar empty-hand gate");
         }
+        mock.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        BlockPos nonSolarPos = solarPos.east();
+        helper.setBlock(nonSolarPos, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        if (ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, helper.absolutePos(nonSolarPos))) {
+            throw new GameTestAssertException("non-solar machine accepted a solar toggle payload");
+        }
         helper.succeed();
     }
 
