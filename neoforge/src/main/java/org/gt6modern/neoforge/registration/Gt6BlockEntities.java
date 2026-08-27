@@ -21,6 +21,10 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("fluid_spring", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity::new,
+            Set.of(Gt6Blocks.FLUID_SPRING.get()), null));
     public static final Supplier<BlockEntityType<MeasuringPotBlockEntity>> MEASURING_POT =
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "measuring_pot",

@@ -56,7 +56,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         }
         ChunkPos chunk = new ChunkPos(context.origin());
         int floorY = level.getMinBuildHeight();
-        LavaPlacementAccess access = new LavaPlacementAccess() {
+        LavaPlacementAccess access = new WorldGenSpringAccess() {
             @Override
             public BlockState blockState(int x, int y, int z) {
                 return level.getBlockState(new BlockPos(x, y, z));
@@ -93,6 +93,15 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                     new BlockPos(x, y, z), bodyState, Block.UPDATE_CLIENTS
                 );
             }
+            @Override public void placeSpring(int x, int y, int z, FluidSpringDefinition spring) {
+                BlockPos pos = new BlockPos(x, y, z);
+                if (level.ensureCanWrite(pos) && level.setBlock(pos,
+                        org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get()
+                            .defaultBlockState(), Block.UPDATE_CLIENTS)
+                    && level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source) {
+                    source.initialize(spring);
+                }
+            }
         };
         // Legacy L66-L67: the spring requires bedrock at the chunk center
         // of the floor layer (Nether bedrock floor y0).
@@ -121,7 +130,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                 chunk.getMinBlockZ(),
                 chunk.getMaxBlockZ(),
                 floorY,
-                bodyBlock.defaultBlockState()
+                bodyBlock.defaultBlockState(), random, spring
             );
         }
         return false;
@@ -140,7 +149,9 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         int minZ,
         int maxZ,
         int floorY,
-        BlockState bodyState
+        BlockState bodyState,
+        Random random,
+        FluidSpringDefinition spring
     ) {
         boolean bodyPlaced = false;
         for (int i = 0; i <= 6; i++) {
@@ -159,10 +170,22 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                             bodyPlaced |= access.setBody(x, bodyY, z, bodyState);
                         }
                     }
+                    if (spring.hasSpringFluid() && i > 2 && random.nextInt(16) == 0
+                        && isExactBedrock(access.blockState(x, floorY, z))
+                        && access instanceof WorldGenSpringAccess worldAccess) {
+                        worldAccess.placeSpring(x, floorY, z, spring);
+                    }
                 }
             }
         }
         return bodyPlaced;
+    }
+
+    // Legacy body-only test seam retained for the previous D101 coverage.
+    static boolean placeBody(LavaPlacementAccess access, int minX, int maxX, int minZ, int maxZ,
+                             int floorY, BlockState bodyState) {
+        return placeBody(access, minX, maxX, minZ, maxZ, floorY, bodyState,
+            new Random(0L), NetherLavaSprings.LAVA);
     }
 
     static boolean supportsDimension(ResourceKey<Level> dimension) {
@@ -210,6 +233,10 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         boolean setSeal(int x, int y, int z, BlockState sealState);
 
         boolean setBody(int x, int y, int z, BlockState bodyState);
+    }
+
+    private interface WorldGenSpringAccess extends LavaPlacementAccess {
+        void placeSpring(int x, int y, int z, FluidSpringDefinition spring);
     }
 
     private static long chunkSeed(

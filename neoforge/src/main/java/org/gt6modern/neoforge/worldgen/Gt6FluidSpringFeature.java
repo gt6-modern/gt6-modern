@@ -91,7 +91,7 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             if (random.nextInt(spring.probability()) != 0) {
                 continue;
             }
-            placeBody(level, chunk, floorY, spring);
+            placeBody(level, chunk, floorY, spring, random);
             return true;
         }
         return false;
@@ -111,7 +111,8 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
         WorldGenLevel level,
         ChunkPos chunk,
         int floorY,
-        FluidSpringDefinition spring
+        FluidSpringDefinition spring,
+        Random random
     ) {
         Block bodyBlock = org.gt6modern.neoforge.registration.Gt6Blocks
             .fluidBodyBlock(spring.bodyBlock());
@@ -145,6 +146,19 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                         // cell (stone included) with the fluid block.
                         if (level.ensureCanWrite(target)) {
                             level.setBlock(target, bodyState, Block.UPDATE_CLIENTS);
+                        }
+                    }
+                    // Exact legacy L77-L79 order: every i>2 cell consumes the
+                    // roll before testing whether its floor is still bedrock.
+                    if (spring.hasSpringFluid() && i > 2 && random.nextInt(16) == 0) {
+                        target.set(x, floorY, z);
+                        if (level.getBlockState(target).is(Blocks.BEDROCK)
+                            && level.ensureCanWrite(target)
+                            && level.setBlock(target, org.gt6modern.neoforge.registration.Gt6Blocks
+                                .FLUID_SPRING.get().defaultBlockState(), Block.UPDATE_CLIENTS)) {
+                            if (level.getBlockEntity(target) instanceof FluidSpringBlockEntity source) {
+                                source.initialize(spring);
+                            }
                         }
                     }
                 }

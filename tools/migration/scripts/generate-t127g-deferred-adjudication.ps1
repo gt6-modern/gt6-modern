@@ -373,9 +373,8 @@ $it = New-Adj 'ss-stonelayers' 'foreign-dim-membership-umbrella' (New-Ref $loade
 $it.dims = $stonelayers[0].dims
 $items.Add($it)
 
-# --- 21. machine-domain DEFERRED-MACHINE items (12) -------------------------
+# --- 21. machine-domain deferred items; fluid spring migrated by E1 ---------
 $machines = @(
-  @{ id='mc-fluid-spring-te';       line=77;  file='src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java'; sym='MultiTileEntityFluidSpring L77-109'; what='spring TileEntity infinite reproduction + activation when uncovered'; dep='machine/TE domain batch' },
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='fluid-spring indicator grass block (D096(d))'; dep='plant surface batch' },
   @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
   @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
@@ -393,6 +392,8 @@ foreach ($m in $machines) {
   $it.deferredBatch = $m.dep
   $items.Add($it)
 }
+$it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
+$items.Add($it)
 Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 12
 
 # --- summary + output --------------------------------------------------------
