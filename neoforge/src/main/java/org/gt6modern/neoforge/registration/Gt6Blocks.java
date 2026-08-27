@@ -587,7 +587,8 @@ public final class Gt6Blocks {
             () -> new org.gt6modern.neoforge.block.GlowtusBlock(
                 BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
                     .sound(SoundType.GRASS).noCollission().noOcclusion()
-                    .lightLevel(state -> 7)
+                    // BlockGlowtus.java L51-L52: no opacity, light value 15.
+                    .lightLevel(state -> 15)
             )
         );
         if (blocks.put(ResourceLocation.fromNamespaceAndPath(

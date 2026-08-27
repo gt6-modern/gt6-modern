@@ -3554,7 +3554,7 @@
         "line": 641,
         "symbol": "spring indicator grass"
       },
-      "rationale": "fluid-spring indicator grass block (D096(d)); depends on the plant surface batch",
+      "rationale": "fluid-spring indicator grass block (D096(d))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3567,7 +3567,7 @@
         "line": 141,
         "symbol": "WorldgenOresBedrock L141-142"
       },
-      "rationale": "unminable bedrock-ore floor blocks (D091(b)); depends on the machine block family batch",
+      "rationale": "unminable bedrock-ore floor blocks (D091(b))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3580,7 +3580,7 @@
         "line": 147,
         "symbol": "WorldgenOresBedrock L147-177"
       },
-      "rationale": "bedrock-ore indicator flowers (D091(b)); depends on the plant surface batch",
+      "rationale": "bedrock-ore indicator flowers (D091(b))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3593,7 +3593,7 @@
         "line": 130,
         "symbol": "stone-layer indicator rocks 1/128"
       },
-      "rationale": "stone-layer indicator rocks 1/128 (D095(d)/D096); depends on the decoration indicator batch",
+      "rationale": "stone-layer indicator rocks 1/128 (D095(d)/D096)",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3606,7 +3606,7 @@
         "line": 879,
         "symbol": "random small gems 1/100"
       },
-      "rationale": "random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES); depends on the loot/scatter batch",
+      "rationale": "random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES)",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3619,7 +3619,7 @@
         "line": 367,
         "symbol": "StoneLayer setNoDeep L367/L369/L371"
       },
-      "rationale": "setNoDeep substitution semantics (D096); depends on the stone-layer completion batch",
+      "rationale": "setNoDeep substitution semantics (D096)",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3632,7 +3632,7 @@
         "line": 615,
         "symbol": "tree growth/saplings/tree tap/resin/maple syrup"
       },
-      "rationale": "tree growth interactions (D097(d)); depends on the machine/interaction domain batch",
+      "rationale": "tree growth interactions (D097(d))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3645,12 +3645,12 @@
         "line": 633,
         "symbol": "bush berry"
       },
-      "rationale": "bush berry picking/maturity (D097(d)); depends on the interaction domain batch",
+      "rationale": "bush berry picking/maturity (D097(d))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "client asset batch",
+      "decision": "D109",
       "id": "mc-glowtus-light",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3658,8 +3658,8 @@
         "line": 632,
         "symbol": "glowtus light"
       },
-      "rationale": "glowtus client light assets (D097(d)); depends on the client asset batch",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3671,7 +3671,7 @@
         "line": 800,
         "symbol": "WD.setSmallOre alt hosts"
       },
-      "rationale": "small-ore gravel/sand/netherrack/endstone host variants (D092(c)); depends on the host-variant block batch",
+      "rationale": "small-ore gravel/sand/netherrack/endstone host variants (D092(c))",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3684,7 +3684,7 @@
         "line": 775,
         "symbol": "custom-slot config templates L775/L883/L928"
       },
-      "rationale": "custom worldgen slot config templates; count 0 by default in clean installs; depends on the config surface batch",
+      "rationale": "custom worldgen slot config templates; count 0 by default in clean installs",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3728,9 +3728,9 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 11,
+      "DEFERRED-MACHINE": 10,
       "DEFERRED-MATERIAL": 48,
-      "MIGRATED_NOW": 19,
+      "MIGRATED_NOW": 20,
       "PHASE_13_COMPAT": 139
     },
     "totalItems": 217

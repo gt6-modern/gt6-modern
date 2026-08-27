@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * places {@code meta = rnd(16)}).
  *
  * <p>The 16 visual variants survive as the {@code variant} blockstate
- * property so the worldgen RNG draw stays observable in the blockstate;
- * the client light-emission/rendering assets are deferred to the asset
- * batch (D097, like the task-9 spring body blocks).</p>
+ * property so the worldgen RNG draw stays observable in the blockstate.
+ * D109 maps every legacy colour to its exact imported cross-model texture;
+ * light emission is supplied by the registered block properties.</p>
  */
 public class GlowtusBlock extends Block {
     /** The legacy meta range 0-15. */

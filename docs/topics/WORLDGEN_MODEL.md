@@ -894,7 +894,8 @@ only the fallback roll can fire.
 biome multiplier ladder; grass/dirt contact; the block drops the
 vanilla stick — legacy MTE 32756), glowtus (jungle-gated; water contact
 with air above; the flower one above the water with a random 0-15
-variant blockstate — legacy 16 metas) and bush (plains/woods; the
+variant blockstate, exact legacy-colour cross model, and light level 15 —
+legacy 16 metas; D109) and bush (plains/woods; the
 core+spread+side geometry of WorldgenBushes with grass converting to
 dirt; the berry is the clean-install BushesGT default, string —
 CS.java L1590, D097(d)).

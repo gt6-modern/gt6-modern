@@ -79,8 +79,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
         ));
         // T127G task 10 (D097): decoration blocks. Plain placeholder cubes
-        // for everything except the pillar logs (axis variants) and the
-        // glowtus (the 16-variant property reuses one placeholder model).
+        // for everything except the pillar logs (axis variants) and Glowtus.
         Gt6Blocks.decorBlocks().forEach((id, block) -> {
             String path = id.getPath();
             if (block.get() instanceof net.minecraft.world.level.block.RotatedPillarBlock) {
@@ -92,12 +91,27 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
                 simpleBlockItem(block.get(), side);
             } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock glowtus) {
-                ModelFile flower = models().cross(path, mcLoc("block/red_mushroom"));
+                // Textures.BlockIcons.GLOWTUS / CS.java DYE_INDEX order, D109.
+                String[] colors = {
+                    "black", "red", "green", "brown", "blue", "purple", "cyan",
+                    "light_gray", "gray", "pink", "lime", "yellow", "light_blue",
+                    "magenta", "orange", "white"
+                };
+                ModelFile[] flowers = new ModelFile[colors.length];
+                for (int variant = 0; variant < colors.length; variant++) {
+                    flowers[variant] = models().cross(
+                        path + "_" + colors[variant],
+                        modLoc("block/glowtus/" + colors[variant])
+                    );
+                }
                 getVariantBuilder(glowtus).forAllStates(state ->
                     net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
-                        .modelFile(flower).build()
+                        .modelFile(flowers[state.getValue(
+                            org.gt6modern.neoforge.block.GlowtusBlock.VARIANT
+                        )]).build()
                 );
-                simpleBlockItem(block.get(), flower);
+                // BlockItems have no blockstate: keep the legacy default meta 0/black explicit.
+                simpleBlockItem(block.get(), flowers[0]);
             } else {
                 simpleBlockWithItem(
                     block.get(), models().cubeAll(path, mcLoc("block/stone"))

@@ -1338,3 +1338,11 @@ Do not record routine implementation details.
 - **Randomness:** legacy consumes the caller's shared RNG; modern deliberately uses the repository's dimension-and-feature-scoped chunk seed so sibling modifiers cannot perturb it. Given the same `Random`, the production planner and an independent legacy oracle have identical gate→x16→z16→waterline/contact/noise→seed→1500×5 traces.
 - **Audit:** the audit schema has only a decoration carrier for these twelve world-placed blocks. That classification is not their gameplay identity: they are the unique 12-member CrystalOres family, registered as harvestable ore blocks with component-backed `ore_raw` drops.
 - **Loot:** CrystalOres use `.noLootTable()` because their production `getDrops` override is the sole loot path; generated loot JSON is intentionally absent. The override rejects missing/incorrect tools before calculating Fortune, material component, or XP.
+
+### D109 — Glowtus exact legacy light assets
+
+- **Status:** Accepted implementation; pending independent review
+- **Date:** 2026-08-27
+- **Task:** T127G-W-G1-GLOWTUS-LIGHT-ASSETS
+- **Decision:** `gt6modern:glowtus` preserves the existing state values 0..15 in the pinned `CS.java` dye order and maps each state to an individual generated cross model using the corresponding exact CC0 `GLOWTUS_*.png` legacy asset. The BlockItem deliberately uses the default state/model (0, black), because it carries no blockstate. The block remains no-collision and non-occluding and restores `BlockGlowtus.getLightValue()` = 15 for every state.
+- **Ledger:** Only `mc-glowtus-light` flips from `DEFERRED-MACHINE` to `MIGRATED_NOW`; generated totals are 217 rows: 20 / 48 / 10 / 139 by ruling order.
