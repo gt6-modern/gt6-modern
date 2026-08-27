@@ -141,16 +141,20 @@ class SpecializedCoverAssetLockTest {
             "returnvisual.fields().value(ResourceFilterCoverBehavior.MODE_FIELD).map(ResourceFilterMode.BLACKLIST.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";",
             withoutWhitespace(methodBody(renderer, "private static String filterMode("))
         );
-        assertTrue(withoutWhitespace(methodBody(
-            renderer, "if (ShutterCoverBehavior.ID.equals(visual.id()))"
-        )).contains(
-            "Stringmode=visual.fields().value(ShutterCoverBehavior.MODE_FIELD).map(ShutterMode.INVERTED.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";"
-        ));
+        assertEquals(
+            "Stringmode=visual.fields().value(ShutterCoverBehavior.MODE_FIELD).map(ShutterMode.INVERTED.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";renderLayer(poseStack,buffers,texture(\"shutter/\"+mode),1,packedLight,packedOverlay);return;",
+            withoutWhitespace(methodBody(
+                renderer, "if (ShutterCoverBehavior.ID.equals(visual.id()))"
+            ))
+        );
         assertEquals(
             "returnvisual.fields().value(\"signal\").map(value->{try{returnMath.max(0,Math.min(15,Integer.parseInt(value)));}catch(NumberFormatExceptionexception){return0;}}).orElse(0);",
             withoutWhitespace(methodBody(renderer, "private static int redstoneSignal("))
         );
-        assertTrue(renderer.contains("\"block/legacy/cover/\" + path"));
+        assertEquals(
+            "returnResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,\"block/legacy/cover/\"+path);",
+            withoutWhitespace(methodBody(renderer, "private static ResourceLocation texture("))
+        );
     }
 
     private static Asset asset(String modern, String legacy, String sha256) {
