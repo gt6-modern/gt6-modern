@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.Random;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.FluidSpringDefinition;
+import org.gt6modern.core.worldgen.FluidSpringGrassPlanner;
 import org.gt6modern.core.worldgen.OverworldFluidSprings;
 
 /**
@@ -90,6 +92,7 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                 continue;
             }
             placeBody(level, chunk, floorY, spring, random);
+            placeIndicatorGrass(level, chunk, spring.indicatorType(), random);
             return true;
         }
         return false;
@@ -164,6 +167,29 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
         }
         access.setBlock(original);
         return false;
+    }
+
+    static void placeIndicatorGrass(WorldGenLevel level, ChunkPos chunk, int indicatorType, Random random) {
+        FluidSpringGrassPlanner.place(new FluidSpringGrassPlanner.Access() {
+            @Override public FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) {
+                BlockPos pos = new BlockPos(x, y, z); BlockState state = level.getBlockState(pos);
+                if (!state.getFluidState().isEmpty()) return FluidSpringGrassPlanner.CellKind.LIQUID;
+                if (state.is(Blocks.FARMLAND)) return FluidSpringGrassPlanner.CellKind.FARMLAND;
+                if (!state.isSolidRender(level, pos)) return FluidSpringGrassPlanner.CellKind.NON_OPAQUE;
+                if (state.is(BlockTags.LOGS)) return FluidSpringGrassPlanner.CellKind.WOOD;
+                if (state.is(BlockTags.LEAVES)) return FluidSpringGrassPlanner.CellKind.LEAVES;
+                return state.is(Blocks.GRASS_BLOCK) ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS
+                    : FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE;
+            }
+            @Override public void placeIndicator(int x, int y, int z, int type) {
+                BlockPos pos = new BlockPos(x, y, z);
+                if (level.ensureCanWrite(pos)) level.setBlock(pos,
+                    org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get()
+                        .defaultBlockState().setValue(org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.KIND,
+                            org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.Kind.fromIndicatorType(type)), Block.UPDATE_CLIENTS);
+            }
+        }, chunk.getMinBlockX(), chunk.getMinBlockZ(), level.getMaxBuildHeight(),
+            level.getSeaLevel(), indicatorType, random);
     }
 
     interface SpringWorldAccess {

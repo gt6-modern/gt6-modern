@@ -32,6 +32,15 @@ import org.gt6modern.neoforge.block.SurfaceRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    public static final ResourceLocation FLUID_SPRING_INDICATOR_GRASS_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid_spring_indicator_grass");
+    public static final Supplier<org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock>
+        FLUID_SPRING_INDICATOR_GRASS = Gt6Registries.BLOCKS.register(
+            FLUID_SPRING_INDICATOR_GRASS_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock(
+                BlockBehaviour.Properties.of().strength(0.6F).sound(SoundType.GRASS)
+            )
+        );
     public static final ResourceLocation FLUID_SPRING_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid_spring");
     public static final Supplier<org.gt6modern.neoforge.worldgen.FluidSpringBlock> FLUID_SPRING =
@@ -801,6 +810,10 @@ public final class Gt6Blocks {
                 "Expected 6 fluid-spring body Blocks, found "
                     + FLUID_BODY_BLOCKS.size()
             );
+        }
+        if (!FLUID_SPRING_INDICATOR_GRASS_ID.equals(BuiltInRegistries.BLOCK.getKey(
+                FLUID_SPRING_INDICATOR_GRASS.get()))) {
+            throw new IllegalStateException("Fluid spring indicator grass registry mismatch");
         }
         // T127G task 10 (D097) + W-I3a (D101): 32 decoration blocks
         // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree

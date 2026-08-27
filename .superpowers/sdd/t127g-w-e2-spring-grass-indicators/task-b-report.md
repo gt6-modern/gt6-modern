@@ -1,0 +1,52 @@
+## Task
+
+T127G-W-E2-SPRING-GRASS-INDICATORS — Overworld fluid-spring indicator grass
+
+## Changed
+
+- Added pure-core `FluidSpringGrassPlanner`: six interior samples, exact top-down scan bounds and branch order, and all nine Boolean draws after each eligible center.
+- Added the dedicated three-state `fluid_spring_indicator_grass` platform block and generated blockstate/models/locales.
+- Wired the indicator planner immediately after `Gt6FluidSpringFeature.placeBody` using that same `Random` instance. Type 1 maps to yellow (legacy meta 4), type 2 to brown (meta 5), and type 3 to green (meta 0).
+
+## Legacy references
+
+- `legacy-reference/src/main/java/gregtech/loaders/b/Loader_Worldgen.java:L782-L788`
+- `legacy-reference/src/main/java/gregtech/worldgen/WorldgenFluidSpring.java:L82-L100`
+- `legacy-reference/src/main/java/gregapi/data/CS.java:L1694` (`plantableGrass` is exact vanilla grass).
+
+## Behavior preserved
+
+- All seven Overworld definitions retain their reviewed indicator types: four oils type 2, natural gas and lava type 1, geothermal water type 3.
+- Body RNG draws complete before the same stream begins the six grass samples; each eligible center consumes exactly nine Boolean draws even when a neighboring cell is not plantable.
+- Liquid/farmland stop; non-opaque/wood/leaves continue; other opaque and non-plantable contacts stop; only exact grass blocks are replaceable.
+
+## Intentional differences
+
+- The modern dedicated state block represents the three legacy metadata values; its initial presentation uses vanilla textures rather than importing legacy art.
+
+## Validation
+
+- `git diff --check`: passed.
+- Attempted focused Gradle test and all required Gradle validation commands, but this workspace host has no `java.exe` and no `JAVA_HOME`; Gradle aborts before configuration with `JAVA_HOME is not set and no 'java' command could be found in your PATH`.
+- Consequently `validateLocales`, two `runData` passes, and fresh full `test build` are unexecuted and require a Java 21-equipped controller host.
+
+## Documentation updated
+
+- No shared mapping/decision/ledger document was edited: `tools/migration`, `migration/generated/t127g-deferred-adjudication.json`, `docs/DECISIONS.md`, and `docs/LEGACY_MAPPING.md` are externally owned/excluded.
+- The deferred ledger's L641 spring-grass reference is known incorrect and intentionally left untouched, as directed.
+
+## Risks / TODO
+
+- Controller integration must later flip `mc-spring-grass`; this task deliberately does not edit the exclusive deferred ledger.
+- Runtime/datagen validation is pending Java 21 availability on this host.
+
+## Next task
+
+Controller-selected follow-up; do not begin it here.
+
+## Self-assessment
+
+1. Compliance: seven types ✅; same RNG after body ✅; six samples/bounds/nine coins/branch classes/fixed seed/mutation-oriented core tests ✅; no TE, finite fluid, Glowtus, external dimension, or ledger scope expansion ✅.
+2. Deviation: no Gradle execution due to absent Java runtime; no shared-document changes due to explicit exclusion.
+3. Risk points: visual placeholder fidelity; platform compilation and datagen remain unverified locally.
+4. Improvement: provide Java 21 in each designated implementer worktree before dispatch when fresh full-build evidence is required.

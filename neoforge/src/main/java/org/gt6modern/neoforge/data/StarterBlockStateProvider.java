@@ -24,6 +24,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // deliberately has no item model because the block has no BlockItem.
         simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
             models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
+        var indicator = Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get();
+        var green = models().cubeBottomTop("fluid_spring_indicator_grass_green", mcLoc("block/dirt"), mcLoc("block/grass_block_side"), mcLoc("block/grass_block_top"));
+        var yellow = models().cubeBottomTop("fluid_spring_indicator_grass_yellow", mcLoc("block/dirt"), mcLoc("block/sandstone"), mcLoc("block/sand"));
+        var brown = models().cubeBottomTop("fluid_spring_indicator_grass_brown", mcLoc("block/dirt"), mcLoc("block/dirt"), mcLoc("block/coarse_dirt"));
+        getVariantBuilder(indicator).forAllStates(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder().modelFile(switch (state.getValue(org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.KIND)) { case GREEN -> green; case YELLOW -> yellow; case BROWN -> brown; }).build());
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
         ));
