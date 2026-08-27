@@ -679,8 +679,9 @@ tails plus the ~115 mod-hosted or vanilla-stone-collapsed entries stay with
 the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
-layer-interface conversion ores are task 8; indicator rocks, random small
-gems and the mNoDeep deepslate substitution are deferred with them.
+layer-interface conversion ores are task 8; indicator rocks remain a later
+slice, while W-F4 activates random small gems. D118 subsequently activates the sulfur and lignite
+mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
 
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
@@ -704,10 +705,10 @@ replacement: stratum interiors would use the layer's inline table (all 8
 migrated rocks still have empty tables — the 156 inline sites defer with
 their layers), stratum interfaces use the directed conversion map, and
 deepslate-family hosts use the DEEPSLATE special table first, falling
-through to the stratum tables when no site fires (D095(a): legacy gated
-that table on the selected layer carrying mNoDeep below Y 24, which none
-of the 8 rocks does, so the host-based split is the only way the table
-can be live at all in the modern deepslate zone). Chances keep the exact
+through to the stratum tables when no site fires (D095(a): the physical-host
+split generalizes the legacy selected-layer mNoDeep gate for the modern
+deepslate zone; D118 also restores that original gate when the current
+window slot is the DEEPSLATE sentinel). Chances keep the exact
 legacy semantics: every site's chance is U/n with U = 648648000
 (CS.java L120), re-derived by the same integer division as the compiled
 constants, and the roll order is band short-circuit → one
@@ -730,8 +731,23 @@ clean-install parity). 8 primaries register T120-verbatim
 yellow limonite; Mithril's fictional Magic component follows the D081
 precedent), extending the ore-block surface 332 → 348. Still deferred
 with the next layer batches: the 156 inline sites, the interface pairs of
-unmigrated rocks, indicator rocks (1/128), random small gems (1/100),
-the mNoDeep substitution itself and the per-layer config gating.
+unmigrated rocks, indicator rocks (1/128), the KNO3 mNoDeep entry and the
+per-layer config gating. W-F4/PR #21 already activates the 1/100 random-small-
+gem fallback through the production selector/orchestrator path.
+
+D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
+(L371) entries, bringing this slice from 27 to 29 definitions without
+inventing sulfur/lignite stone blocks. The raw layer identity remains sulfur
+or lignite above the noDeep boundary, but initial seven-window slots replace
+either entry with the DEEPSLATE sentinel unconditionally and rolling slots do
+so only when their candidate Y is strictly below 24 (WorldgenStoneLayers
+L75-L78/L193-L196). A sentinel current slot consults the DEEPSLATE special
+ore table even on an ordinary stone-family host, then falls through
+the established selector/random-gem/replacement order. Final replacement is
+vanilla Deepslate while the sentinel is active; otherwise the clean-install
+fallback is the registered Granite host. KNO3 (L369) is cataloged as
+`potassium_nitrate` but is not in the runtime material registry, so its
+adjacent entry remains explicitly deferred.
 
 ## Overworld surface rocks (W-F1, D094)
 
@@ -806,9 +822,10 @@ wall sealing, and the one-per-chunk bedrock-ore mutual exclusion expressed
 through feature order (the `add_overworld_fluid_springs` modifier sorts
 between the bedrock-ore and small-ore modifiers, mirroring the legacy
 "after Bedrock Ores" registration order) only — a block probe was tried and rejected because the task-8 stone-layer deepslate-zone ores are indistinguishable from a deposit; the ≈0.015%-of-chunks co-occurrence is accepted. The infinite
-spring TE and the indicator grass are deferred (machine domain / no GT grass
-surface, D091 precedents) — the body-only shape equals the legacy
-config-off `mSpringFluid == NF` install. The audit tracks the six body
+spring TE is active through W-E1, and W-E2 continues the post-body RNG stream
+into the six-sample, 138..62 scan, 1/9 coin indicator-grass planner with the
+legacy type 1/2/3 → yellow/brown/green mapping. The nine foreign-dimension
+springs and finite-fluid metadata branch remain deferred. The audit tracks the six body
 blocks in `GT6_SPRING_FLUID_BODIES` so the deterministic digest covers
 spring generation; both drivers count them separately from the ore total.
 

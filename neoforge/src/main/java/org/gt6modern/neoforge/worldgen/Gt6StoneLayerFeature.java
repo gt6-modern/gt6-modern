@@ -54,10 +54,11 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * bare entries keep empty tables),
  * stratum interfaces consult the conversion-ore map, and deepslate-family
  * hosts consult the DEEPSLATE special table first and then fall through
- * to the stratum tables (D095 intentional difference — legacy gated the
- * deepslate table on {@code mNoDeep} layers below Y&lt;24, and none of the
- * migrated layers carries the flag; without the fall-through every
- * low-band interface site would be dead in the modern deepslate zone).
+ * to the stratum tables (D095 intentional difference). D118 additionally
+ * restores the legacy trigger when the current window slot is an
+ * {@code mNoDeep}-derived DEEPSLATE sentinel on an ordinary stone host;
+ * without D095's fall-through every low-band interface site would be dead
+ * in the modern deepslate zone.
  * Ore blocks resolve host-aware through {@link OreBlockResolver}; a
  * failed resolution falls through to the next site exactly like the
  * legacy {@code placeBlock} failure. Biome groups match through the
@@ -141,7 +142,10 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                     StoneLayerDefinition layer = layers.get(
                         noise.index(x, y, z, layers.size())
                     );
-                    boolean noDeepSubstitution = StoneLayerNoDeepSubstitution.isDeepslate(window[3]);
+                    MaterialId currentWindowMaterial = window[3];
+                    boolean deepslateOreSites = usesDeepslateOreSites(
+                        deepslateHost, currentWindowMaterial
+                    );
                     int blockY = y;
                     StoneLayerBlockOrchestrator.Outcome outcome =
                         StoneLayerBlockOrchestrator.place(
@@ -151,7 +155,7 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                             randomSmallGemGate,
                             randomSmallGemCandidates,
                             () -> StoneLayerOreSelector.select(
-                                deepslateHost,
+                                deepslateOreSites,
                                 window[0], window[1], window[5], window[6],
                                 layer.inlineSites(),
                                 blockY,
@@ -165,7 +169,7 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                                 resolver, level, target, host, material, true
                             ),
                             () -> replaceLayerStone(
-                                level, target, host, layer, deepslateHost, noDeepSubstitution
+                                level, target, host, layer, deepslateHost, currentWindowMaterial
                             )
                         );
                     if (outcome == StoneLayerBlockOrchestrator.Outcome.STONE_REPLACED) {
@@ -232,23 +236,38 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         BlockState host,
         StoneLayerDefinition layer,
         boolean deepslateHost,
-        boolean noDeepSubstitution
+        MaterialId currentWindowMaterial
     ) {
-        if (noDeepSubstitution) {
-            return host.getBlock() != net.minecraft.world.level.block.Blocks.DEEPSLATE
-                && level.ensureCanWrite(target)
-                && level.setBlock(
-                    target,
-                    net.minecraft.world.level.block.Blocks.DEEPSLATE.defaultBlockState(),
-                    Block.UPDATE_CLIENTS
-                );
-        }
-        NamespacedId blockId = deepslateHost ? layer.deepslateBlock() : layer.stoneBlock();
-        Block block = lookupBlock(blockId);
+        Block block = resolveLayerTargetBlock(layer, deepslateHost, currentWindowMaterial);
         return block != null
             && host.getBlock() != block
             && level.ensureCanWrite(target)
             && level.setBlock(target, block.defaultBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * D095 keeps the host-aware 1.21.1 deepslate-table generalization; D118
+     * additionally restores the legacy current-layer {@code mNoDeep}
+     * sentinel trigger on ordinary stone-family hosts.
+     */
+    static boolean usesDeepslateOreSites(
+        boolean deepslateHost,
+        MaterialId currentWindowMaterial
+    ) {
+        return deepslateHost || StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial);
+    }
+
+    /** Production-used target resolver for ordinary and mNoDeep layers. */
+    static Block resolveLayerTargetBlock(
+        StoneLayerDefinition layer,
+        boolean deepslateHost,
+        MaterialId currentWindowMaterial
+    ) {
+        if (StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial)) {
+            return net.minecraft.world.level.block.Blocks.DEEPSLATE;
+        }
+        NamespacedId blockId = deepslateHost ? layer.deepslateBlock() : layer.stoneBlock();
+        return lookupBlock(blockId);
     }
 
     static MaterialId initialWindowMaterial(

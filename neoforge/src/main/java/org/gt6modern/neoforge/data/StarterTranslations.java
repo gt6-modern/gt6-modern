@@ -175,7 +175,9 @@ public final class StarterTranslations {
         boolean chinese = locale.equals(ZH_CN);
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
-            String path = definition.material().value().path();
+            // D118 noDeep entries keep sulfur/lignite as semantic materials,
+            // but their clean-install physical presentation is Granite.
+            String path = definition.stoneBlock().path();
             String english = stoneLayerEnglishName(path);
             String chineseName = stoneLayerChineseName(path);
             translations.put(

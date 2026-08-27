@@ -339,7 +339,7 @@ $items.Add($it)
 # --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=96; what='stone-layer grouped site remainder (123 adds - 27 migrated)' },
+  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
@@ -348,6 +348,10 @@ foreach ($g in $grouped) {
   $it.specialCase = ("grouped count lock: " + $g.count)
   $items.Add($it)
 }
+Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+  $_.id -eq 'sl-group-site-remainder' -and
+  $_.specialCase -eq 'grouped count lock: 94'
+}).Count 1
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -377,14 +381,25 @@ $it = New-Adj 'ss-stonelayers' 'foreign-dim-membership-umbrella' (New-Ref $loade
 $it.dims = $stonelayers[0].dims
 $items.Add($it)
 
-# --- 21. machine-domain deferred items; fluid spring migrated by E1 ---------
+# --- 21. stone-layer mNoDeep split (W-D3 / D118) ----------------------------
+$it = New-Adj 'sl-nodeep-ready-sulfur-lignite' 'stone-layer-nodeep' (New-Ref $loaderFile 367 'StoneLayer setNoDeep sulfur L367 + lignite L371') 'MIGRATED_NOW' 'T127G-W-D3 D118: the runtime-registered sulfur and lignite Granite-hosted layers preserve initial-seven unconditional and rolling candidate-Y<24 substitution to the DEEPSLATE sentinel'
+$it.decision = 'D118'
+$items.Add($it)
+$it = New-Adj 'sl-nodeep-potassium-nitrate' 'stone-layer-nodeep' (New-Ref $loaderFile 369 'StoneLayer setNoDeep MT.KNO3') 'DEFERRED-MATERIAL' 'The third adjacent mNoDeep layer remains deferred because MT.KNO3 / potassium_nitrate is cataloged but not registered in the modern runtime material set; D118 deliberately migrates only sulfur and lignite'
+$it.unlockMaterial = 'potassium_nitrate'
+$it.deferredBatch = 'potassium-nitrate runtime material batch'
+$items.Add($it)
+Assert-Count 'stone-layer-nodeep items' @($items | Where-Object {
+  $_.category -eq 'stone-layer-nodeep'
+}).Count 2
+
+# --- 22. machine-domain adjudication; completed slices stay migrated --------
 $machines = @(
-  @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='fluid-spring indicator grass block (D096(d))'; dep='plant surface batch' },
+  @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-E2' },
   @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
   @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
-  @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES)'; dep='loot/scatter batch' },
-  @{ id='mc-set-nodeep';            line=367; file=$loaderFile; sym='StoneLayer setNoDeep L367/L369/L371'; what='setNoDeep substitution semantics (D096)'; dep='stone-layer completion batch' },
+  @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
@@ -400,7 +415,7 @@ foreach ($m in $machines) {
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
 $items.Add($it)
-Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 12
+Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 11
 
 # --- summary + output --------------------------------------------------------
 $byRuling = @{}; $byCategory = @{}
@@ -417,7 +432,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total' $items.Count 217
+Assert-Count 'adjudication total after D118 split' $items.Count 218
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -430,10 +445,36 @@ Assert-Count 'Glowtus-only D109 migrated row' @($items | Where-Object {
 Assert-Count 'D109 must not leave Glowtus deferred' @($items | Where-Object {
   $_.id -eq 'mc-glowtus-light' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D117' $byRuling['MIGRATED_NOW'] 22
-Assert-Count 'DEFERRED-MATERIAL total after D117' $byRuling['DEFERRED-MATERIAL'] 46
-Assert-Count 'DEFERRED-MACHINE total after D109' $byRuling['DEFERRED-MACHINE'] 10
-Assert-Count 'PHASE_13_COMPAT total after D109' $byRuling['PHASE_13_COMPAT'] 139
+Assert-Count 'W-E2 spring grass migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-spring-grass' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-W-E2'
+}).Count 1
+Assert-Count 'W-E2 must not leave spring grass deferred' @($items | Where-Object {
+  $_.id -eq 'mc-spring-grass' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-random-small-gems' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-W-F4'
+}).Count 1
+Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
+  $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
+  $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
+}).Count 1
+Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
+  $_.id -eq 'sl-nodeep-potassium-nitrate' -and
+  $_.ruling -eq 'DEFERRED-MATERIAL' -and
+  $_.unlockMaterial -eq 'potassium_nitrate'
+}).Count 1
+Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
+  $_.id -eq 'mc-set-nodeep'
+}).Count 0
+Assert-Count 'MIGRATED_NOW total after D118 and completed-slice reconciliation' $byRuling['MIGRATED_NOW'] 25
+Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
+Assert-Count 'PHASE_13_COMPAT total after D118' $byRuling['PHASE_13_COMPAT'] 139
 
 $out = [ordered]@{
   schemaVersion = 1

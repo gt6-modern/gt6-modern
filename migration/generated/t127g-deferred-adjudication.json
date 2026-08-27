@@ -3401,9 +3401,9 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 27 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 96"
+      "specialCase": "grouped count lock: 94"
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3545,8 +3545,35 @@
       "ruling": "PHASE_13_COMPAT"
     },
     {
+      "category": "stone-layer-nodeep",
+      "decision": "D118",
+      "id": "sl-nodeep-ready-sulfur-lignite",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
+        "line": 367,
+        "symbol": "StoneLayer setNoDeep sulfur L367 + lignite L371"
+      },
+      "rationale": "T127G-W-D3 D118: the runtime-registered sulfur and lignite Granite-hosted layers preserve initial-seven unconditional and rolling candidate-Y<24 substitution to the DEEPSLATE sentinel",
+      "ruling": "MIGRATED_NOW"
+    },
+    {
+      "category": "stone-layer-nodeep",
+      "deferredBatch": "potassium-nitrate runtime material batch",
+      "id": "sl-nodeep-potassium-nitrate",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
+        "line": 369,
+        "symbol": "StoneLayer setNoDeep MT.KNO3"
+      },
+      "rationale": "The third adjacent mNoDeep layer remains deferred because MT.KNO3 / potassium_nitrate is cataloged but not registered in the modern runtime material set; D118 deliberately migrates only sulfur and lignite",
+      "ruling": "DEFERRED-MATERIAL",
+      "unlockMaterial": "potassium_nitrate"
+    },
+    {
       "category": "machine-domain",
-      "deferredBatch": "plant surface batch",
+      "decision": "T127G-W-E2",
       "id": "mc-spring-grass",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3554,8 +3581,8 @@
         "line": 641,
         "symbol": "spring indicator grass"
       },
-      "rationale": "fluid-spring indicator grass block (D096(d))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3598,7 +3625,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "loot/scatter batch",
+      "decision": "T127G-W-F4",
       "id": "mc-random-small-gems",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3606,21 +3633,8 @@
         "line": 879,
         "symbol": "random small gems 1/100"
       },
-      "rationale": "random small gem scatter 1/100 (StoneLayer.RANDOM_SMALL_GEM_ORES)",
-      "ruling": "DEFERRED-MACHINE"
-    },
-    {
-      "category": "machine-domain",
-      "deferredBatch": "stone-layer completion batch",
-      "id": "mc-set-nodeep",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 367,
-        "symbol": "StoneLayer setNoDeep L367/L369/L371"
-      },
-      "rationale": "setNoDeep substitution semantics (D096)",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3716,23 +3730,24 @@
       "foreign-dim-membership-umbrella": 1,
       "gen-floor-nether-membership": 1,
       "large-vein-non-overworld": 9,
-      "machine-domain": 12,
+      "machine-domain": 11,
       "nether-decor": 3,
       "plant-conditional": 5,
       "pylon-embedding": 2,
       "small-ore-non-overworld": 15,
       "stone-blob": 4,
       "stone-layer-grouped-remainder": 3,
+      "stone-layer-nodeep": 2,
       "stone-layer-site-material": 7,
       "surface-rocks-non-overworld": 10,
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 10,
-      "DEFERRED-MATERIAL": 46,
-      "MIGRATED_NOW": 22,
+      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MATERIAL": 47,
+      "MIGRATED_NOW": 25,
       "PHASE_13_COMPAT": 139
     },
-    "totalItems": 217
+    "totalItems": 218
   }
 }

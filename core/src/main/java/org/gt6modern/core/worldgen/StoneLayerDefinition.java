@@ -48,9 +48,16 @@ public record StoneLayerDefinition(
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
-        if (!deepslateBlock.path().equals("deepslate_" + stoneBlock.path())) {
+        if (!stoneBlock.equals(material.value()) && !noDeep) {
             throw new IllegalArgumentException(
-                "Deepslate layer block path must be deepslate_ + stone block path: " + layerId
+                "Stone layer material/host mismatch requires mNoDeep: " + layerId
+            );
+        }
+        if (!deepslateBlock.namespace().equals(stoneBlock.namespace())
+            || !deepslateBlock.path().equals("deepslate_" + stoneBlock.path())) {
+            throw new IllegalArgumentException(
+                "Deepslate layer block must share the host namespace and use deepslate_ + path: "
+                    + layerId
             );
         }
     }

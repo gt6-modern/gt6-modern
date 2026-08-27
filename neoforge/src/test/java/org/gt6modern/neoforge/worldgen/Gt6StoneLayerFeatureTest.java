@@ -3,6 +3,8 @@ package org.gt6modern.neoforge.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Map;
@@ -132,6 +134,42 @@ class Gt6StoneLayerFeatureTest {
         assertEquals(
             MaterialId.gt6Modern("lignite"),
             Gt6StoneLayerFeature.rollingWindowMaterial(layers, lignite, 24)
+        );
+    }
+
+    @Test
+    void productionNoDeepSeamsSelectTheSpecialOreTableAndVanillaDeepslateTarget() {
+        var layers = OverworldStoneLayers.layers();
+        var sulfur = layers.get(indexOf(layers, "granite_sulfur"));
+        var granite = layers.get(indexOf(layers, "granite_topaz"));
+        MaterialId sentinel = StoneLayerNoDeepSubstitution.DEEPSLATE;
+
+        // Legacy tScan[3] == StoneLayer.DEEPSLATE consults that layer's
+        // special ore table even while the physical host is ordinary Stone.
+        assertTrue(Gt6StoneLayerFeature.usesDeepslateOreSites(false, sentinel));
+        // D095's modern host-aware generalization remains active for ordinary
+        // layers inside the physical deepslate family.
+        assertTrue(Gt6StoneLayerFeature.usesDeepslateOreSites(true, granite.material()));
+
+        assertSame(
+            Blocks.DEEPSLATE,
+            Gt6StoneLayerFeature.resolveLayerTargetBlock(sulfur, false, sentinel)
+        );
+        assertEquals(
+            "gt6modern:granite",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    sulfur, false, sulfur.material()
+                )
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:deepslate_granite",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    sulfur, true, sulfur.material()
+                )
+            ).toString()
         );
     }
 

@@ -3,9 +3,12 @@ package org.gt6modern.core.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /** Oracle locks for legacy WorldgenStoneLayers L75-L78 and L193-L196. */
@@ -62,6 +65,37 @@ class StoneLayerNoDeepSubstitutionTest {
         assertEquals("gt6modern:granite", layers.get(lignite).stoneBlock().toString());
         assertFalse(layers.get(sulfur).stoneBlock().toString().contains("sulfur"));
         assertFalse(layers.get(lignite).stoneBlock().toString().contains("lignite"));
+    }
+
+    @Test
+    void materialHostMismatchIsRestrictedToExplicitNoDeepLayers() {
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_mismatch",
+            MaterialId.gt6Modern("sulfur"),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("gt6modern:deepslate_granite"),
+            List.of(),
+            false,
+            true
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_namespace",
+            MaterialId.gt6Modern("sulfur"),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("example:deepslate_granite"),
+            List.of(),
+            true,
+            true
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_material_namespace",
+            new MaterialId(NamespacedId.parse("example:granite")),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("gt6modern:deepslate_granite"),
+            List.of(),
+            false,
+            true
+        ));
     }
 
     private static StoneLayerDefinition byId(String layerId) {
