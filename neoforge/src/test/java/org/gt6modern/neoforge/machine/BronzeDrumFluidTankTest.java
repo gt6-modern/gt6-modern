@@ -35,10 +35,10 @@ class BronzeDrumFluidTankTest {
         namedGas.set(DataComponents.CUSTOM_NAME, Component.literal("component identity"));
         assertEquals(1_000, tank.fill(namedGas, IFluidHandler.FluidAction.EXECUTE));
         assertTrue(FluidStack.isSameFluidSameComponents(namedGas, tank.getFluidInTank(0)));
-        assertEquals(0, tank.fill(fluid("steam", 1), IFluidHandler.FluidAction.EXECUTE));
-        assertEquals(0, tank.fill(fluid("heliumplasma", 1), IFluidHandler.FluidAction.EXECUTE));
-        assertEquals(0, tank.fill(fluid("hydrochloric_acid", 1), IFluidHandler.FluidAction.EXECUTE));
-        assertEquals(0, tank.fill(fluid("cryotheum", 1), IFluidHandler.FluidAction.EXECUTE));
+        assertRejectedOnFreshEmptyTank("steam");
+        assertRejectedOnFreshEmptyTank("heliumplasma");
+        assertRejectedOnFreshEmptyTank("hydrochloric_acid");
+        assertRejectedOnFreshEmptyTank("cryotheum");
 
         CompoundTag saved = tank.save(registries());
         BronzeDrumFluidTank restored = new BronzeDrumFluidTank(new BronzeDrumState(), () -> { });
@@ -71,6 +71,12 @@ class BronzeDrumFluidTankTest {
 
     private static FluidStack fluid(String path, int amount) {
         return new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), amount);
+    }
+
+    private static void assertRejectedOnFreshEmptyTank(String path) {
+        BronzeDrumFluidTank fresh = new BronzeDrumFluidTank(new BronzeDrumState(), () -> { });
+        assertEquals(0, fresh.fill(fluid(path, 1), IFluidHandler.FluidAction.EXECUTE), path);
+        assertTrue(fresh.getFluidInTank(0).isEmpty(), path + " must leave a fresh drum empty");
     }
 
     private static RegistryAccess registries() {

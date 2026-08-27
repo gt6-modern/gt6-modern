@@ -83,18 +83,28 @@ class BronzeDrumBlockEntityTest {
         assertEquals(1_750, tank.getFluidInTank(0).getAmount(), "old session cannot erase new commit");
     }
 
-    @Test void componentBearingOpeningIsRestoredExactlyOnClose() {
+    @Test void componentBearingOpeningPreservesSimulationRollbackAndCommitPaths() {
         BronzeDrumBlockEntity drum = drum();
         IFluidHandler tank = drum.fluidHandler(Direction.DOWN);
         FluidStack opening = fluid("nitrogen", 1_000);
         opening.set(DataComponents.CUSTOM_NAME, Component.literal("opening component"));
         assertEquals(1_000, tank.fill(opening, IFluidHandler.FluidAction.EXECUTE));
-        FluidCapNozzleTransactionalTarget target = drum.openFluidCapNozzleTarget(Direction.NORTH);
-        assertEquals(500, target.capnozzleFill(opening.copyWithAmount(500), false));
-        target.close();
-        FluidStack restored = tank.getFluidInTank(0);
-        assertEquals(1_000, restored.getAmount());
-        assertTrue(FluidStack.isSameFluidSameComponents(opening, restored));
+        FluidCapNozzleTransactionalTarget simulated = drum.openFluidCapNozzleTarget(Direction.NORTH);
+        assertEquals(500, simulated.capnozzleFill(opening.copyWithAmount(500), true));
+        assertComponentAmount(tank, opening, 1_000);
+        simulated.close();
+
+        FluidCapNozzleTransactionalTarget rollback = drum.openFluidCapNozzleTarget(Direction.NORTH);
+        assertEquals(500, rollback.capnozzleFill(opening.copyWithAmount(500), false));
+        rollback.rollbackExactly();
+        assertComponentAmount(tank, opening, 1_000);
+        rollback.close();
+
+        FluidCapNozzleTransactionalTarget committed = drum.openFluidCapNozzleTarget(Direction.NORTH);
+        assertEquals(500, committed.capnozzleFill(opening.copyWithAmount(500), false));
+        committed.commit();
+        committed.close();
+        assertComponentAmount(tank, opening, 1_500);
     }
 
     private static BronzeDrumBlockEntity drum() {
@@ -112,5 +122,11 @@ class BronzeDrumBlockEntityTest {
 
     private static RegistryAccess registries() {
         return RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    }
+
+    private static void assertComponentAmount(IFluidHandler tank, FluidStack expected, int amount) {
+        FluidStack actual = tank.getFluidInTank(0);
+        assertEquals(amount, actual.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(expected, actual));
     }
 }

@@ -48,28 +48,25 @@ public final class FluidCapNozzleGameTests {
     public void realBronzeDrumAndRegisteredCapNozzlesConserveAcceptedGasAndRejectHazards(
         GameTestHelper helper
     ) {
-        BlockPos drumPos = new BlockPos(2, 1, 2);
-        BlockPos plasticPos = drumPos.east();
-        BlockPos stainlessPos = drumPos.south();
-        helper.setBlock(drumPos, Gt6Blocks.machineBlocks().get(BRONZE_DRUM).get().defaultBlockState());
-        helper.setBlock(plasticPos, Gt6Blocks.machineBlocks().get(PLASTIC_CAP_NOZZLE).get()
-            .defaultBlockState().setValue(FluidCapNozzleBlock.FACING, Direction.WEST));
-        helper.setBlock(stainlessPos, Gt6Blocks.machineBlocks().get(STAINLESS_CAP_NOZZLE).get()
-            .defaultBlockState().setValue(FluidCapNozzleBlock.FACING, Direction.NORTH));
-        BlockPos absoluteDrum = helper.absolutePos(drumPos);
-        IFluidHandler tank = helper.getLevel().getCapability(
-            Capabilities.FluidHandler.BLOCK, absoluteDrum, null
-        );
-        if (tank == null) throw new GameTestAssertException("real bronze drum has no unsided capability");
+        BlockPos nitrogenDrum = new BlockPos(2, 1, 2);
+        BlockPos plasmaDrum = new BlockPos(6, 1, 2);
+        BlockPos acidDrum = new BlockPos(10, 1, 2);
+        BlockPos nitrogenNozzle = placeDrumAndNozzle(helper, nitrogenDrum, PLASTIC_CAP_NOZZLE);
+        BlockPos plasmaNozzle = placeDrumAndNozzle(helper, plasmaDrum, PLASTIC_CAP_NOZZLE);
+        BlockPos acidNozzle = placeDrumAndNozzle(helper, acidDrum, STAINLESS_CAP_NOZZLE);
+        IFluidHandler tank = drumTank(helper, nitrogenDrum);
+        BlockPos absoluteNitrogenDrum = helper.absolutePos(nitrogenDrum);
         for (Direction direction : Direction.values()) {
-            if (helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absoluteDrum, direction) == null) {
+            if (helper.getLevel().getCapability(
+                    Capabilities.FluidHandler.BLOCK, absoluteNitrogenDrum, direction
+                ) == null) {
                 throw new GameTestAssertException("real bronze drum has no capability on " + direction);
             }
         }
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         Item nitrogen = Gt6Items.fluidBuckets().get(NITROGEN_BUCKET).get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(nitrogen));
-        helper.useBlock(plasticPos, player);
+        helper.useBlock(nitrogenNozzle, player);
         if (!player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)
             || tank.getFluidInTank(0).getAmount() != 1_000) {
             throw new GameTestAssertException("gas transfer through real cap-nozzle/drum did not commit exactly once");
@@ -77,13 +74,17 @@ public final class FluidCapNozzleGameTests {
 
         Item plasma = Gt6Items.fluidBuckets().get(PLASMA_BUCKET).get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(plasma));
-        helper.useBlock(plasticPos, player);
-        assertUnchanged(player, plasma, tank, "plasma must leave real player container and drum unchanged");
+        IFluidHandler plasmaTank = drumTank(helper, plasmaDrum);
+        helper.useBlock(plasmaNozzle, player);
+        assertUnchanged(player, plasma, plasmaTank, 0,
+            "plastic cap-nozzle must pass plasma to bronze host rejection");
 
         Item acidGas = Gt6Items.fluidBuckets().get(ACID_GAS_BUCKET).get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(acidGas));
-        helper.useBlock(stainlessPos, player);
-        assertUnchanged(player, acidGas, tank, "acid-proof nozzle must still let bronze host reject acid gas");
+        IFluidHandler acidTank = drumTank(helper, acidDrum);
+        helper.useBlock(acidNozzle, player);
+        assertUnchanged(player, acidGas, acidTank, 0,
+            "acid-proof nozzle must pass acid gas to bronze host rejection");
         helper.succeed();
     }
 
@@ -171,9 +172,29 @@ public final class FluidCapNozzleGameTests {
         helper.succeed();
     }
 
-    private static void assertUnchanged(Player player, Item expected, IFluidHandler tank, String message) {
+    private static BlockPos placeDrumAndNozzle(
+        GameTestHelper helper, BlockPos drum, ResourceLocation nozzle
+    ) {
+        BlockPos placedNozzle = drum.east();
+        helper.setBlock(drum, Gt6Blocks.machineBlocks().get(BRONZE_DRUM).get().defaultBlockState());
+        helper.setBlock(placedNozzle, Gt6Blocks.machineBlocks().get(nozzle).get()
+            .defaultBlockState().setValue(FluidCapNozzleBlock.FACING, Direction.WEST));
+        return placedNozzle;
+    }
+
+    private static IFluidHandler drumTank(GameTestHelper helper, BlockPos drum) {
+        IFluidHandler result = helper.getLevel().getCapability(
+            Capabilities.FluidHandler.BLOCK, helper.absolutePos(drum), null
+        );
+        if (result == null) throw new GameTestAssertException("real bronze drum has no unsided capability");
+        return result;
+    }
+
+    private static void assertUnchanged(
+        Player player, Item expected, IFluidHandler tank, int expectedAmount, String message
+    ) {
         if (!player.getMainHandItem().is(expected) || player.getMainHandItem().getCount() != 1
-            || tank.getFluidInTank(0).getAmount() != 1_000) {
+            || tank.getFluidInTank(0).getAmount() != expectedAmount) {
             throw new GameTestAssertException(message);
         }
     }
