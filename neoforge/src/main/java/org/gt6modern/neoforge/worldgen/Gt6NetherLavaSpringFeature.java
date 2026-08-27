@@ -32,10 +32,9 @@ import org.gt6modern.core.worldgen.NetherLavaSprings;
  * {@code aDimType == DIM_NETHER ? Blocks.netherrack : deepslate} — no
  * deepslate exists in the Nether and none may leak, D100).</p>
  *
- * <p>Same deferrals as the Overworld spring (D096/D100): the infinite
- * spring source and its body are placed; indicator type (1, yellow/brown
- * grass — no plantable surface in the Nether) remains pending. The body is
- * vanilla lava (the legacy body block is {@code Blocks.lava} with meta 0).</p>
+ * <p>D106 adds initialized generated-only spring sources on successful floor
+ * rolls. Indicator type 1 (yellow/brown grass) remains pending because no
+ * plantable GT grass surface exists in the Nether. The body is vanilla lava.</p>
  */
 public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -229,7 +228,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         boolean setBody(int x, int y, int z, BlockState bodyState);
     }
 
-    private interface WorldGenSpringAccess extends LavaPlacementAccess {
+    interface WorldGenSpringAccess extends LavaPlacementAccess {
         void placeSpring(int x, int y, int z, FluidSpringDefinition spring);
     }
 

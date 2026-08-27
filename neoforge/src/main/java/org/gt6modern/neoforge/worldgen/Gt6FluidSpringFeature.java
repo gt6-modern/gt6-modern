@@ -42,11 +42,9 @@ import org.gt6modern.core.worldgen.OverworldFluidSprings;
  * overwrites deposit cells in its footprint, mirroring the legacy
  * write-order the latch only gated.</p>
  *
- * <p>Deferrals (D096): the infinite spring TileEntity itself (machine
- * domain, D091 floor-block precedent - the legacy clean-install
- * {@code mSpringFluid == NF} shape is exactly a body without a TE), and
- * the yellow/brown indicator grass (no modern GT grass surface, D091
- * indicator-flower precedent).</p>
+ * <p>D106 additionally installs initialized, generated-only spring source
+ * BlockEntities at successful floor rolls. Indicator grass remains deferred
+ * because no modern GT grass surface exists.</p>
  */
 public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;

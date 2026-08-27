@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -80,25 +81,34 @@ public final class FluidSpringBlockEntity extends BlockEntity {
         Block source = sourceBlock(definition);
         if (source == null) return false;
         BlockPos above = pos.above();
-        BlockState current = level.getBlockState(above);
+        BlockPos target = productionTarget(above, source, level::getBlockState);
+        return target != null && level.setBlock(target, source.defaultBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * Production-used target decision for the legacy source-style branch.
+     * The caller performs the sole world mutation, so a rejected target is
+     * side-effect free.  The horizontal order is the legacy CS order
+     * NORTH, SOUTH, WEST, EAST.
+     */
+    static BlockPos productionTarget(
+        BlockPos above, Block source, Function<BlockPos, BlockState> states
+    ) {
+        BlockState current = states.apply(above);
         if (current.is(source)) {
             FluidState fluid = current.getFluidState();
-            if (fluid.isSource()) {
-                for (Direction side : List.of(Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST)) {
-                    BlockPos neighbor = above.relative(side);
-                    BlockState candidate = level.getBlockState(neighbor);
-                    if ((candidate.is(source) && !candidate.getFluidState().isSource()) || candidate.isAir()) {
-                        return level.setBlock(neighbor, source.defaultBlockState(), Block.UPDATE_CLIENTS);
-                    }
+            if (!fluid.isSource()) return above;
+            for (Direction side : List.of(
+                    Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST)) {
+                BlockPos neighbor = above.relative(side);
+                BlockState candidate = states.apply(neighbor);
+                if ((candidate.is(source) && !candidate.getFluidState().isSource()) || candidate.isAir()) {
+                    return neighbor;
                 }
-                return false;
             }
-            return level.setBlock(above, source.defaultBlockState(), Block.UPDATE_CLIENTS);
+            return null;
         }
-        if (!level.getFluidState(above).isEmpty() || current.isAir()) {
-            return level.setBlock(above, source.defaultBlockState(), Block.UPDATE_CLIENTS);
-        }
-        return false;
+        return !current.getFluidState().isEmpty() || current.isAir() ? above : null;
     }
 
     static Block sourceBlock(FluidSpringDefinition definition) {

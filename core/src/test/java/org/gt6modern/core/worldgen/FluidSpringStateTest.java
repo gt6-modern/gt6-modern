@@ -27,4 +27,33 @@ class FluidSpringStateTest {
             java.util.List.of(NetherLavaSprings.LAVA)));
         assertFalse(state.active());
     }
+
+    @Test void everyCurrentDefinitionHasTheLiteralPersistedIdentity() {
+        var catalog = new java.util.ArrayList<>(OverworldFluidSprings.springs());
+        catalog.add(NetherLavaSprings.LAVA);
+        assertEquals(8, catalog.size());
+        for (FluidSpringDefinition definition : catalog) {
+            FluidSpringState state = new FluidSpringState(definition);
+            assertEquals(definition.springId(), state.snapshot().springId());
+            assertEquals(definition.springFluid(), state.snapshot().fluidId());
+            assertEquals(definition.springFluidAmountMb(), state.snapshot().payloadMb());
+        }
+    }
+
+    @Test void malformedAndCrossSpringSnapshotsAreAtomic() {
+        FluidSpringState state = new FluidSpringState(OverworldFluidSprings.springs().getFirst());
+        var original = state.snapshot();
+        var catalog = new java.util.ArrayList<>(OverworldFluidSprings.springs());
+        catalog.add(NetherLavaSprings.LAVA);
+        for (FluidSpringState.Snapshot bad : java.util.List.of(
+                new FluidSpringState.Snapshot(2, original.springId(), original.fluidId(), original.payloadMb(), true),
+                new FluidSpringState.Snapshot(1, "unknown", original.fluidId(), original.payloadMb(), true),
+                new FluidSpringState.Snapshot(1, original.springId(), NetherLavaSprings.LAVA.springFluid(), original.payloadMb(), true),
+                new FluidSpringState.Snapshot(1, original.springId(), original.fluidId(), 0, true),
+                new FluidSpringState.Snapshot(1, NetherLavaSprings.LAVA.springId(), NetherLavaSprings.LAVA.springFluid(), NetherLavaSprings.LAVA.springFluidAmountMb(), true)
+        )) {
+            assertThrows(IllegalArgumentException.class, () -> state.load(bad, catalog));
+            assertEquals(original, state.snapshot());
+        }
+    }
 }
