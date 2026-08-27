@@ -6,6 +6,14 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidPhase;
+import org.gt6modern.core.machine.FluidFunnelDefinition;
+import org.gt6modern.core.machine.FluidFunnelEligibility;
+import org.gt6modern.core.machine.LegacyTapFluidClassification;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 
 /**
  * No-player/no-world transaction seam for one held fluid container and one explicit
@@ -13,6 +21,23 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
  */
 public final class FluidFunnelTransfer {
     private FluidFunnelTransfer() {
+    }
+
+    /** Platform classification is performed before a host target is ever opened or mutated. */
+    public static boolean isAllowed(FluidFunnelDefinition funnel, FluidStack offered) {
+        if (offered == null || offered.isEmpty()) return false;
+        var catalog = Gt6Fluids.idOf(offered.getFluid()).flatMap(id -> CompleteFluidCatalog.loadDefault().get(id));
+        FluidPhase phase = catalog.map(entry -> entry.phase()).orElse(
+            offered.getFluid().getFluidType().isLighterThanAir() ? FluidPhase.GAS : FluidPhase.LIQUID
+        );
+        boolean acid = catalog.map(LegacyTapFluidClassification::isCatalogAcid).orElse(false)
+            || LegacyTapFluidClassification.isLegacyAcidName(legacyName(offered));
+        return FluidFunnelEligibility.allows(funnel, phase, acid);
+    }
+
+    private static String legacyName(FluidStack stack) {
+        ResourceLocation id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
+        return id == null ? "" : id.getPath();
     }
 
     /**

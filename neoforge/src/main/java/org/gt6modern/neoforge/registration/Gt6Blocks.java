@@ -18,6 +18,7 @@ import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 import org.gt6modern.neoforge.machine.FluidTapBlock;
 import org.gt6modern.neoforge.machine.FluidNozzleBlock;
+import org.gt6modern.neoforge.machine.FluidFunnelBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
@@ -64,6 +65,9 @@ public final class Gt6Blocks {
     );
     private static final java.util.Set<Integer> FLUID_NOZZLE_LEGACY_IDS = java.util.Set.of(
         32079, 32746, 32747, 32748, 32749, 32750
+    );
+    private static final java.util.Set<Integer> FLUID_FUNNEL_LEGACY_IDS = java.util.Set.of(
+        32081, 32723, 32724, 32725, 32726, 32727
     );
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
@@ -297,7 +301,7 @@ public final class Gt6Blocks {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (isMeasuringPot(entry) || isRotationalPump(entry)
-                || isFluidTap(entry) || isFluidNozzle(entry)) continue;
+                || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -354,6 +358,10 @@ public final class Gt6Blocks {
                         .sound(SoundType.METAL)
                         .noOcclusion(),
                     entry
+                ) : isFluidFunnel(entry) ? new FluidFunnelBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL).noOcclusion(), entry
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -384,6 +392,10 @@ public final class Gt6Blocks {
     public static boolean isFluidTap(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.PLACEABLE
             && FLUID_TAP_LEGACY_IDS.contains(entry.legacyId());
+    }
+    public static boolean isFluidFunnel(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_FUNNEL_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isFluidNozzle(MachineCatalogEntry entry) {

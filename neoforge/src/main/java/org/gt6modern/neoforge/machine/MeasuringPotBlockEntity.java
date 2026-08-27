@@ -15,7 +15,7 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Server-owned state for the four cataloged measuring-pot blocks. */
 public final class MeasuringPotBlockEntity extends BlockEntity
-    implements FluidTapHost, FluidNozzleHost, FluidTapFillableHost {
+    implements FluidTapHost, FluidNozzleHost, FluidTapFillableHost, FluidFunnelHost {
     private static final String DATA = "gt6modern_measuring_pot";
     private static final String MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
@@ -53,6 +53,12 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     @Override
     public IFluidHandler fluidTapTarget(Direction side) {
         return side == Direction.UP && !attachmentSessionOpen ? tank : null;
+    }
+
+    @Override public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side) {
+        if (side != Direction.UP || tapSessionOpen) return null;
+        tapSessionOpen = true;
+        return new FunnelSession();
     }
 
     public long adjustLimit(boolean horizontalFace, boolean holdingItem, double hitY, boolean sneaking) {
@@ -125,5 +131,36 @@ public final class MeasuringPotBlockEntity extends BlockEntity
                 throw new IllegalStateException("Closed fluid attachment source session");
             }
         }
+    }
+
+    private final class FunnelSession implements FluidFunnelTransactionalTarget {
+        private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot = state.snapshot();
+        private boolean used;
+        @Override public int fill(net.neoforged.neoforge.fluids.FluidStack stack, boolean simulate) {
+            if (used) return 0;
+            int filled = tank.fillInternal(stack, simulate
+                ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+            if (!simulate && filled > 0) used = true;
+            return filled;
+        }
+        @Override public net.neoforged.neoforge.fluids.FluidStack removeExactly(
+            net.neoforged.neoforge.fluids.FluidStack stack
+        ) {
+            if (!used || stack.isEmpty()) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            org.gt6modern.core.machine.MeasuringPotSnapshot current = state.snapshot();
+            var opening = openingSnapshot.contents();
+            var now = current.contents();
+            if (openingSnapshot.limitMb() != current.limitMb() || now.isEmpty()) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            // Rollback is exact: restore only if the state is opening contents plus this insertion.
+            long before = opening.map(v -> v.amountMb()).orElse(0L);
+            long expected = before + stack.getAmount();
+            if (now.orElseThrow().amountMb() != expected) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            state.restore(openingSnapshot);
+            setChanged();
+            tapSessionOpen = false;
+            used = false;
+            return stack.copy();
+        }
+        @Override public void close() { tapSessionOpen = false; }
     }
 }
