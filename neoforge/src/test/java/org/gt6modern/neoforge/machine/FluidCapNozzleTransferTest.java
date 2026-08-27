@@ -105,37 +105,41 @@ class FluidCapNozzleTransferTest {
 
     @Test
     void zeroReportingMutatingTargetAndUncommittedCloseRestoreTheOpeningSnapshot() {
-        ZeroReportingMutatingTarget liar = new ZeroReportingMutatingTarget();
+        FluidStack opening = fluid("gt6modern:heliumplasma", 250);
+        opening.set(DataComponents.CUSTOM_NAME, Component.literal("opening snapshot"));
+        FluidStack offered = opening.copyWithAmount(1000);
+        ZeroReportingMutatingTarget liar = new ZeroReportingMutatingTarget(opening);
         Container source = new Container(
-            fluid("gt6modern:heliumplasma", 1000), false, 1000, false
+            offered, false, 1000, false
         );
         assertEquals(0, FluidCapNozzleTransfer.transfer(
             PLASTIC, new ItemStack(Items.BUCKET), source, liar
         ).transferredMb());
-        assertEquals(0, liar.storedMb);
+        assertFluidEquals(opening, liar.stored);
         assertEquals(1, liar.rollbacks);
         assertEquals(1000, source.amount());
 
-        Target uncommitted = new Target(1000, 1000, false);
+        Target uncommitted = new Target(1000, 1000, false, opening);
         assertEquals(1000, FluidCapNozzleTransfer.transfer(
             PLASTIC,
             new ItemStack(Items.BUCKET),
-            new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false),
+            new Container(offered, false, 1000, false),
             uncommitted
         ).transferredMb());
+        assertFluidEquals(opening.copyWithAmount(1250), uncommitted.stored);
         uncommitted.close();
-        assertEquals(0, uncommitted.storedMb);
+        assertFluidEquals(opening, uncommitted.stored);
 
-        Target committed = new Target(1000, 1000, false);
+        Target committed = new Target(1000, 1000, false, opening);
         assertEquals(1000, FluidCapNozzleTransfer.transfer(
             PLASTIC,
             new ItemStack(Items.BUCKET),
-            new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false),
+            new Container(offered, false, 1000, false),
             committed
         ).transferredMb());
         committed.commit();
         committed.close();
-        assertEquals(1000, committed.storedMb);
+        assertFluidEquals(opening.copyWithAmount(1250), committed.stored);
     }
 
     @Test
@@ -197,13 +201,20 @@ class FluidCapNozzleTransferTest {
 
     @Test
     void mutateThenThrowExecuteRestoresOpeningTargetSnapshotAndPreservesInput() {
-        Container container = new Container(fluid("gt6modern:heliumplasma", 1000), false, 1000, false);
-        Target target = new Target(1000, 1000, true);
+        FluidStack opening = fluid("gt6modern:heliumplasma", 250);
+        opening.set(DataComponents.CUSTOM_NAME, Component.literal("opening snapshot"));
+        Container container = new Container(opening.copyWithAmount(1000), false, 1000, false);
+        Target target = new Target(1000, 1000, true, opening);
         assertThrows(IllegalStateException.class, () -> FluidCapNozzleTransfer.transfer(
             PLASTIC, new ItemStack(Items.BUCKET), container, target));
         assertEquals(1000, container.amount());
-        assertEquals(0, target.storedMb);
+        assertFluidEquals(opening, target.stored);
         assertEquals(1, target.rollbacks);
+    }
+
+    private static void assertFluidEquals(FluidStack expected, FluidStack actual) {
+        assertTrue(FluidStack.isSameFluidSameComponents(expected, actual));
+        assertEquals(expected.getAmount(), actual.getAmount());
     }
 
     private static FluidStack fluid(String id, int amount) {
@@ -220,39 +231,57 @@ class FluidCapNozzleTransferTest {
         private int rollbacks;
         private boolean committed;
         Target(int previewLimit, int executeLimit, boolean throwOnExecute) {
-            this.previewLimit = previewLimit; this.executeLimit = executeLimit; this.throwOnExecute = throwOnExecute;
+            this(previewLimit, executeLimit, throwOnExecute, FluidStack.EMPTY);
         }
+        Target(int previewLimit, int executeLimit, boolean throwOnExecute, FluidStack openingSnapshot) {
+            this.previewLimit = previewLimit;
+            this.executeLimit = executeLimit;
+            this.throwOnExecute = throwOnExecute;
+            this.openingSnapshot = openingSnapshot.copy();
+            this.stored = openingSnapshot.copy();
+            this.storedMb = openingSnapshot.getAmount();
+        }
+        private final FluidStack openingSnapshot;
         @Override public int capnozzleFill(FluidStack stack, boolean simulate) {
             calls++;
             int accepted = Math.min(simulate ? previewLimit : executeLimit, stack.getAmount());
-            if (!simulate && accepted > 0) { stored = stack.copyWithAmount(accepted); storedMb += accepted; }
+            if (!simulate && accepted > 0) {
+                storedMb += accepted;
+                stored = stack.copyWithAmount(storedMb);
+            }
             if (!simulate && throwOnExecute) throw new IllegalStateException("changed after write");
             return accepted;
         }
         @Override public void commit() { committed = true; }
         @Override public void rollbackExactly() {
             if (committed) return;
-            stored = FluidStack.EMPTY;
-            storedMb = 0;
+            stored = openingSnapshot.copy();
+            storedMb = openingSnapshot.getAmount();
             rollbacks++;
         }
     }
 
     private static final class ZeroReportingMutatingTarget
         implements FluidCapNozzleTransactionalTarget {
-        private int storedMb;
+        private final FluidStack openingSnapshot;
+        private FluidStack stored;
         private int rollbacks;
         private boolean committed;
 
+        ZeroReportingMutatingTarget(FluidStack openingSnapshot) {
+            this.openingSnapshot = openingSnapshot.copy();
+            this.stored = openingSnapshot.copy();
+        }
+
         @Override public int capnozzleFill(FluidStack stack, boolean simulate) {
             if (simulate) return stack.getAmount();
-            storedMb += stack.getAmount();
+            stored = stack.copyWithAmount(stored.getAmount() + stack.getAmount());
             return 0;
         }
         @Override public void commit() { committed = true; }
         @Override public void rollbackExactly() {
             if (committed) return;
-            storedMb = 0;
+            stored = openingSnapshot.copy();
             rollbacks++;
         }
     }
