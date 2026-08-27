@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -90,11 +91,15 @@ public final class FluidNozzleTransfer {
     }
 
     private static FluidPhase phaseOf(FluidStack stack) {
-        return Gt6Fluids.idOf(stack.getFluid())
+        Optional<FluidPhase> catalogPhase = Gt6Fluids.idOf(stack.getFluid())
             .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
-            .map(entry -> entry.phase())
-            .orElse(stack.getFluid().getFluidType().isLighterThanAir()
-                ? FluidPhase.GAS : FluidPhase.LIQUID);
+            .map(entry -> entry.phase());
+        return resolvePhase(catalogPhase, stack.getFluid().getFluidType().isLighterThanAir());
+    }
+
+    /** Production fallback seam for fluids outside the pinned GT6 catalog. */
+    static FluidPhase resolvePhase(Optional<FluidPhase> catalogPhase, boolean lighterThanAir) {
+        return catalogPhase.orElse(lighterThanAir ? FluidPhase.GAS : FluidPhase.LIQUID);
     }
 
     private static boolean isAcid(FluidStack stack) {

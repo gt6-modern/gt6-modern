@@ -99,9 +99,8 @@ public final class FluidNozzleBlock extends Block {
         BlockPos hostPos = pos.relative(facing);
         if (!level.hasChunkAt(hostPos)) return;
         BlockEntity hostEntity = level.getBlockEntity(hostPos);
-        if (!(hostEntity instanceof FluidTapHost host)) return;
-        FluidTapTransactionalSource opened = host.openFluidTapSource(
-            FluidTapBlock.sidePresentedToHost(facing)
+        FluidTapTransactionalSource opened = openNozzleSource(
+            hostEntity, FluidTapBlock.sidePresentedToHost(facing)
         );
         if (opened == null) return;
         try (FluidTapTransactionalSource source = opened) {
@@ -124,35 +123,67 @@ public final class FluidNozzleBlock extends Block {
         FluidTapTransactionalSource source,
         ItemStack held
     ) {
-        FluidNozzleTransfer.HeldContainerFill preview =
-            FluidNozzleTransfer.previewHeldContainer(definition, source, held);
-        if (!preview.transferred()) return;
-        boolean creative = player.getAbilities().instabuild;
-        boolean replaceHand = !creative && held.getCount() == 1;
-        if (!replaceHand && !canStore(player.getInventory(), preview.filledContainer())) return;
+        transactHeldContainer(new HeldContainerAccess() {
+            @Override public int heldCount() { return held.getCount(); }
+            @Override public boolean creative() { return player.getAbilities().instabuild; }
+            @Override public boolean canStore(ItemStack output) {
+                return FluidNozzleBlock.canStore(player.getInventory(), output);
+            }
+            @Override public void replaceHand(ItemStack output) {
+                player.setItemInHand(hand, output);
+            }
+            @Override public boolean addOutput(ItemStack output) {
+                return player.getInventory().add(output) && output.isEmpty();
+            }
+            @Override public void shrinkHeld() { held.shrink(1); }
+        }, new HeldContainerTransaction() {
+            @Override public FluidNozzleTransfer.HeldContainerFill preview() {
+                return FluidNozzleTransfer.previewHeldContainer(definition, source, held);
+            }
+            @Override public FluidNozzleTransfer.HeldContainerFill execute() {
+                return FluidNozzleTransfer.fillHeldContainer(definition, source, held);
+            }
+            @Override public void rollback(FluidNozzleTransfer.HeldContainerFill filled) {
+                rollbackFilledContainer(source, filled);
+            }
+        });
+    }
 
-        FluidNozzleTransfer.HeldContainerFill filled =
-            FluidNozzleTransfer.fillHeldContainer(definition, source, held);
-        if (!filled.transferred()) return;
-        if (filled.transferredMb() != preview.transferredMb()
+    static boolean transactHeldContainer(
+        HeldContainerAccess access,
+        HeldContainerTransaction transaction
+    ) {
+        FluidNozzleTransfer.HeldContainerFill preview = transaction.preview();
+        if (!preview.transferred()) return false;
+        boolean replaceHand = !access.creative() && access.heldCount() == 1;
+        if (!replaceHand && !access.canStore(preview.filledContainer())) return false;
+
+        FluidNozzleTransfer.HeldContainerFill filled = transaction.execute();
+        if (!filled.transferred()
+            || filled.transferredMb() != preview.transferredMb()
             || !ItemStack.isSameItemSameComponents(
                 filled.filledContainer(), preview.filledContainer()
             )) {
-            rollbackFilledContainer(source, filled);
+            if (filled.transferred()) transaction.rollback(filled);
             throw new IllegalStateException("Held gas container changed after nozzle preflight");
         }
 
         if (replaceHand) {
-            player.setItemInHand(hand, filled.filledContainer());
-            return;
+            access.replaceHand(filled.filledContainer());
+            return true;
         }
         ItemStack output = filled.filledContainer();
-        boolean inserted = player.getInventory().add(output) && output.isEmpty();
-        if (!inserted) {
-            rollbackFilledContainer(source, filled);
-            return;
+        if (!access.addOutput(output)) {
+            transaction.rollback(filled);
+            return false;
         }
-        if (!creative) held.shrink(1);
+        if (!access.creative()) access.shrinkHeld();
+        return true;
+    }
+
+    static FluidTapTransactionalSource openNozzleSource(Object hostEntity, Direction side) {
+        return hostEntity instanceof FluidNozzleHost host
+            ? host.openFluidNozzleSource(side) : null;
     }
 
     private static boolean isVoidingItem(ItemStack stack) {
@@ -178,5 +209,20 @@ public final class FluidNozzleBlock extends Block {
             throw new IllegalStateException("Filled nozzle result could not be rolled back exactly");
         }
         source.restoreExactly(restored);
+    }
+
+    interface HeldContainerAccess {
+        int heldCount();
+        boolean creative();
+        boolean canStore(ItemStack output);
+        void replaceHand(ItemStack output);
+        boolean addOutput(ItemStack output);
+        void shrinkHeld();
+    }
+
+    interface HeldContainerTransaction {
+        FluidNozzleTransfer.HeldContainerFill preview();
+        FluidNozzleTransfer.HeldContainerFill execute();
+        void rollback(FluidNozzleTransfer.HeldContainerFill filled);
     }
 }

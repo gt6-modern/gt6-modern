@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Optional;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -18,6 +19,24 @@ import org.gt6modern.neoforge.fluid.VersionedFluidTank;
 import org.junit.jupiter.api.Test;
 
 class FluidNozzleTransferTest {
+    @Test
+    void unlistedFluidFallbackUsesPlatformLighterThanAirInBothDirections() {
+        assertEquals(
+            org.gt6modern.core.fluid.FluidPhase.GAS,
+            FluidNozzleTransfer.resolvePhase(Optional.empty(), true)
+        );
+        assertEquals(
+            org.gt6modern.core.fluid.FluidPhase.LIQUID,
+            FluidNozzleTransfer.resolvePhase(Optional.empty(), false)
+        );
+        assertEquals(
+            org.gt6modern.core.fluid.FluidPhase.PLASMA,
+            FluidNozzleTransfer.resolvePhase(
+                Optional.of(org.gt6modern.core.fluid.FluidPhase.PLASMA), false
+            )
+        );
+    }
+
     @Test
     void actualCatalogGasAndPlasmasPassButLiquidAndAcidRulesDoNotDrain() {
         FluidNozzleDefinition plastic = FluidNozzleDefinition.forLegacyId(32747);

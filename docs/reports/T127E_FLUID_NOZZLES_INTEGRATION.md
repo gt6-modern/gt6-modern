@@ -6,12 +6,13 @@ Each block is horizontal-only; its persisted `FACING` points to the host and the
 opposite face is presented back to that host. The nozzle exposes no fluid
 capability of its own.
 
-The controller opens only an explicit `FluidTapHost` transaction. This shared
-name mirrors the legacy `ITileEntityTapAccessible` interface, which owns both
-`tapDrain` and `nozzleDrain`; arbitrary platform fluid handlers are never used as
-sources. The registered measuring pot supplies the first exclusive transactional
-source, including snapshot-safe rollback when its contents exceed a subsequently
-lowered adjustable limit.
+The controller opens only an explicit `FluidNozzleHost` transaction. This is
+deliberately separate from `FluidTapHost`: legacy `ITileEntityTapAccessible`
+owns both operations, but `tapDrain` is liquid-first while `nozzleDrain` is
+gas-first on multi-tank machines. Arbitrary platform fluid handlers are never
+used as sources. The registered single-tank measuring pot supplies both explicit
+contracts through one exclusive transactional source, including snapshot-safe
+rollback when its contents exceed a subsequently lowered adjustable limit.
 
 Dispatch preserves the inspected order. The catalog Ender Garbage Bin (32709)
 voids all source contents before any classification. Ordinary transfer accepts
@@ -27,6 +28,8 @@ The empty-hand Liquid XP, Mob Essence and OpenBlocks branches are explicitly
 deferred until their modern owner APIs exist. External-mod void bins, legacy
 fizz sounds and small attachment art are likewise outside this batch. Tests lock
 the six registrations and proof pairs, actual gas/plasma/liquid/acid identities,
-short and throwing target conservation, real item placement and host-side access,
+short and throwing target conservation, preview/execute drift rollback before
+any player mutation, the nozzle-specific host selector, both unlisted-fluid
+phase fallback directions, real item placement and host-side access,
 void-before-filter behavior, capability absence, and all supported player-stack
 transactions.
