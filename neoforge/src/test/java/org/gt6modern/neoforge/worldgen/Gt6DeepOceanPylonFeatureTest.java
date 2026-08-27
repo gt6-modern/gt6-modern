@@ -61,4 +61,47 @@ class Gt6DeepOceanPylonFeatureTest {
         assertTrue(placed);
         assertEquals(List.of("body:0", "body:0", "ore:0"), writes);
     }
+
+    @Test
+    void productionVariantOrchestrationBindsBothColoursToRealTargetsInWriteOrder() {
+        var upper = new DeepOceanPylonPlanner.Placement(2, 0, -1, false, true);
+        var lower = new DeepOceanPylonPlanner.Placement(2, 0, -1, false, false);
+        var placements = List.of(upper, lower);
+
+        assertVariantWrites(
+            12, placements,
+            List.of("gt6modern:prismarine_dark", "gt6modern:prismarine_dark", "gt6modern:garnierite_ore")
+        );
+        assertVariantWrites(
+            13, placements,
+            List.of("gt6modern:prismarine_dark", "gt6modern:prismarine_dark", "gt6modern:garnierite_ore")
+        );
+        assertVariantWrites(
+            14, placements,
+            List.of("gt6modern:prismarine_light", "gt6modern:prismarine_light", "gt6modern:pyrolusite_ore")
+        );
+        assertVariantWrites(
+            15, placements,
+            List.of("gt6modern:prismarine_light", "gt6modern:prismarine_light", "gt6modern:pyrolusite_ore")
+        );
+    }
+
+    private static void assertVariantWrites(
+        int variant,
+        List<DeepOceanPylonPlanner.Placement> placements,
+        List<String> expected
+    ) {
+        List<String> writes = new ArrayList<>();
+        boolean placed = Gt6DeepOceanPylonFeature.applyVariant(
+            variant,
+            placements,
+            (placement, state) -> {
+                writes.add(BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+                return true;
+            }
+        );
+
+        assertTrue(placed);
+        assertEquals(expected, writes);
+    }
 }

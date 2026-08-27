@@ -22,7 +22,7 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 /**
  * T127G task 10 (D097): NeoForge adapter for the legacy
  * {@code WorldgenDeepOcean} pass ("ocean.prismacorals",
- * Loader_Worldgen.java L579, WorldgenDeepOcean.java L46-L97).
+ * Loader_Worldgen.java L580, WorldgenDeepOcean.java L46-L101).
  *
  * <p>Legacy semantics carried over: the chunk-local anchor
  * {@code (3+rnd(9), 30+rnd(9), 3+rnd(9))} must sit in water; the cellular
@@ -63,7 +63,37 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
         if (placements.isEmpty()) {
             return false;
         }
-        boolean dark = variant == 12 || variant == 13;
+        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        return applyVariant(variant, placements, (placement, state) -> {
+            target.set(
+                anchor.getX() + placement.dx(),
+                anchor.getY() + placement.dy(),
+                anchor.getZ() + placement.dz()
+            );
+            if (!level.ensureCanWrite(target)) {
+                return false;
+            }
+            return level.setBlock(target, state, Block.UPDATE_CLIENTS);
+        });
+    }
+
+    /**
+     * Production-used variant orchestration: binds both pylon colours to their
+     * real registered body and ore states before replaying the mirrored writes.
+     */
+    static boolean applyVariant(
+        int variant,
+        List<DeepOceanPylonPlanner.Placement> placements,
+        BiPredicate<DeepOceanPylonPlanner.Placement, BlockState> writer
+    ) {
+        boolean dark;
+        if (variant == 12 || variant == 13) {
+            dark = true;
+        } else if (variant == 14 || variant == 15) {
+            dark = false;
+        } else {
+            return false;
+        }
         Block prismarine = Gt6Blocks.decorBlock(
             NamespacedId.parse(
                 dark ? "gt6modern:prismarine_dark" : "gt6modern:prismarine_light"
@@ -74,18 +104,9 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
         }
         BlockState prismarineState = prismarine.defaultBlockState();
         BlockState oreState = resolveOreTarget(dark);
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         return applyMirroredBodies(placements, (placement, oreWrite) -> {
-            target.set(
-                anchor.getX() + placement.dx(),
-                anchor.getY() + placement.dy(),
-                anchor.getZ() + placement.dz()
-            );
-            if (!level.ensureCanWrite(target)) {
-                return false;
-            }
             BlockState state = oreWrite ? oreState : prismarineState;
-            return state != null && level.setBlock(target, state, Block.UPDATE_CLIENTS);
+            return state != null && writer.test(placement, state);
         });
     }
 

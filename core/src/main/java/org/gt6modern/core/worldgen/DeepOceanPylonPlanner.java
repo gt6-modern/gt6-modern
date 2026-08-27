@@ -8,14 +8,14 @@ import java.util.Random;
 /**
  * T127G task 10 (D097): pure planner for the legacy
  * {@code WorldgenDeepOcean} prismarine pylons (WorldgenDeepOcean.java
- * L46-L97).
+ * L46-L101).
  *
  * <p>Legacy semantics: at the chunk-local anchor {@code (3+rnd(9),
  * 30+rnd(9), 3+rnd(9))} that must sit in water, a cellular noise value at
  * {@code NoiseGenerator(minX+8, 32, minZ+8, 16)} selects the variant:
  * 0-7 nothing, 8-11 "corals maybe?" (nothing), 12/13 dark prismarine
- * double-pyramid with per-cell 1/8 Garnierite rolls, 14/15 light prismarine
- * double-pyramid with per-cell 1/8 MnO2 rolls. The roll follows the two
+ * double-pyramid with per-body 1/8 Garnierite rolls, 14/15 light prismarine
+ * double-pyramid with per-body 1/8 MnO2 rolls. The roll follows the two
  * mirrored {@code WD.set}s of each loop body (one roll per body, never per
  * cell) and the ore block itself is placed at the upper mirrored cell.</p>
  *

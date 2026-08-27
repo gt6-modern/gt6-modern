@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 10 (D097): the prismarine pylon planner locked to
- * WorldgenDeepOcean.java L46-L97.
+ * WorldgenDeepOcean.java L46-L101.
  */
 class DeepOceanPylonPlannerTest {
 
@@ -28,7 +28,7 @@ class DeepOceanPylonPlannerTest {
         // Body cells (without ore rolls): trunk 3 levels x 2 + 3x3 rings
         // 3x9x2 + 5x5 rings 3x25x2 + 7x7 rings 2x49x2 = 6+54+150+196 = 406.
         List<DeepOceanPylonPlanner.Placement> placements =
-            DeepOceanPylonPlanner.planTower(true, new Random(42));
+            DeepOceanPylonPlanner.plan(12, new Random(42));
         assertEquals(406, placements.size());
         assertTrue(placements.stream().allMatch(p -> p.darkPrismarine()));
         // The bidirectional mirror: the trunk's top cell appears at
@@ -45,7 +45,7 @@ class DeepOceanPylonPlannerTest {
         // rings 75 + 7x7 rings 98 = 203 rolls.
         CountingRandom random = new CountingRandom();
         List<DeepOceanPylonPlanner.Placement> placements =
-            DeepOceanPylonPlanner.planTower(true, random);
+            DeepOceanPylonPlanner.plan(12, random);
         assertEquals(203, random.rolls);
         long oreSites = placements.stream().filter(DeepOceanPylonPlanner.Placement::oreRoll).count();
         // With every roll returning 0 (== 0 passes), every body is an ore
@@ -56,6 +56,10 @@ class DeepOceanPylonPlannerTest {
         assertTrue(placements.stream()
             .filter(DeepOceanPylonPlanner.Placement::oreRoll)
             .allMatch(p -> p.dy() >= 0));
+        assertEquals(
+            DeepOceanPylonPlanner.plan(12, new Random(42)),
+            DeepOceanPylonPlanner.plan(13, new Random(42))
+        );
     }
 
     @Test
