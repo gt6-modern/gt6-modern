@@ -39,6 +39,11 @@ public final class Gt6MachineCapabilities {
         );
         event.registerBlockEntity(
             Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.CERAMIC_JUG.get(),
+            CeramicJugBlockEntity::fluidHandler
+        );
+        event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.BAROMETER_GAS_CYLINDER.get(),
             BarometerGasCylinderBlockEntity::fluidHandler
         );

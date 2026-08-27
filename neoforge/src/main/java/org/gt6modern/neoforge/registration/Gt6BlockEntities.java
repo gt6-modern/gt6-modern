@@ -15,6 +15,7 @@ import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
 import org.gt6modern.neoforge.machine.PorcelainCupBlockEntity;
+import org.gt6modern.neoforge.machine.CeramicJugBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
@@ -38,6 +39,13 @@ public final class Gt6BlockEntities {
             "porcelain_cup",
             () -> new BlockEntityType<>(
                 PorcelainCupBlockEntity::new, Gt6Blocks.porcelainCupBlocks(), null
+            )
+        );
+    public static final Supplier<BlockEntityType<CeramicJugBlockEntity>> CERAMIC_JUG =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "ceramic_jug",
+            () -> new BlockEntityType<>(
+                CeramicJugBlockEntity::new, Gt6Blocks.ceramicJugBlocks(), null
             )
         );
     public static final Supplier<BlockEntityType<BarometerGasCylinderBlockEntity>>
@@ -177,6 +185,11 @@ public final class Gt6BlockEntities {
                     "gt6modern", "porcelain_cup"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(PORCELAIN_CUP.get()))) {
                 throw new IllegalStateException("Porcelain Cup BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "ceramic_jug"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CERAMIC_JUG.get()))) {
+                throw new IllegalStateException("Ceramic Jug BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "barometer_gas_cylinder"
