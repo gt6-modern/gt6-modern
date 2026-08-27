@@ -7,18 +7,17 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import org.gt6modern.core.material.MaterialId;
 import org.junit.jupiter.api.Test;
 
 /** Independent oracle locks for the W-F4 random-small-gem fallback. */
 class RandomSmallGemOresTest {
-    private static final class ScriptedRandom extends Random {
+    private static final class ScriptedGate implements RandomSmallGemOres.GateRollSource {
         private final int[] values;
         private final List<Integer> bounds = new ArrayList<>();
         private int index;
 
-        ScriptedRandom(int... values) {
+        ScriptedGate(int... values) {
             this.values = values;
         }
 
@@ -26,13 +25,29 @@ class RandomSmallGemOresTest {
         public int nextInt(int bound) {
             bounds.add(bound);
             if (index >= values.length) {
-                throw new AssertionError("unexpected random draw with bound " + bound);
+                throw new AssertionError("unexpected gate draw with bound " + bound);
             }
             int value = values[index++];
             if (value < 0 || value >= bound) {
                 throw new AssertionError("scripted value outside bound: " + value + "/" + bound);
             }
             return value;
+        }
+    }
+
+    private static final class RecordingCandidates
+        implements RandomSmallGemOres.CandidateSelector {
+        private final MaterialId material;
+        private final List<String> calls = new ArrayList<>();
+
+        RecordingCandidates(String materialPath) {
+            material = MaterialId.gt6Modern(materialPath);
+        }
+
+        @Override
+        public MaterialId select(int x, int y, int z) {
+            calls.add(x + "," + y + "," + z);
+            return material;
         }
     }
 
@@ -54,69 +69,60 @@ class RandomSmallGemOresTest {
     }
 
     @Test
-    void onlyAZeroOneHundredGateHitSelectsAndPlacesOneFixedOrderCandidate() {
-        ScriptedRandom random = new ScriptedRandom(0, 4);
+    void gateHitUsesOneWorldgenDrawThenOnlyTheSeparateCandidateSource() {
+        ScriptedGate gate = new ScriptedGate(0);
+        RecordingCandidates candidates = new RecordingCandidates("topaz");
         List<MaterialId> placed = new ArrayList<>();
 
         assertTrue(RandomSmallGemOres.tryPlace(
-            false, true, true, random, material -> {
+            true, true, 12, -40, 7, gate, candidates, material -> {
                 placed.add(material);
                 return true;
             }
         ));
 
-        assertEquals(List.of(100, RandomSmallGemOres.MATERIALS.size()), random.bounds);
+        assertEquals(List.of(100), gate.bounds);
+        assertEquals(List.of("12,-40,7"), candidates.calls);
         assertEquals(List.of(MaterialId.gt6Modern("topaz")), placed);
     }
 
     @Test
-    void gateMissConsumesOnlyTheOneHundredRollAndDoesNotPlace() {
-        ScriptedRandom random = new ScriptedRandom(1);
-        assertFalse(RandomSmallGemOres.tryPlace(false, true, true, random, material -> true));
-        assertEquals(List.of(100), random.bounds);
-    }
-
-    @Test
-    void existingOreEqualNeighbourStrataOrMissingSmallHostConsumeNoRandomState() {
+    void ineligibleAndGateMissNeverAdvanceTheCandidateSource() {
         for (boolean[] input : List.of(
-            new boolean[] {true, true, true},
-            new boolean[] {false, false, true},
-            new boolean[] {false, true, false}
+            new boolean[] {false, true},
+            new boolean[] {true, false}
         )) {
-            ScriptedRandom random = new ScriptedRandom();
+            ScriptedGate gate = new ScriptedGate();
+            RecordingCandidates candidates = new RecordingCandidates("emerald");
             assertFalse(RandomSmallGemOres.tryPlace(
-                input[0], input[1], input[2], random, material -> true
+                input[0], input[1], 0, 0, 0, gate, candidates, material -> true
             ));
-            assertTrue(random.bounds.isEmpty());
+            assertTrue(gate.bounds.isEmpty());
+            assertTrue(candidates.calls.isEmpty());
         }
+
+        ScriptedGate gate = new ScriptedGate(1);
+        RecordingCandidates candidates = new RecordingCandidates("emerald");
+        assertFalse(RandomSmallGemOres.tryPlace(
+            true, true, 0, 0, 0, gate, candidates, material -> true
+        ));
+        assertEquals(List.of(100), gate.bounds);
+        assertTrue(candidates.calls.isEmpty());
     }
 
     @Test
-    void placementResolverFailureFallsBackWithoutRetryingAnotherGem() {
-        ScriptedRandom random = new ScriptedRandom(0, 0);
+    void placementFailureDoesNotRetryAnotherCandidateOrAdvanceWorldgenAgain() {
+        ScriptedGate gate = new ScriptedGate(0);
+        RecordingCandidates candidates = new RecordingCandidates("emerald");
         List<MaterialId> attempted = new ArrayList<>();
-        assertFalse(RandomSmallGemOres.tryPlace(false, true, true, random, material -> {
-            attempted.add(material);
-            return false;
-        }));
-        assertEquals(List.of(100, RandomSmallGemOres.MATERIALS.size()), random.bounds);
+        assertFalse(RandomSmallGemOres.tryPlace(
+            true, true, 4, -55, 9, gate, candidates, material -> {
+                attempted.add(material);
+                return false;
+            }
+        ));
+        assertEquals(List.of(100), gate.bounds);
+        assertEquals(List.of("4,-55,9"), candidates.calls);
         assertEquals(List.of(RandomSmallGemOres.EMERALD), attempted);
-    }
-
-    @Test
-    void fixedSeedProducesTheSameGateAndCandidateSequence() {
-        List<String> first = draws(new Random(602_214_076_000L));
-        List<String> second = draws(new Random(602_214_076_000L));
-        assertEquals(first, second);
-        assertFalse(first.isEmpty(), "fixed seed should include at least one 1/100 hit");
-    }
-
-    private static List<String> draws(Random random) {
-        List<String> placed = new ArrayList<>();
-        for (int i = 0; i < 10_000; i++) {
-            RandomSmallGemOres.tryPlace(false, true, true, random,
-                material -> placed.add(material.value().path()));
-        }
-        return placed;
     }
 }

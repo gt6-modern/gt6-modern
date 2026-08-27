@@ -3,7 +3,6 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Random;
 import org.gt6modern.core.material.MaterialId;
 
 /**
@@ -59,29 +58,48 @@ public final class RandomSmallGemOres {
         boolean place(MaterialId material);
     }
 
+    /** The feature RNG stream: only the legacy 1/100 gate may consume it. */
+    @FunctionalInterface
+    public interface GateRollSource {
+        int nextInt(int bound);
+    }
+
     /**
-     * Attempts the legacy fallback after the normal/interface ore pass.
-     * The 1/100 gate is deliberately after every non-RNG eligibility check;
-     * a selected material whose platform resolver fails leaves the caller to
-     * perform its ordinary host replacement.
+     * A deterministic replacement for legacy {@code CS.RNGSUS}; it is
+     * deliberately separate from the worldgen gate stream.
+     */
+    @FunctionalInterface
+    public interface CandidateSelector {
+        MaterialId select(int x, int y, int z);
+    }
+
+    /**
+     * Attempts the legacy fallback after the normal/interface ore pass. The
+     * 1/100 gate is deliberately after every non-RNG eligibility check; only
+     * {@code gateRolls} consumes the feature worldgen stream. The candidate
+     * selector runs only after a hit, and a failed platform placement leaves
+     * the caller to perform ordinary host replacement.
      */
     public static boolean tryPlace(
-        boolean normalOrInterfaceOrePlaced,
         boolean strataAtMinus1AndPlus1Differ,
         boolean currentLayerHasSmallOre,
-        Random random,
+        int x,
+        int y,
+        int z,
+        GateRollSource gateRolls,
+        CandidateSelector candidateSelector,
         SmallGemPlacement placement
     ) {
-        Objects.requireNonNull(random, "random");
+        Objects.requireNonNull(gateRolls, "gateRolls");
+        Objects.requireNonNull(candidateSelector, "candidateSelector");
         Objects.requireNonNull(placement, "placement");
-        if (normalOrInterfaceOrePlaced
-            || !strataAtMinus1AndPlus1Differ
+        if (!strataAtMinus1AndPlus1Differ
             || !currentLayerHasSmallOre) {
             return false;
         }
-        if (random.nextInt(100) != 0) {
+        if (gateRolls.nextInt(100) != 0) {
             return false;
         }
-        return placement.place(MATERIALS.get(random.nextInt(MATERIALS.size())));
+        return placement.place(candidateSelector.select(x, y, z));
     }
 }

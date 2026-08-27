@@ -293,7 +293,8 @@ public final class OverworldStoneLayers {
             NamespacedId.parse("gt6modern:" + materialPath),
             NamespacedId.parse("gt6modern:deepslate_" + materialPath),
             List.of(inlineSites),
-            false
+            false,
+            true
         );
     }
 
