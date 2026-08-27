@@ -87,9 +87,13 @@ final class BarometerGasCylinderFluidTank implements IFluidHandler {
         if (!tag.contains(SCHEMA, Tag.TAG_INT) || !tag.contains(LIMIT, Tag.TAG_LONG)) {
             throw new IllegalArgumentException("Incomplete barometer gas cylinder persistent state");
         }
-        boolean hasFluid = tag.contains(FLUID, Tag.TAG_STRING);
-        boolean hasAmount = tag.contains(AMOUNT, Tag.TAG_LONG);
+        boolean hasFluid = tag.contains(FLUID);
+        boolean hasAmount = tag.contains(AMOUNT);
         if (hasFluid != hasAmount) throw new IllegalArgumentException("Incomplete barometer gas cylinder fluid state");
+        if (hasFluid && (!tag.contains(FLUID, Tag.TAG_STRING)
+                || !tag.contains(AMOUNT, Tag.TAG_LONG))) {
+            throw new IllegalArgumentException("Wrong barometer gas cylinder fluid field type");
+        }
         Optional<FluidVolume> contents = hasFluid
             ? Optional.of(new FluidVolume(FluidId.parse(tag.getString(FLUID)), tag.getLong(AMOUNT)))
             : Optional.empty();
