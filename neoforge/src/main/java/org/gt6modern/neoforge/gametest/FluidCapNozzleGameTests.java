@@ -124,14 +124,6 @@ public final class FluidCapNozzleGameTests {
         }
         IFluidHandler invarTank = drumTank(helper, invar), stainlessTank = drumTank(helper, stainless);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        Item nitrogen = Gt6Items.fluidBuckets().get(NITROGEN_BUCKET).get();
-        for (BlockPos nozzle : java.util.List.of(invarNozzle, stainlessNozzle)) {
-            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(nitrogen));
-            helper.useBlock(nozzle, player);
-            if (!player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)) {
-                throw new GameTestAssertException("real metal drum cap-nozzle did not commit nitrogen");
-            }
-        }
         Item acid = Gt6Items.fluidBuckets().get(ACID_GAS_BUCKET).get();
         FluidCapNozzleBlock stainlessNozzleDefinition = (FluidCapNozzleBlock) Gt6Blocks.machineBlocks()
             .get(STAINLESS_CAP_NOZZLE).get();
@@ -140,11 +132,20 @@ public final class FluidCapNozzleGameTests {
         }
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(acid));
         helper.useBlock(invarNozzle, player);
-        if (!player.getMainHandItem().is(acid) || invarTank.getFluidInTank(0).getAmount() != 1_000) {
+        if (!player.getMainHandItem().is(acid) || !invarTank.getFluidInTank(0).isEmpty()) {
             throw new GameTestAssertException("Invar host rejection consumed the player container");
         }
-        if (stainlessTank.getFluidInTank(0).getAmount() != 1_000) {
-            throw new GameTestAssertException("Invar/Stainless acid policy drifted");
+        Item nitrogen = Gt6Items.fluidBuckets().get(NITROGEN_BUCKET).get();
+        for (BlockPos nozzle : java.util.List.of(invarNozzle, stainlessNozzle)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(nitrogen));
+            helper.useBlock(nozzle, player);
+            if (!player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)) {
+                throw new GameTestAssertException("real metal drum cap-nozzle did not commit nitrogen");
+            }
+        }
+        if (invarTank.getFluidInTank(0).getAmount() != 1_000
+            || stainlessTank.getFluidInTank(0).getAmount() != 1_000) {
+            throw new GameTestAssertException("metal drum nitrogen commit drifted");
         }
         helper.succeed();
     }
