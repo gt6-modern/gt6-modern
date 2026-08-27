@@ -33,17 +33,21 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (27
+ * modern slice's distribution toward legacy's within these families (29
  * entries now, legacy 123 - absolute parity stays deferred to the complete
- * list, D093; the bare mod-host entries without ore tables are NOT added,
- * so family shares are still partially compressed, D096).</p>
+ * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
+ * 27-entry D096 slice, while the bare mod-host entries without ore tables
+ * are NOT added, so family shares are still partially compressed).</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
  * applied at construction exactly like the task 8 tables. The granite
- * sulfur/nitrate/lignite {@code setNoDeep()} entries (L367/L369/L371) would
- * place non-granite materials (S, KNO3, Lignite) - deferred with the mNoDeep
- * substitution (D096).</p>
+ * sulfur/nitrate/lignite {@code setNoDeep()} entries (L367/L369/L371) place
+ * their Granite host as the stratum while carrying a distinct material
+ * identity. This slice activates only the runtime-material-ready sulfur and
+ * lignite entries; KNO3 remains deferred because it is not registered. Their
+ * legacy mNoDeep window substitution is owned by
+ * {@link StoneLayerNoDeepSubstitution}.</p>
  */
 public final class OverworldStoneLayers {
     private static final List<StoneLayerDefinition> LAYERS = List.of(
@@ -214,6 +218,13 @@ public final class OverworldStoneLayers {
             site("columbite", 64, 30, 40),
             // L364 Coltan U16 20-50 (inverted HBM gate -> present)
             site("coltan", 16, 20, 50)),
+        // L367 Granite host, sulfur identity, explicit MIN sulfur_ore target;
+        // setNoDeep. The target is intentionally not a stone-layer block.
+        noDeepEntry("granite_sulfur", "sulfur", "granite"),
+        // L369 KNO3 nitrate setNoDeep remains deferred: material not registered.
+        // L371 Granite fallback host, Lignite identity, UB sedimentaryStone
+        // host variant 4+8; setNoDeep. The fallback is Granite in a clean install.
+        noDeepEntry("granite_lignite", "lignite", "granite"),
         // L373 Granite own bare entry with ores:
         entry("granite_topaz", "granite",
             // L374 BlueTopaz U64 8-32 OCEAN_BEACH
@@ -287,13 +298,31 @@ public final class OverworldStoneLayers {
         String materialPath,
         StoneLayerOreSite... inlineSites
     ) {
+        return entry(layerId, materialPath, materialPath, false, inlineSites);
+    }
+
+    static StoneLayerDefinition noDeepEntry(
+        String layerId,
+        String materialPath,
+        String hostMaterialPath
+    ) {
+        return entry(layerId, materialPath, hostMaterialPath, true);
+    }
+
+    private static StoneLayerDefinition entry(
+        String layerId,
+        String materialPath,
+        String hostMaterialPath,
+        boolean noDeep,
+        StoneLayerOreSite... inlineSites
+    ) {
         return new StoneLayerDefinition(
             layerId,
             MaterialId.gt6Modern(materialPath),
-            NamespacedId.parse("gt6modern:" + materialPath),
-            NamespacedId.parse("gt6modern:deepslate_" + materialPath),
+            NamespacedId.parse("gt6modern:" + hostMaterialPath),
+            NamespacedId.parse("gt6modern:deepslate_" + hostMaterialPath),
             List.of(inlineSites),
-            false,
+            noDeep,
             true
         );
     }

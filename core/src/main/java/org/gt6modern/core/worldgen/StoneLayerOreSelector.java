@@ -41,9 +41,10 @@ import org.gt6modern.core.material.MaterialId;
  *
  * <p>Modern slice (D095): the deepslate special table applies to
  * deepslate-family hosts (the D093(c) host-aware generalization of
- * legacy's mNoDeep Y&lt;24 substitution — legacy gated it on the selected
- * layer carrying {@code setNoDeep()}, and none of the 8 migrated layers
- * does); when no deepslate site fires, selection falls through to the
+ * legacy's mNoDeep Y&lt;24 substitution). D118 additionally restores the
+ * original trigger whenever the current stratum-window slot is the
+ * DEEPSLATE sentinel produced by a migrated {@code setNoDeep()} layer.
+ * When no deepslate site fires, selection falls through to the
  * stratum tables so the low-band interface ores are not silently dead in
  * the modern deepslate zone — an intentional difference recorded in
  * D095. Task 9 (D096) fills the interior branch: the migrated inline
@@ -68,8 +69,9 @@ public final class StoneLayerOreSelector {
     /**
      * Selects and places one ore for a stone-family host block.
      *
-     * @param deepslateHost whether the host is deepslate-family (OreBlockResolver
-     *                      resolves the ore block host-aware)
+     * @param deepslateSites whether the DEEPSLATE special table applies,
+     *                       either through the physical host generalization
+     *                       or the current mNoDeep sentinel
      * @param layerAtMinus3 the noise stratum material at Y-3 (legacy {@code tScan[0]})
      * @param layerAtMinus2 the noise stratum material at Y-2 (legacy {@code tScan[1]})
      * @param layerAtPlus2  the noise stratum material at Y+2 (legacy {@code tScan[5]})
@@ -82,7 +84,7 @@ public final class StoneLayerOreSelector {
      * @param random        the per-feature random source
      */
     public static Optional<OreChoice> select(
-        boolean deepslateHost,
+        boolean deepslateSites,
         MaterialId layerAtMinus3,
         MaterialId layerAtMinus2,
         MaterialId layerAtPlus2,
@@ -93,7 +95,7 @@ public final class StoneLayerOreSelector {
         Random random,
         OrePlacement placement
     ) {
-        if (deepslateHost) {
+        if (deepslateSites) {
             // D095 generalization: deepslate hosts consult the DEEPSLATE
             // special table with the wide interior/small decision taken
             // from the rock strata window (mirroring the legacy

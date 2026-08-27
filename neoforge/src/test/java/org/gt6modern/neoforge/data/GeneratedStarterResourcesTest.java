@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -28,6 +29,18 @@ import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.transport.CompleteTransportCatalog;
 
 class GeneratedStarterResourcesTest {
+    @Test
+    void semanticNoDeepLayersReuseGranitePresentationKeys() {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+
+        assertEquals("Granite", english.get("block.gt6modern.granite"));
+        assertEquals("Deepslate Granite", english.get("block.gt6modern.deepslate_granite"));
+        assertEquals("花岗岩", chinese.get("block.gt6modern.granite"));
+        assertFalse(english.containsKey("block.gt6modern.sulfur"));
+        assertFalse(english.containsKey("block.gt6modern.lignite"));
+    }
+
     @Test
     void everyStarterRegistrationHasAnInventoryModel() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {

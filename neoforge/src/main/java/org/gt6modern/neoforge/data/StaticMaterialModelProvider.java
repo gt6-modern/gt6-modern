@@ -5,7 +5,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Direction;
 import net.minecraft.data.CachedOutput;
@@ -88,9 +90,20 @@ public final class StaticMaterialModelProvider implements DataProvider {
         // T127G task 7 (D093): stone-layer blocks are host cubes tinted with
         // the rock material color (stone host above, deepslate host below).
         var registry = org.gt6modern.core.material.StarterMaterials.createRegistry();
+        Set<String> generatedStoneLayerHosts = new HashSet<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
-            var material = registry.require(definition.material());
+            String hostPath = definition.stoneBlock().path();
+            if (!generatedStoneLayerHosts.add(
+                    definition.stoneBlock().namespace() + ":" + hostPath)) {
+                continue;
+            }
+            // D118 semantic sulfur/lignite layers reuse the Granite physical
+            // block and therefore its presentation; never overwrite that
+            // shared model with a semantic-material tint.
+            var material = registry.require(
+                org.gt6modern.core.material.MaterialId.gt6Modern(hostPath)
+            );
             writes.add(DataProvider.saveStable(
                 cache,
                 stoneModel(material, false),

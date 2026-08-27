@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.worldgen;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.registry.NamespacedId;
+import org.junit.jupiter.api.Test;
+
+/** Oracle locks for legacy WorldgenStoneLayers L75-L78 and L193-L196. */
+class StoneLayerNoDeepSubstitutionTest {
+    @Test
+    void initialSevenSlotsReplaceEveryNoDeepLayerWithoutAYGate() {
+        StoneLayerDefinition sulfur = byId("granite_sulfur");
+        StoneLayerDefinition granite = byId("granite_topaz");
+
+        // Legacy L75-L78 applies no Y condition while filling every initial
+        // tScan slot. This specifically rejects an incorrect y < 24-only port.
+        assertEquals(
+            StoneLayerNoDeepSubstitution.DEEPSLATE,
+            StoneLayerNoDeepSubstitution.initialMaterial(sulfur)
+        );
+        assertEquals(
+            granite.material(),
+            StoneLayerNoDeepSubstitution.initialMaterial(granite)
+        );
+    }
+
+    @Test
+    void rollingEntryUsesTheStrictLegacyBoundary() {
+        StoneLayerDefinition lignite = byId("granite_lignite");
+
+        assertEquals(
+            StoneLayerNoDeepSubstitution.DEEPSLATE,
+            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 23)
+        );
+        assertEquals(
+            lignite.material(),
+            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 24)
+        );
+        assertEquals(
+            lignite.material(),
+            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 80)
+        );
+    }
+
+    @Test
+    void readySliceKeepsLoaderOrderAndDoesNotInventNitrateOrStoneBlocks() {
+        var layers = OverworldStoneLayers.layers();
+        int sulfur = indexOf(layers, "granite_sulfur");
+        int lignite = indexOf(layers, "granite_lignite");
+
+        // Loader_Worldgen.java L367 sulfur, L369 KNO3 (not registered;
+        // deferred), L371 lignite. The ready entries retain their relative
+        // source order without claiming migration of the three-entry run.
+        assertTrue(sulfur < lignite);
+        assertEquals(-1, indexOf(layers, "granite_kno3"));
+        assertEquals(MaterialId.gt6Modern("sulfur"), layers.get(sulfur).material());
+        assertEquals(MaterialId.gt6Modern("lignite"), layers.get(lignite).material());
+        assertEquals("gt6modern:granite", layers.get(sulfur).stoneBlock().toString());
+        assertEquals("gt6modern:granite", layers.get(lignite).stoneBlock().toString());
+        assertFalse(layers.get(sulfur).stoneBlock().toString().contains("sulfur"));
+        assertFalse(layers.get(lignite).stoneBlock().toString().contains("lignite"));
+    }
+
+    @Test
+    void materialHostMismatchIsRestrictedToExplicitNoDeepLayers() {
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_mismatch",
+            MaterialId.gt6Modern("sulfur"),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("gt6modern:deepslate_granite"),
+            List.of(),
+            false,
+            true
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_namespace",
+            MaterialId.gt6Modern("sulfur"),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("example:deepslate_granite"),
+            List.of(),
+            true,
+            true
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_material_namespace",
+            new MaterialId(NamespacedId.parse("example:granite")),
+            NamespacedId.parse("gt6modern:granite"),
+            NamespacedId.parse("gt6modern:deepslate_granite"),
+            List.of(),
+            false,
+            true
+        ));
+    }
+
+    private static StoneLayerDefinition byId(String layerId) {
+        return OverworldStoneLayers.layers().stream()
+            .filter(layer -> layer.layerId().equals(layerId))
+            .findFirst()
+            .orElseThrow();
+    }
+
+    private static int indexOf(java.util.List<StoneLayerDefinition> layers, String layerId) {
+        for (int index = 0; index < layers.size(); index++) {
+            if (layers.get(index).layerId().equals(layerId)) {
+                return index;
+            }
+        }
+        return -1;
+    }
+}

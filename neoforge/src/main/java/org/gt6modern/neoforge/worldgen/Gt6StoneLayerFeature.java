@@ -23,6 +23,7 @@ import org.gt6modern.core.worldgen.OverworldStoneLayers;
 import org.gt6modern.core.worldgen.RandomSmallGemOres;
 import org.gt6modern.core.worldgen.StoneLayerBiomeGroup;
 import org.gt6modern.core.worldgen.StoneLayerDefinition;
+import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
 import org.gt6modern.core.worldgen.StoneLayerOreSelector;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -53,18 +54,23 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * bare entries keep empty tables),
  * stratum interfaces consult the conversion-ore map, and deepslate-family
  * hosts consult the DEEPSLATE special table first and then fall through
- * to the stratum tables (D095 intentional difference — legacy gated the
- * deepslate table on {@code mNoDeep} layers below Y&lt;24, and none of the
- * migrated layers carries the flag; without the fall-through every
- * low-band interface site would be dead in the modern deepslate zone).
+ * to the stratum tables (D095 intentional difference). D118 additionally
+ * restores the legacy trigger when the current window slot is an
+ * {@code mNoDeep}-derived DEEPSLATE sentinel on an ordinary stone host;
+ * without D095's fall-through every low-band interface site would be dead
+ * in the modern deepslate zone.
  * Ore blocks resolve host-aware through {@link OreBlockResolver}; a
  * failed resolution falls through to the next site exactly like the
  * legacy {@code placeBlock} failure. Biome groups match through the
  * {@code gt6modern:stone_layer_biomes/<group>} tags.</p>
  *
- * <p>Still deferred: the remaining layer entries (komatiite/kimberlite/
- * schist tails, the null-host Stone-family and mod-hosted entries without
- * migrated rock materials), the mNoDeep substitution itself, the surface
+ * <p>T127G-W-D3 activates the runtime-material-ready sulfur and lignite
+ * {@code mNoDeep} entries. The initial seven stratum-window slots substitute
+ * them with vanilla Deepslate unconditionally; rolling slots substitute only
+ * when their candidate Y is below 24. KNO3 remains deferred because it is not
+ * registered. Still deferred: the remaining layer entries
+ * (komatiite/kimberlite/schist tails, the null-host Stone-family and
+ * mod-hosted entries without migrated rock materials), and the surface
  * indicator rocks (1/128).</p>
  */
 public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
@@ -117,7 +123,9 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                 int minY = level.getMinBuildHeight();
                 MaterialId[] window = new MaterialId[7];
                 for (int k = 0; k < 7; k++) {
-                    window[k] = layerMaterial(layers, noise.index(x, minY + k - 3, z, layers.size()));
+                    window[k] = initialWindowMaterial(
+                        layers, noise.index(x, minY + k - 3, z, layers.size())
+                    );
                 }
                 for (int y = minY; y < level.getMaxBuildHeight(); y++) {
                     target.set(x, y, z);
@@ -134,6 +142,10 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                     StoneLayerDefinition layer = layers.get(
                         noise.index(x, y, z, layers.size())
                     );
+                    MaterialId currentWindowMaterial = window[3];
+                    boolean deepslateOreSites = usesDeepslateOreSites(
+                        deepslateHost, currentWindowMaterial
+                    );
                     int blockY = y;
                     StoneLayerBlockOrchestrator.Outcome outcome =
                         StoneLayerBlockOrchestrator.place(
@@ -143,7 +155,7 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                             randomSmallGemGate,
                             randomSmallGemCandidates,
                             () -> StoneLayerOreSelector.select(
-                                deepslateHost,
+                                deepslateOreSites,
                                 window[0], window[1], window[5], window[6],
                                 layer.inlineSites(),
                                 blockY,
@@ -157,7 +169,7 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                                 resolver, level, target, host, material, true
                             ),
                             () -> replaceLayerStone(
-                                level, target, host, layer, deepslateHost
+                                level, target, host, layer, deepslateHost, currentWindowMaterial
                             )
                         );
                     if (outcome == StoneLayerBlockOrchestrator.Outcome.STONE_REPLACED) {
@@ -188,7 +200,10 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         // the fresh slot is the layer at (tY-2+6) = tY+4, which is the
         // Y+4 of the *next* block (tY+1).
         System.arraycopy(window, 1, window, 0, 6);
-        window[6] = layerMaterial(layers, noise.index(x, y + 4, z, layers.size()));
+        int candidateY = y + 4;
+        window[6] = rollingWindowMaterial(
+            layers, noise.index(x, candidateY, z, layers.size()), candidateY
+        );
     }
 
     private static boolean placeOre(
@@ -220,21 +235,54 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         BlockPos target,
         BlockState host,
         StoneLayerDefinition layer,
-        boolean deepslateHost
+        boolean deepslateHost,
+        MaterialId currentWindowMaterial
     ) {
-        NamespacedId blockId = deepslateHost ? layer.deepslateBlock() : layer.stoneBlock();
-        Block block = lookupBlock(blockId);
+        Block block = resolveLayerTargetBlock(layer, deepslateHost, currentWindowMaterial);
         return block != null
             && host.getBlock() != block
             && level.ensureCanWrite(target)
             && level.setBlock(target, block.defaultBlockState(), Block.UPDATE_CLIENTS);
     }
 
-    private static MaterialId layerMaterial(
+    /**
+     * D095 keeps the host-aware 1.21.1 deepslate-table generalization; D118
+     * additionally restores the legacy current-layer {@code mNoDeep}
+     * sentinel trigger on ordinary stone-family hosts.
+     */
+    static boolean usesDeepslateOreSites(
+        boolean deepslateHost,
+        MaterialId currentWindowMaterial
+    ) {
+        return deepslateHost || StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial);
+    }
+
+    /** Production-used target resolver for ordinary and mNoDeep layers. */
+    static Block resolveLayerTargetBlock(
+        StoneLayerDefinition layer,
+        boolean deepslateHost,
+        MaterialId currentWindowMaterial
+    ) {
+        if (StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial)) {
+            return net.minecraft.world.level.block.Blocks.DEEPSLATE;
+        }
+        NamespacedId blockId = deepslateHost ? layer.deepslateBlock() : layer.stoneBlock();
+        return lookupBlock(blockId);
+    }
+
+    static MaterialId initialWindowMaterial(
         java.util.List<StoneLayerDefinition> layers,
         int index
     ) {
-        return layers.get(index).material();
+        return StoneLayerNoDeepSubstitution.initialMaterial(layers.get(index));
+    }
+
+    static MaterialId rollingWindowMaterial(
+        java.util.List<StoneLayerDefinition> layers,
+        int index,
+        int candidateY
+    ) {
+        return StoneLayerNoDeepSubstitution.rollingMaterial(layers.get(index), candidateY);
     }
 
     private static Map<StoneLayerBiomeGroup, TagKey<Biome>> biomeGroupTags() {
