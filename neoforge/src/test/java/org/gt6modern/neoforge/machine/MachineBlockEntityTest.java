@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -87,6 +88,31 @@ class MachineBlockEntityTest {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
         assertEquals(1_354, catalog.size());
+    }
+
+    @Test
+    void solarCatalogIdsUseLiteralOutputTiersAndExposeOnlyTheirFront() {
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        MachineCatalogEntry silicon = catalog.getByLegacyId(10050).getFirst();
+        MachineCatalogEntry germanium = catalog.getByLegacyId(10051).getFirst();
+        assertEquals("8", silicon.output());
+        assertEquals("16", germanium.output());
+        MachineBlockEntity panel = entity(silicon);
+        assertNotNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.NORTH));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.SOUTH));
+        assertNull(panel.nativeEnergyHandler(net.minecraft.core.Direction.UP));
+    }
+
+    @Test
+    void solarStoppedStatePersistsWithoutUsingGenericBufferAsItsSourceOfTruth() {
+        MachineBlockEntity panel = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        assertTrue(panel.setSolarStopped(true));
+        CompoundTag tag = new CompoundTag();
+        panel.saveAdditional(tag, registries());
+        MachineBlockEntity restored = entity(MachineCatalog.loadDefault().getByLegacyId(10050).getFirst());
+        restored.loadAdditional(tag, registries());
+        assertTrue(restored.solarState().stopped());
+        assertEquals(8, restored.solarState().outputPerTick());
     }
 
     @Test

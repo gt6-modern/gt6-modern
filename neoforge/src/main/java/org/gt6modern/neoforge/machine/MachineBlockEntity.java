@@ -26,6 +26,9 @@ import org.gt6modern.core.machine.EnergyTickResult;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.machine.SolarPanelEnvironment;
+import org.gt6modern.core.machine.SolarPanelSnapshot;
+import org.gt6modern.core.machine.SolarPanelState;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
@@ -40,6 +43,7 @@ public final class MachineBlockEntity extends BlockEntity {
     private static final String SCHEMA = "schema_version";
     private static final String MACHINE_ID = "machine_id";
     private static final String ENERGY = "energy";
+    private static final String SOLAR = "solar";
     static final int PERSISTENCE_SCHEMA_VERSION = 1;
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final long PROBE_PACKET_COUNT = Long.MAX_VALUE / 2;
@@ -50,6 +54,7 @@ public final class MachineBlockEntity extends BlockEntity {
     private final Gt6EnergyHandler nativeHandler;
     private long observedServerTicks;
     private long lastEmittedUnits;
+    private SolarPanelState solar;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -102,6 +107,7 @@ public final class MachineBlockEntity extends BlockEntity {
             accepted, emitted, 0, capacity, production,
             entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
         ));
+        this.solar = isElectricSolarPanel(entry) ? new SolarPanelState(Long.parseLong(entry.output())) : null;
     }
 
     public MachineCatalogEntry entry() {
@@ -127,7 +133,20 @@ public final class MachineBlockEntity extends BlockEntity {
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (!isEnergyFamily(entry.family())) return null;
+        if (solar != null && side != null && side != facing()) return null;
         return nativeHandler;
+    }
+
+    /** Server-authoritative on/off state; retained across restart for electric solar panels. */
+    public boolean setSolarStopped(boolean stopped) {
+        if (solar == null) return false;
+        solar.setStopped(stopped);
+        setChanged();
+        return true;
+    }
+
+    public SolarPanelSnapshot solarState() {
+        return solar == null ? null : solar.snapshot();
     }
 
     public static void serverTick(
@@ -141,6 +160,10 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (solar != null) {
+            tickSolar(level);
+            return;
+        }
         EnergyMachineSnapshot before = energy.snapshot();
         // fuelAvailable is intentionally constant: catalog machines have no fuel inventory
         // wired yet, so every tick is treated as fueled (placeholder semantics).
@@ -159,6 +182,42 @@ public final class MachineBlockEntity extends BlockEntity {
         if (!energy.snapshot().equals(before)) {
             setChanged();
         }
+    }
+
+    private void tickSolar(Level level) {
+        SolarPanelSnapshot before = solar.snapshot();
+        boolean refreshSky = !before.skyKnown() || observedServerTicks % 600 == 5;
+        SolarPanelEnvironment environment = new SolarPanelEnvironment(
+            level.canSeeSky(getBlockPos().above()), level.isThundering(),
+            level.dimension().location().getNamespace().equals("twilightforest"),
+            level.isDay(), level.isRaining(),
+            level.getBiome(getBlockPos()).value().getModifiedClimateSettings().downfall() > 0
+        );
+        // The legacy panel offers its freshly generated amount in one packet only to front.
+        long offered = SolarPanelState.generated(environment,
+            refreshSky ? environment.skyVisible() : before.skyVisible(), before.outputPerTick());
+        boolean emitted = false;
+        if (!before.stopped() && offered >= before.minimumOutput()) {
+            Gt6EnergyHandler receiver = level.getCapability(
+                Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, getBlockPos().relative(facing()), facing().getOpposite()
+            );
+            if (receiver != null && receiver.energyType().equals(energyType(entry.energyEmitted()))) {
+                emitted = receiver.receive(new EnergyPacket(energyType(entry.energyEmitted()), offered, 1), false)
+                    .acceptedPackets() > 0;
+            }
+        }
+        solar.tick(environment, refreshSky, emitted);
+        lastEmittedUnits = emitted ? offered : 0;
+        if (!solar.snapshot().equals(before)) setChanged();
+    }
+
+    private Direction facing() {
+        return getBlockState().hasProperty(HorizontalDirectionalBlock.FACING)
+            ? getBlockState().getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
+    }
+
+    private static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
+        return entry.legacyId() == 10050 || entry.legacyId() == 10051;
     }
 
     private java.util.List<Gt6EnergyHandler> receivers(Level level) {
@@ -245,6 +304,19 @@ public final class MachineBlockEntity extends BlockEntity {
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
         machine.put(ENERGY, PacketEnergyNbt.write(buffer.snapshot()));
+        if (solar != null) {
+            SolarPanelSnapshot state = solar.snapshot();
+            CompoundTag solarTag = new CompoundTag();
+            solarTag.putInt(SCHEMA, state.schemaVersion());
+            solarTag.putLong("output", state.outputPerTick());
+            solarTag.putLong(ENERGY, state.storedEnergy());
+            solarTag.putBoolean("stopped", state.stopped());
+            solarTag.putBoolean("active", state.active());
+            solarTag.putBoolean("emitted", state.emittedEnergy());
+            solarTag.putBoolean("sky_known", state.skyKnown());
+            solarTag.putBoolean("sky_visible", state.skyVisible());
+            machine.put(SOLAR, solarTag);
+        }
         tag.put(MACHINE_DATA, machine);
     }
 
@@ -263,6 +335,14 @@ public final class MachineBlockEntity extends BlockEntity {
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
             buffer.restore(snapshot);
+        }
+        if (solar != null && machine.contains(SOLAR, Tag.TAG_COMPOUND)) {
+            CompoundTag solarTag = machine.getCompound(SOLAR);
+            solar = new SolarPanelState(new SolarPanelSnapshot(
+                solarTag.getInt(SCHEMA), solarTag.getLong("output"), solarTag.getLong(ENERGY),
+                solarTag.getBoolean("stopped"), solarTag.getBoolean("active"), solarTag.getBoolean("emitted"),
+                solarTag.getBoolean("sky_known"), solarTag.getBoolean("sky_visible")
+            ));
         }
     }
 }
