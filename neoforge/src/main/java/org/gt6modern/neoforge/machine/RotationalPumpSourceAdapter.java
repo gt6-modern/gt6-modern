@@ -3,11 +3,13 @@ package org.gt6modern.neoforge.machine;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.capabilities.Capabilities;
 
 /**
  * Loaded-chunk-only fluid-block extraction. Sources produce 1000 mB; flowing liquid is deliberately removed with
@@ -26,6 +28,12 @@ public final class RotationalPumpSourceAdapter {
         if (state.isEmpty()) return Optional.empty();
         return Optional.of(new InspectedFluid(new FluidStack(state.getType(), SOURCE_BLOCK_MB),
             state.isSource() ? SOURCE_BLOCK_MB : 0));
+    }
+
+    /** Side capability lookup that never asks the level for an unloaded chunk. */
+    public static IFluidHandler loadedFluidHandler(Level level, BlockPos pos, Direction side) {
+        if (!level.hasChunkAt(pos)) return null;
+        return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side);
     }
 
     /** Rejects waterlogged or otherwise fluid-containing host blocks; only an actual fluid block may be removed. */

@@ -1,12 +1,48 @@
-# T127E rotational-pump controller integration checklist
+# T127E rotational-pump integration record
 
-This branch deliberately does not edit the shared `MachineBlock`, `MachineBlockEntity`, registration, or common test seams.  The controller must integrate the following in one serial change:
+The integrated controller specializes exactly legacy IDs 16001–16004 from
+`MachineFamily.FLUID_PUMP`. They use `RotationalPumpBlock` and the dedicated
+`RotationalPumpBlockEntity`; the generic family BlockEntity owns none of those
+four catalog rows.
 
-1. Identify exactly legacy IDs 16001–16004 as `MachineFamily.FLUID_PUMP`, construct one `RotationalPumpState` from `RotationalPumpTier.forLegacyId`, and persist it with `RotationalPumpNbt` under the existing versioned machine root. Read with the known block tier; do not trust stored tier data. `mNextCheck` is deliberately not saved, so reload starts due for a rescan.
-2. Add a dedicated rotational-pump BlockEntity type rather than reusing generic `MachineBlockEntity`; expose the native `kinetic_rotation` packet receive capability **only on rear**, with legacy input window `input/2..input*2`, and retain signed rotation direction. The 8192-RU work gate is not a hard storage clamp: the final accepted packet may cross it. Legacy oversized-packet overload/explosion policy remains controller-owned and pending.
-3. Expose the internal fluid tank as drain-only on the four non-front/non-rear side faces; do not expose a front input or rear fluid capability. Move tank contents to side neighbours before scan/drain work.
-4. On each server tick, first move tank contents to the four faces perpendicular to facing, then decrement `nextCheck`, then call `beginWork(tankHasFluid)`. This preserves legacy output-before-gate behavior (including while stopped). Start/restart `RotationalPumpScanPlan` at the front block, use `Level.hasChunkAt` before every world inspection, and pass only matching fluid identity blocks to the scan predicate. The front-centred radius is inclusive ±64 (129×129); scan one breadth layer or drain one LIFO queued position per tick; never force-load chunks. Clear the frontier on facing change and rescan on reload rather than persisting it.
-5. Call `RotationalPumpSourceAdapter.drainFluidBlockAtomically` before `state.commitRemovedFluid(yieldedMb)`. A source yields 1000 mB; a flowing block is removed with zero yield and costs the legacy 16 RU minimum. A non-pumpable front probe calls `commitNoPumpableFront()` (1 RU). If an extraction or energy commitment fails, do not leave a removed source or accepted fluid. Do not synthesize/infinite-water-fill any source.
-6. Wire server-authoritative empty-hand toggle to `state.setStopped`, trigger a rescan after facing change, and register a production GameTest covering rear RU acceptance, front source removal, side-only fluid output, a chunk-boundary safety case, pause/reload, and a failed destination-fill conservation case.
+## Preserved behavior
 
-The adapter is intentionally not a complete production GameTest because the controller-owned block/entity registration has not yet been wired on this branch.
+- The four tiers accept signed `kinetic_rotation` packets only on the rear face,
+  at 32/128/512/2048 RU with the legacy `input/2..input*2` packet window. Work
+  starts at 8192 RU and a final whole packet may cross the gate.
+- The pump exports its buffered tank first, including while stopped, through
+  only the four faces perpendicular to its facing axis. Those exposed fluid
+  handlers are drain-only.
+- A front standalone fluid block seeds an inclusive ±64 horizontal scan. The
+  scan uses canonical source/flowing identity, vertical-first reset, four-way
+  breadth expansion and LIFO removal. Every inspection and side-capability
+  lookup checks `Level.hasChunkAt` first.
+- Source blocks yield 1000 mB and cost 2048 RU. Flowing blocks yield no fluid,
+  are still cleared, and cost 16 RU. A non-pumpable front costs 1 RU. The
+  adapter rolls back every partial destination fill before attempting a world
+  mutation, and never removes waterlogged host blocks.
+- Tier, RU, pause/activity and the 1000 mB tank are saved under a strict
+  machine identity. The runtime frontier and legacy `mNextCheck` are not saved;
+  reload forces a fresh scan. All six facings are blockstate-owned and a facing
+  change discards the old frontier.
+
+## Intentional difference
+
+Legacy oversized RU packets enter the shared overload/explosion path. That
+subsystem is not ported yet, so the current capability safely rejects oversized
+packets without consuming them. Normal in-window packet behavior is preserved.
+
+## Verification
+
+- Pure-core and NeoForge focused tests cover the four catalog tiers, signed and
+  overflow-safe packet reception, exact energy costs, ±64 bounds in all four
+  directions, LIFO/vertical reset, strict NBT, partial-fill rollback and
+  waterlogged-host rejection.
+- Registered GameTests cover rear-only RU, source and flowing-water removal,
+  four perpendicular outputs before the stopped gate, empty-hand-only pause,
+  six-way facing reset, save/reload with buffered fluid, unloaded-chunk guards,
+  and a changing destination that must conserve the real world source.
+- The integrated branch passed the complete `test build --rerun-tasks` gate and
+  the recursive GameTest suite. Datagen also completed after rebuilding its
+  development classpath; unrelated existing locale ordering/newline drift was
+  not included in this task.

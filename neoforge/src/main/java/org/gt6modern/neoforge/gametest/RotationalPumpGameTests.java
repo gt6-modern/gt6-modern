@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.gametest;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -22,6 +25,7 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
+import org.gt6modern.neoforge.machine.RotationalPumpSourceAdapter;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /** Real registry, capability, ticker and world-mutation coverage for rotational pumps. */
@@ -99,6 +103,14 @@ public final class RotationalPumpGameTests {
                 throw new GameTestAssertException(
                     "perpendicular outputs did not conserve the buffered source: " + received
                 );
+            }
+            var heldItemPlayer = helper.makeMockPlayer(GameType.SURVIVAL);
+            heldItemPlayer.setItemInHand(
+                net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.STICK)
+            );
+            helper.useBlock(pumpPos, heldItemPlayer);
+            if (!pump.state().stopped()) {
+                throw new GameTestAssertException("held item incorrectly toggled the empty-hand pump control");
             }
         }).thenSucceed();
     }
@@ -186,5 +198,93 @@ public final class RotationalPumpGameTests {
                 throw new GameTestAssertException("source did not drain after flowing member with exact total RU cost");
             }
         }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public void registeredSaveReloadPreservesBufferedFluidRuPauseAndSixWayFacing(GameTestHelper helper) {
+        BlockPos pumpPos = new BlockPos(3, 1, 3);
+        BlockPos source = pumpPos.above();
+        var verticalState = Gt6Blocks.machineBlocks().get(SMALL_PUMP).get().defaultBlockState()
+            .setValue(RotationalPumpBlock.FACING, Direction.UP);
+        helper.setBlock(pumpPos, verticalState);
+        helper.setBlock(source, Blocks.WATER);
+        var level = helper.getLevel();
+        var energy = level.getCapability(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pumpPos), Direction.DOWN
+        );
+        if (energy == null) throw new GameTestAssertException("vertical rear RU capability missing");
+        energy.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 32, 256), false);
+
+        helper.startSequence().thenIdle(4).thenExecute(() -> {
+            RotationalPumpBlockEntity original = (RotationalPumpBlockEntity) helper.getBlockEntity(pumpPos);
+            helper.useBlock(pumpPos, helper.makeMockPlayer(GameType.SURVIVAL));
+            CompoundTag saved = original.saveWithoutMetadata(level.registryAccess());
+            helper.setBlock(pumpPos, Blocks.AIR);
+            helper.setBlock(pumpPos, verticalState);
+            RotationalPumpBlockEntity restored = (RotationalPumpBlockEntity) helper.getBlockEntity(pumpPos);
+            restored.loadWithComponents(saved, level.registryAccess());
+
+            if (restored.getBlockState().getValue(RotationalPumpBlock.FACING) != Direction.UP
+                || restored.state().storedRu() != 6_144 || !restored.state().stopped()
+                || restored.state().nextRescanTick() != 0) {
+                throw new GameTestAssertException("registered pump reload did not preserve state and force rescan: "
+                    + restored.state());
+            }
+            IFluidHandler side = level.getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(pumpPos), Direction.EAST
+            );
+            FluidStack buffered = side == null ? FluidStack.EMPTY : side.getFluidInTank(0);
+            if (!buffered.is(Fluids.WATER) || buffered.getAmount() != 1_000) {
+                throw new GameTestAssertException("registered pump reload lost buffered fluid: " + buffered);
+            }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void unloadedWorldGuardsAndChangingDestinationPreserveChunksAndFluid(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos source = helper.absolutePos(new BlockPos(3, 1, 3));
+        helper.setBlock(new BlockPos(3, 1, 3), Blocks.WATER);
+        BlockPos unloaded = source.offset(8_192, 0, 8_192);
+        if (level.hasChunkAt(unloaded)) {
+            throw new GameTestAssertException("far guard probe unexpectedly started in a loaded chunk");
+        }
+        int loadedBefore = level.getChunkSource().getLoadedChunksCount();
+        if (RotationalPumpSourceAdapter.inspectLoadedFluid(level, unloaded).isPresent()
+            || RotationalPumpSourceAdapter.loadedFluidHandler(level, unloaded, Direction.UP) != null
+            || level.hasChunkAt(unloaded)
+            || level.getChunkSource().getLoadedChunksCount() != loadedBefore) {
+            throw new GameTestAssertException("fluid inspection/capability guard loaded an unavailable chunk");
+        }
+
+        ChangingDestination destination = new ChangingDestination();
+        int result = RotationalPumpSourceAdapter.drainFluidBlockAtomically(level, source, destination);
+        if (result != -1 || !level.getBlockState(source).is(Blocks.WATER) || destination.stored != 0) {
+            throw new GameTestAssertException("changing destination did not conserve real world source + tank");
+        }
+        helper.succeed();
+    }
+
+    private static final class ChangingDestination implements IFluidHandler {
+        private int stored;
+        @Override public int getTanks() { return 1; }
+        @Override public FluidStack getFluidInTank(int tank) {
+            return stored == 0 ? FluidStack.EMPTY : new FluidStack(Fluids.WATER, stored);
+        }
+        @Override public int getTankCapacity(int tank) { return 1_000; }
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return stack.is(Fluids.WATER); }
+        @Override public int fill(FluidStack stack, FluidAction action) {
+            int accepted = action == FluidAction.SIMULATE ? stack.getAmount() : Math.min(400, stack.getAmount());
+            if (action == FluidAction.EXECUTE) stored += accepted;
+            return accepted;
+        }
+        @Override public FluidStack drain(FluidStack stack, FluidAction action) {
+            int drained = Math.min(stored, stack.getAmount());
+            if (action == FluidAction.EXECUTE) stored -= drained;
+            return drained == 0 ? FluidStack.EMPTY : new FluidStack(Fluids.WATER, drained);
+        }
+        @Override public FluidStack drain(int maxDrain, FluidAction action) {
+            return drain(new FluidStack(Fluids.WATER, maxDrain), action);
+        }
     }
 }

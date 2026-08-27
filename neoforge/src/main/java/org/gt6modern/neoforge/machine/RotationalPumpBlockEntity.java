@@ -11,7 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -113,9 +112,8 @@ public final class RotationalPumpBlockEntity extends BlockEntity {
         for (Direction side : Direction.values()) {
             if (!isOutputSide(facing, side) || tank.getFluidInTank(0).isEmpty()) continue;
             BlockPos targetPos = getBlockPos().relative(side);
-            if (!level.hasChunkAt(targetPos)) continue;
-            IFluidHandler target = level.getCapability(
-                Capabilities.FluidHandler.BLOCK, targetPos, side.getOpposite()
+            IFluidHandler target = RotationalPumpSourceAdapter.loadedFluidHandler(
+                level, targetPos, side.getOpposite()
             );
             if (target != null) {
                 TransactionalFluidTransfer.move(tank, target, tank.getFluidInTank(0).getAmount());
