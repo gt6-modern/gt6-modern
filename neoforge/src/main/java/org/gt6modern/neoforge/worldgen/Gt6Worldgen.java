@@ -86,6 +86,8 @@ public final class Gt6Worldgen {
     // Loader_Worldgen.java L619).
     public static final DeferredHolder<Feature<?>, Gt6NetherRacksFeature>
         NETHER_RACKS = FEATURES.register("nether_rocks", Gt6NetherRacksFeature::new);
+    public static final DeferredHolder<Feature<?>, Gt6NetherCrystalsFeature>
+        NETHER_CRYSTALS = FEATURES.register("nether_crystals", Gt6NetherCrystalsFeature::new);
 
     private Gt6Worldgen() {
     }

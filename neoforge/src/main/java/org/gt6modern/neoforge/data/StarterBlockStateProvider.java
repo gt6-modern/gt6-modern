@@ -34,6 +34,10 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), modLoc("block/" + id.getPath()))
         ));
+        // D107 temporary project-owned presentation: T127H owns final crystal art.
+        Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
+            block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
+        ));
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));

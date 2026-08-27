@@ -68,6 +68,8 @@ public final class Gt6Items {
     // T127G-W-F2b (D105): ordinary BlockItems for the four colored clay targets.
     private static final Map<ResourceLocation, Supplier<? extends Item>> COLORED_CLAY_PIT_ITEMS =
         registerColoredClayPitItems();
+    private static final Map<ResourceLocation, Supplier<? extends Item>> NETHER_CRYSTAL_ITEMS =
+        registerNetherCrystalItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> ORE_BLOCK_ITEMS =
         collectOreBlockItems();
     // T127G task 7 (D093): stone-layer block items (8 rocks x 2 hosts).
@@ -416,6 +418,17 @@ public final class Gt6Items {
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate colored clay-pit Item: " + id);
             }
+        });
+        return Collections.unmodifiableMap(items);
+    }
+
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerNetherCrystalItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> {
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), block, new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) throw new IllegalStateException("Duplicate crystal BlockItem: " + id);
         });
         return Collections.unmodifiableMap(items);
     }
