@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+import net.minecraft.core.*;import net.minecraft.core.component.DataComponents;import net.minecraft.nbt.*;import net.minecraft.world.item.ItemStack;import net.minecraft.world.level.block.entity.BlockEntity;import net.minecraft.world.level.block.state.BlockState;import net.neoforged.neoforge.fluids.*;import net.neoforged.neoforge.fluids.capability.IFluidHandler;import org.gt6modern.core.machine.ThermosSnapshot;import org.gt6modern.core.machine.ThermosState;import org.gt6modern.neoforge.registration.*;
+/** No ordinary capability: legacy Thermos only has explicit top attachment routes. */
+public final class ThermosBlockEntity extends BlockEntity implements FluidTapFillableHost, FluidFunnelHost {
+ private static final String DATA="gt6modern_thermos",ID="machine_id"; private final ThermosState state=new ThermosState();private final ThermosFluidTank tank=new ThermosFluidTank(state,this::setChanged);private boolean open;
+ public ThermosBlockEntity(BlockPos p,BlockState s){super(Gt6BlockEntities.THERMOS.get(),p,s);} public ThermosState state(){return state;}
+ @Override public IFluidHandler fluidTapTarget(Direction side){return side==Direction.UP&&!open?tank:null;}
+ @Override public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side){if(side!=Direction.UP||open)return null;open=true;return new Session();}
+ public void loadFromItem(ItemStack s){try{tank.loadPortable(s.getOrDefault(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),SimpleFluidContent.EMPTY).copy());}catch(IllegalArgumentException ignored){}}
+ public void writeToItem(ItemStack s){FluidStack f=tank.portable();if(f.isEmpty()){s.remove(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get());s.remove(DataComponents.MAX_STACK_SIZE);}else{s.set(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(),SimpleFluidContent.copyOf(f));s.set(DataComponents.MAX_STACK_SIZE,1);}}
+ @Override protected void saveAdditional(CompoundTag tag,HolderLookup.Provider r){super.saveAdditional(tag,r);CompoundTag d=tank.save(r);d.putString(ID,ThermosState.MACHINE_ID.toString());tag.put(DATA,d);}
+ @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider r){super.loadAdditional(tag,r);try{CompoundTag d=tag.getCompound(DATA);if(!ThermosState.MACHINE_ID.toString().equals(d.getString(ID)))throw new IllegalArgumentException();tank.load(d,r);}catch(RuntimeException ignored){}}
+ private final class Session implements FluidFunnelTransactionalTarget {private final ThermosSnapshot opening=state.snapshot();private boolean used,closed;private void ok(){if(closed||!open)throw new IllegalStateException("Closed thermos funnel session");}public int fill(FluidStack s,boolean sim){ok();if(used)return 0;int n=tank.fill(s,sim?IFluidHandler.FluidAction.SIMULATE:IFluidHandler.FluidAction.EXECUTE);if(!sim&&n>0)used=true;return n;}public FluidStack removeExactly(FluidStack s){ok();if(!used||!FluidStack.isSameFluidSameComponents(tank.getFluidInTank(0),s))return FluidStack.EMPTY;tank.restoreExactly(s,opening);used=false;return s.copy();}public void close(){if(!closed){closed=true;open=false;}}}
+}
