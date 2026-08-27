@@ -843,11 +843,12 @@ Y30-38 band — requires water at the anchor, and reads the cellular
 noise at (minX+8, 32, minZ+8) through the bit-identical
 `StoneLayerNoise` port. Noise 12/13 places the dark prismarine
 double-pyramid with per-body 1/8 Garnierite rolls at the upper mirrored
-cells; 14/15 places the light prismarine body without ore embedding —
-MnO2/Pyrolusite is not in the material registry (D096-style
-material-readiness slicing, D097(b)); 0-11 places nothing. The pure
-`DeepOceanPylonPlanner` emits the 406-cell body in the exact legacy
-RNG order (203 rolls).
+cells; 14/15 runs the same 203-roll/406-cell plan for light prismarine
+and embeds registered Pyrolusite at successful upper mirrored cells
+(D117). The lower body write still precedes the optional upper ore
+write at the shared Y=0 coordinate, so that ore is not overwritten;
+0-11 places nothing. The pure `DeepOceanPylonPlanner` emits each body
+in the exact legacy RNG order.
 
 **Black sand (1) and turf (1).** `gt6modern:black_sand` (1/64 chunk
 roll; river-tagged and not ocean-beach/swamp-tagged) and
