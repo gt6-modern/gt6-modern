@@ -1,0 +1,12 @@
+package org.gt6modern.neoforge.machine;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+/**
+ * Funnel-owned target boundary. Execute fills are locally atomic and every accepted
+ * amount is exactly removable if the held-container mutation cannot be completed.
+ */
+public interface FluidFunnelTransactionalTarget {
+    int fill(FluidStack stack, boolean simulate);
+
+    FluidStack removeExactly(FluidStack stack);
+}

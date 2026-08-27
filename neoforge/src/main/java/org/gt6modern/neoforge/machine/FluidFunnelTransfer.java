@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import java.util.Objects;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+
+/**
+ * No-player/no-world transaction seam for one held fluid container and one explicit
+ * funnel-owned target. The caller places {@link Result#producedContainer()} itself.
+ */
+public final class FluidFunnelTransfer {
+    private FluidFunnelTransfer() {
+    }
+
+    /**
+     * Mirrors {@code MultiTileEntityFluidFunnel#onBlockActivated3}: ordinary full
+     * containers move only when the target can accept all contents. A partial move is
+     * permitted solely for a singular mutable {@link IFluidHandlerItem}.
+     */
+    public static Result transfer(
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target
+    ) {
+        Objects.requireNonNull(held, "held");
+        Objects.requireNonNull(container, "container");
+        Objects.requireNonNull(target, "target");
+        if (held.isEmpty()) return Result.notTransferred(held);
+
+        FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        if (offered.isEmpty()) return Result.notTransferred(held);
+        int simulated = Math.min(offered.getAmount(), target.fill(offered, true));
+        if (simulated <= 0) return Result.notTransferred(held);
+
+        if (simulated == offered.getAmount()) {
+            return moveAll(held, container, target, offered);
+        }
+        if (held.getCount() != 1) return Result.notTransferred(held);
+        return movePartial(held, container, target, offered.copyWithAmount(simulated));
+    }
+
+    private static Result moveAll(
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target,
+        FluidStack offered
+    ) {
+        int accepted = executeTarget(target, offered);
+        if (accepted != offered.getAmount()) return Result.notTransferred(held);
+        FluidStack drained;
+        try {
+            drained = container.drain(offered, IFluidHandler.FluidAction.EXECUTE);
+        } catch (RuntimeException exception) {
+            rollbackTarget(target, offered);
+            throw exception;
+        }
+        if (!sameAmount(offered, drained)) {
+            rollbackSource(container, drained);
+            rollbackTarget(target, offered);
+            return Result.notTransferred(held);
+        }
+        ItemStack remaining = held.copy();
+        remaining.shrink(1);
+        return new Result(offered.getAmount(), remaining, container.getContainer().copy());
+    }
+
+    private static Result movePartial(
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target,
+        FluidStack requested
+    ) {
+        int accepted = executeTarget(target, requested);
+        if (accepted != requested.getAmount()) return Result.notTransferred(held);
+        FluidStack drained;
+        try {
+            drained = container.drain(requested, IFluidHandler.FluidAction.EXECUTE);
+        } catch (RuntimeException exception) {
+            rollbackTarget(target, requested);
+            throw exception;
+        }
+        if (!sameAmount(requested, drained)) {
+            rollbackSource(container, drained);
+            rollbackTarget(target, requested);
+            return Result.notTransferred(held);
+        }
+        return new Result(requested.getAmount(), container.getContainer().copy(), ItemStack.EMPTY);
+    }
+
+    private static int executeTarget(FluidFunnelTransactionalTarget target, FluidStack offered) {
+        int accepted;
+        try {
+            accepted = Math.max(0, Math.min(offered.getAmount(), target.fill(offered, false)));
+        } catch (RuntimeException exception) {
+            throw exception;
+        }
+        if (accepted != offered.getAmount()) {
+            if (accepted > 0) rollbackTarget(target, offered.copyWithAmount(accepted));
+            return 0;
+        }
+        return accepted;
+    }
+
+    private static void rollbackTarget(FluidFunnelTransactionalTarget target, FluidStack inserted) {
+        FluidStack removed = target.removeExactly(inserted);
+        if (!sameAmount(inserted, removed)) {
+            throw new IllegalStateException("Fluid funnel target rollback failed");
+        }
+    }
+
+    private static void rollbackSource(IFluidHandlerItem container, FluidStack drained) {
+        if (drained.isEmpty()) return;
+        int restored = container.fill(drained, IFluidHandler.FluidAction.EXECUTE);
+        if (restored != drained.getAmount()) {
+            throw new IllegalStateException("Fluid funnel container rollback failed");
+        }
+    }
+
+    private static boolean sameAmount(FluidStack expected, FluidStack actual) {
+        return !actual.isEmpty()
+            && FluidStack.isSameFluidSameComponents(expected, actual)
+            && expected.getAmount() == actual.getAmount();
+    }
+
+    public record Result(int transferredMb, ItemStack remainingHeld, ItemStack producedContainer) {
+        public Result {
+            if (transferredMb < 0) throw new IllegalArgumentException("transferredMb must not be negative");
+            remainingHeld = Objects.requireNonNull(remainingHeld, "remainingHeld").copy();
+            producedContainer = Objects.requireNonNull(producedContainer, "producedContainer").copy();
+        }
+
+        private static Result notTransferred(ItemStack held) {
+            return new Result(0, held, ItemStack.EMPTY);
+        }
+    }
+}
