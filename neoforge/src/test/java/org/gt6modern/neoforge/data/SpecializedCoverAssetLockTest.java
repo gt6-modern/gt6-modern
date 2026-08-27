@@ -107,10 +107,49 @@ class SpecializedCoverAssetLockTest {
         assertModelTexture(root, "cover_controller", "item/legacy/cover/cover_controller");
         assertModelTexture(root, "shutter_cover", "item/legacy/cover/shutter");
 
-        String renderer = Files.readString(root.resolve("neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"));
-        for (String selector : List.of("base", "filteritem/", "filterfluid/", "coverswitch/base", "coverswitch/circuit", "shutter/", "redstoneemitter/underlay", "redstoneemitter/")) {
-            assertTrue(renderer.contains("texture(\"" + selector), "Missing renderer selector: " + selector);
-        }
+        String renderer = Files.readString(root.resolve(
+            "neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"
+        ));
+        // This source oracle is deliberately exact: adding a texture call, swapping the two
+        // filter branches, or widening a state helper's output domain fails this test.
+        assertEquals(List.of(
+            "\"base\"",
+            "\"filteritem/\"+filterMode(visual)",
+            "\"filterfluid/\"+filterMode(visual)",
+            "\"coverswitch/base\"",
+            "\"coverswitch/circuit\"",
+            "\"shutter/\"+mode",
+            "\"redstoneemitter/underlay\"",
+            "\"redstoneemitter/\"+redstoneSignal(visual)"
+        ), textureCalls(renderer));
+        assertEquals(List.of("\"filteritem/\"+filterMode(visual)"), textureCalls(
+            methodBody(renderer, "if (ItemFilterCoverBehavior.ID.equals(visual.id()))")
+        ));
+        assertEquals(List.of("\"filterfluid/\"+filterMode(visual)"), textureCalls(
+            methodBody(renderer, "if (FluidFilterCoverBehavior.ID.equals(visual.id()))")
+        ));
+        assertEquals(List.of("\"coverswitch/base\"", "\"coverswitch/circuit\""), textureCalls(
+            methodBody(renderer, "if (CoverControllerBehavior.ID.equals(visual.id()))")
+        ));
+        assertEquals(List.of("\"shutter/\"+mode"), textureCalls(
+            methodBody(renderer, "if (ShutterCoverBehavior.ID.equals(visual.id()))")
+        ));
+        assertEquals(List.of("\"redstoneemitter/underlay\"", "\"redstoneemitter/\"+redstoneSignal(visual)"), textureCalls(
+            methodBody(renderer, "if (RedstoneEmitterCoverBehavior.ID.equals(visual.id()))")
+        ));
+        assertEquals(
+            "returnvisual.fields().value(ResourceFilterCoverBehavior.MODE_FIELD).map(ResourceFilterMode.BLACKLIST.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";",
+            withoutWhitespace(methodBody(renderer, "private static String filterMode("))
+        );
+        assertTrue(withoutWhitespace(methodBody(
+            renderer, "if (ShutterCoverBehavior.ID.equals(visual.id()))"
+        )).contains(
+            "Stringmode=visual.fields().value(ShutterCoverBehavior.MODE_FIELD).map(ShutterMode.INVERTED.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";"
+        ));
+        assertEquals(
+            "returnvisual.fields().value(\"signal\").map(value->{try{returnMath.max(0,Math.min(15,Integer.parseInt(value)));}catch(NumberFormatExceptionexception){return0;}}).orElse(0);",
+            withoutWhitespace(methodBody(renderer, "private static int redstoneSignal("))
+        );
         assertTrue(renderer.contains("\"block/legacy/cover/\" + path"));
     }
 
@@ -137,8 +176,51 @@ class SpecializedCoverAssetLockTest {
             "neoforge/src/generated/resources/assets/gt6modern/models/item/"
         ).resolve(modelName + ".json"));
         JsonObject model = JsonParser.parseReader(new StringReader(json)).getAsJsonObject();
+        assertEquals(Set.of("parent", "textures"), model.keySet(), "Unexpected model keys: " + modelName);
         assertEquals("minecraft:item/generated", model.get("parent").getAsString());
-        assertEquals("gt6modern:" + expectedTexture, model.getAsJsonObject("textures").get("layer0").getAsString());
+        JsonObject textures = model.getAsJsonObject("textures");
+        assertEquals(Set.of("layer0"), textures.keySet(), "Unexpected texture keys: " + modelName);
+        assertEquals("gt6modern:" + expectedTexture, textures.get("layer0").getAsString());
+    }
+
+    private static List<String> textureCalls(String source) {
+        var calls = new java.util.ArrayList<String>();
+        int start = 0;
+        while ((start = source.indexOf("texture(", start)) >= 0) {
+            int opening = start + "texture".length();
+            int closing = matchingDelimiter(source, opening, '(', ')');
+            String call = withoutWhitespace(source.substring(opening + 1, closing));
+            if (!call.equals("Stringpath")) {
+                calls.add(call);
+            }
+            start = closing + 1;
+        }
+        return calls;
+    }
+
+    private static String methodBody(String source, String signature) {
+        int signatureStart = source.indexOf(signature);
+        assertTrue(signatureStart >= 0, "Missing source structure: " + signature);
+        int opening = source.indexOf('{', signatureStart);
+        assertTrue(opening >= 0, "Missing opening brace: " + signature);
+        return source.substring(opening + 1, matchingDelimiter(source, opening, '{', '}'));
+    }
+
+    private static int matchingDelimiter(String source, int opening, char open, char close) {
+        int depth = 0;
+        for (int index = opening; index < source.length(); index++) {
+            char current = source.charAt(index);
+            if (current == open) {
+                depth++;
+            } else if (current == close && --depth == 0) {
+                return index;
+            }
+        }
+        throw new AssertionError("Unclosed source structure at index " + opening);
+    }
+
+    private static String withoutWhitespace(String source) {
+        return source.replaceAll("\\s+", "");
     }
 
     private static Path repositoryRoot() {

@@ -15,6 +15,6 @@
 
 ## 运行时引用与证据
 
-测试同时核验五个物品模型只引用对应的现代物品路径，并检查 `SideAttachmentRenderer` 的基础层、两种过滤器状态、控制器双层、Shutter 双态和 Redstone Emitter `underlay + 0..15` 选择器仍仅使用已锁定的现代专用表面路径。
+测试精确白名单核验五个物品模型的顶层键仅为 `parent`、`textures` 且纹理键仅为 `layer0`，并逐个绑定对应现代路径。它还穷举并绑定 `SideAttachmentRenderer` 的五个 cover-ID 分支、全部八次 `texture(...)` 调用及状态 helper：基础层、两种过滤器状态、控制器双层、Shutter 双态和 Redstone Emitter `underlay + 0..15`；额外调用、未锁定路径、过滤器分支互换或状态范围放宽均会失败。
 
 本报告仅完成资产 provenance/test closure。截图与完整 T127H 验收仍待后续任务完成，不能据此宣称 T127H 完成。
