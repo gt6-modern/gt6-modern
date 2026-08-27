@@ -218,18 +218,25 @@ public final class RotationalPumpBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.put(DATA, savePumpData());
+    }
+
+    CompoundTag savePumpData() {
         CompoundTag data = new CompoundTag();
         data.putString(MACHINE_ID, machineId.toString());
         data.put(STATE, RotationalPumpNbt.write(pumpState.snapshot()));
         data.put(TANK, tank.save());
-        tag.put(DATA, data);
+        return data;
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (!tag.contains(DATA, Tag.TAG_COMPOUND)) return;
-        CompoundTag data = tag.getCompound(DATA);
+        loadPumpData(tag.getCompound(DATA));
+    }
+
+    void loadPumpData(CompoundTag data) {
         try {
             if (!data.contains(MACHINE_ID, Tag.TAG_STRING)
                 || !machineId.toString().equals(data.getString(MACHINE_ID))
