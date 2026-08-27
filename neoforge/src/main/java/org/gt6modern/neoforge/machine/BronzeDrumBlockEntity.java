@@ -21,15 +21,24 @@ public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCap
     private final BronzeDrumState state = new BronzeDrumState();
     private final BronzeDrumFluidTank tank = new BronzeDrumFluidTank(state, this::setChanged);
     public BronzeDrumBlockEntity(BlockPos pos, BlockState blockState) { super(Gt6BlockEntities.BRONZE_DRUM.get(), pos, blockState); machineId = ((BronzeDrumBlock) blockState.getBlock()).machineId(); }
+    /** Legacy barrel exposes its one tank on all six faces and through unsided automation. */
     public IFluidHandler fluidHandler(Direction ignored) { return tank; }
     public BronzeDrumState state() { return state; }
     @Override public FluidCapNozzleTransactionalTarget openFluidCapNozzleTarget(Direction side) {
+        tank.lockTransaction();
         var opening = tank.snapshot();
         FluidStack identity = tank.identitySnapshot();
         return new FluidCapNozzleTransactionalTarget() {
+            private boolean committed;
+            private boolean closed;
             @Override public int capnozzleFill(FluidStack stack, boolean simulate) { return tank.fill(stack, simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE); }
-            @Override public void commit() { }
-            @Override public void rollbackExactly() { tank.restore(opening, identity); }
+            @Override public void commit() { if (!closed) committed = true; }
+            @Override public void rollbackExactly() { if (!closed && !committed) tank.restore(opening, identity); }
+            @Override public void close() {
+                if (closed) return;
+                try { if (!committed) rollbackExactly(); }
+                finally { closed = true; tank.unlockTransaction(); }
+            }
         };
     }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) { super.saveAdditional(tag, registries); CompoundTag data = tank.save(registries); data.putString(MACHINE_ID, machineId.toString()); tag.put(DATA, data); }
