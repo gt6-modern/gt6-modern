@@ -42,11 +42,9 @@ import org.gt6modern.core.worldgen.OverworldFluidSprings;
  * overwrites deposit cells in its footprint, mirroring the legacy
  * write-order the latch only gated.</p>
  *
- * <p>Deferrals (D096): the infinite spring TileEntity itself (machine
- * domain, D091 floor-block precedent - the legacy clean-install
- * {@code mSpringFluid == NF} shape is exactly a body without a TE), and
- * the yellow/brown indicator grass (no modern GT grass surface, D091
- * indicator-flower precedent).</p>
+ * <p>D106 additionally installs initialized, generated-only spring source
+ * BlockEntities at successful floor rolls. Indicator grass remains deferred
+ * because no modern GT grass surface exists.</p>
  */
 public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -91,7 +89,7 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             if (random.nextInt(spring.probability()) != 0) {
                 continue;
             }
-            placeBody(level, chunk, floorY, spring);
+            placeBody(level, chunk, floorY, spring, random);
             return true;
         }
         return false;
@@ -107,11 +105,12 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
      * deepslate fallback stone; the modern direct translation is vanilla
      * deepslate).
      */
-    private static void placeBody(
+    static void placeBody(
         WorldGenLevel level,
         ChunkPos chunk,
         int floorY,
-        FluidSpringDefinition spring
+        FluidSpringDefinition spring,
+        Random random
     ) {
         Block bodyBlock = org.gt6modern.neoforge.registration.Gt6Blocks
             .fluidBodyBlock(spring.bodyBlock());
@@ -124,32 +123,53 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             }
         }
         BlockState bodyState = bodyBlock.defaultBlockState();
-        int minX = chunk.getMinBlockX();
-        int minZ = chunk.getMinBlockZ();
-        int maxX = chunk.getMaxBlockX();
-        int maxZ = chunk.getMaxBlockZ();
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        for (int i = 0; i <= 6; i++) {
-            for (int x = minX + i; x <= maxX - i; x++) {
-                for (int z = minZ + i; z <= maxZ - i; z++) {
-                    target.set(x, floorY + i + 1, z);
-                    BlockState above = level.getBlockState(target);
-                    if (!above.isSolidRender(level, target) && level.ensureCanWrite(target)) {
-                        level.setBlock(
-                            target, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS
-                        );
-                    }
-                    if (i > 0) {
-                        target.set(x, floorY + i, z);
-                        // Legacy L75 overwrites whatever occupies the body
-                        // cell (stone included) with the fluid block.
-                        if (level.ensureCanWrite(target)) {
-                            level.setBlock(target, bodyState, Block.UPDATE_CLIENTS);
-                        }
-                    }
-                }
+        FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
+            private BlockPos pos(int x, int y, int z) { return new BlockPos(x, y, z); }
+            @Override public boolean isSolid(int x, int y, int z) {
+                BlockPos pos = pos(x, y, z); return level.getBlockState(pos).isSolidRender(level, pos);
             }
+            @Override public boolean canWrite(int x, int y, int z) { return level.ensureCanWrite(pos(x, y, z)); }
+            @Override public boolean setSeal(int x, int y, int z) {
+                return level.setBlock(pos(x, y, z), Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            @Override public boolean setBody(int x, int y, int z) {
+                return level.setBlock(pos(x, y, z), bodyState, Block.UPDATE_CLIENTS);
+            }
+            @Override public boolean isBedrock(int x, int y, int z) { return level.getBlockState(pos(x, y, z)).is(Blocks.BEDROCK); }
+            @Override public boolean placeSpring(int x, int y, int z, FluidSpringDefinition def) {
+                BlockPos pos = pos(x, y, z); return level.ensureCanWrite(pos) && placeInitializedSpring(level, pos, def);
+            }
+        }, chunk.getMinBlockX(), chunk.getMaxBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockZ(), floorY, random, spring);
+    }
+
+    /** Atomic floor replacement: an unavailable BE restores the original bedrock. */
+    static boolean placeInitializedSpring(WorldGenLevel level, BlockPos pos, FluidSpringDefinition spring) {
+        return placeInitializedSpring(new SpringWorldAccess() {
+            @Override public BlockState blockState() { return level.getBlockState(pos); }
+            @Override public boolean setBlock(BlockState state) { return level.setBlock(pos, state, Block.UPDATE_CLIENTS); }
+            @Override public FluidSpringBlockEntity blockEntity() {
+                return level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source ? source : null;
+            }
+        }, org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get().defaultBlockState(), spring);
+    }
+
+    static boolean placeInitializedSpring(SpringWorldAccess access, BlockState springBlock,
+                                          FluidSpringDefinition spring) {
+        BlockState original = access.blockState();
+        if (!original.is(Blocks.BEDROCK) || !access.setBlock(springBlock)) return false;
+        FluidSpringBlockEntity source = access.blockEntity();
+        if (source != null) {
+            source.initialize(spring);
+            return true;
         }
+        access.setBlock(original);
+        return false;
+    }
+
+    interface SpringWorldAccess {
+        BlockState blockState();
+        boolean setBlock(BlockState state);
+        FluidSpringBlockEntity blockEntity();
     }
 
     private static long chunkSeed(

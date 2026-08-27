@@ -3546,19 +3546,6 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "machine/TE domain batch",
-      "id": "mc-fluid-spring-te",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java",
-        "line": 77,
-        "symbol": "MultiTileEntityFluidSpring L77-109"
-      },
-      "rationale": "spring TileEntity infinite reproduction + activation when uncovered; depends on the machine/TE domain batch",
-      "ruling": "DEFERRED-MACHINE"
-    },
-    {
-      "category": "machine-domain",
       "deferredBatch": "plant surface batch",
       "id": "mc-spring-grass",
       "legacyRef": {
@@ -3699,6 +3686,18 @@
       },
       "rationale": "custom worldgen slot config templates; count 0 by default in clean installs; depends on the config surface batch",
       "ruling": "DEFERRED-MACHINE"
+    },
+    {
+      "category": "machine-domain",
+      "id": "mc-fluid-spring-te",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java",
+        "line": 77,
+        "symbol": "MultiTileEntityFluidSpring L77-109"
+      },
+      "rationale": "T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog",
+      "ruling": "MIGRATED_NOW"
     }
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3729,9 +3728,9 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 12,
+      "DEFERRED-MACHINE": 11,
       "DEFERRED-MATERIAL": 49,
-      "MIGRATED_NOW": 17,
+      "MIGRATED_NOW": 18,
       "PHASE_13_COMPAT": 139
     },
     "totalItems": 217

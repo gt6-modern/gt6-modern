@@ -12,15 +12,12 @@ import org.gt6modern.core.fluid.FluidId;
  * 1, FL.Lava.make(500), GEN_NETHER}): metadata is 0 and the next constructor
  * argument is the probability 100, consumed directly by
  * {@code random.nextInt(mProbability)} (WorldgenFluidSpring L51-L62),
- * 500 mB spring fluid payload (body-only per D096 - the TE is deferred),
+ * 500 mB spring fluid payload (consumed by the D106 generated source),
  * indicator type 1 (the D096(e) lava-fix value, WorldgenFluidSpring
  * constructor order L51), vanilla lava body block (meta 0).</p>
  *
- * <p>The dedicated {@code Gt6NetherLavaSpringFeature} keeps the D096 body-only
- * policy with a Nether biome modifier; no new block is required
- * (the body is the vanilla lava block, resolved directly by
- * {@code Gt6NetherLavaSpringFeature} when the configured body id is
- * {@code minecraft:lava}).</p>
+ * <p>The D106 source block is inserted into selected floor bedrock cells;
+ * the body itself remains vanilla lava.</p>
  */
 public final class NetherLavaSprings {
     /**

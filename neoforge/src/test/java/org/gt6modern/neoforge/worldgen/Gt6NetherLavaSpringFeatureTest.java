@@ -136,6 +136,26 @@ class Gt6NetherLavaSpringFeatureTest {
         assertNull(Gt6NetherLavaSpringFeature.resolveBodyBlock(unknownGt6));
     }
 
+    @Test
+    void productionBodyLoopConsumesAll216RollsBeforeEachBedrockProbeInIXZOrder() {
+        SpringAccess access = new SpringAccess();
+        access.floorState = Blocks.BEDROCK.defaultBlockState();
+        FixedRandom rolls = new FixedRandom(0, access.events);
+        assertTrue(Gt6NetherLavaSpringFeature.placeBody(access, 0, 15, 0, 15, 0,
+            Blocks.LAVA.defaultBlockState(), rolls, NetherLavaSprings.LAVA));
+        assertEquals(216, rolls.draws);
+        assertEquals(100, access.springPositions.size(), "overlapping floors are replaced only once");
+        assertEquals(432, access.events.size());
+        for (int index = 0; index < 216; index++) {
+            assertEquals("roll:16", access.events.get(index * 2));
+            assertTrue(access.events.get(index * 2 + 1).startsWith("probe:"));
+        }
+        assertEquals("3,0,3", access.springPositions.getFirst());
+        assertEquals("3,0,12", access.springPositions.get(9));
+        assertEquals("4,0,3", access.springPositions.get(10));
+        assertEquals("12,0,12", access.springPositions.getLast());
+    }
+
     private static FluidSpringDefinition spring(NamespacedId bodyBlock) {
         FluidId lava = new FluidId("minecraft", "lava");
         return new FluidSpringDefinition(
@@ -145,31 +165,37 @@ class Gt6NetherLavaSpringFeatureTest {
 
     private static final class FixedRandom extends Random {
         private final int value;
+        private final List<String> events;
         private int draws;
         private int lastBound;
 
         private FixedRandom(int value) {
+            this(value, null);
+        }
+        private FixedRandom(int value, List<String> events) {
             this.value = value;
+            this.events = events;
         }
 
         @Override
         public int nextInt(int bound) {
             draws++;
             lastBound = bound;
+            if (events != null) events.add("roll:" + bound);
             return value;
         }
     }
 
-    private static final class FakeAccess
+    private static class FakeAccess
             implements Gt6NetherLavaSpringFeature.LavaPlacementAccess {
-        private BlockState floorState = Blocks.NETHERRACK.defaultBlockState();
+        protected BlockState floorState = Blocks.NETHERRACK.defaultBlockState();
         private boolean writable = true;
         private boolean bodyWriteSucceeds = true;
         private int bedrockReads;
         private String lastBedrockRead;
         private int sealWrites;
         private int bodyWrites;
-        private final Map<String, BlockState> finalBlocks = new HashMap<>();
+        protected final Map<String, BlockState> finalBlocks = new HashMap<>();
 
         @Override
         public BlockState blockState(int x, int y, int z) {
@@ -209,8 +235,25 @@ class Gt6NetherLavaSpringFeatureTest {
             return bodyWriteSucceeds;
         }
 
-        private static String key(int x, int y, int z) {
+        protected static String key(int x, int y, int z) {
             return x + "," + y + "," + z;
+        }
+    }
+
+    private static final class SpringAccess extends FakeAccess
+            implements Gt6NetherLavaSpringFeature.WorldGenSpringAccess {
+        private final java.util.ArrayList<String> springPositions = new java.util.ArrayList<>();
+        private final java.util.ArrayList<String> events = new java.util.ArrayList<>();
+
+        @Override public BlockState blockState(int x, int y, int z) {
+            events.add("probe:" + key(x, y, z));
+            return finalBlocks.getOrDefault(key(x, y, z), floorState);
+        }
+
+        @Override
+        public void placeSpring(int x, int y, int z, FluidSpringDefinition spring) {
+            springPositions.add(key(x, y, z));
+            finalBlocks.put(key(x, y, z), Blocks.END_PORTAL_FRAME.defaultBlockState());
         }
     }
 }

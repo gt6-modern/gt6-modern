@@ -32,11 +32,9 @@ import org.gt6modern.core.worldgen.NetherLavaSprings;
  * {@code aDimType == DIM_NETHER ? Blocks.netherrack : deepslate} — no
  * deepslate exists in the Nether and none may leak, D100).</p>
  *
- * <p>Same deferrals as the Overworld spring (D096/D100): the infinite
- * spring TileEntity (machine domain) and the indicator type (1,
- * yellow/brown grass — no plantable surface in the Nether) are not
- * placed. Body-only: vanilla lava (the legacy body block is
- * {@code Blocks.lava} with meta 0).</p>
+ * <p>D106 adds initialized generated-only spring sources on successful floor
+ * rolls. Indicator type 1 (yellow/brown grass) remains pending because no
+ * plantable GT grass surface exists in the Nether. The body is vanilla lava.</p>
  */
 public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -56,7 +54,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         }
         ChunkPos chunk = new ChunkPos(context.origin());
         int floorY = level.getMinBuildHeight();
-        LavaPlacementAccess access = new LavaPlacementAccess() {
+        LavaPlacementAccess access = new WorldGenSpringAccess() {
             @Override
             public BlockState blockState(int x, int y, int z) {
                 return level.getBlockState(new BlockPos(x, y, z));
@@ -93,6 +91,10 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                     new BlockPos(x, y, z), bodyState, Block.UPDATE_CLIENTS
                 );
             }
+            @Override public void placeSpring(int x, int y, int z, FluidSpringDefinition spring) {
+                BlockPos pos = new BlockPos(x, y, z);
+                if (level.ensureCanWrite(pos)) Gt6FluidSpringFeature.placeInitializedSpring(level, pos, spring);
+            }
         };
         // Legacy L66-L67: the spring requires bedrock at the chunk center
         // of the floor layer (Nether bedrock floor y0).
@@ -121,7 +123,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
                 chunk.getMinBlockZ(),
                 chunk.getMaxBlockZ(),
                 floorY,
-                bodyBlock.defaultBlockState()
+                bodyBlock.defaultBlockState(), random, spring
             );
         }
         return false;
@@ -140,29 +142,30 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         int minZ,
         int maxZ,
         int floorY,
-        BlockState bodyState
+        BlockState bodyState,
+        Random random,
+        FluidSpringDefinition spring
     ) {
-        boolean bodyPlaced = false;
-        for (int i = 0; i <= 6; i++) {
-            for (int x = minX + i; x <= maxX - i; x++) {
-                for (int z = minZ + i; z <= maxZ - i; z++) {
-                    int sealY = floorY + i + 1;
-                    if (!access.isSolid(x, sealY, z)
-                        && access.canWrite(x, sealY, z)) {
-                        // Legacy L69: netherrack in the Nether (never
-                        // deepslate, D100).
-                        access.setSeal(x, sealY, z, netherrackSealState());
-                    }
-                    if (i > 0) {
-                        int bodyY = floorY + i;
-                        if (access.canWrite(x, bodyY, z)) {
-                            bodyPlaced |= access.setBody(x, bodyY, z, bodyState);
-                        }
-                    }
+        return FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
+            @Override public boolean isSolid(int x, int y, int z) { return access.isSolid(x, y, z); }
+            @Override public boolean canWrite(int x, int y, int z) { return access.canWrite(x, y, z); }
+            @Override public boolean setSeal(int x, int y, int z) { return access.setSeal(x, y, z, netherrackSealState()); }
+            @Override public boolean setBody(int x, int y, int z) { return access.setBody(x, y, z, bodyState); }
+            @Override public boolean isBedrock(int x, int y, int z) { return isExactBedrock(access.blockState(x, y, z)); }
+            @Override public boolean placeSpring(int x, int y, int z, FluidSpringDefinition def) {
+                if (access instanceof WorldGenSpringAccess worldAccess) {
+                    worldAccess.placeSpring(x, y, z, def); return true;
                 }
+                return false;
             }
-        }
-        return bodyPlaced;
+        }, minX, maxX, minZ, maxZ, floorY, random, spring);
+    }
+
+    // Legacy body-placement test seam retained for previous D101 coverage.
+    static boolean placeBody(LavaPlacementAccess access, int minX, int maxX, int minZ, int maxZ,
+                             int floorY, BlockState bodyState) {
+        return placeBody(access, minX, maxX, minZ, maxZ, floorY, bodyState,
+            new Random(0L), NetherLavaSprings.LAVA);
     }
 
     static boolean supportsDimension(ResourceKey<Level> dimension) {
@@ -210,6 +213,10 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         boolean setSeal(int x, int y, int z, BlockState sealState);
 
         boolean setBody(int x, int y, int z, BlockState bodyState);
+    }
+
+    interface WorldGenSpringAccess extends LavaPlacementAccess {
+        void placeSpring(int x, int y, int z, FluidSpringDefinition spring);
     }
 
     private static long chunkSeed(

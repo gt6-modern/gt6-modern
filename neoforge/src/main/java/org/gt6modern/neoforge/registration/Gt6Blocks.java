@@ -32,6 +32,15 @@ import org.gt6modern.neoforge.block.SurfaceRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    public static final ResourceLocation FLUID_SPRING_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid_spring");
+    public static final Supplier<org.gt6modern.neoforge.worldgen.FluidSpringBlock> FLUID_SPRING =
+        Gt6Registries.BLOCKS.register(FLUID_SPRING_ID.getPath(), () ->
+            new org.gt6modern.neoforge.worldgen.FluidSpringBlock(
+                BlockBehaviour.Properties.of().strength(-1.0F, 3_600_000.0F)
+                    .sound(SoundType.STONE).noLootTable()
+            )
+        );
     private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
         32738, 32743, 32744, 32077
     );
