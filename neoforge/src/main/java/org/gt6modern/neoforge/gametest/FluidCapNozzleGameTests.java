@@ -112,6 +112,11 @@ public final class FluidCapNozzleGameTests {
         helper.setBlock(invar, Gt6Blocks.machineBlocks().get(INVAR_DRUM).get().defaultBlockState());
         helper.setBlock(stainless, Gt6Blocks.machineBlocks().get(STAINLESS_DRUM).get().defaultBlockState());
         for (BlockPos pos : java.util.List.of(invar, stainless)) {
+            if (helper.getLevel().getCapability(
+                    Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), null
+                ) == null) {
+                throw new GameTestAssertException("metal drum lacks unsided capability");
+            }
             for (Direction side : Direction.values()) if (helper.getLevel().getCapability(
                     Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), side) == null) {
                 throw new GameTestAssertException("metal drum lacks face capability: " + side);
