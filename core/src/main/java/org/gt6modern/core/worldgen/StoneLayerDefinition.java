@@ -22,10 +22,12 @@ import org.gt6modern.core.registry.NamespacedId;
  * per-layer {@code StoneLayerOres} inline ore table ({@code mOres}, the
  * constructor's varargs; Loader_Worldgen.java L110-L475) as
  * {@link #inlineSites}, and the legacy {@code setNoDeep()} flag
- * ({@code mNoDeep}, StoneLayer.java L131) as {@link #noDeep}. Legacy allowed
- * several list entries to share one rock material - frequency is entry
- * share - so duplicate materials are legal here; only the layer id must stay
- * unique (it is the audit identity, not the noise index).</p>
+ * ({@code mNoDeep}, StoneLayer.java L131) as {@link #noDeep}. Task F4 adds
+ * the explicit {@link #randomSmallGemEligible} capability corresponding to
+ * legacy {@code mOreSmall != null}; all currently migrated layers have that
+ * carrier. Legacy allowed several list entries to share one rock material -
+ * frequency is entry share - so duplicate materials are legal here; only the
+ * layer id must stay unique (it is the audit identity, not the noise index).</p>
  */
 public record StoneLayerDefinition(
     String layerId,
@@ -33,7 +35,8 @@ public record StoneLayerDefinition(
     NamespacedId stoneBlock,
     NamespacedId deepslateBlock,
     List<StoneLayerOreSite> inlineSites,
-    boolean noDeep
+    boolean noDeep,
+    boolean randomSmallGemEligible
 ) {
     public StoneLayerDefinition {
         Objects.requireNonNull(layerId, "layerId");
@@ -64,6 +67,6 @@ public record StoneLayerDefinition(
         NamespacedId stoneBlock,
         NamespacedId deepslateBlock
     ) {
-        this(layerId, material, stoneBlock, deepslateBlock, List.of(), false);
+        this(layerId, material, stoneBlock, deepslateBlock, List.of(), false, true);
     }
 }
