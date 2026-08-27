@@ -8,6 +8,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.OverworldStoneLayers;
+import org.gt6modern.core.worldgen.RandomSmallGemOres;
 import org.gt6modern.core.worldgen.StoneLayerBiomeGroup;
 import org.gt6modern.core.worldgen.StoneLayerDefinition;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
@@ -63,7 +65,7 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * <p>Still deferred: the remaining layer entries (komatiite/kimberlite/
  * schist tails, the null-host Stone-family and mod-hosted entries without
  * migrated rock materials), the mNoDeep substitution itself, the surface
- * indicator rocks (1/128) and the random small gems (1/100).</p>
+ * indicator rocks (1/128).</p>
  */
 public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
     private static final Map<StoneLayerBiomeGroup, TagKey<Biome>> BIOME_GROUP_TAGS =
@@ -86,6 +88,14 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         // (0 for the Overworld).
         StoneLayerNoise noise = new StoneLayerNoise(level.getSeed(), 0);
         OreBlockResolver resolver = OreBlockResolver.createDefault();
+        // One bridge and one separate candidate selector per feature placement:
+        // the gate keeps its legacy feature-RNG ownership while candidate
+        // selection intentionally replaces legacy global RNGSUS without
+        // allocating or advancing feature RNG for every eligible block.
+        java.util.Random featureRandom = new FeatureRandomBridge(context.random());
+        RandomSmallGemOres.GateRollSource randomSmallGemGate = featureRandom::nextInt;
+        RandomSmallGemOres.CandidateSelector randomSmallGemCandidates =
+            new StoneLayerRandomSmallGemSelector(level.getSeed());
 
         ChunkPos chunk = new ChunkPos(context.origin());
         boolean replaced = false;
@@ -124,43 +134,34 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                     StoneLayerDefinition layer = layers.get(
                         noise.index(x, y, z, layers.size())
                     );
-                    boolean orePlaced = StoneLayerOreSelector.select(
-                        deepslateHost,
-                        window[0], window[1], window[5], window[6],
-                        layer.inlineSites(),
-                        y,
-                        group -> biome.is(BIOME_GROUP_TAGS.get(group)),
-                        // The core selector speaks java.util.Random (the
-                        // legacy roll family); the feature-level RandomSource
-                        // delegates its two consumed operations.
-                        new java.util.Random() {
-                            @Override
-                            public int nextInt(int bound) {
-                                return context.random().nextInt(bound);
-                            }
-
-                            @Override
-                            public boolean nextBoolean() {
-                                return context.random().nextBoolean();
-                            }
-                        },
-                        (material, small) -> placeOre(
-                            resolver, level, target, host, material, small
-                        )
-                    ).isPresent();
-                    if (!orePlaced) {
-                        NamespacedId blockId = deepslateHost
-                            ? layer.deepslateBlock()
-                            : layer.stoneBlock();
-                        Block block = lookupBlock(blockId);
-                        if (block != null && host.getBlock() != block) {
-                            if (level.ensureCanWrite(target)
-                                && level.setBlock(
-                                    target, block.defaultBlockState(), Block.UPDATE_CLIENTS
-                                )) {
-                                replaced = true;
-                            }
-                        }
+                    int blockY = y;
+                    StoneLayerBlockOrchestrator.Outcome outcome =
+                        StoneLayerBlockOrchestrator.place(
+                            layer,
+                            window,
+                            x, blockY, z,
+                            randomSmallGemGate,
+                            randomSmallGemCandidates,
+                            () -> StoneLayerOreSelector.select(
+                                deepslateHost,
+                                window[0], window[1], window[5], window[6],
+                                layer.inlineSites(),
+                                blockY,
+                                group -> biome.is(BIOME_GROUP_TAGS.get(group)),
+                                featureRandom,
+                                (material, small) -> placeOre(
+                                    resolver, level, target, host, material, small
+                                )
+                            ).isPresent(),
+                            material -> placeOre(
+                                resolver, level, target, host, material, true
+                            ),
+                            () -> replaceLayerStone(
+                                level, target, host, layer, deepslateHost
+                            )
+                        );
+                    if (outcome == StoneLayerBlockOrchestrator.Outcome.STONE_REPLACED) {
+                        replaced = true;
                     }
                     rollWindow(layers, noise, window, x, y, z);
                 }
@@ -214,6 +215,21 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
             && level.setBlock(target, state.get(), Block.UPDATE_CLIENTS);
     }
 
+    private static boolean replaceLayerStone(
+        WorldGenLevel level,
+        BlockPos target,
+        BlockState host,
+        StoneLayerDefinition layer,
+        boolean deepslateHost
+    ) {
+        NamespacedId blockId = deepslateHost ? layer.deepslateBlock() : layer.stoneBlock();
+        Block block = lookupBlock(blockId);
+        return block != null
+            && host.getBlock() != block
+            && level.ensureCanWrite(target)
+            && level.setBlock(target, block.defaultBlockState(), Block.UPDATE_CLIENTS);
+    }
+
     private static MaterialId layerMaterial(
         java.util.List<StoneLayerDefinition> layers,
         int index
@@ -261,5 +277,24 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         );
         var supplier = Gt6Blocks.stoneLayerBlocks().get(location);
         return supplier == null ? null : supplier.get();
+    }
+
+    /** Reusable bridge for the pure selector's legacy {@link java.util.Random} API. */
+    private static final class FeatureRandomBridge extends java.util.Random {
+        private final RandomSource delegate;
+
+        FeatureRandomBridge(RandomSource delegate) {
+            this.delegate = delegate;
+        }
+
+        @Override
+        public int nextInt(int bound) {
+            return delegate.nextInt(bound);
+        }
+
+        @Override
+        public boolean nextBoolean() {
+            return delegate.nextBoolean();
+        }
     }
 }
