@@ -51,7 +51,11 @@ public final class HandCrankBlock extends BaseEntityBlock {
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, placementFacing(context.getClickedFace()));
+    }
+
+    static Direction placementFacing(Direction clickedFace) {
+        return clickedFace.getOpposite();
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {

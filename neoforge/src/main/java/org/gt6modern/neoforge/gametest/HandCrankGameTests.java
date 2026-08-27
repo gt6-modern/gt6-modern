@@ -9,11 +9,20 @@ import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
@@ -93,6 +102,57 @@ public final class HandCrankGameTests {
                 .getCompound("energy").getLong("stored_units");
             if (restored.active() || stored != 0) {
                 throw new GameTestAssertException("restored latch fabricated an RU packet without a live player");
+            }
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 30)
+    public void realReceiverRejectsTheWholeNegativeSixteenPacketWhenOnlyEightCapacityRemains(GameTestHelper helper) {
+        BlockPos crankPos = new BlockPos(3, 1, 3);
+        BlockPos receiverPos = crankPos.north();
+        helper.setBlock(crankPos, Gt6Blocks.machineBlocks().get(CRANK).get().defaultBlockState()
+            .setValue(HandCrankBlock.FACING, Direction.NORTH));
+        helper.setBlock(receiverPos, Gt6Blocks.machineBlocks().get(RU_RECEIVER).get().defaultBlockState());
+        var level = helper.getLevel();
+        var receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            helper.absolutePos(receiverPos), Direction.SOUTH);
+        if (receiver == null || receiver.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 8, 511), false)
+            .acceptedPackets() != 511) throw new GameTestAssertException("failed to prefill real receiver to 4088 RU");
+        helper.useBlock(crankPos, helper.makeMockPlayer(GameType.SURVIVAL));
+        helper.startSequence().thenIdle(1).thenExecute(() -> {
+            MachineBlockEntity target = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
+            long stored = target.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_machine")
+                .getCompound("energy").getLong("stored_units");
+            if (stored != 4_088) throw new GameTestAssertException(
+                "whole -16x1 packet was not rejected at an 8-RU remainder: " + stored
+            );
+        }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 50)
+    public void realItemPlacementUsesClickedHostFaceAndNotifiesRearRedstoneLamp(GameTestHelper helper) {
+        BlockPos anchor = new BlockPos(3, 1, 3);
+        BlockPos crankPos = anchor.relative(Direction.EAST);
+        helper.setBlock(anchor, Blocks.REDSTONE_LAMP);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack item = new ItemStack(Gt6Blocks.machineBlocks().get(CRANK).get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, item);
+        BlockPos absoluteAnchor = helper.absolutePos(anchor);
+        var placement = item.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+            new BlockHitResult(Vec3.atCenterOf(absoluteAnchor), Direction.EAST, absoluteAnchor, false)));
+        var placed = helper.getBlockState(crankPos);
+        if (!placement.consumesAction() || !placed.is(Gt6Blocks.machineBlocks().get(CRANK).get())
+            || placed.getValue(HandCrankBlock.FACING) != Direction.WEST) {
+            throw new GameTestAssertException("real crank item placement did not use clicked host face");
+        }
+        helper.useBlock(crankPos, player);
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            if (!helper.getBlockState(anchor).getValue(BlockStateProperties.LIT)) {
+                throw new GameTestAssertException("rear redstone lamp was not notified on activation");
+            }
+        }).thenIdle(5).thenExecute(() -> {
+            if (helper.getBlockState(anchor).getValue(BlockStateProperties.LIT)) {
+                throw new GameTestAssertException("rear redstone lamp was not notified after crank expiry");
             }
         }).thenSucceed();
     }

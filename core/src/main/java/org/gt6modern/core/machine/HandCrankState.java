@@ -57,7 +57,7 @@ public final class HandCrankState {
         return Math.addExact(numerator, divisor - 1) / divisor;
     }
 
-    /** Potion-normalized player factors supplied by the NeoForge boundary; all defaults are one. */
+    /** Potion-normalized factors: legacy strength defaults to two, weakness/haste to one. */
     public record PlayerEffort(long strengthMultiplier, long weaknessDivisor, long hastePackets) {
         public static final PlayerEffort DEFAULT = new PlayerEffort(2, 1, 1);
 

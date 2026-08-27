@@ -36,11 +36,17 @@ public final class HandCrankBlockEntity extends BlockEntity {
     public long nominalRuOffer() { return HandCrankState.nominalRuOffer(state.active()); }
 
     void activate(Player player) {
-        effort = playerEffort(player);
+        activate(playerEffort(player));
+    }
+
+    void activate(HandCrankState.PlayerEffort playerEffort) {
+        effort = playerEffort;
         state.activate();
         playerPulsePending = true;
         stateChanged();
     }
+
+    boolean playerPulsePending() { return playerPulsePending; }
 
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, HandCrankBlockEntity blockEntity) {
         blockEntity.tickServer(level);
@@ -74,15 +80,24 @@ public final class HandCrankBlockEntity extends BlockEntity {
         setChanged();
         if (level != null && !level.isClientSide) {
             level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
 
-    private static HandCrankState.PlayerEffort playerEffort(Player player) {
+    static HandCrankState.PlayerEffort playerEffort(Player player) {
+        return playerEffort(
+            player.getEffect(MobEffects.DAMAGE_BOOST), player.getEffect(MobEffects.WEAKNESS),
+            player.getEffect(MobEffects.DIG_SPEED)
+        );
+    }
+
+    /** Exact legacy UT potion-offset translation; split only to test the production boundary. */
+    static HandCrankState.PlayerEffort playerEffort(
+        MobEffectInstance strength, MobEffectInstance weakness, MobEffectInstance haste
+    ) {
         return new HandCrankState.PlayerEffort(
-            strengthFactor(player.getEffect(MobEffects.DAMAGE_BOOST)),
-            potOneFactor(player.getEffect(MobEffects.WEAKNESS)),
-            potOneFactor(player.getEffect(MobEffects.DIG_SPEED))
+            strengthFactor(strength), potOneFactor(weakness), potOneFactor(haste)
         );
     }
 
@@ -117,9 +132,12 @@ public final class HandCrankBlockEntity extends BlockEntity {
             if (!data.contains(MACHINE_ID, Tag.TAG_STRING) || !machineId.toString().equals(data.getString(MACHINE_ID))
                 || !data.contains("state", Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Invalid hand crank identity");
             state = new HandCrankState(HandCrankNbt.read(data.getCompound("state")));
+            effort = HandCrankState.PlayerEffort.DEFAULT;
+            playerPulsePending = false;
         } catch (IllegalArgumentException exception) {
-            state = new HandCrankState();
+            // Invalid payloads are fail-closed and atomic: keep the live latch unchanged.
         }
+        // Player identity/effects are transient and must never survive any load attempt.
         effort = HandCrankState.PlayerEffort.DEFAULT;
         playerPulsePending = false;
     }
