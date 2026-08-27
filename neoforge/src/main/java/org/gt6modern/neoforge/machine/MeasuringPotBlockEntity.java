@@ -75,6 +75,8 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     }
 
     private final class TapSession implements FluidTapTransactionalSource {
+        private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot =
+            state.snapshot();
         private boolean closed;
 
         @Override public int getTanks() { requireOpen(); return tank.getTanks(); }
@@ -101,7 +103,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
             requireOpen(); return tank.drainForTap(maximum, action);
         }
         @Override public void restoreExactly(net.neoforged.neoforge.fluids.FluidStack stack) {
-            requireOpen(); tank.restoreForTapExactly(stack);
+            requireOpen(); tank.restoreForTapExactly(stack, openingSnapshot);
         }
         @Override public void close() {
             if (closed) return;

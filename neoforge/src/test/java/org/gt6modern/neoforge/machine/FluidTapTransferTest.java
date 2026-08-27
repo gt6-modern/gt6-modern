@@ -5,12 +5,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.minecraft.world.item.Items;
 import org.gt6modern.core.machine.FluidTapDefinition;
 import org.gt6modern.core.machine.FluidTapCauldronPlan;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidTags;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.fluid.VersionedFluidTank;
 import org.junit.jupiter.api.Test;
@@ -58,7 +61,7 @@ class FluidTapTransferTest {
     }
 
     @Test
-    void voidingBypassesEligibilityAndCauldronPlanIsWaterOnly() {
+    void voidingBypassesEligibilityAndCauldronPlanUsesTheExactLegacyWaterSet() {
         TapSource source = tank(500);
         assertEquals(500, FluidTapTransfer.voidAll(source));
         assertEquals(0, source.getFluidInTank(0).getAmount());
@@ -66,8 +69,33 @@ class FluidTapTransferTest {
         assertEquals(new FluidTapCauldronPlan(667, 3), FluidTapTransfer.cauldronPlan(
             FluidTapDefinition.forLegacyId(32728), new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 667), 1
         ).orElseThrow());
-        assertTrue(FluidTapTransfer.cauldronPlan(
+        assertEquals(new FluidTapCauldronPlan(1_000, 3), FluidTapTransfer.cauldronPlan(
             FluidTapDefinition.forLegacyId(32728), new FluidStack(Gt6Fluids.DISTILLED_WATER.get(), 1_000), 0
+        ).orElseThrow());
+
+        Set<String> expectedCatalogWater = Set.of(
+            "gt6modern:distilled_water",
+            "gt6modern:ice",
+            "gt6modern:potion_mineralwater",
+            "gt6modern:riverwater",
+            "gt6modern:spectral_dew",
+            "gt6modern:watergeothermal"
+        );
+        Set<String> actualCatalogWater = Gt6Fluids.catalog().entries().stream()
+            .filter(entry -> entry.definition().hasTag(FluidTags.WATER))
+            .map(entry -> entry.id().toString())
+            .collect(Collectors.toUnmodifiableSet());
+        assertEquals(expectedCatalogWater, actualCatalogWater);
+        for (String id : expectedCatalogWater) {
+            FluidStack water = new FluidStack(Gt6Fluids.source(FluidId.parse(id)).get(), 1_000);
+            assertTrue(FluidTapTransfer.isLegacyWater(water), id);
+            assertTrue(FluidTapTransfer.cauldronPlan(
+                FluidTapDefinition.forLegacyId(32728), water, 0
+            ).isPresent(), id);
+        }
+        assertTrue(FluidTapTransfer.cauldronPlan(
+            FluidTapDefinition.forLegacyId(32728),
+            new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:cryotheum")).get(), 1_000), 0
         ).isEmpty());
     }
 

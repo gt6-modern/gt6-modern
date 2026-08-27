@@ -13,6 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -21,6 +22,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.FluidTapBlock;
@@ -41,6 +44,36 @@ public final class FluidTapGameTests {
     private static final BlockPos SOURCE = new BlockPos(2, 2, 3);
     private static final BlockPos TAP = new BlockPos(3, 2, 3);
     private static final BlockPos BELOW = TAP.below();
+
+    @GameTest(template = TEMPLATE)
+    public void realItemPlacementFacesHostAndUsesItsExactPresentedSide(GameTestHelper helper) {
+        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(MEASURING_POT).get().defaultBlockState());
+        helper.setBlock(BELOW, Blocks.CAULDRON);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack tapItem = new ItemStack(Gt6Blocks.machineBlocks().get(CERAMIC_TAP).get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, tapItem);
+        BlockPos absoluteSource = helper.absolutePos(SOURCE);
+        var placement = tapItem.useOn(new UseOnContext(
+            player,
+            InteractionHand.MAIN_HAND,
+            new BlockHitResult(Vec3.atCenterOf(absoluteSource), Direction.EAST, absoluteSource, false)
+        ));
+        if (!placement.consumesAction()) {
+            throw new GameTestAssertException("real fluid-tap item placement was not accepted: " + placement);
+        }
+        var placed = helper.getBlockState(TAP);
+        if (!placed.is(Gt6Blocks.machineBlocks().get(CERAMIC_TAP).get())
+            || placed.getValue(FluidTapBlock.FACING) != Direction.WEST) {
+            throw new GameTestAssertException("real placement did not face the clicked host: " + placed);
+        }
+
+        fill(source(helper), new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1_000));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        helper.useBlock(TAP, player);
+        assertEmpty(source(helper), "real placed tap did not open the exact host side");
+        assertCauldronLevel(helper, 3, "real placed tap host-side dispatch");
+        helper.succeed();
+    }
 
     @GameTest(template = TEMPLATE)
     public void cauldronUsesExact1000_667_334IncrementsAndOnlyTheFacingHost(GameTestHelper helper) {
@@ -75,6 +108,26 @@ public final class FluidTapGameTests {
         helper.useBlock(TAP, player);
         assertEmpty(source, "334 mB cauldron fill did not drain the source");
         assertCauldronLevel(helper, 3, "334 mB level-two branch");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void cauldronAcceptsCatalogLegacyWaterMembers(GameTestHelper helper) {
+        setupSourceAndTap(helper, Direction.WEST);
+        IFluidHandler source = source(helper);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+        reset(source, fluid("gt6modern:distilled_water", 1_000));
+        helper.setBlock(BELOW, Blocks.CAULDRON);
+        helper.useBlock(TAP, player);
+        assertEmpty(source, "distilled water did not use the legacy FL.water cauldron branch");
+        assertCauldronLevel(helper, 3, "distilled-water cauldron branch");
+
+        reset(source, fluid("gt6modern:riverwater", 1_000));
+        helper.setBlock(BELOW, Blocks.CAULDRON);
+        helper.useBlock(TAP, player);
+        assertEmpty(source, "river water did not use the legacy FL.water cauldron branch");
+        assertCauldronLevel(helper, 3, "river-water cauldron branch");
         helper.succeed();
     }
 

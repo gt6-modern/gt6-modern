@@ -11,6 +11,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidPhase;
+import org.gt6modern.core.fluid.FluidTags;
 import org.gt6modern.core.machine.FluidTapDefinition;
 import org.gt6modern.core.machine.FluidTapCauldronPlan;
 import org.gt6modern.core.machine.FluidTapTransferPlan;
@@ -97,8 +98,18 @@ public final class FluidTapTransfer {
         FluidTapDefinition tap, FluidStack offered, int currentLevel
     ) {
         if (offered == null || offered.isEmpty() || !isAllowed(tap, offered)
-            || !offered.is(Fluids.WATER)) return java.util.Optional.empty();
+            || !isLegacyWater(offered)) return java.util.Optional.empty();
         return FluidTapCauldronPlan.forWater(currentLevel, offered.getAmount());
+    }
+
+    /** Mirrors legacy {@code FL.water}: vanilla water plus every catalog FLUIDS_GT.WATER member. */
+    static boolean isLegacyWater(FluidStack offered) {
+        if (offered == null || offered.isEmpty()) return false;
+        if (offered.is(Fluids.WATER)) return true;
+        return Gt6Fluids.idOf(offered.getFluid())
+            .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
+            .map(entry -> entry.definition().hasTag(FluidTags.WATER))
+            .orElse(false);
     }
 
     private static int move(IFluidHandler source, IFluidHandler target, FluidStack offered, int maximum) {

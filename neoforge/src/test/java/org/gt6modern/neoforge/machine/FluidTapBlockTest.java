@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -16,6 +17,16 @@ import org.gt6modern.neoforge.fluid.VersionedFluidTank;
 import org.junit.jupiter.api.Test;
 
 class FluidTapBlockTest {
+    @Test
+    void placementFacesTheClickedHostAndPresentsTheOppositeSideBackToIt() {
+        assertEquals(Direction.WEST, FluidTapBlock.facingTowardHost(Direction.EAST));
+        assertEquals(Direction.EAST, FluidTapBlock.sidePresentedToHost(Direction.WEST));
+        assertEquals(Direction.EAST, FluidTapBlock.facingTowardHost(Direction.WEST));
+        assertEquals(Direction.WEST, FluidTapBlock.sidePresentedToHost(Direction.EAST));
+        assertEquals(null, FluidTapBlock.facingTowardHost(Direction.UP));
+        assertEquals(null, FluidTapBlock.facingTowardHost(Direction.DOWN));
+    }
+
     @Test
     void failedCauldronWorldUpdateRestoresTheExactSourceDrain() {
         TapSource source = waterSource(1_000);

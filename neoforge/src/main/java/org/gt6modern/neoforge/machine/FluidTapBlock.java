@@ -58,10 +58,23 @@ public final class FluidTapBlock extends Block {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction towardHost = context.getClickedFace().getOpposite();
-        return towardHost.getAxis().isHorizontal()
+        Direction towardHost = facingTowardHost(context.getClickedFace());
+        return towardHost != null
             ? defaultBlockState().setValue(FACING, towardHost)
             : null;
+    }
+
+    static Direction facingTowardHost(Direction clickedFace) {
+        if (clickedFace == null) return null;
+        Direction towardHost = clickedFace.getOpposite();
+        return towardHost.getAxis().isHorizontal() ? towardHost : null;
+    }
+
+    static Direction sidePresentedToHost(Direction facing) {
+        if (facing == null || !facing.getAxis().isHorizontal()) {
+            throw new IllegalArgumentException("Fluid tap facing must be horizontal");
+        }
+        return facing.getOpposite();
     }
 
     @Override
@@ -110,7 +123,7 @@ public final class FluidTapBlock extends Block {
         if (!level.hasChunkAt(hostPos)) return;
         BlockEntity hostEntity = level.getBlockEntity(hostPos);
         if (!(hostEntity instanceof FluidTapHost host)) return;
-        FluidTapTransactionalSource opened = host.openFluidTapSource(facing.getOpposite());
+        FluidTapTransactionalSource opened = host.openFluidTapSource(sidePresentedToHost(facing));
         if (opened == null) return;
         try (FluidTapTransactionalSource source = opened) {
             // Legacy dispatches the voiding-item branch before inspecting gas/acid metadata.
@@ -153,9 +166,17 @@ public final class FluidTapBlock extends Block {
         BlockEntity targetEntity = level.getBlockEntity(targetPos);
         if (targetEntity instanceof FluidTapFillableHost fillable) {
             IFluidHandler target = fillable.fluidTapTarget(Direction.UP);
-            if (target != null) FluidTapTransfer.fillTopOpenTarget(definition, source, target);
+            if (target != null) transferToTopOpen(definition, source, target);
         }
         // Sandwich, XP/Mob essence and optional OpenBlocks paths are explicitly deferred.
+    }
+
+    static int transferToTopOpen(
+        FluidTapDefinition definition,
+        FluidTapTransactionalSource source,
+        IFluidHandler target
+    ) {
+        return FluidTapTransfer.fillTopOpenTarget(definition, source, target);
     }
 
     private void activateHeldContainer(

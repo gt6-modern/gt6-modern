@@ -99,20 +99,38 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         return drainInternal(maximum, action);
     }
 
-    void restoreForTapExactly(FluidStack stack) {
+    void restoreForTapExactly(FluidStack stack, MeasuringPotSnapshot openingSnapshot) {
         Optional<FluidVolume> restored = adapter.toCore(stack);
         if (restored.isEmpty() || stack.isEmpty()) {
             throw new IllegalArgumentException("Tap rollback requires a resolvable non-empty fluid");
         }
         FluidVolume volume = restored.orElseThrow();
-        long accepted = state.insert(volume, true);
-        if (accepted != volume.amountMb()) {
-            throw new IllegalStateException("Measuring pot cannot restore the complete tap transaction");
+        if (openingSnapshot == null
+            || openingSnapshot.schemaVersion() != MeasuringPotSnapshot.CURRENT_SCHEMA_VERSION
+            || openingSnapshot.contents().isEmpty()
+            || openingSnapshot.limitMb() != state.limitMb()) {
+            throw new IllegalStateException("Measuring pot tap transaction snapshot changed");
         }
-        long committed = state.insert(volume, false);
-        if (committed != volume.amountMb()) {
-            throw new IllegalStateException("Measuring pot tap rollback changed after validation");
+        FluidVolume opening = openingSnapshot.contents().orElseThrow();
+        FluidVolume current = state.contents().orElse(null);
+        if (!opening.fluidId().equals(volume.fluidId())
+            || (current != null && !current.fluidId().equals(volume.fluidId()))) {
+            throw new IllegalStateException("Measuring pot tap rollback fluid identity changed");
         }
+        long currentAmount = current == null ? 0 : current.amountMb();
+        long restoredAmount = Math.addExact(currentAmount, volume.amountMb());
+        if (restoredAmount > opening.amountMb()
+            || restoredAmount > MeasuringPotState.MAXIMUM_LIMIT_MB) {
+            throw new IllegalStateException("Measuring pot tap rollback exceeds its opening snapshot");
+        }
+        // A measuring pot may legally hold more than its subsequently lowered adjustable
+        // limit. Rollback restores that valid snapshot-derived state directly instead of
+        // using ordinary insertion, while the immutable 1000 mB physical ceiling remains.
+        state.restore(new MeasuringPotSnapshot(
+            MeasuringPotSnapshot.CURRENT_SCHEMA_VERSION,
+            state.limitMb(),
+            Optional.of(volume.withAmount(restoredAmount))
+        ));
         changed.run();
     }
 
