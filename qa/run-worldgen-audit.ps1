@@ -313,7 +313,13 @@ $decorBlockIds = @(
     'gt6modern:rainbowood_log', 'gt6modern:rainbowood_leaves',
     'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
     'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush',
-    'gt6modern:red_clay', 'gt6modern:nether_rock_indicator'
+    'gt6modern:red_clay', 'gt6modern:nether_rock_indicator',
+    'gt6modern:nether_crystal_arsenopyrite', 'gt6modern:nether_crystal_chalcopyrite',
+    'gt6modern:nether_crystal_cinnabar', 'gt6modern:nether_crystal_cobaltite',
+    'gt6modern:nether_crystal_galena', 'gt6modern:nether_crystal_kesterite',
+    'gt6modern:nether_crystal_molybdenite', 'gt6modern:nether_crystal_pyrite',
+    'gt6modern:nether_crystal_sphalerite', 'gt6modern:nether_crystal_stannite',
+    'gt6modern:nether_crystal_stibnite', 'gt6modern:nether_crystal_tetrahedrite'
 )
 foreach ($key in $totals.Keys) {
     if ($key.StartsWith('gt6modern:', [StringComparison]::Ordinal) -and -not $springFluidIds.Contains($key) -and -not $decorBlockIds.Contains($key)) {

@@ -321,6 +321,12 @@ my @decor_ids = (
     'gt6modern:bluespruce_log', 'gt6modern:bluespruce_leaves',
     'gt6modern:sticks', 'gt6modern:glowtus', 'gt6modern:bush',
     'gt6modern:red_clay', 'gt6modern:nether_rock_indicator',
+    'gt6modern:nether_crystal_arsenopyrite', 'gt6modern:nether_crystal_chalcopyrite',
+    'gt6modern:nether_crystal_cinnabar', 'gt6modern:nether_crystal_cobaltite',
+    'gt6modern:nether_crystal_galena', 'gt6modern:nether_crystal_kesterite',
+    'gt6modern:nether_crystal_molybdenite', 'gt6modern:nether_crystal_pyrite',
+    'gt6modern:nether_crystal_sphalerite', 'gt6modern:nether_crystal_stannite',
+    'gt6modern:nether_crystal_stibnite', 'gt6modern:nether_crystal_tetrahedrite',
 );
 my %decor_block = map { $_ => 1 } @decor_ids;
 my $gt6 = 0;
