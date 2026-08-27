@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -17,9 +18,22 @@ import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.machine.FluidCapNozzleDefinition;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.junit.jupiter.api.Test;
+import java.util.Set;
 
 class FluidCapNozzleTransferTest {
     private static final FluidCapNozzleDefinition PLASTIC = FluidCapNozzleDefinition.forLegacyId(32059);
+
+    @Test
+    void legacyHorizontalAttachmentRejectsBothVerticalPlacementFaces() {
+        assertEquals(Set.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST),
+            FluidCapNozzleBlock.FACING.getPossibleValues());
+        assertEquals(Direction.SOUTH, FluidCapNozzleBlock.facingTowardHost(Direction.NORTH));
+        assertEquals(Direction.NORTH, FluidCapNozzleBlock.facingTowardHost(Direction.SOUTH));
+        assertEquals(Direction.WEST, FluidCapNozzleBlock.facingTowardHost(Direction.EAST));
+        assertEquals(Direction.EAST, FluidCapNozzleBlock.facingTowardHost(Direction.WEST));
+        assertEquals(null, FluidCapNozzleBlock.facingTowardHost(Direction.UP));
+        assertEquals(null, FluidCapNozzleBlock.facingTowardHost(Direction.DOWN));
+    }
 
     @Test
     void gasAndPlasmaPassButLiquidAndAcidCannotOpenTheTarget() {

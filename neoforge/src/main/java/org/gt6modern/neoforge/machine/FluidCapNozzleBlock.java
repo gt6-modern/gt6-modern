@@ -27,7 +27,7 @@ import org.gt6modern.core.registry.NamespacedId;
 
 /** Dedicated horizontal attachment whose host operation remains {@code capnozzleFill}. */
 public final class FluidCapNozzleBlock extends Block {
-    public static final DirectionProperty FACING = DirectionProperty.create("facing", d -> d != Direction.UP);
+    public static final DirectionProperty FACING = DirectionProperty.create("facing", Direction.Plane.HORIZONTAL);
     private final NamespacedId machineId;
     private final FluidCapNozzleDefinition definition;
 
@@ -44,9 +44,9 @@ public final class FluidCapNozzleBlock extends Block {
         return facing == null ? null : defaultBlockState().setValue(FACING, facing);
     }
     public static Direction facingTowardHost(Direction clickedFace) {
-        if (clickedFace == null) return null;
+        if (clickedFace == null || !clickedFace.getAxis().isHorizontal()) return null;
         Direction towardHost = clickedFace.getOpposite();
-        return towardHost == Direction.UP ? null : towardHost;
+        return towardHost;
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
