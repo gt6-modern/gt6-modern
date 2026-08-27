@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -20,11 +21,21 @@ final class MeasuringPotFluidTank implements IFluidHandler {
 
     private final MeasuringPotState state;
     private final Runnable changed;
+    private final BooleanSupplier externalAccessAllowed;
     private final MeasuringPotFluidAdapter adapter = new MeasuringPotFluidAdapter();
 
     MeasuringPotFluidTank(MeasuringPotState state, Runnable changed) {
+        this(state, changed, () -> true);
+    }
+
+    MeasuringPotFluidTank(
+        MeasuringPotState state,
+        Runnable changed,
+        BooleanSupplier externalAccessAllowed
+    ) {
         this.state = state;
         this.changed = changed;
+        this.externalAccessAllowed = externalAccessAllowed;
     }
 
     @Override public int getTanks() { return 1; }
@@ -41,6 +52,10 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         return adapter.toCore(stack).isPresent();
     }
     @Override public int fill(FluidStack stack, FluidAction action) {
+        if (!externalAccessAllowed.getAsBoolean()) return 0;
+        return fillInternal(stack, action);
+    }
+    private int fillInternal(FluidStack stack, FluidAction action) {
         Optional<FluidVolume> volume = adapter.toCore(stack);
         if (volume.isEmpty()) return 0;
         int accepted = Math.toIntExact(state.insert(volume.orElseThrow(), action == FluidAction.SIMULATE));
@@ -48,6 +63,10 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         return accepted;
     }
     @Override public FluidStack drain(FluidStack stack, FluidAction action) {
+        if (!externalAccessAllowed.getAsBoolean()) return FluidStack.EMPTY;
+        return drainInternal(stack, action);
+    }
+    private FluidStack drainInternal(FluidStack stack, FluidAction action) {
         Optional<FluidVolume> requested = adapter.toCore(stack);
         if (requested.isEmpty()) return FluidStack.EMPTY;
         FluidVolume volume = requested.orElseThrow();
@@ -57,6 +76,10 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         return result;
     }
     @Override public FluidStack drain(int maxDrain, FluidAction action) {
+        if (!externalAccessAllowed.getAsBoolean()) return FluidStack.EMPTY;
+        return drainInternal(maxDrain, action);
+    }
+    private FluidStack drainInternal(int maxDrain, FluidAction action) {
         if (maxDrain <= 0 || state.contents().isEmpty()) return FluidStack.EMPTY;
         FluidVolume contents = state.contents().orElseThrow();
         long requested = Math.min(maxDrain, contents.amountMb());
@@ -66,6 +89,49 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         long drained = state.extract(contents.fluidId(), requested, action == FluidAction.SIMULATE);
         if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
         return drained == 0 ? FluidStack.EMPTY : result;
+    }
+
+    FluidStack drainForTap(FluidStack stack, FluidAction action) {
+        return drainInternal(stack, action);
+    }
+
+    FluidStack drainForTap(int maximum, FluidAction action) {
+        return drainInternal(maximum, action);
+    }
+
+    void restoreForTapExactly(FluidStack stack, MeasuringPotSnapshot openingSnapshot) {
+        Optional<FluidVolume> restored = adapter.toCore(stack);
+        if (restored.isEmpty() || stack.isEmpty()) {
+            throw new IllegalArgumentException("Tap rollback requires a resolvable non-empty fluid");
+        }
+        FluidVolume volume = restored.orElseThrow();
+        if (openingSnapshot == null
+            || openingSnapshot.schemaVersion() != MeasuringPotSnapshot.CURRENT_SCHEMA_VERSION
+            || openingSnapshot.contents().isEmpty()
+            || openingSnapshot.limitMb() != state.limitMb()) {
+            throw new IllegalStateException("Measuring pot tap transaction snapshot changed");
+        }
+        FluidVolume opening = openingSnapshot.contents().orElseThrow();
+        FluidVolume current = state.contents().orElse(null);
+        if (!opening.fluidId().equals(volume.fluidId())
+            || (current != null && !current.fluidId().equals(volume.fluidId()))) {
+            throw new IllegalStateException("Measuring pot tap rollback fluid identity changed");
+        }
+        long currentAmount = current == null ? 0 : current.amountMb();
+        long restoredAmount = Math.addExact(currentAmount, volume.amountMb());
+        if (restoredAmount > opening.amountMb()
+            || restoredAmount > MeasuringPotState.MAXIMUM_LIMIT_MB) {
+            throw new IllegalStateException("Measuring pot tap rollback exceeds its opening snapshot");
+        }
+        // A measuring pot may legally hold more than its subsequently lowered adjustable
+        // limit. Rollback restores that valid snapshot-derived state directly instead of
+        // using ordinary insertion, while the immutable 1000 mB physical ceiling remains.
+        state.restore(new MeasuringPotSnapshot(
+            MeasuringPotSnapshot.CURRENT_SCHEMA_VERSION,
+            state.limitMb(),
+            Optional.of(volume.withAmount(restoredAmount))
+        ));
+        changed.run();
     }
 
     CompoundTag save() {

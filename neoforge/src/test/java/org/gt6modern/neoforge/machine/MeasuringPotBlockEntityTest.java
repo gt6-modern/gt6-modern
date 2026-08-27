@@ -72,6 +72,83 @@ class MeasuringPotBlockEntityTest {
         assertUnchangedAfterLoad(restored, overMax);
     }
 
+    @Test
+    void tapSourceIsHorizontalExclusiveAndRestoresBeforeReleasingCapability() {
+        MeasuringPotBlockEntity pot = pot();
+        IFluidHandler top = pot.fluidHandler(Direction.UP);
+        assertEquals(1_000, top.fill(
+            new FluidStack(Fluids.WATER, 1_000), IFluidHandler.FluidAction.EXECUTE
+        ));
+        assertNull(pot.openFluidTapSource(Direction.UP));
+
+        try (FluidTapTransactionalSource source = pot.openFluidTapSource(Direction.EAST)) {
+            assertNotNull(source);
+            assertNull(pot.openFluidTapSource(Direction.WEST));
+            assertEquals(0, top.fill(
+                new FluidStack(Fluids.WATER, 1), IFluidHandler.FluidAction.SIMULATE
+            ));
+            assertTrue(top.drain(1, IFluidHandler.FluidAction.SIMULATE).isEmpty());
+            FluidStack drained = source.drain(400, IFluidHandler.FluidAction.EXECUTE);
+            assertEquals(400, drained.getAmount());
+            source.restoreExactly(drained);
+        }
+
+        assertEquals(1_000, top.drain(1_000, IFluidHandler.FluidAction.SIMULATE).getAmount());
+        try (FluidTapTransactionalSource reopened = pot.openFluidTapSource(Direction.WEST)) {
+            assertNotNull(reopened);
+        }
+    }
+
+    @Test
+    void tapRollbackRestoresOverLimitOpeningSnapshotAfterShortOrThrowingTarget() {
+        for (boolean throwsOnExecute : new boolean[] {false, true}) {
+            MeasuringPotBlockEntity pot = pot();
+            IFluidHandler top = pot.fluidHandler(Direction.UP);
+            assertEquals(1_000, top.fill(
+                new FluidStack(Fluids.WATER, 1_000), IFluidHandler.FluidAction.EXECUTE
+            ));
+            pot.state().setLimit(100);
+
+            try (FluidTapTransactionalSource source = pot.openFluidTapSource(Direction.EAST)) {
+                assertNotNull(source);
+                IFluidHandler target = new ExecuteFailureTarget(throwsOnExecute);
+                if (throwsOnExecute) {
+                    assertThrows(IllegalStateException.class, () -> FluidTapBlock.transferToTopOpen(
+                        org.gt6modern.core.machine.FluidTapDefinition.forLegacyId(32728), source, target
+                    ));
+                } else {
+                    assertEquals(0, FluidTapBlock.transferToTopOpen(
+                        org.gt6modern.core.machine.FluidTapDefinition.forLegacyId(32728), source, target
+                    ));
+                }
+            }
+
+            assertEquals(100, pot.state().limitMb());
+            assertEquals(1_000, top.getFluidInTank(0).getAmount());
+            assertTrue(top.getFluidInTank(0).is(Fluids.WATER));
+        }
+    }
+
+    private static final class ExecuteFailureTarget implements IFluidHandler {
+        private final boolean throwsOnExecute;
+
+        private ExecuteFailureTarget(boolean throwsOnExecute) {
+            this.throwsOnExecute = throwsOnExecute;
+        }
+
+        @Override public int getTanks() { return 1; }
+        @Override public FluidStack getFluidInTank(int tank) { return FluidStack.EMPTY; }
+        @Override public int getTankCapacity(int tank) { return 1_000; }
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return true; }
+        @Override public int fill(FluidStack stack, FluidAction action) {
+            if (action == FluidAction.SIMULATE) return stack.getAmount();
+            if (throwsOnExecute) throw new IllegalStateException("synthetic target failure");
+            return 0;
+        }
+        @Override public FluidStack drain(FluidStack stack, FluidAction action) { return FluidStack.EMPTY; }
+        @Override public FluidStack drain(int maximum, FluidAction action) { return FluidStack.EMPTY; }
+    }
+
     private static MeasuringPotBlockEntity pot() {
         MeasuringPotBlock block = (MeasuringPotBlock) Gt6Blocks.machineBlocks().values().stream()
             .map(java.util.function.Supplier::get)
