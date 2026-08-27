@@ -21,7 +21,10 @@ import org.gt6modern.neoforge.transport.TransportConnectionGeometry;
  */
 @GameTestHolder("gt6modern")
 public final class TransportConnectionGameTests {
-    @GameTest
+    private static final String EMPTY_TEMPLATE =
+        "itempipeconnectstoexistingneighbouronplace";
+
+    @GameTest(template = EMPTY_TEMPLATE)
     public void itemPipeConnectsToExistingNeighbourOnPlace(GameTestHelper helper) {
         BlockPos existing = BlockPos.ZERO;
         BlockPos placed = existing.east();
@@ -52,5 +55,32 @@ public final class TransportConnectionGameTests {
             () -> "Placed pipe at " + placed + " should connect to the existing pipe at " + existing
         );
         helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void itemPipeConnectsWhenPlacedBeforeItsEastNeighbour(GameTestHelper helper) {
+        BlockPos placed = BlockPos.ZERO;
+        BlockPos existing = placed.east();
+        var pipe = Gt6Blocks.BRASS_ITEM_PIPE.get().defaultBlockState();
+
+        helper.setBlock(existing, pipe);
+        helper.setBlock(placed, pipe);
+
+        assertConnected(helper, existing, Direction.WEST, placed);
+        assertConnected(helper, placed, Direction.EAST, existing);
+        helper.succeed();
+    }
+
+    private static void assertConnected(
+        GameTestHelper helper,
+        BlockPos source,
+        Direction direction,
+        BlockPos target
+    ) {
+        helper.assertBlockState(
+            source,
+            state -> state.getValue(TransportConnectionGeometry.property(direction)),
+            () -> "Pipe at " + source + " should connect " + direction + " to pipe at " + target
+        );
     }
 }
