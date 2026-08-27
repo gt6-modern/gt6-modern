@@ -235,7 +235,7 @@ public final class MachineBlockEntity extends BlockEntity {
             ? getBlockState().getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
     }
 
-    private static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
+    static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
         return entry.legacyId() == 10050 || entry.legacyId() == 10051;
     }
 

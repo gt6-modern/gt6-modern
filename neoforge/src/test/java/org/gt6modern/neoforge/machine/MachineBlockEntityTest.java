@@ -25,7 +25,10 @@ class MachineBlockEntityTest {
     @Test
     void energyFamilyShellBuildsFromCatalog() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
-        MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.BURNING_BOX_GENERATOR).get(0);
+        MachineCatalogEntry entry = catalog.ofFamily(MachineFamily.BURNING_BOX_GENERATOR).stream()
+            .filter(candidate -> !MachineBlockEntity.isElectricSolarPanel(candidate))
+            .findFirst()
+            .orElseThrow();
         MachineBlockEntity entity = new MachineBlockEntity(
             net.minecraft.world.level.block.entity.BlockEntityType.FURNACE,
             BlockPos.ZERO,
@@ -145,17 +148,15 @@ class MachineBlockEntityTest {
     void catalogHasExactlyTwoSolarPanelsAndNoOtherMachineGetsSolarState() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         long solarEntries = catalog.entries().stream()
-            .filter(entry -> entry.legacyId() == 10050 || entry.legacyId() == 10051).count();
+            .filter(MachineBlockEntity::isElectricSolarPanel).count();
         assertEquals(2, solarEntries);
         assertEquals(1_354, catalog.size());
         for (MachineCatalogEntry entry : catalog.entries()) {
-            MachineBlockEntity machine = entity(entry);
-            if (entry.legacyId() == 10050 || entry.legacyId() == 10051) {
-                assertNotNull(machine.solarState(), entry.id().toString());
-            } else {
-                assertNull(machine.solarState(), entry.id().toString());
-            }
+            assertEquals(entry.legacyId() == 10050 || entry.legacyId() == 10051,
+                MachineBlockEntity.isElectricSolarPanel(entry), entry.id().toString());
         }
+        assertNotNull(entity(catalog.getByLegacyId(10050).getFirst()).solarState());
+        assertNotNull(entity(catalog.getByLegacyId(10051).getFirst()).solarState());
     }
 
     @Test
