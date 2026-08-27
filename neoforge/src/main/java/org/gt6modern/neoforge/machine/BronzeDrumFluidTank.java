@@ -16,12 +16,17 @@ import org.gt6modern.core.machine.CeramicJugFluid;
 final class BronzeDrumFluidTank implements IFluidHandler {
     private static final String SCHEMA = "schema_version", CONTENTS = "contents";
     private final BronzeDrumState state;
+    private final BronzeDrumDefinition.Definition definition;
     private final Runnable changed;
     private FluidStack identity = FluidStack.EMPTY;
     private Object activeSession;
 
     BronzeDrumFluidTank(BronzeDrumState state, Runnable changed) {
+        this(state, BronzeDrumDefinition.BRONZE, changed);
+    }
+    BronzeDrumFluidTank(BronzeDrumState state, BronzeDrumDefinition.Definition definition, Runnable changed) {
         this.state = state;
+        this.definition = definition;
         this.changed = changed;
     }
 
@@ -116,7 +121,7 @@ final class BronzeDrumFluidTank implements IFluidHandler {
             || FluidStack.isSameFluidSameComponents(identity, stack));
     }
     private Optional<CeramicJugFluid> classify(FluidStack stack) {
-        return CeramicJugFluidPolicy.classify(stack).filter(value -> BronzeDrumDefinition.allows(
+        return CeramicJugFluidPolicy.classify(stack).filter(value -> definition.allows(
             new BronzeDrumDefinition.FluidProperties(value.powerConducting(), value.plasma(),
                 value.acid(), value.magic(), value.temperatureKelvin())
         ));

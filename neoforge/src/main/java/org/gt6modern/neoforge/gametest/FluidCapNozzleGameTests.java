@@ -39,6 +39,10 @@ public final class FluidCapNozzleGameTests {
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
     private static final ResourceLocation BRONZE_DRUM =
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32102");
+    private static final ResourceLocation INVAR_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32064");
+    private static final ResourceLocation STAINLESS_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32716");
     private static final ResourceLocation STAINLESS_CAP_NOZZLE =
         ResourceLocation.parse("gt6modern:machine/placeable/32060");
     private static final ResourceLocation NITROGEN_BUCKET =
@@ -99,6 +103,25 @@ public final class FluidCapNozzleGameTests {
         helper.useBlock(acidNozzle, player);
         assertUnchanged(player, acidGas, acidTank, 0,
             "acid-proof nozzle must pass acid gas to bronze host rejection");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void realInvarAndStainlessDrumsExposeAllFacesAndKeepAcidPolicyDistinct(GameTestHelper helper) {
+        BlockPos invar = new BlockPos(2, 1, 1), stainless = new BlockPos(2, 1, 3);
+        helper.setBlock(invar, Gt6Blocks.machineBlocks().get(INVAR_DRUM).get().defaultBlockState());
+        helper.setBlock(stainless, Gt6Blocks.machineBlocks().get(STAINLESS_DRUM).get().defaultBlockState());
+        for (BlockPos pos : java.util.List.of(invar, stainless)) {
+            for (Direction side : Direction.values()) if (helper.getLevel().getCapability(
+                    Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), side) == null) {
+                throw new GameTestAssertException("metal drum lacks face capability: " + side);
+            }
+        }
+        IFluidHandler invarTank = drumTank(helper, invar), stainlessTank = drumTank(helper, stainless);
+        if (invarTank.fill(fluid("hydrochloric_acid"), IFluidHandler.FluidAction.EXECUTE) != 0
+            || stainlessTank.fill(fluid("hydrochloric_acid"), IFluidHandler.FluidAction.EXECUTE) != 1_000) {
+            throw new GameTestAssertException("Invar/Stainless acid policy drifted");
+        }
         helper.succeed();
     }
 

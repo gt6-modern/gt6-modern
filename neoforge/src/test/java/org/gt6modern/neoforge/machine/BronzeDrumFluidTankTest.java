@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.machine.BronzeDrumDefinition;
 import org.gt6modern.core.machine.BronzeDrumState;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
@@ -67,6 +68,18 @@ class BronzeDrumFluidTankTest {
         assertEquals(250, silicon.fill(fluid("molten_silicon", 250), IFluidHandler.FluidAction.EXECUTE));
         BronzeDrumFluidTank nickel = new BronzeDrumFluidTank(new BronzeDrumState(), () -> { });
         assertEquals(0, nickel.fill(fluid("molten_nickel", 250), IFluidHandler.FluidAction.EXECUTE));
+    }
+    @Test void invarAndStainlessKeepDistinctRealAcidPolicies() {
+        BronzeDrumFluidTank invar = new BronzeDrumFluidTank(
+            new BronzeDrumState(BronzeDrumDefinition.INVAR), BronzeDrumDefinition.INVAR, () -> { }
+        );
+        BronzeDrumFluidTank stainless = new BronzeDrumFluidTank(
+            new BronzeDrumState(BronzeDrumDefinition.STAINLESS_STEEL), BronzeDrumDefinition.STAINLESS_STEEL, () -> { }
+        );
+        assertEquals(1_000, invar.fill(fluid("nitrogen", 1_000), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(0, new BronzeDrumFluidTank(new BronzeDrumState(BronzeDrumDefinition.INVAR), BronzeDrumDefinition.INVAR, () -> { })
+            .fill(fluid("hydrochloric_acid", 1_000), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(1_000, stainless.fill(fluid("hydrochloric_acid", 1_000), IFluidHandler.FluidAction.EXECUTE));
     }
 
     private static FluidStack fluid(String path, int amount) {

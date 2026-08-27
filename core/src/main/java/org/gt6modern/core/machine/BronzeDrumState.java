@@ -5,10 +5,15 @@ import java.util.Optional;
 
 /** Pure one-slot state for the placed Bronze Drum; sealing and auto-output are later work. */
 public final class BronzeDrumState {
+    private final BronzeDrumDefinition.Definition definition;
     private CeramicJugFluid contents;
+    public BronzeDrumState() { this(BronzeDrumDefinition.BRONZE); }
+    public BronzeDrumState(BronzeDrumDefinition.Definition definition) {
+        this.definition = java.util.Objects.requireNonNull(definition, "definition");
+    }
     public Optional<CeramicJugFluid> contents() { return Optional.ofNullable(contents); }
     public long insert(CeramicJugFluid offered, boolean simulate) {
-        if (offered == null || !BronzeDrumDefinition.allows(new BronzeDrumDefinition.FluidProperties(
+        if (offered == null || !definition.allows(new BronzeDrumDefinition.FluidProperties(
                 offered.powerConducting(), offered.plasma(), offered.acid(), offered.magic(),
                 offered.temperatureKelvin()
             )) || (contents != null && !contents.sameIdentity(offered))) return 0;
@@ -35,7 +40,7 @@ public final class BronzeDrumState {
     public void restore(BronzeDrumSnapshot snapshot) {
         if (snapshot == null || snapshot.schemaVersion() != BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION
             || snapshot.contents().map(value -> value.amountMb() > BronzeDrumDefinition.CAPACITY_MB
-                || !BronzeDrumDefinition.allows(new BronzeDrumDefinition.FluidProperties(
+                || !definition.allows(new BronzeDrumDefinition.FluidProperties(
                     value.powerConducting(), value.plasma(), value.acid(), value.magic(),
                     value.temperatureKelvin()
                 ))).orElse(false)) {

@@ -67,7 +67,7 @@ public final class Gt6Blocks {
         java.util.Set.of(32055, 32056, 32057, 32078);
     private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
     private static final java.util.Set<Integer> CERAMIC_JUG_LEGACY_IDS = java.util.Set.of(32740);
-    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS = java.util.Set.of(32102);
+    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS = java.util.Set.of(32102, 32064, 32716);
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
