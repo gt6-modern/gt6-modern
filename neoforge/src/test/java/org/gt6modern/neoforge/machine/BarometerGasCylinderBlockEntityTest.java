@@ -27,6 +27,7 @@ class BarometerGasCylinderBlockEntityTest {
         assertEquals(0, tank.fill(fluid("heliumplasma", 1_000), IFluidHandler.FluidAction.EXECUTE));
         assertEquals(0, tank.fill(fluid("hydrochloric_acid", 1_000), IFluidHandler.FluidAction.EXECUTE));
         assertEquals(0, tank.fill(fluid("aerotheum", 1_000), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(0, tank.fill(fluid("dragonbreath", 1_000), IFluidHandler.FluidAction.EXECUTE));
         assertTrue(cylinder.state().contents().isEmpty());
         assertEquals(8_000, tank.fill(fluid("nitrogen", 9_000), IFluidHandler.FluidAction.EXECUTE));
     }

@@ -1,6 +1,6 @@
 # T127E Barometer Gas Cylinders integration report
 
-Date: 2026-08-27  
+Date: 2026-08-27
 Task: `T127E-BAROMETER-GAS-CYLINDERS-32055-32057-32078`
 
 ## Scope

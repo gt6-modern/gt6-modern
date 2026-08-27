@@ -60,6 +60,12 @@ class BarometerGasCylinderFluidTankTest {
             disallowed.putString("fluid_id", "minecraft:lava");
             tank.load(disallowed);
         });
+        assertThrows(IllegalArgumentException.class, () -> {
+            CompoundTag wrongTypes = saved.copy();
+            wrongTypes.putInt("fluid_id", 1);
+            wrongTypes.putString("amount_mb", "800");
+            tank.load(wrongTypes);
+        });
         assertEquals(100, state.limitMb());
         assertTrue(tank.getFluidInTank(0).is(Fluids.WATER));
         assertEquals(800, tank.getFluidInTank(0).getAmount());

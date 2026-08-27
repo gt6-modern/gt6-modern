@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidPhase;
+import org.gt6modern.core.fluid.FluidTag;
 import org.gt6modern.core.machine.BarometerGasCylinderDefinition;
 import org.gt6modern.core.machine.LegacyTapFluidClassification;
 import org.gt6modern.core.material.MaterialCatalog;
@@ -30,6 +31,7 @@ final class BarometerGasCylinderFluidPolicy {
     private static final Set<String> PLASMA_NAMES = Set.of(
         "heliumplasma", "nitrogenplasma", "rc fusion plasma"
     );
+    private static final FluidTag LEGACY_MAGIC = FluidTag.gt6Modern("legacy/magic");
     private static final MaterialCatalog MATERIALS = MaterialCatalog.loadDefault();
 
     private BarometerGasCylinderFluidPolicy() {
@@ -47,7 +49,8 @@ final class BarometerGasCylinderFluidPolicy {
         boolean acid = catalog.map(LegacyTapFluidClassification::isCatalogAcid).orElse(false)
             || LegacyTapFluidClassification.isLegacyAcidName(registryName);
         boolean magic = nameMatches(catalog, registryName, MAGIC_NAMES)
-            || catalog.map(BarometerGasCylinderFluidPolicy::isCatalogMagic).orElse(false);
+            || catalog.map(entry -> entry.definition().hasTag(LEGACY_MAGIC)
+                || isCatalogMagic(entry)).orElse(false);
         long temperature = catalog.map(FluidCatalogEntry::temperatureKelvin)
             .orElseGet(() -> (long) stack.getFluid().getFluidType().getTemperature());
         return cylinder.allows(new BarometerGasCylinderDefinition.FluidProperties(
