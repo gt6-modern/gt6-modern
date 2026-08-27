@@ -47,7 +47,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             ));
             writes.add(DataProvider.saveStable(
                 cache,
-                cubeAllJson(),
+                Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("models/block").resolve(path + ".json")
             ));
@@ -82,6 +82,24 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         JsonObject root = new JsonObject();
         root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
         root.add("textures", textures);
+        return root;
+    }
+
+    private static JsonObject measuringPotJson() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", PLACEHOLDER_TEXTURE);
+        JsonObject element = new JsonObject();
+        JsonArray from = new JsonArray(); from.add(4); from.add(0); from.add(4);
+        JsonArray to = new JsonArray(); to.add(12); to.add(8); to.add(12);
+        element.add("from", from); element.add("to", to);
+        JsonObject faces = new JsonObject();
+        for (String face : List.of("down", "up", "north", "south", "west", "east")) {
+            JsonObject faceValue = new JsonObject(); faceValue.addProperty("texture", "#all");
+            faces.add(face, faceValue);
+        }
+        element.add("faces", faces);
+        JsonArray elements = new JsonArray(); elements.add(element);
+        JsonObject root = new JsonObject(); root.add("textures", textures); root.add("elements", elements);
         return root;
     }
 

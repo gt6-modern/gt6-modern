@@ -6272,6 +6272,7 @@
   "message.gt6modern.cover.shutter.mode_normal": "Shutter mode: normal.",
   "message.gt6modern.cover.shutter.removed": "Shutter Cover removed.",
   "message.gt6modern.cover.side_occupied": "That face already has an attachment.",
+  "message.gt6modern.measuring_pot.limit": "Limit: %1$s L",
   "message.gt6modern.steam_engine.cannot_accept_steam": "The steam engine cannot accept steam right now.",
   "message.gt6modern.steam_engine.rear_input_only": "Steam can only enter through the rear face.",
   "message.gt6modern.steam_engine.resumed": "Steam engine resumed.",

@@ -6272,6 +6272,7 @@
   "message.gt6modern.cover.shutter.mode_normal": "百叶阀模式：普通。",
   "message.gt6modern.cover.shutter.removed": "已拆下百叶阀覆板。",
   "message.gt6modern.cover.side_occupied": "这个表面已经装有覆板。",
+  "message.gt6modern.measuring_pot.limit": "限额：%1$s L",
   "message.gt6modern.steam_engine.cannot_accept_steam": "蒸汽机当前无法接收蒸汽。",
   "message.gt6modern.steam_engine.rear_input_only": "蒸汽只能从蒸汽机背面输入。",
   "message.gt6modern.steam_engine.resumed": "蒸汽机已恢复运行。",
