@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.block;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import com.mojang.serialization.JsonOps;
 import org.gt6modern.core.worldgen.NetherCrystalCatalog;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,8 @@ final class NetherCrystalOreBlockCodecTest {
             var encoded = NetherCrystalOreBlock.CODEC.codec().encodeStart(JsonOps.INSTANCE, original).getOrThrow();
             NetherCrystalOreBlock restored = NetherCrystalOreBlock.CODEC.codec().parse(JsonOps.INSTANCE, encoded).getOrThrow();
             assertEquals(material, restored.material());
+            assertSame(original, restored, "codec must restore the registered instance and its properties");
+            assertEquals(original.defaultBlockState(), restored.defaultBlockState());
         }
     }
 }

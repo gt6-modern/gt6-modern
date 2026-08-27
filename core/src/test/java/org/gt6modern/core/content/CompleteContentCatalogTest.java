@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.worldgen.NetherCrystalCatalog;
 import org.junit.jupiter.api.Test;
 
 class CompleteContentCatalogTest {
@@ -15,7 +16,7 @@ class CompleteContentCatalogTest {
 
         assertEquals(452, catalog.forms().size());
         assertEquals(326, catalog.activeForms().size());
-        assertEquals(78_657, catalog.variantCount());
+        assertEquals(78_669, catalog.variantCount());
         assertEquals(1_397, catalog.standaloneItems().size());
         assertEquals(101, catalog.standaloneBlocks().size());
         assertTrue(catalog.supports(MaterialId.gt6Modern("copper"), "ingot"));
@@ -28,6 +29,9 @@ class CompleteContentCatalogTest {
         assertTrue(catalog.supports(
             MaterialId.gt6Modern("ancient_debris"),
             "ore_raw"
+        ));
+        NetherCrystalCatalog.MATERIAL_IDS.forEach(material -> assertTrue(
+            catalog.supports(MaterialId.gt6Modern(material), "ore_raw"), material
         ));
         assertEquals(
             "9*U4",

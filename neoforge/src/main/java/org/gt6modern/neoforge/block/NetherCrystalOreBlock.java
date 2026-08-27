@@ -29,10 +29,24 @@ public final class NetherCrystalOreBlock extends Block {
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         ItemStack tool = builder.getOptionalParameter(LootContextParams.TOOL);
-        if (tool == null || !tool.isCorrectToolForDrops(state)) return List.of();
+        boolean correctTool = tool != null && tool.isCorrectToolForDrops(state);
         RegistryAccess access = builder.getLevel().registryAccess();
-        int fortune = tool == null ? 0 : tool.getEnchantmentLevel(access.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE));
-        return List.of(NetherCrystalOreDrops.rawOre(material, fortune, builder.getLevel().getRandom()));
+        int fortune = tool == null ? 0 : tool.getEnchantmentLevel(
+            access.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)
+        );
+        return dropsFor(correctTool, material, fortune, builder.getLevel().getRandom()::nextInt);
+    }
+
+    /**
+     * Production-used loot seam: the real LootParams path resolves tool correctness and
+     * enchantments first, then this method is its sole stack-construction path.
+     */
+    static List<ItemStack> dropsFor(boolean correctTool, String material, int fortune, java.util.function.IntUnaryOperator randomRoll) {
+        if (!correctTool) return List.of();
+        int count = fortune == 0 ? 2 : NetherCrystalOreDrops.count(fortune, randomRoll.applyAsInt(fortune * 2 + 2));
+        return List.of(org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            org.gt6modern.core.material.MaterialId.gt6Modern(material), "ore_raw", count
+        ));
     }
     @Override public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos,
         net.minecraft.world.level.block.entity.BlockEntity blockEntity, Entity breaker, ItemStack tool) {
