@@ -27,7 +27,7 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
-/** Empty-hand server control and sided redstone shell for legacy hand crank 32111. */
+/** Player-interaction server control (held or empty hand) and sided redstone shell for legacy 32111. */
 public final class HandCrankBlock extends BaseEntityBlock {
     public static final MapCodec<HandCrankBlock> CODEC = simpleCodec(HandCrankBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;

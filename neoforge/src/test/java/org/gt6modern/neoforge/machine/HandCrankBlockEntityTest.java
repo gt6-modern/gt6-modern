@@ -61,9 +61,10 @@ class HandCrankBlockEntityTest {
         valid.put("state", HandCrankNbt.write(true));
         entity.loadCrankData(valid);
         assertTrue(entity.active());
-        entity.activate(new HandCrankState.PlayerEffort(3, 1, 2));
-        assertTrue(entity.playerPulsePending());
         for (var malformed : java.util.List.of(new net.minecraft.nbt.CompoundTag(), wrongMachine(valid), wrongSchema(valid), wrongType(valid))) {
+            entity.activate(new HandCrankState.PlayerEffort(3, 1, 2));
+            assertTrue(entity.active());
+            assertTrue(entity.playerPulsePending());
             entity.loadCrankData(malformed);
             assertTrue(entity.active(), "invalid payload must not reset existing active latch");
             assertFalse(entity.playerPulsePending(), "invalid load must clear transient pulse authority");

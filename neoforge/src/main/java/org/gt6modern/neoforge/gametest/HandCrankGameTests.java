@@ -56,6 +56,13 @@ public final class HandCrankGameTests {
             || level.getSignal(absolute, Direction.NORTH) != 0 || level.getSignal(absolute, Direction.EAST) != 0) {
             throw new GameTestAssertException("active crank did not expose rear-only physical redstone");
         }
+        for (Direction side : Direction.values()) {
+            int expected = side == Direction.SOUTH ? 15 : 0;
+            int direct = helper.getBlockState(crankPos).getDirectSignal(level, absolute, side);
+            if (direct != expected) {
+                throw new GameTestAssertException("direct redstone face " + side + " was " + direct);
+            }
+        }
         helper.startSequence().thenIdle(1).thenExecute(() -> {
             MachineBlockEntity receiver = (MachineBlockEntity) helper.getBlockEntity(receiverPos);
             CompoundTag packet = receiver.saveWithoutMetadata(level.registryAccess())
