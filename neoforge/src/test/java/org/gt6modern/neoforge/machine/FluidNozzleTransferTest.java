@@ -64,6 +64,17 @@ class FluidNozzleTransferTest {
     }
 
     @Test
+    void previewBuildsAnIsolatedResultWithoutDrainingTheSource() {
+        Source source = source("gt6modern:heliumplasma", 1_000);
+        FluidNozzleTransfer.HeldContainerFill preview = FluidNozzleTransfer.previewHeldContainer(
+            FluidNozzleDefinition.forLegacyId(32747), source, new ItemStack(Items.BUCKET, 16)
+        );
+        assertTrue(preview.transferred());
+        assertEquals(1_000, source.amount());
+        assertEquals(1, preview.filledContainer().getCount());
+    }
+
+    @Test
     void targetExceptionRestoresTransactionalSourceExactly() {
         Source source = source("gt6modern:heliumplasma", 500);
         Target target = new Target(500) {

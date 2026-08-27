@@ -34,6 +34,27 @@ public final class FluidNozzleTransfer {
         return target == null ? HeldContainerFill.none() : fill(nozzle, source, target);
     }
 
+    /**
+     * Builds the isolated one-item result without draining the source. The controller uses
+     * this to prove player inventory capacity before it starts the real source transaction.
+     */
+    public static HeldContainerFill previewHeldContainer(
+        FluidNozzleDefinition nozzle, FluidTapTransactionalSource source, ItemStack heldStack
+    ) {
+        if (source == null || heldStack == null || heldStack.isEmpty()) return HeldContainerFill.none();
+        FluidStack offered = source.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        if (offered.isEmpty() || !isAllowed(nozzle, offered)) return HeldContainerFill.none();
+        ItemStack one = heldStack.copyWithCount(1);
+        IFluidHandlerItem target = FluidUtil.getFluidHandler(one).orElse(null);
+        if (target == null) return HeldContainerFill.none();
+        int transferred = Math.max(0, Math.min(
+            offered.getAmount(), target.fill(offered, IFluidHandler.FluidAction.EXECUTE)
+        ));
+        return transferred == 0
+            ? HeldContainerFill.none()
+            : new HeldContainerFill(target.getContainer(), transferred);
+    }
+
     /** Package-visible production-adapter seam for deterministic capability tests. */
     static HeldContainerFill fill(
         FluidNozzleDefinition nozzle, FluidTapTransactionalSource source, IFluidHandlerItem target
@@ -49,7 +70,9 @@ public final class FluidNozzleTransfer {
         if (drained.isEmpty()) return HeldContainerFill.none();
         int delivered;
         try {
-            delivered = Math.min(drained.getAmount(), target.fill(drained, IFluidHandler.FluidAction.EXECUTE));
+            delivered = Math.max(0, Math.min(
+                drained.getAmount(), target.fill(drained, IFluidHandler.FluidAction.EXECUTE)
+            ));
         } catch (RuntimeException failure) {
             source.restoreExactly(drained);
             throw failure;
@@ -60,7 +83,7 @@ public final class FluidNozzleTransfer {
         return delivered == 0 ? HeldContainerFill.none() : new HeldContainerFill(target.getContainer(), delivered);
     }
 
-    /** Compatibility-only fluid resolution. Unknown platform fluids are conservatively liquid. */
+    /** Legacy {@code FL.gas} resolution, including unlisted platform gaseous fluids. */
     public static boolean isAllowed(FluidNozzleDefinition nozzle, FluidStack offered) {
         if (nozzle == null || offered == null || offered.isEmpty()) return false;
         return FluidNozzleTransferPlan.isAllowed(nozzle, phaseOf(offered), isAcid(offered));
@@ -70,7 +93,8 @@ public final class FluidNozzleTransfer {
         return Gt6Fluids.idOf(stack.getFluid())
             .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
             .map(entry -> entry.phase())
-            .orElse(FluidPhase.LIQUID);
+            .orElse(stack.getFluid().getFluidType().isLighterThanAir()
+                ? FluidPhase.GAS : FluidPhase.LIQUID);
     }
 
     private static boolean isAcid(FluidStack stack) {
