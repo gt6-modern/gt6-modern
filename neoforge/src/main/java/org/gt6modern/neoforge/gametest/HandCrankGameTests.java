@@ -72,6 +72,7 @@ public final class HandCrankGameTests {
                 || packet.getLong("stored_units") != 16 || packet.getInt("last_sign") != -1) {
                 throw new GameTestAssertException("real forward receiver did not capture the exact -16x1 RU pulse");
             }
+            assertAllDirectSignalsOff(helper, crankPos, absolute);
             var held = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
             held.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
             helper.useBlock(crankPos, held);
@@ -83,6 +84,7 @@ public final class HandCrankGameTests {
             if (crank.active() || stored != 32) {
                 throw new GameTestAssertException("held click did not expire after its one player pulse");
             }
+            assertAllDirectSignalsOff(helper, crankPos, absolute);
         }).thenSucceed();
     }
 
@@ -162,5 +164,12 @@ public final class HandCrankGameTests {
                 throw new GameTestAssertException("rear redstone lamp was not notified after crank expiry");
             }
         }).thenSucceed();
+    }
+
+    private static void assertAllDirectSignalsOff(GameTestHelper helper, BlockPos relative, BlockPos absolute) {
+        for (Direction side : Direction.values()) {
+            int direct = helper.getBlockState(relative).getDirectSignal(helper.getLevel(), absolute, side);
+            if (direct != 0) throw new GameTestAssertException("inactive direct redstone face " + side + " was " + direct);
+        }
     }
 }

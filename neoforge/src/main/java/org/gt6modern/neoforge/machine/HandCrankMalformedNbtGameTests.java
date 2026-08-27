@@ -41,7 +41,9 @@ public final class HandCrankMalformedNbtGameTests {
             if (!crank.active() || !crank.playerPulsePending()) {
                 throw new GameTestAssertException("test setup did not create active pending crank " + index);
             }
-            crank.loadCrankData(malformed.get(index).apply(crank.saveCrankData()));
+            net.minecraft.nbt.CompoundTag outer = crank.saveWithoutMetadata(helper.getLevel().registryAccess());
+            outer.put("gt6modern_hand_crank", malformed.get(index).apply(crank.saveCrankData()));
+            crank.loadWithComponents(outer, helper.getLevel().registryAccess());
             if (!crank.active() || crank.playerPulsePending()) {
                 throw new GameTestAssertException("malformed payload did not preserve latch/revoke pending " + index);
             }
