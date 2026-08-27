@@ -136,7 +136,9 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     private final class FunnelSession implements FluidFunnelTransactionalTarget {
         private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot = state.snapshot();
         private boolean used;
+        private boolean closed;
         @Override public int fill(net.neoforged.neoforge.fluids.FluidStack stack, boolean simulate) {
+            requireOpen();
             if (used) return 0;
             int filled = tank.fillInternal(stack, simulate
                 ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
@@ -146,21 +148,38 @@ public final class MeasuringPotBlockEntity extends BlockEntity
         @Override public net.neoforged.neoforge.fluids.FluidStack removeExactly(
             net.neoforged.neoforge.fluids.FluidStack stack
         ) {
+            requireOpen();
             if (!used || stack.isEmpty()) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
             org.gt6modern.core.machine.MeasuringPotSnapshot current = state.snapshot();
             var opening = openingSnapshot.contents();
             var now = current.contents();
-            if (openingSnapshot.limitMb() != current.limitMb() || now.isEmpty()) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            if (openingSnapshot.limitMb() != current.limitMb() || now.isEmpty()) {
+                return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            }
             // Rollback is exact: restore only if the state is opening contents plus this insertion.
             long before = opening.map(v -> v.amountMb()).orElse(0L);
             long expected = before + stack.getAmount();
-            if (now.orElseThrow().amountMb() != expected) return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            net.neoforged.neoforge.fluids.FluidStack currentStack = tank.getFluidInTank(0);
+            if (now.orElseThrow().amountMb() != expected
+                || !net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(
+                    currentStack, stack
+                )) {
+                return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+            }
             state.restore(openingSnapshot);
             setChanged();
-            tapSessionOpen = false;
             used = false;
             return stack.copy();
         }
-        @Override public void close() { tapSessionOpen = false; }
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            tapSessionOpen = false;
+        }
+        private void requireOpen() {
+            if (closed || !tapSessionOpen) {
+                throw new IllegalStateException("Closed fluid funnel target session");
+            }
+        }
     }
 }

@@ -31,6 +31,24 @@ class FluidFunnelTransferTest {
     }
 
     @Test
+    void previewMutatesOnlyItsIsolatedContainerAndNeverTheTarget() {
+        MutableContainer container = new MutableContainer(
+            fluid("minecraft:water", 1_000), false, 1_000
+        );
+        TestTarget target = new TestTarget(1_000, 1_000, false);
+
+        var result = FluidFunnelTransfer.preview(
+            new ItemStack(Items.BUCKET, 2), container, target
+        );
+
+        assertEquals(1_000, result.transferredMb());
+        assertEquals(0, container.amount());
+        assertEquals(0, target.storedMb);
+        assertEquals(1, result.remainingHeld().getCount());
+        assertTrue(result.producedContainer().is(Items.GLASS_BOTTLE));
+    }
+
+    @Test
     void singularMutableContainerMayTransferOnlyTheAcceptedCryotheumAmount() {
         MutableContainer container = new MutableContainer(fluid("gt6modern:cryotheum", 1_000), true, 1_000);
         TestTarget target = new TestTarget(400, 400, false);

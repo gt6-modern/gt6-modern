@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -49,30 +50,86 @@ public final class FluidFunnelBlock extends Block {
     private void activate(Level level, BlockPos pos, BlockState state, Player player, InteractionHand hand, ItemStack held) {
         if (held.isEmpty()) return;
         Direction facing = state.getValue(FACING);
-        BlockEntity entity = level.getBlockEntity(pos.relative(facing));
+        BlockPos hostPos = pos.relative(facing);
+        if (!level.hasChunkAt(hostPos)) return;
+        BlockEntity entity = level.getBlockEntity(hostPos);
         if (!(entity instanceof FluidFunnelHost host)) return;
-        ItemStack one = held.copyWithCount(1);
-        IFluidHandlerItem container = FluidUtil.getFluidHandler(one).orElse(null);
-        if (container == null) return;
-        FluidStack offered = container.drain(Integer.MAX_VALUE, net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE);
+        IFluidHandlerItem classifier = isolatedHandler(held);
+        if (classifier == null) return;
+        FluidStack offered = classifier.drain(
+            Integer.MAX_VALUE,
+            net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.SIMULATE
+        );
         if (!FluidFunnelTransfer.isAllowed(definition, offered)) return;
         FluidFunnelTransactionalTarget opened = host.openFluidFunnelTarget(facing.getOpposite());
         if (opened == null) return;
         try (FluidFunnelTransactionalTarget target = opened) {
-        // Full containers are replaced in-hand; no multi-stack mutation is performed until a
-        // successful isolated transfer has returned its exact output.
-        FluidFunnelTransfer.Result result = FluidFunnelTransfer.transfer(held, container, target);
-        if (result.transferredMb() == 0) return;
-        if (held.getCount() == 1) {
-            player.setItemInHand(hand, result.producedContainer().isEmpty() ? result.remainingHeld() : result.producedContainer());
-            return;
+            IFluidHandlerItem previewContainer = isolatedHandler(held);
+            if (previewContainer == null) return;
+            FluidFunnelTransfer.Result preview = FluidFunnelTransfer.preview(
+                held, previewContainer, target
+            );
+            if (preview.transferredMb() == 0) return;
+            boolean replaceHand = held.getCount() == 1;
+            if (!replaceHand && !canStore(player.getInventory(), preview.producedContainer())) return;
+
+            IFluidHandlerItem container = isolatedHandler(held);
+            if (container == null) return;
+            FluidFunnelTransfer.Result result = FluidFunnelTransfer.transfer(held, container, target);
+            if (!sameResult(preview, result)) {
+                if (result.transferredMb() > 0) rollbackTarget(target, offered, result.transferredMb());
+                throw new IllegalStateException("Held fluid container changed after funnel preflight");
+            }
+            if (replaceHand) {
+                player.setItemInHand(hand, result.producedContainer().isEmpty()
+                    ? result.remainingHeld() : result.producedContainer());
+                return;
+            }
+            ItemStack output = result.producedContainer().copy();
+            if (output.isEmpty() || !(player.getInventory().add(output) && output.isEmpty())) {
+                rollbackTarget(target, offered, result.transferredMb());
+                return;
+            }
+            // Legacy consumes a filled container in creative as well; preserving it would dupe fluid.
+            held.shrink(1);
         }
-        ItemStack output = result.producedContainer().copy();
-        if (output.isEmpty() || !(player.getInventory().add(output) && output.isEmpty())) {
-            target.removeExactly(offered.copyWithAmount(result.transferredMb()));
-            return;
+    }
+
+    private static IFluidHandlerItem isolatedHandler(ItemStack held) {
+        return FluidUtil.getFluidHandler(held.copyWithCount(1)).orElse(null);
+    }
+
+    private static boolean sameResult(
+        FluidFunnelTransfer.Result expected,
+        FluidFunnelTransfer.Result actual
+    ) {
+        return expected.transferredMb() == actual.transferredMb()
+            && ItemStack.isSameItemSameComponents(
+                expected.remainingHeld(), actual.remainingHeld()
+            )
+            && expected.remainingHeld().getCount() == actual.remainingHeld().getCount()
+            && ItemStack.isSameItemSameComponents(
+                expected.producedContainer(), actual.producedContainer()
+            )
+            && expected.producedContainer().getCount() == actual.producedContainer().getCount();
+    }
+
+    private static void rollbackTarget(
+        FluidFunnelTransactionalTarget target,
+        FluidStack offered,
+        int transferredMb
+    ) {
+        FluidStack inserted = offered.copyWithAmount(transferredMb);
+        FluidStack removed = target.removeExactly(inserted);
+        if (removed.isEmpty()
+            || !FluidStack.isSameFluidSameComponents(inserted, removed)
+            || removed.getAmount() != transferredMb) {
+            throw new IllegalStateException("Fluid funnel target rollback failed");
         }
-        held.shrink(1);
-        }
+    }
+
+    private static boolean canStore(Inventory inventory, ItemStack stack) {
+        return !stack.isEmpty()
+            && (inventory.getSlotWithRemainingSpace(stack) >= 0 || inventory.getFreeSlot() >= 0);
     }
 }

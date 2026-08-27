@@ -129,6 +129,32 @@ class MeasuringPotBlockEntityTest {
         }
     }
 
+    @Test
+    void funnelTargetIsTopExclusiveAndRestoresItsOpeningSnapshotExactly() {
+        MeasuringPotBlockEntity pot = pot();
+        assertNull(pot.openFluidFunnelTarget(Direction.NORTH));
+        FluidFunnelTransactionalTarget target = pot.openFluidFunnelTarget(Direction.UP);
+        assertNotNull(target);
+        assertNull(pot.openFluidFunnelTarget(Direction.UP));
+        assertNull(pot.openFluidTapSource(Direction.EAST));
+        assertEquals(400, target.fill(new FluidStack(Fluids.WATER, 400), true));
+        assertEquals(400, target.fill(new FluidStack(Fluids.WATER, 400), false));
+        assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).is(Fluids.WATER));
+        assertEquals(400, pot.fluidHandler(Direction.UP).getFluidInTank(0).getAmount());
+
+        FluidStack removed = target.removeExactly(new FluidStack(Fluids.WATER, 400));
+        assertTrue(removed.is(Fluids.WATER));
+        assertEquals(400, removed.getAmount());
+        assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).isEmpty());
+        target.close();
+        assertThrows(IllegalStateException.class, () ->
+            target.fill(new FluidStack(Fluids.WATER, 1), true)
+        );
+        try (FluidFunnelTransactionalTarget reopened = pot.openFluidFunnelTarget(Direction.UP)) {
+            assertNotNull(reopened);
+        }
+    }
+
     private static final class ExecuteFailureTarget implements IFluidHandler {
         private final boolean throwsOnExecute;
 

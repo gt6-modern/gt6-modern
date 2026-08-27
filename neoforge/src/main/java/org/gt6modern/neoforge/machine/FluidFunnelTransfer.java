@@ -67,6 +67,39 @@ public final class FluidFunnelTransfer {
         return movePartial(held, container, target, offered.copyWithAmount(simulated));
     }
 
+    /**
+     * Mutates only the caller-owned isolated container. The target is queried in simulate
+     * mode, allowing the world controller to prove its player-output destination before
+     * opening the execute half of the transaction.
+     */
+    public static Result preview(
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target
+    ) {
+        Objects.requireNonNull(held, "held");
+        Objects.requireNonNull(container, "container");
+        Objects.requireNonNull(target, "target");
+        if (held.isEmpty()) return Result.notTransferred(held);
+
+        FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        if (offered.isEmpty()) return Result.notTransferred(held);
+        int simulated = Math.max(0, Math.min(offered.getAmount(), target.fill(offered, true)));
+        if (simulated == 0) return Result.notTransferred(held);
+        if (simulated < offered.getAmount() && held.getCount() != 1) {
+            return Result.notTransferred(held);
+        }
+        FluidStack requested = offered.copyWithAmount(simulated);
+        FluidStack drained = container.drain(requested, IFluidHandler.FluidAction.EXECUTE);
+        if (!sameAmount(requested, drained)) return Result.notTransferred(held);
+        if (simulated == offered.getAmount()) {
+            ItemStack remaining = held.copy();
+            remaining.shrink(1);
+            return new Result(simulated, remaining, container.getContainer().copy());
+        }
+        return new Result(simulated, container.getContainer().copy(), ItemStack.EMPTY);
+    }
+
     private static Result moveAll(
         ItemStack held,
         IFluidHandlerItem container,
