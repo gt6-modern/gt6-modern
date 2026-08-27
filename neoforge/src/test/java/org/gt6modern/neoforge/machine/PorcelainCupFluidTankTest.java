@@ -67,6 +67,18 @@ class PorcelainCupFluidTankTest {
         assertEquals(Component.literal("keep me"), cup.get(DataComponents.CUSTOM_NAME));
         assertNotNull(cup.get(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get()));
         assertEquals(1, cup.getMaxStackSize());
+        assertTrue(PorcelainCupItemFluidHandler.isValidPlacementState(cup));
+        ItemStack missingLimit = cup.copy();
+        missingLimit.remove(DataComponents.MAX_STACK_SIZE);
+        assertFalse(
+            PorcelainCupItemFluidHandler.isValidPlacementState(missingLimit),
+            () -> "hasFluid=" + missingLimit.has(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get())
+                + ", max=" + missingLimit.getMaxStackSize()
+                + ", maxComponent=" + missingLimit.get(DataComponents.MAX_STACK_SIZE)
+        );
+        ItemStack duplicated = cup.copy();
+        duplicated.setCount(2);
+        assertFalse(PorcelainCupItemFluidHandler.isValidPlacementState(duplicated));
 
         PorcelainCupItemFluidHandler reloaded = new PorcelainCupItemFluidHandler(cup);
         assertEquals(250, reloaded.getFluidInTank(0).getAmount());
@@ -81,5 +93,23 @@ class PorcelainCupFluidTankTest {
         assertEquals(0, stacked.fill(
             new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE
         ));
+    }
+
+    @Test
+    void parallelHandlersReloadTheSharedItemComponentBeforeEveryOperation() {
+        ItemStack cup = new ItemStack(Items.BOWL);
+        PorcelainCupItemFluidHandler stale = new PorcelainCupItemFluidHandler(cup);
+        PorcelainCupItemFluidHandler writer = new PorcelainCupItemFluidHandler(cup);
+
+        assertEquals(250, writer.fill(
+            new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE
+        ));
+        assertEquals(0, stale.fill(
+            new FluidStack(Fluids.LAVA, 250), IFluidHandler.FluidAction.EXECUTE
+        ));
+        assertTrue(stale.getFluidInTank(0).is(Fluids.WATER));
+        assertEquals(250, stale.drain(250, IFluidHandler.FluidAction.EXECUTE).getAmount());
+        assertTrue(writer.getFluidInTank(0).isEmpty());
+        assertNull(cup.get(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get()));
     }
 }

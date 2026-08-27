@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
@@ -26,6 +27,10 @@ class PorcelainCupBlockEntityTest {
         );
         assertNotNull(original.fluidTapTarget(Direction.UP));
         assertNull(original.fluidTapTarget(Direction.NORTH));
+        assertNotNull(original.fluidHandler(null));
+        for (Direction direction : Direction.values()) {
+            assertNotNull(original.fluidHandler(direction));
+        }
         assertEquals(250, original.fluidHandler(Direction.NORTH).fill(
             new FluidStack(Fluids.WATER, 400), IFluidHandler.FluidAction.EXECUTE
         ));
@@ -44,5 +49,16 @@ class PorcelainCupBlockEntityTest {
         assertEquals(250, contents.getAmount());
         assertTrue(contents.is(Fluids.WATER));
         assertEquals(Component.literal("keep item metadata"), dropped.get(DataComponents.CUSTOM_NAME));
+
+        CompoundTag saved = new CompoundTag();
+        original.saveAdditional(saved, null);
+        CompoundTag wrongMachine = saved.copy();
+        wrongMachine.getCompound("gt6modern_porcelain_cup").putString(
+            "machine_id", "gt6modern:machine/fluid_tank/32740"
+        );
+        restored.loadAdditional(wrongMachine, null);
+        FluidStack unchanged = restored.fluidHandler(Direction.DOWN).getFluidInTank(0);
+        assertEquals(250, unchanged.getAmount());
+        assertTrue(unchanged.is(Fluids.WATER));
     }
 }

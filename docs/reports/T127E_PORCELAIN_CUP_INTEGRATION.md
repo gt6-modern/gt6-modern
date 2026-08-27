@@ -11,8 +11,8 @@ This slice replaces the generic catalog shell for legacy ID 32739 with a dedicat
 
 - Capacity is exactly 250 mB and the material temperature ceiling is 1800 K.
 - The cup is liquidproof and magicproof, but not acidproof, gasproof, plasmaproof or powerproof. Unknown and component-bearing placed fluids fail closed before mutation.
-- The placed collision envelope is 5..11 on X/Z and 0..11 on Y. Every physical side exposes the ordinary single-tank capability; the explicit tap-fill contract remains top-only.
-- The empty item stacks to 16. A filled item synchronizes `SimpleFluidContent` with `MAX_STACK_SIZE=1`; stacks larger than one reject fluid operations.
+- The placed collision envelope is 5..11 on X/Z and 0..11 on Y. Every physical side and unsided access expose the ordinary single-tank capability; the explicit tap-fill contract remains top-only.
+- The empty item stacks to 16. A filled item synchronizes `SimpleFluidContent` with `MAX_STACK_SIZE=1`; stacks larger than one reject fluid operations and malformed filled stacks cannot be placed.
 - Item contents are copied into the placed block only on sneak placement and are copied back into clone/pick and drops.
 
 ## Deliberate modern boundaries
@@ -24,7 +24,7 @@ This slice replaces the generic catalog shell for legacy ID 32739 with a dedicat
 ## Verification
 
 - Focused core and NeoForge unit suites pass for definition/state, tank, block entity, registration and portable-component behavior.
-- Registered `PorcelainCupGameTests` prove a real catalog item can be filled, rejects non-sneak placement, places while sneaking, exposes the expected 250 mB block capability and preserves the fluid through the real drop item capability.
+- Registered `PorcelainCupGameTests` prove a real catalog item can be filled, rejects malformed and non-sneak placement, places while sneaking, exposes the expected 250 mB block capability and preserves the fluid through the real drop item capability. Unit coverage also proves concurrent handlers reload the shared item component and cannot overwrite a newer state.
 - The recursive GameTest lane passes 36/36 tests.
 
 ## Remaining scope

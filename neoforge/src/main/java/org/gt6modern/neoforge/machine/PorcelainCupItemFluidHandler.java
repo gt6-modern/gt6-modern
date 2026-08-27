@@ -6,6 +6,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import org.gt6modern.core.machine.PorcelainCupDefinition;
 import org.gt6modern.core.machine.PorcelainCupState;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
@@ -24,34 +25,57 @@ public final class PorcelainCupItemFluidHandler implements IFluidHandlerItem {
         }
         this.container = container;
         this.tank = new PorcelainCupFluidTank(state, PorcelainCupFluidPolicy::allows, this::save);
-        load();
+        reload();
     }
 
     @Override public ItemStack getContainer() { return container; }
     @Override public int getTanks() { return tank.getTanks(); }
     @Override public FluidStack getFluidInTank(int index) {
-        return singular() ? tank.getFluidInTank(index) : FluidStack.EMPTY;
+        return reload() ? tank.getFluidInTank(index) : FluidStack.EMPTY;
     }
     @Override public int getTankCapacity(int index) { return tank.getTankCapacity(index); }
     @Override public boolean isFluidValid(int index, FluidStack stack) {
-        return singular() && tank.isFluidValid(index, stack);
+        return reload() && tank.isFluidValid(index, stack);
     }
     @Override public int fill(FluidStack stack, FluidAction action) {
-        return singular() ? tank.fill(stack, action) : 0;
+        return reload() ? tank.fill(stack, action) : 0;
     }
     @Override public FluidStack drain(FluidStack stack, FluidAction action) {
-        return singular() ? tank.drain(stack, action) : FluidStack.EMPTY;
+        return reload() ? tank.drain(stack, action) : FluidStack.EMPTY;
     }
     @Override public FluidStack drain(int amount, FluidAction action) {
-        return singular() ? tank.drain(amount, action) : FluidStack.EMPTY;
+        return reload() ? tank.drain(amount, action) : FluidStack.EMPTY;
     }
 
-    private void load() {
-        if (!singular()) return;
-        SimpleFluidContent content = container.getOrDefault(
-            Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(), SimpleFluidContent.EMPTY
-        );
-        tank.loadPortable(content.copy());
+    /** Validates the synchronized component before a portable cup may create a block. */
+    public static boolean isValidPlacementState(ItemStack container) {
+        if (container == null || container.isEmpty()) return false;
+        var componentType = Gt6DataComponents.PORTABLE_FLUID_CONTENT.get();
+        if (!container.has(componentType)) return true;
+        if (container.getCount() != 1 || !Integer.valueOf(1).equals(container.get(
+                net.minecraft.core.component.DataComponents.MAX_STACK_SIZE))) {
+            return false;
+        }
+        FluidStack contents = container.getOrDefault(
+            componentType, SimpleFluidContent.EMPTY
+        ).copy();
+        return !contents.isEmpty()
+            && contents.getAmount() <= PorcelainCupDefinition.CAPACITY_MB
+            && PorcelainCupFluidPolicy.allows(contents);
+    }
+
+    private boolean reload() {
+        if (!singular()) return false;
+        try {
+            SimpleFluidContent content = container.getOrDefault(
+                Gt6DataComponents.PORTABLE_FLUID_CONTENT.get(), SimpleFluidContent.EMPTY
+            );
+            tank.loadPortable(content.copy());
+            return true;
+        } catch (IllegalArgumentException ignored) {
+            tank.loadPortable(FluidStack.EMPTY);
+            return false;
+        }
     }
 
     private void save() {

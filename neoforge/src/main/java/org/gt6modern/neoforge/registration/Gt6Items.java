@@ -338,7 +338,8 @@ public final class Gt6Items {
                 id.getPath(),
                 () -> Gt6Blocks.isPorcelainCup(entry)
                     ? new PortableFluidMachineBlockItem(
-                        block.get(), entry, new Item.Properties()
+                        block.get(), entry, new Item.Properties(),
+                        PorcelainCupItemFluidHandler::isValidPlacementState
                     )
                     : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );

@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.gametest;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -50,6 +51,27 @@ public final class PorcelainCupGameTests {
             ) != 250) {
             throw new GameTestAssertException("cup item did not accept exactly 250 mB water");
         }
+        ItemStack malformedStack = cupItem.copy();
+        malformedStack.setCount(2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, malformedStack);
+        player.setShiftKeyDown(true);
+        malformedStack.useOn(context(helper, player, anchor));
+        if (!helper.getBlockState(cupPos).isAir() || malformedStack.getCount() != 2) {
+            throw new GameTestAssertException("stacked filled cup duplicated contents through placement");
+        }
+
+        ItemStack missingStackLimit = cupItem.copy();
+        missingStackLimit.remove(DataComponents.MAX_STACK_SIZE);
+        player.setItemInHand(InteractionHand.MAIN_HAND, missingStackLimit);
+        missingStackLimit.useOn(context(helper, player, anchor));
+        if (!helper.getBlockState(cupPos).isAir() || missingStackLimit.getCount() != 1) {
+            throw new GameTestAssertException(
+                "filled cup without synchronized stack limit changed placement state: block="
+                    + helper.getBlockState(cupPos) + ", count=" + missingStackLimit.getCount()
+                    + ", max=" + missingStackLimit.getMaxStackSize()
+            );
+        }
+
         player.setItemInHand(InteractionHand.MAIN_HAND, cupItem);
 
         player.setShiftKeyDown(false);
