@@ -43,6 +43,7 @@ class FluidSpringIndicatorGrassTest {
 
     @Test void bodyAndGrassUseOneProductionRngInLegacyOrder() {
         TraceRandom random = new TraceRandom(912345L);
+        java.util.List<String> contacts = new ArrayList<>();
         FluidSpringPlacementOrchestrator.place(random,
             r -> FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
                 public boolean isSolid(int x, int y, int z) { return true; } public boolean canWrite(int x, int y, int z) { return false; }
@@ -50,12 +51,14 @@ class FluidSpringIndicatorGrassTest {
                 public boolean isBedrock(int x, int y, int z) { return false; } public boolean placeSpring(int x, int y, int z, org.gt6modern.core.worldgen.FluidSpringDefinition s) { return false; }
             }, 0, 15, 0, 15, 0, r, org.gt6modern.core.worldgen.OverworldFluidSprings.springs().getFirst()),
             r -> org.gt6modern.core.worldgen.FluidSpringGrassPlanner.place(new org.gt6modern.core.worldgen.FluidSpringGrassPlanner.Access() {
-                public org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) { return org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE; }
+                public org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) { contacts.add(x + "," + z); return org.gt6modern.core.worldgen.FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE; }
                 public void placeIndicator(int x, int y, int z, int type) { }
             }, 0, 0, 256, 62, 1, r));
         assertEquals(228, random.bounds.size());
         assertEquals(java.util.Collections.nCopies(216, 16), random.bounds.subList(0, 216));
         assertEquals(java.util.Collections.nCopies(12, 8), random.bounds.subList(216, 228));
+        assertEquals(java.util.List.of(3, 1, 2, 7, 5, 4, 0, 4, 1, 3, 1, 6), random.values.subList(216, 228));
+        assertEquals(java.util.List.of("7,5", "6,11", "9,8", "4,8", "5,7", "5,10"), contacts);
     }
 
     @Test void featureCallSiteMustDelegateSelectedRandomAndActualStateCallback() throws Exception {
@@ -90,5 +93,5 @@ class FluidSpringIndicatorGrassTest {
     private static JsonObject load(String path) throws Exception { try (InputStream in = FluidSpringIndicatorGrassTest.class.getResourceAsStream(path)) { assertNotNull(in, path); return JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject(); } }
     private static boolean resource(String path) { return FluidSpringIndicatorGrassTest.class.getResource(path) != null; }
     private static Path root() { return Path.of(System.getProperty("gt6modern.repoRoot")); }
-    private static final class TraceRandom extends Random { final java.util.List<Integer> bounds = new ArrayList<>(); TraceRandom(long seed) { super(seed); } @Override public int nextInt(int bound) { bounds.add(bound); return super.nextInt(bound); } }
+    private static final class TraceRandom extends Random { final java.util.List<Integer> bounds = new ArrayList<>(); final java.util.List<Integer> values = new ArrayList<>(); TraceRandom(long seed) { super(seed); } @Override public int nextInt(int bound) { bounds.add(bound); int value = super.nextInt(bound); values.add(value); return value; } }
 }

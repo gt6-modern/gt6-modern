@@ -30,6 +30,7 @@ T127G-W-E2-SPRING-GRASS-INDICATORS — Overworld fluid-spring indicator grass
 - Java 21 was available at `C:\Users\45928\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2`; the initial environment failure was only an unset `JAVA_HOME`/PATH.
 - `:neoforge:runData --rerun-tasks`: passed; the second pass reported `written: 0`.
 - `:neoforge:validateLocales`: passed (`3` catalogs, `12601` translations).
+- Controller fresh combined focused core + `FluidSpringIndicatorGrassTest`: PASS (15 executed tasks). R5 adds the literal seed-912345 suffix and coordinate-map/coin event trace to that focused coverage.
 
 ## Documentation updated
 

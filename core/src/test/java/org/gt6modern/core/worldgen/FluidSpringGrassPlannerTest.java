@@ -60,13 +60,24 @@ class FluidSpringGrassPlannerTest {
 
     @Test void mutableIndicatorCellsRemainPlantableAndCoinsPrecedeNeighbourEligibility() {
         MutableGrass access = new MutableGrass();
-        // x/z always center (4,4); every coin is true, so attempt two revisits
-        // the indicator planted by attempt one and must still spend nine coins.
-        ScriptedRandom random = new ScriptedRandom(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        // Every attempt targets (4,79,4). First coin is false; the fifth is
+        // true at the center, so later attempts must read the placed indicator.
+        List<String> events = new ArrayList<>();
+        ScriptedRandom random = new ScriptedRandom(events,
+            new boolean[] {false, true, true, true, true, true, true, true, true,
+                true, true, true, true, true, true, true, true, true, true, true,
+                true, true, true, true, true, true, true, true, true, true, true,
+                true, true, true, true, true, true, true, true, true, true, true,
+                true, true, true, true, true, true, true, true, true, true, true, true},
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        access.events = events;
         FluidSpringGrassPlanner.place(access, 0, 0, 80, 62, 2, random);
         assertEquals(54, random.booleanCalls);
         assertEquals(2, access.lastType);
-        assertEquals(60, access.neighbourChecksAfterCoin);
+        assertEquals(true, access.readPlacedIndicator);
+        assertEquals("coin:false", events.get(1));
+        assertEquals("coin:true", events.get(2));
+        assertEquals("cell:3,79,4", events.get(3));
     }
 
     private static final class Recording implements FluidSpringGrassPlanner.Access {
@@ -89,10 +100,11 @@ class FluidSpringGrassPlannerTest {
         @Override public boolean nextBoolean() { booleans++; return super.nextBoolean(); }
     }
     private static final class ScriptedRandom extends Random {
-        private final int[] values; private int index; int booleanCalls;
-        ScriptedRandom(int... values) { this.values = values; }
+        private final int[] values; private final boolean[] booleans; private final List<String> events; private int index; int booleanCalls;
+        ScriptedRandom(int... values) { this(new ArrayList<>(), new boolean[] {}, values); }
+        ScriptedRandom(List<String> events, boolean[] booleans, int... values) { this.values = values; this.booleans = booleans; this.events = events; }
         @Override public int nextInt(int bound) { return values[index++ % values.length]; }
-        @Override public boolean nextBoolean() { booleanCalls++; return true; }
+        @Override public boolean nextBoolean() { boolean result = booleans.length == 0 || booleans[booleanCalls]; booleanCalls++; events.add("coin:" + result); return result; }
     }
     private static final class WindowAccess implements FluidSpringGrassPlanner.Access {
         private final List<FluidSpringGrassPlanner.CellKind> kinds; private int calls;
@@ -111,13 +123,13 @@ class FluidSpringGrassPlannerTest {
         @Override public void placeIndicator(int x, int y, int z, int type) { }
     }
     private static final class MutableGrass implements FluidSpringGrassPlanner.Access {
-        final java.util.Set<String> indicators = new java.util.HashSet<>(); int lastType; int neighbourChecksAfterCoin;
+        final java.util.Map<String, String> cells = new java.util.HashMap<>(); int lastType; boolean readPlacedIndicator; List<String> events;
+        MutableGrass() { for (int x = 3; x <= 5; x++) for (int z = 3; z <= 5; z++) cells.put(x + ",79," + z, "vanilla"); }
         @Override public FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) {
-            neighbourChecksAfterCoin++;
-            // The center is revisited by the scripted samples after it has
-            // become an indicator; both legacy grass identities remain valid.
-            return FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS;
+            String state = cells.get(x + "," + y + "," + z); if (events != null) events.add("cell:" + x + "," + y + "," + z);
+            if ("indicator".equals(state)) readPlacedIndicator = true;
+            return state == null ? FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE : FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS;
         }
-        @Override public void placeIndicator(int x, int y, int z, int type) { indicators.add(x + "," + y + "," + z); lastType = type; }
+        @Override public void placeIndicator(int x, int y, int z, int type) { cells.put(x + "," + y + "," + z, "indicator"); lastType = type; }
     }
 }
