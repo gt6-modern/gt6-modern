@@ -16,6 +16,7 @@ import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
 import org.gt6modern.neoforge.machine.PorcelainCupBlockEntity;
 import org.gt6modern.neoforge.machine.CeramicJugBlockEntity;
+import org.gt6modern.neoforge.machine.BronzeDrumBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
@@ -48,6 +49,10 @@ public final class Gt6BlockEntities {
                 CeramicJugBlockEntity::new, Gt6Blocks.ceramicJugBlocks(), null
             )
         );
+    public static final Supplier<BlockEntityType<BronzeDrumBlockEntity>> BRONZE_DRUM =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("bronze_drum", () -> new BlockEntityType<>(
+            BronzeDrumBlockEntity::new, Gt6Blocks.bronzeDrumBlocks(), null
+        ));
     public static final Supplier<BlockEntityType<BarometerGasCylinderBlockEntity>>
         BAROMETER_GAS_CYLINDER = Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "barometer_gas_cylinder",

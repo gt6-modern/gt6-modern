@@ -25,6 +25,7 @@ import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
+import org.gt6modern.neoforge.machine.BronzeDrumBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -65,6 +66,7 @@ public final class Gt6Blocks {
         java.util.Set.of(32055, 32056, 32057, 32078);
     private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
     private static final java.util.Set<Integer> CERAMIC_JUG_LEGACY_IDS = java.util.Set.of(32740);
+    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS = java.util.Set.of(32102);
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
@@ -313,6 +315,7 @@ public final class Gt6Blocks {
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry)
+                || isBronzeDrum(entry)
                 || isRotationalPump(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)
                 || isFluidCapNozzle(entry)) continue;
@@ -364,6 +367,10 @@ public final class Gt6Blocks {
                         .sound(SoundType.STONE)
                         .noOcclusion(),
                     entry
+                ) : isBronzeDrum(entry) ? new BronzeDrumBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL), entry
                 ) : isBarometerGasCylinder(entry) ? new BarometerGasCylinderBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -448,6 +455,10 @@ public final class Gt6Blocks {
         return entry.family() == MachineFamily.FLUID_TANK
             && CERAMIC_JUG_LEGACY_IDS.contains(entry.legacyId());
     }
+    public static boolean isBronzeDrum(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && BRONZE_DRUM_LEGACY_IDS.contains(entry.legacyId());
+    }
 
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_PUMP
@@ -530,6 +541,13 @@ public final class Gt6Blocks {
                 entry.id().namespace(), entry.id().path()
             );
             result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+    public static Set<Block> bronzeDrumBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isBronzeDrum(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get());
         }
         return Set.copyOf(result);
     }
