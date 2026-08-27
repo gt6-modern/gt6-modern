@@ -42,14 +42,33 @@ public final class FluidSpringBlockEntity extends BlockEntity {
     }
     public FluidSpringState state() { return state; }
 
+    /** Narrow real-NBT test seam; production chunk IO delegates to the same methods. */
+    public CompoundTag savePersistentData(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    /** Narrow real-NBT test seam; malformed data remains fail-closed. */
+    public void loadPersistentData(CompoundTag tag, HolderLookup.Provider registries) {
+        loadAdditional(tag, registries);
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState blockState,
                                   FluidSpringBlockEntity spring) {
+        serverTick(level, pos, blockState, spring,
+            () -> level.random.nextInt(Math.toIntExact(spring.state.definition().springFluidAmountMb())));
+    }
+
+    /** Production-used tick seam; normal ticker supplies the level RNG. */
+    public static void serverTick(Level level, BlockPos pos, BlockState blockState,
+                                  FluidSpringBlockEntity spring, java.util.function.IntSupplier roll) {
         if (spring.state == null) return;
         BlockPos above = pos.above();
         boolean wasActive = spring.state.active();
         boolean produce = spring.state.tick(level.getGameTime(),
             level.getFluidState(above).isEmpty() == false,
-            () -> level.random.nextInt(Math.toIntExact(spring.state.definition().springFluidAmountMb())));
+            roll);
         if (!wasActive && spring.state.active()) {
             spring.setChanged();
             level.sendBlockUpdated(pos, blockState, blockState, Block.UPDATE_CLIENTS);

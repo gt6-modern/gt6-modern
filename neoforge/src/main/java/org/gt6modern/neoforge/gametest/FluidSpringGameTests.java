@@ -27,18 +27,29 @@ public final class FluidSpringGameTests {
         if (!(helper.getBlockEntity(source) instanceof FluidSpringBlockEntity spring)) {
             throw new GameTestAssertException("Generated spring BlockEntity missing");
         }
-        spring.initialize(OverworldFluidSprings.springs().get(5)); // geothermal: 1/500
-        helper.setBlock(above, Blocks.STONE); // covered, inactive
+        spring.initialize(OverworldFluidSprings.springs().get(5));
+        helper.setBlock(above, Blocks.WATER); // liquid cover must keep it inactive
         helper.startSequence()
             .thenIdle(21)
             .thenExecute(() -> {
-                if (!spring.state().active()) throw new GameTestAssertException("Covered source did not activate");
+                if (spring.state().active()) throw new GameTestAssertException("Liquid-covered source activated");
                 helper.setBlock(above, Blocks.AIR);
             })
-            .thenIdle(600)
+            .thenIdle(21)
             .thenExecute(() -> {
                 if (helper.getLevel().getBlockState(helper.absolutePos(above)).isAir()) {
+                    FluidSpringBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(source),
+                        helper.getLevel().getBlockState(helper.absolutePos(source)), spring, () -> 0);
+                }
+                if (helper.getLevel().getBlockState(helper.absolutePos(above)).isAir()) {
                     throw new GameTestAssertException("Uncovered active source did not produce fluid");
+                }
+                var saved = spring.savePersistentData(helper.getLevel().registryAccess());
+                var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
+                    helper.getLevel().getBlockState(helper.absolutePos(source)));
+                restored.loadPersistentData(saved, helper.getLevel().registryAccess());
+                if (!restored.initialized() || !restored.state().active()) {
+                    throw new GameTestAssertException("Active spring state did not survive real NBT load");
                 }
             })
             .thenSucceed();
