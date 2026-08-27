@@ -18,6 +18,7 @@ import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
+import org.gt6modern.neoforge.machine.RotationalPumpBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
@@ -52,6 +53,9 @@ public final class Gt6Blocks {
         );
     private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
         32738, 32743, 32744, 32077
+    );
+    private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
+        16001, 16002, 16003, 16004
     );
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
@@ -284,7 +288,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry)) continue;
+            if (isMeasuringPot(entry) || isRotationalPump(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -315,6 +319,14 @@ public final class Gt6Blocks {
                         .sound(SoundType.METAL)
                         .noOcclusion(),
                     entry
+                ) : isRotationalPump(entry) ? new RotationalPumpBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL),
+                    entry
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -335,6 +347,23 @@ public final class Gt6Blocks {
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_TANK
             && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static boolean isRotationalPump(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_PUMP
+            && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static Set<Block> rotationalPumpBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isRotationalPump(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
     }
 
     public static Set<Block> measuringPotBlocks() {

@@ -33,6 +33,11 @@ public final class Gt6MachineCapabilities {
             MeasuringPotBlockEntity::fluidHandler
         );
         event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.ROTATIONAL_PUMP.get(),
+            RotationalPumpBlockEntity::fluidHandler
+        );
+        event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.BRASS_ITEM_PIPE.get(),
             org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity::itemHandler
@@ -51,6 +56,11 @@ public final class Gt6MachineCapabilities {
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.ROTATIONAL_PUMP.get(),
+            RotationalPumpBlockEntity::nativeEnergyHandler
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,

@@ -13,6 +13,7 @@ import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
+import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
@@ -29,6 +30,13 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "measuring_pot",
             () -> new BlockEntityType<>(MeasuringPotBlockEntity::new, Gt6Blocks.measuringPotBlocks(), null)
+        );
+    public static final Supplier<BlockEntityType<RotationalPumpBlockEntity>> ROTATIONAL_PUMP =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "rotational_pump",
+            () -> new BlockEntityType<>(
+                RotationalPumpBlockEntity::new, Gt6Blocks.rotationalPumpBlocks(), null
+            )
         );
     public static final Supplier<BlockEntityType<CatalogTransportBlockEntity>>
         CATALOG_TRANSPORT = Gt6Registries.BLOCK_ENTITY_TYPES.register(
@@ -146,6 +154,11 @@ public final class Gt6BlockEntities {
                     "gt6modern", "measuring_pot"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(MEASURING_POT.get()))) {
                 throw new IllegalStateException("Measuring Pot BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "rotational_pump"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ROTATIONAL_PUMP.get()))) {
+                throw new IllegalStateException("Rotational Pump BlockEntity registry mismatch");
             }
             if (!Gt6Blocks.KINETIC_CRUSHER_ID.equals(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(KINETIC_CRUSHER.get())
