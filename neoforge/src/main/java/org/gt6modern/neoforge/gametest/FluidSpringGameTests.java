@@ -51,7 +51,32 @@ public final class FluidSpringGameTests {
                 if (!restored.initialized() || !restored.state().active()) {
                     throw new GameTestAssertException("Active spring state did not survive real NBT load");
                 }
+                FluidSpringBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(source),
+                    helper.getLevel().getBlockState(helper.absolutePos(source)), spring, () -> 0);
+                BlockPos north = helper.absolutePos(above.north());
+                if (helper.getLevel().getBlockState(north).isAir()) {
+                    throw new GameTestAssertException("Second production did not use first NORTH neighbour");
+                }
             })
             .thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 80)
+    public void solidCoverActivatesAndPersistsEvenWhenProductionFails(GameTestHelper helper) {
+        BlockPos source = new BlockPos(2, 1, 2);
+        helper.setBlock(source, Gt6Blocks.FLUID_SPRING.get());
+        var spring = (FluidSpringBlockEntity) helper.getBlockEntity(source);
+        spring.initialize(OverworldFluidSprings.springs().get(5));
+        helper.setBlock(source.above(), Blocks.STONE);
+        helper.startSequence().thenIdle(21).thenExecute(() -> {
+            if (!spring.state().active()) throw new GameTestAssertException("Solid cover did not activate source");
+            var tag = spring.savePersistentData(helper.getLevel().registryAccess());
+            var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
+                helper.getLevel().getBlockState(helper.absolutePos(source)));
+            restored.loadPersistentData(tag, helper.getLevel().registryAccess());
+            if (!restored.initialized() || !restored.state().active()) {
+                throw new GameTestAssertException("Failed production lost dirty active state");
+            }
+        }).thenSucceed();
     }
 }
