@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.OverworldStoneLayers;
+import org.gt6modern.core.worldgen.RandomSmallGemOres;
 import org.gt6modern.core.worldgen.StoneLayerBiomeGroup;
 import org.gt6modern.core.worldgen.StoneLayerDefinition;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
@@ -63,7 +64,7 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * <p>Still deferred: the remaining layer entries (komatiite/kimberlite/
  * schist tails, the null-host Stone-family and mod-hosted entries without
  * migrated rock materials), the mNoDeep substitution itself, the surface
- * indicator rocks (1/128) and the random small gems (1/100).</p>
+ * indicator rocks (1/128).</p>
  */
 public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
     private static final Map<StoneLayerBiomeGroup, TagKey<Biome>> BIOME_GROUP_TAGS =
@@ -148,6 +149,28 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                             resolver, level, target, host, material, small
                         )
                     ).isPresent();
+                    // Legacy WorldgenStoneLayers.java L112-L116/L165-L169:
+                    // only after every normal/interface site failed, only at
+                    // the local (Y-1,Y+1) stratum boundary, and only when
+                    // this host has the small-ore carrier, consume the 1/100
+                    // random-small-gem gate before ordinary stone fallback.
+                    if (!orePlaced) {
+                        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
+                        boolean hasSmallOreCarrier = hostRock != null
+                            && resolver.resolveSmall(RandomSmallGemOres.EMERALD, hostRock).isPresent();
+                        orePlaced = RandomSmallGemOres.tryPlace(
+                            false,
+                            !window[4].equals(window[2]),
+                            hasSmallOreCarrier,
+                            new java.util.Random() {
+                                @Override
+                                public int nextInt(int bound) {
+                                    return context.random().nextInt(bound);
+                                }
+                            },
+                            material -> placeOre(resolver, level, target, host, material, true)
+                        );
+                    }
                     if (!orePlaced) {
                         NamespacedId blockId = deepslateHost
                             ? layer.deepslateBlock()

@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.worldgen;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+import org.gt6modern.core.material.MaterialId;
+
+/**
+ * T127G-W-F4: the random-small-gem fallback in the legacy stone-layer pass
+ * ({@code Loader_Worldgen.java L877-L879}, {@code WorldgenStoneLayers.java
+ * L112-L116/L165-L169).
+ *
+ * <p>The ordered candidates are the currently registered subset of the
+ * legacy {@code StoneLayer.RANDOM_SMALL_GEM_ORES} list. The loader builds
+ * that list by ascending {@code MATERIAL_ARRAY} id; Emerald is its first
+ * entry. Although legacy calls {@code UT.Code.select(MT.Emerald, list)}, the
+ * replacement is used only for an empty list, and this branch itself requires
+ * a non-empty list. Thus the active fixed list starts with Emerald rather than
+ * giving it a second weight.</p>
+ */
+public final class RandomSmallGemOres {
+    public static final MaterialId EMERALD = MaterialId.gt6Modern("emerald");
+
+    /** Registered, fixed legacy-id order; do not derive this from a Set. */
+    public static final List<MaterialId> MATERIALS = List.of(
+        EMERALD,
+        MaterialId.gt6Modern("ruby"),
+        MaterialId.gt6Modern("sapphire"),
+        MaterialId.gt6Modern("green_sapphire"),
+        MaterialId.gt6Modern("topaz"),
+        MaterialId.gt6Modern("blue_topaz"),
+        MaterialId.gt6Modern("tanzanite"),
+        MaterialId.gt6Modern("peridot"),
+        MaterialId.gt6Modern("amethyst"),
+        MaterialId.gt6Modern("orange_sapphire"),
+        MaterialId.gt6Modern("yellow_sapphire"),
+        MaterialId.gt6Modern("aquamarine"),
+        MaterialId.gt6Modern("morganite"),
+        MaterialId.gt6Modern("blue_sapphire"),
+        MaterialId.gt6Modern("purple_sapphire"),
+        MaterialId.gt6Modern("heliodor"),
+        MaterialId.gt6Modern("goshenite"),
+        MaterialId.gt6Modern("bixbite"),
+        MaterialId.gt6Modern("maxixe"),
+        MaterialId.gt6Modern("almandine"),
+        MaterialId.gt6Modern("andradite"),
+        MaterialId.gt6Modern("grossular"),
+        MaterialId.gt6Modern("pyrope"),
+        MaterialId.gt6Modern("spessartine"),
+        MaterialId.gt6Modern("uvarovite")
+    );
+
+    private RandomSmallGemOres() {
+    }
+
+    @FunctionalInterface
+    public interface SmallGemPlacement {
+        boolean place(MaterialId material);
+    }
+
+    /**
+     * Attempts the legacy fallback after the normal/interface ore pass.
+     * The 1/100 gate is deliberately after every non-RNG eligibility check;
+     * a selected material whose platform resolver fails leaves the caller to
+     * perform its ordinary host replacement.
+     */
+    public static boolean tryPlace(
+        boolean normalOrInterfaceOrePlaced,
+        boolean strataAtMinus1AndPlus1Differ,
+        boolean currentLayerHasSmallOre,
+        Random random,
+        SmallGemPlacement placement
+    ) {
+        Objects.requireNonNull(random, "random");
+        Objects.requireNonNull(placement, "placement");
+        if (normalOrInterfaceOrePlaced
+            || !strataAtMinus1AndPlus1Differ
+            || !currentLayerHasSmallOre) {
+            return false;
+        }
+        if (random.nextInt(100) != 0) {
+            return false;
+        }
+        return placement.place(MATERIALS.get(random.nextInt(MATERIALS.size())));
+    }
+}
