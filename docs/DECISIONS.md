@@ -1349,3 +1349,11 @@ Do not record routine implementation details.
 - **Legacy behavior:** `TileEntityBase09Connector.connect` records a local side then recursively calls the compatible neighbour's `connect(..., false)` (L112-L146), preserving reciprocal connector state. `MultiTileEntityPipeItem.getConnectorTypes` returns `TD.Connectors.PNEUMATIC_ITEM` (L286), and Brass is registered as the medium 8/16 pipe at Loader_MultiTileEntities L1823.
 - **Intentional differences:** Modern uses NeoForge blockstate notification and local recomputation instead of legacy tile-side bits and direct recursive connector calls; the observable invariant remains reciprocal connection state immediately after placement.
 - **Tests or evidence:** On the claimed BASE, the recursive GameTest run executed 9 tests and failed only `transportconnectiongametests.itempipeconnectstoexistingneighbouronplace` because the pre-existing pipe's EAST arm was false at t=0. `TransportConnectionGameTests` now covers both east/west placement orders through `Level.setBlock`; mutation evidence removes the explicit re-notification and requires the original GameTest to fail before restoring the production fix.
+
+### D109 — Glowtus exact legacy light assets
+
+- **Status:** Accepted implementation; pending independent review
+- **Date:** 2026-08-27
+- **Task:** T127G-W-G1-GLOWTUS-LIGHT-ASSETS
+- **Decision:** `gt6modern:glowtus` preserves the existing state values 0..15 in the pinned `CS.java` dye order and maps each state to an individual generated cross model using the corresponding exact CC0 `GLOWTUS_*.png` legacy asset. The BlockItem deliberately uses the default state/model (0, black), because it carries no blockstate. The block remains no-collision and non-occluding and restores `BlockGlowtus.getLightValue()` = 15 for every state.
+- **Ledger:** Only `mc-glowtus-light` flips from `DEFERRED-MACHINE` to `MIGRATED_NOW`; generated totals are 217 rows: 20 / 48 / 10 / 139 by ruling order.

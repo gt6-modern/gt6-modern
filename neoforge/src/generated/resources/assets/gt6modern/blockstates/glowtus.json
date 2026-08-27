@@ -1,52 +1,52 @@
 {
   "variants": {
     "variant=0": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_black"
     },
     "variant=1": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_red"
     },
     "variant=10": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_lime"
     },
     "variant=11": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_yellow"
     },
     "variant=12": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_light_blue"
     },
     "variant=13": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_magenta"
     },
     "variant=14": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_orange"
     },
     "variant=15": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_white"
     },
     "variant=2": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_green"
     },
     "variant=3": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_brown"
     },
     "variant=4": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_blue"
     },
     "variant=5": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_purple"
     },
     "variant=6": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_cyan"
     },
     "variant=7": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_light_gray"
     },
     "variant=8": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_gray"
     },
     "variant=9": {
-      "model": "gt6modern:block/glowtus"
+      "model": "gt6modern:block/glowtus_pink"
     }
   }
 }

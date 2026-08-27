@@ -383,13 +383,15 @@ $machines = @(
   @{ id='mc-set-nodeep';            line=367; file=$loaderFile; sym='StoneLayer setNoDeep L367/L369/L371'; what='setNoDeep substitution semantics (D096)'; dep='stone-layer completion batch' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
-  @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='glowtus client light assets (D097(d))'; dep='client asset batch' },
+  @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
   @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='custom worldgen slot config templates; count 0 by default in clean installs'; dep='config surface batch' }
 )
 foreach ($m in $machines) {
-  $it = New-Adj $m.id 'machine-domain' (New-Ref $m.file $m.line $m.sym) 'DEFERRED-MACHINE' ($m.what + "; depends on the " + $m.dep)
-  $it.deferredBatch = $m.dep
+  $ruling = if ($null -eq $m.ruling) { 'DEFERRED-MACHINE' } else { $m.ruling }
+  $it = New-Adj $m.id 'machine-domain' (New-Ref $m.file $m.line $m.sym) $ruling $m.what
+  if ($null -ne $m.dep) { $it.deferredBatch = $m.dep }
+  if ($null -ne $m.decision) { $it.decision = $m.decision }
   $items.Add($it)
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
@@ -418,6 +420,16 @@ Assert-Count 'surface rack migrated row' @($items | Where-Object {
 Assert-Count 'NetherCrystals migrated row' @($items | Where-Object {
   $_.id -eq 'nd-nether.nethercrystals' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
+Assert-Count 'Glowtus-only D109 migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-glowtus-light' -and $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D109'
+}).Count 1
+Assert-Count 'D109 must not leave Glowtus deferred' @($items | Where-Object {
+  $_.id -eq 'mc-glowtus-light' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'MIGRATED_NOW total after D109' $byRuling['MIGRATED_NOW'] 20
+Assert-Count 'DEFERRED-MATERIAL total after D109' $byRuling['DEFERRED-MATERIAL'] 48
+Assert-Count 'DEFERRED-MACHINE total after D109' $byRuling['DEFERRED-MACHINE'] 10
+Assert-Count 'PHASE_13_COMPAT total after D109' $byRuling['PHASE_13_COMPAT'] 139
 
 $out = [ordered]@{
   schemaVersion = 1
