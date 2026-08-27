@@ -61,6 +61,9 @@ class RotationalPumpStateTest {
         assertEquals(3007, restored.nextRescanTick());
         assertFalse(restored.rescanDue(3006));
         assertTrue(restored.rescanDue(3007));
+        restored.scheduleRescanAfter(4000, 20);
+        assertFalse(restored.rescanDue(4019));
+        assertTrue(restored.rescanDue(4020));
     }
 
     @Test

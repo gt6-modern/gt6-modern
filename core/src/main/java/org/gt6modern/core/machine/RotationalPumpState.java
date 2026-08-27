@@ -90,8 +90,14 @@ public final class RotationalPumpState {
     }
 
     public void scheduleRescan(long currentTick) {
+        scheduleRescanAfter(currentTick, RESCAN_INTERVAL_TICKS);
+    }
+
+    /** Schedules an exact controller retry without exposing mutable timer state. */
+    public void scheduleRescanAfter(long currentTick, long delayTicks) {
         if (currentTick < 0) throw new IllegalArgumentException("currentTick must be non-negative");
-        nextRescanTick = Math.addExact(currentTick, RESCAN_INTERVAL_TICKS);
+        if (delayTicks < 0) throw new IllegalArgumentException("delayTicks must be non-negative");
+        nextRescanTick = Math.addExact(currentTick, delayTicks);
     }
 
     public boolean rescanDue(long currentTick) { return currentTick >= nextRescanTick; }
