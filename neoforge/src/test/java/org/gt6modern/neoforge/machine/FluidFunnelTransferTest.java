@@ -7,11 +7,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.machine.FluidFunnelDefinition;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.junit.jupiter.api.Test;
 
@@ -41,6 +44,43 @@ class FluidFunnelTransferTest {
         assertEquals(1, result.remainingHeld().getCount());
         assertTrue(result.producedContainer().isEmpty());
         assertEquals(1_000, target.storedMb);
+    }
+
+    @Test
+    void emptyDisposableOutputIsAValidProductionCommitWithoutAnInventorySlot() {
+        assertTrue(FluidFunnelBlock.canCommitOutput(null, ItemStack.EMPTY));
+    }
+
+    @Test
+    void definitionIsEnforcedBeforeTargetForPreviewAndTransfer() {
+        FluidFunnelDefinition ceramic = FluidFunnelDefinition.forLegacyId(32723);
+        for (boolean preview : new boolean[] {true, false}) {
+            MutableContainer container = new MutableContainer(
+                fluid("gt6modern:sulfuric_acid", 1_000), false, 1_000
+            );
+            TestTarget target = new TestTarget(1_000, 1_000, false);
+            var result = preview
+                ? FluidFunnelTransfer.preview(ceramic, new ItemStack(Items.BUCKET), container, target)
+                : FluidFunnelTransfer.transfer(ceramic, new ItemStack(Items.BUCKET), container, target);
+            assertEquals(0, result.transferredMb());
+            assertEquals(0, target.fillCalls);
+            assertEquals(1_000, container.amount());
+        }
+    }
+
+    @Test
+    void transferredFluidPreservesIdentityComponentsAndIsDefensivelyCopied() {
+        FluidStack namedWater = fluid("minecraft:water", 1_000);
+        namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("identity"));
+        var result = FluidFunnelTransfer.transfer(
+            FluidFunnelDefinition.forLegacyId(32723), new ItemStack(Items.BUCKET),
+            new MutableContainer(namedWater, false, 1_000), new TestTarget(1_000, 1_000, false)
+        );
+        assertEquals(1_000, result.transferredMb());
+        assertTrue(FluidStack.isSameFluidSameComponents(namedWater, result.transferredFluid()));
+        FluidStack leakedCopy = result.transferredFluid();
+        leakedCopy.set(DataComponents.CUSTOM_NAME, Component.literal("mutated"));
+        assertTrue(FluidStack.isSameFluidSameComponents(namedWater, result.transferredFluid()));
     }
 
     @Test
@@ -147,6 +187,7 @@ class FluidFunnelTransferTest {
         private final boolean throwOnExecute;
         private FluidStack stored = FluidStack.EMPTY;
         private int storedMb;
+        private int fillCalls;
 
         private TestTarget(int simulateLimit, int executeLimit, boolean throwOnExecute) {
             this.simulateLimit = simulateLimit;
@@ -156,6 +197,7 @@ class FluidFunnelTransferTest {
 
         @Override
         public int fill(FluidStack stack, boolean simulate) {
+            fillCalls++;
             if (simulate) return Math.min(simulateLimit, stack.getAmount());
             if (throwOnExecute) throw new IllegalStateException("target changed");
             int accepted = Math.min(executeLimit, stack.getAmount());

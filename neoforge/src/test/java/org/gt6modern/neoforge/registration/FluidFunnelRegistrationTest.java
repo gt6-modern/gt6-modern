@@ -34,4 +34,12 @@ class FluidFunnelRegistrationTest {
         assertEquals(Direction.EAST, FluidFunnelBlock.facingTowardHost(Direction.WEST));
         assertEquals(null, FluidFunnelBlock.facingTowardHost(Direction.DOWN));
     }
+
+    @Test void facingPropertyAllowsOnlyDownAndHorizontalDirections() {
+        assertEquals(
+            Set.of(Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST),
+            Set.copyOf(FluidFunnelBlock.FACING.getPossibleValues())
+        );
+        assertFalse(FluidFunnelBlock.FACING.getPossibleValues().contains(Direction.UP));
+    }
 }

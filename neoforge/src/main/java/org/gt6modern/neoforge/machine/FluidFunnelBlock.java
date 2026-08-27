@@ -76,7 +76,7 @@ public final class FluidFunnelBlock extends Block {
             );
             if (preview.transferredMb() == 0) return;
             boolean replaceHand = held.getCount() == 1;
-            if (!replaceHand && !canStore(player.getInventory(), preview.producedContainer())) return;
+            if (!replaceHand && !canCommitOutput(player.getInventory(), preview.producedContainer())) return;
 
             IFluidHandlerItem container = isolatedHandler(held);
             if (container == null) return;
@@ -132,7 +132,8 @@ public final class FluidFunnelBlock extends Block {
         }
     }
 
-    private static boolean canStore(Inventory inventory, ItemStack stack) {
+    /** Empty outputs are a valid commit: a disposable container simply vanishes. */
+    static boolean canCommitOutput(Inventory inventory, ItemStack stack) {
         return stack.isEmpty()
             || inventory.getSlotWithRemainingSpace(stack) >= 0 || inventory.getFreeSlot() >= 0;
     }
