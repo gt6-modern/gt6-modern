@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidPhase;
+import org.gt6modern.core.machine.FluidNozzleDefinition;
+import org.gt6modern.core.machine.FluidNozzleTransferPlan;
+import org.gt6modern.core.machine.LegacyTapFluidClassification;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
+
+/**
+ * Host-to-one-held-container adapter for a legacy nozzle. It has neither player nor world
+ * access: the controller decides voiding, XP/mob/OpenBlocks compatibility, and player-stack
+ * mutation after receiving this immutable result.
+ */
+public final class FluidNozzleTransfer {
+    private FluidNozzleTransfer() {
+    }
+
+    /** Fills an isolated one-item copy only; the passed held stack is never changed. */
+    public static HeldContainerFill fillHeldContainer(
+        FluidNozzleDefinition nozzle, FluidTapTransactionalSource source, ItemStack heldStack
+    ) {
+        if (source == null || heldStack == null || heldStack.isEmpty()) return HeldContainerFill.none();
+        ItemStack one = heldStack.copyWithCount(1);
+        IFluidHandlerItem target = FluidUtil.getFluidHandler(one).orElse(null);
+        return target == null ? HeldContainerFill.none() : fill(nozzle, source, target);
+    }
+
+    /** Package-visible production-adapter seam for deterministic capability tests. */
+    static HeldContainerFill fill(
+        FluidNozzleDefinition nozzle, FluidTapTransactionalSource source, IFluidHandlerItem target
+    ) {
+        if (nozzle == null || source == null || target == null) return HeldContainerFill.none();
+        FluidStack offered = source.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        if (offered.isEmpty() || !isAllowed(nozzle, offered)) return HeldContainerFill.none();
+        int accepted = target.fill(offered, IFluidHandler.FluidAction.SIMULATE);
+        if (accepted <= 0) return HeldContainerFill.none();
+
+        FluidStack drained = source.drain(offered.copyWithAmount(Math.min(offered.getAmount(), accepted)),
+            IFluidHandler.FluidAction.EXECUTE);
+        if (drained.isEmpty()) return HeldContainerFill.none();
+        int delivered;
+        try {
+            delivered = Math.min(drained.getAmount(), target.fill(drained, IFluidHandler.FluidAction.EXECUTE));
+        } catch (RuntimeException failure) {
+            source.restoreExactly(drained);
+            throw failure;
+        }
+        if (delivered < drained.getAmount()) {
+            source.restoreExactly(drained.copyWithAmount(drained.getAmount() - delivered));
+        }
+        return delivered == 0 ? HeldContainerFill.none() : new HeldContainerFill(target.getContainer(), delivered);
+    }
+
+    /** Compatibility-only fluid resolution. Unknown platform fluids are conservatively liquid. */
+    public static boolean isAllowed(FluidNozzleDefinition nozzle, FluidStack offered) {
+        if (nozzle == null || offered == null || offered.isEmpty()) return false;
+        return FluidNozzleTransferPlan.isAllowed(nozzle, phaseOf(offered), isAcid(offered));
+    }
+
+    private static FluidPhase phaseOf(FluidStack stack) {
+        return Gt6Fluids.idOf(stack.getFluid())
+            .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
+            .map(entry -> entry.phase())
+            .orElse(FluidPhase.LIQUID);
+    }
+
+    private static boolean isAcid(FluidStack stack) {
+        boolean catalogAcid = Gt6Fluids.idOf(stack.getFluid())
+            .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
+            .map(LegacyTapFluidClassification::isCatalogAcid)
+            .orElse(false);
+        if (catalogAcid) return true;
+        ResourceLocation id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
+        return id != null && LegacyTapFluidClassification.isLegacyAcidName(id.getPath());
+    }
+
+    /** Immutable snapshot: callers cannot mutate the internally retained result stack. */
+    public record HeldContainerFill(ItemStack filledContainer, int transferredMb) {
+        public HeldContainerFill {
+            if (filledContainer == null) throw new IllegalArgumentException("filledContainer");
+            if (transferredMb < 0) throw new IllegalArgumentException("transferredMb");
+            filledContainer = filledContainer.copy();
+        }
+
+        @Override
+        public ItemStack filledContainer() {
+            return filledContainer.copy();
+        }
+
+        public static HeldContainerFill none() {
+            return new HeldContainerFill(ItemStack.EMPTY, 0);
+        }
+
+        public boolean transferred() {
+            return transferredMb > 0;
+        }
+    }
+}
