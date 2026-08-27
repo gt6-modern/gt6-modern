@@ -27,6 +27,7 @@ import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
 import org.gt6modern.neoforge.machine.BronzeDrumBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
+import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
@@ -70,6 +71,7 @@ public final class Gt6Blocks {
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
+    private static final java.util.Set<Integer> HAND_CRANK_LEGACY_IDS = java.util.Set.of(32111);
     private static final java.util.Set<Integer> FLUID_TAP_LEGACY_IDS = java.util.Set.of(
         32080, 32728, 32729, 32730, 32731, 32732
     );
@@ -317,6 +319,7 @@ public final class Gt6Blocks {
                 || isCeramicJug(entry)
                 || isBronzeDrum(entry)
                 || isRotationalPump(entry)
+                || isHandCrank(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)
                 || isFluidCapNozzle(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -387,6 +390,15 @@ public final class Gt6Blocks {
                             parseFloat(entry.resistance(), 6.0F)
                         )
                         .sound(SoundType.METAL),
+                    entry
+                ) : isHandCrank(entry) ? new HandCrankBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 1.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
                     entry
                 ) : isFluidTap(entry) ? new FluidTapBlock(
                     BlockBehaviour.Properties.of()
@@ -465,6 +477,11 @@ public final class Gt6Blocks {
             && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
     }
 
+    public static boolean isHandCrank(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE
+            && HAND_CRANK_LEGACY_IDS.contains(entry.legacyId());
+    }
+
     public static boolean isFluidTap(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.PLACEABLE
             && FLUID_TAP_LEGACY_IDS.contains(entry.legacyId());
@@ -488,6 +505,18 @@ public final class Gt6Blocks {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (!isRotationalPump(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+
+    public static Set<Block> handCrankBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isHandCrank(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

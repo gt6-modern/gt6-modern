@@ -18,6 +18,7 @@ import org.gt6modern.neoforge.machine.PorcelainCupBlockEntity;
 import org.gt6modern.neoforge.machine.CeramicJugBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeDrumBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
+import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
@@ -68,6 +69,11 @@ public final class Gt6BlockEntities {
             () -> new BlockEntityType<>(
                 RotationalPumpBlockEntity::new, Gt6Blocks.rotationalPumpBlocks(), null
             )
+        );
+    public static final Supplier<BlockEntityType<HandCrankBlockEntity>> HAND_CRANK =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "hand_crank",
+            () -> new BlockEntityType<>(HandCrankBlockEntity::new, Gt6Blocks.handCrankBlocks(), null)
         );
     public static final Supplier<BlockEntityType<CatalogTransportBlockEntity>>
         CATALOG_TRANSPORT = Gt6Registries.BLOCK_ENTITY_TYPES.register(
@@ -209,6 +215,11 @@ public final class Gt6BlockEntities {
                     "gt6modern", "rotational_pump"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ROTATIONAL_PUMP.get()))) {
                 throw new IllegalStateException("Rotational Pump BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "hand_crank"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(HAND_CRANK.get()))) {
+                throw new IllegalStateException("Hand Crank BlockEntity registry mismatch");
             }
             if (!Gt6Blocks.KINETIC_CRUSHER_ID.equals(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(KINETIC_CRUSHER.get())
