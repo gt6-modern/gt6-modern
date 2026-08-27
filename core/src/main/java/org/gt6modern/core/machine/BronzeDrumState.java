@@ -29,11 +29,11 @@ public final class BronzeDrumState {
     public long extractAny(long requested, boolean simulate) {
         return contents == null || requested <= 0 ? 0 : extract(contents.withAmount(requested), simulate);
     }
-    public CeramicJugSnapshot snapshot() {
-        return new CeramicJugSnapshot(CeramicJugSnapshot.CURRENT_SCHEMA_VERSION, contents());
+    public BronzeDrumSnapshot snapshot() {
+        return new BronzeDrumSnapshot(BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION, contents());
     }
-    public void restore(CeramicJugSnapshot snapshot) {
-        if (snapshot == null || snapshot.schemaVersion() != CeramicJugSnapshot.CURRENT_SCHEMA_VERSION
+    public void restore(BronzeDrumSnapshot snapshot) {
+        if (snapshot == null || snapshot.schemaVersion() != BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION
             || snapshot.contents().map(value -> value.amountMb() > BronzeDrumDefinition.CAPACITY_MB
                 || !BronzeDrumDefinition.allows(new BronzeDrumDefinition.FluidProperties(
                     value.powerConducting(), value.plasma(), value.acid(), value.magic(),

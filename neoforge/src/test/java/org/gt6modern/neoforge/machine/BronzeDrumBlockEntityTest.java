@@ -7,7 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -50,14 +52,18 @@ class BronzeDrumBlockEntityTest {
         ));
     }
 
-    @Test void transactionalOpeningSnapshotRollsBackOnlyBeforeCommitAndIsIdempotent() {
+    @Test void transactionIsExclusiveRejectsCapabilityMutationAndHasTerminalTargets() {
         BronzeDrumBlockEntity drum = drum();
         IFluidHandler tank = drum.fluidHandler(Direction.UP);
         assertEquals(1_000, tank.fill(fluid("nitrogen", 1_000), IFluidHandler.FluidAction.EXECUTE));
         FluidCapNozzleTransactionalTarget uncommitted = drum.openFluidCapNozzleTarget(Direction.NORTH);
+        assertNull(drum.openFluidCapNozzleTarget(Direction.SOUTH), "nested sessions fail closed");
+        assertEquals(0, tank.fill(fluid("nitrogen", 500), IFluidHandler.FluidAction.EXECUTE));
+        assertTrue(tank.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty());
         assertEquals(500, uncommitted.capnozzleFill(fluid("nitrogen", 500), false));
         uncommitted.rollbackExactly();
         uncommitted.rollbackExactly();
+        assertEquals(0, uncommitted.capnozzleFill(fluid("nitrogen", 1), false));
         assertEquals(1_000, tank.getFluidInTank(0).getAmount());
         uncommitted.close();
 
@@ -66,7 +72,29 @@ class BronzeDrumBlockEntityTest {
         committed.commit();
         committed.close();
         committed.close();
+        assertEquals(0, committed.capnozzleFill(fluid("nitrogen", 1), false));
         assertEquals(1_500, tank.getFluidInTank(0).getAmount());
+
+        FluidCapNozzleTransactionalTarget newer = drum.openFluidCapNozzleTarget(Direction.WEST);
+        assertNotNull(newer);
+        assertEquals(250, newer.capnozzleFill(fluid("nitrogen", 250), false));
+        committed.rollbackExactly();
+        newer.commit();
+        assertEquals(1_750, tank.getFluidInTank(0).getAmount(), "old session cannot erase new commit");
+    }
+
+    @Test void componentBearingOpeningIsRestoredExactlyOnClose() {
+        BronzeDrumBlockEntity drum = drum();
+        IFluidHandler tank = drum.fluidHandler(Direction.DOWN);
+        FluidStack opening = fluid("nitrogen", 1_000);
+        opening.set(DataComponents.CUSTOM_NAME, Component.literal("opening component"));
+        assertEquals(1_000, tank.fill(opening, IFluidHandler.FluidAction.EXECUTE));
+        FluidCapNozzleTransactionalTarget target = drum.openFluidCapNozzleTarget(Direction.NORTH);
+        assertEquals(500, target.capnozzleFill(opening.copyWithAmount(500), false));
+        target.close();
+        FluidStack restored = tank.getFluidInTank(0);
+        assertEquals(1_000, restored.getAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(opening, restored));
     }
 
     private static BronzeDrumBlockEntity drum() {

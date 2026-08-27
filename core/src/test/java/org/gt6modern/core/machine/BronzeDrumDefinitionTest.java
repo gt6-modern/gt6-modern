@@ -23,6 +23,15 @@ class BronzeDrumDefinitionTest {
         assertEquals(0, state.insert(lava, false));
         assertEquals(64_000, state.contents().orElseThrow().amountMb());
     }
+    @Test void ownsAnIndependentVersionedSnapshotBoundary() {
+        BronzeDrumState state = new BronzeDrumState();
+        assertEquals(1_000, state.insert(fluid("nitrogen", 1_000), false));
+        BronzeDrumSnapshot snapshot = state.snapshot();
+        assertEquals(BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION, snapshot.schemaVersion());
+        assertThrows(IllegalArgumentException.class, () -> state.restore(
+            new BronzeDrumSnapshot(2, snapshot.contents())
+        ));
+    }
     private static CeramicJugFluid fluid(String id, long amount) {
         return new CeramicJugFluid(FluidId.parse("gt6modern:" + id), amount, CeramicJugFluid.Phase.LIQUID, false, false, false, false, 300, "none");
     }

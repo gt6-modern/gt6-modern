@@ -62,6 +62,13 @@ class BronzeDrumFluidTankTest {
         assertEquals(1_000, restored.getFluidInTank(0).getAmount());
     }
 
+    @Test void realMoltenCatalogBoundaryAcceptsSiliconAndRejectsNickel() {
+        BronzeDrumFluidTank silicon = new BronzeDrumFluidTank(new BronzeDrumState(), () -> { });
+        assertEquals(250, silicon.fill(fluid("molten_silicon", 250), IFluidHandler.FluidAction.EXECUTE));
+        BronzeDrumFluidTank nickel = new BronzeDrumFluidTank(new BronzeDrumState(), () -> { });
+        assertEquals(0, nickel.fill(fluid("molten_nickel", 250), IFluidHandler.FluidAction.EXECUTE));
+    }
+
     private static FluidStack fluid(String path, int amount) {
         return new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), amount);
     }

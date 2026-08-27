@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.machine.BronzeDrumSnapshot;
 import org.gt6modern.core.machine.BronzeDrumState;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -23,21 +24,21 @@ public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCap
     public BronzeDrumBlockEntity(BlockPos pos, BlockState blockState) { super(Gt6BlockEntities.BRONZE_DRUM.get(), pos, blockState); machineId = ((BronzeDrumBlock) blockState.getBlock()).machineId(); }
     /** Legacy barrel exposes its one tank on all six faces and through unsided automation. */
     public IFluidHandler fluidHandler(Direction ignored) { return tank; }
-    public BronzeDrumState state() { return state; }
     @Override public FluidCapNozzleTransactionalTarget openFluidCapNozzleTarget(Direction side) {
-        tank.lockTransaction();
-        var opening = tank.snapshot();
-        FluidStack identity = tank.identitySnapshot();
+        Object session = tank.beginCapNozzleSession();
+        if (session == null) return null;
+        BronzeDrumSnapshot opening = tank.snapshotFor(session);
+        FluidStack identity = tank.identitySnapshotFor(session);
         return new FluidCapNozzleTransactionalTarget() {
-            private boolean committed;
-            private boolean closed;
-            @Override public int capnozzleFill(FluidStack stack, boolean simulate) { return tank.fill(stack, simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE); }
-            @Override public void commit() { if (!closed) committed = true; }
-            @Override public void rollbackExactly() { if (!closed && !committed) tank.restore(opening, identity); }
+            private boolean terminal;
+            @Override public int capnozzleFill(FluidStack stack, boolean simulate) {
+                return terminal ? 0 : tank.transactionFill(session, stack,
+                    simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
+            }
+            @Override public void commit() { if (!terminal) { tank.commit(session); terminal = true; } }
+            @Override public void rollbackExactly() { if (!terminal) { tank.rollback(session, opening, identity); terminal = true; } }
             @Override public void close() {
-                if (closed) return;
-                try { if (!committed) rollbackExactly(); }
-                finally { closed = true; tank.unlockTransaction(); }
+                rollbackExactly();
             }
         };
     }
