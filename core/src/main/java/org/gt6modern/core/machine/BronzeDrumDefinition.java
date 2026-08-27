@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.machine;
 
-/** Exact runtime-first definition for Loader_MultiTileEntities entry 32102. */
+/** Runtime definitions for the first Bronze, Invar and Stainless Steel metal drums. */
 public final class BronzeDrumDefinition {
     public static final int LEGACY_ID = 32_102;
     public static final String MACHINE_ID = "gt6modern:machine/fluid_tank/32102";

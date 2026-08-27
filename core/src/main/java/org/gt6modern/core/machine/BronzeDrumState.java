@@ -3,7 +3,7 @@ package org.gt6modern.core.machine;
 
 import java.util.Optional;
 
-/** Pure one-slot state for the placed Bronze Drum; sealing and auto-output are later work. */
+/** Pure one-slot state for the placed Bronze/Invar/Stainless metal-drum family. */
 public final class BronzeDrumState {
     private final BronzeDrumDefinition.Definition definition;
     private CeramicJugFluid contents;

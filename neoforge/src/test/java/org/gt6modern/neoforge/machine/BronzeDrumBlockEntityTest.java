@@ -135,6 +135,10 @@ class BronzeDrumBlockEntityTest {
             assertEquals(500, session.capnozzleFill(opening.copyWithAmount(500), true));
             assertComponentAmount(tank, opening, 1_000);
             assertEquals(500, session.capnozzleFill(opening.copyWithAmount(500), false));
+            assertEquals(0, session.capnozzleFill(fluid("molten_silicon", 1), false));
+            FluidStack differentComponent = opening.copyWithAmount(1);
+            differentComponent.set(DataComponents.CUSTOM_NAME, Component.literal("different"));
+            assertEquals(0, session.capnozzleFill(differentComponent, false));
             session.rollbackExactly();
             assertComponentAmount(tank, opening, 1_000);
             FluidCapNozzleTransactionalTarget newer = drum.openFluidCapNozzleTarget(Direction.SOUTH);
@@ -142,11 +146,17 @@ class BronzeDrumBlockEntityTest {
             session.commit();
             newer.commit();
             assertComponentAmount(tank, opening, 1_500);
-            CompoundTag saved = new CompoundTag(); drum.saveAdditional(saved, registries());
-            CompoundTag wrong = saved.copy();
-            wrong.getCompound("gt6modern_bronze_drum").putString("machine_id", "gt6modern:machine/fluid_tank/" + (id == 32064 ? 32716 : 32064));
+            BronzeDrumBlockEntity other = drum(id == 32064 ? 32716 : 32064);
+            FluidStack otherFluid = fluid("nitrogen", 2_000);
+            otherFluid.set(DataComponents.CUSTOM_NAME, Component.literal("other " + id));
+            assertEquals(2_000, other.fluidHandler(null).fill(otherFluid, IFluidHandler.FluidAction.EXECUTE));
+            CompoundTag wrong = new CompoundTag(); other.saveAdditional(wrong, registries());
             drum.loadAdditional(wrong, registries());
             assertComponentAmount(tank, opening, 1_500);
+            for (CompoundTag malformed : malformedCopies(drum, id, opening)) {
+                drum.loadAdditional(malformed, registries());
+                assertComponentAmount(tank, opening, 1_500);
+            }
         }
     }
 
@@ -162,6 +172,16 @@ class BronzeDrumBlockEntityTest {
         return new BronzeDrumBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
     private static IFluidHandler newTank(int legacyId) { return drum(legacyId).fluidHandler(null); }
+    private static java.util.List<CompoundTag> malformedCopies(BronzeDrumBlockEntity drum, int id, FluidStack expected) {
+        CompoundTag saved = new CompoundTag(); drum.saveAdditional(saved, registries());
+        java.util.List<CompoundTag> result = new java.util.ArrayList<>();
+        CompoundTag future = saved.copy(); future.getCompound("gt6modern_bronze_drum").putInt("schema_version", 99); result.add(future);
+        CompoundTag missing = saved.copy(); missing.getCompound("gt6modern_bronze_drum").remove("contents"); result.add(missing);
+        CompoundTag wrongType = saved.copy(); wrongType.getCompound("gt6modern_bronze_drum").putString("contents", "bad"); result.add(wrongType);
+        CompoundTag oversized = saved.copy(); oversized.getCompound("gt6modern_bronze_drum").put("contents", expected.copyWithAmount(64_001).saveOptional(registries())); result.add(oversized);
+        CompoundTag policy = saved.copy(); policy.getCompound("gt6modern_bronze_drum").put("contents", fluid(id == 32064 ? "hydrochloric_acid" : "heliumplasma", 1).saveOptional(registries())); result.add(policy);
+        return result;
+    }
 
     private static FluidStack fluid(String path, int amount) {
         return new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), amount);

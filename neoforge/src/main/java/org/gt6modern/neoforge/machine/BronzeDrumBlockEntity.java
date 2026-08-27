@@ -16,7 +16,7 @@ import org.gt6modern.core.machine.BronzeDrumDefinition;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
-/** Server-authoritative tank and cap-nozzle target for exact legacy entry 32102. */
+/** Server-authoritative tank and cap-nozzle target for the first metal-drum family. */
 public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCapNozzleHost {
     private static final String DATA = "gt6modern_bronze_drum", MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
