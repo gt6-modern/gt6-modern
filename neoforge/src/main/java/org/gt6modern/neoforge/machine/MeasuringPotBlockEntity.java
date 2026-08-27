@@ -15,14 +15,14 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Server-owned state for the four cataloged measuring-pot blocks. */
 public final class MeasuringPotBlockEntity extends BlockEntity
-    implements FluidTapHost, FluidTapFillableHost {
+    implements FluidTapHost, FluidNozzleHost, FluidTapFillableHost {
     private static final String DATA = "gt6modern_measuring_pot";
     private static final String MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
     private final MeasuringPotState state = new MeasuringPotState();
-    private boolean tapSessionOpen;
+    private boolean attachmentSessionOpen;
     private final MeasuringPotFluidTank tank = new MeasuringPotFluidTank(
-        state, this::setChanged, () -> !tapSessionOpen
+        state, this::setChanged, () -> !attachmentSessionOpen
     );
 
     public MeasuringPotBlockEntity(BlockPos pos, BlockState blockState) {
@@ -35,14 +35,24 @@ public final class MeasuringPotBlockEntity extends BlockEntity
 
     @Override
     public FluidTapTransactionalSource openFluidTapSource(Direction side) {
-        if (side == null || !side.getAxis().isHorizontal() || tapSessionOpen) return null;
-        tapSessionOpen = true;
-        return new TapSession();
+        return openDrainSession(side);
+    }
+
+    @Override
+    public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
+        // A measuring pot has one tank, so its tap and nozzle selectors intentionally coincide.
+        return openDrainSession(side);
+    }
+
+    private FluidTapTransactionalSource openDrainSession(Direction side) {
+        if (side == null || !side.getAxis().isHorizontal() || attachmentSessionOpen) return null;
+        attachmentSessionOpen = true;
+        return new DrainSession();
     }
 
     @Override
     public IFluidHandler fluidTapTarget(Direction side) {
-        return side == Direction.UP && !tapSessionOpen ? tank : null;
+        return side == Direction.UP && !attachmentSessionOpen ? tank : null;
     }
 
     public long adjustLimit(boolean horizontalFace, boolean holdingItem, double hitY, boolean sneaking) {
@@ -74,7 +84,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
         }
     }
 
-    private final class TapSession implements FluidTapTransactionalSource {
+    private final class DrainSession implements FluidTapTransactionalSource {
         private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot =
             state.snapshot();
         private boolean closed;
@@ -108,10 +118,12 @@ public final class MeasuringPotBlockEntity extends BlockEntity
         @Override public void close() {
             if (closed) return;
             closed = true;
-            tapSessionOpen = false;
+            attachmentSessionOpen = false;
         }
         private void requireOpen() {
-            if (closed || !tapSessionOpen) throw new IllegalStateException("Closed fluid tap source session");
+            if (closed || !attachmentSessionOpen) {
+                throw new IllegalStateException("Closed fluid attachment source session");
+            }
         }
     }
 }
