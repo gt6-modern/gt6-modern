@@ -13,6 +13,15 @@ class CeramicJugStateTest {
 
     @Test void identityCapacitySimulationAndNoMixingAreExact() {
         CeramicJugState jug = new CeramicJugState();
+        assertEquals("gt6modern:machine/fluid_tank/32740", CeramicJugState.MACHINE_ID.toString());
+        assertTrue(jug.allowsTapFillFromTop(true));
+        assertFalse(jug.allowsTapFillFromTop(false));
+        assertTrue(jug.canFillWithRain());
+        assertTrue(jug.canWaterCrops());
+        assertTrue(jug.canPickUpSourceFluids());
+        assertTrue(jug.canDrinkFromTop(true));
+        assertFalse(jug.canDrinkFromTop(false));
+        assertEquals(16, jug.maxStackSize(16));
         CeramicJugFluid water = liquid("minecraft:water", 1_500);
         assertEquals(1_500, jug.insert(water, true));
         assertTrue(jug.contents().isEmpty());
@@ -22,6 +31,12 @@ class CeramicJugStateTest {
         assertEquals(2_000, jug.contents().orElseThrow().amountMb());
         assertEquals(600, jug.extract(liquid("minecraft:water", 600), true));
         assertEquals(2_000, jug.contents().orElseThrow().amountMb());
+        assertEquals(1, jug.maxStackSize(16));
+        assertFalse(jug.drink(water, false, true, false));
+        assertTrue(jug.drink(water, true, true, true));
+        assertEquals(2_000, jug.contents().orElseThrow().amountMb());
+        assertTrue(jug.drink(water, true, true, false));
+        assertEquals(1_750, jug.contents().orElseThrow().amountMb());
     }
 
     @Test void proofTemperatureAndComponentIdentityFailuresDoNotMutate() {

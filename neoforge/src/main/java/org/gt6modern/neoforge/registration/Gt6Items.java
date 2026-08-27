@@ -37,6 +37,7 @@ import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MachineBlockItem;
 import org.gt6modern.neoforge.machine.PortableFluidMachineBlockItem;
 import org.gt6modern.neoforge.machine.PorcelainCupItemFluidHandler;
+import org.gt6modern.neoforge.machine.CeramicJugItemFluidHandler;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockItem;
 
@@ -341,6 +342,11 @@ public final class Gt6Items {
                         block.get(), entry, new Item.Properties(),
                         PorcelainCupItemFluidHandler::isValidPlacementState
                     )
+                    : Gt6Blocks.isCeramicJug(entry)
+                    ? new PortableFluidMachineBlockItem(
+                        block.get(), entry, new Item.Properties(),
+                        CeramicJugItemFluidHandler::isValidPlacementState
+                    )
                     : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
@@ -583,6 +589,16 @@ public final class Gt6Items {
             Capabilities.FluidHandler.ITEM,
             (stack, ignored) -> new PorcelainCupItemFluidHandler(stack),
             cup.get()
+        );
+        ResourceLocation jugId = ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, "machine/fluid_tank/32740"
+        );
+        Supplier<? extends Item> jug = CATALOG_MACHINE_BLOCK_ITEMS.get(jugId);
+        if (jug == null) throw new IllegalStateException("Missing ceramic jug item: " + jugId);
+        event.registerItem(
+            Capabilities.FluidHandler.ITEM,
+            (stack, ignored) -> new CeramicJugItemFluidHandler(stack),
+            jug.get()
         );
     }
 

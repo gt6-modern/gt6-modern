@@ -10,13 +10,22 @@ import org.gt6modern.core.registry.NamespacedId;
  */
 public final class CeramicJugState {
     public static final int LEGACY_ENTRY_ID = 32_740;
-    public static final NamespacedId MACHINE_ID = NamespacedId.parse("gt6modern:ceramic_jug");
+    public static final NamespacedId MACHINE_ID = NamespacedId.parse(
+        "gt6modern:machine/fluid_tank/32740"
+    );
     public static final long CAPACITY_MB = 2_000;
+    public static final long DRINK_AMOUNT_MB = 250;
     public static final long MAX_TEMPERATURE_KELVIN = 2_000;
     private CeramicJugFluid contents;
 
     public Optional<CeramicJugFluid> contents() { return Optional.ofNullable(contents); }
     public long capacityMb() { return CAPACITY_MB; }
+
+    public boolean allowsTapFillFromTop(boolean topFace) { return topFace; }
+    public boolean canFillWithRain() { return true; }
+    public boolean canWaterCrops() { return true; }
+    public boolean canPickUpSourceFluids() { return true; }
+    public boolean canDrinkFromTop(boolean topFace) { return topFace; }
 
     /** Mirrors Base08 isFluidAllowed: no power fluids, liquid proof only, no acid/plasma/magic. */
     public boolean accepts(CeramicJugFluid offered) {
@@ -46,6 +55,24 @@ public final class CeramicJugState {
     public long extractAny(long requestedMb, boolean simulate) {
         if (contents == null || requestedMb <= 0) return 0;
         return extract(contents.withAmount(requestedMb), simulate);
+    }
+
+    /** Removes one inherited 250 mB drinking quantum from the top face only. */
+    public boolean drink(CeramicJugFluid requested, boolean topFace,
+                         boolean drinkable, boolean simulate) {
+        if (!topFace || !drinkable || requested == null || contents == null
+            || !contents.sameIdentity(requested) || contents.amountMb() < DRINK_AMOUNT_MB) {
+            return false;
+        }
+        extract(contents.withAmount(DRINK_AMOUNT_MB), simulate);
+        return true;
+    }
+
+    public int maxStackSize(int catalogDefault) {
+        if (catalogDefault <= 0) {
+            throw new IllegalArgumentException("Catalog stack size must be positive");
+        }
+        return contents == null ? catalogDefault : 1;
     }
 
     public CeramicJugSnapshot snapshot() {

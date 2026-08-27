@@ -88,6 +88,30 @@ public final class CeramicJugFluidTank implements IFluidHandler {
         return tag;
     }
 
+    public FluidStack portableContents() {
+        return getFluidInTank(0);
+    }
+
+    /** Loads the synchronized item component without reducing it to core-only identity. */
+    public void loadPortable(FluidStack restored) {
+        if (restored == null || restored.isEmpty()) {
+            state.restore(new CeramicJugSnapshot(
+                CeramicJugSnapshot.CURRENT_SCHEMA_VERSION, Optional.empty()
+            ));
+            identity = FluidStack.EMPTY;
+            return;
+        }
+        Optional<CeramicJugFluid> classified = classify(restored);
+        if (classified.isEmpty() || !state.accepts(classified.orElseThrow())
+            || classified.orElseThrow().amountMb() > CeramicJugState.CAPACITY_MB) {
+            throw new IllegalArgumentException("Invalid portable ceramic jug contents");
+        }
+        state.restore(new CeramicJugSnapshot(
+            CeramicJugSnapshot.CURRENT_SCHEMA_VERSION, classified
+        ));
+        identity = restored.copyWithAmount(1);
+    }
+
     private FluidStack drained(long extracted, FluidAction action) {
         if (extracted == 0) return FluidStack.EMPTY;
         FluidStack result = identity.copyWithAmount(Math.toIntExact(extracted));
