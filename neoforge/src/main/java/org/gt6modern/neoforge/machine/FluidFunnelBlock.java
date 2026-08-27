@@ -104,7 +104,7 @@ public final class FluidFunnelBlock extends Block {
         return FluidUtil.getFluidHandler(held.copyWithCount(1)).orElse(null);
     }
 
-    private static boolean sameResult(
+    static boolean sameResult(
         FluidFunnelTransfer.Result expected,
         FluidFunnelTransfer.Result actual
     ) {

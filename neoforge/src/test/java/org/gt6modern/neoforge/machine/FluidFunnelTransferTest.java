@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -81,6 +82,20 @@ class FluidFunnelTransferTest {
         FluidStack leakedCopy = result.transferredFluid();
         leakedCopy.set(DataComponents.CUSTOM_NAME, Component.literal("mutated"));
         assertTrue(FluidStack.isSameFluidSameComponents(namedWater, result.transferredFluid()));
+    }
+
+    @Test
+    void controllerResultComparisonRequiresTheActualTransferredFluidIdentity() {
+        ItemStack remaining = new ItemStack(Items.BUCKET);
+        ItemStack produced = new ItemStack(Items.GLASS_BOTTLE);
+        var water = new FluidFunnelTransfer.Result(fluid("minecraft:water", 1_000), remaining, produced);
+        var waterCopy = new FluidFunnelTransfer.Result(fluid("minecraft:water", 1_000), remaining, produced);
+        var acid = new FluidFunnelTransfer.Result(
+            fluid("gt6modern:sulfuric_acid", 1_000), remaining, produced
+        );
+
+        assertTrue(FluidFunnelBlock.sameResult(water, waterCopy));
+        assertFalse(FluidFunnelBlock.sameResult(water, acid));
     }
 
     @Test
