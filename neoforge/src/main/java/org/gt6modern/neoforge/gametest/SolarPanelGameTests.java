@@ -7,12 +7,19 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /** Real-level/ticker regression coverage for electric solar panel receiver dispatch and sky invalidation. */
@@ -60,6 +67,41 @@ public final class SolarPanelGameTests {
         helper.startSequence().thenIdle(2).thenExecute(() -> {
             if (solar.solarState().storedEnergy() != 8) throw new GameTestAssertException("rejected offer was cleared");
         }).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void registeredSolarBlockExposesNoReceiveCapabilityOnAnyLookupPath(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        BlockPos absolute = helper.absolutePos(solarPos);
+        for (Direction side : Direction.values()) {
+            if (helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, absolute, side) != null) {
+                throw new GameTestAssertException("solar exposed receive capability on " + side);
+            }
+        }
+        if (helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, absolute, null) != null) {
+            throw new GameTestAssertException("solar exposed unsided receive capability");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void emptyHandInteractionUsesValidatedServerToggleAndRejectsHeldItems(GameTestHelper helper) {
+        BlockPos solarPos = new BlockPos(3, 1, 3);
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        Player mock = helper.makeMockPlayer(GameType.SURVIVAL);
+        BlockPos absolute = helper.absolutePos(solarPos);
+        mock.setPos(Vec3.atCenterOf(absolute));
+        helper.useBlock(solarPos, mock); // production MachineBlock empty-hand interaction path
+        if (!ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, absolute) || !solar.solarState().stopped()) {
+            throw new GameTestAssertException("empty-hand validated payload did not stop solar panel");
+        }
+        mock.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
+        if (ToggleSolarPanelPayload.handleServer(helper.getLevel(), mock, absolute) || !solar.solarState().stopped()) {
+            throw new GameTestAssertException("held main-hand item bypassed solar empty-hand gate");
+        }
+        helper.succeed();
     }
 
     private static void assertFrontOnlyDelta(GameTestHelper helper, BlockPos front, BlockPos rear,

@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.network;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -20,5 +21,10 @@ class ToggleSolarPanelPayloadTest {
         } finally {
             buffer.release();
         }
+    }
+
+    @Test
+    void solarPayloadIsInTheProductionPlayToServerRegistrationPlan() {
+        assertTrue(Gt6Network.registeredPlayToServerPayloadTypes().contains(ToggleSolarPanelPayload.TYPE));
     }
 }

@@ -19,6 +19,8 @@ class SolarPanelStateTest {
         assertEquals(16, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, true, true, false), true, 16));
         assertEquals(2, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, false, false, true), true, 16));
         assertEquals(0, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, false, true, true), true, 16));
+        assertEquals(2, SolarPanelState.generated(new SolarPanelEnvironment(true, false, false, false, true, false), true, 16),
+            "night rain in a dry biome remains the clear-night 1/8 branch");
     }
 
     @Test void cachedSkyOnlyChangesOnExplicitRefresh() {

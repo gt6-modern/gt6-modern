@@ -2,6 +2,8 @@
 package org.gt6modern.neoforge.machine;
 
 import com.mojang.serialization.MapCodec;
+import java.util.Objects;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -97,8 +99,24 @@ public final class MachineBlock extends BaseEntityBlock {
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
-        if (level.isClientSide) PacketDistributor.sendToServer(new ToggleSolarPanelPayload(pos));
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
+    }
+
+    /**
+     * Shared client interaction path for the two electric solar panels.  Keeping the packet
+     * dispatch decision here makes the side boundary explicit: the client requests a toggle,
+     * while the server only returns the matching interaction result and waits for the validated
+     * payload handler.
+     */
+    static InteractionResult useSolarPanelWithoutItem(
+        boolean clientSide,
+        BlockPos pos,
+        Consumer<ToggleSolarPanelPayload> sendToServer
+    ) {
+        Objects.requireNonNull(pos, "pos");
+        Objects.requireNonNull(sendToServer, "sendToServer");
+        if (clientSide) sendToServer.accept(new ToggleSolarPanelPayload(pos));
+        return InteractionResult.sidedSuccess(clientSide);
     }
 
     @Override
