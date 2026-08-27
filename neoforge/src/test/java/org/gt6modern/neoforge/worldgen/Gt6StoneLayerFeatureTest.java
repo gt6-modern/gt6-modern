@@ -12,6 +12,9 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.worldgen.OverworldStoneLayers;
+import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -108,5 +111,39 @@ class Gt6StoneLayerFeatureTest {
         assertNull(Gt6StoneLayerFeature.hostFamily(
             Blocks.AIR.defaultBlockState()
         ));
+    }
+
+    @Test
+    void productionWindowSeamUsesInitialAndRollingNoDeepRules() {
+        var layers = OverworldStoneLayers.layers();
+        int sulfur = indexOf(layers, "granite_sulfur");
+        int lignite = indexOf(layers, "granite_lignite");
+
+        // The feature calls these helpers for its real tScan initialization
+        // and roll. Initial replacement is unconditional; rolling y=24 is not.
+        assertEquals(
+            StoneLayerNoDeepSubstitution.DEEPSLATE,
+            Gt6StoneLayerFeature.initialWindowMaterial(layers, sulfur)
+        );
+        assertEquals(
+            StoneLayerNoDeepSubstitution.DEEPSLATE,
+            Gt6StoneLayerFeature.rollingWindowMaterial(layers, lignite, 23)
+        );
+        assertEquals(
+            MaterialId.gt6Modern("lignite"),
+            Gt6StoneLayerFeature.rollingWindowMaterial(layers, lignite, 24)
+        );
+    }
+
+    private static int indexOf(
+        java.util.List<org.gt6modern.core.worldgen.StoneLayerDefinition> layers,
+        String id
+    ) {
+        for (int index = 0; index < layers.size(); index++) {
+            if (layers.get(index).layerId().equals(id)) {
+                return index;
+            }
+        }
+        throw new AssertionError("Missing layer: " + id);
     }
 }

@@ -127,6 +127,14 @@ class Gt6BlocksTest {
             assertEquals(1.0F, block.defaultDestroyTime(), path);
             assertEquals(1.0F, block.getExplosionResistance(), path);
         }
+        // T127G-W-D3: sulfur/lignite are layer identities with Granite as
+        // their host; they must not create fictitious stone-layer blocks.
+        assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "sulfur")
+        ));
+        assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "lignite")
+        ));
         for (String path : new String[] {
             "copper_ore", "deepslate_copper_ore"
         }) {

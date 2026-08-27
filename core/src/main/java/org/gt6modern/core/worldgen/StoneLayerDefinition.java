@@ -48,14 +48,9 @@ public record StoneLayerDefinition(
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
-        if (!stoneBlock.path().equals(material.value().path())) {
+        if (!deepslateBlock.path().equals("deepslate_" + stoneBlock.path())) {
             throw new IllegalArgumentException(
-                "Stone layer block path must equal the material path: " + layerId
-            );
-        }
-        if (!deepslateBlock.path().equals("deepslate_" + material.value().path())) {
-            throw new IllegalArgumentException(
-                "Deepslate layer block path must be deepslate_ + material path: " + layerId
+                "Deepslate layer block path must be deepslate_ + stone block path: " + layerId
             );
         }
     }
