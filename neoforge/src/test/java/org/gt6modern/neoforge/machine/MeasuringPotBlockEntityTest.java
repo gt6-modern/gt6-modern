@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -127,6 +129,57 @@ class MeasuringPotBlockEntityTest {
             assertEquals(1_000, top.getFluidInTank(0).getAmount());
             assertTrue(top.getFluidInTank(0).is(Fluids.WATER));
         }
+    }
+
+    @Test
+    void funnelTargetIsTopExclusiveAndRestoresItsOpeningSnapshotExactly() {
+        MeasuringPotBlockEntity pot = pot();
+        assertNull(pot.openFluidFunnelTarget(Direction.NORTH));
+        FluidFunnelTransactionalTarget target = pot.openFluidFunnelTarget(Direction.UP);
+        assertNotNull(target);
+        assertNull(pot.openFluidFunnelTarget(Direction.UP));
+        assertNull(pot.openFluidTapSource(Direction.EAST));
+        assertEquals(400, target.fill(new FluidStack(Fluids.WATER, 400), true));
+        assertEquals(400, target.fill(new FluidStack(Fluids.WATER, 400), false));
+        assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).is(Fluids.WATER));
+        assertEquals(400, pot.fluidHandler(Direction.UP).getFluidInTank(0).getAmount());
+
+        FluidStack removed = target.removeExactly(new FluidStack(Fluids.WATER, 400));
+        assertTrue(removed.is(Fluids.WATER));
+        assertEquals(400, removed.getAmount());
+        assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).isEmpty());
+        target.close();
+        assertThrows(IllegalStateException.class, () ->
+            target.fill(new FluidStack(Fluids.WATER, 1), true)
+        );
+        try (FluidFunnelTransactionalTarget reopened = pot.openFluidFunnelTarget(Direction.UP)) {
+            assertNotNull(reopened);
+        }
+    }
+
+    @Test
+    void funnelRollbackRestoresANonEmptyOpeningSnapshotExactly() {
+        MeasuringPotBlockEntity pot = pot();
+        IFluidHandler top = pot.fluidHandler(Direction.UP);
+        assertEquals(250, top.fill(new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE));
+        try (FluidFunnelTransactionalTarget target = pot.openFluidFunnelTarget(Direction.UP)) {
+            assertEquals(400, target.fill(new FluidStack(Fluids.WATER, 400), false));
+            assertEquals(400, target.removeExactly(new FluidStack(Fluids.WATER, 400)).getAmount());
+        }
+        assertTrue(top.getFluidInTank(0).is(Fluids.WATER));
+        assertEquals(250, top.getFluidInTank(0).getAmount());
+    }
+
+    @Test
+    void funnelRejectsComponentBearingFluidBeforeMutatingThePot() {
+        MeasuringPotBlockEntity pot = pot();
+        FluidStack namedWater = new FluidStack(Fluids.WATER, 400);
+        namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("must not be discarded"));
+        try (FluidFunnelTransactionalTarget target = pot.openFluidFunnelTarget(Direction.UP)) {
+            assertEquals(0, target.fill(namedWater, true));
+            assertEquals(0, target.fill(namedWater, false));
+        }
+        assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).isEmpty());
     }
 
     private static final class ExecuteFailureTarget implements IFluidHandler {

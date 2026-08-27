@@ -55,7 +55,7 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         if (!externalAccessAllowed.getAsBoolean()) return 0;
         return fillInternal(stack, action);
     }
-    private int fillInternal(FluidStack stack, FluidAction action) {
+    int fillInternal(FluidStack stack, FluidAction action) {
         Optional<FluidVolume> volume = adapter.toCore(stack);
         if (volume.isEmpty()) return 0;
         int accepted = Math.toIntExact(state.insert(volume.orElseThrow(), action == FluidAction.SIMULATE));
