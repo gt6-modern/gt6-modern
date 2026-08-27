@@ -58,6 +58,15 @@ class FluidSpringIndicatorGrassTest {
         assertEquals(java.util.Collections.nCopies(12, 8), random.bounds.subList(216, 228));
     }
 
+    @Test void featureCallSiteMustDelegateSelectedRandomAndActualStateCallback() throws Exception {
+        String source = Files.readString(root().resolve(
+            "neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6FluidSpringFeature.java"));
+        assertEquals(true, source.contains("FluidSpringPlacementOrchestrator.place(random,"));
+        assertEquals(true, source.contains("bodyRandom -> placeBody(level, chunk, floorY, spring, bodyRandom)"));
+        assertEquals(true, source.contains("indicatorRandom -> placeIndicatorGrass(level, chunk, spring.indicatorType(), indicatorRandom)"));
+        assertEquals(true, source.contains("indicatorState(type), Block.UPDATE_CLIENTS"));
+    }
+
     @Test void threeStateResourcesLockTextureSlotsAndNoItemOrLoot() throws Exception {
         JsonObject variants = load("/assets/gt6modern/blockstates/fluid_spring_indicator_grass.json")
             .getAsJsonObject("variants");
