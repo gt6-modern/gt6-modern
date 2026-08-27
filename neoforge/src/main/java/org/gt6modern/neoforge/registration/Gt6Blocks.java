@@ -76,6 +76,8 @@ public final class Gt6Blocks {
     // T127G-W-F2b (D105): four clean-install colored clay-pit targets.
     private static final Map<ResourceLocation, Supplier<Block>> COLORED_CLAY_PIT_BLOCKS =
         registerColoredClayPitBlocks();
+    private static final Map<ResourceLocation, Supplier<Block>> NETHER_CRYSTAL_BLOCKS =
+        registerNetherCrystalBlocks();
     private static final Map<ResourceLocation, Supplier<Block>> MACHINE_BLOCKS =
         registerMachineBlocks();
     public static final ResourceLocation SURFACE_ROCK_ID =
@@ -198,6 +200,11 @@ public final class Gt6Blocks {
     /** T127G-W-F2b colored clay-pit target blocks, in pinned legacy order. */
     public static Map<ResourceLocation, Supplier<Block>> coloredClayPitBlocks() {
         return COLORED_CLAY_PIT_BLOCKS;
+    }
+
+    /** T127G-W-I3c (D107): stable one-block-per-legacy-meta crystal family. */
+    public static Map<ResourceLocation, Supplier<Block>> netherCrystalBlocks() {
+        return NETHER_CRYSTAL_BLOCKS;
     }
 
     /** The existing catalog drop item for each colored clay-pit block. */
@@ -423,6 +430,23 @@ public final class Gt6Blocks {
                 throw new IllegalStateException("Duplicate colored clay-pit Block: " + id);
             }
         });
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerNetherCrystalBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (String material : org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "nether_crystal_" + material
+            );
+            Supplier<Block> block = Gt6Registries.BLOCKS.register(id.getPath(), () ->
+                new org.gt6modern.neoforge.block.NetherCrystalOreBlock(
+                    BlockBehaviour.Properties.of().strength(0.3F, 1.5F).sound(SoundType.GLASS)
+                        .requiresCorrectToolForDrops().noLootTable(), material
+                )
+            );
+            if (blocks.putIfAbsent(id, block) != null) throw new IllegalStateException("Duplicate crystal Block: " + id);
+        }
         return Collections.unmodifiableMap(blocks);
     }
 

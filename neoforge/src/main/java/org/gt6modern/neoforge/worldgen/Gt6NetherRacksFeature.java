@@ -252,7 +252,7 @@ public final class Gt6NetherRacksFeature extends Feature<NoneFeatureConfiguratio
         boolean setBlock(int x, int y, int z, BlockState state);
     }
 
-    private static long chunkSeed(
+    static long chunkSeed(
         long worldSeed,
         NamespacedId dimensionId,
         NamespacedId featureId,

@@ -912,3 +912,10 @@ single biome in the tag model.
 `GT6_DECOR_BLOCKS` so the deterministic digest covers decoration
 generation; both audit drivers count them separately from the ore total
 (`decor_blocks` summary field).
+
+**Nether crystals (D107).** `gt6modern:nether_crystals` is the base-Nether
+CrystalOres pass: explicit waterline 31, logical ceiling, strict rock support,
+one StoneLayerNoise-selected seed and exactly 1,500 five-draw air-only,
+six-direction exact-one-neighbor growth attempts. It is ordered after racks and
+before lava/small ores. The 12 stable identities use temporary generated visuals;
+T127H remains the asset completion boundary.

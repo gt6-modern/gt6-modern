@@ -219,13 +219,13 @@ foreach ($e in (Sort-Gt6ByLine $audit.netherDecor)) {
     $it.deferredBatch = $null
   }
   if ($e.symbol -eq 'nether.nethercrystals') {
-    # T127G-W-I3b (D102): base-Nether content stays in scope but is blocked by
-    # its missing reviewed material family and deterministic growth adapter.
-    $it.ruling = 'DEFERRED-MATERIAL'
-    $it.rationale = 'NetherCrystals (Loader L601; WorldgenNetherCrystals L48-L70) is base-Nether content: Crystalline Crag is an exclusion, not a dependency. It needs the absent reviewed 12-variant BlocksGT.CrystalOres family (BlockCrystalOres L43-L46) plus the unported ceiling-search and 1500-attempt air-only exact-one-neighbor growth adapter (L58-L68); deferred in scope per D102 until both are reviewed.'
-    $it.decision = 'D102'
-    $it.deferredBatch = 'T127G-W-I3b-followup'
-    $it.unlockMaterial = 'gt6modern:crystal_ores_12_family'
+    # T127G-W-I3c (D107): exact 12-family, noise selector and 1500-draw
+    # growth adapter now exist; Crystalline Crag remains an exclusion.
+    $it.ruling = 'MIGRATED_NOW'
+    $it.rationale = 'NetherCrystals (Loader L601; WorldgenNetherCrystals L48-L70) migrated into gt6modern:nether_crystals by W-I3c (D107): exact ordered 12-family, StoneLayerNoise(seed,-1) selector, y31 contact/seed gate and 1500 five-draw exact-one-neighbor growth.'
+    $it.decision = 'D107'
+    $it.deferredBatch = $null
+    $it.unlockMaterial = $null
   }
   $items.Add($it)
 }
@@ -415,8 +415,8 @@ Assert-Count 'adjudication total' $items.Count 217
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
-Assert-Count 'NetherCrystals material-deferral row' @($items | Where-Object {
-  $_.id -eq 'nd-nether.nethercrystals' -and $_.ruling -eq 'DEFERRED-MATERIAL'
+Assert-Count 'NetherCrystals migrated row' @($items | Where-Object {
+  $_.id -eq 'nd-nether.nethercrystals' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
 
 $out = [ordered]@{

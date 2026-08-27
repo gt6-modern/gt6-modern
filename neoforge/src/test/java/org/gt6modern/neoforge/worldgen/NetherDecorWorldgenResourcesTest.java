@@ -24,7 +24,8 @@ class NetherDecorWorldgenResourcesTest {
     private static final Map<String, String> FEATURES = Map.of(
         "nether_clay_red", "gt6modern:nether_clay_red",
         "nether_netherquartz", "gt6modern:nether_netherquartz",
-        "nether_lava_spring", "gt6modern:nether_lava_spring"
+        "nether_lava_spring", "gt6modern:nether_lava_spring",
+        "nether_crystals", "gt6modern:nether_crystals"
     );
 
     @Test
@@ -52,6 +53,7 @@ class NetherDecorWorldgenResourcesTest {
         assertModifier(
             "add_nether_r_lava_spring", FEATURES.get("nether_lava_spring")
         );
+        assertModifier("add_nether_qz_crystals", FEATURES.get("nether_crystals"));
         assertFalse(resourceExists(
             "/data/gt6modern/neoforge/biome_modifier/add_nether_spring.json"
         ));
@@ -67,6 +69,7 @@ class NetherDecorWorldgenResourcesTest {
             "gt6modern:nether_clay_red",
             "gt6modern:nether_netherquartz",
             "gt6modern:nether_rocks",
+            "gt6modern:nether_crystals",
             "gt6modern:nether_lava_spring",
             "gt6modern:nether_small_ores"
         );
@@ -84,6 +87,7 @@ class NetherDecorWorldgenResourcesTest {
             "add_nether_clay_red.json",
             "add_nether_quartz_scatter.json",
             "add_nether_quartz_surface_rocks.json",
+            "add_nether_qz_crystals.json",
             "add_nether_r_lava_spring.json",
             "add_nether_small_ores.json"
         ), discovered);

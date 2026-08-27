@@ -15,6 +15,18 @@
     "gt6modern:granite",
     "gt6modern:deepslate_granite",
     "gt6modern:diorite",
-    "gt6modern:deepslate_diorite"
+    "gt6modern:deepslate_diorite",
+    "gt6modern:nether_crystal_arsenopyrite",
+    "gt6modern:nether_crystal_chalcopyrite",
+    "gt6modern:nether_crystal_cinnabar",
+    "gt6modern:nether_crystal_cobaltite",
+    "gt6modern:nether_crystal_galena",
+    "gt6modern:nether_crystal_kesterite",
+    "gt6modern:nether_crystal_molybdenite",
+    "gt6modern:nether_crystal_pyrite",
+    "gt6modern:nether_crystal_sphalerite",
+    "gt6modern:nether_crystal_stannite",
+    "gt6modern:nether_crystal_stibnite",
+    "gt6modern:nether_crystal_tetrahedrite"
   ]
 }

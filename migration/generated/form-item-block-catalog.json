@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78657,
+  "materialFormVariantCount": 78669,
   "standaloneItemCount": 1397,
   "standaloneBlockCount": 101,
   "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
@@ -14995,7 +14995,7 @@
     },
     {
       "materialId": "gt6modern:arsenopyrite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -15038,6 +15038,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -25039,7 +25040,7 @@
     },
     {
       "materialId": "gt6modern:chalcopyrite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -25082,6 +25083,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -26109,7 +26111,7 @@
     },
     {
       "materialId": "gt6modern:cinnabar",
-      "variantCount": 71,
+      "variantCount": 72,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -26162,6 +26164,7 @@
         "gem_uncut",
         "lens",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -27208,7 +27211,7 @@
     },
     {
       "materialId": "gt6modern:cobaltite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -27251,6 +27254,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -40102,7 +40106,7 @@
     },
     {
       "materialId": "gt6modern:galena",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -40145,6 +40149,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -51803,7 +51808,7 @@
     },
     {
       "materialId": "gt6modern:kesterite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -51846,6 +51851,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -59996,7 +60002,7 @@
     },
     {
       "materialId": "gt6modern:molybdenite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -60039,6 +60045,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -72004,7 +72011,7 @@
     },
     {
       "materialId": "gt6modern:pyrite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -72047,6 +72054,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -79986,7 +79994,7 @@
     },
     {
       "materialId": "gt6modern:sphalerite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -80029,6 +80037,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -80463,7 +80472,7 @@
     },
     {
       "materialId": "gt6modern:stannite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -80506,6 +80515,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -81259,7 +81269,7 @@
     },
     {
       "materialId": "gt6modern:stibnite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -81302,6 +81312,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -83935,7 +83946,7 @@
     },
     {
       "materialId": "gt6modern:tetrahedrite",
-      "variantCount": 61,
+      "variantCount": 62,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -83978,6 +83989,7 @@
         "frame_gt",
         "gem",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -96929,11 +96941,95 @@
       "reason": "WorldgenRacks.java L68-L71 stores OP.oreRaw.mat(MT.AncientDebris, 1) in the decorative rack on the 1-in-4 debris sub-roll; raw_ore_chunk is a different prefix and is not an equivalent payload."
     },
     {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:arsenopyrite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:chalcopyrite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:cinnabar",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:cobaltite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:galena",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:kesterite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
       "batchId": "t127g-w-f1-surface-rocks",
       "materialId": "gt6modern:meteoric_iron",
       "formPath": "ore_raw",
       "obtainability": "T127G_W_F1_WORLDGEN",
       "reason": "WorldgenRocks.java L63 emits OP.oreRaw.mat(MT.MeteoricIron, 1); raw_ore_chunk is a different prefix and is not an equivalent payload."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:molybdenite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:pyrite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:sphalerite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:stannite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:stibnite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "t127g-w-i3c-nether-crystals",
+      "materialId": "gt6modern:tetrahedrite",
+      "formPath": "ore_raw",
+      "obtainability": "T127G_W_I3C_WORLDGEN",
+      "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     }
   ],
   "standaloneItems": [

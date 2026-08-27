@@ -249,7 +249,7 @@ class WorldgenAuditPolicyTest {
         // digest; vanilla lava stays intentionally untracked because it is
         // shared with vanilla Nether.
         org.junit.jupiter.api.Assertions.assertEquals(
-            36,
+            48,
             WorldgenAuditPolicy.GT6_DECOR_BLOCKS.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_DECOR_BLOCKS.contains(
@@ -263,6 +263,9 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
             NamespacedId.parse("gt6modern:nether_rock_indicator")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_DECOR_BLOCKS.contains(
+            NamespacedId.parse("gt6modern:nether_crystal_tetrahedrite")
         ));
         assertFalse(WorldgenAuditPolicy.ALL_TRACKED_ORES.contains(
             NamespacedId.parse("minecraft:lava")
