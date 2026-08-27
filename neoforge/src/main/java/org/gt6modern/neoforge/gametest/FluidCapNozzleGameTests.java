@@ -16,10 +16,14 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.fluid.FluidId;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.machine.FluidCapNozzleBlock;
+import org.gt6modern.neoforge.machine.FluidCapNozzleTransfer;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
@@ -48,9 +52,9 @@ public final class FluidCapNozzleGameTests {
     public void realBronzeDrumAndRegisteredCapNozzlesConserveAcceptedGasAndRejectHazards(
         GameTestHelper helper
     ) {
-        BlockPos nitrogenDrum = new BlockPos(2, 1, 2);
-        BlockPos plasmaDrum = new BlockPos(6, 1, 2);
-        BlockPos acidDrum = new BlockPos(10, 1, 2);
+        BlockPos nitrogenDrum = new BlockPos(2, 1, 1);
+        BlockPos plasmaDrum = new BlockPos(2, 1, 3);
+        BlockPos acidDrum = new BlockPos(2, 1, 5);
         BlockPos nitrogenNozzle = placeDrumAndNozzle(helper, nitrogenDrum, PLASTIC_CAP_NOZZLE);
         BlockPos plasmaNozzle = placeDrumAndNozzle(helper, plasmaDrum, PLASTIC_CAP_NOZZLE);
         BlockPos acidNozzle = placeDrumAndNozzle(helper, acidDrum, STAINLESS_CAP_NOZZLE);
@@ -75,6 +79,11 @@ public final class FluidCapNozzleGameTests {
         Item plasma = Gt6Items.fluidBuckets().get(PLASMA_BUCKET).get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(plasma));
         IFluidHandler plasmaTank = drumTank(helper, plasmaDrum);
+        FluidCapNozzleBlock plastic = (FluidCapNozzleBlock) Gt6Blocks.machineBlocks()
+            .get(PLASTIC_CAP_NOZZLE).get();
+        if (!FluidCapNozzleTransfer.isAllowed(plastic.definition(), fluid("heliumplasma"))) {
+            throw new GameTestAssertException("real plastic cap-nozzle must admit plasma");
+        }
         helper.useBlock(plasmaNozzle, player);
         assertUnchanged(player, plasma, plasmaTank, 0,
             "plastic cap-nozzle must pass plasma to bronze host rejection");
@@ -82,6 +91,11 @@ public final class FluidCapNozzleGameTests {
         Item acidGas = Gt6Items.fluidBuckets().get(ACID_GAS_BUCKET).get();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(acidGas));
         IFluidHandler acidTank = drumTank(helper, acidDrum);
+        FluidCapNozzleBlock stainless = (FluidCapNozzleBlock) Gt6Blocks.machineBlocks()
+            .get(STAINLESS_CAP_NOZZLE).get();
+        if (!FluidCapNozzleTransfer.isAllowed(stainless.definition(), fluid("hydrosulfuric_acid"))) {
+            throw new GameTestAssertException("real stainless cap-nozzle must admit acid gas");
+        }
         helper.useBlock(acidNozzle, player);
         assertUnchanged(player, acidGas, acidTank, 0,
             "acid-proof nozzle must pass acid gas to bronze host rejection");
@@ -197,5 +211,9 @@ public final class FluidCapNozzleGameTests {
             || tank.getFluidInTank(0).getAmount() != expectedAmount) {
             throw new GameTestAssertException(message);
         }
+    }
+
+    private static FluidStack fluid(String path) {
+        return new FluidStack(Gt6Fluids.source(FluidId.parse("gt6modern:" + path)).get(), 1_000);
     }
 }
