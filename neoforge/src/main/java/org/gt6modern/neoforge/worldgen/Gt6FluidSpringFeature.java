@@ -179,9 +179,7 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                 if (!state.isSolidRender(level, pos)) return FluidSpringGrassPlanner.CellKind.NON_OPAQUE;
                 if (state.is(BlockTags.LOGS)) return FluidSpringGrassPlanner.CellKind.WOOD;
                 if (state.is(BlockTags.LEAVES)) return FluidSpringGrassPlanner.CellKind.LEAVES;
-                return (state.is(Blocks.GRASS_BLOCK) || state.is(
-                    org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get()
-                )) ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS
+                return isPlantableIndicatorGrass(state) ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS
                     : FluidSpringGrassPlanner.CellKind.OTHER_OPAQUE;
             }
             @Override public void placeIndicator(int x, int y, int z, int type) {
@@ -195,6 +193,13 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
         // is the boundary immediately above it (63).
         }, chunk.getMinBlockX(), chunk.getMinBlockZ(), level.getMaxBuildHeight(),
             level.getSeaLevel() - 1, indicatorType, random);
+    }
+
+    /** Exact modern counterpart of legacy plantableGrass after BlockGrass self-registers. */
+    static boolean isPlantableIndicatorGrass(BlockState state) {
+        return state.is(Blocks.GRASS_BLOCK) || state.is(
+            org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get()
+        );
     }
 
     interface SpringWorldAccess {

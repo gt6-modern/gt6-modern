@@ -111,10 +111,13 @@ class FluidSpringGrassPlannerTest {
         @Override public void placeIndicator(int x, int y, int z, int type) { }
     }
     private static final class MutableGrass implements FluidSpringGrassPlanner.Access {
-        boolean indicator; int lastType; int neighbourChecksAfterCoin;
+        final java.util.Set<String> indicators = new java.util.HashSet<>(); int lastType; int neighbourChecksAfterCoin;
         @Override public FluidSpringGrassPlanner.CellKind cell(int x, int y, int z) {
-            neighbourChecksAfterCoin++; return indicator ? FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS : FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS;
+            neighbourChecksAfterCoin++;
+            // The center is revisited by the scripted samples after it has
+            // become an indicator; both legacy grass identities remain valid.
+            return FluidSpringGrassPlanner.CellKind.PLANTABLE_GRASS;
         }
-        @Override public void placeIndicator(int x, int y, int z, int type) { indicator = true; lastType = type; }
+        @Override public void placeIndicator(int x, int y, int z, int type) { indicators.add(x + "," + y + "," + z); lastType = type; }
     }
 }
