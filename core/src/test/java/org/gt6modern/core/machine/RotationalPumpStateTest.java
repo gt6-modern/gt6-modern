@@ -18,6 +18,16 @@ class RotationalPumpStateTest {
     }
 
     @Test
+    void tiersCrossCheckTheGeneratedMachineCatalog() {
+        for (RotationalPumpTier tier : RotationalPumpTier.values()) {
+            MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(tier.legacyId()).getFirst();
+            assertEquals(MachineFamily.FLUID_PUMP, entry.family());
+            assertEquals("MultiTileEntityPump", entry.legacyClass());
+            assertEquals(tier.inputRu(), entry.input());
+        }
+    }
+
+    @Test
     void requires8192RuAndChargesOnlySuccessfulDrainAtLegacyRate() {
         RotationalPumpState state = new RotationalPumpState(RotationalPumpTier.SMALL);
         assertEquals(255, state.receiveRu(32, 255, false));
@@ -70,6 +80,21 @@ class RotationalPumpStateTest {
     }
 
     @Test
+    void signedPacketsAndHugeCountAreSafeAndTheMaximumOvershootRoundTrips() {
+        RotationalPumpState signed = new RotationalPumpState(RotationalPumpTier.SMALL);
+        assertEquals(1, signed.receiveRu(-16, 1, false));
+        assertEquals(0, signed.receiveRu(Long.MIN_VALUE, 1, false));
+        assertEquals(511, signed.receiveRu(16, Long.MAX_VALUE, true));
+        RotationalPumpState huge = new RotationalPumpState(RotationalPumpTier.HUGE);
+        huge.receiveRu(4095, 1, false);
+        huge.receiveRu(4096, 1, false);
+        huge.receiveRu(4096, 1, false);
+        assertEquals(RotationalPumpState.maximumStoredRu(RotationalPumpTier.HUGE), huge.storedRu());
+        assertEquals(0, huge.receiveRu(1024, 1, false));
+        assertEquals(huge.snapshot(), new RotationalPumpState(huge.snapshot()).snapshot());
+    }
+
+    @Test
     void nonPumpableFrontCostsOneRuAndFlowingRemovalCostsMinimumSixteenRu() {
         RotationalPumpState state = new RotationalPumpState(RotationalPumpTier.SMALL);
         state.receiveRu(32, 256, false);
@@ -95,6 +120,22 @@ class RotationalPumpStateTest {
         );
         assertTrue(plan.checkedCount() <= (2 * RotationalPumpScanPlan.HORIZONTAL_RADIUS + 1)
             * (2 * RotationalPumpScanPlan.HORIZONTAL_RADIUS + 1), "radius bounds all horizontal candidates");
+    }
+
+    @Test
+    void scanIncludesPlusMinus64Excludes65AndDrainsInLifoOrder() {
+        RotationalPumpScanPlan plan = new RotationalPumpScanPlan();
+        RotationalPumpScanPlan.PumpPosition origin = new RotationalPumpScanPlan.PumpPosition(0, 60, 0);
+        plan.begin(origin, 1);
+        for (int i = 0; i < 65; i++) plan.scanNextLayer(pos -> pos.y() == 60 && pos.z() == 0 && pos.x() >= -65 && pos.x() <= 65);
+        assertTrue(plan.checkedCount() <= 129 * 129);
+        boolean sawPlus64 = false;
+        RotationalPumpScanPlan.PumpPosition item;
+        while ((item = plan.pollDrain()) != null) {
+            assertTrue(Math.abs(item.x()) <= 64);
+            if (item.x() == 64) sawPlus64 = true;
+        }
+        assertTrue(sawPlus64);
     }
 
     @Test

@@ -51,9 +51,12 @@ public final class RotationalPumpState {
      * packet is rounded up and may exceed 8192 RU by at most {@code inputRu - 1}; it is not a hard capacity clamp.
      */
     public long receiveRu(long packetSize, long packetCount, boolean simulate) {
-        if (packetSize < tier.inputRu() / 2 || packetCount <= 0 || packetSize > tier.inputRu() * 2) return 0;
+        if (packetSize == Long.MIN_VALUE || packetCount <= 0) return 0;
+        packetSize = Math.abs(packetSize);
+        if (packetSize < tier.inputRu() / 2 || packetSize > tier.inputRu() * 2) return 0;
         if (storedRu >= START_THRESHOLD_RU) return 0;
-        long requestedUnits = Math.min(START_THRESHOLD_RU - storedRu, Math.multiplyExact(packetSize, packetCount));
+        long safelyBoundedCount = Math.min(packetCount, Long.MAX_VALUE / packetSize);
+        long requestedUnits = Math.min(START_THRESHOLD_RU - storedRu, packetSize * safelyBoundedCount);
         long accepted = Math.min(packetCount, (requestedUnits / packetSize) + (requestedUnits % packetSize == 0 ? 0 : 1));
         if (!simulate && accepted > 0) storedRu = Math.addExact(storedRu, Math.multiplyExact(packetSize, accepted));
         return accepted;
@@ -106,6 +109,6 @@ public final class RotationalPumpState {
 
     public static long maximumStoredRu(RotationalPumpTier tier) {
         Objects.requireNonNull(tier, "tier");
-        return START_THRESHOLD_RU + tier.inputRu() - 1;
+        return START_THRESHOLD_RU + (tier.inputRu() * 2) - 1;
     }
 }

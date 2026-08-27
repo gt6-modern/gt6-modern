@@ -13,7 +13,6 @@ public final class RotationalPumpNbt {
     private static final String STORED = "stored_ru";
     private static final String STOPPED = "stopped";
     private static final String ACTIVE = "active";
-    private static final String NEXT_RESCAN = "next_rescan_tick";
 
     private RotationalPumpNbt() { }
 
@@ -24,16 +23,18 @@ public final class RotationalPumpNbt {
         tag.putLong(STORED, snapshot.storedRu());
         tag.putBoolean(STOPPED, snapshot.stopped());
         tag.putBoolean(ACTIVE, snapshot.active());
-        tag.putLong(NEXT_RESCAN, snapshot.nextRescanTick());
         return tag;
     }
 
-    public static RotationalPumpSnapshot read(CompoundTag tag) {
+    public static RotationalPumpSnapshot read(CompoundTag tag, RotationalPumpTier expectedTier) {
         require(tag, SCHEMA, Tag.TAG_INT); require(tag, TIER, Tag.TAG_INT);
         require(tag, STORED, Tag.TAG_LONG); require(tag, STOPPED, Tag.TAG_BYTE);
-        require(tag, ACTIVE, Tag.TAG_BYTE); require(tag, NEXT_RESCAN, Tag.TAG_LONG);
-        return new RotationalPumpSnapshot(tag.getInt(SCHEMA), RotationalPumpTier.forLegacyId(tag.getInt(TIER)),
-            tag.getLong(STORED), tag.getBoolean(STOPPED), tag.getBoolean(ACTIVE), tag.getLong(NEXT_RESCAN));
+        require(tag, ACTIVE, Tag.TAG_BYTE);
+        RotationalPumpTier tier = RotationalPumpTier.forLegacyId(tag.getInt(TIER));
+        if (tier != expectedTier) throw new IllegalArgumentException("Rotational pump tier does not match block variant");
+        // Legacy does not persist mNextCheck; reload must rescan instead of trusting an old frontier deadline.
+        return new RotationalPumpSnapshot(tag.getInt(SCHEMA), tier,
+            tag.getLong(STORED), tag.getBoolean(STOPPED), tag.getBoolean(ACTIVE), 0);
     }
 
     private static void require(CompoundTag tag, String key, int type) {
