@@ -144,6 +144,10 @@ public final class FluidSpringBlockEntity extends BlockEntity {
         try {
             FluidSpringDefinition definition = catalog().stream().filter(d -> d.springId().equals(data.getString(ID)))
                 .findFirst().orElseThrow();
+            // A placed source has one immutable catalog identity.  A newly
+            // reconstructed BE may adopt its saved identity, but a tag may
+            // never retarget an already initialized source.
+            if (state != null && !state.definition().springId().equals(definition.springId())) return;
             FluidSpringState next = new FluidSpringState(definition);
             String[] fluid = data.getString(FLUID).split(":", 2);
             if (fluid.length != 2) throw new IllegalArgumentException();

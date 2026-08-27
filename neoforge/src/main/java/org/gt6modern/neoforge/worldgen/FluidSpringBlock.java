@@ -23,8 +23,9 @@ public final class FluidSpringBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
         net.minecraft.world.level.Level level, BlockState state, BlockEntityType<T> type
     ) {
-        return level.isClientSide ? null : createTickerHelper(type,
+        return !serverAuthority(level.isClientSide) ? null : createTickerHelper(type,
             org.gt6modern.neoforge.registration.Gt6BlockEntities.FLUID_SPRING.get(),
             FluidSpringBlockEntity::serverTick);
     }
+    static boolean serverAuthority(boolean clientSide) { return !clientSide; }
 }

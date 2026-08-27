@@ -146,32 +146,19 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         Random random,
         FluidSpringDefinition spring
     ) {
-        boolean bodyPlaced = false;
-        for (int i = 0; i <= 6; i++) {
-            for (int x = minX + i; x <= maxX - i; x++) {
-                for (int z = minZ + i; z <= maxZ - i; z++) {
-                    int sealY = floorY + i + 1;
-                    if (!access.isSolid(x, sealY, z)
-                        && access.canWrite(x, sealY, z)) {
-                        // Legacy L69: netherrack in the Nether (never
-                        // deepslate, D100).
-                        access.setSeal(x, sealY, z, netherrackSealState());
-                    }
-                    if (i > 0) {
-                        int bodyY = floorY + i;
-                        if (access.canWrite(x, bodyY, z)) {
-                            bodyPlaced |= access.setBody(x, bodyY, z, bodyState);
-                        }
-                    }
-                    if (spring.hasSpringFluid() && i > 2 && random.nextInt(16) == 0
-                        && isExactBedrock(access.blockState(x, floorY, z))
-                        && access instanceof WorldGenSpringAccess worldAccess) {
-                        worldAccess.placeSpring(x, floorY, z, spring);
-                    }
+        return FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
+            @Override public boolean isSolid(int x, int y, int z) { return access.isSolid(x, y, z); }
+            @Override public boolean canWrite(int x, int y, int z) { return access.canWrite(x, y, z); }
+            @Override public boolean setSeal(int x, int y, int z) { return access.setSeal(x, y, z, netherrackSealState()); }
+            @Override public boolean setBody(int x, int y, int z) { return access.setBody(x, y, z, bodyState); }
+            @Override public boolean isBedrock(int x, int y, int z) { return isExactBedrock(access.blockState(x, y, z)); }
+            @Override public boolean placeSpring(int x, int y, int z, FluidSpringDefinition def) {
+                if (access instanceof WorldGenSpringAccess worldAccess) {
+                    worldAccess.placeSpring(x, y, z, def); return true;
                 }
+                return false;
             }
-        }
-        return bodyPlaced;
+        }, minX, maxX, minZ, maxZ, floorY, random, spring);
     }
 
     // Legacy body-placement test seam retained for previous D101 coverage.

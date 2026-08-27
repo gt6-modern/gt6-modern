@@ -44,15 +44,18 @@ public final class FluidSpringGameTests {
                 if (helper.getLevel().getBlockState(helper.absolutePos(above)).isAir()) {
                     throw new GameTestAssertException("Uncovered active source did not produce fluid");
                 }
+                // Replace the actual world BE before loading its saved tag: the
+                // restored instance, not the stale Java object, receives the tick.
                 var saved = spring.savePersistentData(helper.getLevel().registryAccess());
-                var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
-                    helper.getLevel().getBlockState(helper.absolutePos(source)));
+                helper.setBlock(source, Blocks.AIR);
+                helper.setBlock(source, Gt6Blocks.FLUID_SPRING.get());
+                var restored = (FluidSpringBlockEntity) helper.getBlockEntity(source);
                 restored.loadPersistentData(saved, helper.getLevel().registryAccess());
                 if (!restored.initialized() || !restored.state().active()) {
                     throw new GameTestAssertException("Active spring state did not survive real NBT load");
                 }
                 FluidSpringBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(source),
-                    helper.getLevel().getBlockState(helper.absolutePos(source)), spring, () -> 0);
+                    helper.getLevel().getBlockState(helper.absolutePos(source)), restored, () -> 0);
                 BlockPos north = helper.absolutePos(above.north());
                 if (helper.getLevel().getBlockState(north).isAir()) {
                     throw new GameTestAssertException("Second production did not use first NORTH neighbour");
@@ -68,8 +71,12 @@ public final class FluidSpringGameTests {
         var spring = (FluidSpringBlockEntity) helper.getBlockEntity(source);
         spring.initialize(OverworldFluidSprings.springs().get(5));
         helper.setBlock(source.above(), Blocks.STONE);
+        helper.getLevel().getChunkAt(helper.absolutePos(source)).setUnsaved(false);
         helper.startSequence().thenIdle(21).thenExecute(() -> {
             if (!spring.state().active()) throw new GameTestAssertException("Solid cover did not activate source");
+            if (!helper.getLevel().getChunkAt(helper.absolutePos(source)).isUnsaved()) {
+                throw new GameTestAssertException("Activation did not mark the containing chunk dirty");
+            }
             var tag = spring.savePersistentData(helper.getLevel().registryAccess());
             var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
                 helper.getLevel().getBlockState(helper.absolutePos(source)));

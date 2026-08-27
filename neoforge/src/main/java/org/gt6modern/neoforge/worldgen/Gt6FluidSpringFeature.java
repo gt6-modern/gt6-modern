@@ -105,7 +105,7 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
      * deepslate fallback stone; the modern direct translation is vanilla
      * deepslate).
      */
-    private static void placeBody(
+    static void placeBody(
         WorldGenLevel level,
         ChunkPos chunk,
         int floorY,
@@ -123,55 +123,53 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
             }
         }
         BlockState bodyState = bodyBlock.defaultBlockState();
-        int minX = chunk.getMinBlockX();
-        int minZ = chunk.getMinBlockZ();
-        int maxX = chunk.getMaxBlockX();
-        int maxZ = chunk.getMaxBlockZ();
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        for (int i = 0; i <= 6; i++) {
-            for (int x = minX + i; x <= maxX - i; x++) {
-                for (int z = minZ + i; z <= maxZ - i; z++) {
-                    target.set(x, floorY + i + 1, z);
-                    BlockState above = level.getBlockState(target);
-                    if (!above.isSolidRender(level, target) && level.ensureCanWrite(target)) {
-                        level.setBlock(
-                            target, Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS
-                        );
-                    }
-                    if (i > 0) {
-                        target.set(x, floorY + i, z);
-                        // Legacy L75 overwrites whatever occupies the body
-                        // cell (stone included) with the fluid block.
-                        if (level.ensureCanWrite(target)) {
-                            level.setBlock(target, bodyState, Block.UPDATE_CLIENTS);
-                        }
-                    }
-                    // Exact legacy L77-L79 order: every i>2 cell consumes the
-                    // roll before testing whether its floor is still bedrock.
-                    if (spring.hasSpringFluid() && i > 2 && random.nextInt(16) == 0) {
-                        target.set(x, floorY, z);
-                        if (level.getBlockState(target).is(Blocks.BEDROCK)
-                            && level.ensureCanWrite(target)) {
-                            placeInitializedSpring(level, target, spring);
-                        }
-                    }
-                }
+        FluidSpringBodyScheduler.placeBody(new FluidSpringBodyScheduler.Access() {
+            private BlockPos pos(int x, int y, int z) { return new BlockPos(x, y, z); }
+            @Override public boolean isSolid(int x, int y, int z) {
+                BlockPos pos = pos(x, y, z); return level.getBlockState(pos).isSolidRender(level, pos);
             }
-        }
+            @Override public boolean canWrite(int x, int y, int z) { return level.ensureCanWrite(pos(x, y, z)); }
+            @Override public boolean setSeal(int x, int y, int z) {
+                return level.setBlock(pos(x, y, z), Blocks.DEEPSLATE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            @Override public boolean setBody(int x, int y, int z) {
+                return level.setBlock(pos(x, y, z), bodyState, Block.UPDATE_CLIENTS);
+            }
+            @Override public boolean isBedrock(int x, int y, int z) { return level.getBlockState(pos(x, y, z)).is(Blocks.BEDROCK); }
+            @Override public boolean placeSpring(int x, int y, int z, FluidSpringDefinition def) {
+                BlockPos pos = pos(x, y, z); return level.ensureCanWrite(pos) && placeInitializedSpring(level, pos, def);
+            }
+        }, chunk.getMinBlockX(), chunk.getMaxBlockX(), chunk.getMinBlockZ(), chunk.getMaxBlockZ(), floorY, random, spring);
     }
 
     /** Atomic floor replacement: an unavailable BE restores the original bedrock. */
     static boolean placeInitializedSpring(WorldGenLevel level, BlockPos pos, FluidSpringDefinition spring) {
-        BlockState original = level.getBlockState(pos);
-        if (!original.is(Blocks.BEDROCK) || !level.setBlock(pos,
-                org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get().defaultBlockState(),
-                Block.UPDATE_CLIENTS)) return false;
-        if (level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source) {
+        return placeInitializedSpring(new SpringWorldAccess() {
+            @Override public BlockState blockState() { return level.getBlockState(pos); }
+            @Override public boolean setBlock(BlockState state) { return level.setBlock(pos, state, Block.UPDATE_CLIENTS); }
+            @Override public FluidSpringBlockEntity blockEntity() {
+                return level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source ? source : null;
+            }
+        }, org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get().defaultBlockState(), spring);
+    }
+
+    static boolean placeInitializedSpring(SpringWorldAccess access, BlockState springBlock,
+                                          FluidSpringDefinition spring) {
+        BlockState original = access.blockState();
+        if (!original.is(Blocks.BEDROCK) || !access.setBlock(springBlock)) return false;
+        FluidSpringBlockEntity source = access.blockEntity();
+        if (source != null) {
             source.initialize(spring);
             return true;
         }
-        level.setBlock(pos, original, Block.UPDATE_CLIENTS);
+        access.setBlock(original);
         return false;
+    }
+
+    interface SpringWorldAccess {
+        BlockState blockState();
+        boolean setBlock(BlockState state);
+        FluidSpringBlockEntity blockEntity();
     }
 
     private static long chunkSeed(
