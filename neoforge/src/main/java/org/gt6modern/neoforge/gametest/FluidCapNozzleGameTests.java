@@ -109,7 +109,7 @@ public final class FluidCapNozzleGameTests {
     @GameTest(template = TEMPLATE)
     public void realInvarAndStainlessDrumsExposeAllFacesAndKeepAcidPolicyDistinct(GameTestHelper helper) {
         BlockPos invar = new BlockPos(2, 1, 1), stainless = new BlockPos(2, 1, 3);
-        BlockPos invarNozzle = placeDrumAndNozzle(helper, invar, INVAR_DRUM, PLASTIC_CAP_NOZZLE);
+        BlockPos invarNozzle = placeDrumAndNozzle(helper, invar, INVAR_DRUM, STAINLESS_CAP_NOZZLE);
         BlockPos stainlessNozzle = placeDrumAndNozzle(helper, stainless, STAINLESS_DRUM, PLASTIC_CAP_NOZZLE);
         for (BlockPos pos : java.util.List.of(invar, stainless)) {
             if (helper.getLevel().getCapability(
@@ -133,6 +133,11 @@ public final class FluidCapNozzleGameTests {
             }
         }
         Item acid = Gt6Items.fluidBuckets().get(ACID_GAS_BUCKET).get();
+        FluidCapNozzleBlock stainlessNozzleDefinition = (FluidCapNozzleBlock) Gt6Blocks.machineBlocks()
+            .get(STAINLESS_CAP_NOZZLE).get();
+        if (!FluidCapNozzleTransfer.isAllowed(stainlessNozzleDefinition.definition(), fluid("hydrosulfuric_acid"))) {
+            throw new GameTestAssertException("stainless cap-nozzle must admit acid gas to test host policy");
+        }
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(acid));
         helper.useBlock(invarNozzle, player);
         if (!player.getMainHandItem().is(acid) || invarTank.getFluidInTank(0).getAmount() != 1_000) {
