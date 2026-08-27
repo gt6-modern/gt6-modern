@@ -1294,14 +1294,6 @@ Do not record routine implementation details.
 
 ### D105 — W-F2b colored clay pits: four stable streams reuse the W-F2a replay adapter and exact legacy CC0 blocks
 
-### D106 — W-E1 fluid spring source BlockEntity closes the current eight-definition regeneration lane
-
-- **Date:** 2026-08-27
-- **Task:** T127G-W-E1-FLUID-SPRING-TE
-- **Decision:** A generated-only, indestructible full-cube `gt6modern:fluid_spring` BlockEntity owns a strict schema-1 definition identity, fluid identity, payload and active flag. It exposes no item, loot or `FluidHandler`: it replaces world fluid blocks exactly as the legacy MTE does. At each generated body cell in `i -> x -> z` order, `i > 2` consumes `nextInt(16)` before testing floor bedrock; a successful roll replaces that floor block with an initialized source. Inactive sources activate only on `gameTime % 20 == 1` when the cell above is non-liquid and immediately attempt production; active sources roll `1/payload` every tick and never deactivate. Source-style production uses NORTH/SOUTH/WEST/EAST and supports only the current eight source-block definitions. Indicator grass, foreign-dimension registrations, legacy finite-fluid metadata behavior, exact art/screenshots and configuration gates remain pending.
-- **Legacy behavior:** `WorldgenFluidSpring.java` L72-L80; `MultiTileEntityFluidSpring.java` L49-L109; `Loader_Worldgen.java` L782-L788/L797.
-- **Intentional differences:** The finite `BlockFluidFinite` branch is not implemented because no current catalog definition resolves to it; modern block/BE registration and NBT replace the legacy multi-tile registry.
-
 - **Status:** Accepted
 - **Date:** 2026-08-26
 - **Task:** T127G-W-F2b
@@ -1310,6 +1302,16 @@ Do not record routine implementation details.
 - **Legacy behavior:** `Loader_Worldgen.java` L584-L597 (shared chance and five default-T clean-install registrations); `WorldgenPit.java` L47-L80 (chance, biome, shape anchor and column scan) and L83-L131 (48×48 mask); `BlockDiggable.java` L48-L65 (meta names/material identities), L115-L124 (four-count drops), L142-L145 (shovel/ground behavior); `MultiItemFood.java` L124-L128 (catalog item identities).
 - **Intentional differences:** (a) Each modern pit uses a stable per-registration salt instead of consuming one shared mutable 1.7.10 `Random`; this preserves deterministic chunk-order independence while the explicit modifier ordering preserves overlap precedence. (b) PFAA's loaded-only four pit registrations and its global 1/512 divider remain optional-mod scope; clean-install modern stays 1/320. (c) Default-F `pit.clay.red` remains parity by absence. Mud/Turf behavior, recipes, drying/smelting/mortar/sifting, plant support, bumble detection and optional-mod biome-name parity are unchanged or deferred by scope.
 - **Tests or evidence:** `OverworldColoredClayPitsTest` locks the four lines/identities/salts and selected fixed-seed coordinates while retaining W-F2a fixtures; codec and feature tests cover target/salt round trip, rejection, exact target/non-target classification and unchanged scan rules. `ColoredClayPitResourcesTest` locks block/BlockItem/drop mapping, four complete configured/placed/modifier graphs, five-ID order, resource families, locale presence, shovel tags, source/destination byte equality and the four SHA-256/byte locks. Datagen idempotence and final full-build evidence are recorded in the task report.
+
+### D106 — W-E1 fluid spring source BlockEntity closes the current eight-definition regeneration lane
+
+- **Status:** Accepted implementation; pending independent PR review
+- **Date:** 2026-08-27
+- **Task:** T127G-W-E1-FLUID-SPRING-TE
+- **Decision:** A generated-only, indestructible full-cube `gt6modern:fluid_spring` BlockEntity owns a strict schema-1 definition identity, fluid identity, payload and active flag. It exposes no item, loot or `FluidHandler`: it replaces world fluid blocks exactly as the legacy MTE does. At each generated body cell in `i -> x -> z` order, `i > 2` consumes `nextInt(16)` before testing floor bedrock; a successful roll replaces that floor block with an initialized source. Inactive sources activate only on `gameTime % 20 == 1` when the cell above is non-liquid and immediately attempt production; active sources roll `1/payload` every tick and never deactivate. Source-style production uses NORTH/SOUTH/WEST/EAST and supports only the current eight source-block definitions. Indicator grass, foreign-dimension registrations, legacy finite-fluid metadata behavior, exact art/screenshots and configuration gates remain pending.
+- **Legacy behavior:** `WorldgenFluidSpring.java` L72-L80; `MultiTileEntityFluidSpring.java` L49-L109; `Loader_Worldgen.java` L782-L788/L797.
+- **Intentional differences:** The finite `BlockFluidFinite` branch is not implemented because no current catalog definition resolves to it; modern block/BE registration and NBT replace the legacy multi-tile registry.
+- **Tests or evidence:** core literal state tests, eight-definition registry identity test, resource generation lock, feature mutation tests and a targeted real ServerLevel/GameTest are required before merge.
 
 ### D102 — W-I3b Nether surface racks and in-scope NetherCrystals material deferral
 

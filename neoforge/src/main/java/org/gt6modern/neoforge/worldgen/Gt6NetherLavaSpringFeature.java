@@ -33,10 +33,9 @@ import org.gt6modern.core.worldgen.NetherLavaSprings;
  * deepslate exists in the Nether and none may leak, D100).</p>
  *
  * <p>Same deferrals as the Overworld spring (D096/D100): the infinite
- * spring TileEntity (machine domain) and the indicator type (1,
- * yellow/brown grass — no plantable surface in the Nether) are not
- * placed. Body-only: vanilla lava (the legacy body block is
- * {@code Blocks.lava} with meta 0).</p>
+ * spring source and its body are placed; indicator type (1, yellow/brown
+ * grass — no plantable surface in the Nether) remains pending. The body is
+ * vanilla lava (the legacy body block is {@code Blocks.lava} with meta 0).</p>
  */
 public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
@@ -95,12 +94,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
             }
             @Override public void placeSpring(int x, int y, int z, FluidSpringDefinition spring) {
                 BlockPos pos = new BlockPos(x, y, z);
-                if (level.ensureCanWrite(pos) && level.setBlock(pos,
-                        org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get()
-                            .defaultBlockState(), Block.UPDATE_CLIENTS)
-                    && level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source) {
-                    source.initialize(spring);
-                }
+                if (level.ensureCanWrite(pos)) Gt6FluidSpringFeature.placeInitializedSpring(level, pos, spring);
             }
         };
         // Legacy L66-L67: the spring requires bedrock at the chunk center
@@ -181,7 +175,7 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         return bodyPlaced;
     }
 
-    // Legacy body-only test seam retained for the previous D101 coverage.
+    // Legacy body-placement test seam retained for previous D101 coverage.
     static boolean placeBody(LavaPlacementAccess access, int minX, int maxX, int minZ, int maxZ,
                              int floorY, BlockState bodyState) {
         return placeBody(access, minX, maxX, minZ, maxZ, floorY, bodyState,

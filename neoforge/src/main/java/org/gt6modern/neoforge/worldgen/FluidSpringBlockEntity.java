@@ -19,8 +19,8 @@ import org.gt6modern.core.worldgen.FluidSpringDefinition;
 import org.gt6modern.core.worldgen.FluidSpringState;
 import org.gt6modern.core.worldgen.NetherLavaSprings;
 import org.gt6modern.core.worldgen.OverworldFluidSprings;
-import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /** Server-authoritative source production; deliberately exposes no FluidHandler. */
 public final class FluidSpringBlockEntity extends BlockEntity {
@@ -46,17 +46,19 @@ public final class FluidSpringBlockEntity extends BlockEntity {
                                   FluidSpringBlockEntity spring) {
         if (spring.state == null) return;
         BlockPos above = pos.above();
+        boolean wasActive = spring.state.active();
         boolean produce = spring.state.tick(level.getGameTime(),
             level.getFluidState(above).isEmpty() == false,
             () -> level.random.nextInt(Math.toIntExact(spring.state.definition().springFluidAmountMb())));
-        if (produce && spring.produce(level, pos, spring.state.definition())) {
+        if (!wasActive && spring.state.active()) {
             spring.setChanged();
             level.sendBlockUpdated(pos, blockState, blockState, Block.UPDATE_CLIENTS);
         }
+        if (produce) spring.produce(level, pos, spring.state.definition());
     }
 
     private boolean produce(Level level, BlockPos pos, FluidSpringDefinition definition) {
-        Block source = sourceBlock(definition.springFluid());
+        Block source = sourceBlock(definition);
         if (source == null) return false;
         BlockPos above = pos.above();
         BlockState current = level.getBlockState(above);
@@ -80,12 +82,15 @@ public final class FluidSpringBlockEntity extends BlockEntity {
         return false;
     }
 
-    private static Block sourceBlock(FluidId id) {
+    static Block sourceBlock(FluidSpringDefinition definition) {
+        FluidId id = definition.springFluid();
         if ("minecraft".equals(id.value().namespace()) && "lava".equals(id.value().path())) {
             return Blocks.LAVA;
         }
-        try { return Gt6Fluids.source(id).get().defaultFluidState().createLegacyBlock().getBlock(); }
-        catch (IllegalArgumentException ignored) { return null; }
+        // The current catalog's six GT-owned sources are their registered
+        // LiquidBlocks. Do not use Fluid#createLegacyBlock: these fluid
+        // properties deliberately have no block supplier and that API returns AIR.
+        return Gt6Blocks.fluidBodyBlock(definition.bodyBlock());
     }
     private static List<FluidSpringDefinition> catalog() {
         List<FluidSpringDefinition> entries = new ArrayList<>(OverworldFluidSprings.springs());

@@ -21,7 +21,7 @@ import org.gt6modern.core.fluid.FluidId;
  * vanilla block). The legacy infinite-source config gates
  * ({@code GenerateInfiniteOilSources}/{@code GenerateInfiniteGasSources})
  * only zero the TE payload - the body always generates - so the payload
- * carries the default-on values and the TE itself is deferred anyway.</p>
+ * carries the default-on values consumed by the D106 generated source.</p>
  */
 public final class OverworldFluidSprings {
     private static final List<FluidSpringDefinition> SPRINGS = List.of(

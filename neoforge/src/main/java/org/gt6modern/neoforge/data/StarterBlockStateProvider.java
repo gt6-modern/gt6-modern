@@ -20,6 +20,10 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        // Generated-only spring source: D106's temporary full-cube visual
+        // deliberately has no item model because the block has no BlockItem.
+        simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
+            models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
         ));

@@ -153,17 +153,27 @@ public final class Gt6FluidSpringFeature extends Feature<NoneFeatureConfiguratio
                     if (spring.hasSpringFluid() && i > 2 && random.nextInt(16) == 0) {
                         target.set(x, floorY, z);
                         if (level.getBlockState(target).is(Blocks.BEDROCK)
-                            && level.ensureCanWrite(target)
-                            && level.setBlock(target, org.gt6modern.neoforge.registration.Gt6Blocks
-                                .FLUID_SPRING.get().defaultBlockState(), Block.UPDATE_CLIENTS)) {
-                            if (level.getBlockEntity(target) instanceof FluidSpringBlockEntity source) {
-                                source.initialize(spring);
-                            }
+                            && level.ensureCanWrite(target)) {
+                            placeInitializedSpring(level, target, spring);
                         }
                     }
                 }
             }
         }
+    }
+
+    /** Atomic floor replacement: an unavailable BE restores the original bedrock. */
+    static boolean placeInitializedSpring(WorldGenLevel level, BlockPos pos, FluidSpringDefinition spring) {
+        BlockState original = level.getBlockState(pos);
+        if (!original.is(Blocks.BEDROCK) || !level.setBlock(pos,
+                org.gt6modern.neoforge.registration.Gt6Blocks.FLUID_SPRING.get().defaultBlockState(),
+                Block.UPDATE_CLIENTS)) return false;
+        if (level.getBlockEntity(pos) instanceof FluidSpringBlockEntity source) {
+            source.initialize(spring);
+            return true;
+        }
+        level.setBlock(pos, original, Block.UPDATE_CLIENTS);
+        return false;
     }
 
     private static long chunkSeed(
