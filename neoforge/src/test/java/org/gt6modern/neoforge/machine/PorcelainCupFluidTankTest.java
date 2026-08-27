@@ -13,6 +13,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.PorcelainCupState;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.junit.jupiter.api.Test;
 
 class PorcelainCupFluidTankTest {
@@ -64,6 +65,8 @@ class PorcelainCupFluidTankTest {
         PorcelainCupItemFluidHandler first = new PorcelainCupItemFluidHandler(cup);
         assertEquals(250, first.fill(new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE));
         assertEquals(Component.literal("keep me"), cup.get(DataComponents.CUSTOM_NAME));
+        assertNotNull(cup.get(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get()));
+        assertEquals(1, cup.getMaxStackSize());
 
         PorcelainCupItemFluidHandler reloaded = new PorcelainCupItemFluidHandler(cup);
         assertEquals(250, reloaded.getFluidInTank(0).getAmount());
@@ -72,6 +75,11 @@ class PorcelainCupFluidTankTest {
         assertEquals(250, reloaded.drain(250, IFluidHandler.FluidAction.EXECUTE).getAmount());
         assertTrue(reloaded.getFluidInTank(0).isEmpty());
         assertEquals(Component.literal("keep me"), cup.get(DataComponents.CUSTOM_NAME));
-        assertThrows(IllegalArgumentException.class, () -> new PorcelainCupItemFluidHandler(new ItemStack(Items.BOWL, 2)));
+        PorcelainCupItemFluidHandler stacked = new PorcelainCupItemFluidHandler(
+            new ItemStack(Items.BOWL, 2)
+        );
+        assertEquals(0, stacked.fill(
+            new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE
+        ));
     }
 }

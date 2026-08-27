@@ -35,6 +35,8 @@ import org.gt6modern.neoforge.item.MaterialFormBlockItem;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MachineBlockItem;
+import org.gt6modern.neoforge.machine.PortableFluidMachineBlockItem;
+import org.gt6modern.neoforge.machine.PorcelainCupItemFluidHandler;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockItem;
 
@@ -334,9 +336,11 @@ public final class Gt6Items {
             }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
                 id.getPath(),
-                () -> new MachineBlockItem(
-                    block.get(), entry, new Item.Properties()
-                )
+                () -> Gt6Blocks.isPorcelainCup(entry)
+                    ? new PortableFluidMachineBlockItem(
+                        block.get(), entry, new Item.Properties()
+                    )
+                    : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate machine BlockItem: " + id);
@@ -568,6 +572,16 @@ public final class Gt6Items {
                 stack, COMPLETE_FLUID_CATALOG.fixedContainers()
             ),
             Items.GLASS_BOTTLE
+        );
+        ResourceLocation cupId = ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, "machine/fluid_tank/32739"
+        );
+        Supplier<? extends Item> cup = CATALOG_MACHINE_BLOCK_ITEMS.get(cupId);
+        if (cup == null) throw new IllegalStateException("Missing porcelain cup item: " + cupId);
+        event.registerItem(
+            Capabilities.FluidHandler.ITEM,
+            (stack, ignored) -> new PorcelainCupItemFluidHandler(stack),
+            cup.get()
         );
     }
 

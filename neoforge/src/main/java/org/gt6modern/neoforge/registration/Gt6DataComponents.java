@@ -7,6 +7,7 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.gt6modern.core.material.MaterialId;
 
 /** Stable namespaced semantic state carried by catalog-backed ItemStacks. */
@@ -22,6 +23,16 @@ public final class Gt6DataComponents {
             () -> DataComponentType.<String>builder()
                 .persistent(MATERIAL_ID_CODEC)
                 .networkSynchronized(ByteBufCodecs.STRING_UTF8)
+                .build()
+        );
+
+    /** Immutable, codec-backed contents carried by portable catalog fluid containers. */
+    public static final Supplier<DataComponentType<SimpleFluidContent>> PORTABLE_FLUID_CONTENT =
+        Gt6Registries.DATA_COMPONENT_TYPES.register(
+            "portable_fluid_content",
+            () -> DataComponentType.<SimpleFluidContent>builder()
+                .persistent(SimpleFluidContent.CODEC)
+                .networkSynchronized(SimpleFluidContent.STREAM_CODEC)
                 .build()
         );
 

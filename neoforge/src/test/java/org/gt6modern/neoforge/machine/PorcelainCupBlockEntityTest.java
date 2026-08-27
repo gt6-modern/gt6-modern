@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+import org.junit.jupiter.api.Test;
+
+class PorcelainCupBlockEntityTest {
+    @Test void topTapBoundaryAndItemBlockRoundTripAreLossless() {
+        PorcelainCupBlock block = (PorcelainCupBlock) Gt6Blocks.machineBlocks().values().stream()
+            .map(java.util.function.Supplier::get)
+            .filter(PorcelainCupBlock.class::isInstance)
+            .findFirst().orElseThrow();
+        PorcelainCupBlockEntity original = new PorcelainCupBlockEntity(
+            BlockPos.ZERO, block.defaultBlockState()
+        );
+        assertNotNull(original.fluidTapTarget(Direction.UP));
+        assertNull(original.fluidTapTarget(Direction.NORTH));
+        assertEquals(250, original.fluidHandler(Direction.NORTH).fill(
+            new FluidStack(Fluids.WATER, 400), IFluidHandler.FluidAction.EXECUTE
+        ));
+
+        ItemStack dropped = new ItemStack(block);
+        dropped.set(DataComponents.CUSTOM_NAME, Component.literal("keep item metadata"));
+        original.writeToItem(dropped);
+        assertEquals(1, dropped.getMaxStackSize());
+        assertNotNull(dropped.get(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get()));
+
+        PorcelainCupBlockEntity restored = new PorcelainCupBlockEntity(
+            new BlockPos(1, 0, 0), block.defaultBlockState()
+        );
+        restored.loadFromItem(dropped);
+        FluidStack contents = restored.fluidHandler(Direction.UP).getFluidInTank(0);
+        assertEquals(250, contents.getAmount());
+        assertTrue(contents.is(Fluids.WATER));
+        assertEquals(Component.literal("keep item metadata"), dropped.get(DataComponents.CUSTOM_NAME));
+    }
+}

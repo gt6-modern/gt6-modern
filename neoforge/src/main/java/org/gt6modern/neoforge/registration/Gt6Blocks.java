@@ -23,6 +23,7 @@ import org.gt6modern.neoforge.machine.FluidFunnelBlock;
 import org.gt6modern.neoforge.machine.FluidCapNozzleBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
+import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -61,6 +62,7 @@ public final class Gt6Blocks {
     );
     private static final java.util.Set<Integer> BAROMETER_GAS_CYLINDER_LEGACY_IDS =
         java.util.Set.of(32055, 32056, 32057, 32078);
+    private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
@@ -307,7 +309,8 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isRotationalPump(entry)
+            if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
+                || isRotationalPump(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)
                 || isFluidCapNozzle(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -338,6 +341,15 @@ public final class Gt6Blocks {
                             parseFloat(entry.resistance(), 6.0F)
                         )
                         .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isPorcelainCup(entry) ? new PorcelainCupBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.STONE)
                         .noOcclusion(),
                     entry
                 ) : isBarometerGasCylinder(entry) ? new BarometerGasCylinderBlock(
@@ -415,6 +427,11 @@ public final class Gt6Blocks {
             && BAROMETER_GAS_CYLINDER_LEGACY_IDS.contains(entry.legacyId());
     }
 
+    public static boolean isPorcelainCup(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && PORCELAIN_CUP_LEGACY_IDS.contains(entry.legacyId());
+    }
+
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_PUMP
             && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
@@ -468,6 +485,18 @@ public final class Gt6Blocks {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (!isBarometerGasCylinder(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+
+    public static Set<Block> porcelainCupBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isPorcelainCup(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

@@ -16,7 +16,7 @@ import org.gt6modern.core.machine.MachineFamily;
  * family translation keys suffixed with the legacy numeric id (e.g. "Basic Processing
  * Machine 20001"). Per-variant localised names are T127H presentation work.
  */
-public final class MachineBlockItem extends BlockItem {
+public class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
 
     public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {

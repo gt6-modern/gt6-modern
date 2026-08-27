@@ -14,6 +14,7 @@ import org.gt6modern.neoforge.machine.BarometerGasCylinderBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
+import org.gt6modern.neoforge.machine.PorcelainCupBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
@@ -31,6 +32,13 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "measuring_pot",
             () -> new BlockEntityType<>(MeasuringPotBlockEntity::new, Gt6Blocks.measuringPotBlocks(), null)
+        );
+    public static final Supplier<BlockEntityType<PorcelainCupBlockEntity>> PORCELAIN_CUP =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "porcelain_cup",
+            () -> new BlockEntityType<>(
+                PorcelainCupBlockEntity::new, Gt6Blocks.porcelainCupBlocks(), null
+            )
         );
     public static final Supplier<BlockEntityType<BarometerGasCylinderBlockEntity>>
         BAROMETER_GAS_CYLINDER = Gt6Registries.BLOCK_ENTITY_TYPES.register(
@@ -164,6 +172,11 @@ public final class Gt6BlockEntities {
                     "gt6modern", "measuring_pot"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(MEASURING_POT.get()))) {
                 throw new IllegalStateException("Measuring Pot BlockEntity registry mismatch");
+            }
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "porcelain_cup"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(PORCELAIN_CUP.get()))) {
+                throw new IllegalStateException("Porcelain Cup BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "barometer_gas_cylinder"

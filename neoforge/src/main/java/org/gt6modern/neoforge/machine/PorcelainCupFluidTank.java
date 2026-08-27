@@ -73,5 +73,22 @@ final class PorcelainCupFluidTank implements IFluidHandler {
         }
         state.restore(new PorcelainCupSnapshot(tag.getInt(SCHEMA), contents));
     }
+    FluidStack portableContents() {
+        return getFluidInTank(0);
+    }
+    void loadPortable(FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            state.restore(PorcelainCupSnapshot.empty());
+            return;
+        }
+        Optional<FluidVolume> contents = adapter.toCore(stack);
+        if (contents.isEmpty() || !allowed.test(stack)
+                || contents.orElseThrow().amountMb() > PorcelainCupDefinition.CAPACITY_MB) {
+            throw new IllegalArgumentException("Invalid portable porcelain cup contents");
+        }
+        state.restore(new PorcelainCupSnapshot(
+            PorcelainCupSnapshot.CURRENT_SCHEMA_VERSION, contents
+        ));
+    }
     private static void requireTank(int tank) { if (tank != 0) throw new IndexOutOfBoundsException("Fluid tank index: " + tank); }
 }
