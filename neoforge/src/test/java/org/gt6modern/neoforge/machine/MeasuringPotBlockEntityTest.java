@@ -72,6 +72,33 @@ class MeasuringPotBlockEntityTest {
         assertUnchangedAfterLoad(restored, overMax);
     }
 
+    @Test
+    void tapSourceIsHorizontalExclusiveAndRestoresBeforeReleasingCapability() {
+        MeasuringPotBlockEntity pot = pot();
+        IFluidHandler top = pot.fluidHandler(Direction.UP);
+        assertEquals(1_000, top.fill(
+            new FluidStack(Fluids.WATER, 1_000), IFluidHandler.FluidAction.EXECUTE
+        ));
+        assertNull(pot.openFluidTapSource(Direction.UP));
+
+        try (FluidTapTransactionalSource source = pot.openFluidTapSource(Direction.EAST)) {
+            assertNotNull(source);
+            assertNull(pot.openFluidTapSource(Direction.WEST));
+            assertEquals(0, top.fill(
+                new FluidStack(Fluids.WATER, 1), IFluidHandler.FluidAction.SIMULATE
+            ));
+            assertTrue(top.drain(1, IFluidHandler.FluidAction.SIMULATE).isEmpty());
+            FluidStack drained = source.drain(400, IFluidHandler.FluidAction.EXECUTE);
+            assertEquals(400, drained.getAmount());
+            source.restoreExactly(drained);
+        }
+
+        assertEquals(1_000, top.drain(1_000, IFluidHandler.FluidAction.SIMULATE).getAmount());
+        try (FluidTapTransactionalSource reopened = pot.openFluidTapSource(Direction.WEST)) {
+            assertNotNull(reopened);
+        }
+    }
+
     private static MeasuringPotBlockEntity pot() {
         MeasuringPotBlock block = (MeasuringPotBlock) Gt6Blocks.machineBlocks().values().stream()
             .map(java.util.function.Supplier::get)

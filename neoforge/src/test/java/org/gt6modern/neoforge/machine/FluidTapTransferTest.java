@@ -107,6 +107,22 @@ class FluidTapTransferTest {
     }
 
     @Test
+    void heldContainerPreviewProducesTheResultWithoutDrainingTheSource() {
+        TapSource source = new TapSource(1_000);
+        source.fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1_000),
+            IFluidHandler.FluidAction.EXECUTE);
+
+        var preview = FluidTapTransfer.previewHeldContainer(
+            FluidTapDefinition.forLegacyId(32728), source,
+            new net.minecraft.world.item.ItemStack(Items.BUCKET, 16)
+        );
+        assertTrue(preview.transferred());
+        assertEquals(1_000, preview.transferredMb());
+        assertTrue(preview.filledContainer().is(Items.WATER_BUCKET));
+        assertEquals(1_000, source.getFluidInTank(0).getAmount());
+    }
+
+    @Test
     void magicCryotheumIsAcceptedButCatalogGasAndBothPlasmasAreNotDrained() {
         for (int tapId : new int[] {32728, 32732}) {
             TapSource cryotheum = source("gt6modern:cryotheum", 100);

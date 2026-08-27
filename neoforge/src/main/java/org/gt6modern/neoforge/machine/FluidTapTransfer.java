@@ -60,6 +60,27 @@ public final class FluidTapTransfer {
         return transferred == 0 ? HeldContainerFill.none() : new HeldContainerFill(target.getContainer(), transferred);
     }
 
+    /**
+     * Builds the one-item result without mutating the source. The returned isolated item copy
+     * lets the controller prove that player inventory has room before the real source drain.
+     */
+    public static HeldContainerFill previewHeldContainer(
+        FluidTapDefinition tap,
+        IFluidHandler source,
+        net.minecraft.world.item.ItemStack heldStack
+    ) {
+        if (source == null || heldStack == null || heldStack.isEmpty()) return HeldContainerFill.none();
+        FluidStack offered = source.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        if (offered.isEmpty() || !isAllowed(tap, offered)) return HeldContainerFill.none();
+        net.minecraft.world.item.ItemStack one = heldStack.copyWithCount(1);
+        IFluidHandlerItem target = FluidUtil.getFluidHandler(one).orElse(null);
+        if (target == null) return HeldContainerFill.none();
+        int transferred = target.fill(offered, IFluidHandler.FluidAction.EXECUTE);
+        return transferred <= 0
+            ? HeldContainerFill.none()
+            : new HeldContainerFill(target.getContainer(), transferred);
+    }
+
     /** Legacy voiding-item branch: intentionally bypasses gas and acid eligibility. */
     public static int voidAll(IFluidHandler source) {
         if (source == null) return 0;
@@ -134,7 +155,7 @@ public final class FluidTapTransfer {
         return materialUnitAmount.isPresent() ? materialUnitAmount : OptionalLong.of(250);
     }
 
-    private static boolean isAllowed(FluidTapDefinition tap, FluidStack offered) {
+    public static boolean isAllowed(FluidTapDefinition tap, FluidStack offered) {
         boolean catalogAcid = Gt6Fluids.idOf(offered.getFluid())
             .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
             .map(LegacyTapFluidClassification::isCatalogAcid)

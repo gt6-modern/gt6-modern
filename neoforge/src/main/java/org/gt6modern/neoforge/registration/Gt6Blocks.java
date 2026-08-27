@@ -16,6 +16,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.machine.CrusherBlock;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
+import org.gt6modern.neoforge.machine.FluidTapBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
@@ -56,6 +57,9 @@ public final class Gt6Blocks {
     );
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
+    );
+    private static final java.util.Set<Integer> FLUID_TAP_LEGACY_IDS = java.util.Set.of(
+        32080, 32728, 32729, 32730, 32731, 32732
     );
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
@@ -288,7 +292,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry) || isRotationalPump(entry)) continue;
+            if (isMeasuringPot(entry) || isRotationalPump(entry) || isFluidTap(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -327,6 +331,15 @@ public final class Gt6Blocks {
                         )
                         .sound(SoundType.METAL),
                     entry
+                ) : isFluidTap(entry) ? new FluidTapBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 5.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -352,6 +365,11 @@ public final class Gt6Blocks {
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_PUMP
             && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static boolean isFluidTap(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_TAP_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static Set<Block> rotationalPumpBlocks() {

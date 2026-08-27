@@ -14,12 +14,16 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Server-owned state for the four cataloged measuring-pot blocks. */
-public final class MeasuringPotBlockEntity extends BlockEntity {
+public final class MeasuringPotBlockEntity extends BlockEntity
+    implements FluidTapHost, FluidTapFillableHost {
     private static final String DATA = "gt6modern_measuring_pot";
     private static final String MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
     private final MeasuringPotState state = new MeasuringPotState();
-    private final MeasuringPotFluidTank tank = new MeasuringPotFluidTank(state, this::setChanged);
+    private boolean tapSessionOpen;
+    private final MeasuringPotFluidTank tank = new MeasuringPotFluidTank(
+        state, this::setChanged, () -> !tapSessionOpen
+    );
 
     public MeasuringPotBlockEntity(BlockPos pos, BlockState blockState) {
         super(Gt6BlockEntities.MEASURING_POT.get(), pos, blockState);
@@ -28,6 +32,18 @@ public final class MeasuringPotBlockEntity extends BlockEntity {
 
     public MeasuringPotState state() { return state; }
     public IFluidHandler fluidHandler(Direction side) { return side == Direction.UP ? tank : null; }
+
+    @Override
+    public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        if (side == null || !side.getAxis().isHorizontal() || tapSessionOpen) return null;
+        tapSessionOpen = true;
+        return new TapSession();
+    }
+
+    @Override
+    public IFluidHandler fluidTapTarget(Direction side) {
+        return side == Direction.UP && !tapSessionOpen ? tank : null;
+    }
 
     public long adjustLimit(boolean horizontalFace, boolean holdingItem, double hitY, boolean sneaking) {
         long before = state.limitMb();
@@ -55,6 +71,45 @@ public final class MeasuringPotBlockEntity extends BlockEntity {
             tank.load(data);
         } catch (IllegalArgumentException ignored) {
             // Fail closed: leave this freshly constructed state untouched and let the chunk load.
+        }
+    }
+
+    private final class TapSession implements FluidTapTransactionalSource {
+        private boolean closed;
+
+        @Override public int getTanks() { requireOpen(); return tank.getTanks(); }
+        @Override public net.neoforged.neoforge.fluids.FluidStack getFluidInTank(int index) {
+            requireOpen(); return tank.getFluidInTank(index);
+        }
+        @Override public int getTankCapacity(int index) { requireOpen(); return tank.getTankCapacity(index); }
+        @Override public boolean isFluidValid(int index, net.neoforged.neoforge.fluids.FluidStack stack) {
+            requireOpen(); return false;
+        }
+        @Override public int fill(
+            net.neoforged.neoforge.fluids.FluidStack stack, IFluidHandler.FluidAction action
+        ) {
+            requireOpen(); return 0;
+        }
+        @Override public net.neoforged.neoforge.fluids.FluidStack drain(
+            net.neoforged.neoforge.fluids.FluidStack stack, IFluidHandler.FluidAction action
+        ) {
+            requireOpen(); return tank.drainForTap(stack, action);
+        }
+        @Override public net.neoforged.neoforge.fluids.FluidStack drain(
+            int maximum, IFluidHandler.FluidAction action
+        ) {
+            requireOpen(); return tank.drainForTap(maximum, action);
+        }
+        @Override public void restoreExactly(net.neoforged.neoforge.fluids.FluidStack stack) {
+            requireOpen(); tank.restoreForTapExactly(stack);
+        }
+        @Override public void close() {
+            if (closed) return;
+            closed = true;
+            tapSessionOpen = false;
+        }
+        private void requireOpen() {
+            if (closed || !tapSessionOpen) throw new IllegalStateException("Closed fluid tap source session");
         }
     }
 }
