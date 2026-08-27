@@ -39,8 +39,13 @@ public final class FluidFunnelBlock extends Block {
     public NamespacedId machineId() { return machineId; }
     public FluidFunnelDefinition definition() { return definition; }
     @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getClickedFace().getOpposite();
-        return facing == Direction.UP ? null : defaultBlockState().setValue(FACING, facing);
+        Direction facing = facingTowardHost(context.getClickedFace());
+        return facing == null ? null : defaultBlockState().setValue(FACING, facing);
+    }
+    public static Direction facingTowardHost(Direction clickedFace) {
+        if (clickedFace == null) return null;
+        Direction towardHost = clickedFace.getOpposite();
+        return towardHost == Direction.UP ? null : towardHost;
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
@@ -67,7 +72,7 @@ public final class FluidFunnelBlock extends Block {
             IFluidHandlerItem previewContainer = isolatedHandler(held);
             if (previewContainer == null) return;
             FluidFunnelTransfer.Result preview = FluidFunnelTransfer.preview(
-                held, previewContainer, target
+                definition, held, previewContainer, target
             );
             if (preview.transferredMb() == 0) return;
             boolean replaceHand = held.getCount() == 1;
@@ -75,9 +80,9 @@ public final class FluidFunnelBlock extends Block {
 
             IFluidHandlerItem container = isolatedHandler(held);
             if (container == null) return;
-            FluidFunnelTransfer.Result result = FluidFunnelTransfer.transfer(held, container, target);
+            FluidFunnelTransfer.Result result = FluidFunnelTransfer.transfer(definition, held, container, target);
             if (!sameResult(preview, result)) {
-                if (result.transferredMb() > 0) rollbackTarget(target, offered, result.transferredMb());
+                if (result.transferredMb() > 0) rollbackTarget(target, result.transferredFluid());
                 throw new IllegalStateException("Held fluid container changed after funnel preflight");
             }
             if (replaceHand) {
@@ -86,8 +91,8 @@ public final class FluidFunnelBlock extends Block {
                 return;
             }
             ItemStack output = result.producedContainer().copy();
-            if (output.isEmpty() || !(player.getInventory().add(output) && output.isEmpty())) {
-                rollbackTarget(target, offered, result.transferredMb());
+            if (!output.isEmpty() && !(player.getInventory().add(output) && output.isEmpty())) {
+                rollbackTarget(target, result.transferredFluid());
                 return;
             }
             // Legacy consumes a filled container in creative as well; preserving it would dupe fluid.
@@ -104,6 +109,7 @@ public final class FluidFunnelBlock extends Block {
         FluidFunnelTransfer.Result actual
     ) {
         return expected.transferredMb() == actual.transferredMb()
+            && FluidStack.isSameFluidSameComponents(expected.transferredFluid(), actual.transferredFluid())
             && ItemStack.isSameItemSameComponents(
                 expected.remainingHeld(), actual.remainingHeld()
             )
@@ -116,20 +122,18 @@ public final class FluidFunnelBlock extends Block {
 
     private static void rollbackTarget(
         FluidFunnelTransactionalTarget target,
-        FluidStack offered,
-        int transferredMb
+        FluidStack inserted
     ) {
-        FluidStack inserted = offered.copyWithAmount(transferredMb);
         FluidStack removed = target.removeExactly(inserted);
         if (removed.isEmpty()
             || !FluidStack.isSameFluidSameComponents(inserted, removed)
-            || removed.getAmount() != transferredMb) {
+            || removed.getAmount() != inserted.getAmount()) {
             throw new IllegalStateException("Fluid funnel target rollback failed");
         }
     }
 
     private static boolean canStore(Inventory inventory, ItemStack stack) {
-        return !stack.isEmpty()
-            && (inventory.getSlotWithRemainingSpace(stack) >= 0 || inventory.getFreeSlot() >= 0);
+        return stack.isEmpty()
+            || inventory.getSlotWithRemainingSpace(stack) >= 0 || inventory.getFreeSlot() >= 0;
     }
 }

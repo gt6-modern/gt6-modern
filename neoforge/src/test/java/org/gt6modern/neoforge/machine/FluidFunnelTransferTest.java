@@ -31,6 +31,19 @@ class FluidFunnelTransferTest {
     }
 
     @Test
+    void stackedDisposableFullContainersConsumeOneWithoutRequiringAnEmptyOutputSlot() {
+        MutableContainer container = new MutableContainer(fluid("minecraft:water", 1_000), false, 1_000, true);
+        TestTarget target = new TestTarget(1_000, 1_000, false);
+
+        var result = FluidFunnelTransfer.transfer(new ItemStack(Items.BUCKET, 2), container, target);
+
+        assertEquals(1_000, result.transferredMb());
+        assertEquals(1, result.remainingHeld().getCount());
+        assertTrue(result.producedContainer().isEmpty());
+        assertEquals(1_000, target.storedMb);
+    }
+
+    @Test
     void previewMutatesOnlyItsIsolatedContainerAndNeverTheTarget() {
         MutableContainer container = new MutableContainer(
             fluid("minecraft:water", 1_000), false, 1_000
@@ -169,11 +182,17 @@ class FluidFunnelTransferTest {
         private final boolean allowPartial;
         private final int executeDrainLimit;
         private ItemStack container = new ItemStack(Items.BUCKET);
+        private final boolean disappearsWhenEmpty;
 
         private MutableContainer(FluidStack contents, boolean allowPartial, int executeDrainLimit) {
+            this(contents, allowPartial, executeDrainLimit, false);
+        }
+
+        private MutableContainer(FluidStack contents, boolean allowPartial, int executeDrainLimit, boolean disappearsWhenEmpty) {
             this.contents = contents.copy();
             this.allowPartial = allowPartial;
             this.executeDrainLimit = executeDrainLimit;
+            this.disappearsWhenEmpty = disappearsWhenEmpty;
         }
 
         private int amount() {
@@ -238,7 +257,8 @@ class FluidFunnelTransferTest {
             if (action == FluidAction.EXECUTE) {
                 int remaining = amount() - drained;
                 contents = remaining == 0 ? FluidStack.EMPTY : contents.copyWithAmount(remaining);
-                if (contents.isEmpty()) container = new ItemStack(Items.GLASS_BOTTLE);
+                if (contents.isEmpty()) container = disappearsWhenEmpty
+                    ? ItemStack.EMPTY : new ItemStack(Items.GLASS_BOTTLE);
             }
             return result;
         }

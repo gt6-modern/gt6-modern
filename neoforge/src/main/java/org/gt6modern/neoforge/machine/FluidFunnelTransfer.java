@@ -50,13 +50,23 @@ public final class FluidFunnelTransfer {
         IFluidHandlerItem container,
         FluidFunnelTransactionalTarget target
     ) {
+        return transfer(null, held, container, target);
+    }
+
+    /** The definition is deliberately checked in the same handler which performs the drain. */
+    public static Result transfer(
+        FluidFunnelDefinition definition,
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target
+    ) {
         Objects.requireNonNull(held, "held");
         Objects.requireNonNull(container, "container");
         Objects.requireNonNull(target, "target");
         if (held.isEmpty()) return Result.notTransferred(held);
 
         FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-        if (offered.isEmpty()) return Result.notTransferred(held);
+        if (offered.isEmpty() || definition != null && !isAllowed(definition, offered)) return Result.notTransferred(held);
         int simulated = Math.min(offered.getAmount(), target.fill(offered, true));
         if (simulated <= 0) return Result.notTransferred(held);
 
@@ -77,13 +87,23 @@ public final class FluidFunnelTransfer {
         IFluidHandlerItem container,
         FluidFunnelTransactionalTarget target
     ) {
+        return preview(null, held, container, target);
+    }
+
+    /** Preview rechecks eligibility to prevent a classifier/preview/execute handler drift. */
+    public static Result preview(
+        FluidFunnelDefinition definition,
+        ItemStack held,
+        IFluidHandlerItem container,
+        FluidFunnelTransactionalTarget target
+    ) {
         Objects.requireNonNull(held, "held");
         Objects.requireNonNull(container, "container");
         Objects.requireNonNull(target, "target");
         if (held.isEmpty()) return Result.notTransferred(held);
 
         FluidStack offered = container.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
-        if (offered.isEmpty()) return Result.notTransferred(held);
+        if (offered.isEmpty() || definition != null && !isAllowed(definition, offered)) return Result.notTransferred(held);
         int simulated = Math.max(0, Math.min(offered.getAmount(), target.fill(offered, true)));
         if (simulated == 0) return Result.notTransferred(held);
         if (simulated < offered.getAmount() && held.getCount() != 1) {
@@ -95,9 +115,9 @@ public final class FluidFunnelTransfer {
         if (simulated == offered.getAmount()) {
             ItemStack remaining = held.copy();
             remaining.shrink(1);
-            return new Result(simulated, remaining, container.getContainer().copy());
+            return new Result(requested, remaining, container.getContainer().copy());
         }
-        return new Result(simulated, container.getContainer().copy(), ItemStack.EMPTY);
+        return new Result(requested, container.getContainer().copy(), ItemStack.EMPTY);
     }
 
     private static Result moveAll(
@@ -122,7 +142,7 @@ public final class FluidFunnelTransfer {
         }
         ItemStack remaining = held.copy();
         remaining.shrink(1);
-        return new Result(offered.getAmount(), remaining, container.getContainer().copy());
+        return new Result(offered, remaining, container.getContainer().copy());
     }
 
     private static Result movePartial(
@@ -145,7 +165,7 @@ public final class FluidFunnelTransfer {
             rollbackTarget(target, requested);
             return Result.notTransferred(held);
         }
-        return new Result(requested.getAmount(), container.getContainer().copy(), ItemStack.EMPTY);
+        return new Result(requested, container.getContainer().copy(), ItemStack.EMPTY);
     }
 
     private static int executeTarget(FluidFunnelTransactionalTarget target, FluidStack offered) {
@@ -183,15 +203,18 @@ public final class FluidFunnelTransfer {
             && expected.getAmount() == actual.getAmount();
     }
 
-    public record Result(int transferredMb, ItemStack remainingHeld, ItemStack producedContainer) {
+    public record Result(FluidStack transferredFluid, ItemStack remainingHeld, ItemStack producedContainer) {
         public Result {
-            if (transferredMb < 0) throw new IllegalArgumentException("transferredMb must not be negative");
+            transferredFluid = Objects.requireNonNull(transferredFluid, "transferredFluid").copy();
             remainingHeld = Objects.requireNonNull(remainingHeld, "remainingHeld").copy();
             producedContainer = Objects.requireNonNull(producedContainer, "producedContainer").copy();
         }
 
+        public int transferredMb() { return transferredFluid.getAmount(); }
+        @Override public FluidStack transferredFluid() { return transferredFluid.copy(); }
+
         private static Result notTransferred(ItemStack held) {
-            return new Result(0, held, ItemStack.EMPTY);
+            return new Result(FluidStack.EMPTY, held, ItemStack.EMPTY);
         }
     }
 }

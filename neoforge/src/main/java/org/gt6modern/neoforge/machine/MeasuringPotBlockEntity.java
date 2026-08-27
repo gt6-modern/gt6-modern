@@ -56,8 +56,8 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     }
 
     @Override public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side) {
-        if (side != Direction.UP || tapSessionOpen) return null;
-        tapSessionOpen = true;
+        if (side != Direction.UP || attachmentSessionOpen) return null;
+        attachmentSessionOpen = true;
         return new FunnelSession();
     }
 
@@ -140,6 +140,10 @@ public final class MeasuringPotBlockEntity extends BlockEntity
         @Override public int fill(net.neoforged.neoforge.fluids.FluidStack stack, boolean simulate) {
             requireOpen();
             if (used) return 0;
+            // The core measuring-pot model has no component persistence. Reject before mutation.
+            if (!net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(
+                stack, new net.neoforged.neoforge.fluids.FluidStack(stack.getFluid(), stack.getAmount())
+            )) return 0;
             int filled = tank.fillInternal(stack, simulate
                 ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
             if (!simulate && filled > 0) used = true;
@@ -174,10 +178,10 @@ public final class MeasuringPotBlockEntity extends BlockEntity
         @Override public void close() {
             if (closed) return;
             closed = true;
-            tapSessionOpen = false;
+            attachmentSessionOpen = false;
         }
         private void requireOpen() {
-            if (closed || !tapSessionOpen) {
+            if (closed || !attachmentSessionOpen) {
                 throw new IllegalStateException("Closed fluid funnel target session");
             }
         }

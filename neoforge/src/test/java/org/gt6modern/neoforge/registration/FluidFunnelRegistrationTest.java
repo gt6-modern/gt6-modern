@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Direction;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.neoforge.machine.FluidFunnelBlock;
 import org.junit.jupiter.api.Test;
@@ -23,5 +24,14 @@ class FluidFunnelRegistrationTest {
             assertEquals(entry.legacyId(), block.definition().legacyId());
             assertFalse(Gt6BlockEntities.familyType(entry.family()).isValid(block.defaultBlockState()));
         }
+    }
+
+    @Test void placementDirectionNeverPermitsTowardHostUp() {
+        assertEquals(Direction.DOWN, FluidFunnelBlock.facingTowardHost(Direction.UP));
+        assertEquals(Direction.SOUTH, FluidFunnelBlock.facingTowardHost(Direction.NORTH));
+        assertEquals(Direction.WEST, FluidFunnelBlock.facingTowardHost(Direction.EAST));
+        assertEquals(Direction.NORTH, FluidFunnelBlock.facingTowardHost(Direction.SOUTH));
+        assertEquals(Direction.EAST, FluidFunnelBlock.facingTowardHost(Direction.WEST));
+        assertEquals(null, FluidFunnelBlock.facingTowardHost(Direction.DOWN));
     }
 }
