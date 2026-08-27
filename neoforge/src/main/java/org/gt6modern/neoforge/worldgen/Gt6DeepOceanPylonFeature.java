@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import java.util.List;
 import java.util.Random;
+import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -72,22 +74,43 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
         }
         BlockState prismarineState = prismarine.defaultBlockState();
         BlockState oreState = resolveOreTarget(dark);
-        boolean placed = false;
         BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        for (var placement : placements) {
+        return applyMirroredBodies(placements, (placement, oreWrite) -> {
             target.set(
                 anchor.getX() + placement.dx(),
                 anchor.getY() + placement.dy(),
                 anchor.getZ() + placement.dz()
             );
             if (!level.ensureCanWrite(target)) {
-                continue;
+                return false;
             }
-            // Legacy WD.set on the chunk overwrites whatever is there.
-            level.setBlock(target, prismarineState, Block.UPDATE_CLIENTS);
-            placed = true;
-            if (placement.oreRoll() && oreState != null) {
-                level.setBlock(target, oreState, Block.UPDATE_CLIENTS);
+            BlockState state = oreWrite ? oreState : prismarineState;
+            return state != null && level.setBlock(target, state, Block.UPDATE_CLIENTS);
+        });
+    }
+
+    /**
+     * Replays each upper/lower mirrored body in legacy write order: both
+     * prismarine writes first, followed by the optional ore write at the upper
+     * coordinate. This order is observable for the l=0 ring, where the two
+     * mirrored coordinates are identical; writing ore before the lower body
+     * would immediately overwrite it with prismarine.
+     */
+    static boolean applyMirroredBodies(
+        List<DeepOceanPylonPlanner.Placement> placements,
+        BiPredicate<DeepOceanPylonPlanner.Placement, Boolean> writer
+    ) {
+        if ((placements.size() & 1) != 0) {
+            throw new IllegalArgumentException("Pylon placements must be mirrored pairs");
+        }
+        boolean placed = false;
+        for (int index = 0; index < placements.size(); index += 2) {
+            var upper = placements.get(index);
+            var lower = placements.get(index + 1);
+            placed |= writer.test(upper, false);
+            placed |= writer.test(lower, false);
+            if (upper.oreRoll()) {
+                writer.test(upper, true);
             }
         }
         return placed;
