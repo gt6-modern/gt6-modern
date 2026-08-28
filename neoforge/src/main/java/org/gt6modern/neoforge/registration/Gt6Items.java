@@ -38,6 +38,7 @@ import org.gt6modern.neoforge.machine.MachineBlockItem;
 import org.gt6modern.neoforge.machine.PortableFluidMachineBlockItem;
 import org.gt6modern.neoforge.machine.PorcelainCupItemFluidHandler;
 import org.gt6modern.neoforge.machine.CeramicJugItemFluidHandler;
+import org.gt6modern.neoforge.machine.ThermosItemFluidHandler;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockItem;
 
@@ -347,6 +348,8 @@ public final class Gt6Items {
                         block.get(), entry, new Item.Properties(),
                         CeramicJugItemFluidHandler::isValidPlacementState
                     )
+                    : Gt6Blocks.isThermos(entry)
+                    ? new PortableFluidMachineBlockItem(block.get(), entry, new Item.Properties(), ThermosItemFluidHandler::isValidPlacementState)
                     : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
@@ -600,6 +603,10 @@ public final class Gt6Items {
             (stack, ignored) -> new CeramicJugItemFluidHandler(stack),
             jug.get()
         );
+        ResourceLocation thermosId = ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "machine/fluid_tank/32737");
+        Supplier<? extends Item> thermos = CATALOG_MACHINE_BLOCK_ITEMS.get(thermosId);
+        if (thermos == null) throw new IllegalStateException("Missing thermos item: " + thermosId);
+        event.registerItem(Capabilities.FluidHandler.ITEM, (stack, ignored) -> new ThermosItemFluidHandler(stack), thermos.get());
     }
 
     private static void validateRuntimeRegistry() {

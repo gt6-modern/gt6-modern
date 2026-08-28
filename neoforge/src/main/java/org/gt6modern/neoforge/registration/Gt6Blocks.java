@@ -25,6 +25,7 @@ import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
+import org.gt6modern.neoforge.machine.ThermosBlock;
 import org.gt6modern.neoforge.machine.BronzeDrumBlock;
 import org.gt6modern.neoforge.machine.RotationalPumpBlock;
 import org.gt6modern.neoforge.machine.HandCrankBlock;
@@ -67,7 +68,9 @@ public final class Gt6Blocks {
         java.util.Set.of(32055, 32056, 32057, 32078);
     private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
     private static final java.util.Set<Integer> CERAMIC_JUG_LEGACY_IDS = java.util.Set.of(32740);
-    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS = java.util.Set.of(32102, 32064, 32716);
+    private static final java.util.Set<Integer> THERMOS_LEGACY_IDS = java.util.Set.of(32737);
+    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS =
+        java.util.Set.of(32102, 32064, 32716);
     private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
         16001, 16002, 16003, 16004
     );
@@ -316,7 +319,7 @@ public final class Gt6Blocks {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
-                || isCeramicJug(entry)
+                || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
                 || isRotationalPump(entry)
                 || isHandCrank(entry)
@@ -370,6 +373,8 @@ public final class Gt6Blocks {
                         .sound(SoundType.STONE)
                         .noOcclusion(),
                     entry
+                ) : isThermos(entry) ? new ThermosBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), entry
                 ) : isBronzeDrum(entry) ? new BronzeDrumBlock(
                     BlockBehaviour.Properties.of().strength(
                         parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
@@ -467,6 +472,7 @@ public final class Gt6Blocks {
         return entry.family() == MachineFamily.FLUID_TANK
             && CERAMIC_JUG_LEGACY_IDS.contains(entry.legacyId());
     }
+    public static boolean isThermos(MachineCatalogEntry entry) { return entry.family() == MachineFamily.FLUID_TANK && THERMOS_LEGACY_IDS.contains(entry.legacyId()); }
     public static boolean isBronzeDrum(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_TANK
             && BRONZE_DRUM_LEGACY_IDS.contains(entry.legacyId());
@@ -570,6 +576,16 @@ public final class Gt6Blocks {
                 entry.id().namespace(), entry.id().path()
             );
             result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+    public static Set<Block> thermosBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isThermos(entry)) continue;
+            result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            )).get());
         }
         return Set.copyOf(result);
     }
