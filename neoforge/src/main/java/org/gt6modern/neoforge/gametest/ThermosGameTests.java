@@ -157,6 +157,42 @@ public final class ThermosGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE)
+    public void productionFunnelRejectsFullInventoryThenReopensWithoutFluidLoss(GameTestHelper helper) {
+        BlockPos thermosPos = new BlockPos(5, 1, 3);
+        BlockPos funnelPos = thermosPos.above();
+        helper.setBlock(thermosPos, Gt6Blocks.machineBlocks().get(THERMOS).get().defaultBlockState());
+        helper.setBlock(funnelPos, Gt6Blocks.machineBlocks().get(FUNNEL).get().defaultBlockState()
+            .setValue(FluidFunnelBlock.FACING, Direction.DOWN));
+        ThermosBlockEntity thermos = (ThermosBlockEntity) helper.getBlockEntity(thermosPos);
+        Player opening = helper.makeMockPlayer(GameType.SURVIVAL);
+        opening.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        helper.useBlock(funnelPos, opening);
+        FluidStack before = thermos.state().contents().orElseThrow().amountMb() == 1_000
+            ? new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1_000) : FluidStack.EMPTY;
+        if (before.isEmpty()) throw new GameTestAssertException("opening funnel fill failed");
+
+        Player full = helper.makeMockPlayer(GameType.SURVIVAL);
+        for (int slot = 0; slot < 36; slot++) {
+            full.getInventory().setItem(slot, new ItemStack(net.minecraft.world.item.Items.STONE, 64));
+        }
+        full.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET, 2));
+        helper.useBlock(funnelPos, full);
+        if (!full.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET)
+            || full.getMainHandItem().getCount() != 2
+            || thermos.state().contents().orElseThrow().amountMb() != before.getAmount()) {
+            throw new GameTestAssertException("full-inventory funnel preflight mutated container or Thermos");
+        }
+        full.getInventory().setItem(0, ItemStack.EMPTY);
+        full.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        helper.useBlock(funnelPos, full);
+        if (!full.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)
+            || thermos.state().contents().orElseThrow().amountMb() != 2_000) {
+            throw new GameTestAssertException("funnel session did not reopen after preflight rejection");
+        }
+        helper.succeed();
+    }
+
     private static UseOnContext context(GameTestHelper helper, Player player, BlockPos anchor) {
         BlockPos absolute = helper.absolutePos(anchor);
         return new UseOnContext(player, InteractionHand.MAIN_HAND,
