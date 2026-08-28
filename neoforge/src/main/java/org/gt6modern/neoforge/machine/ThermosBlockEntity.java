@@ -151,8 +151,10 @@ public final class ThermosBlockEntity extends BlockEntity implements FluidTapFil
         public void close() {
             if (!closed) {
                 closed = true;
-                funnelOpen = false;
-                ++epoch;
+                if (funnelOpen && epoch == openedEpoch) {
+                    funnelOpen = false;
+                    ++epoch;
+                }
             }
         }
     }

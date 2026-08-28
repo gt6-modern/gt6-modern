@@ -25,6 +25,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.machine.ThermosBlockEntity;
+import org.gt6modern.neoforge.machine.FluidFunnelBlock;
+import org.gt6modern.neoforge.machine.FluidTapBlock;
+import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
@@ -36,6 +39,12 @@ public final class ThermosGameTests {
         "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation THERMOS =
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32737");
+    private static final ResourceLocation POT =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
+    private static final ResourceLocation FUNNEL =
+        ResourceLocation.parse("gt6modern:machine/placeable/32723");
+    private static final ResourceLocation TAP =
+        ResourceLocation.parse("gt6modern:machine/placeable/32728");
 
     @GameTest(template = TEMPLATE)
     public void registeredThermosIsSneakOnlyTopOnlyAndPreservesDropPayload(GameTestHelper helper) {
@@ -104,6 +113,39 @@ public final class ThermosGameTests {
             throw new GameTestAssertException("thermos did not produce its exact portable drop");
         }
         assertSamePayload(FluidUtil.getFluidHandler(drops.getFirst()).orElse(null), namedWater);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void productionFunnelAndTapUseOnlyTheThermosTopRoute(GameTestHelper helper) {
+        BlockPos thermos = new BlockPos(3, 1, 3);
+        BlockPos funnel = thermos.above();
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        helper.setBlock(thermos, Gt6Blocks.machineBlocks().get(THERMOS).get().defaultBlockState());
+        helper.setBlock(funnel, Gt6Blocks.machineBlocks().get(FUNNEL).get().defaultBlockState()
+            .setValue(FluidFunnelBlock.FACING, Direction.DOWN));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        helper.useBlock(funnel, player);
+        ThermosBlockEntity filled = (ThermosBlockEntity) helper.getBlockEntity(thermos);
+        if (filled.state().contents().orElseThrow().amountMb() != 1_000) {
+            throw new GameTestAssertException("production funnel did not commit to Thermos top");
+        }
+
+        BlockPos tap = thermos.above();
+        BlockPos source = tap.north();
+        helper.setBlock(source, Gt6Blocks.machineBlocks().get(POT).get().defaultBlockState());
+        IFluidHandler sourceTank = ((MeasuringPotBlockEntity) helper.getBlockEntity(source))
+            .fluidHandler(Direction.UP);
+        if (sourceTank == null || sourceTank.fill(new FluidStack(
+            net.minecraft.world.level.material.Fluids.WATER, 1_000), IFluidHandler.FluidAction.EXECUTE
+        ) != 1_000) throw new GameTestAssertException("tap source setup failed");
+        helper.setBlock(tap, Gt6Blocks.machineBlocks().get(TAP).get().defaultBlockState()
+            .setValue(FluidTapBlock.FACING, Direction.NORTH));
+        helper.useBlock(tap, player);
+        if (!sourceTank.getFluidInTank(0).isEmpty()
+            || filled.state().contents().orElseThrow().amountMb() != 2_000) {
+            throw new GameTestAssertException("production tap did not commit through Thermos top route");
+        }
         helper.succeed();
     }
 

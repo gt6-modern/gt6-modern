@@ -30,7 +30,7 @@ public final class ThermosItemFluidHandler implements IFluidHandlerItem {
         boolean hasContents = item.has(Gt6DataComponents.PORTABLE_FLUID_CONTENT.get());
         boolean hasMarker = item.has(Gt6DataComponents.PORTABLE_FLUID_MACHINE_SCHEMA.get());
         if (hasContents != hasMarker) return false;
-        if (!hasContents) return item.getCount() <= item.getMaxStackSize();
+        if (!hasContents) return item.getCount() <= 16 && item.getMaxStackSize() == 16;
         if (item.getCount() != 1 || !Integer.valueOf(1).equals(item.get(DataComponents.MAX_STACK_SIZE))) return false;
         return new ThermosItemFluidHandler(item).reload();
     }
