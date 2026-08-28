@@ -36,6 +36,16 @@ public final class Gt6DataComponents {
                 .build()
         );
 
+    /** Machine-bound schema marker paired with portable fluid contents. */
+    public static final Supplier<DataComponentType<String>> PORTABLE_FLUID_MACHINE_SCHEMA =
+        Gt6Registries.DATA_COMPONENT_TYPES.register(
+            "portable_fluid_machine_schema",
+            () -> DataComponentType.<String>builder()
+                .persistent(Codec.STRING)
+                .networkSynchronized(ByteBufCodecs.STRING_UTF8)
+                .build()
+        );
+
     private Gt6DataComponents() {
     }
 

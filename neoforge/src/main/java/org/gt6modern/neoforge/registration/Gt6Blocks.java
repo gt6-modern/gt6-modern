@@ -579,7 +579,16 @@ public final class Gt6Blocks {
         }
         return Set.copyOf(result);
     }
-    public static Set<Block> thermosBlocks() { return machineBlocks().entrySet().stream().filter(e -> e.getKey().getPath().endsWith("/32737")).map(e -> e.getValue().get()).collect(java.util.stream.Collectors.toSet()); }
+    public static Set<Block> thermosBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isThermos(entry)) continue;
+            result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            )).get());
+        }
+        return Set.copyOf(result);
+    }
     public static Set<Block> bronzeDrumBlocks() {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
