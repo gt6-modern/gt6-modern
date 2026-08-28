@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
@@ -20,9 +21,9 @@ import org.junit.jupiter.api.Test;
 
 class ThermosBlockEntityTest {
     private ThermosBlock block() {
-        return (ThermosBlock) Gt6Blocks.machineBlocks().entrySet().stream()
-            .filter(entry -> entry.getKey().getPath().endsWith("/32737"))
-            .findFirst().orElseThrow().getValue().get();
+        return (ThermosBlock) Gt6Blocks.machineBlocks().get(
+            ResourceLocation.parse("gt6modern:machine/fluid_tank/32737")
+        ).get();
     }
 
     private ThermosBlockEntity thermos() {

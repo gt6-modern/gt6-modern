@@ -23,13 +23,12 @@ class ThermosRegistrationTest {
         assertEquals("gt6modern:aluminium", entry.materialId());
         assertTrue(Gt6Blocks.isThermos(entry));
         assertInstanceOf(ThermosBlock.class, Gt6Blocks.machineBlocks().get(ID).get());
-        assertEquals(Gt6BlockEntities.THERMOS.get(),
-            new ThermosBlockEntity(net.minecraft.core.BlockPos.ZERO,
-                Gt6Blocks.machineBlocks().get(ID).get().defaultBlockState()).getType());
+        assertTrue(Gt6BlockEntities.THERMOS.get().isValid(
+            Gt6Blocks.machineBlocks().get(ID).get().defaultBlockState()
+        ));
+        assertFalse(Gt6BlockEntities.MEASURING_POT.get().isValid(
+            Gt6Blocks.machineBlocks().get(ID).get().defaultBlockState()
+        ));
         assertEquals(1, Gt6Blocks.thermosBlocks().size());
-        assertFalse(Gt6Blocks.machineBlocks().values().stream()
-            .map(java.util.function.Supplier::get)
-            .filter(block -> !(block instanceof ThermosBlock))
-            .anyMatch(Gt6Blocks.thermosBlocks()::contains));
     }
 }

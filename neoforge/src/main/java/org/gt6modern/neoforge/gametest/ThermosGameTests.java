@@ -130,6 +130,10 @@ public final class ThermosGameTests {
         if (filled.state().contents().orElseThrow().amountMb() != 1_000) {
             throw new GameTestAssertException("production funnel did not commit to Thermos top");
         }
+        if (!player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)
+            || player.getMainHandItem().getCount() != 1) {
+            throw new GameTestAssertException("production funnel did not conserve the emptied bucket");
+        }
 
         BlockPos tap = thermos.above();
         BlockPos source = tap.north();
@@ -141,7 +145,15 @@ public final class ThermosGameTests {
         ) != 1_000) throw new GameTestAssertException("tap source setup failed");
         helper.setBlock(tap, Gt6Blocks.machineBlocks().get(TAP).get().defaultBlockState()
             .setValue(FluidTapBlock.FACING, Direction.NORTH));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         helper.useBlock(tap, player);
+        FluidStack sourceAfter = sourceTank.getFluidInTank(0);
+        long thermosAfter = filled.state().contents().orElseThrow().amountMb();
+        if (sourceAfter.getAmount() != 750 || thermosAfter != 1_250
+            || sourceAfter.getAmount() + thermosAfter != 2_000
+            || !sourceAfter.is(net.minecraft.world.level.material.Fluids.WATER)) {
+            throw new GameTestAssertException("empty-hand tap did not conserve exact 250 mB water");
+        }
         helper.succeed();
     }
 
