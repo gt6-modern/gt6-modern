@@ -9,15 +9,17 @@ import org.gt6modern.neoforge.machine.BronzeDrumBlock;
 import org.junit.jupiter.api.Test;
 
 class BronzeDrumRegistrationTest {
-    @Test void exactLegacy32102IsTheOnlyDedicatedBronzeDrumRuntime() {
-        var entry = MachineCatalog.loadDefault().entries().stream()
-            .filter(candidate -> candidate.legacyId() == 32102).findFirst().orElseThrow();
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path());
-        var block = Gt6Blocks.machineBlocks().get(id).get();
-        assertTrue(Gt6Blocks.isBronzeDrum(entry));
-        assertInstanceOf(BronzeDrumBlock.class, block);
-        assertTrue(Gt6BlockEntities.BRONZE_DRUM.get().isValid(block.defaultBlockState()));
-        assertFalse(Gt6BlockEntities.familyType(entry.family()).isValid(block.defaultBlockState()));
-        assertEquals(1, Gt6Blocks.bronzeDrumBlocks().size());
+    @Test void threeExactLegacyMetalDrumsShareOnlyTheDedicatedRuntime() {
+        for (int legacyId : java.util.List.of(32102, 32064, 32716)) {
+            var entry = MachineCatalog.loadDefault().entries().stream()
+                .filter(candidate -> candidate.legacyId() == legacyId).findFirst().orElseThrow();
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path());
+            var block = Gt6Blocks.machineBlocks().get(id).get();
+            assertTrue(Gt6Blocks.isBronzeDrum(entry));
+            assertInstanceOf(BronzeDrumBlock.class, block);
+            assertTrue(Gt6BlockEntities.BRONZE_DRUM.get().isValid(block.defaultBlockState()));
+            assertFalse(Gt6BlockEntities.familyType(entry.family()).isValid(block.defaultBlockState()));
+        }
+        assertEquals(3, Gt6Blocks.bronzeDrumBlocks().size());
     }
 }

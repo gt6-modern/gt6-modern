@@ -12,16 +12,23 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.BronzeDrumSnapshot;
 import org.gt6modern.core.machine.BronzeDrumState;
+import org.gt6modern.core.machine.BronzeDrumDefinition;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
-/** Server-authoritative tank and cap-nozzle target for exact legacy entry 32102. */
+/** Server-authoritative tank and cap-nozzle target for the first metal-drum family. */
 public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCapNozzleHost {
     private static final String DATA = "gt6modern_bronze_drum", MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
-    private final BronzeDrumState state = new BronzeDrumState();
-    private final BronzeDrumFluidTank tank = new BronzeDrumFluidTank(state, this::setChanged);
-    public BronzeDrumBlockEntity(BlockPos pos, BlockState blockState) { super(Gt6BlockEntities.BRONZE_DRUM.get(), pos, blockState); machineId = ((BronzeDrumBlock) blockState.getBlock()).machineId(); }
+    private final BronzeDrumState state;
+    private final BronzeDrumFluidTank tank;
+    public BronzeDrumBlockEntity(BlockPos pos, BlockState blockState) {
+        super(Gt6BlockEntities.BRONZE_DRUM.get(), pos, blockState);
+        machineId = ((BronzeDrumBlock) blockState.getBlock()).machineId();
+        var definition = BronzeDrumDefinition.forLegacyId(Integer.parseInt(machineId.path().substring(machineId.path().lastIndexOf('/') + 1)));
+        state = new BronzeDrumState(definition);
+        tank = new BronzeDrumFluidTank(state, definition, this::setChanged);
+    }
     /** Legacy barrel exposes its one tank on all six faces and through unsided automation. */
     public IFluidHandler fluidHandler(Direction ignored) { return tank; }
     @Override public FluidCapNozzleTransactionalTarget openFluidCapNozzleTarget(Direction side) {

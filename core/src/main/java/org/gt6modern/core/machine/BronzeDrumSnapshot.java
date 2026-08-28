@@ -4,7 +4,7 @@ package org.gt6modern.core.machine;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Versioned persistence boundary owned solely by legacy Bronze Drum 32102. */
+/** Versioned persistence boundary for the Bronze/Invar/Stainless metal-drum family. */
 public record BronzeDrumSnapshot(int schemaVersion, Optional<CeramicJugFluid> contents) {
     public static final int CURRENT_SCHEMA_VERSION = 1;
 

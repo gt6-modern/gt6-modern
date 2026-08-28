@@ -23,6 +23,22 @@ class BronzeDrumDefinitionTest {
         assertEquals(0, state.insert(lava, false));
         assertEquals(64_000, state.contents().orElseThrow().amountMb());
     }
+    @Test void metalDrumFamilyLocksExactIdsStrictBoundsAndAcidDifference() {
+        assertEquals(32064, BronzeDrumDefinition.INVAR.legacyId());
+        assertEquals(32716, BronzeDrumDefinition.STAINLESS_STEEL.legacyId());
+        assertTrue(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2390)));
+        assertFalse(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2391)));
+        assertTrue(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2426)));
+        assertFalse(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2427)));
+        var acid = new BronzeDrumDefinition.FluidProperties(false, false, true, false, 300);
+        assertFalse(BronzeDrumDefinition.INVAR.allows(acid));
+        assertTrue(BronzeDrumDefinition.STAINLESS_STEEL.allows(acid));
+        for (var definition : java.util.List.of(BronzeDrumDefinition.INVAR, BronzeDrumDefinition.STAINLESS_STEEL)) {
+            assertFalse(definition.allows(new BronzeDrumDefinition.FluidProperties(true, false, false, false, 300)));
+            assertFalse(definition.allows(new BronzeDrumDefinition.FluidProperties(false, true, false, false, 300)));
+            assertFalse(definition.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, true, 300)));
+        }
+    }
     @Test void ownsAnIndependentVersionedSnapshotBoundary() {
         BronzeDrumState state = new BronzeDrumState();
         assertEquals(1_000, state.insert(fluid("nitrogen", 1_000), false));

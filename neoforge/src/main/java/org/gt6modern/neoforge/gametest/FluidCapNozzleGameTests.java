@@ -39,6 +39,10 @@ public final class FluidCapNozzleGameTests {
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
     private static final ResourceLocation BRONZE_DRUM =
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32102");
+    private static final ResourceLocation INVAR_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32064");
+    private static final ResourceLocation STAINLESS_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32716");
     private static final ResourceLocation STAINLESS_CAP_NOZZLE =
         ResourceLocation.parse("gt6modern:machine/placeable/32060");
     private static final ResourceLocation NITROGEN_BUCKET =
@@ -99,6 +103,50 @@ public final class FluidCapNozzleGameTests {
         helper.useBlock(acidNozzle, player);
         assertUnchanged(player, acidGas, acidTank, 0,
             "acid-proof nozzle must pass acid gas to bronze host rejection");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void realInvarAndStainlessDrumsExposeAllFacesAndKeepAcidPolicyDistinct(GameTestHelper helper) {
+        BlockPos invar = new BlockPos(2, 1, 1), stainless = new BlockPos(2, 1, 3);
+        BlockPos invarNozzle = placeDrumAndNozzle(helper, invar, INVAR_DRUM, STAINLESS_CAP_NOZZLE);
+        BlockPos stainlessNozzle = placeDrumAndNozzle(helper, stainless, STAINLESS_DRUM, PLASTIC_CAP_NOZZLE);
+        for (BlockPos pos : java.util.List.of(invar, stainless)) {
+            if (helper.getLevel().getCapability(
+                    Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), null
+                ) == null) {
+                throw new GameTestAssertException("metal drum lacks unsided capability");
+            }
+            for (Direction side : Direction.values()) if (helper.getLevel().getCapability(
+                    Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), side) == null) {
+                throw new GameTestAssertException("metal drum lacks face capability: " + side);
+            }
+        }
+        IFluidHandler invarTank = drumTank(helper, invar), stainlessTank = drumTank(helper, stainless);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        Item acid = Gt6Items.fluidBuckets().get(ACID_GAS_BUCKET).get();
+        FluidCapNozzleBlock stainlessNozzleDefinition = (FluidCapNozzleBlock) Gt6Blocks.machineBlocks()
+            .get(STAINLESS_CAP_NOZZLE).get();
+        if (!FluidCapNozzleTransfer.isAllowed(stainlessNozzleDefinition.definition(), fluid("hydrosulfuric_acid"))) {
+            throw new GameTestAssertException("stainless cap-nozzle must admit acid gas to test host policy");
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(acid));
+        helper.useBlock(invarNozzle, player);
+        if (!player.getMainHandItem().is(acid) || !invarTank.getFluidInTank(0).isEmpty()) {
+            throw new GameTestAssertException("Invar host rejection consumed the player container");
+        }
+        Item nitrogen = Gt6Items.fluidBuckets().get(NITROGEN_BUCKET).get();
+        for (BlockPos nozzle : java.util.List.of(invarNozzle, stainlessNozzle)) {
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(nitrogen));
+            helper.useBlock(nozzle, player);
+            if (!player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET)) {
+                throw new GameTestAssertException("real metal drum cap-nozzle did not commit nitrogen");
+            }
+        }
+        if (invarTank.getFluidInTank(0).getAmount() != 1_000
+            || stainlessTank.getFluidInTank(0).getAmount() != 1_000) {
+            throw new GameTestAssertException("metal drum nitrogen commit drifted");
+        }
         helper.succeed();
     }
 
@@ -189,8 +237,13 @@ public final class FluidCapNozzleGameTests {
     private static BlockPos placeDrumAndNozzle(
         GameTestHelper helper, BlockPos drum, ResourceLocation nozzle
     ) {
+        return placeDrumAndNozzle(helper, drum, BRONZE_DRUM, nozzle);
+    }
+    private static BlockPos placeDrumAndNozzle(
+        GameTestHelper helper, BlockPos drum, ResourceLocation drumId, ResourceLocation nozzle
+    ) {
         BlockPos placedNozzle = drum.east();
-        helper.setBlock(drum, Gt6Blocks.machineBlocks().get(BRONZE_DRUM).get().defaultBlockState());
+        helper.setBlock(drum, Gt6Blocks.machineBlocks().get(drumId).get().defaultBlockState());
         helper.setBlock(placedNozzle, Gt6Blocks.machineBlocks().get(nozzle).get()
             .defaultBlockState().setValue(FluidCapNozzleBlock.FACING, Direction.WEST));
         return placedNozzle;

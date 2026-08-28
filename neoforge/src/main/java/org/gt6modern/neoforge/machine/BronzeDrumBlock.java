@@ -22,14 +22,14 @@ import org.gt6modern.core.machine.BronzeDrumDefinition;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.registry.NamespacedId;
 
-/** Dedicated placed runtime for exact legacy Bronze Drum 32102. */
+/** Dedicated placed runtime for the first three legacy metal drums. */
 public final class BronzeDrumBlock extends BaseEntityBlock {
     public static final MapCodec<BronzeDrumBlock> CODEC = simpleCodec(BronzeDrumBlock::new);
     private static final VoxelShape SHAPE = box(2, 0, 2, 14, 16, 14);
     private final NamespacedId machineId;
     public BronzeDrumBlock(BlockBehaviour.Properties properties) { super(properties); machineId = null; }
     public BronzeDrumBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
-        super(properties); if (entry.legacyId() != BronzeDrumDefinition.LEGACY_ID) throw new IllegalArgumentException("Not Bronze Drum 32102"); machineId = entry.id();
+        super(properties); BronzeDrumDefinition.forLegacyId(entry.legacyId()); machineId = entry.id();
     }
     public NamespacedId machineId() { return machineId; }
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return CODEC; }
