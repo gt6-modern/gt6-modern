@@ -26,7 +26,7 @@ class ThermosRegistrationTest {
         assertTrue(Gt6BlockEntities.THERMOS.get().isValid(
             Gt6Blocks.machineBlocks().get(ID).get().defaultBlockState()
         ));
-        assertFalse(Gt6BlockEntities.MEASURING_POT.get().isValid(
+        assertFalse(Gt6BlockEntities.familyType(entry.family()).isValid(
             Gt6Blocks.machineBlocks().get(ID).get().defaultBlockState()
         ));
         assertEquals(1, Gt6Blocks.thermosBlocks().size());
