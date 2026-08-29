@@ -19,12 +19,16 @@ import org.gt6modern.core.registry.NamespacedId;
  *
  * <p>The modern port replays the per-column noise-zero predicate
  * deterministically from the world seed (the legacy per-world NoiseGenerator
- * was itself world-seeded). The legacy noise at frequency 8 returns a value in
- * a signed range whose zero-crossing occurs for roughly 1/8 of columns; the
- * port uses an equivalent stable 1-in-8 column predicate so the audit
- * expected-count budget (probability x chunks) is well defined. The exact
- * noise texture is not byte-reproduced (no legacy NoiseGenerator is ported),
- * which is recorded as an intentional difference in D101.</p>
+ * was itself world-seeded). The legacy noise is Worley/cellular
+ * (NoiseGenerator.java L52-L87: nearest-cell distance with hashed
+ * per-cell vectors), so the {@code get(x, 42, z, 8) == 0} zero bucket is
+ * spatially clustered, not uniformly spread, and its true density is not
+ * exactly 1/8 of columns. The port therefore deliberately does NOT claim
+ * legacy density: it uses a stable uniform 1-in-8 column predicate so the
+ * audit expected-count budget (probability x chunks) is well defined, and
+ * the exact noise texture (including its clustered zero bucket) is not
+ * byte-reproduced (no legacy NoiseGenerator is ported). Both points are
+ * recorded as intentional differences in D101(a).</p>
  */
 public final class NetherClay {
     public static final NamespacedId CATALOG_ID = NamespacedId.parse(
@@ -36,7 +40,11 @@ public final class NetherClay {
         "gt6modern:red_clay"
     );
 
-    /** Legacy {@code get(x, 42, z, 8)} frequency 8 -> ~1/8 columns. */
+    /**
+     * Legacy {@code get(x, 42, z, 8)} option count 8; the modern uniform
+     * 1-in-8 column predicate is an audit-budget approximation, not a
+     * legacy density claim (legacy zero bucket is Worley-clustered).
+     */
     public static final int NOISE_FREQUENCY = 8;
 
     /** Lava-surface band (y33..y34) anchor from {@code WD.waterLevel} = 31. */
