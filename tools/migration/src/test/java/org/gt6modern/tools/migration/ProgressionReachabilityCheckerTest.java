@@ -209,6 +209,11 @@ class ProgressionReachabilityCheckerTest {
         String second = ProgressionReachabilityChecker.render(
             ProgressionReachabilityChecker.load(root), root);
         assertEquals(first, second);
+        // Regression guard (PR #6 review warning 1): tracked reports are LF-only
+        // regardless of OS defaults (CONVENTIONS 8.5, .gitattributes *.json eol=lf),
+        // so a render must never embed the platform line separator.
+        assertFalse(first.contains("\r"),
+            "rendered report must use LF only, found CR (System.lineSeparator leak)");
         Path tracked = root.resolve("migration/generated/progression-report.json");
         assertTrue(Files.exists(tracked), "missing tracked report; run generateProgressionReport");
         assertEquals(first, Files.readString(tracked, StandardCharsets.UTF_8),
