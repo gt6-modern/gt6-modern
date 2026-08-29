@@ -298,6 +298,23 @@ public final class WorldgenAuditPolicy {
             ids.add(NamespacedId.parse("gt6modern:netherrack_small_" + path + "_ore"));
             ids.add(NamespacedId.parse("gt6modern:netherrack_" + path + "_ore"));
         }
+        // T127G-W-END (D122; renumbers the void predeclared D103): the
+        // endstone carrier lanes (the legacy BlocksGT.oreEndstone /
+        // oreSmallEndstone families).
+        for (var definition
+                : org.gt6modern.core.worldgen.EndSmallOres.catalog().definitions()) {
+            String path = definition.primaryMaterial().value().path();
+            ids.add(NamespacedId.parse("gt6modern:end_stone_small_" + path + "_ore"));
+        }
+        java.util.Set<String> endOrePaths = new java.util.HashSet<>();
+        for (var definition
+                : org.gt6modern.core.worldgen.EndLargeOreVeins.catalog().definitions()) {
+            definition.materials().distinctMaterials().forEach(material
+                -> endOrePaths.add(material.value().path()));
+        }
+        for (String path : endOrePaths) {
+            ids.add(NamespacedId.parse("gt6modern:end_stone_" + path + "_ore"));
+        }
         return Set.copyOf(ids);
     }
 }

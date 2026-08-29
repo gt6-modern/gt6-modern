@@ -76,6 +76,13 @@ public final class OreBlockResolver {
         if (host.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)) {
             return Optional.of(OreHostRock.DEEPSLATE);
         }
+        // T127G-W-END (D122; renumbers the void predeclared D103): the
+        // legacy WD.setOre/setSmallOre endstone lane binds to exact vanilla
+        // end stone (never a broad tag), mirroring the D099 netherrack
+        // stance.
+        if (host.is(Blocks.END_STONE)) {
+            return Optional.of(OreHostRock.END_STONE);
+        }
         return Optional.empty();
     }
 
@@ -109,6 +116,7 @@ public final class OreBlockResolver {
             case STONE -> prefix + material.value().path() + "_ore";
             case DEEPSLATE -> "deepslate_" + prefix + material.value().path() + "_ore";
             case NETHERRACK -> "netherrack_" + prefix + material.value().path() + "_ore";
+            case END_STONE -> "end_stone_" + prefix + material.value().path() + "_ore";
         };
         ResourceLocation blockId = ResourceLocation.fromNamespaceAndPath(
             Gt6ModernCore.MOD_ID,

@@ -59,8 +59,9 @@ class StarterMaterialsTest {
         // + 5 task 9 inline-site primaries (D096)
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
-        // + 5 W-I2 Nether bedrock-ore primaries (D100).
-        assertEquals(156, registry.size());
+        // + 5 W-I2 Nether bedrock-ore primaries (D100)
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103).
+        assertEquals(160, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -85,13 +86,16 @@ class StarterMaterialsTest {
                         BedrockOreMaterials.values().stream(),
                         Stream.concat(
                             Stream.concat(
-                                SmallOreMaterials.values().stream(),
-                                NetherBedrockOreMaterials.values().stream()
+                                Stream.concat(
+                                    SmallOreMaterials.values().stream(),
+                                    NetherBedrockOreMaterials.values().stream()
+                                ),
+                                Stream.concat(
+                                    StoneLayerMaterials.values().stream(),
+                                    StoneLayerOreMaterials.values().stream()
+                                )
                             ),
-                            Stream.concat(
-                                StoneLayerMaterials.values().stream(),
-                                StoneLayerOreMaterials.values().stream()
-                            )
+                            org.gt6modern.core.material.EndMaterials.values().stream()
                         )
                     )
                 )
