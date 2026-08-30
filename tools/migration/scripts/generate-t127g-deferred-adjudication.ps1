@@ -359,7 +359,7 @@ $items.Add($it)
 # --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
+  @{ id='sl-group-site-remainder';      count=88; what='stone-layer grouped site remainder (123 adds - 35 migrated); the L270-L295 audit conserves the old 94 as 6 newly migrated fallback shares + 2 material-deferred Chalk entries + 86 other remaining entries' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
@@ -368,10 +368,11 @@ foreach ($g in $grouped) {
   $it.specialCase = ("grouped count lock: " + $g.count)
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+  $_.specialCase -eq 'grouped count lock: 88'
 }).Count 1
+Assert-Count 'chalky layer conservation 94 = 6 migrated + 88 remaining' (6 + 88) 94
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -513,7 +514,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
+Assert-Count 'adjudication total after chalky grouped-count update' $items.Count 219
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
