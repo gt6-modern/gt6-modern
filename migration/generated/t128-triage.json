@@ -6,17 +6,18 @@
     "adjudication": "migration/generated/t127g-deferred-adjudication.json",
     "materialCatalog": "migration/generated/material-catalog.json",
     "machineCatalog": "migration/generated/machine-catalog.json",
-    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
+    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java",
+    "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
     "unreviewedTotal": 21940,
     "machineDecided": 214,
     "needsHuman": 21726,
     "bySuggestedTerminal": {
-      "CANDIDATE_INTENTIONAL_DROP": 5,
+      "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
       "CANDIDATE_MODERN_REPLACEMENT": 75,
-      "CANDIDATE_PHASE_13_COMPAT": 126
+      "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
       "assets": 20104,
@@ -1876,18 +1877,18 @@
       "category": "worldgen",
       "legacyId": "WorldgenBeacon",
       "kind": "worldgen-class",
-      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
-      "rule": "foreign-dimension-package",
-      "evidence": "center"
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     },
     {
       "sourceEntryKey": "worldgen/worldgencenterbiomes-2f361eb7651072e4",
       "category": "worldgen",
       "legacyId": "WorldgenCenterBiomes",
       "kind": "worldgen-class",
-      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
-      "rule": "foreign-dimension-package",
-      "evidence": "center"
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     },
     {
       "sourceEntryKey": "worldgen/worldgenerebusrocks-8eae8c68ffc19862",
@@ -1921,9 +1922,9 @@
       "category": "worldgen",
       "legacyId": "WorldgenNexus",
       "kind": "worldgen-class",
-      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
-      "rule": "foreign-dimension-package",
-      "evidence": "center"
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     },
     {
       "sourceEntryKey": "worldgen/worldgenplanetrocks-3f682c1f5f73405f",
@@ -1939,18 +1940,18 @@
       "category": "worldgen",
       "legacyId": "WorldgenStreets",
       "kind": "worldgen-class",
-      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
-      "rule": "foreign-dimension-package",
-      "evidence": "center"
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     },
     {
       "sourceEntryKey": "worldgen/worldgentesting-e69ced2ba3e8566f",
       "category": "worldgen",
       "legacyId": "WorldgenTesting",
       "kind": "worldgen-class",
-      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
-      "rule": "foreign-dimension-package",
-      "evidence": "center"
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     }
   ],
   "needsHuman": [
