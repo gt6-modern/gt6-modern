@@ -236,12 +236,13 @@ class WorldgenAuditPolicyTest {
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
         // The alternate-host closure derives from the complete active
-        // SMALL_ORE producer union: 74 small-catalog primaries plus 20
-        // bedrock-only primaries add 188 gravel/sand carriers to the D122
-        // baseline (494 + 188 = 682). Unrelated ORE_FORMS materials remain
-        // absent.
+        // SMALL_ORE producer union: Aventurine-A grows the small catalog to
+        // 77 primaries; with 20 bedrock-only primaries this adds 194
+        // gravel/sand carriers, plus 12 normal/small stone carriers, to the
+        // D122 baseline (494 + 12 + 194 = 700). Unrelated ORE_FORMS
+        // materials remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            682,
+            700,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

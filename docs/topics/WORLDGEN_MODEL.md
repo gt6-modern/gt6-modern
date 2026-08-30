@@ -622,9 +622,11 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the ~61-material legacy census; the 20 registered ones
-migrated in legacy-id order).
+End/Aether-only entries and the 33 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the 61-material legacy census; 28 registered entries migrate
+in legacy-id order). T127G-MAT-RANDOM-GEM-AVENTURINE-A adds Brown 8446,
+Yellow 8447, then Green 8448 at `[-59,186)`, amount 1; this order follows
+numeric legacy id rather than display name or colour.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 
@@ -664,8 +666,8 @@ along with the remaining Nether large-vein/floor/decor work, stay deferred.
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
 named by `WD.setSmallOre` without changing any catalog definition, Y band,
 amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 97 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 77 from the
 current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
 primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
 eligibility remains the reviewed 39-material D099/D100

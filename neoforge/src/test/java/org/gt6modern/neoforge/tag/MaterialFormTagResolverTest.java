@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(958, StarterMaterialFormTags.entries().size()); // D122 (W-END): +33
+        assertEquals(976, StarterMaterialFormTags.entries().size()); // Aventurine-A: +18
         assertEquals(
-            958,
+            976,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
