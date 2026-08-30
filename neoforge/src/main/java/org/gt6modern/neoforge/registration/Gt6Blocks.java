@@ -1126,9 +1126,9 @@ public final class Gt6Blocks {
         // vanilla-dimension SMALL_ORE producer (74 small-catalog primaries +
         // 20 bedrock-only primaries): 494 + 188 = 682. Catalog definitions
         // stay byte-for-byte unchanged.
-        if (ORE_BLOCKS.size() != 722) {
+        if (ORE_BLOCKS.size() != 742) {
             throw new IllegalStateException(
-                "Expected 722 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 742 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

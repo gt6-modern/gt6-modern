@@ -60,7 +60,7 @@ class Gt6BlocksTest {
         // +9 endstone small, +14 endstone normal carriers.
         // The alternate-host closure adds 188 gravel/sand carriers for the
         // 94-material SMALL_ORE producer union: 494 + 188 = 682.
-        assertEquals(722, Gt6Blocks.oreBlocks().size());
+        assertEquals(742, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -100,9 +100,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(94, families.stream()
+        assertEquals(104, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(94, families.stream()
+        assertEquals(104, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -242,7 +242,7 @@ class Gt6BlocksTest {
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188.
-        assertEquals(3_325, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(3_345, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

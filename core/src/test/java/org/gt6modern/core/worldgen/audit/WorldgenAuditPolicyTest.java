@@ -241,7 +241,7 @@ class WorldgenAuditPolicyTest {
         // baseline (494 + 188 = 682). Unrelated ORE_FORMS materials remain
         // absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            722,
+            742,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
