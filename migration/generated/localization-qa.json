@@ -8,20 +8,20 @@
   "missingBulkZhCn": [],
   "locales": {
     "en_us": {
-      "keyCount": 6552,
-      "canonicalKeyCount": 6552,
+      "keyCount": 6585,
+      "canonicalKeyCount": 6585,
       "complete": true,
       "utf8": true
     },
     "zh_cn": {
-      "keyCount": 6552,
-      "canonicalKeyCount": 6552,
+      "keyCount": 6585,
+      "canonicalKeyCount": 6585,
       "complete": true,
       "utf8": true
     },
     "en_ud": {
       "keyCount": 3,
-      "canonicalKeyCount": 6552,
+      "canonicalKeyCount": 6585,
       "complete": false,
       "utf8": true
     }
