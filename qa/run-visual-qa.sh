@@ -582,7 +582,68 @@ xdotool mousemove --window "$window_id" 531 442
 capture '22-t127-zinc-ingot-tooltip.png'
 xdotool key --window "$window_id" e
 
+
+# T127H-VISUAL family representatives (R2): the visual-families manifest
+# drives this capture loop - every family's representative block is placed,
+# screenshotted into docs/reports/screenshots/<family>.png and the manifest
+# entry is flipped to captured, so the manifest policy and the capture lane
+# cannot drift apart again.
+manifest_path="$repository_root/docs/reports/screenshots/visual-families-manifest.json"
+[[ -f $manifest_path ]] || fail "Missing visual-family manifest: $manifest_path"
+families_report="$report_directory/t127h-visual-families.txt"
+: > "$families_report"
+while IFS=$'\t' read -r family representative; do
+    [[ -n $family ]] || continue
+    rcon 'fill -2 70 -2 2 76 2 minecraft:air' >/dev/null
+    if ! rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1; then
+        fail "Family representative did not place: $family -> gt6modern:$representative"
+    fi
+    rcon 'tp VisualQA 2.5 71 2.5 225 35' >/dev/null
+    capture "t127h-family-$family.png"
+    printf '%s\t%s\tt127h-family-%s.png\n' "$family" "$representative" "$family" \
+        >> "$families_report"
+done < <(
+    python3 - "$manifest_path" <<'PYFAMILIES'
+import json, sys
+manifest = json.load(open(sys.argv[1], encoding='utf-8'))
+for family in manifest.get('families', []):
+    print('{}\t{}'.format(family['family'], family['representative']))
+PYFAMILIES
+)
+expected_families="$(python3 - "$manifest_path" <<'PYCOUNT'
+import json, sys
+print(len(json.load(open(sys.argv[1], encoding='utf-8'))['families']))
+PYCOUNT
+)"
+captured_families="$(wc -l < "$families_report")"
+[[ $captured_families -eq $expected_families ]] \
+    || fail "Family capture loop covered $captured_families of $expected_families manifest families"
+# Publish the captures into the tracked screenshot directory and flip the
+# manifest entries to captured (the tracked files are committed from there).
+publish_dir="$repository_root/docs/reports/screenshots"
+for png in "$screenshot_directory"/t127h-family-*.png; do
+    [[ -e $png ]] || continue
+    cp "$png" "$publish_dir/"
+done
+python3 - "$manifest_path" "$families_report" <<'PYUPDATE'
+import json, sys
+manifest_path, report_path = sys.argv[1], sys.argv[2]
+captured = {}
+for line in open(report_path, encoding='utf-8'):
+    family, _representative, filename = line.rstrip('\n').split('\t')
+    captured[family] = filename
+manifest = json.load(open(manifest_path, encoding='utf-8'))
+for family in manifest['families']:
+    if family['family'] in captured:
+        family['screenshot'] = captured[family['family']]
+        family['status'] = 'captured'
+with open(manifest_path, 'w', encoding='utf-8', newline='\n') as handle:
+    json.dump(manifest, handle, indent=2, ensure_ascii=False)
+    handle.write('\n')
+PYUPDATE
+
 stop_client_gracefully
+
 
 if grep -Eqi \
     'missing (model|texture).*gt6modern|unable to load model.*gt6modern|using missing texture.*gt6modern' \

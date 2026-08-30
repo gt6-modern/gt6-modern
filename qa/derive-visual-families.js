@@ -105,6 +105,19 @@ const manifest = {
 };
 const out = path.join(repo, 'docs/reports/screenshots');
 fs.mkdirSync(out, { recursive: true });
-fs.writeFileSync(path.join(out, 'visual-families-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+const manifestPath = path.join(out, 'visual-families-manifest.json');
+const serialized = JSON.stringify(manifest, null, 2) + '\n';
+if (process.argv.includes('--check')) {
+  // Freshness gate (R2): byte-exact comparison against the tracked
+  // manifest; a hand-edited or stale artifact fails with a diff hint.
+  const tracked = fs.existsSync(manifestPath) ? fs.readFileSync(manifestPath, 'utf8') : null;
+  if (tracked !== serialized) {
+    console.error('visual-families-manifest.json is stale or hand-edited; regenerate with: node qa/derive-visual-families.js');
+    process.exit(1);
+  }
+  console.log('fresh: manifest matches the deterministic derivation');
+} else {
+  fs.writeFileSync(manifestPath, serialized);
+}
 console.log('families:', manifest.families.length, 'blocks:', manifest.families.reduce((s, f) => s + f.members, 0), 'skipped:', skipped.length);
 for (const f of manifest.families) console.log(' ', f.family, f.members, '->', f.representative);

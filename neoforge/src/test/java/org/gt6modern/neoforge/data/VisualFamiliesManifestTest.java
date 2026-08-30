@@ -83,6 +83,56 @@ class VisualFamiliesManifestTest {
         );
     }
 
+    /**
+     * R2 freshness gate: the tracked manifest must be the byte-exact output
+     * of the deterministic derivation. A hand-edited or stale manifest fails
+     * here (the old guard only checked that the generator source mentions
+     * the file name, which a hand edit could still pass).
+     */
+    @Test
+    void trackedManifestIsTheExactDeterministicDerivation() throws IOException, InterruptedException {
+        Path script = repoRoot().resolve("qa/derive-visual-families.js");
+        Process process = new ProcessBuilder("node", script.toString(), "--check")
+            .directory(repoRoot().toFile())
+            .redirectErrorStream(true)
+            .start();
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        int code = process.waitFor();
+        assertTrue(code == 0,
+            () -> "manifest freshness check failed (node qa/derive-visual-families.js --check): " + output);
+    }
+
+    /**
+     * R2 consumption guard: the capture lane must actually be driven by the
+     * manifest - reading it, iterating every family's representative,
+     * capturing per-family PNGs into the tracked screenshot directory and
+     * flipping manifest entries to captured. Without this wiring the
+     * manifest policy claims a capture path that does not exist.
+     */
+    @Test
+    void captureLaneConsumesTheManifest() throws IOException {
+        Path script = repoRoot().resolve("qa/run-visual-qa.sh");
+        assertTrue(Files.exists(script), "qa/run-visual-qa.sh present");
+        String source = Files.readString(script, StandardCharsets.UTF_8);
+        assertTrue(
+            source.contains("docs/reports/screenshots/visual-families-manifest.json"),
+            "capture lane reads the tracked visual-families manifest"
+        );
+        assertTrue(
+            source.contains("t127h-family-"),
+            "capture lane writes per-family screenshots"
+        );
+        assertTrue(
+            source.contains("setblock 0 70 0 gt6modern:$representative"),
+            "capture lane places each family representative from the manifest"
+        );
+        assertTrue(
+            source.contains("'status': 'captured'") || source.contains("\"status\": \"captured\"")
+                || source.contains("family['status'] = 'captured'"),
+            "capture lane flips manifest entries to captured after the run"
+        );
+    }
+
     private static JsonObject loadManifest() throws IOException {
         Path manifest = repoRoot().resolve("docs/reports/screenshots/visual-families-manifest.json");
         assertTrue(Files.exists(manifest), "tracked manifest exists");
