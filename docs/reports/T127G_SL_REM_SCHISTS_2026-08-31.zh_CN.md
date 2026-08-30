@@ -16,12 +16,12 @@
 
 | 旧行 | 审计 ID | 语义材料 | clean-install host | 可选来源 | 当前裁决 |
 |---:|---|---|---|---|---|
-| 409 | `gneiss_min` | `gneiss` | `minecraft:stone` | MIN | 缺材料 |
-| 410 | `gneiss_pfaa` | `gneiss` | `minecraft:stone` | PFAA | 缺材料 |
-| 411 | `gneiss_ub` | `gneiss` | `minecraft:stone` | UB | 缺材料 |
-| 412 | `gneiss_hbm` | `gneiss` | `minecraft:stone` | HBM | 缺材料 |
-| 419 | `pinkschist_pfaa` | `pinkschist` | `minecraft:stone` | PFAA | 缺材料 |
-| 421 | `grayschist_enhanced_biomes` | `grayschist` | `minecraft:stone` | Enhanced Biomes | 缺材料 |
+| 409 | `gneiss_min` | `gneiss` | `minecraft:stone` | MIN | 缺材料 + model material/host mismatch |
+| 410 | `gneiss_pfaa` | `gneiss` | `minecraft:stone` | PFAA | 缺材料 + model material/host mismatch |
+| 411 | `gneiss_ub` | `gneiss` | `minecraft:stone` | UB | 缺材料 + model material/host mismatch |
+| 412 | `gneiss_hbm` | `gneiss` | `minecraft:stone` | HBM | 缺材料 + model material/host mismatch |
+| 419 | `pinkschist_pfaa` | `pinkschist` | `minecraft:stone` | PFAA | 缺材料 + model material/host mismatch |
+| 421 | `grayschist_enhanced_biomes` | `grayschist` | `minecraft:stone` | Enhanced Biomes | 缺材料 + model material/host mismatch |
 | 423 | `greenschist_ub` | `greenschist` | `BlocksGT.SchistGreen` | UB | 缺材料与 host |
 | 424 | `greenschist_pfaa` | `greenschist` | `BlocksGT.SchistGreen` | PFAA | 缺材料与 host |
 | 425 | `greenschist_primary` | `greenschist` | `BlocksGT.SchistGreen` | 无 | 缺材料与 host |
@@ -33,6 +33,11 @@
 后六项依赖 GT6 自有 Green/Blue Schist host。当前 main 的 material registry
 没有 `gneiss`、`pinkschist`、`grayschist`、`greenschist`、`blueschist`，
 也没有可替代两个 GT6 Schist host 的已注册块，因此不能诚实接入 runtime。
+此外，旧版允许前六项把 Schist/Gneiss 语义材料附着在 vanilla stone
+fallback 上，而当前 `StoneLayerDefinition` 要求语义材料与 host family 一致，
+不能表达这种 material/host mismatch。`VANILLA_STONE` 只是旧版 fallback
+事实，不是现代 host-ready 证明；即使以后只注册前三种材料，这六项也继续以
+`MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH` fail-closed，而不是变成 READY。
 
 ## 8 个 inline site
 
@@ -69,8 +74,10 @@ INTENTIONAL_DROP 5 / DEFERRED-STRUCTURE 1 / PHASE_13_COMPAT 129。
 ## 决策与后续边界
 
 本批没有新的 intentional difference，也不占用新 decision 编号。它按
-D093/D096 已有边界 fail-closed：只有未来任务先注册逐项核实的材料，且对
-Greenschist/Blueschist 明确决定并实现 host，parent layer 才可能进入 runtime；
+D093/D096 已有边界 fail-closed：未来任务除注册逐项核实的材料外，还必须先
+为 vanilla fallback 的 material/host mismatch 提供经决策的可表达模型或专用
+host；Greenschist/Blueschist 同样必须明确决定并实现 host，parent layer 才
+可能进入 runtime；
 HBM 两项还必须留在 Phase 13 外模兼容工作中。不能从本报告推导默认注册、
 可选模 adapter 或推测性 Schist block。
 
@@ -78,19 +85,21 @@ HBM 两项还必须留在 Phase 13 外模兼容工作中。不能从本报告推
 
 - 隔离 Java 21 容器 focused：
   `:core:test --tests ...SchistStoneLayerAuditCatalogTest --rerun-tasks`，
-  4 tests / 0 failures / 0 errors。
-- 隔离 Java 21 容器 full：`test --rerun-tasks`，1007 tests / 0 failures /
-  0 errors / 0 skipped。
-- 独立 `build --rerun-tasks`：48/48 tasks executed，包含
+  最终 review-fix HEAD 为 5 tests / 0 failures / 0 errors；其中专门注入已注册的
+  gneiss/pinkschist/grayschist，证明六个 vanilla fallback 仍不 READY，且 HBM
+  门和全部 parent-site 阻塞保持不变。
+- 原批次 HEAD `c36a34d2` 的隔离 Java 21 容器 full：
+  `test --rerun-tasks`，1007 tests / 0 failures / 0 errors / 0 skipped。
+- 原批次 HEAD `c36a34d2` 的独立 `build --rerun-tasks`：48/48 tasks executed，包含
   `verifyReviewedContent`、`verifySemanticCoverage`、`verifyLegacyInventory`
   和各 catalog verifier；inventory SHA-256 为
   `fa221400106b964e14cd3ebf1371bff63c93fe80070a4289231af3b734232d63`。
-- `:neoforge:runData --rerun-tasks` 严格串行双跑：传输后的隔离树未携带
+- 原批次 HEAD `c36a34d2` 的 `:neoforge:runData --rerun-tasks` 严格串行双跑：传输后的隔离树未携带
   `.cache`，所以首跑重写既有 18329 个文件；第二跑 `written: 0`。
   排除 17 个 `.cache` 文件后的 18329 个资源在首跑前后保持同一树摘要
   `7479a43e36442997a5adccee7d75e98351a750e302cd7532491b2c1b1b6e536b`。
 - deferred ledger 双跑均为 219 项，字节 SHA-256 均为
-  `54413a0f0d9a125b09bebf5590f181b5346f81d07cd2e154c95c0e0c222340e8`；
+  `4ea8441a6e71016c94c864bdf17ea666cebde542fdea80d3e63d8691a1515fdf`；
   对基线的对象级语义 diff 精确只有三个既有 aggregate ID：
   `sl-group-site-remainder`、`sl-group-interface-remainder`、
   `sl-group-inline-remainder`，summary 完全不变。

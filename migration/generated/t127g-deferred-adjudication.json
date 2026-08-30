@@ -3430,7 +3430,7 @@
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
       "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
-      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object, including six vanilla-stone fallbacks whose distinct Schist/Gneiss semantic material cannot be represented by the current StoneLayerDefinition host-family invariant; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
       "specialCase": "grouped count lock: 94"
     },
@@ -3458,7 +3458,7 @@
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
       "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
-      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
       "specialCase": "grouped count lock: 85"
     },

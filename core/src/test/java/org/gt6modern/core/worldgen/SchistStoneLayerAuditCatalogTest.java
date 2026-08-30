@@ -7,8 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Set;
+import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.ThermalProperties;
 import org.junit.jupiter.api.Test;
 
 class SchistStoneLayerAuditCatalogTest {
@@ -164,8 +168,12 @@ class SchistStoneLayerAuditCatalogTest {
         assertEquals(77, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
         assertEquals(6, assessments.stream().filter(assessment ->
             assessment.ruling()
-                == SchistStoneLayerAuditCatalog.LayerRuling.DEFERRED_MATERIAL
+                == SchistStoneLayerAuditCatalog.LayerRuling
+                    .MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH
         ).count());
+        assertTrue(assessments.subList(0, 6).stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialHostModelSupported
+        ));
         assertEquals(6, assessments.stream().filter(assessment ->
             assessment.ruling()
                 == SchistStoneLayerAuditCatalog.LayerRuling.DEFERRED_MATERIAL_AND_HOST
@@ -180,6 +188,50 @@ class SchistStoneLayerAuditCatalogTest {
             List.of("gneiss", "pinkschist", "grayschist", "greenschist", "blueschist")
                 .contains(layer.material().value().path())
         ));
+    }
+
+    @Test
+    void vanillaStoneFallbackRemainsFailClosedAfterSemanticMaterialsRegister() {
+        var registry = StarterMaterials.createRegistry();
+        for (String id : List.of("gneiss", "pinkschist", "grayschist")) {
+            registry.register(Material.simple(
+                MaterialId.gt6Modern(id),
+                new ThermalProperties(1000, 3000),
+                new RgbaColor(1, 2, 3, 255),
+                Set.of()
+            ));
+        }
+
+        var assessments = SchistStoneLayerAuditCatalog.assess(registry);
+        var vanillaFallbacks = assessments.subList(0, 6);
+        assertTrue(vanillaFallbacks.stream().allMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialRegistered
+        ));
+        assertTrue(vanillaFallbacks.stream().allMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::hostReady
+        ));
+        assertTrue(vanillaFallbacks.stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialHostModelSupported
+        ));
+        assertTrue(vanillaFallbacks.stream().allMatch(assessment ->
+            assessment.ruling()
+                == SchistStoneLayerAuditCatalog.LayerRuling
+                    .MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH
+        ));
+        assertTrue(vanillaFallbacks.stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::runtimeReady
+        ));
+        assertTrue(vanillaFallbacks.stream()
+            .flatMap(assessment -> assessment.inlineSites().stream())
+            .noneMatch(site -> site.executableThroughParentLayer()));
+        assertEquals(
+            List.of("gneiss_methane_hbm", "gneiss_uraninite_hbm"),
+            vanillaFallbacks.stream()
+                .flatMap(assessment -> assessment.inlineSites().stream())
+                .filter(site -> !site.cleanInstallEnabled())
+                .map(site -> site.site().id())
+                .toList()
+        );
     }
 
     @Test

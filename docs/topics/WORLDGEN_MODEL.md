@@ -780,6 +780,13 @@ does not invent a Schist host. It classifies a subset of the existing grouped
 ledger remainders (94 layer adds / 31 interface directions / 85 inline sites)
 without changing the 219-row ruling summary.
 
+The vanilla-stone fallback is not modern model readiness: the current
+`StoneLayerDefinition` host-family invariant cannot express a distinct
+Schist/Gneiss semantic material on `minecraft:stone`. Those six entries carry
+an explicit `MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH` ruling even if their
+semantic materials are later registered; production is deliberately not
+relaxed by this audit.
+
 ## Overworld surface rocks (W-F1, D094)
 
 `overworld.rocks` is a surface scheduler, not an ore-vein indicator in this

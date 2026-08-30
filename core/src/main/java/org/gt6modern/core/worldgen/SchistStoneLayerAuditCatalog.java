@@ -17,8 +17,10 @@ import org.gt6modern.core.material.MaterialTags;
  * <p>This catalog is deliberately not consumed by {@link OverworldStoneLayers}.
  * Current main registers none of the five layer materials, and it has no modern
  * equivalent of {@code BlocksGT.SchistGreen} or {@code BlocksGT.SchistBlue}.
- * Ready ore carriers therefore remain blocked by their parent layer instead of
- * manufacturing a speculative Schist host block.</p>
+ * In addition, the current {@link StoneLayerDefinition} model cannot represent
+ * a distinct Schist/Gneiss semantic material on a vanilla-stone host. Ready ore
+ * carriers therefore remain blocked by their parent layer instead of treating
+ * a legacy fallback as model support or manufacturing a speculative host.</p>
  */
 public final class SchistStoneLayerAuditCatalog {
     public static final String LEGACY_COMMIT =
@@ -37,16 +39,23 @@ public final class SchistStoneLayerAuditCatalog {
 
     /** The block selected by the legacy constructors when optional mods are absent. */
     public enum CleanInstallHost {
-        VANILLA_STONE("minecraft:stone", true),
-        LEGACY_SCHIST_GREEN("BlocksGT.SchistGreen", false),
-        LEGACY_SCHIST_BLUE("BlocksGT.SchistBlue", false);
+        VANILLA_STONE("minecraft:stone", true, false),
+        LEGACY_SCHIST_GREEN("BlocksGT.SchistGreen", false, true),
+        LEGACY_SCHIST_BLUE("BlocksGT.SchistBlue", false, true);
 
         private final String legacyIdentity;
         private final boolean currentModernHostReady;
+        private final boolean currentModelSupportsSemanticMaterialIdentity;
 
-        CleanInstallHost(String legacyIdentity, boolean currentModernHostReady) {
+        CleanInstallHost(
+            String legacyIdentity,
+            boolean currentModernHostReady,
+            boolean currentModelSupportsSemanticMaterialIdentity
+        ) {
             this.legacyIdentity = legacyIdentity;
             this.currentModernHostReady = currentModernHostReady;
+            this.currentModelSupportsSemanticMaterialIdentity =
+                currentModelSupportsSemanticMaterialIdentity;
         }
 
         public String legacyIdentity() {
@@ -55,6 +64,10 @@ public final class SchistStoneLayerAuditCatalog {
 
         public boolean currentModernHostReady() {
             return currentModernHostReady;
+        }
+
+        public boolean currentModelSupportsSemanticMaterialIdentity() {
+            return currentModelSupportsSemanticMaterialIdentity;
         }
     }
 
@@ -75,6 +88,7 @@ public final class SchistStoneLayerAuditCatalog {
 
     public enum LayerRuling {
         READY,
+        MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH,
         DEFERRED_MATERIAL,
         DEFERRED_HOST,
         DEFERRED_MATERIAL_AND_HOST
@@ -140,6 +154,7 @@ public final class SchistStoneLayerAuditCatalog {
         LayerEntry layer,
         boolean materialRegistered,
         boolean hostReady,
+        boolean materialHostModelSupported,
         LayerRuling ruling,
         List<InlineSiteAssessment> inlineSites
     ) {
@@ -254,8 +269,12 @@ public final class SchistStoneLayerAuditCatalog {
     ) {
         boolean materialRegistered = runtimeMaterials.get(layer.material()).isPresent();
         boolean hostReady = layer.cleanInstallHost().currentModernHostReady();
+        boolean materialHostModelSupported = layer.cleanInstallHost()
+            .currentModelSupportsSemanticMaterialIdentity();
         LayerRuling ruling;
-        if (materialRegistered && hostReady) {
+        if (!materialHostModelSupported) {
+            ruling = LayerRuling.MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH;
+        } else if (materialRegistered && hostReady) {
             ruling = LayerRuling.READY;
         } else if (!materialRegistered && !hostReady) {
             ruling = LayerRuling.DEFERRED_MATERIAL_AND_HOST;
@@ -284,6 +303,7 @@ public final class SchistStoneLayerAuditCatalog {
             layer,
             materialRegistered,
             hostReady,
+            materialHostModelSupported,
             ruling,
             sites
         );
