@@ -51,7 +51,7 @@ L81 的 `if (MD.IE.mLoaded)` 确实限制了执行环境，但 L84/L129 先清�
 本批逐项核对了现代 recipe map、reviewed recipe 生成物与 T127F 报告：
 
 - core 有 Canner、Centrifuge、Squeezer 的 canonical recipe-map ID；
-- 已迁移集合含 4 条 Crusher、23 条化学/流体、12 条 Autoclave 与 1 条 Bronze starter；
+- 已迁移集合含 4 条 Crusher、23 条化学/流体、12 条 Autoclave、15 条 CokeOven 与 1 条 Bronze starter，合计 55 条；
 - 本 sourcePath 的 58 个调用没有任何一项同时具备“现代 runtime target + 固定旧版语义展开 + parity test”。
 
 所以 ready 且可对拍的实现子集为 **0**。这是一项受证据约束的零实现结论，不是完成声明；53 个 `UNREVIEWED` 仍是 T129 前必须处理的真实缺口。
@@ -66,4 +66,4 @@ L81 的 `if (MD.IE.mLoaded)` 确实限制了执行环境，但 L84/L129 先清�
 4. recipe catalog 对 38 个 Arc 调用和 13 个 Crusher 调用仍是 `non-rm-receiver`，禁止误升格；
 5. L44/L47 保持 GT base Canner 缺口。
 
-本批没有修改 `docs/CLAIMS.md`、其他 sourcePath、外部 012–016 resolution、服务器宿主或兼容依赖范围。
+本批没有修改 `docs/COORDINATION/CLAIMS.md`、其他 sourcePath、外部 012–016 resolution、服务器宿主或兼容依赖范围。
