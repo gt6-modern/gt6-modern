@@ -469,6 +469,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.liquid_light_oil", "Light Oil");
                 translations.put("block.gt6modern.gas_natural_gas", "Natural Gas");
                 translations.put("block.gt6modern.watergeothermal", "Geothermal Water");
+                // T127G task 10 (D097): surface-water liquid blocks (PR #48 R1).
+                translations.put("block.gt6modern.sea_water", "Sea Water");
+                translations.put("block.gt6modern.riverwater", "River Water");
+                translations.put("block.gt6modern.water_dirty", "Dirty Water");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
@@ -666,6 +670,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.liquid_light_oil", "轻质原油");
                 translations.put("block.gt6modern.gas_natural_gas", "天然气");
                 translations.put("block.gt6modern.watergeothermal", "地热水");
+                // T127G task 10 (D097): surface-water liquid blocks (PR #48 R1).
+                translations.put("block.gt6modern.sea_water", "海水");
+                translations.put("block.gt6modern.riverwater", "河水");
+                translations.put("block.gt6modern.water_dirty", "污水");
                 translations.put("fluid_type.gt6modern.distilled_water", "蒸馏水");
                 translations.put("item.gt6modern.distilled_water_bucket", "蒸馏水桶");
                 translations.put("fluid_type.gt6modern.molten_copper", "熔融铜");

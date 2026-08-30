@@ -1,0 +1,222 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6Items;
+import org.junit.jupiter.api.Test;
+
+/**
+ * T127H-ASSET-COVERAGE lock: every GT6-owned block/item registration must
+ * have a non-empty generated blockstate (blocks), item model and a
+ * resolvable translation in BOTH en_us and zh_cn. Machine and transport
+ * registrations resolve through their designed parameterized family keys
+ * ({@code machine.gt6modern.<family>} / {@code transport.gt6modern.<family>});
+ * everything else through the per-id {@code block./item.gt6modern.<path>}
+ * keys. This is the regression lock for the issue #38/#39 asset-surface
+ * class of defects (missing sprite/blockstate/translation discovered only
+ * at render time).
+ *
+ * <p>Known semantic backlog locked here on purpose: exactly 1354
+ * {@code material.gt6modern.*} keys currently have zh_cn == en_us
+ * (untranslated legacy proper nouns); the count and the key-domain are
+ * asserted so any new untranslated surface beyond that backlog fails this
+ * test. The nine world-placed LiquidBlocks (six D096 fluid-spring bodies
+ * via {@link Gt6Blocks#fluidBodyBlocks()} and three D097 surface waters via
+ * {@link Gt6Blocks#surfaceWaterBlocks()}, blockstates fixed by #46/#47) are
+ * part of the census and each resolve through a per-id
+ * {@code block.gt6modern.<path>} key.</p>
+ */
+class AssetCoverageLockTest {
+    private static final Map<String, String> EN = loadLang("en_us");
+    private static final Map<String, String> ZH = loadLang("zh_cn");
+
+    @Test
+    void everyRegisteredBlockHasABlockstateAndATranslation() {
+        Map<String, String> blocks = new LinkedHashMap<>();
+        putAll(blocks, "oreBlocks", Gt6Blocks.oreBlocks());
+        putAll(blocks, "stoneLayerBlocks", Gt6Blocks.stoneLayerBlocks());
+        putAll(blocks, "decorBlocks", Gt6Blocks.decorBlocks());
+        putAll(blocks, "fluidBodyBlocks", Gt6Blocks.fluidBodyBlocks());
+        putAll(blocks, "surfaceWaterBlocks", Gt6Blocks.surfaceWaterBlocks());
+        putAll(blocks, "coloredClayPitBlocks", Gt6Blocks.coloredClayPitBlocks());
+        putAll(blocks, "netherCrystalBlocks", Gt6Blocks.netherCrystalBlocks());
+        putAll(blocks, "catalogFormBlocks", Gt6Blocks.catalogFormBlocks());
+        putAll(blocks, "catalogStandaloneBlocks", Gt6Blocks.catalogStandaloneBlocks());
+        putAll(blocks, "catalogTransportBlocks", Gt6Blocks.catalogTransportBlocks());
+        putAll(blocks, "machineBlocks", Gt6Blocks.machineBlocks());
+        for (var entry : blocks.entrySet()) {
+            String path = entry.getKey();
+            assertTrue(
+                resourceNonEmpty("assets/gt6modern/blockstates/" + path + ".json"),
+                () -> "missing/empty blockstate for " + path + " (" + entry.getValue() + ")"
+            );
+            assertTranslatable(path, true, entry.getValue());
+        }
+    }
+
+    @Test
+    void everyRegisteredItemHasAModelAndATranslation() {
+        Map<String, String> items = new LinkedHashMap<>();
+        putAll(items, "materialFormItems", Gt6Items.materialFormItems());
+        putAll(items, "oreBlockItems", Gt6Items.oreBlockItems());
+        putAll(items, "stoneLayerBlockItems", Gt6Items.stoneLayerBlockItems());
+        putAll(items, "decorBlockItems", Gt6Items.decorBlockItems());
+        putAll(items, "coloredClayPitBlockItems", Gt6Items.coloredClayPitBlockItems());
+        putAll(items, "netherCrystalBlockItems", Gt6Items.netherCrystalBlockItems());
+        putAll(items, "catalogFormItems", Gt6Items.catalogFormItems());
+        putAll(items, "catalogStandaloneItems", Gt6Items.catalogStandaloneItems());
+        putAll(items, "catalogTransportItems", Gt6Items.catalogTransportItems());
+        putAll(items, "catalogMachineBlockItems", Gt6Items.catalogMachineBlockItems());
+        putAll(items, "fluidBuckets", Gt6Items.fluidBuckets());
+        for (var entry : items.entrySet()) {
+            String path = entry.getKey();
+            assertTrue(
+                resourceNonEmpty("assets/gt6modern/models/item/" + path + ".json"),
+                () -> "missing/empty item model for " + path + " (" + entry.getValue() + ")"
+            );
+        }
+        // Item translation resolution needs the block/item prefix split:
+        // block items are named through the block.* domain.
+        Map<String, String> blocks = new LinkedHashMap<>();
+        putAll(blocks, "blocks", Gt6Blocks.oreBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.stoneLayerBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.decorBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.fluidBodyBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.surfaceWaterBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.coloredClayPitBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.netherCrystalBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.catalogFormBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.catalogStandaloneBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.catalogTransportBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.machineBlocks());
+        for (var entry : items.entrySet()) {
+            assertTranslatable(entry.getKey(), blocks.containsKey(entry.getKey()), entry.getValue());
+        }
+    }
+
+    @Test
+    void languageCatalogsAreKeyIdenticalAndNonBlank() {
+        assertEquals(EN.size(), ZH.size(), "en_us/zh_cn key counts must match");
+        assertEquals(EN.keySet(), ZH.keySet(), "en_us/zh_cn key sets must be identical");
+        EN.forEach((key, value) -> assertTrue(
+            value != null && !value.isBlank(),
+            () -> "blank en_us value: " + key
+        ));
+        ZH.forEach((key, value) -> assertTrue(
+            value != null && !value.isBlank(),
+            () -> "blank zh_cn value: " + key
+        ));
+    }
+
+    @Test
+    void untranslatedChineseBacklogIsExactlyTheLegacyMaterialProperNouns() {
+        Map<String, String> identical = new TreeMap<>();
+        EN.forEach((key, value) -> {
+            if (value.equals(ZH.get(key))) {
+                identical.put(key, value);
+            }
+        });
+        // T127H-ASSET-COVERAGE census: the only zh==en surface is the
+        // legacy material proper-noun catalog (untranslated by design so
+        // far - T120/T127H terminology review backlog).
+        assertEquals(1_354, identical.size(), "untranslated zh_cn backlog size");
+        identical.keySet().forEach(key -> assertTrue(
+            key.startsWith("material.gt6modern."),
+            () -> "untranslated outside the material domain: " + key
+        ));
+    }
+
+    /**
+     * Asserts the registration resolves a non-blank translation in both
+     * locales, through the per-id key or the parameterized machine/
+     * transport family key. The nine world-placed LiquidBlocks (six
+     * fluid-spring bodies and three surface waters) are registered blocks
+     * without BlockItems and resolve through their per-id block keys.
+     */
+    private static void assertTranslatable(String path, boolean blockItem, String source) {
+        String perId = (blockItem ? "block." : "item.") + "gt6modern." + path;
+        String familyKey = familyKey(path);
+        String resolved = null;
+        if (nonBlank(EN.get(perId)) && nonBlank(ZH.get(perId))) {
+            resolved = perId;
+        } else if (familyKey != null
+                && nonBlank(EN.get(familyKey)) && nonBlank(ZH.get(familyKey))) {
+            resolved = familyKey;
+        }
+        assertTrue(resolved != null, () -> "no translation for " + path + " (" + source
+            + "); tried " + perId
+            + (familyKey == null ? "" : " and " + familyKey));
+    }
+
+    private static String familyKey(String path) {
+        if (path.startsWith("machine/")) {
+            return "machine.gt6modern." + path.split("/")[1];
+        }
+        if (path.startsWith("transport/")) {
+            return "transport.gt6modern." + path.split("/")[1];
+        }
+        return null;
+    }
+
+    private static boolean nonBlank(String value) {
+        return value != null && !value.isBlank();
+    }
+
+    private static void putAll(Map<String, String> target, String source, Map<ResourceLocation, ?> map) {
+        map.keySet().forEach(id -> target.putIfAbsent(id.getPath(), source));
+    }
+
+    private static boolean resourceNonEmpty(String path) {
+        try (InputStream input = AssetCoverageLockTest.class.getResourceAsStream("/" + path)) {
+            if (input == null) {
+                return false;
+            }
+            String text = new String(input.readAllBytes(), StandardCharsets.UTF_8).trim();
+            if (text.isEmpty()) {
+                return false;
+            }
+            JsonObject object = JsonParser.parseString(text).getAsJsonObject();
+            return !object.entrySet().isEmpty();
+        } catch (IOException | com.google.gson.JsonParseException exception) {
+            return false;
+        }
+    }
+
+    private static Map<String, String> loadLang(String locale) {
+        Map<String, String> values = new LinkedHashMap<>();
+        try (InputStream input = AssetCoverageLockTest.class.getResourceAsStream(
+                "/assets/gt6modern/lang/" + locale + ".json"
+        )) {
+            if (input == null) {
+                throw new IllegalStateException("Missing lang file: " + locale);
+            }
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(input, StandardCharsets.UTF_8)
+            )) {
+                JsonObject object = JsonParser.parseReader(reader).getAsJsonObject();
+                object.entrySet().forEach(entry -> values.put(
+                    entry.getKey(), entry.getValue().getAsString()
+                ));
+            }
+        } catch (IOException exception) {
+            throw new IllegalStateException("Cannot read lang file: " + locale, exception);
+        }
+        return values;
+    }
+}
