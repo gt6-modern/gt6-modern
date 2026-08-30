@@ -8,6 +8,7 @@ import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
@@ -28,9 +29,14 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        // Legacy SET_GLASS is not modeled; D081's METALLIC placeholder still
+        // has to retain the exact alpha-150 tints from jasper().
+        assertProfile(JasperColorMaterials.BLUE_JASPER, StaticMaterialTextureSet.METALLIC, "963C7C97");
+        assertProfile(JasperColorMaterials.GREEN_JASPER, StaticMaterialTextureSet.METALLIC, "965B836C");
+        assertProfile(JasperColorMaterials.YELLOW_JASPER, StaticMaterialTextureSet.METALLIC, "969C8027");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

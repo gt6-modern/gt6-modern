@@ -32,8 +32,9 @@ class ChemistryMaterialsTest {
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
-        // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103)
+        // + 3 RANDOM_SMALL_GEM_ORE Jasper colours (8427-8429).
+        assertEquals(163, registry.size());
     }
 
     @Test

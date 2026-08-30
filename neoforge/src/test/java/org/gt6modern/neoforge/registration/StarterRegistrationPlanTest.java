@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(958, entries.size()); // D122 (W-END): +33
-        assertEquals(958, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // D122 (W-END): +33
+        assertEquals(976, entries.size()); // Jasper colours: 3 x 6 minimal forms.
+        assertEquals(976, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()

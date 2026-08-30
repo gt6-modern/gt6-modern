@@ -191,6 +191,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-RANDOM-GEM-JASPER-COLORS. Legacy SET_GLASS is not yet a
+        // modern shape family, so the three Jaspers use the established D081
+        // METALLIC placeholder while preserving their exact alpha-150 tints.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.JasperColorMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Jasper-colour material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

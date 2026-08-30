@@ -3,6 +3,7 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Objects;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.MaterialId;
 
 /**
@@ -42,6 +43,9 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("goshenite"),
         MaterialId.gt6Modern("bixbite"),
         MaterialId.gt6Modern("maxixe"),
+        JasperColorMaterials.BLUE_JASPER.id(),
+        JasperColorMaterials.GREEN_JASPER.id(),
+        JasperColorMaterials.YELLOW_JASPER.id(),
         MaterialId.gt6Modern("almandine"),
         MaterialId.gt6Modern("andradite"),
         MaterialId.gt6Modern("grossular"),

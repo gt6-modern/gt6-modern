@@ -2471,6 +2471,10 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            // T127G-MAT-RANDOM-GEM-JASPER-COLORS (legacy ids 8427-8429).
+            case "blue_jasper" -> "蓝碧玉";
+            case "green_jasper" -> "绿碧玉";
+            case "yellow_jasper" -> "黄碧玉";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").

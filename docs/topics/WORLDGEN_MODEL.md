@@ -622,9 +622,10 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the ~61-material legacy census; the 20 registered ones
-migrated in legacy-id order).
+End/Aether-only entries and 33 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the 61-material legacy census). The active 28 migrate in
+legacy-id order; Blue/Green/Yellow Jasper ids 8427-8429 join after Maxixe and
+before the Garnet family through T127G-MAT-RANDOM-GEM-JASPER-COLORS.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 

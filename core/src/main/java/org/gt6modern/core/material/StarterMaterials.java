@@ -138,6 +138,11 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G-MAT-RANDOM-GEM-JASPER-COLORS: legacy ids 8427-8429,
+        // unlocking their RANDOM_SMALL_GEM_ORE registrations in id order.
+        for (Material material : JasperColorMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {
