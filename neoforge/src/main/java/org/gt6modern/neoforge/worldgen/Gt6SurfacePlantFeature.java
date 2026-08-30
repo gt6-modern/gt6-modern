@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import org.gt6modern.core.worldgen.DecorBiomeGroup;
 import org.gt6modern.core.worldgen.OverworldSurfacePlants;
 import org.gt6modern.neoforge.block.GlowtusBlock;
+import org.gt6modern.neoforge.block.BushBlock;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /**
@@ -200,7 +201,11 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
         if (soil.is(Blocks.GRASS_BLOCK) && level.ensureCanWrite(ground)) {
             level.setBlock(ground, Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
         }
-        level.setBlock(target, bush.defaultBlockState(), Block.UPDATE_CLIENTS);
+        level.setBlock(
+            target,
+            matureBushState(bush),
+            Block.UPDATE_CLIENTS
+        );
         return true;
     }
 
@@ -214,8 +219,19 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
         };
         for (BlockPos side : sides) {
             if (level.getBlockState(side).canBeReplaced() && level.ensureCanWrite(side)) {
-                level.setBlock(side, bush.defaultBlockState(), Block.UPDATE_CLIENTS);
+                level.setBlock(
+                    side,
+                    matureBushState(bush),
+                    Block.UPDATE_CLIENTS
+                );
             }
         }
+    }
+
+    static BlockState matureBushState(Block bush) {
+        if (!(bush instanceof BushBlock berryBush)) {
+            throw new IllegalArgumentException("Surface bush must use BushBlock");
+        }
+        return berryBush.matureState();
     }
 }
