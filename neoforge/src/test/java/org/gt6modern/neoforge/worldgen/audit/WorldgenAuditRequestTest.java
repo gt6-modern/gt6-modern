@@ -94,7 +94,9 @@ class WorldgenAuditRequestTest {
         );
 
         Map<String, String> end = baselineEnvironment();
-        end.put(WorldgenAuditRequest.DIMENSION_ENV, "minecraft:the_end");
+        // D122 made the_end audited; the fail-closed env example uses a
+        // genuinely unsupported dimension instead.
+        end.put(WorldgenAuditRequest.DIMENSION_ENV, "minecraft:the_moon");
         assertThrows(
             IllegalArgumentException.class,
             () -> WorldgenAuditRequest.fromEnvironment(end)

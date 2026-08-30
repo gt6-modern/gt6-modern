@@ -127,7 +127,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Pt", 78, 117),
                 new ThermalProperties(2041, 4098),
                 new RgbaColor(100, 180, 250, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
             ),
             Material.element(
                 MaterialId.gt6Modern("silver"),

@@ -93,13 +93,14 @@ class ReviewedContentGeneratorTest {
         // T127G tasks 4 and 6 (D089/D092): reviewed extraTags grant ORE_FORMS to
         // the nine vein/small-ore bulk metals (silver/lead/neodymium/palladium/
         // iridium/molybdenum/nickel plus bismuth/zinc) without widening the
-        // required metal triple.
+        // required metal triple; W-END (D122) adds platinum for the End
+        // small-ore primary family.
         String bulkJava = first.files().get(
             "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
         );
         assertTrue(bulkJava.contains("MaterialTags.ORE_FORMS"));
         assertTrue(bulkJava.contains("MaterialId.gt6Modern(\"silver\"),"));
-        assertEquals(9, bulkJava.split("MaterialTags.ORE_FORMS", -1).length - 1);
+        assertEquals(10, bulkJava.split("MaterialTags.ORE_FORMS", -1).length - 1);
         // T127G (D087) batch-005 CokeOven lock: the map whitelist admits coke_oven, the
         // empty fluid-input side serializes as List.of(), and Oil resolves by legacy name.
         String generalizedJava = first.files().get(

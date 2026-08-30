@@ -852,7 +852,6 @@
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_ALFHEIM",
         "GEN_AETHER",
@@ -868,12 +867,12 @@
         "symbol": "ore.small.coltan"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_ALFHEIM/GEN_AETHER/GEN_NETHER/GEN_EREBUS/GEN_BETWEENLANDS); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_ALFHEIM",
         "GEN_AETHER"
@@ -886,12 +885,12 @@
         "symbol": "ore.small.platinum"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_ALFHEIM/GEN_AETHER); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_ALFHEIM",
         "GEN_AETHER"
@@ -904,12 +903,12 @@
         "symbol": "ore.small.iridium"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_ALFHEIM/GEN_AETHER); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_ALFHEIM",
         "GEN_AETHER"
@@ -922,12 +921,12 @@
         "symbol": "ore.small.sperrylite"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_ALFHEIM/GEN_AETHER); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS"
       ],
       "id": "smallax-ore.small.cooperite",
@@ -938,12 +937,12 @@
         "symbol": "ore.small.cooperite"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_MARS",
         "GEN_PLANETS"
@@ -956,12 +955,12 @@
         "symbol": "ore.small.naquadah"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_MARS/GEN_PLANETS); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
       "dims": [
-        "GEN_END",
         "GEN_ASTEROIDS",
         "GEN_MARS",
         "GEN_PLANETS"
@@ -974,7 +973,8 @@
         "symbol": "ore.small.trinium"
       },
       "rationale": "pure non-Overworld dimension slice (GEN_END/GEN_ASTEROIDS/GEN_MARS/GEN_PLANETS); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "small-ore-non-overworld",
@@ -995,6 +995,7 @@
     },
     {
       "category": "small-ore-non-overworld",
+      "decision": "D122",
       "dims": [
         "GEN_END"
       ],
@@ -1005,11 +1006,12 @@
         "line": 844,
         "symbol": "ore.small.endium"
       },
-      "rationale": "pure non-Overworld dimension slice (GEN_END); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "pure End-dimension entry; the GEN_END slice migrated in D122 (EndSmallOres, Loader_Worldgen L836-L845 verbatim, exact endstone carriers)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "small-ore-non-overworld",
+      "decision": "D122",
       "dims": [
         "GEN_END"
       ],
@@ -1020,8 +1022,8 @@
         "line": 845,
         "symbol": "ore.small.sugilite"
       },
-      "rationale": "pure non-Overworld dimension slice (GEN_END); out of the modern Overworld-only worldgen scope",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "pure End-dimension entry; the GEN_END slice migrated in D122 (EndSmallOres, Loader_Worldgen L836-L845 verbatim, exact endstone carriers)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "small-ore-non-overworld",
@@ -1123,8 +1125,7 @@
       "dims": [
         "ORE_MARS",
         "ORE_PLANETS",
-        "ORE_ASTEROIDS",
-        "ORE_END"
+        "ORE_ASTEROIDS"
       ],
       "id": "lvax-ore.large.naquadah",
       "legacyRef": {
@@ -1134,7 +1135,8 @@
         "symbol": "ore.large.naquadah"
       },
       "rationale": "non-Overworld large vein (audit batch 'W-A-DEFER-DIM'); out of the modern Overworld-only scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "ORE_END membership migrated in D122 (EndLargeOreVeins, Loader_Worldgen L918/L919); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "large-vein-non-overworld",
@@ -1142,8 +1144,7 @@
       "dims": [
         "ORE_MARS",
         "ORE_PLANETS",
-        "ORE_ASTEROIDS",
-        "ORE_END"
+        "ORE_ASTEROIDS"
       ],
       "id": "lvax-ore.large.trinium",
       "legacyRef": {
@@ -1153,7 +1154,8 @@
         "symbol": "ore.large.trinium"
       },
       "rationale": "non-Overworld large vein (audit batch 'W-A-DEFER-DIM'); out of the modern Overworld-only scope",
-      "ruling": "PHASE_13_COMPAT"
+      "ruling": "PHASE_13_COMPAT",
+      "specialCase": "ORE_END membership migrated in D122 (EndLargeOreVeins, Loader_Worldgen L918/L919); remaining dimensions stay PHASE_13_COMPAT"
     },
     {
       "category": "large-vein-non-overworld",
@@ -3774,8 +3776,8 @@
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 28,
-      "PHASE_13_COMPAT": 131
+      "MIGRATED_NOW": 30,
+      "PHASE_13_COMPAT": 129
     },
     "totalItems": 219
   }
