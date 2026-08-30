@@ -47,14 +47,29 @@ class BushBlockEntityTest {
     }
 
     @Test
-    void harvestReconcilesBlockStageAndCannotDuplicateOrConsumeExtraRng() {
+    void harvestResetsEntityBeforeVisibleStateAndCannotDuplicateOrConsumeExtraRng() {
         BushBlock bush = Gt6Blocks.bushBlock();
         BushBlockEntity entity = new BushBlockEntity(BlockPos.ZERO, bush.defaultBlockState());
         AtomicInteger rolls = new AtomicInteger();
+        AtomicInteger visibleCommits = new AtomicInteger();
 
-        var first = entity.harvest(bush.matureState(), () -> rolls.getAndIncrement());
+        var first = entity.harvest(
+            bush.matureState(),
+            () -> rolls.getAndIncrement(),
+            resetState -> {
+                assertEquals(BushGrowthState.immature(), entity.growthState());
+                assertEquals(0, resetState.getValue(BushBlock.AGE));
+                visibleCommits.incrementAndGet();
+                return true;
+            }
+        );
         var duplicate = entity.harvest(
-            bush.defaultBlockState(), () -> rolls.getAndIncrement()
+            bush.defaultBlockState(),
+            () -> rolls.getAndIncrement(),
+            resetState -> {
+                visibleCommits.incrementAndGet();
+                return true;
+            }
         );
 
         assertTrue(first.harvested());
@@ -63,6 +78,30 @@ class BushBlockEntityTest {
         assertFalse(duplicate.harvested());
         assertEquals(0, duplicate.berryCount());
         assertEquals(1, rolls.get());
+        assertEquals(1, visibleCommits.get());
+    }
+
+    @Test
+    void rejectedVisibleResetRollsBackMaturityAndProducesNoReward() {
+        BushBlock bush = Gt6Blocks.bushBlock();
+        BushBlockEntity entity = new BushBlockEntity(BlockPos.ZERO, bush.matureState());
+        AtomicInteger rolls = new AtomicInteger();
+
+        var rejected = entity.harvest(
+            bush.matureState(), () -> rolls.getAndIncrement(), resetState -> false
+        );
+
+        assertFalse(rejected.harvested());
+        assertEquals(0, rejected.berryCount());
+        assertEquals(BushGrowthState.mature(), entity.growthState());
+
+        var retry = entity.harvest(
+            bush.matureState(), () -> rolls.getAndIncrement(), resetState -> true
+        );
+        assertTrue(retry.harvested());
+        assertEquals(2, retry.berryCount());
+        assertEquals(BushGrowthState.immature(), entity.growthState());
+        assertEquals(2, rolls.get());
     }
 
     @Test
@@ -110,6 +149,16 @@ class BushBlockEntityTest {
                 new BushGrowthState(0, 255), 1, false, false, 9
             )
         );
+    }
+
+    @Test
+    void platformAdapterSamplesLightAtPlusTwoAndUsesGlobalRainHeightGate() {
+        BlockPos bush = new BlockPos(7, 40, -3);
+        assertEquals(new BlockPos(7, 42, -3), BushBlockEntity.rainAndLightSample(bush));
+        assertTrue(BushBlockEntity.rainReachesSample(true, 42, 42));
+        assertTrue(BushBlockEntity.rainReachesSample(true, 41, 42));
+        assertFalse(BushBlockEntity.rainReachesSample(true, 43, 42));
+        assertFalse(BushBlockEntity.rainReachesSample(false, 41, 42));
     }
 
     private static CompoundTag bushTag(int schema, int stage, int progress) {

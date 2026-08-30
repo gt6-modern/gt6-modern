@@ -34,8 +34,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * <li>bush - not-frozen and plains/woods; the core above a greens
  *      contact (grass converts to dirt, legacy L75) plus the random
  *      4-direction spread and the side blocks (L65-L83); the berry is
- *      the clean-install BushesGT default (string), carried as deferred
- *      data (D097) - the modern bush block has no berry behavior yet.</li>
+ *      the clean-install BushesGT default (string); every generated cell
+ *      starts mature and uses the restored picking behavior.</li>
  * </ul>
  */
 public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfiguration> {
@@ -188,7 +188,7 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
      * grass becomes dirt; the bush block lands above (the MTE 32759
      * stand-in).
      */
-    private boolean placeBushCore(WorldGenLevel level, BlockPos ground, Block bush) {
+    boolean placeBushCore(WorldGenLevel level, BlockPos ground, Block bush) {
         BlockState soil = level.getBlockState(ground);
         if (!soil.is(Blocks.GRASS_BLOCK) && !soil.is(Blocks.DIRT)
             && !soil.is(Blocks.FARMLAND)) {

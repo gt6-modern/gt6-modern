@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
+import java.util.Objects;
 import java.util.function.IntSupplier;
+import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -11,6 +13,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.gt6modern.core.worldgen.BushGrowthState;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
@@ -47,15 +50,61 @@ public final class BushBlockEntity extends BlockEntity {
         loadAdditional(tag, registries);
     }
 
-    /** One atomic mature-only transition; immature calls do not consume RNG. */
-    public BushGrowthState.HarvestResult harvest(BlockState blockState, IntSupplier roll) {
+    /**
+     * Commits one mature-only transition. The BlockEntity is reset before the
+     * visible state callback runs, and a rejected callback restores the mature
+     * state before reporting zero output.
+     */
+    public BushGrowthState.HarvestResult harvest(
+        BlockState blockState,
+        IntSupplier roll,
+        Predicate<BlockState> resetVisibleStage
+    ) {
+        Objects.requireNonNull(resetVisibleStage, "resetVisibleStage");
         reconcileStage(blockState);
         BushGrowthState.HarvestResult result = growth.harvest(roll);
-        if (result.harvested()) {
-            growth = result.state();
-            setChanged();
+        if (!result.harvested()) {
+            return result;
+        }
+
+        BushGrowthState beforeReset = growth;
+        growth = result.state();
+        setChanged();
+        boolean committed = false;
+        try {
+            committed = resetVisibleStage.test(
+                blockState.setValue(BushBlock.AGE, result.state().stage())
+            );
+        } finally {
+            if (!committed) {
+                growth = beforeReset;
+                setChanged();
+            }
+        }
+        if (!committed) {
+            return new BushGrowthState.HarvestResult(beforeReset, 0, false);
         }
         return result;
+    }
+
+    /** The ground bush samples rain and covered light two blocks above itself. */
+    static BlockPos rainAndLightSample(BlockPos pos) {
+        return pos.above(2);
+    }
+
+    /** Legacy rain is global weather plus precipitation-height reach only. */
+    static boolean rainReachesSample(
+        boolean globallyRaining, int precipitationHeight, int sampleY
+    ) {
+        return globallyRaining && precipitationHeight <= sampleY;
+    }
+
+    private static boolean legacyRainAt(Level level, BlockPos sample) {
+        return rainReachesSample(
+            level.isRaining(),
+            level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, sample).getY(),
+            sample.getY()
+        );
     }
 
     public static void serverTick(
@@ -70,12 +119,13 @@ public final class BushBlockEntity extends BlockEntity {
         }
 
         BlockPos above = pos.above();
+        BlockPos rainAndLight = rainAndLightSample(pos);
         BushGrowthState next = nextGrowthState(
             bush.growth,
             growthSpeed(level.getBlockState(pos.below())),
             level.canSeeSky(above),
-            level.isRainingAt(above),
-            level.getMaxLocalRawBrightness(above)
+            legacyRainAt(level, rainAndLight),
+            level.getMaxLocalRawBrightness(rainAndLight)
         );
         if (next.equals(bush.growth)) {
             return;

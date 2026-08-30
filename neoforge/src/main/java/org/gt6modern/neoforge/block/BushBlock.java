@@ -106,7 +106,9 @@ public final class BushBlock extends BaseEntityBlock {
             return;
         }
         BushGrowthState.HarvestResult result = bush.harvest(
-            state, () -> level.random.nextInt(2)
+            state,
+            () -> level.random.nextInt(2),
+            resetState -> level.setBlock(pos, resetState, Block.UPDATE_CLIENTS)
         );
         if (!result.harvested()) {
             return;
@@ -117,11 +119,6 @@ public final class BushBlock extends BaseEntityBlock {
         if (!berries.isEmpty()) {
             Block.popResource(level, pos.relative(hitResult.getDirection()), berries);
         }
-        level.setBlock(
-            pos,
-            state.setValue(AGE, result.state().stage()),
-            Block.UPDATE_CLIENTS
-        );
     }
 
     static boolean isMature(BlockState state) {

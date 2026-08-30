@@ -24,7 +24,9 @@ other crops, materials, or translations.
   L126-L139 assigns clean-install ground speed 1 and, only on the server at
   `SERVER_TIME % 128 == 0`, advances immature bushes by byte overflow: 256
   increments per stage. Exposed sky grows once, rain adds one more pass, and a
-  covered bush grows only at light strictly greater than 9.
+  covered bush grows only at light strictly greater than 9. Ground bushes use
+  the legacy `pos+2` rain/light sample; rain is global weather gated only by
+  precipitation height, without a separate biome-precipitation exclusion.
 - `MultiTileEntityBush.java` L165-L180 makes client activation predictive,
   rejects stage `<3`, gives `1+rng(2)` of the configured berry, and resets
   `mStage=0` without resetting `mGrowth`. The berry-valid branch precedes the
@@ -59,9 +61,10 @@ explicit mature stage.
 
 - Focused core and NeoForge JUnit: `BushGrowthStateTest`,
   `BushBlockEntityTest`, and `BushWorldgenStateTest` pass.
-- NeoForge GameTest: all 50 required tests pass, including immature held-hand
-  no-op, mature held-hand harvest/reset/repeat-no-duplication, and mature
-  empty-hand harvest cases.
+- NeoForge GameTest: all 55 required tests pass, including immature held-hand
+  no-op, mature held/empty-hand harvest, full-inventory remainder, mature
+  block-only destruction, real BlockItem immature placement, production
+  feature mature placement, and forced chunk save/unload/reload persistence.
 - Full `gradlew test` and a separate `gradlew build` pass.
 - Datagen runs twice; the second run reports `written: 0`. The tracked bush
   blockstate contains exactly `age=0`, `age=1`, `age=2`, and `age=3`, all
