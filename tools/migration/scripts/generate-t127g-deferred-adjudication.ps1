@@ -424,7 +424,7 @@ $machines = @(
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
-  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='custom worldgen slot config templates; count 0 by default in clean installs'; dep='config surface batch' }
+  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config parser/generator covers explicit bedrock, small-ore and large-vein entries; empty clean-install template creates exactly zero custom definitions'; dep=$null; ruling='MIGRATED_NOW'; decision='D098' }
 )
 foreach ($m in $machines) {
   $ruling = if ($null -eq $m.ruling) { 'DEFERRED-MACHINE' } else { $m.ruling }
@@ -551,9 +551,16 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
+Assert-Count 'custom worldgen config surface migrated with zero clean-install slots' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D098'
+}).Count 1
+Assert-Count 'custom worldgen config surface must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'MIGRATED_NOW total after custom-slot config surface' $byRuling['MIGRATED_NOW'] 31
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
-Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
+Assert-Count 'DEFERRED-MACHINE total after custom-slot config surface' $byRuling['DEFERRED-MACHINE'] 6
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

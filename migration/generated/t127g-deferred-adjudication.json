@@ -3718,7 +3718,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "config surface batch",
+      "decision": "D098",
       "id": "mc-custom-slot-templates",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3726,8 +3726,8 @@
         "line": 775,
         "symbol": "custom-slot config templates L775/L883/L928"
       },
-      "rationale": "custom worldgen slot config templates; count 0 by default in clean installs",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config parser/generator covers explicit bedrock, small-ore and large-vein entries; empty clean-install template creates exactly zero custom definitions",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3772,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MACHINE": 6,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 31,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

@@ -276,9 +276,10 @@ vanilla 1.21.1 occupies the bedrock-floor niche.
 Deferrals (recorded in D091): the unminable bedrock-ore floor blocks
 (machine-domain block + extractor interaction), the small-ore block family
 (no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
-surface). The HEX-conditional `ore.bedrock.hexorium` (L772), the custom-slot
-template (L775) and the seven non-vanilla-dimension pure entries stay
-deferred. D100 (W-I2) migrates the six pure-Nether registrations
+surface). The HEX-conditional `ore.bedrock.hexorium` (L772) and the seven
+non-vanilla-dimension pure entries stay deferred. The L775 custom-slot
+registration point is now represented by the zero-default pure config surface
+described below. D100 (W-I2) migrates the six pure-Nether registrations
 (L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
 GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
 catalog with the explicit Nether water level 31 as the trail bound; the
@@ -938,3 +939,25 @@ one StoneLayerNoise-selected seed and exactly 1,500 five-draw air-only,
 six-direction exact-one-neighbor growth attempts. It is ordered after racks and
 before lava/small ores. The 12 stable identities use temporary generated visuals;
 T127H remains the asset completion boundary.
+
+## Custom worldgen slot configuration surface (D098 follow-up)
+
+The pinned loader allocates three numbered placeholder families only when the
+corresponding count is positive: bedrock uses
+`AmountOfCustomBedrockOreSlots` in `WORLDGEN`, small ore uses
+`AmountOfCustomSmallOreSlots` in `WORLDGEN`, and large veins use
+`AmountOfCustomLargeVeinSlots` in `WORLDGEN_GT5`. All three count defaults are
+zero; every allocated placeholder is default-disabled and begins with a null
+material (or four null large-vein roles), so a clean install produces no custom
+worldgen entry.
+
+`CustomWorldgenSlotConfig` replaces numbered invalid placeholders with a
+schema-1 explicit-row surface. It decodes into the existing
+`BedrockOreDefinition`, `SmallOreDefinition` and `OreVeinDefinition` types;
+requires namespaced IDs and runtime-known materials; validates probability,
+height, amount, weight, density, size, indicator and placement-scope fields;
+and rejects duplicates across all three families. Canonical output uses LF,
+fixed family order and stable ID order, so equivalent input catalogs produce
+identical bytes. The canonical empty template has no data rows and creates
+exactly zero definitions. No built-in catalog or NeoForge worldgen
+registration is changed by this configuration-only slice.

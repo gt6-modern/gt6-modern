@@ -683,6 +683,15 @@ background generation thread count for reproducibility and require exact GT6
 positions, buckets and vein identities. T103 passed that gate twice under
 D057.
 
+The D098 custom-slot follow-up keeps user-authored worldgen configuration in
+the same pure-core boundary. `CustomWorldgenSlotConfig` generates and parses a
+strict schema-1 TSV surface into the existing bedrock, small-ore and large-vein
+definition types. A clean-install template has no data rows and therefore no
+custom definitions. Explicit rows are validated against runtime-known material
+IDs, sorted by stable definition ID and rejected on duplicate identity before a
+platform adapter can consume them. This slice adds no NeoForge registration or
+built-in worldgen mutation.
+
 Signed Y is intentional: modern Overworld depth extends below zero, so the
 legacy `WorldgenOresLarge` clamp to Y >= 0 is not part of the semantic model.
 Numeric legacy dimension IDs are likewise excluded. See
