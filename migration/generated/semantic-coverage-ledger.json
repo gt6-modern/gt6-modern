@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 13,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -87203,15 +87203,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/aether/WorldgenAetherRocks.java",
       "sourceLine": 46,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAetherRocks lives in the foreign-dimension package aether (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenalfheimrocks-5b2f8da8216d2af0",
@@ -87220,15 +87212,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/alfheim/WorldgenAlfheimRocks.java",
       "sourceLine": 44,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAlfheimRocks lives in the foreign-dimension package alfheim (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenbeacon-6f5941b11372737d",
@@ -87237,15 +87221,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/center/WorldgenBeacon.java",
       "sourceLine": 43,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenBeacon lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenblacksand-68333448748616f3",
@@ -87281,15 +87257,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/center/WorldgenCenterBiomes.java",
       "sourceLine": 47,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenCenterBiomes lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgencoltan-2c08ba2ea4e729e0",
@@ -87325,15 +87293,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/erebus/WorldgenErebusRocks.java",
       "sourceLine": 45,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenErebusRocks lives in the foreign-dimension package erebus (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenflowers-2302f00ab38abbc0",
@@ -87423,15 +87383,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/mars/WorldgenMarsRocks.java",
       "sourceLine": 42,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMarsRocks lives in the foreign-dimension package mars (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenmoonrocks-628cc4c9868cfafb",
@@ -87440,15 +87392,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/moon/WorldgenMoonRocks.java",
       "sourceLine": 42,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMoonRocks lives in the foreign-dimension package moon (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgennetherclay-aeba6830325c53d8",
@@ -87484,15 +87428,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/center/WorldgenNexus.java",
       "sourceLine": 40,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenNexus lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenobject-edc75e92386ba2bc",
@@ -87573,15 +87509,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/planets/WorldgenPlanetRocks.java",
       "sourceLine": 42,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenPlanetRocks lives in the foreign-dimension package planets (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenracks-ccbf00d55e78279d",
@@ -87644,15 +87572,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/center/WorldgenStreets.java",
       "sourceLine": 50,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenStreets lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgenswamp-ec1afca39c55c499",
@@ -87670,15 +87590,7 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/center/WorldgenTesting.java",
       "sourceLine": 50,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenTesting lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreebluemahoe-9bdbbc609016f916",
@@ -87777,15 +87689,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 643,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-aether.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L643) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/aether.rocks-af11302176f65ca9",
@@ -87794,15 +87698,7 @@
       "kind": "worldgen-registration:WorldgenAetherRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 624,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-aether.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L624) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/alfheim.bumblehives-0e23517805bd750a",
@@ -87811,15 +87707,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 641,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-alfheim.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L641) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/alfheim.rocks-607eacab8ce8c14a",
@@ -87828,15 +87716,7 @@
       "kind": "worldgen-registration:WorldgenAlfheimRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 623,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-alfheim.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L623) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.bumblehives-63d61741341daf5f",
@@ -87845,15 +87725,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 644,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-atum.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L644) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.fluid.oil.extraheavy-d3d7587afcb81178",
@@ -87862,15 +87734,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 789,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-atum.fluid.oil.extraheavy (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L789) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.fluid.oil.heavy-cd2c816f3f1bf08a",
@@ -87879,15 +87743,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 790,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-atum.fluid.oil.heavy (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L790) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.fluid.oil.light-1d42eefe1481651d",
@@ -87896,15 +87752,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 792,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-atum.fluid.oil.light (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L792) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.fluid.oil.medium-ac84ee23027e06a2",
@@ -87913,15 +87761,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 791,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-atum.fluid.oil.medium (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L791) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.rocks-51f19a25be9eb0c5",
@@ -87930,15 +87770,7 @@
       "kind": "worldgen-registration:WorldgenRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 625,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-atum.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L625) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/atum.stone.-72329882e569a3a9",
@@ -87956,15 +87788,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 642,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-betweenlands.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L642) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/betweenlands.fluid.gas.natural-b58684f96b01b3ef",
@@ -87973,15 +87797,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 794,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-betweenlands.fluid.gas.natural (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L794) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/center.beacon-60c6a1437fc74725",
@@ -88035,15 +87851,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 637,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-end.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L637) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/erebus.bumblehives-a485dc092e99f114",
@@ -88052,15 +87860,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 638,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-erebus.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L638) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/erebus.fluid.gas.natural-48914ea208ddb701",
@@ -88069,15 +87869,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 793,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-erebus.fluid.gas.natural (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L793) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/erebus.rocks-75e39c9ca0c5608f",
@@ -88086,15 +87878,7 @@
       "kind": "worldgen-registration:WorldgenErebusRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 620,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-erebus.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L620) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/erebus.stone.-b606f8aa981d52ee",
@@ -88148,15 +87932,7 @@
       "kind": "worldgen-registration:WorldgenMarsRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 627,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-mars.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L627) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/moon.rocks-3c0f5402a71ab334",
@@ -88165,15 +87941,7 @@
       "kind": "worldgen-registration:WorldgenMoonRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 626,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-moon.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L626) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/nether.bumblehives-c59a6c74a56c781c",
@@ -88182,15 +87950,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 636,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-nether.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L636) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/nether.clay.red-364abba26ea1dc92",
@@ -88271,15 +88031,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 768,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.adamantine (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L768) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.ancientdebris-7bd97dda42832b23",
@@ -88288,15 +88040,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 764,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.ancientdebris (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L764) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.bastnasite-cef7a8b3e9dc7f2a",
@@ -88377,15 +88121,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 766,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.desh (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L766) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.diamond-25dd089d076b6f42",
@@ -88403,15 +88139,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 767,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.dolamide (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L767) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.efrine-d36a9bee88e4a175",
@@ -88574,15 +88302,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 765,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.naquadah (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L765) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.netherquartz-cee8588e5ee3db10",
@@ -88609,15 +88329,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 769,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.octine (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L769) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.pentlandite-d25e6f194cf9553d",
@@ -88743,15 +88455,7 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 770,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.syrmorite (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L770) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.tungstate-67038b322633184f",
@@ -88814,15 +88518,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 917,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.adamantium (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L917) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.apatite-5d4e6276c9a90b07",
@@ -88885,15 +88581,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 922,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.cheese (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L922) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.coal-c4daab4887593b11",
@@ -88929,15 +88617,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 923,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.desh (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L923) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.diamond-99b093a60d012de3",
@@ -88955,15 +88635,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 920,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.dolamide (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L920) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.galena-4eb96345013e366d",
@@ -89062,15 +88734,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 921,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.moonmars (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L921) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.naquadah-6431e588ce75e6cf",
@@ -89079,15 +88743,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 918,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.naquadah (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L918) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.nickel-3510e47732aba672",
@@ -89105,15 +88761,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 925,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.octine (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L925) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.peridot-4a5651117ad21ec1",
@@ -89194,15 +88842,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 924,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.syrmorite (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L924) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.tetrahedrite-4d691025154f9eee",
@@ -89229,15 +88869,7 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 919,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.trinium (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L919) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.tungstate-df7283736a140db9",
@@ -89264,15 +88896,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 865,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.aer (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L865) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.amber-ba06a9f3ea85561c",
@@ -89290,15 +88914,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 846,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.ambrosium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L846) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.ancientdebris-efe94575b134ac7c",
@@ -89307,15 +88923,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 852,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.ancientdebris (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L852) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.aqua-8e8d444e42c41dab",
@@ -89324,15 +88932,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 866,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.aqua (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L866) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.asbestos-5df9008afee71061",
@@ -89359,15 +88959,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 869,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.bischofite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L869) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.bismuth-7bed63e3103470e2",
@@ -89385,15 +88977,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 854,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.blackquartz (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L854) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.borax-b192e7fe26db1b10",
@@ -89420,15 +89004,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 855,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.certus (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L855) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.chalcopyrite-f90034c757c2fcaa",
@@ -89446,15 +89022,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 857,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.chimerite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L857) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.cinnabar-715b9e1c6ab01db5",
@@ -89490,15 +89058,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 836,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.coltan (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L836) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.cooperite-b334558e0360ee89",
@@ -89507,15 +89067,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 840,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.cooperite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L840) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.copper-bd40a2c42c964469",
@@ -89551,15 +89103,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 870,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.datolite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L870) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.diamond-d8d41e25711a6435",
@@ -89577,15 +89121,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 843,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.dolamide (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L843) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.efrine-adcfcbfd7e01c7b2",
@@ -89667,15 +89203,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 872,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.gypsum (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L872) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hematite-d08a74041bcf696c",
@@ -89693,15 +89221,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 861,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.hexorium_black (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L861) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hexorium_blue-7a7e2dd4c391e6e6",
@@ -89710,15 +89230,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 860,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.hexorium_blue (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L860) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hexorium_green-92fd6382deceac5e",
@@ -89727,15 +89239,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 859,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.hexorium_green (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L859) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hexorium_red-0cda53832f0c7035",
@@ -89744,15 +89248,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 858,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.hexorium_red (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L858) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hexorium_white-ba67cd52b547f3fb",
@@ -89761,15 +89257,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 862,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.hexorium_white (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L862) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.ignis-9b2af6bb58e5df42",
@@ -89778,15 +89266,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 864,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.ignis (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L864) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.iridium-a34b4fc55ab60588",
@@ -89795,15 +89275,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 838,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.iridium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L838) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.lapis-9310b1978708ba2f",
@@ -89839,15 +89311,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 871,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.mica (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L871) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.naquadah-e01e240701844611",
@@ -89856,15 +89320,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 841,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.naquadah (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L841) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.nikolite-95f9acb722e3214d",
@@ -89900,15 +89356,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 868,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.ordo (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L868) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.pentlandite-dbd60accbb67bcb1",
@@ -89926,15 +89374,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 863,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.perdito (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L863) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.platinum-a422894855890b24",
@@ -89943,15 +89383,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 837,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.platinum (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L837) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.pollucite-c83315245967de50",
@@ -89969,15 +89401,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 873,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.potassiumfeldspar (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L873) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.pyrite-9e23520c0941d658",
@@ -90067,15 +89491,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 839,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.sperrylite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L839) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.sphalerite-8f9588256c1702c0",
@@ -90120,15 +89536,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 867,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.terra (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L867) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.tin-b8faf8672d6d95fa",
@@ -90146,15 +89554,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 842,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.trinium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L842) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.trona-25948f6ae9557e5d",
@@ -90163,15 +89563,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 874,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.trona (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L874) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.vinteum-105fdb38fe644513",
@@ -90180,15 +89572,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 856,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.vinteum (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L856) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.zanite-55a538db761a646f",
@@ -90197,15 +89581,7 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 847,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.zanite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L847) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.zeolite-c06eea160d532f6d",
@@ -90430,15 +89806,7 @@
       "kind": "worldgen-registration:WorldgenPlanetRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 628,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-planet.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L628) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/plant.bush-83b81ee565eb8111",
@@ -90492,15 +89860,7 @@
       "kind": "worldgen-registration:WorldgenStoneLayers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 59,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row ss-stonelayers (foreign-dim-membership-umbrella, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L59) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/swamp.dirtywater-b94232e70799499d",
@@ -90608,15 +89968,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 640,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-tropics.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L640) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/tropics.rocks-2144b44d2b3598d6",
@@ -90625,15 +89977,7 @@
       "kind": "worldgen-registration:WorldgenRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 622,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-tropics.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L622) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/tropics.stone.-98429139aa69f0ce",
@@ -90651,15 +89995,7 @@
       "kind": "worldgen-registration:WorldgenHives",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 639,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-twilight.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L639) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.fluid.gas.natural-92fb18609c8a2425",
@@ -90668,15 +90004,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 795,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-twilight.fluid.gas.natural (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L795) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.fluid.water-c66818a301a893ea",
@@ -90685,15 +90013,7 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 796,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row fs-twilight.fluid.water (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L796) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.amber-91dd4f8b80203ce2",
@@ -90702,15 +90022,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 680,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.amber (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L680) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.amethyst-2dc62bce3fdc2a51",
@@ -90719,15 +90031,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 681,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.amethyst (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L681) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.anthracite-a89ef485d25aec10",
@@ -90736,15 +90040,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 666,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.anthracite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L666) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.apatite-686adcc6feb95617",
@@ -90753,15 +90049,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 678,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.apatite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L678) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.ars_bluetopaz-10d3fd7c95ce5f3f",
@@ -90770,15 +90058,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 708,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.ars_bluetopaz (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L708) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.ars_chimerite-a826b91ded722ccf",
@@ -90787,15 +90067,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 707,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.ars_chimerite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L707) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.ars_vinteum-4041448073e414a1",
@@ -90804,15 +90076,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 706,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.ars_vinteum (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L706) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.bastnasite-3d9c0c5f3b5260d5",
@@ -90821,15 +90085,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 689,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.bastnasite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L689) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.bauxite-544c0c247dc7918c",
@@ -90838,15 +90094,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 670,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.bauxite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L670) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.borax-45f5fc3059f20fa6",
@@ -90855,15 +90103,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 692,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.borax (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L692) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.cassiterite-f4b13dbb4118ef88",
@@ -90872,15 +90112,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 684,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.cassiterite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L684) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.cooperite-333f3931548f0c9b",
@@ -90889,15 +90121,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 685,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.cooperite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L685) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.galena-606ab12df695a61c",
@@ -90906,15 +90130,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 682,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.galena (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L682) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.graphite-0df9e986107e6deb",
@@ -90923,15 +90139,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 690,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.graphite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L690) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.gypsum-e51a78f1d2e2646d",
@@ -90940,15 +90148,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 672,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.gypsum (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L672) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.lignite-ba9a07930fae21a0",
@@ -90957,15 +90157,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 667,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.lignite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L667) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.milkyquartz-f6916d426834709b",
@@ -90974,15 +90166,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 673,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.milkyquartz (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L673) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.netherite-14902714a67ec757",
@@ -90991,15 +90175,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 712,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.netherite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L712) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.oilshale-b36f06eca483d829",
@@ -91008,15 +90184,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 671,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.oilshale (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L671) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.pentlandite-ece5a5141d7f6381",
@@ -91025,15 +90193,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 686,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.pentlandite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L686) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.pitchblende-8d89cc1266cda44f",
@@ -91042,15 +90202,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 691,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.pitchblende (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L691) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.rocksalt-cfe749e3c5cf7ad4",
@@ -91059,15 +90211,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 669,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.rocksalt (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L669) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.ruby-07eb03bbbd945207",
@@ -91076,15 +90220,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 679,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.ruby (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L679) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.rutile-af8f4b2ff02e4d4d",
@@ -91093,15 +90229,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 688,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.rutile (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L688) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.salt-3a496ceb5eec912c",
@@ -91110,15 +90238,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 668,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.salt (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L668) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.scheelite-a6b005f1e7702ebe",
@@ -91127,15 +90247,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 687,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.scheelite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L687) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.sulfur-a404315e79014e67",
@@ -91144,15 +90256,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 677,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.sulfur (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L677) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_air-29c974a26341f468",
@@ -91161,15 +90265,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 697,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_air (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L697) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_cinnabar-2b672d7559c4da99",
@@ -91178,15 +90274,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 696,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_cinnabar (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L696) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_earth-66906bcb3b835d70",
@@ -91195,15 +90283,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 700,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_earth (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L700) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_entropy-f560527b892ae861",
@@ -91212,15 +90292,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 702,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_entropy (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L702) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_fire-743e07a056d07890",
@@ -91229,15 +90301,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 698,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_fire (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L698) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_order-15c13c73765eba01",
@@ -91246,15 +90310,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 701,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_order (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L701) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tc_water-215b2a859650d37d",
@@ -91263,15 +90319,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 699,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tc_water (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L699) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.ore.tetrahedrite-2a7ca4b1c32a7674",
@@ -91280,15 +90328,7 @@
       "kind": "worldgen-registration:WorldgenOresVanilla",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 683,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row vs-twilight.ore.tetrahedrite (vanilla-style-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L683) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.plant.tc_cinderpearl-dea12d59ec1617b2",
@@ -91297,15 +90337,7 @@
       "kind": "worldgen-registration:WorldgenFlowers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 719,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row pl-twilight.plant.tc_cinderpearl (plant-conditional, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L719) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.plant.tc_greatwood-2febfc10d70c62be",
@@ -91314,15 +90346,7 @@
       "kind": "worldgen-registration:WorldgenFlowers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 716,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row pl-twilight.plant.tc_greatwood (plant-conditional, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L716) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.plant.tc_shimmerleaf-a3d4ab891a0f6da5",
@@ -91331,15 +90355,7 @@
       "kind": "worldgen-registration:WorldgenFlowers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 718,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row pl-twilight.plant.tc_shimmerleaf (plant-conditional, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L718) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.plant.tc_silverwood-aa323fea91fd8db0",
@@ -91348,15 +90364,7 @@
       "kind": "worldgen-registration:WorldgenFlowers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 717,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row pl-twilight.plant.tc_silverwood (plant-conditional, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L717) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.plant.tc_vishroom-b7ce22a906c99d08",
@@ -91365,15 +90373,7 @@
       "kind": "worldgen-registration:WorldgenFlowers",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 720,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row pl-twilight.plant.tc_vishroom (plant-conditional, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L720) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.rocks-4073307d992a321b",
@@ -91382,15 +90382,7 @@
       "kind": "worldgen-registration:WorldgenRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 621,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row sr-twilight.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L621) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ],
-      "reviewSource": "t128-phase13-compat-2"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "worldgen/twilight.stone.-cfa6611b2c8b0c36",
@@ -143026,7 +142018,7 @@
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/helium-3.png",
       "sourceLine": 1,
       "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/helium3",
+      "target": "gt6modern:generated_asset_system/helium_3",
       "decision": "T128-TRIAGE-1",
       "evidence": "Legacy texture textures/blocks/fluids/helium-3.png carries the catalog symbol helium_3 (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
       "testEvidence": [
@@ -143836,9 +142828,9 @@
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lithium.png",
       "sourceLine": 1,
       "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/lithium",
+      "target": "gt6modern:generated_asset_system/molten_lithium",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the catalog symbol lithium (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the fluid symbol rendered by the modern molten_lithium fluid (elemental lithium is not a fluid; catalog symbol corrected in R4); the modern tinted-layer and generated asset system supersedes the per-item texture.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview1Test",
@@ -319218,16 +318210,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/model/Gold.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/gold",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Gold.png carries the catalog symbol gold (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-model-mrbrain.png-ba1c6eb4c50cd6da",
@@ -319245,16 +318228,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/model/Silver.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/silver",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Silver.png carries the catalog symbol silver (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-model-sus.png-6384efb641429553",
