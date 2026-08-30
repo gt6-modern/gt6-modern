@@ -1072,9 +1072,11 @@ public final class Gt6Blocks {
         // primaries add endstone small carriers (+9) and platinum gains
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
         // carriers = 494.
-        if (ORE_BLOCKS.size() != 494) {
+        // T127G fluorite-family random-small-gem batch: ten new material
+        // families each add stone/deepslate normal and small carriers (+40).
+        if (ORE_BLOCKS.size() != 534) {
             throw new IllegalStateException(
-                "Expected 494 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 534 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

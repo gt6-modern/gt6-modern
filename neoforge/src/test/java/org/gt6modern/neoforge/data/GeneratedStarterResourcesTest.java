@@ -120,9 +120,9 @@ class GeneratedStarterResourcesTest {
         JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
         JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
         assertEquals("White Fluorite Ore",
-            enUs.get("item.gt6modern.white_fluorite_ore").getAsString());
+            enUs.get("block.gt6modern.white_fluorite_ore").getAsString());
         assertEquals("白萤石矿石",
-            zhCn.get("item.gt6modern.white_fluorite_ore").getAsString());
+            zhCn.get("block.gt6modern.white_fluorite_ore").getAsString());
         assertEquals("Small White Fluorite Ore",
             enUs.get("block.gt6modern.small_white_fluorite_ore").getAsString());
         assertEquals("深层小白萤石矿石",
@@ -161,7 +161,9 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_352 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
+        // Fluorite family adds 62 material-form keys and 30 non-overlapping
+        // host-aware ore BlockItem keys: +92 bilingual keys.
+        int expected = 6_444 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
