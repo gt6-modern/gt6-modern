@@ -105,6 +105,24 @@ class StarterMaterialsTest {
         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));
     }
 
+    /**
+     * R1 review finding 1 (PR #41): the four End-dimension materials must
+     * never carry MORTAR_GRINDABLE. Their legacy registrations (MT.java
+     * L744/L696 G_INGOT_MACHINE_ORES, metalore L1824 G_INGOT_ORES,
+     * valgemelec L1434 G_GEM_ORES) include no MORTAR flag - the TD.java
+     * L601-L610 tag groups do not contain it - so enabling the tag here
+     * would silently unlock non-legacy mortar recipe paths.
+     */
+    @Test
+    void endDimensionMaterialsNeverCarryMortarGrindable() {
+        for (Material material : EndMaterials.values()) {
+            assertFalse(
+                material.hasTag(MaterialTags.MORTAR_GRINDABLE),
+                () -> "End material must not be mortar-grindable: " + material.id()
+            );
+        }
+    }
+
     private static void assertElement(
         Material material,
         String symbol,

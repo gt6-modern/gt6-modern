@@ -11,6 +11,13 @@ import java.util.Set;
  * after the D089/D092 batches (platinum/iridium/palladium exist in the
  * bulk catalog; cooperite/sperrylite/coltan in LargeVeinMaterials).
  *
+ * <p>No {@code MORTAR_GRINDABLE} anywhere in this catalog: the legacy
+ * registrations (MT.java L744/L696 G_INGOT_MACHINE_ORES for Nq/Ke,
+ * metalore/L1824 G_INGOT_ORES for Endium, valgemelec/L1434 G_GEM_ORES
+ * for Sugilite) carry no MORTAR flag - TD.java L601-L610 tag groups do
+ * not include it - so no End material may enable the mortar recipe
+ * path (R1 review finding 1).
+ *
  * <p>Entries are locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}): colors are the
  * legacy RGBA factory arguments, thermal points follow the legacy
@@ -35,8 +42,7 @@ public final class EndMaterials {
             MaterialTags.ORE_FORMS,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
-            MaterialTags.MOLTEN,
-            MaterialTags.MORTAR_GRINDABLE
+            MaterialTags.MOLTEN
         )
     );
 
@@ -54,8 +60,7 @@ public final class EndMaterials {
             MaterialTags.ORE_FORMS,
             MaterialTags.DUST_FORMS,
             MaterialTags.INGOT_FORMS,
-            MaterialTags.MOLTEN,
-            MaterialTags.MORTAR_GRINDABLE
+            MaterialTags.MOLTEN
         )
     );
 
@@ -70,8 +75,7 @@ public final class EndMaterials {
             MaterialTags.METAL,
             MaterialTags.ORE_FORMS,
             MaterialTags.DUST_FORMS,
-            MaterialTags.INGOT_FORMS,
-            MaterialTags.MORTAR_GRINDABLE
+            MaterialTags.INGOT_FORMS
         )
     );
 
@@ -84,7 +88,7 @@ public final class EndMaterials {
         MaterialId.gt6Modern("sugilite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(153, 100, 196, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("potassium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("sodium"), 2),

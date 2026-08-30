@@ -141,10 +141,16 @@ public final class WorldgenAuditPolicy {
      */
     public static final Set<NamespacedId> AUDITED_DIMENSIONS = Set.of(
         NamespacedId.parse("minecraft:overworld"),
-        NamespacedId.parse("minecraft:the_nether")
+        NamespacedId.parse("minecraft:the_nether"),
+        // T127G-W-END (D122): the End dimension audit window (main island).
+        NamespacedId.parse("minecraft:the_end")
     );
     public static final NamespacedId NETHER_DIMENSION = NamespacedId.parse(
         "minecraft:the_nether"
+    );
+    /** T127G-W-END (D122): the End audit window dimension. */
+    public static final NamespacedId END_DIMENSION = NamespacedId.parse(
+        "minecraft:the_end"
     );
 
     static {
@@ -165,10 +171,15 @@ public final class WorldgenAuditPolicy {
     public static List<String> violations(WorldgenDistributionSnapshot snapshot) {
         TreeSet<String> violations = new TreeSet<>();
         boolean nether = snapshot.dimensionId().equals(NETHER_DIMENSION);
+        // T127G-W-END (D122): the End window follows the D100 Nether stance
+        // (no vanilla Overworld ore families may leak) plus the D122 vein
+        // stance (ORE_END identities exist, so replacement mode must carry
+        // at least one vein identity).
+        boolean end = snapshot.dimensionId().equals(END_DIMENSION);
         if (!AUDITED_DIMENSIONS.contains(snapshot.dimensionId())) {
             violations.add("audit_dimension_unsupported");
         }
-        if (!nether && snapshot.blockTotal(List.of(NETHER_GOLD_ORE)) != 0) {
+        if (!nether && !end && snapshot.blockTotal(List.of(NETHER_GOLD_ORE)) != 0) {
             violations.add("nether_gold_ore_present_in_overworld_bounds");
         }
         long vanillaTotal = snapshot.blockTotal(VANILLA_OVERWORLD_METAL_ORES);
@@ -176,7 +187,7 @@ public final class WorldgenAuditPolicy {
             VANILLA_NOISE_VEIN_RAW_BLOCKS
         );
         long gt6Total = snapshot.blockTotal(GT6_REPLACEMENT_ORES);
-        if (nether) {
+        if (nether || end) {
             // D100 Nether stance: vanilla Nether ores (quartz/gold/debris)
             // are deliberately untracked and allowed (legacy additive
             // semantics); only the Overworld vanilla families must never
@@ -205,6 +216,12 @@ public final class WorldgenAuditPolicy {
                 case GT6_REPLACEMENT -> {
                     if (gt6Total == 0) {
                         violations.add("replacement_contains_no_gt6_ore");
+                    }
+                    // D122: unlike the Nether, the End carries migrated
+                    // ORE_END vein identities, so a replacement window over
+                    // the main island must record at least one.
+                    if (end && snapshot.veins().isEmpty()) {
+                        violations.add("replacement_contains_no_gt6_vein_identity");
                     }
                 }
             }

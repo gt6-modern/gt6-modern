@@ -380,7 +380,9 @@ class WorldgenAuditPolicyTest {
         WorldgenDistributionAccumulator end = new WorldgenDistributionAccumulator(
             WorldgenAuditMode.GT6_REPLACEMENT,
             1L,
-            NamespacedId.parse("minecraft:the_end"),
+            // D122 made the_end audited; the fail-closed example uses an
+            // genuinely unsupported dimension instead.
+            NamespacedId.parse("minecraft:the_moon"),
             "b".repeat(64),
             BOUNDS,
             32
@@ -413,6 +415,63 @@ class WorldgenAuditPolicyTest {
             "b".repeat(64),
             BOUNDS,
             32
+        );
+    }
+
+    /**
+     * T127G-W-END (D122; PR #41 R1 finding 3): the End audit window follows
+     * the D100 Nether stance (no vanilla Overworld ore family may leak) and,
+     * unlike the Nether, must carry at least one migrated ORE_END vein
+     * identity in replacement mode.
+     */
+    @Test
+    void endWindowRequiresGt6CarriersAndAVeinIdentityInReplacementMode() {
+        NamespacedId end = WorldgenAuditPolicy.END_DIMENSION;
+        assertTrue(WorldgenAuditPolicy.AUDITED_DIMENSIONS.contains(end));
+
+        WorldgenDistributionAccumulator valid = new WorldgenDistributionAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT,
+            1L,
+            end,
+            "b".repeat(64),
+            BOUNDS,
+            32
+        );
+        valid.recordOre(0, 48, 0, NamespacedId.parse("gt6modern:end_stone_naquadah_ore"), PLAINS);
+        valid.recordVein(new WorldgenVeinIdentity(
+            0,
+            0,
+            OreVeinId.gt6Modern("end/naquadah"),
+            9L
+        ));
+        assertDoesNotThrow(() -> WorldgenAuditPolicy.requireValid(valid.snapshot()));
+
+        WorldgenDistributionAccumulator noVein = new WorldgenDistributionAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT,
+            1L,
+            end,
+            "b".repeat(64),
+            BOUNDS,
+            32
+        );
+        noVein.recordOre(0, 48, 0, NamespacedId.parse("gt6modern:end_stone_naquadah_ore"), PLAINS);
+        assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(noVein.snapshot())
+        );
+
+        WorldgenDistributionAccumulator leaked = new WorldgenDistributionAccumulator(
+            WorldgenAuditMode.GT6_REPLACEMENT,
+            1L,
+            end,
+            "b".repeat(64),
+            BOUNDS,
+            32
+        );
+        leaked.recordOre(0, 48, 0, NamespacedId.parse("minecraft:iron_ore"), PLAINS);
+        assertThrows(
+            IllegalStateException.class,
+            () -> WorldgenAuditPolicy.requireValid(leaked.snapshot())
         );
     }
 }

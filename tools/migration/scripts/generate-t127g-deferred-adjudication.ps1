@@ -437,6 +437,38 @@ $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/greg
 $items.Add($it)
 Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 11
 
+# --- 23. D122 End-slice reconciliation (PR #41 R1 finding 2) ------------------
+# The End dimension slice migrated in D122: the GEN_END/ORE_END membership of
+# these entries is no longer pending. End-only entries flip to MIGRATED_NOW;
+# multi-dimension entries drop the migrated End dimension and stay
+# PHASE_13_COMPAT only for their genuinely foreign dimensions. The lone
+# remaining GEN_END row is the bumble-hive batch deferral (biome-domain
+# dependency, out of the W-END ore slice).
+foreach ($it in @($items | Where-Object { $_.category -eq 'small-ore-non-overworld' -and $_.dims -contains 'GEN_END' })) {
+  $remaining = @($it.dims | Where-Object { $_ -ne 'GEN_END' })
+  if ($remaining.Count -eq 0) {
+    $it.ruling = 'MIGRATED_NOW'
+    $it['decision'] = 'D122'
+    $it.rationale = 'pure End-dimension entry; the GEN_END slice migrated in D122 (EndSmallOres, Loader_Worldgen L836-L845 verbatim, exact endstone carriers)'
+  } else {
+    $it.dims = $remaining
+    $it['specialCase'] = 'GEN_END membership migrated in D122 (EndSmallOres); remaining dimensions stay PHASE_13_COMPAT'
+  }
+}
+foreach ($it in @($items | Where-Object { $_.category -eq 'large-vein-non-overworld' -and $_.dims -contains 'ORE_END' })) {
+  $it.dims = @($it.dims | Where-Object { $_ -ne 'ORE_END' })
+  $it['specialCase'] = 'ORE_END membership migrated in D122 (EndLargeOreVeins, Loader_Worldgen L918/L919); remaining dimensions stay PHASE_13_COMPAT'
+}
+Assert-Count 'D122 End-only small ores migrated' @($items | Where-Object {
+  $_.id -in @('smallax-ore.small.endium', 'smallax-ore.small.sugilite') -and $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D122'
+}).Count 2
+Assert-Count 'D122 must not leave End ore dimensions PENDING in the ore rows' @($items | Where-Object { ($_.category -eq 'small-ore-non-overworld' -or $_.category -eq 'large-vein-non-overworld') -and ($_.dims -contains 'GEN_END' -or $_.dims -contains 'ORE_END') -and $_.ruling -ne 'MIGRATED_NOW' }).Count 0
+# GEN_END remains referenced only by the six mod-gated element ores, the
+# already-migrated nikolite row, the biome-gated bumble-hive deferral and
+# the two D122-migrated End-only rows (dims kept as the migration record,
+# nikolite precedent).
+Assert-Count 'D122 leaves the GEN_END references accounted for' @($items | Where-Object { $_.dims -contains 'GEN_END' }).Count 10
+
 # --- summary + output --------------------------------------------------------
 $byRuling = @{}; $byCategory = @{}
 foreach ($it in $items) {
@@ -491,10 +523,10 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D118 and completed-slice reconciliation' $byRuling['MIGRATED_NOW'] 25
+Assert-Count 'MIGRATED_NOW total after D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 27
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after D118 and D123 center.* reclassification' $byRuling['PHASE_13_COMPAT'] 134
+Assert-Count 'PHASE_13_COMPAT total after D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 132
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
