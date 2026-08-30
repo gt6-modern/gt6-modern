@@ -52,9 +52,9 @@
 ### Validation
 
 - `gradlew :migration-tools:test --tests org.gt6modern.tools.migration.AdvancedCraftingToolRecipeAuditTest --console=plain --no-daemon --max-workers=4`（JDK 21）：`BUILD SUCCESSFUL`，5 tests 通过。
-- `test build`：待控制者远端全量门禁。
+- `gradlew test build --console=plain --no-daemon --max-workers=4`（本地 JDK 21）：`BUILD SUCCESSFUL in 1m 59s`，48 actionable tasks；新 exact head 的远端门禁仍由控制者执行。
 - `git diff --check`：通过。
-- 语义账本/summary：测试锁定与基线 SHA-256 字节一致；未创建 resolution032。
+- 语义账本/summary：candidate-base diff 确认两个 blob 均未修改；这是一项候选提交证据，不是永久 SHA oracle。定向测试只锁本分片九键仍为 `UNREVIEWED`、无 `reviewSource`，并确认未创建 resolution032。
 
 ### Documentation updated
 
