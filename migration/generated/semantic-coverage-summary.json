@@ -2,39 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-<<<<<<< HEAD
-  "terminalEntryCount": 4560,
+  "terminalEntryCount": 4392,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21560,
-  "pendingEntryCount": 24559,
+  "unreviewedEntryCount": 21728,
+  "pendingEntryCount": 24727,
   "complete": false,
-  "coverageBasisPoints": 1565,
-  "reviewedBasisPoints": 2595,
+  "coverageBasisPoints": 1508,
+  "reviewedBasisPoints": 2538,
   "resolutionCounts": {
-    "UNREVIEWED": 21560,
+    "UNREVIEWED": 21728,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
     "MIGRATED": 3853,
-    "MODERN_REPLACEMENT": 276,
-    "PHASE_13_COMPAT": 426
-=======
-  "terminalEntryCount": 4381,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21739,
-  "pendingEntryCount": 24738,
-  "complete": false,
-  "coverageBasisPoints": 1504,
-  "reviewedBasisPoints": 2534,
-  "resolutionCounts": {
-    "UNREVIEWED": 21739,
-    "PARTIALLY_MIGRATED": 2999,
-    "CANONICAL_ALIAS": 0,
-    "INTENTIONAL_DROP": 0,
-    "MIGRATED": 3847,
     "MODERN_REPLACEMENT": 110,
     "PHASE_13_COMPAT": 424
->>>>>>> agent/dsh-glm/t128-candidate-review-2
   },
   "categories": {
     "materials": {
@@ -129,19 +111,11 @@
     },
     "worldgen": {
       "inventory": 346,
-<<<<<<< HEAD
-      "terminal": 148,
+      "terminal": 146,
       "partiallyMigrated": 0,
-      "unreviewed": 198,
+      "unreviewed": 200,
       "resolutionCounts": {
-        "UNREVIEWED": 198,
-=======
-      "terminal": 135,
-      "partiallyMigrated": 0,
-      "unreviewed": 211,
-      "resolutionCounts": {
-        "UNREVIEWED": 211,
->>>>>>> agent/dsh-glm/t128-candidate-review-2
+        "UNREVIEWED": 200,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
