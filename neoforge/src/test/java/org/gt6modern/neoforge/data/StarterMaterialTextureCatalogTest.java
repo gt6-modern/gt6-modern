@@ -32,7 +32,8 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(AventurineBMaterials.BLACK, StaticMaterialTextureSet.METALLIC, "C8323232");
         assertProfile(AventurineBMaterials.BLUE, StaticMaterialTextureSet.METALLIC, "C843678A");
         assertProfile(AventurineBMaterials.RED, StaticMaterialTextureSet.METALLIC, "C8742E21");
-        // D099 adds Efrine; D100 adds five Nether bedrock primaries.
+        // D099 adds Efrine; D100 adds five Nether bedrock primaries;
+        // Aventurine-B adds the three profiles above.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
         assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }

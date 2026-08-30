@@ -595,8 +595,9 @@ metals, down to amount-1 singles (scheelite/amber/pollucite/zeolite).
 
 Core model: SmallOreDefinition (modern Y band, verbatim amount, primary,
 scope), SmallOreCatalog (order-preserving per-chunk planning),
-OverworldSmallOres (the 37 Overworld unconditional entries of
-Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
+OverworldSmallOres (37 fixed unconditional entries from Loader_Worldgen.java
+L800–L835 + L848, L875 Nikolite and 28 registered GEN_GEMS expansions: 66
+definitions total). Heights follow one uniform rule
 `y' = y − 64` (relative depth preserved across the 1.7.10 0..255 → 1.21.1
 signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
 [−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
@@ -622,9 +623,10 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the ~61-material legacy census; the 20 registered ones
-migrated in legacy-id order).
+End/Aether-only entries and the 33 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the 61-material legacy census; 28 registered ones migrate in
+legacy-id order). T127G-MAT-RANDOM-GEM-AVENTURINE-B adds only Black 8449,
+Blue 8450 and Red 8451 in this branch.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 
@@ -662,12 +664,13 @@ shared-Nether membership proposals described in the 2026-08-24 W-I recce,
 along with the remaining Nether large-vein/floor/decor work, stay deferred.
 
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
-named by `WD.setSmallOre` without changing any catalog definition, Y band,
-amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+named by `WD.setSmallOre` without changing any existing catalog definition,
+Y band, amount or dimension membership. Exact vanilla Gravel and Sand resolve
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 97 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 77 from the
 current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
-primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
+primaries emitted by the Overworld/Nether muffin and trail plans, for 194
+alternate carriers. Netherrack
 eligibility remains the reviewed 39-material D099/D100
 set, and End Stone eligibility remains the nine-material D122 set. Suspicious
 Gravel, Red Sand, Sandstone, Basalt, Blackstone, tags and unknown materials
