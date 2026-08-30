@@ -27,9 +27,9 @@ class T128CandidateReview1Test {
     @Test
     void conversionBatchCarriesExactlyTheAudited75Rows() throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_865);
+        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_867);
         assertTrue(summary.getAsJsonObject("resolutionCounts")
-            .get("MODERN_REPLACEMENT").getAsInt() >= 110);
+            .get("MODERN_REPLACEMENT").getAsInt() >= 108);
         int triaged = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
@@ -40,7 +40,7 @@ class T128CandidateReview1Test {
                 assertTrue(row.has("target") && row.has("evidence"));
             }
         }
-        assertEquals(75, triaged, "the R2-audited conversion batch carries 75 rows");
+        assertEquals(73, triaged, "R4: 75 minus the supporter player-model Gold/Silver rows");
     }
 
     @Test

@@ -2,6 +2,7 @@
 package org.gt6modern.tools.migration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonArray;
@@ -171,6 +172,92 @@ class T128TriageGeneratorTest {
                 !row.get("reason").getAsString().isBlank(),
                 "needs-human rows must carry a reason: " + row
             );
+        }
+    }
+
+    /**
+     * R3 center alignment: the WorldgenCenter* classes must follow the
+     * D123 INTENTIONAL_DROP ruling (like their registration rows), never
+     * the foreign-dimension PHASE_13 rule.
+     */
+    @Test
+    void r3CenterClassesFollowD123NotForeignDimension() throws IOException {
+        JsonObject triage = load("migration/generated/t128-triage.json");
+        for (var element : triage.getAsJsonArray("machineDecisions")) {
+            JsonObject row = element.getAsJsonObject();
+            if (row.get("legacyId").getAsString().startsWith("WorldgenCenter")) {
+                assertEquals("CANDIDATE_INTENTIONAL_DROP",
+                    row.get("suggestedTerminal").getAsString());
+                assertEquals("d123-center-structure", row.get("rule").getAsString());
+            }
+        }
+    }
+
+    /**
+     * R3 fail-closed: malformed ledger resolutions (unknown spelling,
+     * non-string type, missing field, key collision) must abort generation
+     * instead of silently dropping rows.
+     */
+    @Test
+    void r3MalformedLedgerResolutionsAreRejected() throws IOException {
+        Path scratch = java.nio.file.Files.createTempDirectory("t128-failclosed");
+        try {
+            JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+            assertThrows(IllegalArgumentException.class, () ->
+                T128TriageGenerator.generate(mutated(scratch, ledger, "UNREVIEWED", "UNREVIWED", false)));
+            assertThrows(IllegalArgumentException.class, () ->
+                T128TriageGenerator.generate(mutated(scratch, ledger, "UNREVIEWED", "7", true)));
+            JsonObject missing = ledger.deepCopy();
+            missing.getAsJsonArray("entries").get(0).getAsJsonObject().remove("resolution");
+            assertThrows(IllegalArgumentException.class, () ->
+                T128TriageGenerator.generate(writeLedger(scratch, missing)));
+            JsonObject collided = ledger.deepCopy();
+            JsonObject first = collided.getAsJsonArray("entries").get(0).getAsJsonObject();
+            collided.getAsJsonArray("entries").get(1).getAsJsonObject()
+                .addProperty("sourceEntryKey", first.get("sourceEntryKey").getAsString());
+            assertThrows(IllegalArgumentException.class, () ->
+                T128TriageGenerator.generate(writeLedger(scratch, collided)));
+        } finally {
+            deleteRecursively(scratch);
+        }
+    }
+
+    private static Path mutated(
+        Path scratch, JsonObject ledger, String from, String to, boolean numeric
+    ) throws IOException {
+        JsonObject copy = ledger.deepCopy();
+        boolean done = false;
+        for (var element : copy.getAsJsonArray("entries")) {
+            JsonObject entry = element.getAsJsonObject();
+            if (!done && from.equals(entry.get("resolution").getAsString())) {
+                entry.remove("resolution");
+                if (numeric) {
+                    entry.addProperty("resolution", 7);
+                } else {
+                    entry.addProperty("resolution", to);
+                }
+                done = true;
+            }
+        }
+        if (!done) {
+            throw new IllegalStateException("mutation source not found: " + from);
+        }
+        return writeLedger(scratch, copy);
+    }
+
+    private static Path writeLedger(Path scratch, JsonObject ledger) throws IOException {
+        Path target = scratch.resolve("migration/generated/semantic-coverage-ledger.json");
+        java.nio.file.Files.createDirectories(target.getParent());
+        java.nio.file.Files.writeString(target, new com.google.gson.GsonBuilder()
+            .setPrettyPrinting().disableHtmlEscaping().create().toJson(ledger),
+            StandardCharsets.UTF_8);
+        return scratch;
+    }
+
+    private static void deleteRecursively(Path directory) throws IOException {
+        try (var stream = java.nio.file.Files.walk(directory)) {
+            stream.sorted(java.util.Comparator.reverseOrder())
+                .forEach(path -> path.toFile().delete());
         }
     }
 

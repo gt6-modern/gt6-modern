@@ -81,17 +81,6 @@ public final class T128TriageGenerator {
         "erebus", "betweenlands", "twilight"
     );
 
-    /**
-     * R2 (#60): documented legacy symbol typos -> corrected modern ids.
-     * The legacy bedrock symbol 'ore.bedrock.russelite' misspells the
-     * material (MT.OREMATS.Russellite); NetherBedrockOres registers the
-     * corrected 'russellite'. Normalizing here lets the symbol match
-     * instead of parking the row in needs-human.
-     */
-    private static final Map<String, String> SPELLING_NORMALIZATION = Map.of(
-        "russelite", "russellite"
-    );
-
     /** Adjudication ruling -> suggested terminal state. */
     private static final Map<String, String> RULING_TO_SUGGESTION = Map.of(
         "MIGRATED_NOW", "CANDIDATE_MIGRATED",
@@ -132,10 +121,45 @@ public final class T128TriageGenerator {
             throw new IllegalArgumentException("Coverage ledger has no entries");
         }
 
+        // R3 fail-closed: every entry must carry a well-formed resolution
+        // of a KNOWN enum value as a JSON string primitive - unknown
+        // spellings, raw non-string types or missing fields abort the run
+        // instead of silently dropping rows out of the triage.
+        Set<String> knownResolutions = Set.of(
+            "UNREVIEWED", "PARTIALLY_MIGRATED", "MIGRATED", "CANONICAL_ALIAS",
+            "MODERN_REPLACEMENT", "PHASE_13_COMPAT", "INTENTIONAL_DROP"
+        );
+        Set<String> seenKeys = new HashSet<>();
         List<JsonObject> unreviewed = new ArrayList<>();
         for (JsonElement element : entries) {
+            if (!element.isJsonObject()) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry is not a JSON object: " + element
+                );
+            }
             JsonObject entry = element.getAsJsonObject();
-            if ("UNREVIEWED".equals(requiredString(entry, "resolution"))) {
+            JsonElement resolution = entry.get("resolution");
+            if (resolution == null || !resolution.isJsonPrimitive()
+                    || !resolution.getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry has a malformed resolution (missing or"
+                        + " non-string): " + requiredString(entry, "sourceEntryKey")
+                );
+            }
+            String value = resolution.getAsString();
+            if (!knownResolutions.contains(value)) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry has an unknown resolution '" + value
+                        + "': " + requiredString(entry, "sourceEntryKey")
+                );
+            }
+            String key = requiredString(entry, "sourceEntryKey");
+            if (!seenKeys.add(key)) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry key collision: " + key
+                );
+            }
+            if ("UNREVIEWED".equals(value)) {
                 unreviewed.add(entry);
             }
         }
@@ -201,6 +225,7 @@ public final class T128TriageGenerator {
         basis.addProperty("materialCatalog", "migration/generated/material-catalog.json");
         basis.addProperty("machineCatalog", "migration/generated/machine-catalog.json");
         basis.addProperty("recipeMaps", "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java");
+        basis.addProperty("fluidCatalog", "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv");
         output.add("basis", basis);
         JsonObject summary = new JsonObject();
         summary.addProperty("unreviewedTotal", unreviewed.size());
@@ -285,6 +310,17 @@ public final class T128TriageGenerator {
             );
         }
         String path = requiredString(entry, "sourcePath");
+        // R3: the center package is GT6-owned Overworld content ruled by
+        // D123 (INTENTIONAL_DROP for the five debug structures) - it must
+        // never fall through to the foreign-dimension rule even though
+        // the classes live under worldgen/center/.
+        if (path.endsWith("/worldgen/center/" + legacyId + ".java")) {
+            return Decision.machine(
+                "CANDIDATE_INTENTIONAL_DROP",
+                "d123-center-structure",
+                "D123"
+            );
+        }
         String[] segments = path.split("/");
         for (int i = 0; i < segments.length - 1; i++) {
             if ("worldgen".equals(segments[i]) && i + 1 < segments.length - 1) {
@@ -324,6 +360,14 @@ public final class T128TriageGenerator {
         // R2: machine-domain art (e.g. the grindstone stone/overlay pair)
         // belongs to the machine visual surface even when the stem ('stone')
         // collides with a material symbol.
+        // R4: textures/model/ carries supporter player-model art
+        // (PlayerModelRenderer evidence), not material assets.
+        if (legacyId.startsWith("textures/model/")) {
+            return Decision.human(
+                "supporter player-model texture (textures/model/); not a material"
+                    + " or fluid asset - owned by the player cosmetics surface"
+            );
+        }
         if (legacyId.startsWith("textures/blocks/machines/")
                 || legacyId.startsWith("textures/items/machines/")) {
             return Decision.human(
@@ -344,7 +388,14 @@ public final class T128TriageGenerator {
             return Decision.human("machine face texture; deferred to the machine visual batch");
         }
         String normalized = normalizeSymbol(stem);
-        normalized = SPELLING_NORMALIZATION.getOrDefault(normalized, normalized);
+        // R4: legacy texture stems use dashes where modern ids use
+        // underscores (helium-3 -> helium_3), and the legacy fluid texture
+        // 'lithium' renders the modern molten_lithium fluid (elemental
+        // lithium is not a fluid).
+        normalized = normalized.replace('-', '_');
+        if ("lithium".equals(normalized)) {
+            normalized = "molten_lithium";
+        }
         if (index.symbols.contains(normalized)) {
             return Decision.machine(
                 "CANDIDATE_MODERN_REPLACEMENT",
