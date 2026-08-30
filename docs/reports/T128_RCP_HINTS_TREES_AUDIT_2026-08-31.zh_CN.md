@@ -6,9 +6,10 @@
 
 ### Changed
 
-- 新增 `tools/migration/scripts/generate-hints-tree-display-audit.ps1`，从固定 T120 inventory 与 pinned legacy 源确定性生成本分片审计。
-- 新增 `migration/generated/t128-hints-trees-audit.json`，逐键覆盖独占的 12 个 `addFakeRecipe` 调用点。
-- 新增 `HintsTreeDisplayAuditTest`，锁定精确键/行集合、旧版 fake-only 语义、12 项显示内容、可执行 recipe catalog 排除、分类计数和全局 coverage 账本不变。
+- 新增 `tools/migration/scripts/generate-hints-tree-display-audit.ps1`，从固定 T120 inventory 与 pinned legacy 源确定性生成本分片审计；生成前校验源文件 SHA、inventory 文件 SHA pin 及 12 段完整规范化 `addFakeRecipe` 调用摘要。
+- 新增 `migration/generated/t128-hints-trees-audit.json`，逐键覆盖独占的 12 个 `addFakeRecipe` 调用点，并记录源文件与逐调用 SHA-256。
+- 新增 `HintsTreeDisplayAuditTest`，锁定精确键/行集合、逐调用摘要、旧版 fake-only 语义、可执行 recipe catalog 排除与分类计数；只断言目标 12 keys 仍为 `UNREVIEWED`、无 `reviewSource`、且 resolution028 不存在，不永久锁死全局 ledger/summary 的基线哈希。
+- 新增 `tools/migration/scripts/test-hints-tree-display-audit-mutation.ps1`，在系统临时目录把 L198 调用体的 `IL.Food_Hazelnut.get(1)` 变异为 `.get(2)`，验证生成器非零退出且不写输出。
 - ready 子集为 0，因此没有创建预留的 `migration/resolutions/028-t128-hints-trees.json`，也没有新增 runtime recipe 或 viewer integration。
 
 逐项审计结论：
@@ -53,10 +54,11 @@
 
 ### Validation
 
-- `powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-hints-tree-display-audit.ps1` 连续两次：均为 12 entries，SHA-256 均为 `7e30522c4d3065e01ccb72990e82f11a3fece04b441929d017ea751f954e0d32`。
-- `./gradlew.bat :migration-tools:test --tests org.gt6modern.tools.migration.HintsTreeDisplayAuditTest --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL`，本类 5 个测试通过。
-- `./gradlew.bat test build --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 1m 24s`，48 actionable tasks。
-- `git diff --exit-code d63fc8daee9b78630eacbbbf02c52ca65921868b -- migration/generated/semantic-coverage-ledger.json migration/generated/semantic-coverage-summary.json`：通过，两份全局 coverage 产物字节未变。
+- `powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-hints-tree-display-audit.ps1` 连续两次：均为 12 entries，SHA-256 均为 `cfde6a0065e5a307249c4f985617c7a73d85a5968898e265a4fc4de88c132810`。
+- `powershell -ExecutionPolicy Bypass -File tools/migration/scripts/test-hints-tree-display-audit-mutation.ps1`：通过，输出 `mutation rejected: Loader_Recipes_Hints.java:198 call digest drifted and no output was written`。
+- `./gradlew.bat :migration-tools:test --tests org.gt6modern.tools.migration.HintsTreeDisplayAuditTest --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 10s`，本类 5 个测试通过。
+- `./gradlew.bat test build --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 30s`，48 actionable tasks（15 executed、33 up-to-date）。
+- `git diff --exit-code d63fc8daee9b78630eacbbbf02c52ca65921868b -- migration/generated/semantic-coverage-ledger.json migration/generated/semantic-coverage-summary.json`：通过；这只是完整候选相对基线未改两份全局 coverage 产物的 diff 证据，不作为长期测试 oracle。
 - `Test-Path migration/resolutions/028-t128-hints-trees.json`：`False`。
 - `git diff --check`：通过。
 - 控制者负责的远端独立 full gate 尚未在本 Agent 内执行；本报告不把本地通过提升为远端验收。
@@ -78,7 +80,7 @@
 
 ## 自评
 
-1. 合规清单：✅ 只处理指定 12 keys；✅ pinned source 只读；✅ 未改 CLAIMS、同文件 base/display 分片或外部 012–016；✅ 未写 runtime recipe；✅ 0 terminal 未创建 resolution028；✅ 全局 ledger/summary 未变；✅ 局部生成器、审计 JSON、测试、报告齐全。
+1. 合规清单：✅ 只处理指定 12 keys；✅ pinned source 只读；✅ 未改 CLAIMS、同文件 base/display 分片或外部 012–016；✅ 未写 runtime recipe；✅ 0 terminal 未创建 resolution028；✅ 全局 ledger/summary 未变；✅ 完整调用证据与 mutation fail-closed 测试、审计 JSON、局部测试、报告齐全。
 2. 偏离与原因：无。
 3. 已知风险点：审计将 worldgen 身份与 player-facing display parity 明确分离；未来 viewer 方案可能改变 blocker 名称，但在真实展示等价物出现前不能形成 terminal resolution。
 4. 改进建议：后续 fake/display 分片都应在简报中给出「是否有现代 viewer card」的唯一 terminal 门槛，并单独检查混合 GT-owned/foreign 输出，避免整条误标 `PHASE_13_COMPAT`。

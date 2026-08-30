@@ -3,6 +3,7 @@
     "auditId":  "t128-hints-trees-audit",
     "reservedResolutionBatch":  "028-t128-hints-trees",
     "legacyCommit":  "3703e40308c8c030763fd6297dea8b210d2a77b1",
+    "sourceFileSha256":  "98166f3dc9247a9ad8fe38d558d8054eda61d6dc9a8c85d406dbc54a6827342e",
     "auditStatus":  "BLOCKER_AUDIT_ONLY",
     "resolutionEmitted":  false,
     "taskId":  "T128-RCP-HINTS-TREES",
@@ -25,6 +26,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-128-c16-addfakerecipe-9b9553b65b7d171c",
                         "sourceLine":  128,
+                        "callSha256":  "0c2142b7de162e2d59850939b01a5d466b6f897cc1ac64abd9bc8ed04727114e",
                         "subject":  "black-sand dust blocks",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -41,6 +43,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-144-c16-addfakerecipe-f1a1bfb2c7622f7f",
                         "sourceLine":  144,
+                        "callSha256":  "9955906f836b1bc20fe45c363c14a6a11011683bfc1e8ce4ca70d5cec06ff1ad",
                         "subject":  "sand-family dust blocks",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -57,6 +60,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-162-c16-addfakerecipe-bec66422b0cfa53d",
                         "sourceLine":  162,
+                        "callSha256":  "a6431ce77fae470d56a79533c741933905cd15afcd1fddea622cfd8827cea5a3",
                         "subject":  "rubber tree resin guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -73,6 +77,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-171-c16-addfakerecipe-fac078d5186070e3",
                         "sourceLine":  171,
+                        "callSha256":  "643bd347fca7721029b52dc75e5c03122e6ffb6ec60daa4744d1c6360289a049",
                         "subject":  "maple tree sap guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -89,6 +94,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-180-c16-addfakerecipe-ccbf87f7d4a93428",
                         "sourceLine":  180,
+                        "callSha256":  "85cfb56bab3abf4602e37cadaf6731022bd8ccbcb012daf06f87224ff70e3cb9",
                         "subject":  "willow tree yield guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -105,6 +111,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-189-c16-addfakerecipe-b4f1f5fe0db877d6",
                         "sourceLine":  189,
+                        "callSha256":  "1e1f8c5bdbeeaa4ef7c02197961e1a96bbc500d5df4f62b9028bd273c08d90c8",
                         "subject":  "blue mahoe tree yield guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -121,6 +128,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-198-c16-addfakerecipe-7e42f3fe5c339839",
                         "sourceLine":  198,
+                        "callSha256":  "5956a7ca9c77d679e6f6872ef1218ea8496e1950d8a4c64cba8176e4ba8d71a4",
                         "subject":  "hazel tree yield guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -137,6 +145,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-207-c16-addfakerecipe-99c719dbf83b086b",
                         "sourceLine":  207,
+                        "callSha256":  "ac7f625881f31fa96a1392fc80a6b02fca369af60ab4d47687c612548b6e92d6",
                         "subject":  "cinnamon bark guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -153,6 +162,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-216-c16-addfakerecipe-9ed4aa02e1f2f406",
                         "sourceLine":  216,
+                        "callSha256":  "639963652d3cace3410e738078e443a9db8c6a23e7b1d68adebf46743d4b8346",
                         "subject":  "coconut tree yield guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -169,6 +179,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-225-c16-addfakerecipe-a02b0dbbd72eec55",
                         "sourceLine":  225,
+                        "callSha256":  "d93f78b56ec2e8b19176933116c149df8a7b4d5fc6ec4954b12c970aaf18413b",
                         "subject":  "rainbow tree sap guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -185,6 +196,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-234-c16-addfakerecipe-8211c473c997e4c7",
                         "sourceLine":  234,
+                        "callSha256":  "3bd0b6e8c736d6f225ced6d71442db1ade4150ed005b778426689529bb932e8d",
                         "subject":  "blue spruce tree identification guidance",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",
@@ -201,6 +213,7 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-244-c11-addfakerecipe-dba52d173ae58265",
                         "sourceLine":  244,
+                        "callSha256":  "299f32627ce77ae6ccd3866ab217d199b964d378bb9d1ef2a7741137fe6cdd2c",
                         "subject":  "WoodDictionary sapling yield display loop",
                         "readiness":  "BLOCKED",
                         "ledgerResolution":  "UNREVIEWED",

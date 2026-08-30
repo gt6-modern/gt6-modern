@@ -12,11 +12,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,16 +28,27 @@ class HintsTreeDisplayAuditTest {
     private static final Set<Integer> OWNED_LINES = Set.of(
         128, 144, 162, 171, 180, 189, 198, 207, 216, 225, 234, 244
     );
-    private static final String BASE_LEDGER_SHA256 =
-        "481c3adf79128e28c84c2160a56399b3832b55a211a26a68ec8ea54a992d400e";
-    private static final String BASE_SUMMARY_SHA256 =
-        "6515745f19cd5528f6d73ed8a3da4d987242dde2181c37217ef2b80743585ed6";
+    private static final Map<Integer, String> CALL_SHA256 = Map.ofEntries(
+        Map.entry(128, "0c2142b7de162e2d59850939b01a5d466b6f897cc1ac64abd9bc8ed04727114e"),
+        Map.entry(144, "9955906f836b1bc20fe45c363c14a6a11011683bfc1e8ce4ca70d5cec06ff1ad"),
+        Map.entry(162, "a6431ce77fae470d56a79533c741933905cd15afcd1fddea622cfd8827cea5a3"),
+        Map.entry(171, "643bd347fca7721029b52dc75e5c03122e6ffb6ec60daa4744d1c6360289a049"),
+        Map.entry(180, "85cfb56bab3abf4602e37cadaf6731022bd8ccbcb012daf06f87224ff70e3cb9"),
+        Map.entry(189, "1e1f8c5bdbeeaa4ef7c02197961e1a96bbc500d5df4f62b9028bd273c08d90c8"),
+        Map.entry(198, "5956a7ca9c77d679e6f6872ef1218ea8496e1950d8a4c64cba8176e4ba8d71a4"),
+        Map.entry(207, "ac7f625881f31fa96a1392fc80a6b02fca369af60ab4d47687c612548b6e92d6"),
+        Map.entry(216, "639963652d3cace3410e738078e443a9db8c6a23e7b1d68adebf46743d4b8346"),
+        Map.entry(225, "d93f78b56ec2e8b19176933116c149df8a7b4d5fc6ec4954b12c970aaf18413b"),
+        Map.entry(234, "3bd0b6e8c736d6f225ced6d71442db1ade4150ed005b778426689529bb932e8d"),
+        Map.entry(244, "299f32627ce77ae6ccd3866ab217d199b964d378bb9d1ef2a7741137fe6cdd2c")
+    );
 
     @Test
     void auditCoversExactlyTheTwelveOwnedKeysWithoutResolvingThem() throws IOException {
         JsonObject audit = load("migration/generated/t128-hints-trees-audit.json");
         JsonObject inventory = load("migration/generated/legacy-inventory.json");
         Set<String> expected = new HashSet<>();
+        Set<String> inventorySourceHashes = new HashSet<>();
         for (JsonElement element : inventory.getAsJsonObject("categories")
                 .getAsJsonArray("recipes")) {
             JsonObject entry = element.getAsJsonObject();
@@ -48,9 +56,13 @@ class HintsTreeDisplayAuditTest {
             if (SOURCE.equals(source.get("path").getAsString())
                     && OWNED_LINES.contains(source.get("line").getAsInt())) {
                 expected.add(entry.get("entryKey").getAsString());
+                inventorySourceHashes.add(source.get("fileSha256").getAsString());
             }
         }
         assertEquals(12, expected.size());
+        assertEquals(1, inventorySourceHashes.size());
+        assertEquals(inventorySourceHashes.iterator().next(),
+            audit.get("sourceFileSha256").getAsString());
 
         Set<String> actual = new HashSet<>();
         Set<Integer> actualLines = new HashSet<>();
@@ -60,6 +72,7 @@ class HintsTreeDisplayAuditTest {
             int line = entry.get("sourceLine").getAsInt();
             assertTrue(actual.add(key), "duplicate audit key " + key);
             assertTrue(actualLines.add(line), "duplicate source line " + line);
+            assertEquals(CALL_SHA256.get(line), entry.get("callSha256").getAsString());
             assertEquals("BLOCKED", entry.get("readiness").getAsString());
             assertEquals("UNREVIEWED", entry.get("ledgerResolution").getAsString());
             assertFalse(entry.getAsJsonArray("blockers").isEmpty(), key);
@@ -156,8 +169,8 @@ class HintsTreeDisplayAuditTest {
     }
 
     @Test
-    void generatedCoverageLeavesOwnedKeysUnreviewedAndGlobalArtifactsUnchanged()
-            throws IOException, NoSuchAlgorithmException {
+    void generatedCoverageLeavesOwnedKeysUnreviewedWithoutAResolutionBatch()
+            throws IOException {
         JsonObject audit = load("migration/generated/t128-hints-trees-audit.json");
         Set<String> ownedKeys = new HashSet<>();
         for (JsonElement element : audit.getAsJsonArray("entries")) {
@@ -179,10 +192,6 @@ class HintsTreeDisplayAuditTest {
             assertFalse(entry.has("reviewSource"));
         }
         assertEquals(ownedKeys, seen);
-        assertEquals(BASE_LEDGER_SHA256,
-            sha256("migration/generated/semantic-coverage-ledger.json"));
-        assertEquals(BASE_SUMMARY_SHA256,
-            sha256("migration/generated/semantic-coverage-summary.json"));
         assertFalse(Files.exists(repoRoot().resolve(
             "migration/resolutions/028-t128-hints-trees.json")));
     }
@@ -213,9 +222,4 @@ class HintsTreeDisplayAuditTest {
         return Path.of(System.getProperty("gt6modern.repoRoot"));
     }
 
-    private static String sha256(String relativePath)
-            throws IOException, NoSuchAlgorithmException {
-        byte[] bytes = Files.readAllBytes(repoRoot().resolve(relativePath));
-        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-    }
 }
