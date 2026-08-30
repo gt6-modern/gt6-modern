@@ -28,9 +28,9 @@ class T128CandidateReview2Test {
             throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
         // R2: 21,571 -> 21,737 after the #57 batch shrink (241 -> 75).
-        assertEquals(21_739, summary.get("unreviewedEntryCount").getAsInt());
+        assertEquals(21_751, summary.get("unreviewedEntryCount").getAsInt());
         assertTrue(summary.getAsJsonObject("resolutionCounts")
-            .get("PHASE_13_COMPAT").getAsInt() >= 424);
+            .get("PHASE_13_COMPAT").getAsInt() >= 405);
         int triaged = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
@@ -41,22 +41,51 @@ class T128CandidateReview2Test {
                 assertTrue(row.has("evidence"));
             }
         }
-        assertEquals(126, triaged, "R2: the batch carries 126 rows (128 minus the 2 stale-data endium/sugilite misjudgments)");
+        assertEquals(107, triaged, "R4: 126 minus the 10 non-PHASE_13 rows (center x5 D123, End/Nether hives, ancient-debris x2, stonelayers)");
     }
 
     @Test
     void triageKeepsOnlyTheThirdBatchRemainder() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
-        assertTrue(triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt() <= 21_739);
-        assertTrue(triage.getAsJsonObject("summary").get("machineDecided").getAsInt() <= 13);
-        assertNull(triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
-            .get("CANDIDATE_PHASE_13_COMPAT"), "converted rows must leave the lists");
-        // R2: 6 -> 8 MIGRATED candidates (endium/sugilite rejoined after the
-        // stale-data rows were removed from batch 013).
+        assertTrue(triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt() <= 21_751);
+        // R4: the 10 removed rows returned to the pool as candidates
+        // (center x5 DROP via the R3 rule; hives/ancient-debris/stonelayers
+        // x5 still candidate PHASE_13 pending re-adjudication).
+        assertEquals(23, triage.getAsJsonObject("summary").get("machineDecided").getAsInt());
+        assertEquals(10, triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
+            .get("CANDIDATE_INTENTIONAL_DROP").getAsInt());
         assertEquals(8, triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
             .get("CANDIDATE_MIGRATED").getAsInt());
         assertEquals(5, triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
-            .get("CANDIDATE_INTENTIONAL_DROP").getAsInt());
+            .get("CANDIDATE_PHASE_13_COMPAT").getAsInt());
+    }
+
+    /**
+     * R4 locks: the nine D122 End-slice rows are PARTIALLY_MIGRATED (End
+     * slice migrated, foreign dims pending) - never terminal PHASE_13.
+     */
+    @Test
+    void r4EndSliceRowsArePartialNotTerminalPhase13() throws IOException {
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        String[] endSlice = {
+            "ore.large.naquadah", "ore.large.trinium",
+            "ore.small.coltan", "ore.small.cooperite", "ore.small.iridium",
+            "ore.small.naquadah", "ore.small.platinum", "ore.small.sperrylite",
+            "ore.small.trinium"
+        };
+        int partial = 0;
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            String legacyId = row.get("legacyId").getAsString();
+            for (String target : endSlice) {
+                if (target.equals(legacyId)) {
+                    assertEquals("PARTIALLY_MIGRATED", row.get("resolution").getAsString(),
+                        legacyId + " must be partial (End migrated, foreign dims pending)");
+                    partial++;
+                }
+            }
+        }
+        assertEquals(9, partial);
     }
 
     /**
