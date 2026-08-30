@@ -93,7 +93,7 @@ class GeneratedStarterResourcesTest {
             assertEquals(name[1] + " Ore", enUs.get("block.gt6modern." + path + "_ore").getAsString());
             assertEquals("Deepslate " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
             assertEquals(name[2] + "矿石", zhCn.get("block.gt6modern." + path + "_ore").getAsString());
-            assertEquals("深板岩" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertEquals("深层" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
             assertTrue(enUs.has("item.gt6modern." + path + "_dust"));
             assertTrue(zhCn.has("item.gt6modern." + path + "_dust"));
             loadJson("/assets/gt6modern/blockstates/" + path + "_ore.json");
@@ -158,7 +158,9 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_400 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // T127G-MAT-STONE-SITES: six materials x seven generated language
+        // keys (two host blocks plus five standalone form items) = +42.
+        int expected = 6_394 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
