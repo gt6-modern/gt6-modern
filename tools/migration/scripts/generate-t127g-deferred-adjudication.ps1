@@ -469,6 +469,34 @@ Assert-Count 'D122 must not leave End ore dimensions PENDING in the ore rows' @(
 # nikolite precedent).
 Assert-Count 'D122 leaves the GEN_END references accounted for' @($items | Where-Object { $_.dims -contains 'GEN_END' }).Count 10
 
+# --- 24. D099 Nether-trio reconciliation (PR #41 R1 End-audit finding) --------
+# D099 (W-I1, already merged) migrated the three unconditional pure-Nether
+# small ores (Loader_Worldgen L849-L851: niter/efrine/cinnabar) into
+# gt6modern:nether_small_ores with exact vanilla Netherrack carriers, but the
+# W-I1 batch never flipped these ledger rows. Flip them to MIGRATED_NOW with
+# decision D099; dims stay as the GEN_NETHER migration record (D100/D122
+# precedent: migrated rows keep their dimension membership as history).
+foreach ($it in @($items | Where-Object {
+  $_.id -in @('smallax-ore.small.niter', 'smallax-ore.small.efrine', 'smallax-ore.small.cinnabar')
+})) {
+  $it.ruling = 'MIGRATED_NOW'
+  $it['decision'] = 'D099'
+  $it.rationale = 'pure-Nether entry; the GEN_NETHER slice migrated in D099 (NetherSmallOres, Loader_Worldgen L849-L851 verbatim, exact Netherrack carriers)'
+  $it.Remove('deferredBatch')
+}
+Assert-Count 'D099 Nether trio migrated' @($items | Where-Object {
+  $_.id -in @('smallax-ore.small.niter', 'smallax-ore.small.efrine', 'smallax-ore.small.cinnabar') -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D099'
+}).Count 3
+Assert-Count 'D099 must not leave the Nether trio pending' @($items | Where-Object {
+  $_.id -in @('smallax-ore.small.niter', 'smallax-ore.small.efrine', 'smallax-ore.small.cinnabar') -and
+  $_.ruling -ne 'MIGRATED_NOW'
+}).Count 0
+Assert-Count 'D099 keeps GEN_NETHER recorded on the migrated trio' @($items | Where-Object {
+  $_.id -in @('smallax-ore.small.niter', 'smallax-ore.small.efrine', 'smallax-ore.small.cinnabar') -and
+  $_.dims -contains 'GEN_NETHER'
+}).Count 3
+
 # --- summary + output --------------------------------------------------------
 $byRuling = @{}; $byCategory = @{}
 foreach ($it in $items) {
@@ -523,10 +551,10 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 27
+Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 132
+Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
