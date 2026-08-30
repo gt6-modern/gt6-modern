@@ -273,17 +273,23 @@ muffin positions through the existing host-aware `OreBlockResolver`
 (deepslate-hosted at those depths). No vanilla feature is removed: nothing in
 vanilla 1.21.1 occupies the bedrock-floor niche.
 
-T127G-MC-BEDROCK-FLOWERS closes the flower half of D091(b). The 17 used
+T127G-MC-BEDROCK-FLOWERS closes the clean-install flower half of D091(b). The 17 used
 `FlowersA`/`FlowersB` metadata pairs are stable generated-only block identities
 with exact legacy CC0 textures and bilingual names; the six pure-Nether NONE
 sentinels resolve to no block. After a deposit wins and its muffin plan runs,
 the same RNG continues through the legacy 4/8/16 attempt rings and surface
 scan. Plains flowers accept only Grass Block/Mycelium and desert flowers only
-Sand/Red Sand. The legacy 1/4 indicator-rock result remains reserved (and
+Sand/Red Sand. Target space keeps the full relevant `WD.easyRep` translation:
+ordinary replaceable blocks plus `#minecraft:leaves`. The legacy 1/4
+indicator-rock result remains reserved (and
 empty) so flowers retain their 3/4 arbitration while rock placement is still
 deferred. There are no BlockItems, loot tables, recipes or general growth
 mechanics. Modern placement clips samples to the generating chunk to avoid
 cross-chunk worldgen access; legacy outer-ring samples could cross that edge.
+The legacy center-biome `BIOMES_WASTELANDS` suppression names optional 1.7.10
+mod biomes with no reviewed modern successor tag; it is recorded separately as
+`compat-bedrock-flower-wastelands` / `PHASE_13_COMPAT` rather than being claimed
+by this clean-install slice.
 
 Remaining deferrals (recorded in D091 and follow-ups): the unminable
 bedrock-ore floor blocks (machine-domain block + extractor interaction) and

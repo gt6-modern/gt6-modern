@@ -413,11 +413,17 @@ Assert-Count 'stone-layer-nodeep items' @($items | Where-Object {
   $_.category -eq 'stone-layer-nodeep'
 }).Count 2
 
-# --- 22. machine-domain adjudication; completed slices stay migrated --------
+# --- 22. optional-biome compatibility left outside the clean-install slice --
+$it = New-Adj 'compat-bedrock-flower-wastelands' 'optional-biome-compat' (New-Ref 'src/main/java/gregapi/worldgen/WorldgenOresBedrock.java' 150 'BIOMES_WASTELANDS flower suppression') 'PHASE_13_COMPAT' 'Legacy suppresses bedrock indicator flowers when the center biome name is in BIOMES_WASTELANDS; those names belong to optional 1.7.10 mod biomes and no reviewed 1.21.1 successor tag exists in the clean-install slice'
+$it.deferredBatch = 'Phase 13 optional-biome compatibility tag/mapping'
+$it.decision = 'T127G-MC-BEDROCK-FLOWERS'
+$items.Add($it)
+
+# --- 23. machine-domain adjudication; completed slices stay migrated --------
 $machines = @(
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-E2' },
   @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
-  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, exact host gates, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BEDROCK-FLOWERS' },
+  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, clean-install host gates including WD.easyRep leaves, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BEDROCK-FLOWERS' },
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
@@ -512,7 +518,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
+Assert-Count 'adjudication total after bedrock-flower optional-biome split' $items.Count 220
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -546,6 +552,11 @@ Assert-Count 'bedrock indicator flowers migrated row' @($items | Where-Object {
 Assert-Count 'bedrock indicator flowers must not remain deferred' @($items | Where-Object {
   $_.id -eq 'mc-bedrock-flowers' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'bedrock indicator flower Wastelands compatibility remains Phase 13' @($items | Where-Object {
+  $_.id -eq 'compat-bedrock-flower-wastelands' -and
+  $_.ruling -eq 'PHASE_13_COMPAT' -and
+  $_.decision -eq 'T127G-MC-BEDROCK-FLOWERS'
+}).Count 1
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -561,7 +572,7 @@ Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where
 Assert-Count 'MIGRATED_NOW total after bedrock indicator flowers and prior reconciliations' $byRuling['MIGRATED_NOW'] 31
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
 Assert-Count 'DEFERRED-MACHINE total after bedrock indicator flowers and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 6
-Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
+Assert-Count 'PHASE_13_COMPAT total after bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 

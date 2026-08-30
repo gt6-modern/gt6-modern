@@ -72,7 +72,7 @@ final class BedrockIndicatorFlowerPlacement {
                 public boolean replaceable(int x, int y, int z) {
                     position.set(x, y, z);
                     return level.ensureCanWrite(position)
-                        && level.getBlockState(position).canBeReplaced();
+                        && isReplaceableAbove(level.getBlockState(position));
                 }
 
                 @Override
@@ -129,5 +129,14 @@ final class BedrockIndicatorFlowerPlacement {
         return Level.NETHER.equals(dimension)
             ? NetherWorldgenSemantics.WATER_LEVEL
             : seaLevel - 1;
+    }
+
+    /** Modern translation of legacy {@code WD.easyRep}, including leaves. */
+    static boolean isReplaceableAbove(BlockState state) {
+        return isReplaceableAbove(state, state.is(BlockTags.LEAVES));
+    }
+
+    static boolean isReplaceableAbove(BlockState state, boolean leaves) {
+        return state.canBeReplaced() || leaves;
     }
 }
