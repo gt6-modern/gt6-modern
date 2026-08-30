@@ -17,7 +17,7 @@
 
 | 组 | 行 | 数量 | 本批处理 |
 |---|---|---:|---|
-| GT6 fireproof logs/beams/planks/slabs | 48–99 的 41 个活动调用点 | 41 | 保持 `UNREVIEWED`；现代 GT wood/fireproof block family 与 metadata 资源未落地 |
+| GT6 fireproof logs/beams/planks/slabs | 48–99 的 41 个活动调用点 | 41 | 保持 `UNREVIEWED`；现代 fireproof block 身份、注册与资源已存在，缺少旧版 `4/16` metadata 木种映射及 recipe parity |
 | Forestry fireproof family | 104–117 的 12 个活动调用点 | 12 | `PHASE_13_COMPAT`；整个调用块受 `MD.FR.mLoaded` 保护 |
 | GT6 rubber leaves/saplings | 122–125 | 4 | 保持 `UNREVIEWED`；`Leaves_AB`/`Saplings_AB` species metadata 与获取路径未落地 |
 | Static wood-dust Squeezer | 126–130 | 5 | 保持 `UNREVIEWED`；身份可解析，但 current-main closure 不含五种输入 dust，不能宣称可达 |
