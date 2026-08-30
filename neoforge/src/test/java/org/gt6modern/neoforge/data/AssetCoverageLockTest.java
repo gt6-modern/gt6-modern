@@ -180,6 +180,37 @@ class AssetCoverageLockTest {
     }
 
     @Test
+    void materialCatalogHasNoDuplicateSimplifiedChineseDisplayNames() {
+        // R2 review finding: the R1 collision guard only covered
+        // firestone/flint. This scans the WHOLE material.gt6modern.*
+        // surface: any two different ids rendering the same zh display name
+        // fail the build unless the pair is a documented true synonym
+        // (legacy same-substance alias). The synonym whitelist is empty
+        // today - R2 proved the four collisions (salted_water/saltwater,
+        // enderium/endium, infinite/infinity, sequoia/giganteumwood) were
+        // distinct legacy substances and gave them distinct names; add an
+        // entry ONLY with the legacy MT.java alias evidence cited.
+        Map<String, List<String>> byName = new java.util.TreeMap<>();
+        ZH.forEach((key, value) -> {
+            if (key.startsWith("material.gt6modern.")) {
+                byName.computeIfAbsent(value, ignored -> new ArrayList<>())
+                    .add(key.substring("material.gt6modern.".length()));
+            }
+        });
+        List<String> collisions = new ArrayList<>();
+        byName.forEach((name, ids) -> {
+            if (ids.size() > 1) {
+                collisions.add(name + " <- " + String.join(", ", ids));
+            }
+        });
+        assertTrue(
+            collisions.isEmpty(),
+            () -> "duplicate zh display names need distinct terms or a documented "
+                + "synonym entry: " + String.join("; ", collisions)
+        );
+    }
+
+    @Test
     void curatedMaterialPathAgreesWithTheBroadMaterialCatalogPath() {
         // R1 review finding: chineseMaterialName (material.* keys) and
         // simplifiedChineseMaterialName (item names) previously disagreed

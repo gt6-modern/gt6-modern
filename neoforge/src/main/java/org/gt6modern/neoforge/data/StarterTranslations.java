@@ -771,7 +771,9 @@ public final class StarterTranslations {
             case "russellite" -> "铋钨矿";
             case "ruthenium" -> "钌";
             case "rutile" -> "金红石";
-            case "salted_water" -> "盐水";
+            // R2: legacy MT.java L1143 SaltWater (NaCl, alias Brine) vs
+            // L1160 SaltedWater (KCl) are DIFFERENT fluids - distinct names.
+            case "salted_water" -> "钾盐水";
             case "saltwater" -> "盐水";
             case "samarium" -> "钐";
             case "sand" -> "沙";
@@ -989,7 +991,9 @@ public final class StarterTranslations {
             case "ender_pearl" -> "末影珍珠";
             case "enderium" -> "末影合金";
             case "enderium_base" -> "末影合金基底";
-            case "endium" -> "末影合金";
+            // R2: Endium (MT.java L1824, metalore, HEE HeeEndium) is not
+            // Thermal's Enderium alloy (L1794) - use the curated-path name.
+            case "endium" -> "末地合金";
             case "energetic_alloy" -> "聚能合金";
             case "eris_rock" -> "阋神星岩石";
             case "eucalyptus" -> "桉木";
@@ -1014,7 +1018,9 @@ public final class StarterTranslations {
             case "hornbeam" -> "鹅耳枥木";
             case "iapetus_rock" -> "土卫八岩石";
             case "indigo" -> "靛青色";
-            case "infinite" -> "无限";
+            // R2: Infinite (MT.java L987) is a tier name, not the
+            // Infinity alloy material (L1867 setalmachine 8801).
+            case "infinite" -> "无限级";
             case "infinity" -> "无限";
             case "infused_air" -> "风之灌注";
             case "infused_balance" -> "平衡灌注";
@@ -1111,7 +1117,10 @@ public final class StarterTranslations {
             case "salted_butter" -> "咸黄油";
             case "saturn_rock" -> "土星岩石";
             case "seed_oil" -> "种子油";
-            case "sequoia" -> "巨杉木";
+            // R2: Forestry Sequoia (MT.java L3944) is the coast redwood;
+            // Giganteum (L3933) is the giant sequoia - three-way split with
+            // redwood 红杉木.
+            case "sequoia" -> "北美红杉木";
             case "shimmerwood" -> "微光木";
             case "signalum" -> "信号合金";
             case "silverwood" -> "银叶木";
