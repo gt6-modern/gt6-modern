@@ -58,6 +58,15 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
         org.gt6modern.neoforge.registration.Gt6Blocks.netherCrystalBlocks()
             .forEach((id, block) -> tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(ResourceKey.create(Registries.BLOCK, id)));
+        // Loader_Ores.java L44-L45 marks both floor carriers dragon/wither
+        // proof; the modern pair also inherits vanilla bedrock's feature guard.
+        org.gt6modern.neoforge.registration.Gt6Blocks.bedrockOreFloorBlocks()
+            .forEach((id, block) -> {
+                ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+                tag(net.minecraft.tags.BlockTags.DRAGON_IMMUNE).add(key);
+                tag(net.minecraft.tags.BlockTags.WITHER_IMMUNE).add(key);
+                tag(net.minecraft.tags.BlockTags.FEATURES_CANNOT_REPLACE).add(key);
+            });
     }
 
     private void add(String tagPath, String blockPath) {

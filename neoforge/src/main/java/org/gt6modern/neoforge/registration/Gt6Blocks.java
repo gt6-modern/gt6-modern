@@ -61,6 +61,18 @@ public final class Gt6Blocks {
                     .sound(SoundType.STONE).noLootTable()
             )
         );
+    public static final ResourceLocation BEDROCK_ORE_FLOOR_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bedrock_ore");
+    public static final ResourceLocation BEDROCK_SMALL_ORE_FLOOR_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bedrock_small_ore");
+    public static final Supplier<org.gt6modern.neoforge.worldgen.BedrockOreFloorBlock>
+        BEDROCK_ORE_FLOOR = registerBedrockOreFloorBlock(BEDROCK_ORE_FLOOR_ID);
+    public static final Supplier<org.gt6modern.neoforge.worldgen.BedrockOreFloorBlock>
+        BEDROCK_SMALL_ORE_FLOOR = registerBedrockOreFloorBlock(
+            BEDROCK_SMALL_ORE_FLOOR_ID
+        );
+    private static final Map<ResourceLocation, Supplier<Block>> BEDROCK_ORE_FLOOR_BLOCKS =
+        bedrockOreFloorBlocksInLegacyOrder();
     private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
         32738, 32743, 32744, 32077
     );
@@ -207,6 +219,20 @@ public final class Gt6Blocks {
 
     public static Map<ResourceLocation, Supplier<Block>> oreBlocks() {
         return ORE_BLOCKS;
+    }
+
+    /** D091 floor-block pair in legacy large-then-small registration order. */
+    public static Map<ResourceLocation, Supplier<Block>> bedrockOreFloorBlocks() {
+        return BEDROCK_ORE_FLOOR_BLOCKS;
+    }
+
+    public static boolean isBedrockOreFloor(Block block) {
+        return block == BEDROCK_ORE_FLOOR.get()
+            || block == BEDROCK_SMALL_ORE_FLOOR.get();
+    }
+
+    public static Block bedrockOreFloorBlock(boolean small) {
+        return small ? BEDROCK_SMALL_ORE_FLOOR.get() : BEDROCK_ORE_FLOOR.get();
     }
 
     public static Map<ResourceLocation, Supplier<Block>> stoneLayerBlocks() {
@@ -637,6 +663,36 @@ public final class Gt6Blocks {
                 }
             });
         return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Supplier<org.gt6modern.neoforge.worldgen.BedrockOreFloorBlock>
+            registerBedrockOreFloorBlock(ResourceLocation id) {
+        return Gt6Registries.BLOCKS.register(
+            id.getPath(),
+            () -> new org.gt6modern.neoforge.worldgen.BedrockOreFloorBlock(
+                BlockBehaviour.Properties.of()
+                    // Loader_Ores.java L44-L45: hardness -1, resistance 3,600,000.
+                    .strength(-1.0F, 3_600_000.0F)
+                    .sound(SoundType.STONE)
+                    .noLootTable()
+            )
+        );
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> bedrockOreFloorBlocksInLegacyOrder() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        blocks.put(BEDROCK_ORE_FLOOR_ID, castBlockSupplier(BEDROCK_ORE_FLOOR));
+        blocks.put(
+            BEDROCK_SMALL_ORE_FLOOR_ID,
+            castBlockSupplier(BEDROCK_SMALL_ORE_FLOOR)
+        );
+        return Collections.unmodifiableMap(blocks);
+    }
+
+    private static Supplier<Block> castBlockSupplier(
+        Supplier<? extends Block> supplier
+    ) {
+        return supplier::get;
     }
 
     private static Map<ResourceLocation, Supplier<Block>> registerCatalogTransportBlocks() {
@@ -1077,6 +1133,23 @@ public final class Gt6Blocks {
                 "Expected 494 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
+        if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {
+            throw new IllegalStateException(
+                "Expected the two legacy bedrock-ore floor Blocks"
+            );
+        }
+        BEDROCK_ORE_FLOOR_BLOCKS.forEach((id, block) -> {
+            if (!id.equals(BuiltInRegistries.BLOCK.getKey(block.get()))) {
+                throw new IllegalStateException(
+                    "Bedrock-ore floor Block registry mismatch: " + id
+                );
+            }
+            if (block.get().asItem() != net.minecraft.world.item.Items.AIR) {
+                throw new IllegalStateException(
+                    "Bedrock-ore floor Block must not have a BlockItem: " + id
+                );
+            }
+        });
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         if (STONE_LAYER_BLOCKS.size() != 16) {
             throw new IllegalStateException(

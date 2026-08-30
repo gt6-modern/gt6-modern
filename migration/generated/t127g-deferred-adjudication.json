@@ -3614,7 +3614,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "machine block family batch",
+      "decision": "D091",
       "id": "mc-bedrock-floor",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3622,8 +3622,8 @@
         "line": 141,
         "symbol": "WorldgenOresBedrock L141-142"
       },
-      "rationale": "unminable bedrock-ore floor blocks (D091(b))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BEDROCK-FLOOR: the generated-only large/small floor pair is unminable, no-drop, material-persistent and placed from every active Overworld/Nether catalog winner",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3772,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MACHINE": 6,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 31,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219
