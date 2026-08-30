@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "batchId": "batch-007-food-fluids",
   "kind": "fluid-processing-recipes",
-  "domain": "Food/drink minimum proven slice: Loader_Recipes_Food.java L742 coffee mixing",
+  "domain": "D085/T127H dedicated food sub-batch: Loader_Recipes_Food.java L742 coffee mixing",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "reviewStatus": "APPROVED_FOR_GENERATION",
   "materials": [],
   "forms": [],
   "fluidResolution": {
-    "basis": "D080 legacy-name arbitration: FL.make amounts are verbatim mB and every fluid resolves to a T127C GT-owned runtime identity. The milk alias is MIGRATED in resolution 004; potion.coffee and potion.darkcoffee are EXPLICIT_CREATE catalog fluids. D085 assigns food recipes to a dedicated food batch under T127H ownership.",
+    "basis": "D080 legacy-name arbitration: FL.make amounts are verbatim mB and every fluid resolves to a T127C GT-owned runtime identity. The milk alias is MIGRATED in resolution 004; potion.coffee and potion.darkcoffee are EXPLICIT_CREATE catalog fluids. D085 moves Food/Potions out of T127F and permits this dedicated food sub-batch under T127H ownership; T128-RCP-SRC-FOOD coordinates source audit only.",
     "fluidBindings": [
       {
         "legacyExpression": "FL.make(\"potion.darkcoffee\", 125)",

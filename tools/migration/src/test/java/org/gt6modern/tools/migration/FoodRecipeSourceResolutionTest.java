@@ -150,6 +150,10 @@ class FoodRecipeSourceResolutionTest {
         assertEquals("MIGRATED", entry.get("resolution").getAsString());
         assertEquals("migration/reviewed/batch-007-food-fluids.json",
             entry.get("target").getAsString());
+        assertEquals("T127H-FOOD/migrated-coffee-fluid-slice",
+            entry.get("decision").getAsString());
+        assertTrue(entry.get("evidence").getAsString().contains("T127H ownership"));
+        assertTrue(entry.get("evidence").getAsString().contains("source-audit coverage only"));
         assertTrue(entry.get("evidence").getAsString().contains("125+125 -> 250 mB"));
         assertTrue(entry.getAsJsonArray("testEvidence").toString()
             .contains("FoodFluidRecipeBatchTest"));

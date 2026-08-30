@@ -12,7 +12,10 @@ import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.recipe.generated.GeneratedReviewedFluidProcessingRecipes;
 import org.junit.jupiter.api.Test;
 
-/** T128 Food: locks the one D085-authorized, item-free fluid recipe at legacy line 742. */
+/**
+ * D085/T127H dedicated food sub-batch: locks the one item-free fluid recipe at legacy line 742.
+ * T128-RCP-SRC-FOOD coordinates the source audit; it does not own this runtime slice.
+ */
 class FoodFluidRecipeBatchTest {
     private static final RecipeId RECIPE_ID = RecipeId.gt6Modern("mixer/coffee_with_milk");
 

@@ -6,7 +6,7 @@
 - 目标 sourcePath：`src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java`。
 - T120 inventory 精确包含 **304** 个互异 `sourceEntryKey` / 304 个互异源码行；recipe catalog 覆盖 298 行，另有 6 个 `addRecipeX` 提取缺口。
 - 本批只迁移 L742 的 1 条纯流体 Mixer 配方；`migration/resolutions/018-t128-recipes-food.json` 只有这一条 `MIGRATED`。其余 **303** 条没有 runtime/proven parity slice，继续保持 `UNREVIEWED`，没有用 blocker 审计伪造 `PARTIALLY_MIGRATED`。
-- D085 已把 Food/Potions 配方归到 T127H 或其专属 food/potions 子批。本批采用该既有归属，不新增 accepted decision。
+- D085 已把 Food/Potions 配方移出 T127F 并归到 T127H 或其专属 food/potions 子批。L742 runtime 明确属于该既有归属下的 T127H dedicated food sub-batch；T128-RCP-SRC-FOOD 只是 source-audit 协调号，不授权或拥有 runtime，也不新增 accepted decision。
 
 ## 唯一迁移切片：L742
 
@@ -88,6 +88,7 @@ RM.Mixer.addRecipe0(T, 16, 16,
 - reviewed input：`migration/reviewed/batch-007-food-fluids.json`。
 - coverage resolution：`migration/resolutions/018-t128-recipes-food.json`，仅 1 entry。
 - runtime source 与 reviewed-content manifest 只通过 `ReviewedContentGenerator` 产生，不手工修改生成文件。
+- NeoForge datagen 生成 `neoforge/src/generated/resources/data/gt6modern/gt6modern/fluid_processing_recipes/mixer/coffee_with_milk.json`；首轮只新增该 JSON，紧接的第二轮 HashCache 为 `written: 0`，没有其他 tracked writes。
 - 生成器精确改动 8 个 tracked output：fluid recipe Java 新增 1 个构造项；manifest 的 batch count/id、fluid recipe count/id 与 payload digest 更新；另外 6 个 material/localization JSON 仅因组合 batch id 增加 `batch-007-food-fluids` 而单行变化，内容计数不变。
 - 本分支不修改 `docs/COORDINATION/CLAIMS.md`、其他 legacy sourcePath、外部 resolution 012–016，也不把自测提升为 T129 completion。
 - 本隔离分支已运行 semantic coverage generator；tracked ledger 只把 L742 从 `UNREVIEWED` 改为 018 的 `MIGRATED`，summary 对应 terminal/MIGRATED `+1`、UNREVIEWED/pending `-1`，本 sourcePath 为 `MIGRATED=1 / UNREVIEWED=303`。后续并行分支集成仍需 controller 在组合 resolution 集上统一重生成。
@@ -106,8 +107,10 @@ RM.Mixer.addRecipe0(T, 16, 16,
 :migration-tools:check
 :migration-tools:build
 :core:test --tests org.gt6modern.core.recipe.FoodFluidRecipeBatchTest
+:neoforge:test --tests org.gt6modern.neoforge.data.GeneratedStarterResourcesTest
+:neoforge:runData
 ```
 
 远端全仓 Gradle 验证仅在 batch controller 分配中央槽后执行；未获得槽前不触碰远端宿主。
 
-本地执行结果：上述两组 focused tests 均 `BUILD SUCCESSFUL`；`verifyReviewedContent` 通过，digest 为 `7658a5543d2bc2c3dd193942abf804823a5420523d9d34e4c1f45893a90976ed`；semantic coverage generator digest 为 `80d2be191b54ddc7166e7fd2a7cde464fb460cc42388600a9f5ce307901e9487`；完整 `:migration-tools:check`（14 tasks）和 `:migration-tools:build`（18 tasks）均 `BUILD SUCCESSFUL`；`git diff --check` 无输出。summary 仍有 21,939 个 `UNREVIEWED` 与 2,999 个 `PARTIALLY_MIGRATED`，因此这些自测不构成 T129 completion。
+本地执行结果：source-audit、core behavior 与 packaged generated-resource focused tests 均 `BUILD SUCCESSFUL`；后者从 classpath 解码 `coffee_with_milk.json` 并与 runtime recipe 做对象等价断言。`verifyReviewedContent` 通过，digest 为 `7658a5543d2bc2c3dd193942abf804823a5420523d9d34e4c1f45893a90976ed`；semantic coverage generator/verify digest 为 `be18200c75a84fe008b64450c25b50ab87c0dab59aa936fa393678b4e85495b1`；完整 `:migration-tools:check` 和 `:migration-tools:build`（组合 18 tasks）均 `BUILD SUCCESSFUL`；`git diff --check` 无输出。summary 仍有 21,939 个 `UNREVIEWED` 与 2,999 个 `PARTIALLY_MIGRATED`，因此这些自测不构成 T129 completion。
