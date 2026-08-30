@@ -1055,7 +1055,7 @@
     },
     {
       "category": "small-ore-non-overworld",
-      "deferredBatch": "W-I",
+      "decision": "D099",
       "dims": [
         "GEN_NETHER"
       ],
@@ -1066,12 +1066,12 @@
         "line": 849,
         "symbol": "ore.small.niter"
       },
-      "rationale": "pure-Nether entry (nether trio family); deferred to the Nether dimension batch W-I",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "pure-Nether entry; the GEN_NETHER slice migrated in D099 (NetherSmallOres, Loader_Worldgen L849-L851 verbatim, exact Netherrack carriers)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "small-ore-non-overworld",
-      "deferredBatch": "W-I",
+      "decision": "D099",
       "dims": [
         "GEN_NETHER"
       ],
@@ -1082,12 +1082,12 @@
         "line": 850,
         "symbol": "ore.small.efrine"
       },
-      "rationale": "pure-Nether entry (nether trio family); deferred to the Nether dimension batch W-I",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "pure-Nether entry; the GEN_NETHER slice migrated in D099 (NetherSmallOres, Loader_Worldgen L849-L851 verbatim, exact Netherrack carriers)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "small-ore-non-overworld",
-      "deferredBatch": "W-I",
+      "decision": "D099",
       "dims": [
         "GEN_NETHER"
       ],
@@ -1098,8 +1098,8 @@
         "line": 851,
         "symbol": "ore.small.cinnabar"
       },
-      "rationale": "pure-Nether entry (nether trio family); deferred to the Nether dimension batch W-I",
-      "ruling": "PHASE_13_COMPAT"
+      "rationale": "pure-Nether entry; the GEN_NETHER slice migrated in D099 (NetherSmallOres, Loader_Worldgen L849-L851 verbatim, exact Netherrack carriers)",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "large-vein-non-overworld",
@@ -3774,8 +3774,8 @@
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 25,
-      "PHASE_13_COMPAT": 134
+      "MIGRATED_NOW": 28,
+      "PHASE_13_COMPAT": 131
     },
     "totalItems": 219
   }
