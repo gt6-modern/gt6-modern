@@ -61,6 +61,8 @@ class T127gStoneSiteAdjudicationTest {
         )).getAsJsonObject().getAsJsonArray("items");
         List<JsonObject> fluorite = items.asList().stream()
             .map(element -> element.getAsJsonObject())
+            .filter(item -> item.get("category").getAsString()
+                .equals("stone-layer-site-material"))
             .filter(item -> item.getAsJsonObject("legacyRef").get("symbol").getAsString()
                 .equals("MT.FluoriteWhite"))
             .toList();
