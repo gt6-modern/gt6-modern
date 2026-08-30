@@ -60,6 +60,7 @@
 | T127G-t1 基线 LF 回归防护（tools/migration 两测试 fresh-clone stale 收口） | dsh-deepseek fixer-glm52 | agent/dsh-deepseek/t127g-baseline-lf-guard | DONE 9ba894bd（PR #40 未合并） | 2026-08-30 | 2026-08-30 | ~1h | 根因已由上游 2c54c993 修复；本批增量=LF-only 回归断言（+11 行纯测试）；fresh worktree 15 类全绿、双跑零 diff、全仓 build 绿 4m22s |
 | T127G-Minor-Closeout 已合并 PR（#6-#9）遗留小修（DECISIONS 排序/Nether javadoc 失真/死断言/顺序锁核实） | implementer-glm52-a | agent/dsh-deepseek/t127g-minor-closeout | DONE aa147775（PR #44，未合并；#43 为同名提交的旧分支副本已关闭） | 2026-08-31 | 2026-08-31 | 同日 | 七条清单：4 修复（DECISIONS D099/D100/D101+D102/D105/D106 纯移动重排；NetherQuartz ±~200→40+0..199；NetherClay 均匀1/8→Worley 成簇表述；NetherDecorCatalogsTest x!=x 恒真→确定性+定值锁）+3 裁定已满足（lava spring javadoc 已在 bd9ae46a 修正；W-I3a 行 hash 已最终；modifier 字典序已被现有测试锁定）；零运行时变更，test build 双跑全绿、runData 双跑零 diff |
 | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
+| T127G-issue-#38 全量 FluidType 客户端纹理/tint 缺失 NPE（680+ 流体渲染即崩，含 REI/JEI） | implementer-glm52-b | agent/dsh-deepseek/fix-38-fluidtype-textures | ACTIVE 已提交待 verifier/reviewer | 2026-08-30 | — | — | issue #38：Gt6Fluids.createType 裸 FluidType 无 initializeClient → getStillTexture()=null → FluidSpriteCache NPE。修复 commit 0fe994eb：createFluidType 安装共享 gt6modern:fluid/{still,flowing} 贴图 + 目录 RgbaColor tint；防回归 FluidTypeClientExtensionTest 锁 681 条目录（issue 头条 833=TSV 全数据行含 152 容器行）；test build 双跑全绿、runData 双跑第二轮 written:0 |
 
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
 - Agent：稳定标识（区分异地 agent）；
