@@ -82,6 +82,22 @@ public final class StarterTranslations {
                         : "Netherrack Small " + englishMaterialName(path) + " Ore"
                 );
             }
+            if (family.hasGravelSmallOre()) {
+                translations.put(
+                    "block.gt6modern." + family.gravelSmallId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "砂砾小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Gravel Small " + englishMaterialName(path) + " Ore"
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                translations.put(
+                    "block.gt6modern." + family.sandSmallId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "沙子小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Sand Small " + englishMaterialName(path) + " Ore"
+                );
+            }
             // T127G-W-I2 (D100): normal netherrack-hosted ore names.
             if (family.hasNetherrackOre()) {
                 translations.put(

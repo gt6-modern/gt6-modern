@@ -3,6 +3,7 @@ package org.gt6modern.core.worldgen;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * T127G task 10 (D097): pure column planner for the legacy
@@ -16,12 +17,51 @@ import java.util.List;
  * (the first one through the world placement gate, the rest as direct
  * storage writes - the modern feature treats both the same, D097). Blocks
  * that are neither opaque nor water are skipped and the scan continues
- * (legacy {@code continue}).</p>
+ * (legacy {@code continue}). D127 extends the water-family classification
+ * for modern water-bearing host blocks: they keep the scan continuous but
+ * are never selected for replacement.</p>
  */
 public final class SurfaceWaterColumnPlanner {
     /** The classification of one cell of a column (world dependency removed). */
     public enum CellKind {
         OPAQUE, WATER, OTHER
+    }
+
+    /**
+     * One classified cell plus the mutation policy for that exact block.
+     * Only water-family cells may be replaceable; this makes it impossible
+     * for a preserved waterlogged host to be planned as a write by mistake.
+     */
+    public record Cell(CellKind kind, boolean replaceable) {
+        private static final Cell OPAQUE = new Cell(CellKind.OPAQUE, false);
+        private static final Cell REPLACEABLE_WATER = new Cell(CellKind.WATER, true);
+        private static final Cell PRESERVED_WATER = new Cell(CellKind.WATER, false);
+        private static final Cell OTHER = new Cell(CellKind.OTHER, false);
+
+        public Cell {
+            Objects.requireNonNull(kind, "kind");
+            if (replaceable && kind != CellKind.WATER) {
+                throw new IllegalArgumentException(
+                    "Only water-family cells may be replaceable"
+                );
+            }
+        }
+
+        public static Cell opaque() {
+            return OPAQUE;
+        }
+
+        public static Cell replaceableWater() {
+            return REPLACEABLE_WATER;
+        }
+
+        public static Cell preservedWater() {
+            return PRESERVED_WATER;
+        }
+
+        public static Cell other() {
+            return OTHER;
+        }
     }
 
     /**
@@ -31,17 +71,17 @@ public final class SurfaceWaterColumnPlanner {
      *        {@code cells[i] = kind of (seaLevel - i)} for
      *        {@code i = 0 .. seaLevel - minY - 1} (top first, exactly the
      *        legacy scan order)
-     * @return the indices {@code i} whose cells are water above the first
-     *         opaque cell (empty when the column has no such water)
+     * @return the indices {@code i} whose cells are replaceable water above
+     *         the first opaque cell (preserved water-family hosts are omitted)
      */
-    public static List<Integer> plan(CellKind[] cells) {
+    public static List<Integer> plan(Cell[] cells) {
         List<Integer> water = new ArrayList<>();
         for (int i = 0; i < cells.length; i++) {
-            CellKind kind = cells[i];
-            if (kind == CellKind.OPAQUE) {
+            Cell cell = Objects.requireNonNull(cells[i], "cell");
+            if (cell.kind() == CellKind.OPAQUE) {
                 break;
             }
-            if (kind == CellKind.WATER) {
+            if (cell.kind() == CellKind.WATER && cell.replaceable()) {
                 water.add(i);
             }
         }
