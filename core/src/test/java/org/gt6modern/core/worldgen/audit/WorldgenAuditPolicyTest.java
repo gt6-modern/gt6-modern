@@ -235,13 +235,13 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // The alternate-host closure derives from the complete active
-        // SMALL_ORE producer union: 74 small-catalog primaries plus 20
-        // bedrock-only primaries add 188 gravel/sand carriers to the D122
-        // baseline (494 + 188 = 682). Unrelated ORE_FORMS materials remain
-        // absent.
+        // Fluorite adds 40 stone/deepslate carriers. The alternate-host
+        // closure derives from the complete active SMALL_ORE producer union:
+        // 84 small-catalog primaries plus 20 bedrock-only primaries add 208
+        // gravel/sand carriers to the D122 baseline (494 + 40 + 208 = 742).
+        // Unrelated ORE_FORMS materials remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            682,
+            742,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
@@ -252,6 +252,9 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_ferberite_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_white_fluorite_ore")
         ));
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
         // alongside the ores so the audit digest covers spring generation.
