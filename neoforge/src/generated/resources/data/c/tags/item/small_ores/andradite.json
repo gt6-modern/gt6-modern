@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:small_andradite_ore",
-    "gt6modern:deepslate_small_andradite_ore"
+    "gt6modern:deepslate_small_andradite_ore",
+    "gt6modern:gravel_small_andradite_ore",
+    "gt6modern:sand_small_andradite_ore"
   ]
 }

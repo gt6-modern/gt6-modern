@@ -3705,7 +3705,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "host-variant block batch",
+      "decision": "T127G-MC-SMALL-ORE-ALT-HOSTS",
       "id": "mc-small-ore-alt-hosts",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3713,8 +3713,8 @@
         "line": 800,
         "symbol": "WD.setSmallOre alt hosts"
       },
-      "rationale": "small-ore gravel/sand/netherrack/endstone host variants (D092(c))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3772,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 6,
+      "DEFERRED-MACHINE": 5,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 31,
+      "MIGRATED_NOW": 32,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219
