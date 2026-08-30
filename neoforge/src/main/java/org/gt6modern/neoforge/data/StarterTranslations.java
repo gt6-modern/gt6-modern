@@ -2471,6 +2471,10 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            // T127G random-small-gem tiger-eye batch B.
+            case "black_eye" -> "黑龙之眼";
+            case "hawk_s_eye" -> "鹰眼石";
+            case "tiger_iron" -> "虎铁石";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").

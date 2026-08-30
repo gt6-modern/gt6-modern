@@ -42,6 +42,33 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void tigerEyeBResourcesAndBilingualNamesAreStable() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Hawk's Eye Ore",
+            enUs.get("block.gt6modern.hawk_s_eye_ore").getAsString());
+        assertEquals("鹰眼石矿石",
+            zhCn.get("block.gt6modern.hawk_s_eye_ore").getAsString());
+        assertEquals("Small Black Eye Ore",
+            enUs.get("block.gt6modern.small_black_eye_ore").getAsString());
+        assertEquals("深层小虎铁石矿石",
+            zhCn.get("block.gt6modern.deepslate_small_tiger_iron_ore").getAsString());
+        assertTrue(loadJson(
+            "/assets/gt6modern/blockstates/small_hawk_s_eye_ore.json"
+        ).has("variants"));
+        assertTrue(loadJson(
+            "/assets/gt6modern/models/item/black_eye_dust.json"
+        ).has("loader"));
+        assertEquals(
+            "gt6modern:sand_small_tiger_iron_ore",
+            loadJson("/data/gt6modern/loot_table/blocks/sand_small_tiger_iron_ore.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
     void everyStarterRegistrationHasAnInventoryModel() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             JsonObject model = loadJson(
@@ -144,7 +171,7 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_540 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        int expected = 6_573 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

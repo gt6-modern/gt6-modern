@@ -1121,14 +1121,13 @@ public final class Gt6Blocks {
         // materials add their host pairs (+8), the nine End small-ore
         // primaries add endstone small carriers (+9) and platinum gains
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
-        // carriers = 494. The alt-host closure adds gravel + sand carriers
-        // for the 94 distinct primaries in the union of every active
-        // vanilla-dimension SMALL_ORE producer (74 small-catalog primaries +
-        // 20 bedrock-only primaries): 494 + 188 = 682. Catalog definitions
-        // stay byte-for-byte unchanged.
-        if (ORE_BLOCKS.size() != 682) {
+        // carriers = 494. Tiger-eye batch B adds three material host pairs
+        // and three stone/deepslate small pairs (+12); the alt-host closure
+        // grows from 94 to 97 producer primaries (+6 gravel/sand carriers):
+        // 494 + 12 + 194 = 700.
+        if (ORE_BLOCKS.size() != 700) {
             throw new IllegalStateException(
-                "Expected 682 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 700 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

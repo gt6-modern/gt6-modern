@@ -31,9 +31,10 @@ class ChemistryMaterialsTest {
         // + 5 task 9 inline-site primaries (D096)
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
+        // + 3 tiger-eye batch B random-small-gem primaries
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        assertEquals(163, registry.size());
     }
 
     @Test

@@ -13,6 +13,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.material.ThermalProperties;
+import org.gt6modern.core.material.TigerEyeBMaterials;
 import org.junit.jupiter.api.Test;
 
 class StarterMaterialTextureCatalogTest {
@@ -28,9 +29,16 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        // Legacy SET_GLASS is not ported; alpha and tint remain exact on the
+        // established METALLIC placeholder family.
+        assertProfile(
+            TigerEyeBMaterials.HAWKS_EYE,
+            StaticMaterialTextureSet.METALLIC,
+            "C84C5E6D"
+        );
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

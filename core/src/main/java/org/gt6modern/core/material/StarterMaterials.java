@@ -138,6 +138,11 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G deferred tiger-eye batch B: the legacy ids 8433..8435
+        // RANDOM_SMALL_GEM_ORE carriers.
+        for (Material material : TigerEyeBMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {
