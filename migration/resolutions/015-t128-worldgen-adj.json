@@ -369,6 +369,18 @@
       ]
     },
     {
+      "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.russelite (Loader_Worldgen.java L732) is present in the D100 NetherBedrockOres catalog under the corrected modern spelling russellite - the legacy symbol carries the documented legacy typo (T128TriageGenerator SPELLING_NORMALIZATION). Resolved here rather than locked in needs-human per the #60 R2 finding.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ]
+    },
+    {
       "sourceEntryKey": "worldgen/ore.bedrock.saltpeter-6a8f353e57c76d04",
       "resolution": "MIGRATED",
       "target": "gt6modern:nether_bedrock_ores",

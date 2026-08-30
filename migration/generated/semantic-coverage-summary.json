@@ -2,39 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-<<<<<<< HEAD
-  "terminalEntryCount": 4742,
+  "terminalEntryCount": 4575,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21378,
-  "pendingEntryCount": 24377,
+  "unreviewedEntryCount": 21545,
+  "pendingEntryCount": 24544,
   "complete": false,
-  "coverageBasisPoints": 1628,
-  "reviewedBasisPoints": 2658,
+  "coverageBasisPoints": 1571,
+  "reviewedBasisPoints": 2601,
   "resolutionCounts": {
-    "UNREVIEWED": 21378,
+    "UNREVIEWED": 21545,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
-    "MIGRATED": 3988,
-    "MODERN_REPLACEMENT": 313,
-    "PHASE_13_COMPAT": 436
-=======
-  "terminalEntryCount": 4392,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21728,
-  "pendingEntryCount": 24727,
-  "complete": false,
-  "coverageBasisPoints": 1508,
-  "reviewedBasisPoints": 2538,
-  "resolutionCounts": {
-    "UNREVIEWED": 21728,
-    "PARTIALLY_MIGRATED": 2999,
-    "CANONICAL_ALIAS": 0,
-    "INTENTIONAL_DROP": 5,
-    "MIGRATED": 3853,
-    "MODERN_REPLACEMENT": 110,
-    "PHASE_13_COMPAT": 424
->>>>>>> agent/dsh-glm/t128-candidate-review-3
+    "MIGRATED": 3989,
+    "MODERN_REPLACEMENT": 147,
+    "PHASE_13_COMPAT": 434
   },
   "categories": {
     "materials": {
@@ -129,31 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-<<<<<<< HEAD
-      "terminal": 330,
+      "terminal": 329,
       "partiallyMigrated": 0,
-      "unreviewed": 16,
+      "unreviewed": 17,
       "resolutionCounts": {
-        "UNREVIEWED": 16,
+        "UNREVIEWED": 17,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
-        "MIGRATED": 150,
+        "MIGRATED": 151,
         "MODERN_REPLACEMENT": 37,
-        "PHASE_13_COMPAT": 138
-=======
-      "terminal": 146,
-      "partiallyMigrated": 0,
-      "unreviewed": 200,
-      "resolutionCounts": {
-        "UNREVIEWED": 200,
-        "PARTIALLY_MIGRATED": 0,
-        "CANONICAL_ALIAS": 0,
-        "INTENTIONAL_DROP": 5,
-        "MIGRATED": 15,
-        "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 126
->>>>>>> agent/dsh-glm/t128-candidate-review-3
+        "PHASE_13_COMPAT": 136
       }
     },
     "items": {

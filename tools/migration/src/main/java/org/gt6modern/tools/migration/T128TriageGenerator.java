@@ -81,6 +81,17 @@ public final class T128TriageGenerator {
         "erebus", "betweenlands", "twilight"
     );
 
+    /**
+     * R2 (#60): documented legacy symbol typos -> corrected modern ids.
+     * The legacy bedrock symbol 'ore.bedrock.russelite' misspells the
+     * material (MT.OREMATS.Russellite); NetherBedrockOres registers the
+     * corrected 'russellite'. Normalizing here lets the symbol match
+     * instead of parking the row in needs-human.
+     */
+    private static final Map<String, String> SPELLING_NORMALIZATION = Map.of(
+        "russelite", "russellite"
+    );
+
     /** Adjudication ruling -> suggested terminal state. */
     private static final Map<String, String> RULING_TO_SUGGESTION = Map.of(
         "MIGRATED_NOW", "CANDIDATE_MIGRATED",
@@ -333,6 +344,7 @@ public final class T128TriageGenerator {
             return Decision.human("machine face texture; deferred to the machine visual batch");
         }
         String normalized = normalizeSymbol(stem);
+        normalized = SPELLING_NORMALIZATION.getOrDefault(normalized, normalized);
         if (index.symbols.contains(normalized)) {
             return Decision.machine(
                 "CANDIDATE_MODERN_REPLACEMENT",

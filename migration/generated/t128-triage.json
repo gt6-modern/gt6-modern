@@ -9,24 +9,17 @@
     "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
   },
   "summary": {
-<<<<<<< HEAD
-    "unreviewedTotal": 21378,
-    "machineDecided": 0,
-    "needsHuman": 21378,
-    "bySuggestedTerminal": {},
-=======
-    "unreviewedTotal": 21728,
+    "unreviewedTotal": 21545,
     "machineDecided": 2,
-    "needsHuman": 21726,
+    "needsHuman": 21543,
     "bySuggestedTerminal": {
       "CANDIDATE_MIGRATED": 2
     },
->>>>>>> agent/dsh-glm/t128-candidate-review-3
     "needsHumanByCategory": {
       "assets": 20104,
       "entities": 4,
       "recipes": 1420,
-      "worldgen": 16
+      "worldgen": 15
     }
   },
   "machineDecisions": [
@@ -150750,13 +150743,6 @@
       "sourceEntryKey": "worldgen/ore.bedrock.custom-e1c1b57d1d8993b5",
       "category": "worldgen",
       "legacyId": "ore.bedrock.custom",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.russelite",
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
