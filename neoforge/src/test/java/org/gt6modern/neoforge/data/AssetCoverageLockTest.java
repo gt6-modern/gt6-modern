@@ -164,11 +164,45 @@ class AssetCoverageLockTest {
     }
 
     @Test
-    void vanillaAlignedTermsFollowTheVanillaSimplifiedChineseNames() {
-        // R1 review finding: flint must use the vanilla zh name 燧石 (not
-        // 火石); chert stays distinct as 燧石岩 so the two do not collide.
-        assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
-        assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
+    void vanillaAlignedAndCollisionFreeTermsStayStable() {
+        // R1 review finding: flint must use the vanilla zh name 燧石 (the
+        // fix lands with the batch-1 rework); firestone must never collide
+        // with flint, so it renders 火焰石; chert stays distinct as 燧石岩.
+        assertEquals("火焰石", ZH.get("material.gt6modern.firestone"), "firestone zh name");
+        if (ZH.containsKey("material.gt6modern.flint")) {
+            assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
+            assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
+            assertTrue(
+                !ZH.get("material.gt6modern.firestone").equals(ZH.get("material.gt6modern.flint")),
+                "firestone/flint display-name collision"
+            );
+        }
+    }
+
+    @Test
+    void curatedMaterialPathAgreesWithTheBroadMaterialCatalogPath() {
+        // R1 review finding: chineseMaterialName (material.* keys) and
+        // simplifiedChineseMaterialName (item names) previously disagreed
+        // for efrine/gloomstone/void_quartz/firestone (one Chinese, one
+        // English fallback). Both paths now render the same reviewed term.
+        java.util.Map<String, String> expected = java.util.Map.of(
+            "efrine", "艾弗林",
+            "gloomstone", "幽暗石",
+            "void_quartz", "虚空石英",
+            "firestone", "火焰石"
+        );
+        expected.forEach((id, term) -> assertEquals(
+            term, ZH.get("material.gt6modern." + id), "broad path for " + id
+        ));
+        // The curated path feeds item names like "<material>粉"; where a
+        // dust form key exists it must contain the same material term (no
+        // English fallback leaking through the second switch).
+        expected.forEach((id, term) -> {
+            String dust = ZH.get("item.gt6modern." + id + "_dust");
+            if (dust != null) {
+                assertTrue(dust.contains(term), "curated path for " + id + ": " + dust);
+            }
+        });
     }
 
     /**

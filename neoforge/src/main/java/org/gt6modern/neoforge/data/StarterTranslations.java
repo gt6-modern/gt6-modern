@@ -1578,7 +1578,7 @@ public final class StarterTranslations {
             case "farnsium" -> "法恩西姆";
             case "ferrite" -> "铁氧体";
             case "figwood" -> "无花果木";
-            case "firestone" -> "火石";
+            case "firestone" -> "火焰石";
             case "fish_cooked" -> "熟鱼";
             case "fish_raw" -> "生鱼";
             case "fish_rotten" -> "腐鱼";
@@ -2450,17 +2450,17 @@ public final class StarterTranslations {
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
             case "nikolite" -> "尼古拉石";
-            // T127G-W-I1 (D099): no reviewed Chinese term exists. Keep the
-            // canonical fallback text until T127H terminology review.
-            case "efrine" -> "Efrine";
+            // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
+            // the curated switch now agrees with chineseMaterialName.
+            case "efrine" -> "艾弗林";
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
-            // zh_cn name is canonical; the rest keep the canonical fallback
-            // text until T127H terminology review.
+            // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
+            // chineseMaterialName so both paths render the same name.
             case "glowstone" -> "荧石";
             case "nether_quartz" -> "下界石英";
-            case "void_quartz" -> "Void Quartz";
-            case "gloomstone" -> "Gloomstone";
-            case "firestone" -> "Firestone";
+            case "void_quartz" -> "虚空石英";
+            case "gloomstone" -> "幽暗石";
+            case "firestone" -> "火焰石";
             // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";
