@@ -42,12 +42,22 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("goshenite"),
         MaterialId.gt6Modern("bixbite"),
         MaterialId.gt6Modern("maxixe"),
+        MaterialId.gt6Modern("red_fluorite"),
+        MaterialId.gt6Modern("pink_fluorite"),
+        MaterialId.gt6Modern("blue_fluorite"),
+        MaterialId.gt6Modern("green_fluorite"),
+        MaterialId.gt6Modern("black_fluorite"),
+        MaterialId.gt6Modern("white_fluorite"),
+        MaterialId.gt6Modern("yellow_fluorite"),
+        MaterialId.gt6Modern("orange_fluorite"),
+        MaterialId.gt6Modern("magenta_fluorite"),
         MaterialId.gt6Modern("almandine"),
         MaterialId.gt6Modern("andradite"),
         MaterialId.gt6Modern("grossular"),
         MaterialId.gt6Modern("pyrope"),
         MaterialId.gt6Modern("spessartine"),
-        MaterialId.gt6Modern("uvarovite")
+        MaterialId.gt6Modern("uvarovite"),
+        MaterialId.gt6Modern("fluorite")
     );
 
     private RandomSmallGemOres() {

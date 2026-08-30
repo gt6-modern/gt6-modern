@@ -296,7 +296,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite','CaF2')
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
   $modernPath = ($m.name.ToLower() -replace ' ', '_')
@@ -309,20 +309,25 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 25
+Assert-Count 'registered flag materials' $regCount 35
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
-# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
-foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
+# --- 14. migrated-now: registered GEN_GEMS material slices + loop items ------
+$task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
+$fluoriteGems = @('CaF2','FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta')
+foreach ($g in @($task11Gems + $fluoriteGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
+  $isFluorite = $fluoriteGems -contains $g
+  $batch = if ($isFluorite) { 'T127G-MAT-RANDOM-GEM-FLUORITES' } else { 'T127G task 11' }
+  $modernRef = if ($isFluorite) { 'FluoriteMaterials + OverworldSmallOres' } else { 'OverworldSmallOres (task 11)' }
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
   $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
-  $it.modernRef = 'OverworldSmallOres (task 11)'
-  $it.implementedInTask = 'T127G task 11'
+  $it.modernRef = $modernRef
+  $it.implementedInTask = $batch
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 26
 
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
@@ -551,8 +556,8 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'MIGRATED_NOW total after fluorite, D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 40
+Assert-Count 'DEFERRED-MATERIAL total after fluorite and D118' $byRuling['DEFERRED-MATERIAL'] 37
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

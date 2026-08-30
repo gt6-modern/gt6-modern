@@ -138,6 +138,11 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G deferred fluorite-family random-small-gem extension. The
+        // legacy factory carries RANDOM_SMALL_GEM_ORE for all ten identities.
+        for (Material material : FluoriteMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {

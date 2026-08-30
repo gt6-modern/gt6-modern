@@ -2462,6 +2462,18 @@ public final class StarterTranslations {
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
+            // T127G deferred fluorite-family random-small-gem slice. These
+            // stable terms match the generated complete material catalog.
+            case "fluorite" -> "萤石";
+            case "red_fluorite" -> "红萤石";
+            case "pink_fluorite" -> "粉红萤石";
+            case "blue_fluorite" -> "蓝萤石";
+            case "green_fluorite" -> "绿萤石";
+            case "black_fluorite" -> "黑萤石";
+            case "white_fluorite" -> "白萤石";
+            case "yellow_fluorite" -> "黄萤石";
+            case "orange_fluorite" -> "橙萤石";
+            case "magenta_fluorite" -> "品红萤石";
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
             // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
             // chineseMaterialName so both paths render the same name.

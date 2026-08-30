@@ -116,6 +116,38 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void fluoriteResourcesAndBilingualNamesAreStable() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("White Fluorite Ore",
+            enUs.get("item.gt6modern.white_fluorite_ore").getAsString());
+        assertEquals("白萤石矿石",
+            zhCn.get("item.gt6modern.white_fluorite_ore").getAsString());
+        assertEquals("Small White Fluorite Ore",
+            enUs.get("block.gt6modern.small_white_fluorite_ore").getAsString());
+        assertEquals("深层小白萤石矿石",
+            zhCn.get("block.gt6modern.deepslate_small_white_fluorite_ore").getAsString());
+        assertEquals("Fluorite Ingot",
+            enUs.get("item.gt6modern.fluorite_ingot").getAsString());
+        assertEquals("萤石锭",
+            zhCn.get("item.gt6modern.fluorite_ingot").getAsString());
+
+        assertTrue(loadJson(
+            "/assets/gt6modern/blockstates/small_white_fluorite_ore.json"
+        ).has("variants"));
+        assertTrue(loadJson(
+            "/assets/gt6modern/models/item/fluorite_ingot.json"
+        ).has("loader"));
+        assertEquals(
+            "gt6modern:small_white_fluorite_ore",
+            loadJson("/data/gt6modern/loot_table/blocks/small_white_fluorite_ore.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
     void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"

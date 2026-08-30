@@ -18,7 +18,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(958, Gt6Items.materialFormItems().size()); // D122 (W-END): +33 forms (platinum ORE + End materials)
+        assertEquals(1_020, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -26,7 +26,13 @@ class Gt6ItemsTest {
         // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
-        assertEquals(494, Gt6Items.oreBlockItems().size());
+        assertEquals(534, Gt6Items.oreBlockItems().size());
+        org.junit.jupiter.api.Assertions.assertTrue(
+            Gt6Items.materialFormItems().containsKey(id("white_fluorite_dust"))
+        );
+        org.junit.jupiter.api.Assertions.assertTrue(
+            Gt6Items.materialFormItems().containsKey(id("fluorite_ingot"))
+        );
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;

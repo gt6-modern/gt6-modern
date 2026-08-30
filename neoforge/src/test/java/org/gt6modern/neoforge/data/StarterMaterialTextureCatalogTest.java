@@ -8,6 +8,7 @@ import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
+import org.gt6modern.core.material.FluoriteMaterials;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
@@ -30,7 +31,10 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(FluoriteMaterials.RED, StaticMaterialTextureSet.METALLIC, "FFE23841");
+        assertProfile(FluoriteMaterials.WHITE, StaticMaterialTextureSet.METALLIC, "FFB4B4B4");
+        assertProfile(FluoriteMaterials.FLUORITE, StaticMaterialTextureSet.METALLIC, "FFE1B98C");
+        assertEquals(170, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

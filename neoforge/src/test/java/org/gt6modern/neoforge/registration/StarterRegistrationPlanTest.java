@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(958, entries.size()); // D122 (W-END): +33
-        assertEquals(958, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // D122 (W-END): +33
+        assertEquals(1_020, entries.size()); // fluorites: 9x6 forms + base 8 = +62
+        assertEquals(1_020, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -37,6 +37,12 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
+        assertTrue(hasId(entries, "gt6modern:white_fluorite_ore"));
+        assertTrue(hasId(entries, "gt6modern:red_fluorite_crushed_tiny"));
+        assertTrue(hasId(entries, "gt6modern:fluorite_ingot"));
+        assertTrue(hasId(entries, "gt6modern:fluorite_nugget"));
+        assertFalse(hasId(entries, "gt6modern:white_fluorite_ingot"));
+        assertFalse(hasId(entries, "gt6modern:fluorite_crushed_purified"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
         assertThrows(UnsupportedOperationException.class, entries::clear);

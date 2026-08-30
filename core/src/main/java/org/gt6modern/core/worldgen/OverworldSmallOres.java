@@ -17,8 +17,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
  * L800-L835 plus L848, the L875 nikolite entry (T127G task 11, D098: the
  * legacy gate '!MT.Nikolite.mHidden' is live in clean installs), and
- * (controller final ruling) the 25 registered GEN_GEMS loop expansions of
- * L878 in legacy-id-ascending order — 63 definitions in total, migrated for
+ * (controller final ruling) the 35 registered GEN_GEMS loop expansions of
+ * L878 in legacy-id-ascending order — 73 definitions in total, migrated for
  * the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
@@ -32,9 +32,9 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template and the 36 not-yet-registered GEN_GEMS flag materials (of the
- * 61-material legacy flag census, 25 now registered;
- * jasper/tigereye/aventurine/fluorite/others) are ruled in
+ * template and the 26 not-yet-registered GEN_GEMS flag materials (of the
+ * 61-material legacy flag census, 35 now registered;
+ * jasper/tigereye/aventurine/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
  */
@@ -162,12 +162,22 @@ public final class OverworldSmallOres {
         smallOre("goshenite", -59, 186, 1, MaterialId.gt6Modern("goshenite")),
         smallOre("bixbite", -59, 186, 1, MaterialId.gt6Modern("bixbite")),
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
+        smallOre("red_fluorite", -59, 186, 1, MaterialId.gt6Modern("red_fluorite")),
+        smallOre("pink_fluorite", -59, 186, 1, MaterialId.gt6Modern("pink_fluorite")),
+        smallOre("blue_fluorite", -59, 186, 1, MaterialId.gt6Modern("blue_fluorite")),
+        smallOre("green_fluorite", -59, 186, 1, MaterialId.gt6Modern("green_fluorite")),
+        smallOre("black_fluorite", -59, 186, 1, MaterialId.gt6Modern("black_fluorite")),
+        smallOre("white_fluorite", -59, 186, 1, MaterialId.gt6Modern("white_fluorite")),
+        smallOre("yellow_fluorite", -59, 186, 1, MaterialId.gt6Modern("yellow_fluorite")),
+        smallOre("orange_fluorite", -59, 186, 1, MaterialId.gt6Modern("orange_fluorite")),
+        smallOre("magenta_fluorite", -59, 186, 1, MaterialId.gt6Modern("magenta_fluorite")),
         smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
         smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
         smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),
         smallOre("pyrope", -59, 186, 1, MaterialId.gt6Modern("pyrope")),
         smallOre("spessartine", -59, 186, 1, MaterialId.gt6Modern("spessartine")),
-        smallOre("uvarovite", -59, 186, 1, MaterialId.gt6Modern("uvarovite"))
+        smallOre("uvarovite", -59, 186, 1, MaterialId.gt6Modern("uvarovite")),
+        smallOre("fluorite", -59, 186, 1, MaterialId.gt6Modern("fluorite"))
     ));
 
     private OverworldSmallOres() {

@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.FluoriteMaterials;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -110,6 +111,32 @@ class OreBlockResolverTest {
         assertTrue(resolver.resolveSmall(
             MaterialId.gt6Modern("niter"), Blocks.BLACKSTONE.defaultBlockState()
         ).isEmpty());
+    }
+
+    @Test
+    void everyFluoriteResolvesNormalAndRandomSmallGemOutputs() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (var material : FluoriteMaterials.values()) {
+            String path = material.id().value().path();
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.STONE)
+                    .orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE)
+                    .orElseThrow().getBlock()
+            );
+        }
     }
 
     @Test
