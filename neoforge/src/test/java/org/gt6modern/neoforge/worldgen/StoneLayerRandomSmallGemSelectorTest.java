@@ -32,9 +32,11 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
+        // Adding Jade/Onyx changes only the deterministic modulo mapping over
+        // the now-28-entry ordered candidate list; the ten gate hits stay fixed.
         assertEquals(List.of(
-            "ruby", "amethyst", "heliodor", "andradite", "maxixe",
-            "almandine", "topaz", "pyrope", "peridot", "almandine"
+            "morganite", "jade", "green_sapphire", "spessartine", "onyx_black",
+            "pyrope", "andradite", "goshenite", "bixbite", "uvarovite"
         ), hits);
     }
 }
