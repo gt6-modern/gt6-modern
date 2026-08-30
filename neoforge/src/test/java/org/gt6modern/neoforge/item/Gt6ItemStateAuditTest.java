@@ -19,7 +19,7 @@ class Gt6ItemStateAuditTest {
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
         // shared by both sets = 6,268. D105 adds four colored clay blocks;
         // D101 (W-I3a) adds red clay.
-        assertEquals(6_522 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        assertEquals(6_529 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -29,9 +29,9 @@ class Gt6ItemStateAuditTest {
                 ItemStateDeclaration::ownership,
                 Collectors.counting()
             ));
-        // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
-        // deepslate ore block items).
-        assertEquals(1522, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        // KNO3 contributes six material forms plus the distinct deepslate
+        // ore BlockItem; its normal ore ID is already one of those forms.
+        assertEquals(1529, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

@@ -1125,10 +1125,11 @@ public final class Gt6Blocks {
         // for the 94 distinct primaries in the union of every active
         // vanilla-dimension SMALL_ORE producer (74 small-catalog primaries +
         // 20 bedrock-only primaries): 494 + 188 = 682. Catalog definitions
-        // stay byte-for-byte unchanged.
-        if (ORE_BLOCKS.size() != 682) {
+        // stay byte-for-byte unchanged. T127G-MAT-KNO3-NODEEP adds the
+        // potassium-nitrate normal/deepslate pair: 682 + 2 = 684.
+        if (ORE_BLOCKS.size() != 684) {
             throw new IllegalStateException(
-                "Expected 682 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 684 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

@@ -64,11 +64,12 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * legacy {@code placeBlock} failure. Biome groups match through the
  * {@code gt6modern:stone_layer_biomes/<group>} tags.</p>
  *
- * <p>T127G-W-D3 activates the runtime-material-ready sulfur and lignite
+ * <p>T127G-W-D3 first activated the runtime-material-ready sulfur and lignite
  * {@code mNoDeep} entries. The initial seven stratum-window slots substitute
  * them with vanilla Deepslate unconditionally; rolling slots substitute only
- * when their candidate Y is below 24. KNO3 remains deferred because it is not
- * registered. Still deferred: the remaining layer entries
+ * when their candidate Y is below 24. The KNO3 runtime-material batch adds the
+ * intervening potassium-nitrate entry with the same clean-install Granite host
+ * and substitution path. Still deferred: the remaining layer entries
  * (komatiite/kimberlite/schist tails, the null-host Stone-family and
  * mod-hosted entries without migrated rock materials), and the surface
  * indicator rocks (1/128).</p>

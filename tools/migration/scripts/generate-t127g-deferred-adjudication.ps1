@@ -405,9 +405,8 @@ $items.Add($it)
 $it = New-Adj 'sl-nodeep-ready-sulfur-lignite' 'stone-layer-nodeep' (New-Ref $loaderFile 367 'StoneLayer setNoDeep sulfur L367 + lignite L371') 'MIGRATED_NOW' 'T127G-W-D3 D118: the runtime-registered sulfur and lignite Granite-hosted layers preserve initial-seven unconditional and rolling candidate-Y<24 substitution to the DEEPSLATE sentinel'
 $it.decision = 'D118'
 $items.Add($it)
-$it = New-Adj 'sl-nodeep-potassium-nitrate' 'stone-layer-nodeep' (New-Ref $loaderFile 369 'StoneLayer setNoDeep MT.KNO3') 'DEFERRED-MATERIAL' 'The third adjacent mNoDeep layer remains deferred because MT.KNO3 / potassium_nitrate is cataloged but not registered in the modern runtime material set; D118 deliberately migrates only sulfur and lignite'
-$it.unlockMaterial = 'potassium_nitrate'
-$it.deferredBatch = 'potassium-nitrate runtime material batch'
+$it = New-Adj 'sl-nodeep-potassium-nitrate' 'stone-layer-nodeep' (New-Ref $loaderFile 369 'StoneLayer setNoDeep MT.KNO3') 'MIGRATED_NOW' 'T127G-MAT-KNO3-NODEEP: the runtime potassium_nitrate material completes the clean-install Granite-hosted sulfur/KNO3/lignite sequence and preserves the D118 initial/rolling DEEPSLATE sentinel semantics without inventing a nitrate stone-layer block'
+$it.decision = 'T127G-MAT-KNO3-NODEEP'
 $items.Add($it)
 Assert-Count 'stone-layer-nodeep items' @($items | Where-Object {
   $_.category -eq 'stone-layer-nodeep'
@@ -544,10 +543,10 @@ Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
 }).Count 1
-Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
+Assert-Count 'KNO3 runtime batch migrated potassium nitrate row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-potassium-nitrate' -and
-  $_.ruling -eq 'DEFERRED-MATERIAL' -and
-  $_.unlockMaterial -eq 'potassium_nitrate'
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MAT-KNO3-NODEEP'
 }).Count 1
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
@@ -560,8 +559,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'MIGRATED_NOW total with KNO3 and custom runtime deferred' $byRuling['MIGRATED_NOW'] 31
+Assert-Count 'DEFERRED-MATERIAL total after KNO3 unlock' $byRuling['DEFERRED-MATERIAL'] 46
 Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

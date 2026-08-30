@@ -32,38 +32,43 @@ class StoneLayerNoDeepSubstitutionTest {
 
     @Test
     void rollingEntryUsesTheStrictLegacyBoundary() {
-        StoneLayerDefinition lignite = byId("granite_lignite");
+        StoneLayerDefinition nitrate = byId("granite_kno3");
 
         assertEquals(
             StoneLayerNoDeepSubstitution.DEEPSLATE,
-            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 23)
+            StoneLayerNoDeepSubstitution.rollingMaterial(nitrate, 23)
         );
         assertEquals(
-            lignite.material(),
-            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 24)
+            nitrate.material(),
+            StoneLayerNoDeepSubstitution.rollingMaterial(nitrate, 24)
         );
         assertEquals(
-            lignite.material(),
-            StoneLayerNoDeepSubstitution.rollingMaterial(lignite, 80)
+            nitrate.material(),
+            StoneLayerNoDeepSubstitution.rollingMaterial(nitrate, 80)
         );
     }
 
     @Test
-    void readySliceKeepsLoaderOrderAndDoesNotInventNitrateOrStoneBlocks() {
+    void cleanInstallSliceKeepsLoaderOrderAndDoesNotInventMaterialStoneBlocks() {
         var layers = OverworldStoneLayers.layers();
         int sulfur = indexOf(layers, "granite_sulfur");
+        int nitrate = indexOf(layers, "granite_kno3");
         int lignite = indexOf(layers, "granite_lignite");
 
-        // Loader_Worldgen.java L367 sulfur, L369 KNO3 (not registered;
-        // deferred), L371 lignite. The ready entries retain their relative
-        // source order without claiming migration of the three-entry run.
-        assertTrue(sulfur < lignite);
-        assertEquals(-1, indexOf(layers, "granite_kno3"));
+        // Loader_Worldgen.java L367/L369/L371: global list order is semantic.
+        assertTrue(sulfur < nitrate);
+        assertTrue(nitrate < lignite);
         assertEquals(MaterialId.gt6Modern("sulfur"), layers.get(sulfur).material());
+        assertEquals(
+            MaterialId.gt6Modern("potassium_nitrate"),
+            layers.get(nitrate).material()
+        );
         assertEquals(MaterialId.gt6Modern("lignite"), layers.get(lignite).material());
         assertEquals("gt6modern:granite", layers.get(sulfur).stoneBlock().toString());
+        assertEquals("gt6modern:granite", layers.get(nitrate).stoneBlock().toString());
         assertEquals("gt6modern:granite", layers.get(lignite).stoneBlock().toString());
         assertFalse(layers.get(sulfur).stoneBlock().toString().contains("sulfur"));
+        assertFalse(layers.get(nitrate).stoneBlock().toString().contains("nitrate"));
         assertFalse(layers.get(lignite).stoneBlock().toString().contains("lignite"));
     }
 

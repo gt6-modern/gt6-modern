@@ -699,8 +699,9 @@ the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
 layer-interface conversion ores are task 8; indicator rocks remain a later
-slice, while W-F4 activates random small gems. D118 subsequently activates the sulfur and lignite
-mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
+slice, while W-F4 activates random small gems. D118 activates the sulfur and
+lignite mNoDeep entries; T127G-MAT-KNO3-NODEEP completes the adjacent KNO3
+entry through the same clean-install path.
 
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
@@ -750,23 +751,25 @@ clean-install parity). 8 primaries register T120-verbatim
 yellow limonite; Mithril's fictional Magic component follows the D081
 precedent), extending the ore-block surface 332 → 348. Still deferred
 with the next layer batches: the 156 inline sites, the interface pairs of
-unmigrated rocks, indicator rocks (1/128), the KNO3 mNoDeep entry and the
-per-layer config gating. W-F4/PR #21 already activates the 1/100 random-small-
+unmigrated rocks, indicator rocks (1/128) and the per-layer config gating.
+W-F4/PR #21 already activates the 1/100 random-small-
 gem fallback through the production selector/orchestrator path.
 
-D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
-(L371) entries, bringing this slice from 27 to 29 definitions without
-inventing sulfur/lignite stone blocks. The raw layer identity remains sulfur
-or lignite above the noDeep boundary, but initial seven-window slots replace
-either entry with the DEEPSLATE sentinel unconditionally and rolling slots do
-so only when their candidate Y is strictly below 24 (WorldgenStoneLayers
+D118 appended the clean-install-live Granite-hosted sulfur (L367) and lignite
+(L371) entries. T127G-MAT-KNO3-NODEEP inserts the adjacent KNO3 L369 identity
+between them, bringing this slice from 29 to 30 definitions without inventing
+sulfur/nitrate/lignite stone-layer blocks or the optional-MIN nitrate target.
+The raw layer identity remains sulfur, potassium nitrate or lignite above the
+noDeep boundary, but initial seven-window slots replace any of these entries
+with the DEEPSLATE sentinel unconditionally and rolling slots do so only when
+their candidate Y is strictly below 24 (WorldgenStoneLayers
 L75-L78/L193-L196). A sentinel current slot consults the DEEPSLATE special
 ore table even on an ordinary stone-family host, then falls through
 the established selector/random-gem/replacement order. Final replacement is
 vanilla Deepslate while the sentinel is active; otherwise the clean-install
-fallback is the registered Granite host. KNO3 (L369) is cataloged as
-`potassium_nitrate` but is not in the runtime material registry, so its
-adjacent entry remains explicitly deferred.
+fallback is the registered Granite host. Runtime `potassium_nitrate` keeps the
+expressible MT.KNO3 semantics and unlocks stable ledger id
+`sl-nodeep-potassium-nitrate`.
 
 ## Overworld surface rocks (W-F1, D094)
 

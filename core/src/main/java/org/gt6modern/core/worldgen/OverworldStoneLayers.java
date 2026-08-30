@@ -33,9 +33,9 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (30
  * entries now, legacy 123 - absolute parity stays deferred to the complete
- * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
+ * list, D093; D118 added the first two runtime-ready mNoDeep entries after the
  * 27-entry D096 slice, while the bare mod-host entries without ore tables
  * are NOT added, so family shares are still partially compressed).</p>
  *
@@ -44,8 +44,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * applied at construction exactly like the task 8 tables. The granite
  * sulfur/nitrate/lignite {@code setNoDeep()} entries (L367/L369/L371) place
  * their Granite host as the stratum while carrying a distinct material
- * identity. This slice activates only the runtime-material-ready sulfur and
- * lignite entries; KNO3 remains deferred because it is not registered. Their
+ * identity. The potassium-nitrate runtime-material batch completes the
+ * clean-install three-entry run in exact L367/L369/L371 order. Their
  * legacy mNoDeep window substitution is owned by
  * {@link StoneLayerNoDeepSubstitution}.</p>
  */
@@ -221,7 +221,9 @@ public final class OverworldStoneLayers {
         // L367 Granite host, sulfur identity, explicit MIN sulfur_ore target;
         // setNoDeep. The target is intentionally not a stone-layer block.
         noDeepEntry("granite_sulfur", "sulfur", "granite"),
-        // L369 KNO3 nitrate setNoDeep remains deferred: material not registered.
+        // L369 Granite host, potassium-nitrate identity, setNoDeep. The legacy
+        // optional-MIN nitrate_ore target is not invented for a clean install.
+        noDeepEntry("granite_kno3", "potassium_nitrate", "granite"),
         // L371 Granite fallback host, Lignite identity, UB sedimentaryStone
         // host variant 4+8; setNoDeep. The fallback is Granite in a clean install.
         noDeepEntry("granite_lignite", "lignite", "granite"),

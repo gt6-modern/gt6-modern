@@ -60,7 +60,7 @@ class Gt6BlocksTest {
         // +9 endstone small, +14 endstone normal carriers.
         // The alternate-host closure adds 188 gravel/sand carriers for the
         // 94-material SMALL_ORE producer union: 494 + 188 = 682.
-        assertEquals(682, Gt6Blocks.oreBlocks().size());
+        assertEquals(684, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -78,6 +78,7 @@ class Gt6BlocksTest {
             "efrine_ore", "deepslate_efrine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",
+            "potassium_nitrate_ore", "deepslate_potassium_nitrate_ore",
             "gravel_small_copper_ore", "sand_small_copper_ore",
             "gravel_small_efrine_ore", "sand_small_endium_ore",
             "gravel_small_ferberite_ore", "sand_small_ferberite_ore",
@@ -188,6 +189,9 @@ class Gt6BlocksTest {
         assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "lignite")
         ));
+        assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "potassium_nitrate")
+        ));
         for (String path : new String[] {
             "copper_ore", "deepslate_copper_ore"
         }) {
@@ -239,7 +243,7 @@ class Gt6BlocksTest {
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188.
-        assertEquals(3_285, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(3_287, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

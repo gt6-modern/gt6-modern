@@ -10,6 +10,7 @@ import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.PotassiumNitrateMaterial;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.material.ThermalProperties;
@@ -30,7 +31,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(
+            PotassiumNitrateMaterial.POTASSIUM_NITRATE,
+            StaticMaterialTextureSet.METALLIC,
+            "FFE6E6E6"
+        );
+        assertEquals(161, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test
