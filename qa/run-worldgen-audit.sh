@@ -15,10 +15,11 @@ maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
 maximum_total_ms="${GT6_WORLDGEN_AUDIT_MAX_TOTAL_MS:-180000}"
 maximum_chunk_ms="${GT6_WORLDGEN_AUDIT_MAX_CHUNK_MS:-30000}"
 audit_mode="${GT6_WORLDGEN_AUDIT_MODE:-vanilla_baseline}"
-# T127G-W-I2 (D100): audit window dimension (minecraft:overworld|the_nether).
+# T127G-W-I2 (D100): audit window dimension (minecraft:overworld|the_nether);
+# T127G-W-END (D122): the End main-island window (minecraft:the_end).
 audit_dimension="${GT6_WORLDGEN_AUDIT_DIMENSION:-minecraft:overworld}"
 case "$audit_dimension" in
-    minecraft:overworld|minecraft:the_nether) ;;
+    minecraft:overworld|minecraft:the_nether|minecraft:the_end) ;;
     *)
         printf '[GT6 worldgen audit] ERROR: Unsupported audit dimension: %s\n' "$audit_dimension" >&2
         exit 2

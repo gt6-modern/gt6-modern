@@ -225,6 +225,19 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-W-END End-dimension extension (D122; renumbers the void
+        // predeclared D103). Placeholder shape family: the legacy
+        // SET_INGOT_MACHINE_ORES/SET_SHINY/SET_LAPIS shape sets are not
+        // ported yet (same D081 placeholder policy), so naquadah/trinium/
+        // endium/sugilite use METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.EndMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate End material texture set: " + material.id()
+                );
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

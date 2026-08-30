@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.EndSmallOres;
 import org.gt6modern.core.worldgen.NetherSmallOres;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
 import org.gt6modern.core.worldgen.SmallOreCatalog;
@@ -19,6 +20,9 @@ public final class Gt6SmallOreCatalogs {
     static {
         register(overworldSmallOresId(), OverworldSmallOres.catalog());
         register(netherSmallOresId(), NetherSmallOres.catalog());
+        // T127G-W-END (D122; renumbers the void predeclared D103): the
+        // GEN_END membership slice.
+        register(endSmallOresId(), EndSmallOres.catalog());
     }
 
     private Gt6SmallOreCatalogs() {
@@ -42,6 +46,12 @@ public final class Gt6SmallOreCatalogs {
 
     public static ResourceLocation overworldSmallOresId() {
         NamespacedId id = OverworldSmallOres.CATALOG_ID;
+        return ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path());
+    }
+
+    /** T127G-W-END (D122; renumbers the void predeclared D103). */
+    public static ResourceLocation endSmallOresId() {
+        NamespacedId id = EndSmallOres.CATALOG_ID;
         return ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path());
     }
 

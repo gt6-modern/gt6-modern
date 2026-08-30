@@ -152,6 +152,12 @@ public final class StarterMaterials {
         for (Material material : StoneLayerOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G-W-END End-dimension extension (D122; renumbers the void
+        // predeclared D103): the End small-ore / large-vein primaries
+        // (naquadah, trinium, endium, sugilite).
+        for (Material material : EndMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

@@ -31,7 +31,9 @@ public final class StarterOreBlockFamilies {
         ResourceLocation smallStoneId,
         ResourceLocation smallDeepslateId,
         ResourceLocation netherrackSmallId,
-        ResourceLocation netherrackOreId
+        ResourceLocation netherrackOreId,
+        ResourceLocation endStoneSmallId,
+        ResourceLocation endStoneOreId
     ) {
         public boolean hasSmallOre() {
             return smallStoneId != null;
@@ -51,6 +53,27 @@ public final class StarterOreBlockFamilies {
             return netherrackOreId != null;
         }
 
+        /**
+         * T127G-W-END (D122; renumbers the void predeclared D103):
+         * end-stone small-ore carrier ({@code end_stone_small_<m>_ore})
+         * for the End small-ore catalog primaries - the modern equivalent
+         * of the legacy {@code BlocksGT.oreSmallEndstone} lane
+         * (WD.setSmallOre, WD.java L777).
+         */
+        public boolean hasEndStoneSmallOre() {
+            return endStoneSmallId != null;
+        }
+
+        /**
+         * T127G-W-END (D122): normal end-stone-hosted ore carrier
+         * ({@code end_stone_<m>_ore}) for the End large-vein role
+         * materials - the modern equivalent of the legacy
+         * {@code BlocksGT.oreEndstone} lane (WD.setOre, WD.java L756).
+         */
+        public boolean hasEndStoneOre() {
+            return endStoneOreId != null;
+        }
+
         /** Stable host order used by registration, tags and generated resources. */
         public List<ResourceLocation> smallOreIds() {
             java.util.ArrayList<ResourceLocation> ids = new java.util.ArrayList<>();
@@ -61,6 +84,9 @@ public final class StarterOreBlockFamilies {
             if (hasNetherrackSmallOre()) {
                 ids.add(netherrackSmallId);
             }
+            if (hasEndStoneSmallOre()) {
+                ids.add(endStoneSmallId);
+            }
             return List.copyOf(ids);
         }
     }
@@ -70,6 +96,9 @@ public final class StarterOreBlockFamilies {
         netherrackSmallOrePaths();
     private static final Set<String> NETHERRACK_ORE_MATERIAL_PATHS =
         netherrackOrePaths();
+    private static final Set<String> END_SMALL_ORE_MATERIAL_PATHS =
+        endSmallOrePaths();
+    private static final Set<String> END_ORE_MATERIAL_PATHS = endOrePaths();
 
     private static final List<Family> FAMILIES = StarterMaterials.createRegistry().values()
         .stream()
@@ -113,6 +142,26 @@ public final class StarterOreBlockFamilies {
         return Set.copyOf(paths);
     }
 
+    // T127G-W-END (D122; renumbers the void predeclared D103).
+    private static Set<String> endSmallOrePaths() {
+        Set<String> paths = new HashSet<>();
+        for (var definition : org.gt6modern.core.worldgen.EndSmallOres.catalog()
+            .definitions()) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+        return Set.copyOf(paths);
+    }
+
+    private static Set<String> endOrePaths() {
+        Set<String> paths = new HashSet<>();
+        for (var definition : org.gt6modern.core.worldgen.EndLargeOreVeins.catalog()
+            .definitions()) {
+            definition.materials().distinctMaterials().forEach(material
+                -> paths.add(material.value().path()));
+        }
+        return Set.copyOf(paths);
+    }
+
     private static Family family(Material material) {
         ResourceLocation stoneId = RegistryNames.materialFormItem(
             new MaterialFormVariant(material, StarterMaterialForms.ORE)
@@ -121,6 +170,8 @@ public final class StarterOreBlockFamilies {
         boolean small = SMALL_ORE_MATERIAL_PATHS.contains(path);
         boolean netherrackSmall = NETHERRACK_SMALL_ORE_MATERIAL_PATHS.contains(path);
         boolean netherrackOre = NETHERRACK_ORE_MATERIAL_PATHS.contains(path);
+        boolean endSmall = END_SMALL_ORE_MATERIAL_PATHS.contains(path);
+        boolean endOre = END_ORE_MATERIAL_PATHS.contains(path);
         return new Family(
             material,
             stoneId,
@@ -146,6 +197,16 @@ public final class StarterOreBlockFamilies {
             netherrackOre
                 ? ResourceLocation.fromNamespaceAndPath(
                     Gt6ModernCore.MOD_ID, "netherrack_" + path + "_ore"
+                )
+                : null,
+            endSmall
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "end_stone_small_" + path + "_ore"
+                )
+                : null,
+            endOre
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "end_stone_" + path + "_ore"
                 )
                 : null
         );

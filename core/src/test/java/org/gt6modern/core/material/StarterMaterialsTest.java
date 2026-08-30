@@ -59,8 +59,9 @@ class StarterMaterialsTest {
         // + 5 task 9 inline-site primaries (D096)
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
-        // + 5 W-I2 Nether bedrock-ore primaries (D100).
-        assertEquals(156, registry.size());
+        // + 5 W-I2 Nether bedrock-ore primaries (D100)
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103).
+        assertEquals(160, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -85,13 +86,16 @@ class StarterMaterialsTest {
                         BedrockOreMaterials.values().stream(),
                         Stream.concat(
                             Stream.concat(
-                                SmallOreMaterials.values().stream(),
-                                NetherBedrockOreMaterials.values().stream()
+                                Stream.concat(
+                                    SmallOreMaterials.values().stream(),
+                                    NetherBedrockOreMaterials.values().stream()
+                                ),
+                                Stream.concat(
+                                    StoneLayerMaterials.values().stream(),
+                                    StoneLayerOreMaterials.values().stream()
+                                )
                             ),
-                            Stream.concat(
-                                StoneLayerMaterials.values().stream(),
-                                StoneLayerOreMaterials.values().stream()
-                            )
+                            org.gt6modern.core.material.EndMaterials.values().stream()
                         )
                     )
                 )
@@ -99,6 +103,24 @@ class StarterMaterialsTest {
             registry.values()
         );
         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));
+    }
+
+    /**
+     * R1 review finding 1 (PR #41): the four End-dimension materials must
+     * never carry MORTAR_GRINDABLE. Their legacy registrations (MT.java
+     * L744/L696 G_INGOT_MACHINE_ORES, metalore L1824 G_INGOT_ORES,
+     * valgemelec L1434 G_GEM_ORES) include no MORTAR flag - the TD.java
+     * L601-L610 tag groups do not contain it - so enabling the tag here
+     * would silently unlock non-legacy mortar recipe paths.
+     */
+    @Test
+    void endDimensionMaterialsNeverCarryMortarGrindable() {
+        for (Material material : EndMaterials.values()) {
+            assertFalse(
+                material.hasTag(MaterialTags.MORTAR_GRINDABLE),
+                () -> "End material must not be mortar-grindable: " + material.id()
+            );
+        }
     }
 
     private static void assertElement(

@@ -86,6 +86,23 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     blockModelPath(family.netherrackOreId())
                 ));
             }
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // legacy endstone carrier lanes (BlocksGT.oreEndstone /
+            // oreSmallEndstone) carry the vanilla end-stone host cube.
+            if (family.hasEndStoneSmallOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    endStoneOreModel(family.material()),
+                    blockModelPath(family.endStoneSmallId())
+                ));
+            }
+            if (family.hasEndStoneOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    endStoneOreModel(family.material()),
+                    blockModelPath(family.endStoneOreId())
+                ));
+            }
         }
         // T127G task 7 (D093): stone-layer blocks are host cubes tinted with
         // the rock material color (stone host above, deepslate host below).
@@ -197,6 +214,13 @@ public final class StaticMaterialModelProvider implements DataProvider {
         org.gt6modern.core.material.Material material
     ) {
         return oreModel(material, "minecraft:block/netherrack");
+    }
+
+    /** T127G-W-END (D122): explicit end-stone host lane. */
+    private static JsonObject endStoneOreModel(
+        org.gt6modern.core.material.Material material
+    ) {
+        return oreModel(material, "minecraft:block/end_stone");
     }
 
     private static JsonObject oreModel(
