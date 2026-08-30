@@ -87,11 +87,18 @@ public final class Gt6Fluids {
         return Collections.unmodifiableMap(result);
     }
 
-    /** Shared still/flowing sprite used by every GT6-owned {@link FluidType} (fixes issue #38). */
+    /**
+     * Shared still/flowing sprite used by every GT6-owned {@link FluidType}
+     * (fixes issue #38). The paths live under {@code textures/block/fluid/}
+     * so the block atlas (source directories "block"/"item", like vanilla
+     * {@code block/water_still}) stitches them — {@code FluidSpriteCache}
+     * resolves these ids against the block atlas, and a
+     * {@code textures/fluid/} path would silently stay unstitched.
+     */
     static final ResourceLocation CLIENT_STILL_TEXTURE =
-        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid/still");
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "block/fluid/still");
     static final ResourceLocation CLIENT_FLOWING_TEXTURE =
-        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid/flowing");
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "block/fluid/flowing");
 
     /**
      * Builds the {@link FluidType} for a catalog entry. The client surface
