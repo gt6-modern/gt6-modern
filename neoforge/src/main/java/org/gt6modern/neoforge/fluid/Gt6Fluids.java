@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -30,6 +31,22 @@ public final class Gt6Fluids {
     public static final DeferredRegister<Fluid> FLUIDS =
         DeferredRegister.create(BuiltInRegistries.FLUID, Gt6ModernCore.MOD_ID);
     private static final CompleteFluidCatalog CATALOG = CompleteFluidCatalog.loadDefault();
+
+    /**
+     * T127H-FLUID-ASSETS-B (issue #38): the shared tintable fluid sprite
+     * pair every GT6-owned {@link FluidType} reports through
+     * {@link IClientFluidTypeExtensions}. The 16x16 white placeholder PNGs
+     * live under {@code textures/block/fluid/} so the block atlas stitches
+     * them exactly like vanilla's own fluid sprites; per-fluid identity
+     * comes from the tint color derived from the catalog's
+     * {@link org.gt6modern.core.material.RgbaColor}.
+     */
+    public static final ResourceLocation STILL_TEXTURE = ResourceLocation.fromNamespaceAndPath(
+        Gt6ModernCore.MOD_ID, "block/fluid/still"
+    );
+    public static final ResourceLocation FLOWING_TEXTURE = ResourceLocation.fromNamespaceAndPath(
+        Gt6ModernCore.MOD_ID, "block/fluid/flowing"
+    );
     private static final Map<FluidId, RegisteredFluid> REGISTRATIONS = registerCatalog();
 
     public static final Supplier<FluidType> STEAM_TYPE = registration(StarterFluids.STEAM).type();
@@ -123,7 +140,38 @@ public final class Gt6Fluids {
                     .pathType(null)
                     .adjacentPathType(null);
             }
-            return new FluidType(properties);
+            // T127H-FLUID-ASSETS-B (issue #38): FluidType.Properties has no
+            // still/flowing texture setters on NeoForge 21.1.230, and the
+            // IClientFluidTypeExtensions defaults return null, which makes
+            // FluidSpriteCache.getFluidSprites NPE on the first render of
+            // any GT6 fluid (incl. REI/JEI entries). Every type therefore
+            // registers the shared tintable sprite pair plus its catalog
+            // color through initializeClient.
+            int tintColor = 0xFF00_0000
+                | (entry.definition().color().red() << 16)
+                | (entry.definition().color().green() << 8)
+                | entry.definition().color().blue();
+            return new FluidType(properties) {
+                @Override
+                public void initializeClient(java.util.function.Consumer<IClientFluidTypeExtensions> consumer) {
+                    consumer.accept(new IClientFluidTypeExtensions() {
+                        @Override
+                        public ResourceLocation getStillTexture() {
+                            return STILL_TEXTURE;
+                        }
+
+                        @Override
+                        public ResourceLocation getFlowingTexture() {
+                            return FLOWING_TEXTURE;
+                        }
+
+                        @Override
+                        public int getTintColor() {
+                            return tintColor;
+                        }
+                    });
+                }
+            };
         }
 
         private BaseFlowingFluid.Properties properties() {
