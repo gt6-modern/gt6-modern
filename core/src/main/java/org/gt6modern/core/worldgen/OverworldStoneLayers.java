@@ -33,11 +33,13 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (30
  * entries now, legacy 123 - absolute parity stays deferred to the complete
- * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice, while the bare mod-host entries without ore tables
- * are NOT added, so family shares are still partially compressed).</p>
+ * list, D093). D118 adds the two runtime-ready mNoDeep entries after the
+ * 27-entry D096 slice. The Diorite remainder then restores the L385
+ * Mineralogy-hosted entry as its own frequency share: when Mineralogy is
+ * absent, the legacy constructor falls back to the registered GT Diorite
+ * block. Other layer tails remain deferred.</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -60,6 +62,8 @@ public final class OverworldStoneLayers {
         layer("granite_red"),
         layer("granite"),
         layer("diorite"),
+        // L385 Mineralogy diorite host -> Diorite fallback in a clean install.
+        entry("diorite_mineralogy", "diorite"),
         // --- task 9 (D096) inline-ore slice, legacy list order ---
         // L237 Basalt (HBM tile.basalt_smooth host -> Basalt fallback):
         entry("basalt_hbm", "basalt",
