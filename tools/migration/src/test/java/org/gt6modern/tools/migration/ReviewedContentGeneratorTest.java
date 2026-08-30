@@ -315,7 +315,8 @@ class ReviewedContentGeneratorTest {
             "localization/mappings/legacy_gt6_keys.json",
             "migration/reviewed/batch-001-metals.json",
             "migration/reviewed/batch-002-ore-processing.json",
-            "migration/reviewed/batch-003-chem-fluids.json"
+            "migration/reviewed/batch-003-chem-fluids.json",
+            "migration/reviewed/batch-006-potions-fluids.json"
         )) {
             copyRequiredInput(sourceRoot, root, relative);
         }
@@ -343,6 +344,8 @@ class ReviewedContentGeneratorTest {
             "new FluidVolume(FluidId.parse(\"gt6modern:nitric_acid\"), 5000)"));
         assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.STEAM_CRACKING"));
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.ELECTRICITY, 64"));
+        assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.FERMENTER"));
+        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.HEAT, 16"));
 
         // A fluid recipe without legacy provenance is rejected, never guessed.
         JsonObject batch = JsonParser.parseString(Files.readString(
@@ -380,6 +383,25 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(root, reviewed)
         );
         assertTrue(fluidException.getMessage().contains("gt6modern identity"));
+
+        // D128 is a strict two-value extension: an unreviewed family stays fail-closed.
+        Files.delete(reviewed.resolve("batch-005-broken-fluid-id.json"));
+        JsonObject batch3 = JsonParser.parseString(Files.readString(
+            reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        batch3.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject()
+            .addProperty("energyType", "kinetic_rotation");
+        batch3.addProperty("batchId", "batch-007-broken-fluid-energy");
+        Files.writeString(
+            reviewed.resolve("batch-007-broken-fluid-energy.json"),
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch3) + "\n",
+            StandardCharsets.UTF_8
+        );
+        IllegalArgumentException energyException = assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, reviewed)
+        );
+        assertTrue(energyException.getMessage().contains("fluid recipe energy type"));
     }
 
     @Test

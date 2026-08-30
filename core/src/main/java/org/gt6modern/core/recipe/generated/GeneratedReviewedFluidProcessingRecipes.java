@@ -87,7 +87,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_awkward"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_lingering_to_potion_slowness_lingering"),
@@ -96,7 +96,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_long_lingering_to_potion_slowness_long_lingering"),
@@ -105,7 +105,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash"),
@@ -114,7 +114,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_long_to_potion_slowness_long"),
@@ -123,7 +123,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_splash_to_potion_slowness_splash"),
@@ -132,7 +132,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_fireresistance_to_potion_slowness"),
@@ -141,7 +141,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_fireresistance"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_lingering_to_potion_damage_lingering"),
@@ -150,7 +150,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_splash_to_potion_damage_splash"),
@@ -159,7 +159,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_strong_lingering_to_potion_damage_strong_lingering"),
@@ -168,7 +168,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_strong_splash_to_potion_damage_strong_splash"),
@@ -177,7 +177,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_strong_to_potion_damage_strong"),
@@ -186,7 +186,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_health_to_potion_damage"),
@@ -195,7 +195,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_health"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_lingering_to_potion_slowness_lingering"),
@@ -204,7 +204,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_splash_to_potion_slowness_splash"),
@@ -213,7 +213,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_strong_lingering_to_potion_slowness_lingering"),
@@ -222,7 +222,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_strong_splash_to_potion_slowness_splash"),
@@ -231,7 +231,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_strong_to_potion_slowness"),
@@ -240,7 +240,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_jump_to_potion_slowness"),
@@ -249,7 +249,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_jump"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_mundane_to_potion_weakness"),
@@ -258,7 +258,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_mundane"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_lingering_to_potion_invisibility_lingering"),
@@ -267,7 +267,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_long_lingering_to_potion_invisibility_long_lingering"),
@@ -276,7 +276,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility_long_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash"),
@@ -285,7 +285,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility_long_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_long_to_potion_invisibility_long"),
@@ -294,7 +294,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility_long"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_splash_to_potion_invisibility_splash"),
@@ -303,7 +303,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_nightvision_to_potion_invisibility"),
@@ -312,7 +312,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_nightvision"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_invisibility"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_lingering_to_potion_damage_lingering"),
@@ -321,7 +321,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_long_lingering_to_potion_damage_lingering"),
@@ -330,7 +330,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_long_splash_to_potion_damage_splash"),
@@ -339,7 +339,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_long_to_potion_damage"),
@@ -348,7 +348,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_splash_to_potion_damage_splash"),
@@ -357,7 +357,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_strong_lingering_to_potion_damage_strong_lingering"),
@@ -366,7 +366,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash"),
@@ -375,7 +375,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_strong_to_potion_damage_strong"),
@@ -384,7 +384,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_strong"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_poison_to_potion_damage"),
@@ -393,7 +393,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_lingering_to_potion_poison_lingering"),
@@ -402,7 +402,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering"),
@@ -411,7 +411,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_long_splash_to_potion_poison_long_splash"),
@@ -420,7 +420,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_long_to_potion_poison_long"),
@@ -429,7 +429,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_long"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_splash_to_potion_poison_splash"),
@@ -438,7 +438,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering"),
@@ -447,7 +447,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash"),
@@ -456,7 +456,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_strong_to_potion_poison_strong"),
@@ -465,7 +465,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison_strong"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_regen_to_potion_poison"),
@@ -474,7 +474,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_regen"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_poison"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_lingering_to_potion_slowness_lingering"),
@@ -483,7 +483,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_long_lingering_to_potion_slowness_long_lingering"),
@@ -492,7 +492,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_long_splash_to_potion_slowness_long_splash"),
@@ -501,7 +501,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_long_to_potion_slowness_long"),
@@ -510,7 +510,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_long"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_splash_to_potion_slowness_splash"),
@@ -519,7 +519,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_strong_lingering_to_potion_slowness_lingering"),
@@ -528,7 +528,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_strong_splash_to_potion_slowness_splash"),
@@ -537,7 +537,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_strong_to_potion_slowness"),
@@ -546,7 +546,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_speed_to_potion_slowness"),
@@ -555,7 +555,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_speed"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_slowness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_lingering_to_potion_weakness_lingering"),
@@ -564,7 +564,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_long_lingering_to_potion_weakness_long_lingering"),
@@ -573,7 +573,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_long_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_long_splash_to_potion_weakness_long_splash"),
@@ -582,7 +582,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_long_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_long_to_potion_weakness_long"),
@@ -591,7 +591,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_long"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_splash_to_potion_weakness_splash"),
@@ -600,7 +600,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_strong_lingering_to_potion_weakness_lingering"),
@@ -609,7 +609,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_strong_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_strong_splash_to_potion_weakness_splash"),
@@ -618,7 +618,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_strong_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_strong_to_potion_weakness"),
@@ -627,7 +627,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength_strong"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_strength_to_potion_weakness"),
@@ -636,7 +636,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_strength"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_thick_to_potion_weakness"),
@@ -645,7 +645,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_thick"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_weakness"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_lingering_to_potion_damage_lingering"),
@@ -654,7 +654,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_lingering"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering"),
@@ -663,7 +663,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing_long_lingering"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_lingering"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash"),
@@ -672,7 +672,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing_long_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_splash"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_long_to_potion_damage"),
@@ -681,7 +681,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing_long"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage"), 10)),
                 128,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_splash_to_potion_damage_splash"),
@@ -690,7 +690,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing_splash"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage_splash"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_waterbreathing_to_potion_damage"),
@@ -699,7 +699,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_waterbreathing"), 50)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_damage"), 25)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("mixer/aqua_regia"),

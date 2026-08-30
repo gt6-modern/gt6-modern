@@ -29,9 +29,10 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128 Potion audit: locks the exact 30 Mixer + 69 Fermenter source-line slice
- * while leaving the optional Poison row and every item-to-fluid Distillery row
- * unreviewed.
+ * T127H dedicated Potions sub-batch under T128 source-audit coordination:
+ * locks the exact 30 Mixer + 69 Fermenter source-line slice while leaving the
+ * optional Poison row and every item-to-fluid Distillery row unreviewed.
+ * D085 supplies the ownership boundary, not generic T128 runtime authorization.
  */
 class PotionsResolutionLedgerTest {
     private static final String SOURCE_PATH =
@@ -73,6 +74,11 @@ class PotionsResolutionLedgerTest {
         Map<String, String> aliases = fluidAliases(load(
             root, "migration/generated/fluid-catalog.json"
         ));
+        JsonObject reviewedBatch = load(
+            root, "migration/reviewed/batch-006-potions-fluids.json"
+        );
+        assertTrue(reviewedBatch.getAsJsonObject("fluidResolution")
+            .get("basis").getAsString().contains("accepted D128"));
 
         Set<Integer> migratedLines = new HashSet<>();
         for (int line = 325; line <= 354; line++) {
@@ -105,7 +111,8 @@ class PotionsResolutionLedgerTest {
             int selector = mixer ? 0 : selector(source);
             assertEquals(16, Integer.parseInt(header.group(1)), source);
             assertEquals(16, recipe.get("energyUnitsPerTick").getAsInt(), key);
-            assertEquals("electricity", recipe.get("energyType").getAsString(), key);
+            assertEquals(mixer ? "electricity" : "heat",
+                recipe.get("energyType").getAsString(), key);
             assertEquals(Integer.parseInt(header.group(2)),
                 recipe.get("durationTicks").getAsInt(), key);
             assertEquals(expectedMap, recipe.get("recipeMap").getAsString(), key);
@@ -127,8 +134,13 @@ class PotionsResolutionLedgerTest {
             }
             assertEquals(expectedId, recipe.get("modernId").getAsString(), key);
             assertEquals("MIGRATED", resolution.get("resolution").getAsString(), key);
+            assertEquals(mixer ? "T128-RCP-SRC-POTIONS/proven-fluid-only-slice" : "D128",
+                resolution.get("decision").getAsString(), key);
             assertEquals("gt6modern:fluid_processing_recipes/" + expectedId,
                 resolution.get("target").getAsString(), key);
+            if (!mixer) {
+                assertTrue(resolution.get("evidence").getAsString().contains("16 HU/t"), key);
+            }
             assertEquals("MIGRATED", auditEntry.get("disposition").getAsString(), key);
             assertEquals(expectedId, auditEntry.get("modernId").getAsString(), key);
             assertTrue(auditEntry.getAsJsonArray("blockers").isEmpty(), key);

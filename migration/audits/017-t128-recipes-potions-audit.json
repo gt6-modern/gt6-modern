@@ -19,7 +19,7 @@
     "distilleryStaticItemToFluidUnreviewed": 16,
     "distilleryDynamicItemToFluidUnreviewed": 236
   },
-  "ownershipBoundary": "D085 assigns Loader_Recipes_Potions.java to the T127H-era dedicated Food/Potions follow-up. This batch resolves only its proven 99-entry fluid-only slice and does not claim D085 or the remaining 253 entries complete.",
+  "ownershipBoundary": "This is a T127H dedicated Potions sub-batch executed under T128 source-audit coordination. D085 establishes the T127H Food/Potions ownership boundary; it does not authorize a generic T128 runtime conversion. Accepted D128 narrowly permits selector metadata only for the 69 Fermenter rows whose sole item-like input is non-consuming ST.tag(0), binds their legacy rate to the Fermenter catalog's HU family, and keeps all real item-input rows deferred. This sub-batch resolves only its proven 99-entry fluid-only slice, leaves all 253 blocked entries UNREVIEWED, and does not audit or change the 304 deferred Food entries.",
   "entries": [
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-35-c16-addrecipe1-494a1f6234da0769",

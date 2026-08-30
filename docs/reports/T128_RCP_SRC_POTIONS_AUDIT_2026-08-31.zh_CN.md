@@ -38,14 +38,23 @@ batch，而不是只检查汇总数量。每个已迁移 key 都锁定：
 3. 有序输入和输出流体 identity；
 4. 每个输入和输出的原始 mB 数量；
 5. 原始 duration ticks；
-6. 原始 EUt 及 modern electricity 绑定；
+6. 原始 mEUt rate 及 machine-catalog energy 绑定：Mixer 为目录可接受的
+   electricity/EU，Fermenter 为目录唯一可接受的 heat/HU；
 7. selector：addRecipe0 为 0；Fermenter 的 ST.tag(0) 通过 pinned
    ST.tag(long) 中的 IL.Circuit_Selector.getWithDamage(0, aNumber)
-   证明为 selector 0。
+   证明为 selector 0，并按 D128 的窄规则替代非消耗 discriminator。
 
 30 条 Mixer 全部是 1 mB Dragon Breath + 3 mB splash potion -> 3 mB
 lingering potion，duration 1、EUt 16。69 条 Fermenter 保留各源行的
-50 mB 输入、25/10 mB 输出、64/128 ticks、EUt 16。
+50 mB 输入、25/10 mB 输出、64/128 ticks、mEUt rate 16，并通过 machine
+catalog 中仅有的 17113/22003 两个 Fermenter（均 `energyAccepted=HU`）
+绑定为 16 HU/t。
+
+D128 只在 legacy 唯一 item-like 输入是非消耗 `ST.tag(n)`、其余 I/O
+均为已证明流体时，允许用 `FluidProcessingRecipe.selector=n` 代替该
+discriminator；它不创建、不消耗 programmable-circuit item，也不放宽
+任何带真实 item 输入的 D080 row。生成器的 fluid-processing energyType
+也只从 `{electricity}` 窄扩为 `{electricity, heat}`，其他值 fail closed。
 
 ## 253 条明确 blocker
 
@@ -77,25 +86,35 @@ migration/audits/017-t128-recipes-potions-audit.json。
     :migration-tools:verifyReviewedContent
     :migration-tools:verifySemanticCoverage
     :migration-tools:test --tests PotionsResolutionLedgerTest --tests ReviewedContentGeneratorTest
-    :core:test --tests PotionsFluidRecipeBatchTest --tests ChemFluidRecipeBatchTest
+    :core:test --tests PotionsFluidRecipeBatchTest --tests ChemFluidRecipeBatchTest --tests RecipeEnergyBindingTest
+    :neoforge:test --tests GeneratedStarterResourcesTest --tests FluidProcessingRecipeSerializationTest
     :migration-tools:generateProgressionReport
-    :migration-tools:test
-    :core:test
+    :neoforge:runData（两次）
+    check
 
-focused 与完整 migration-tools/core test suites 均为 BUILD SUCCESSFUL。
+focused、generated-resource/serialization 与整仓 `check` 均为 BUILD
+SUCCESSFUL。第一次 runData 的 HashCache 报告 `written: 69`，对应 69 个
+Fermenter JSON 从错误 electricity 修正为 `gt6modern:heat`；生成资源中
+69 个 Fermenter 全部为 heat，30 个 Potion Mixer 全部为 electricity，
+Potions JSON 恰好 99 个。提交后的第二次 runData 报告 `written: 0`，且
+`git status --short` 为空，证明生成结果幂等。
+
 生成哈希：
 
 - reviewed Phase 12 content：
-  7c488e53317028d30a05320d0ae69224a80159a3620192f841e2daae04b14ca1
+  38d030645539c6d9648456c7998b086147cd964090f41b22f5acf54fbcc68e42
 - current T128 semantic coverage：
-  aa7b121b83c9c206a93fce6f55d44d579eeef593527a140cf560b9b7758a1147
+  47f6ef92ed2912e8f995702c53e4d57acec5e7e3f6ce278522c33ae9ca51124d
 
-远端 full/build 与 runData 两次确定性复跑不属于上述本地证据；在取得
-中央构建许可并完成前，不宣称 NeoForge datagen 或整仓 build 已通过。
+远端 full/build 未在本批自行占用；其结果仍待 Controller 统一调度，
+不由上述本地证据替代。
 
 ## 治理边界
 
-本批遵守 D085 将 Food/Potions 留给 T127H-era dedicated follow-up 的归属。
-它只解决了可证明的 99-entry fluid-only slice，不把 D085 整体或
-Loader_Recipes_Potions.java 的剩余 253 项改写为完成，也不触碰
-resolution 012–016、CLAIMS.md 或其他 legacy sourcePath。
+本批的准确归属是：在 T128 source-audit 协调下执行的 T127H dedicated
+Potions sub-batch。D085 规定 Food/Potions 属于 T127H dedicated follow-up，
+但不构成 T128 通用 runtime 转换授权；accepted D128 才是上述 selector
+与 Fermenter heat 的窄范围裁定。本批只解决可证明的 99-entry
+fluid-only slice；Loader_Recipes_Potions.java 剩余 253 项继续 deferred，
+未由本批审计的 Food 304 项也原样 deferred。本批不触碰 resolution
+012–016、CLAIMS.md 或其他 legacy sourcePath。

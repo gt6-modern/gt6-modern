@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "batchId": "batch-006-potions-fluids",
   "kind": "fluid-processing-recipes",
-  "domain": "T128 conservative Potions slice: all 30 fluid-only Mixer registrations and 69 catalog-owned Fermenter registrations from Loader_Recipes_Potions.java; optional FL.Poison and every item-to-fluid Distillery registration remain unreviewed.",
+  "domain": "T128 source-audit coordination executing a T127H dedicated Potions sub-batch under accepted D128: all 30 fluid-only Mixer registrations and 69 catalog-owned Fermenter registrations from Loader_Recipes_Potions.java; optional FL.Poison and every item-to-fluid Distillery registration remain unreviewed.",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "reviewStatus": "APPROVED_FOR_GENERATION",
   "materials": [],
   "forms": [],
   "fluidResolution": {
-    "basis": "T128: FL.<alias>.make(N) resolves case-sensitively through migration/generated/fluid-catalog.json legacyAliasLabels with verbatim N mB. Mixer addRecipe0 has selector 0. Fermenter ST.tag(0) resolves through ST.tag -> IL.Circuit_Selector.getWithDamage to selector 0. Duration and EUt are verbatim, with EUt bound to electricity."
+    "basis": "Under T128 source-audit coordination, this T127H dedicated Potions sub-batch resolves FL.<alias>.make(N) case-sensitively through migration/generated/fluid-catalog.json legacyAliasLabels with verbatim N mB. Mixer addRecipe0 has selector 0 and its legacy mEUt 16 binds to electricity, which the Mixer RU/EU machine union accepts. Under accepted D128, each Fermenter ST.tag(0) is the sole non-consuming item-like discriminator and becomes selector 0 without creating or consuming a programmable-circuit item; its legacy mEUt 16 binds to heat because both Fermenter machine-catalog rows (17113 and 22003) accept only HU. D085 is the T127H ownership ruling, not an authorization for a generic T128 runtime conversion."
   },
   "fluidRecipes": [
     {
@@ -959,10 +959,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Awkward 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Awkward 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "357",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -986,10 +986,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Mundane 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Mundane 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "358",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1013,10 +1013,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Thick 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Thick 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "359",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1040,10 +1040,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "360",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1067,10 +1067,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "361",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1094,10 +1094,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "362",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1121,10 +1121,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "363",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1148,10 +1148,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "364",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1175,10 +1175,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "365",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1202,10 +1202,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "366",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1229,10 +1229,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "367",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1256,10 +1256,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "368",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1283,10 +1283,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "369",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1310,10 +1310,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "370",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1337,10 +1337,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "371",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1364,10 +1364,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "372",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1391,10 +1391,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "373",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1418,10 +1418,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "374",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1445,10 +1445,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "375",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1472,10 +1472,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "376",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1499,10 +1499,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "377",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1526,10 +1526,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "378",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1553,10 +1553,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "379",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1580,10 +1580,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "380",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1607,10 +1607,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "381",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1634,10 +1634,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1S 50 mB -> Potion_Weakness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1S 50 mB -> Potion_Weakness_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "382",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1661,10 +1661,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1D 50 mB -> Potion_Weakness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1D 50 mB -> Potion_Weakness_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "383",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1688,10 +1688,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2 50 mB -> Potion_Weakness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2 50 mB -> Potion_Weakness_1 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "384",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1715,10 +1715,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2S 50 mB -> Potion_Weakness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2S 50 mB -> Potion_Weakness_1S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "385",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1742,10 +1742,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2D 50 mB -> Potion_Weakness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2D 50 mB -> Potion_Weakness_1D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "386",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1769,10 +1769,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1L 50 mB -> Potion_Weakness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1L 50 mB -> Potion_Weakness_1L 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "387",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1796,10 +1796,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LS 50 mB -> Potion_Weakness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LS 50 mB -> Potion_Weakness_1LS 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "388",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1823,10 +1823,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LD 50 mB -> Potion_Weakness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LD 50 mB -> Potion_Weakness_1LD 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "389",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1850,10 +1850,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1 50 mB -> Potion_Poison_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1 50 mB -> Potion_Poison_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "390",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1877,10 +1877,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1S 50 mB -> Potion_Poison_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1S 50 mB -> Potion_Poison_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "391",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1904,10 +1904,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1D 50 mB -> Potion_Poison_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1D 50 mB -> Potion_Poison_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "392",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1931,10 +1931,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2 50 mB -> Potion_Poison_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2 50 mB -> Potion_Poison_2 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "393",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1958,10 +1958,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2S 50 mB -> Potion_Poison_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2S 50 mB -> Potion_Poison_2S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "394",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -1985,10 +1985,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2D 50 mB -> Potion_Poison_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2D 50 mB -> Potion_Poison_2D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "395",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2012,10 +2012,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1L 50 mB -> Potion_Poison_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1L 50 mB -> Potion_Poison_1L 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "396",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2039,10 +2039,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LS 50 mB -> Potion_Poison_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LS 50 mB -> Potion_Poison_1LS 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "397",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2066,10 +2066,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LD 50 mB -> Potion_Poison_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LD 50 mB -> Potion_Poison_1LD 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "398",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2093,10 +2093,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "399",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2120,10 +2120,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "400",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2147,10 +2147,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "401",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2174,10 +2174,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "403",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2201,10 +2201,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "404",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2228,10 +2228,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "405",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2255,10 +2255,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "406",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2282,10 +2282,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "407",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2309,10 +2309,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "408",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2336,10 +2336,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "409",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2363,10 +2363,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "410",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2390,10 +2390,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "411",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2417,10 +2417,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "412",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2444,10 +2444,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "413",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2471,10 +2471,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "414",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2498,10 +2498,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1 50 mB -> Potion_Invisibility_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1 50 mB -> Potion_Invisibility_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "415",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2525,10 +2525,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1S 50 mB -> Potion_Invisibility_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1S 50 mB -> Potion_Invisibility_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "416",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2552,10 +2552,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1D 50 mB -> Potion_Invisibility_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1D 50 mB -> Potion_Invisibility_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "417",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2579,10 +2579,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1L 50 mB -> Potion_Invisibility_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1L 50 mB -> Potion_Invisibility_1L 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "418",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2606,10 +2606,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LS 50 mB -> Potion_Invisibility_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LS 50 mB -> Potion_Invisibility_1LS 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "419",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2633,10 +2633,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LD 50 mB -> Potion_Invisibility_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LD 50 mB -> Potion_Invisibility_1LD 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "420",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2660,10 +2660,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "421",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2687,10 +2687,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "422",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2714,10 +2714,10 @@
         }
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "423",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2741,10 +2741,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "424",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2768,10 +2768,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "425",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
@@ -2795,10 +2795,10 @@
         }
       ],
       "durationTicks": 128,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "reviewBasis": "D128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy mEUt 16 interpreted as 16 HU/t by the Fermenter machine catalog under D128.",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
         "legacyLines": "426",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
