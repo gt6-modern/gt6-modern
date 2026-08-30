@@ -375,6 +375,10 @@ Assert-Count 'Basaltic stone-layer grouped remainder count' @($items | Where-Obj
 Assert-Count 'Basaltic layer-add conservation' (82 + 5 + 7) 94
 Assert-Count 'Basaltic migrated layer total' (29 + 5) 34
 Assert-Count 'Basaltic remaining layer total' (82 + 7) 89
+$interfaceRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-interface-remainder' })[0].count
+$inlineRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-inline-remainder' })[0].count
+Assert-Count 'Basaltic interface-site conservation' $interfaceRemainder 31
+Assert-Count 'Basaltic inline-site conservation' (77 + 8) $inlineRemainder
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
