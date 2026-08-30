@@ -1073,9 +1073,9 @@ public final class Gt6Blocks {
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
         // carriers = 494. T127G-MAT-STONE-SITES adds six reviewed
         // ore-form materials, each with stone/deepslate carriers (+12).
-        if (ORE_BLOCKS.size() != 506) {
+        if (ORE_BLOCKS.size() != 518) {
             throw new IllegalStateException(
-                "Expected 506 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 518 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
