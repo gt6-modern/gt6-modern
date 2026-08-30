@@ -42,19 +42,19 @@ class SurfaceWaterFamilyClassificationTest {
     @Test
     void onlyBareVanillaWaterAndAcceptedGtSurfaceWaterAreReplaceable() {
         SurfaceWaterColumnPlanner.Cell vanilla = Gt6SurfaceWaterFeature.classify(
-            Blocks.WATER.defaultBlockState(), false, false
+            Blocks.WATER.defaultBlockState(), true, false, false
         );
         assertEquals(SurfaceWaterColumnPlanner.CellKind.WATER, vanilla.kind());
         assertTrue(vanilla.replaceable());
 
         SurfaceWaterColumnPlanner.Cell acceptedGtWater = Gt6SurfaceWaterFeature.classify(
-            Blocks.AIR.defaultBlockState(), false, true
+            Blocks.AIR.defaultBlockState(), false, false, true
         );
         assertEquals(SurfaceWaterColumnPlanner.CellKind.WATER, acceptedGtWater.kind());
         assertTrue(acceptedGtWater.replaceable());
 
         SurfaceWaterColumnPlanner.Cell dryChest = Gt6SurfaceWaterFeature.classify(
-            Blocks.CHEST.defaultBlockState(), false, false
+            Blocks.CHEST.defaultBlockState(), false, false, false
         );
         assertEquals(SurfaceWaterColumnPlanner.CellKind.OTHER, dryChest.kind());
         assertFalse(dryChest.replaceable());
@@ -66,7 +66,7 @@ class SurfaceWaterFamilyClassificationTest {
 
     private static void assertPreservedWater(BlockState state) {
         SurfaceWaterColumnPlanner.Cell classified = Gt6SurfaceWaterFeature.classify(
-            state, false, false
+            state, true, false, false
         );
         assertEquals(SurfaceWaterColumnPlanner.CellKind.WATER, classified.kind());
         assertFalse(classified.replaceable());

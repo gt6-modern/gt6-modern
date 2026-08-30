@@ -148,7 +148,21 @@ public final class Gt6SurfaceWaterFeature
         boolean solidRender,
         boolean replaceableGtSurfaceWater
     ) {
-        if (state.getFluidState().is(FluidTags.WATER)) {
+        return classify(
+            state,
+            state.getFluidState().is(FluidTags.WATER),
+            solidRender,
+            replaceableGtSurfaceWater
+        );
+    }
+
+    static SurfaceWaterColumnPlanner.Cell classify(
+        BlockState state,
+        boolean waterFamily,
+        boolean solidRender,
+        boolean replaceableGtSurfaceWater
+    ) {
+        if (waterFamily) {
             return state.getBlock() == Blocks.WATER
                 ? SurfaceWaterColumnPlanner.Cell.replaceableWater()
                 : SurfaceWaterColumnPlanner.Cell.preservedWater();
