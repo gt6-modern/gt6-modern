@@ -59,13 +59,15 @@ class AndesiteStoneLayerRemainderCatalogTest {
         assertEquals(
             List.of(
                 "MIN:rhyolite@0/minecraft:cobblestone@0/minecraft:mossy_cobblestone@0",
-                "UB:igneousStone@10/UB:igneousCobblestone@2/BlocksGT.Andesite@2",
-                "PFAA:strongStone@7/PFAA:strongCobble@7/BlocksGT.Andesite@2",
+                "UB:igneousStone@10/UB:igneousCobblestone@2/minecraft:mossy_cobblestone@0",
+                "PFAA:strongStone@7/PFAA:strongCobble@7/minecraft:mossy_cobblestone@0",
                 "EB:enhancedbiomes.tile.stoneEB@5/"
-                    + "EB:enhancedbiomes.tile.stoneCobbleEB@5/BlocksGT.Andesite@2",
+                    + "EB:enhancedbiomes.tile.stoneCobbleEB@5/"
+                    + "minecraft:mossy_cobblestone@0",
                 "MIN:andesite@0/minecraft:cobblestone@0/minecraft:mossy_cobblestone@0",
-                "PFAA:strongStone@0/PFAA:strongCobble@0/BlocksGT.Andesite@2",
-                "UB:igneousStone@11/UB:igneousCobblestone@3/BlocksGT.Andesite@2",
+                "PFAA:strongStone@0/PFAA:strongCobble@0/minecraft:mossy_cobblestone@0",
+                "UB:igneousStone@11/UB:igneousCobblestone@3/"
+                    + "minecraft:mossy_cobblestone@0",
                 "BlocksGT.Andesite@0/BlocksGT.Andesite@1/BlocksGT.Andesite@2"
             ),
             layers.stream().map(AndesiteStoneLayerRemainderCatalogTest::hostSignature).toList()
@@ -107,6 +109,10 @@ class AndesiteStoneLayerRemainderCatalogTest {
             "BlocksGT.Andesite@2",
             AndesiteStoneLayerRemainderCatalog.CLEAN_INSTALL_MOSSY_HOST
         );
+        assertTrue(layers.subList(0, 7).stream().allMatch(entry ->
+            entry.legacyMossyHost().equals("minecraft:mossy_cobblestone")
+                && entry.legacyMossyMeta() == 0
+        ));
         assertEquals(
             4,
             layers.stream().filter(entry ->

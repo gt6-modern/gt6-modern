@@ -22,10 +22,11 @@ inventing a PFAA compatibility block.
 
 `AndesiteStoneLayerRemainderCatalog` records every add at
 L254/L255/L256/L257/L259/L260/L261/L264, including semantic identity,
-external stone/cobble/mossy hosts and metas, the shared clean-install
-Andesite 0/1/2 fallback, modern id, host-adapter status, terminal blocker and
-the pinned legacy commit. `AndesiteStoneLayerRemainderCatalogTest` locks the
-exact eight-add split and links the migrated ids to `OverworldStoneLayers`.
+external stone/cobble hosts and their vanilla `mossy_cobblestone:0` state,
+the distinct shared clean-install Andesite 0/1/2 fallback, modern id,
+host-adapter status, terminal blocker and the pinned legacy commit.
+`AndesiteStoneLayerRemainderCatalogTest` locks both host-presence states, the
+exact eight-add split and the migrated ids in `OverworldStoneLayers`.
 
 | Legacy lines | Semantic identity | Clean-install result | Optional host result |
 | --- | --- | --- | --- |
