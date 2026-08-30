@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 11,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32911,7 +32911,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 106,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bumble_queens",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L106 declares BumbleQueens as gt.recipe.bumblequeen. The current pure-core StarterRecipeMaps.BUMBLE_QUEENS constant supplies the exact modern RecipeMapId gt6modern:bumble_queens. This closes only the map identity; it does not claim Bumblebee Queen recipes, Bumbliary processing, or runtime parity.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.burnmixer-6413772f79d56cfa",
@@ -33369,7 +33376,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 98,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pressure_washer",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L98 declares PressureWasher as gt.recipe.pressurewasher and aliases Debarker to that same map. The current pure-core StarterRecipeMaps.PRESSURE_WASHER constant supplies the exact modern RecipeMapId gt6modern:pressure_washer. This closes only the shared map identity; it does not claim Pressure Washer/Debarker recipes or runtime parity.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.printer-c311076bb14b1649",
@@ -33576,7 +33590,15 @@
       "kind": "recipe-map:RecipeMapFurnace",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 103,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "FurnaceMirrorCandidateTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-332-c15-addrecipe-31eeee6cc837b3e3",
