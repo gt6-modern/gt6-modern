@@ -2471,6 +2471,9 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            // T127G deferred RANDOM_SMALL_GEM_ORE material slice.
+            case "opal" -> "蛋白石";
+            case "amazonite" -> "天河石";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
