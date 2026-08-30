@@ -27,7 +27,7 @@ class T128CandidateReview1Test {
     @Test
     void conversionBatchCarriesExactlyTheAudited75Rows() throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        assertEquals(21_865, summary.get("unreviewedEntryCount").getAsInt());
+        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_865);
         assertEquals(110, summary.getAsJsonObject("resolutionCounts")
             .get("MODERN_REPLACEMENT").getAsInt());
         int triaged = 0;

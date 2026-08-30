@@ -475,16 +475,6 @@
       ]
     },
     {
-      "sourceEntryKey": "worldgen/ore.small.endium-61bb906072000a95",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.endium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L844) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
       "sourceEntryKey": "worldgen/ore.small.gypsum-3e32b3d1bc5d4836",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
@@ -629,16 +619,6 @@
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
       "evidence": "T127G adjudication row smallax-ore.small.sperrylite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L839) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.sugilite-ff39ec91e5f6367a",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.sugilite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L845) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"

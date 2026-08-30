@@ -2,38 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-<<<<<<< HEAD
-  "terminalEntryCount": 4549,
+  "terminalEntryCount": 4381,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21571,
-  "pendingEntryCount": 24570,
+  "unreviewedEntryCount": 21739,
+  "pendingEntryCount": 24738,
   "complete": false,
-  "coverageBasisPoints": 1562,
-  "reviewedBasisPoints": 2592,
+  "coverageBasisPoints": 1504,
+  "reviewedBasisPoints": 2534,
   "resolutionCounts": {
-    "UNREVIEWED": 21571,
-=======
-  "terminalEntryCount": 4255,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21865,
-  "pendingEntryCount": 24864,
-  "complete": false,
-  "coverageBasisPoints": 1461,
-  "reviewedBasisPoints": 2491,
-  "resolutionCounts": {
-    "UNREVIEWED": 21865,
->>>>>>> agent/dsh-glm/t128-candidate-review-1
+    "UNREVIEWED": 21739,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
     "MIGRATED": 3847,
-<<<<<<< HEAD
-    "MODERN_REPLACEMENT": 276,
-    "PHASE_13_COMPAT": 426
-=======
     "MODERN_REPLACEMENT": 110,
-    "PHASE_13_COMPAT": 298
->>>>>>> agent/dsh-glm/t128-candidate-review-1
+    "PHASE_13_COMPAT": 424
   },
   "categories": {
     "materials": {
@@ -128,17 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-      "terminal": 137,
+      "terminal": 135,
       "partiallyMigrated": 0,
-      "unreviewed": 209,
+      "unreviewed": 211,
       "resolutionCounts": {
-        "UNREVIEWED": 209,
+        "UNREVIEWED": 211,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 9,
         "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 128
+        "PHASE_13_COMPAT": 126
       }
     },
     "items": {
