@@ -205,20 +205,32 @@ public final class Gt6SaplingBlock extends BushBlock implements BonemealableBloc
             return false;
         }
         BlockState current = level.getBlockState(target);
-        return target.equals(base) ? current.is(this) : current.canBeReplaced();
+        return current.is(this)
+            || current.is(BlockTags.LEAVES)
+            || isGt6TreeLeaves(current)
+            || current.canBeReplaced();
     }
 
-    private static int availableHeight(ServerLevel level, BlockPos base, int maximumHeight) {
+    private int availableHeight(ServerLevel level, BlockPos base, int maximumHeight) {
         // BlockBaseSapling.getMaxHeight L117-L121 checks base+1 through
         // base+(max-1), returning max when all are clear.
         for (int dy = 1; dy < maximumHeight; dy++) {
             BlockPos target = base.above(dy);
-            if (!level.isInWorldBounds(target)
-                || !level.getBlockState(target).canBeReplaced()) {
+            if (!isWritableTreeCell(level, base, target)) {
                 return dy - 1;
             }
         }
         return maximumHeight;
+    }
+
+    private static boolean isGt6TreeLeaves(BlockState state) {
+        for (OverworldTrees.Species treeSpecies : OverworldTrees.SPECIES) {
+            Block treeLeaves = Gt6Blocks.decorBlock(treeSpecies.leavesBlock());
+            if (treeLeaves != null && state.is(treeLeaves)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static int maximumHeight(OverworldTrees.Species species) {

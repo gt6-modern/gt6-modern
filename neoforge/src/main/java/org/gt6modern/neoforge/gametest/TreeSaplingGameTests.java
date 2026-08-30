@@ -110,6 +110,47 @@ public final class TreeSaplingGameTests {
     }
 
     @GameTest(template = EMPTY_TEMPLATE)
+    public void legacyReplaceableSaplingAndLeavesAreConsumedByAtomicGrowth(
+        GameTestHelper helper
+    ) {
+        Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
+        Block gt6Leaves = Gt6Blocks.decorBlock(OverworldTrees.Species.MAPLE.leavesBlock());
+        helper.setBlock(SAPLING.below(), Blocks.DIRT);
+        helper.getLevel().setBlock(
+            helper.absolutePos(SAPLING),
+            sapling.defaultBlockState().setValue(
+                Gt6SaplingBlock.STAGE, TreeGrowthCycle.MATURE_STAGE
+            ),
+            Block.UPDATE_ALL
+        );
+        // Use UPDATE_CLIENTS so the deliberately unsupported same-species
+        // sapling remains present until the synchronous growth preflight.
+        helper.getLevel().setBlock(
+            helper.absolutePos(SAPLING.above()),
+            sapling.defaultBlockState(),
+            Block.UPDATE_CLIENTS
+        );
+        helper.setBlock(SAPLING.above(2), Blocks.OAK_LEAVES);
+        helper.setBlock(SAPLING.offset(1, 3, 0), gt6Leaves);
+
+        if (!sapling.advanceTree(
+                helper.getLevel(), helper.absolutePos(SAPLING),
+                helper.getBlockState(SAPLING), RandomSource.create(6L)
+            )) {
+            throw new GameTestAssertException(
+                "legacy sapling/leaves replaceability rejected an otherwise valid tree"
+            );
+        }
+
+        Block log = Gt6Blocks.decorBlock(OverworldTrees.Species.HAZEL.logBlock());
+        Block leaves = Gt6Blocks.decorBlock(OverworldTrees.Species.HAZEL.leavesBlock());
+        helper.assertBlockPresent(log, SAPLING.above());
+        helper.assertBlockPresent(log, SAPLING.above(2));
+        helper.assertBlockPresent(leaves, SAPLING.offset(1, 3, 0));
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_TEMPLATE)
     public void staleMatureStateCannotGrowAStageZeroSapling(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);
