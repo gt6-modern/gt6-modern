@@ -9,28 +9,17 @@
     "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
   },
   "summary": {
-<<<<<<< HEAD
-    "unreviewedTotal": 21373,
-    "machineDecided": 0,
-    "needsHuman": 21373,
-    "bySuggestedTerminal": {},
-=======
-    "unreviewedTotal": 21545,
+    "unreviewedTotal": 21541,
     "machineDecided": 2,
-    "needsHuman": 21543,
+    "needsHuman": 21539,
     "bySuggestedTerminal": {
       "CANDIDATE_MIGRATED": 2
     },
->>>>>>> agent/dsh-glm/t128-worldgen-adj
     "needsHumanByCategory": {
       "assets": 20104,
       "entities": 4,
       "recipes": 1420,
-<<<<<<< HEAD
       "worldgen": 11
-=======
-      "worldgen": 15
->>>>>>> agent/dsh-glm/t128-worldgen-adj
     }
   },
   "machineDecisions": [

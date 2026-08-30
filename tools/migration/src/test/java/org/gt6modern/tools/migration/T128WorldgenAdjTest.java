@@ -76,8 +76,10 @@ class T128WorldgenAdjTest {
     void worldgenRemainderIsTheDocumentedFifteen() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
         assertTrue(triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt() <= 21_545);
-        assertEquals(15, triage.getAsJsonObject("summary").getAsJsonObject("needsHumanByCategory")
-            .get("worldgen").getAsInt());
+        // Batch 016 (ADJ-2) resolves 4 PFAA rows: 15 -> 11; the exact keys
+        // are locked in T128WorldgenAdj2Test.
+        assertTrue(triage.getAsJsonObject("summary").getAsJsonObject("needsHumanByCategory")
+            .get("worldgen").getAsInt() <= 15);
         assertTrue(triage.getAsJsonObject("summary").get("machineDecided").getAsInt() <= 2);
     }
 

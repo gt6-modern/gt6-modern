@@ -2,38 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-<<<<<<< HEAD
-  "terminalEntryCount": 4747,
+  "terminalEntryCount": 4579,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21373,
-  "pendingEntryCount": 24372,
+  "unreviewedEntryCount": 21541,
+  "pendingEntryCount": 24540,
   "complete": false,
-  "coverageBasisPoints": 1630,
-  "reviewedBasisPoints": 2660,
+  "coverageBasisPoints": 1572,
+  "reviewedBasisPoints": 2602,
   "resolutionCounts": {
-    "UNREVIEWED": 21373,
-=======
-  "terminalEntryCount": 4575,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21545,
-  "pendingEntryCount": 24544,
-  "complete": false,
-  "coverageBasisPoints": 1571,
-  "reviewedBasisPoints": 2601,
-  "resolutionCounts": {
-    "UNREVIEWED": 21545,
->>>>>>> agent/dsh-glm/t128-worldgen-adj
+    "UNREVIEWED": 21541,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
     "MIGRATED": 3989,
-<<<<<<< HEAD
-    "MODERN_REPLACEMENT": 313,
-    "PHASE_13_COMPAT": 440
-=======
     "MODERN_REPLACEMENT": 147,
-    "PHASE_13_COMPAT": 434
->>>>>>> agent/dsh-glm/t128-worldgen-adj
+    "PHASE_13_COMPAT": 438
   },
   "categories": {
     "materials": {
@@ -128,29 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-<<<<<<< HEAD
-      "terminal": 335,
+      "terminal": 333,
       "partiallyMigrated": 0,
-      "unreviewed": 11,
+      "unreviewed": 13,
       "resolutionCounts": {
-        "UNREVIEWED": 11,
-=======
-      "terminal": 329,
-      "partiallyMigrated": 0,
-      "unreviewed": 17,
-      "resolutionCounts": {
-        "UNREVIEWED": 17,
->>>>>>> agent/dsh-glm/t128-worldgen-adj
+        "UNREVIEWED": 13,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
         "MIGRATED": 151,
         "MODERN_REPLACEMENT": 37,
-<<<<<<< HEAD
-        "PHASE_13_COMPAT": 142
-=======
-        "PHASE_13_COMPAT": 136
->>>>>>> agent/dsh-glm/t128-worldgen-adj
+        "PHASE_13_COMPAT": 140
       }
     },
     "items": {

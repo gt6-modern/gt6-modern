@@ -2,6 +2,7 @@
 package org.gt6modern.tools.migration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -10,52 +11,77 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128-WORLDGEN-ADJ-2 locks: the captain-ruled follow-up batch
- * (016-t128-worldgen-adj-2.json) resolved the 5 resolvable draft rows -
- * ore.bedrock.russelite MIGRATED under D100 (the suspected omission was a
- * false positive: the legacy symbol carries the typo "russelite" while the
- * D100 NetherBedrockOres catalog registers the corrected "russellite") and
- * the 4 PFAA clay pits PHASE_13_COMPAT under the established foreign-mod
- * policy. The remaining worldgen rows (11) are exactly the ruled deferrals:
- * 7 from ADJ-1 (D123 DungeonGT reg+class, D098 flowers + 4 custom templates)
- * plus the D125 coltan pair and the D126 Overworld bumble-hive pair.
+ * T128-WORLDGEN-ADJ-2 (R3) locks: batch 016 carries exactly the 4 PFAA
+ * clay-pit rows (the russelite row moved to batch 015 with the spelling
+ * normalization); the worldgen needs-human remainder is EXACTLY the
+ * eleven evidence-backed deferral keys below, locked individually - not
+ * merely as an aggregate count. Real invariants (every batch row terminal
+ * with evidence) replace the former dead guard.
  */
 class T128WorldgenAdj2Test {
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
 
+    /** The exact eleven deferred worldgen keys (7 ADJ-1 deferrals + coltan pair D125 + hive pair D126). */
+    private static final Set<String> DEFERRED_KEYS = Set.of(
+        "worldgen/ore.bedrock.custom-e1c1b57d1d8993b5",
+        "worldgen/ore.large.custom-74f52ed86de3986a",
+        "worldgen/ore.small.-f5842d266807ecae",
+        "worldgen/ore.small.custom-34b9dfe066682e85",
+        "worldgen/ore.special.coltan-0d71ebcd09015559",
+        "worldgen/overworld.bumblehives-92db0340fadb518e",
+        "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
+        "worldgen/worldgencoltan-2c08ba2ea4e729e0",
+        "worldgen/worldgendungeongt-1b6a54a60148eee6",
+        "worldgen/worldgenflowers-2302f00ab38abbc0",
+        "worldgen/worldgenhives-ea3c2613d32048ce"
+    );
+
     @Test
-    void followUpBatchResolvedTheFiveRuledRows() throws IOException {
-        JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        assertEquals(21_373, summary.get("unreviewedEntryCount").getAsInt());
-        int migrated = 0;
+    void batch016CarriesExactlyTheFourPfaaRows() throws IOException {
         int phase13 = 0;
+        int migrated = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
             if (row.has("reviewSource")
                     && row.get("reviewSource").getAsString().equals("t128-worldgen-adj-2")) {
-                if ("MIGRATED".equals(row.get("resolution").getAsString())) {
-                    migrated++;
-                } else if ("PHASE_13_COMPAT".equals(row.get("resolution").getAsString())) {
+                // Real invariant: terminal resolution + evidence, no dead guard.
+                String resolution = row.get("resolution").getAsString();
+                assertFalse(resolution.equals("UNREVIEWED"));
+                assertTrue(!row.get("evidence").getAsString().isBlank());
+                if ("PHASE_13_COMPAT".equals(resolution)) {
                     phase13++;
+                } else if ("MIGRATED".equals(resolution)) {
+                    migrated++;
                 }
             }
         }
-        assertEquals(1, migrated, "russelite -> D100 nether_bedrock_ores");
-        assertEquals(4, phase13, "PFAA clay pits -> foreign-mod policy");
+        assertEquals(4, phase13, "the 4 PFAA clay pits");
+        assertEquals(0, migrated, "russelite moved to batch 015 (spelling normalization)");
     }
 
     @Test
-    void worldgenRemainderIsExactlyTheElevenRuledDeferrals() throws IOException {
+    void worldgenRemainderIsExactlyTheElevenDeferredKeys() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
-        assertEquals(21_373, triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt());
-        assertEquals(11, triage.getAsJsonObject("summary").getAsJsonObject("needsHumanByCategory")
-            .get("worldgen").getAsInt());
-        assertEquals(0, triage.getAsJsonObject("summary").get("machineDecided").getAsInt());
-        // The t127g adjudication ledger carries the D125/D126 deferral rows.
+        Set<String> actual = new HashSet<>();
+        for (var element : triage.getAsJsonArray("needsHuman")) {
+            JsonObject row = element.getAsJsonObject();
+            if ("worldgen".equals(row.get("category").getAsString())) {
+                actual.add(row.get("sourceEntryKey").getAsString());
+            }
+        }
+        assertEquals(DEFERRED_KEYS, actual,
+            "the worldgen remainder must be exactly the eleven ruled deferrals, key by key"
+        );
+    }
+
+    @Test
+    void d125AndD126AdjudicationRowsAreLocked() throws IOException {
         JsonObject adjudication = load("migration/generated/t127g-deferred-adjudication.json");
         int deferrals = 0;
         for (var element : adjudication.getAsJsonArray("items")) {

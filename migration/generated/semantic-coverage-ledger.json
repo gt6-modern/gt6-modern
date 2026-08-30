@@ -89342,15 +89342,6 @@
       "resolution": "MIGRATED",
       "target": "gt6modern:nether_bedrock_ores",
       "decision": "D100",
-<<<<<<< HEAD
-      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.russelite (Loader_Worldgen.java L732: 96000, FlowersB 7, MT.OREMATS.Russellite) is present in the D100 NetherBedrockOres catalog under the corrected modern spelling russellite (the legacy symbol carries the legacy typo russelite); the T128-WORLDGEN-1 draft flagged it as a suspected omission only because of that spelling. Captain ruling T128-WORLDGEN-2 confirmed no catalog gap.",
-      "testEvidence": [
-        "NetherBedrockOresTest",
-        "OreBlockResolverTest",
-        "T128WorldgenAdj2Test"
-      ],
-      "reviewSource": "t128-worldgen-adj-2"
-=======
       "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.russelite (Loader_Worldgen.java L732) is present in the D100 NetherBedrockOres catalog under the corrected modern spelling russellite - the legacy symbol carries the documented legacy typo (T128TriageGenerator SPELLING_NORMALIZATION). Resolved here rather than locked in needs-human per the #60 R2 finding.",
       "testEvidence": [
         "NetherBedrockOresTest",
@@ -89358,7 +89349,6 @@
         "T128WorldgenAdjTest"
       ],
       "reviewSource": "t128-worldgen-adj-1"
->>>>>>> agent/dsh-glm/t128-worldgen-adj
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.saltpeter-6a8f353e57c76d04",
