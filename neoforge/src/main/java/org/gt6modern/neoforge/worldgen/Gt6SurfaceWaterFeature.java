@@ -3,7 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
@@ -65,28 +65,60 @@ public final class Gt6SurfaceWaterFeature
         int seaLevel = level.getSeaLevel();
         int minY = Math.max(level.getMinBuildHeight(), 1);
         boolean replaced = false;
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
         for (int localX = 0; localX < 16; localX++) {
             for (int localZ = 0; localZ < 16; localZ++) {
                 int x = chunk.getMinBlockX() + localX;
                 int z = chunk.getMinBlockZ() + localZ;
                 // Classify the column top-first exactly like the legacy
                 // scan (water level down to Y1).
-                int cells = seaLevel - minY + 1;
-                SurfaceWaterColumnPlanner.CellKind[] kinds =
-                    new SurfaceWaterColumnPlanner.CellKind[cells];
-                for (int i = 0; i < cells; i++) {
-                    int y = seaLevel - i;
-                    target.set(x, y, z);
-                    kinds[i] = classify(level, target, kind, level.getBiome(target));
-                }
-                for (int i : SurfaceWaterColumnPlanner.plan(kinds)) {
-                    target.set(x, seaLevel - i, z);
-                    if (level.ensureCanWrite(target)
-                        && level.setBlock(target, waterState, Block.UPDATE_CLIENTS)) {
-                        replaced = true;
-                    }
-                }
+                replaced |= replaceColumn(
+                    level,
+                    x,
+                    z,
+                    seaLevel,
+                    minY,
+                    kind,
+                    waterState
+                );
+            }
+        }
+        return replaced;
+    }
+
+    /**
+     * Rewrites only bare vanilla-water cells in one top-first column.
+     * Waterlogged plants, decorations and structural containers remain
+     * untouched while still allowing the scan to reach water below them.
+     */
+    static boolean replaceColumn(
+        WorldGenLevel level,
+        int x,
+        int z,
+        int topY,
+        int minY,
+        OverworldSurfaceWaters.Kind kind,
+        BlockState replacement
+    ) {
+        int cells = topY - minY + 1;
+        SurfaceWaterColumnPlanner.Cell[] classifications =
+            new SurfaceWaterColumnPlanner.Cell[cells];
+        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < cells; i++) {
+            int y = topY - i;
+            target.set(x, y, z);
+            classifications[i] = classify(
+                level,
+                target,
+                kind,
+                level.getBiome(target)
+            );
+        }
+        boolean replaced = false;
+        for (int i : SurfaceWaterColumnPlanner.plan(classifications)) {
+            target.set(x, topY - i, z);
+            if (level.ensureCanWrite(target)
+                && level.setBlock(target, replacement, Block.UPDATE_CLIENTS)) {
+                replaced = true;
             }
         }
         return replaced;
@@ -97,33 +129,36 @@ public final class Gt6SurfaceWaterFeature
      * (its own and the other passes' blocks) as water in swamp-tagged
      * columns - the legacy {@code BlockWaterlike} acceptance.
      */
-    private static SurfaceWaterColumnPlanner.CellKind classify(
+    private static SurfaceWaterColumnPlanner.Cell classify(
         WorldGenLevel level, BlockPos pos,
         OverworldSurfaceWaters.Kind kind, Holder<Biome> biome
     ) {
         BlockState state = level.getBlockState(pos);
-        if (state.isSolidRender(level, pos)) {
-            return SurfaceWaterColumnPlanner.CellKind.OPAQUE;
-        }
-        if (isWaterFamily(state, kind, biome, level)) {
-            return SurfaceWaterColumnPlanner.CellKind.WATER;
-        }
-        return SurfaceWaterColumnPlanner.CellKind.OTHER;
+        return classify(
+            state,
+            state.isSolidRender(level, pos),
+            kind == OverworldSurfaceWaters.Kind.SWAMP
+                && isGtSurfaceWater(state)
+                && biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP))
+        );
     }
 
-    private static boolean isWaterFamily(
-        BlockState state, OverworldSurfaceWaters.Kind kind,
-        Holder<Biome> biome, WorldGenLevel level
+    static SurfaceWaterColumnPlanner.Cell classify(
+        BlockState state,
+        boolean solidRender,
+        boolean replaceableGtSurfaceWater
     ) {
-        if (state.getBlock() == Blocks.WATER) {
-            return true;
+        if (state.getFluidState().is(FluidTags.WATER)) {
+            return state.getBlock() == Blocks.WATER
+                ? SurfaceWaterColumnPlanner.Cell.replaceableWater()
+                : SurfaceWaterColumnPlanner.Cell.preservedWater();
         }
-        if (kind == OverworldSurfaceWaters.Kind.SWAMP
-            && isGtSurfaceWater(state)
-            && biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP))) {
-            return true;
+        if (replaceableGtSurfaceWater) {
+            return SurfaceWaterColumnPlanner.Cell.replaceableWater();
         }
-        return false;
+        return solidRender
+            ? SurfaceWaterColumnPlanner.Cell.opaque()
+            : SurfaceWaterColumnPlanner.Cell.other();
     }
 
     private static boolean isGtSurfaceWater(BlockState state) {
