@@ -360,6 +360,14 @@ public final class T128TriageGenerator {
         // R2: machine-domain art (e.g. the grindstone stone/overlay pair)
         // belongs to the machine visual surface even when the stem ('stone')
         // collides with a material symbol.
+        // R4: textures/model/ carries supporter player-model art
+        // (PlayerModelRenderer evidence), not material assets.
+        if (legacyId.startsWith("textures/model/")) {
+            return Decision.human(
+                "supporter player-model texture (textures/model/); not a material"
+                    + " or fluid asset - owned by the player cosmetics surface"
+            );
+        }
         if (legacyId.startsWith("textures/blocks/machines/")
                 || legacyId.startsWith("textures/items/machines/")) {
             return Decision.human(
@@ -380,6 +388,14 @@ public final class T128TriageGenerator {
             return Decision.human("machine face texture; deferred to the machine visual batch");
         }
         String normalized = normalizeSymbol(stem);
+        // R4: legacy texture stems use dashes where modern ids use
+        // underscores (helium-3 -> helium_3), and the legacy fluid texture
+        // 'lithium' renders the modern molten_lithium fluid (elemental
+        // lithium is not a fluid).
+        normalized = normalized.replace('-', '_');
+        if ("lithium".equals(normalized)) {
+            normalized = "molten_lithium";
+        }
         if (index.symbols.contains(normalized)) {
             return Decision.machine(
                 "CANDIDATE_MODERN_REPLACEMENT",
