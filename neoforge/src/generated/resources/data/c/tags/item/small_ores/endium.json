@@ -1,5 +1,7 @@
 {
   "values": [
+    "gt6modern:gravel_small_endium_ore",
+    "gt6modern:sand_small_endium_ore",
     "gt6modern:end_stone_small_endium_ore"
   ]
 }
