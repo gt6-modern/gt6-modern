@@ -26,14 +26,13 @@ class Gt6ItemsTest {
         // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
-        assertEquals(534, Gt6Items.oreBlockItems().size());
+        // The alternate-host closure adds 188 gravel/sand carriers for the
+        // 94-material SMALL_ORE producer union: 494 + 188 = 722.
+        assertEquals(722, Gt6Items.oreBlockItems().size());
         org.junit.jupiter.api.Assertions.assertTrue(
             Gt6Items.materialFormItems().containsKey(id("white_fluorite_dust"))
-        );
         org.junit.jupiter.api.Assertions.assertTrue(
-            Gt6Items.materialFormItems().containsKey(id("fluorite_ingot"))
-        );
-        // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
+            Gt6Items.materialFormItems().containsKey(id("fluorite_ingot"))        // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;
         // prismarine 2,

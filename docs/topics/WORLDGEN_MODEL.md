@@ -276,9 +276,11 @@ vanilla 1.21.1 occupies the bedrock-floor niche.
 Deferrals (recorded in D091): the unminable bedrock-ore floor blocks
 (machine-domain block + extractor interaction), the small-ore block family
 (no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
-surface). The HEX-conditional `ore.bedrock.hexorium` (L772), the custom-slot
-template (L775) and the seven non-vanilla-dimension pure entries stay
-deferred. D100 (W-I2) migrates the six pure-Nether registrations
+surface). The HEX-conditional `ore.bedrock.hexorium` (L772) and the seven
+non-vanilla-dimension pure entries stay deferred. The L775 custom-slot
+registration point has a zero-default pure config model described below, while
+its runtime adapter remains deferred. D100 (W-I2) migrates the six pure-Nether
+registrations
 (L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
 GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
 catalog with the explicit Nether water level 31 as the trail bound; the
@@ -612,9 +614,10 @@ references) is the lesson recorded in D092.
 Adapter: `gt6modern:small_ore` rolls per chunk with the same (seed,
 dimension, catalog, chunk) mixing family as the bedrock ores and resolves
 host-aware through OreBlockResolver.resolveSmall. The Overworld catalog still
-uses only stone/deepslate hosts; D099 adds exact vanilla Netherrack only for
-the three reviewed Nether entries. Gravel, sand, End Stone, broad Nether tags
-and other mod rocks remain deferred and produce no fallback carrier. D091
+uses stone/deepslate as its dimension-native rock hosts; D099 adds exact
+vanilla Netherrack for the reviewed Nether slice and D122 adds exact End Stone
+for the End slice. Broad host tags and other mod rocks remain absent and
+produce no fallback carrier; the exact Gravel/Sand closure is recorded below. D091
 handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
@@ -657,6 +660,22 @@ Activation is additive: the configured and placed feature
 Debris. T128 resolution batch 010 closes only these three audit keys. The 17
 shared-Nether membership proposals described in the 2026-08-24 W-I recce,
 along with the remaining Nether large-vein/floor/decor work, stay deferred.
+
+T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
+named by `WD.setSmallOre` without changing any catalog definition, Y band,
+amount or dimension membership. Exact vanilla Gravel and Sand resolve
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
+primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
+eligibility remains the reviewed 39-material D099/D100
+set, and End Stone eligibility remains the nine-material D122 set. Suspicious
+Gravel, Red Sand, Sandstone, Basalt, Blackstone, tags and unknown materials
+fail closed. Gravel/Sand carriers retain falling-block behavior, shovel tags
+and legacy strengths 0.6/0.8 and 0.4/0.6; Netherrack and End Stone keep pickaxe
+tags and strengths 0.5/0.5 and 1.0/2.0. Loot remains D092's explosion-safe
+self-drop placeholder; the legacy `Drops_SmallOre` gem/crushed selector stays
+with the loot batch.
 
 ## Stone layers (W-F first slice, D093)
 
@@ -855,6 +874,15 @@ exists, the ore passes have not run yet). The legacy first-cell
 placement gate (a 1.7.10 flow-tick guard) collapses to plain setBlock
 flag-2 writes (D097(g)).
 
+CW-1/D127 separates water-family identity from write eligibility. A block
+whose `getFluidState()` belongs to `FluidTags.WATER` keeps the column scan
+continuous, but only bare `Blocks.WATER` is a replacement target. Seagrass,
+tall seagrass, kelp, kelp plants, bubble columns and waterlogged structural
+hosts therefore remain byte-for-byte/block-entity-identical while bare water
+below them is still reached. The vanilla waterlogged host continues to report
+vanilla water because that fluid state is owned by the vanilla block; the pass
+does not replace the host block or attempt to redirect its internal fluid.
+
 **Deep-ocean pylons (1).** `gt6modern:deep_ocean_pylon` rolls the
 chunk-local anchor (3+rnd9, 30+rnd9, 3+rnd9) — the legacy absolute
 Y30-38 band — requires water at the anchor, and reads the cellular
@@ -939,3 +967,35 @@ one StoneLayerNoise-selected seed and exactly 1,500 five-draw air-only,
 six-direction exact-one-neighbor growth attempts. It is ordered after racks and
 before lava/small ores. The 12 stable identities use temporary generated visuals;
 T127H remains the asset completion boundary.
+
+## Custom worldgen slot configuration surface (D098 follow-up)
+
+The pinned loader allocates three numbered placeholder families only when the
+corresponding count is positive: bedrock uses
+`AmountOfCustomBedrockOreSlots` in `WORLDGEN`, small ore uses
+`AmountOfCustomSmallOreSlots` in `WORLDGEN`, and large veins use
+`AmountOfCustomLargeVeinSlots` in `WORLDGEN_GT5`. All three count defaults are
+zero; every allocated placeholder is default-disabled and begins with a null
+material (or four null large-vein roles), so a clean install produces no custom
+worldgen entry.
+
+`CustomWorldgenSlotConfig` replaces numbered invalid placeholders with a
+schema-1 explicit-row surface. It decodes into the existing
+`BedrockOreDefinition`, `SmallOreDefinition` and `OreVeinDefinition` types.
+The parser bounds the file and per-family slot counts, the modern legal Y
+interval, per-chunk small-ore amount, large-vein weight/density/footprint and
+spawn distance before those values can reach planners. It also requires
+namespaced IDs, runtime-known materials, and an explicit capability manifest
+proving that each material has a placeable carrier for BEDROCK, SMALL_ORE or
+LARGE_VEIN; non-empty input without that manifest fails closed.
+
+Canonical output uses LF, fixed family order and stable ID order, so equivalent
+input catalogs produce identical bytes. Stable ID order is an intentional
+replacement for the legacy count-loop's numeric slot order and is the order a
+future adapter must preserve when a family consumes shared random draws; input
+row order is ignored, while renaming an ID can change execution order. The
+canonical empty template has no data rows and creates exactly zero definitions.
+The ledger therefore marks the pure model `MODEL_READY` but keeps
+`mc-custom-slot-templates` `DEFERRED-MACHINE`: no NeoForge config-file loader,
+carrier capability adapter, feature application, built-in catalog mutation or
+GUI ships in this slice.
