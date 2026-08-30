@@ -30,6 +30,8 @@ public final class StarterOreBlockFamilies {
         ResourceLocation deepslateId,
         ResourceLocation smallStoneId,
         ResourceLocation smallDeepslateId,
+        ResourceLocation gravelSmallId,
+        ResourceLocation sandSmallId,
         ResourceLocation netherrackSmallId,
         ResourceLocation netherrackOreId,
         ResourceLocation endStoneSmallId,
@@ -41,6 +43,14 @@ public final class StarterOreBlockFamilies {
 
         public boolean hasNetherrackSmallOre() {
             return netherrackSmallId != null;
+        }
+
+        public boolean hasGravelSmallOre() {
+            return gravelSmallId != null;
+        }
+
+        public boolean hasSandSmallOre() {
+            return sandSmallId != null;
         }
 
         /**
@@ -81,6 +91,12 @@ public final class StarterOreBlockFamilies {
                 ids.add(smallStoneId);
                 ids.add(smallDeepslateId);
             }
+            if (hasGravelSmallOre()) {
+                ids.add(gravelSmallId);
+            }
+            if (hasSandSmallOre()) {
+                ids.add(sandSmallId);
+            }
             if (hasNetherrackSmallOre()) {
                 ids.add(netherrackSmallId);
             }
@@ -92,6 +108,8 @@ public final class StarterOreBlockFamilies {
     }
 
     private static final Set<String> SMALL_ORE_MATERIAL_PATHS = smallOrePaths();
+    private static final Set<String> ACTIVE_SMALL_ORE_MATERIAL_PATHS =
+        activeSmallOrePaths();
     private static final Set<String> NETHERRACK_SMALL_ORE_MATERIAL_PATHS =
         netherrackSmallOrePaths();
     private static final Set<String> NETHERRACK_ORE_MATERIAL_PATHS =
@@ -134,6 +152,31 @@ public final class StarterOreBlockFamilies {
         return Set.copyOf(paths);
     }
 
+    /**
+     * Current vanilla-dimension small-ore membership only. Gravel and sand
+     * are cross-dimensional exact hosts, but registering their carriers must
+     * not add definitions, materials or dimension membership to any catalog.
+     */
+    private static Set<String> activeSmallOrePaths() {
+        Set<String> paths = new HashSet<>();
+        addSmallOrePaths(paths, OverworldSmallOres.catalog().definitions());
+        addSmallOrePaths(paths, NetherSmallOres.catalog().definitions());
+        addSmallOrePaths(
+            paths,
+            org.gt6modern.core.worldgen.EndSmallOres.catalog().definitions()
+        );
+        return Set.copyOf(paths);
+    }
+
+    private static void addSmallOrePaths(
+        Set<String> paths,
+        List<org.gt6modern.core.worldgen.SmallOreDefinition> definitions
+    ) {
+        for (var definition : definitions) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+    }
+
     private static Set<String> netherrackOrePaths() {
         Set<String> paths = new HashSet<>();
         for (var definition : NetherBedrockOres.catalog().definitions()) {
@@ -168,6 +211,7 @@ public final class StarterOreBlockFamilies {
         );
         String path = material.id().value().path();
         boolean small = SMALL_ORE_MATERIAL_PATHS.contains(path);
+        boolean alternateSmall = ACTIVE_SMALL_ORE_MATERIAL_PATHS.contains(path);
         boolean netherrackSmall = NETHERRACK_SMALL_ORE_MATERIAL_PATHS.contains(path);
         boolean netherrackOre = NETHERRACK_ORE_MATERIAL_PATHS.contains(path);
         boolean endSmall = END_SMALL_ORE_MATERIAL_PATHS.contains(path);
@@ -187,6 +231,16 @@ public final class StarterOreBlockFamilies {
             small
                 ? ResourceLocation.fromNamespaceAndPath(
                     Gt6ModernCore.MOD_ID, "deepslate_small_" + path + "_ore"
+                )
+                : null,
+            alternateSmall
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "gravel_small_" + path + "_ore"
+                )
+                : null,
+            alternateSmall
+                ? ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "sand_small_" + path + "_ore"
                 )
                 : null,
             netherrackSmall

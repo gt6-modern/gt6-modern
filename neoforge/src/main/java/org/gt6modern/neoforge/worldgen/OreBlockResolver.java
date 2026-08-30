@@ -70,6 +70,15 @@ public final class OreBlockResolver {
         if (host.is(Blocks.NETHERRACK)) {
             return Optional.of(OreHostRock.NETHERRACK);
         }
+        // WD.setSmallOre L774-L775 and Loader_Ores L102/L106 use the exact
+        // vanilla gravel and sand metadata-zero hosts. Do not widen either
+        // lane to tags, red sand or sandstone.
+        if (host.is(Blocks.GRAVEL)) {
+            return Optional.of(OreHostRock.GRAVEL);
+        }
+        if (host.is(Blocks.SAND)) {
+            return Optional.of(OreHostRock.SAND);
+        }
         if (host.is(BlockTags.STONE_ORE_REPLACEABLES)) {
             return Optional.of(OreHostRock.STONE);
         }
@@ -115,6 +124,8 @@ public final class OreBlockResolver {
         String orePath = switch (hostRock) {
             case STONE -> prefix + material.value().path() + "_ore";
             case DEEPSLATE -> "deepslate_" + prefix + material.value().path() + "_ore";
+            case GRAVEL -> "gravel_" + prefix + material.value().path() + "_ore";
+            case SAND -> "sand_" + prefix + material.value().path() + "_ore";
             case NETHERRACK -> "netherrack_" + prefix + material.value().path() + "_ore";
             case END_STONE -> "end_stone_" + prefix + material.value().path() + "_ore";
         };

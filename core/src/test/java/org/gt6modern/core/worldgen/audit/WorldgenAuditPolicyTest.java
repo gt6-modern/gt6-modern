@@ -239,9 +239,15 @@ class WorldgenAuditPolicyTest {
         // catalog keep failing small placement and fall through, mirroring
         // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            494,
+            642,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:gravel_small_copper_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_endium_ore")
+        ));
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
         // alongside the ores so the audit digest covers spring generation.
         org.junit.jupiter.api.Assertions.assertEquals(
