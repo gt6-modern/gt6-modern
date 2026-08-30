@@ -2,9 +2,13 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 55,
+  "migratedRecipeTotal": 93,
+  "progressionModeledRecipeTotal": 55,
+  "runtimeCarrierCount": 1,
+  "runtimeRuleCount": 38,
   "reachableRecipeCount": 4,
   "unreachableRecipeCount": 51,
+  "progressionUnmodeledRuntimeRuleCount": 38,
   "assumptions": {
     "initialItems": {
       "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
@@ -15,7 +19,15 @@
     "initialFluids": "none: every catalog fluid needs a machine or recipe the migrated set does not provide; granting vanilla water would be a platform assumption and no reviewed recipe consumes plain water (D080 kept those rows arbitrated)",
     "chancePolicy": "item outputs with chance 0/10000 never contribute to the closure; positive chances do (a repeatable machine makes any positive chance a guaranteed long-run source)",
     "templateInputPolicy": "item inputs with count 0 (D082 reserved template slots) are ignored; only count > 0 inputs are required",
-    "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only"
+    "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only; dynamic runtime rule carriers are counted separately and are not expanded into invented static graph recipes"
+  },
+  "runtimeCarriers": {
+    "gt6modern:handler_material_conversion": {
+      "batch": "batch-014-handler-rules",
+      "kind": "handler-rules",
+      "ruleCount": 38,
+      "progressionMode": "UNMODELED_DYNAMIC_MATERIAL_SET"
+    }
   },
   "unreachableBlockingInputCounts": {
     "no-producer": 83,

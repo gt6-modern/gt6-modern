@@ -20,8 +20,8 @@ import org.junit.jupiter.api.Test;
  *
  * <p>Synthetic small graphs verify the closure, dead-end, cycle and
  * blocking-reason semantics; the real-data tests pin the current migrated
- * set (40 recipes: 4 Crusher + 23 chem fluid + 12 Autoclave generalized + 1
- * Bronze starter) and the determinism of the tracked report.</p>
+ * set (55 static graph recipes plus 38 rules under one explicit runtime
+ * carrier) and the determinism of the tracked report.</p>
  */
 class ProgressionReachabilityCheckerTest {
 
@@ -165,6 +165,14 @@ class ProgressionReachabilityCheckerTest {
             .filter(recipe -> recipe.batchId().equals("batch-005-coke-oven")).count());
         assertEquals(1, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("core-starter")).count());
+        assertEquals(1, set.runtimeCarriers().size());
+        var carrier = set.runtimeCarriers().getFirst();
+        assertEquals("gt6modern:handler_material_conversion", carrier.runtimeRecipe());
+        assertEquals("batch-014-handler-rules", carrier.batchId());
+        assertEquals("handler-rules", carrier.kind());
+        assertEquals(38, carrier.ruleCount());
+        assertEquals(0, set.recipes().stream()
+            .filter(recipe -> recipe.batchId().equals("batch-014-handler-rules")).count());
 
         ProgressionReachabilityChecker.Analysis analysis =
             ProgressionReachabilityChecker.compute(set.recipes(), set.initialItems());
@@ -222,10 +230,21 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(55, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(93, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(55, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
+        assertEquals(38, report.get("runtimeRuleCount").getAsInt());
+        assertEquals(38, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
         assertEquals(51, report.get("unreachableRecipeCount").getAsInt());
-        assertEquals(report.get("migratedRecipeTotal").getAsInt(), report.getAsJsonObject("recipes").size());
+        assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
+            report.getAsJsonObject("recipes").size());
+        JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")
+            .getAsJsonObject("gt6modern:handler_material_conversion");
+        assertEquals("batch-014-handler-rules", carrierReport.get("batch").getAsString());
+        assertEquals("handler-rules", carrierReport.get("kind").getAsString());
+        assertEquals(38, carrierReport.get("ruleCount").getAsInt());
+        assertEquals("UNMODELED_DYNAMIC_MATERIAL_SET", carrierReport.get("progressionMode").getAsString());
         assertTrue(report.getAsJsonObject("assumptions").has("initialItems"));
     }
 

@@ -19,7 +19,8 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-def legacyRoot = rootProject.layout.projectDirectory.dir('legacy-reference')
+def legacyRootPath = providers.gradleProperty('legacy_reference_root')
+    .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath)
 def inventoryOutput = rootProject.layout.projectDirectory.dir('migration/generated')
 
 tasks.register('generateLegacyInventory', JavaExec) {
@@ -29,7 +30,7 @@ tasks.register('generateLegacyInventory', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'generate',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyRootPath.get(),
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -41,7 +42,7 @@ def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'verify',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyRootPath.get(),
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -239,7 +240,7 @@ def verifySemanticCoverage = tasks.register('verifySemanticCoverage', JavaExec) 
 }
 
 def handlerRecipeLegacyRoot = providers.gradleProperty('handler_recipe_legacy_root')
-    .orElse(legacyRoot.asFile.absolutePath)
+    .orElse(legacyRootPath)
 
 tasks.register('generateHandlerRecipeRuleAudit', JavaExec) {
     group = 'migration'

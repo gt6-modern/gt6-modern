@@ -16,6 +16,7 @@
   "recipeCount": 4,
   "fluidRecipeCount": 23,
   "generalizedRecipeCount": 27,
+  "handlerRuleCount": 38,
   "translationKeyCount": 100,
   "payloadDigest": "2997c2656fd671fdc5dcd0299f394a6edc2aec9bc715ba888f5c27d321fa9a98",
   "recipeBatchIds": [
@@ -27,6 +28,12 @@
   "generalizedRecipeBatchIds": [
     "batch-004-autoclave-bauxite",
     "batch-005-coke-oven"
+  ],
+  "handlerRuleBatchIds": [
+    "batch-014-handler-rules"
+  ],
+  "runtimeRecipeCarriers": [
+    "gt6modern:handler_material_conversion"
   ],
   "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
 }

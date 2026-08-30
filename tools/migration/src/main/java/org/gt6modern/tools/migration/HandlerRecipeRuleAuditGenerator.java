@@ -194,6 +194,8 @@ public final class HandlerRecipeRuleAuditGenerator {
         require("batch-014-handler-rules".equals(reviewed.get("batchId").getAsString()), "reviewed batch id differs");
         require("handler-rules".equals(reviewed.get("kind").getAsString()), "reviewed batch kind differs");
         require("APPROVED_FOR_GENERATION".equals(reviewed.get("reviewStatus").getAsString()), "reviewed status differs");
+        require("gt6modern:handler_material_conversion".equals(reviewed.get("runtimeRecipe").getAsString()),
+            "reviewed runtime recipe differs");
         Set<Integer> lines = new TreeSet<>();
         Set<String> keys = new LinkedHashSet<>();
         for (JsonElement element : reviewed.getAsJsonArray("handlerRules")) {

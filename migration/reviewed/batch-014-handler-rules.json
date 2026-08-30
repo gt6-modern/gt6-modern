@@ -5,6 +5,7 @@
   "domain": "Loader_Recipes_Handlers.java AdvancedCraftingXToY prefix x material-set runtime slice",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "reviewStatus": "APPROVED_FOR_GENERATION",
+  "runtimeRecipe": "gt6modern:handler_material_conversion",
   "materials": [],
   "forms": [],
   "recipes": [],

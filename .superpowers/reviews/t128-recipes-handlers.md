@@ -37,10 +37,13 @@ Passed locally with JDK 21:
 - `:migration-tools:verifySemanticCoverage`
 - `:neoforge:compileJava`
 - `:core:build :neoforge:build` (517 NeoForge tests; forced final rerun green)
+- `:migration-tools:test :migration-tools:check :migration-tools:build --rerun-tasks` (22/22 tasks; shared pinned legacy root)
 
 The audit and focused migration tests use the shared read-only pinned legacy checkout at `C:\Users\45928\.codex\gt6-modern-parallel-20260831-b3\01-vanilla\legacy-reference` through `-Phandler_recipe_legacy_root=...`.
 
 Independent-review correction: the first candidate recognized only component-backed form containers and checked only output-form support. The corrected runtime resolver now accepts the registered `gt6modern:copper_ingot`/`c:ingots/copper` identity as well as component-backed inputs, and rejects a generic `form_ingot` stack whose `MATERIAL_ID` is forged to `gt6modern:iron` (iron supports `billet` but not `ingot` in the complete catalog). Both cases are mutation-sensitive tests. Regenerating twice left the rule expansion digest unchanged (`f664e4c8...45be`) and the source ledger at 38 `MIGRATED` / 26 `UNREVIEWED`.
+
+Remote full-gate correction: the first reviewed candidate exposed that `ProgressionReachabilityChecker` rejected the new non-static batch and that `ReviewedContentGeneratorTest` still expected five batches. The corrected progression model records one `handler-rules` runtime carrier with 38 rules separately from its 55 static graph recipes; it reports 93 migrated recipe/rule entries, models reachability only for the 55 concrete graph recipes (4 reachable / 51 unreachable), and explicitly marks 38 dynamic material-set rules unmodeled instead of silently skipping or fabricating static rows. The reviewed manifest now locks six batches, 38 handler rules, `batch-014-handler-rules`, and `gt6modern:handler_material_conversion`.
 
 ## Explicit exclusions and blockers
 
@@ -51,6 +54,6 @@ Independent-review correction: the first candidate recognized only component-bac
 ## 自评
 
 1. 合规清单：✅ 完整覆盖独占 64 keys；✅ 最小 prefix x material-set DSL；✅ 固定 legacy 独立展开 parity；✅ 38 项真实 runtime 闭环后才写 `MIGRATED`；✅ 26 项继续 `UNREVIEWED` 且审计锁定 blocker；✅ 使用 `batch-014-handler-rules`；✅ 未扩展 007-009/012-016/CLAIMS/其他 sourcePath；✅ 有 focused core/NeoForge/migration tests 与生成器 verify；⏳ 分支 push/草稿 PR 后立即关闭及作者 overlap 检查在提交后执行。
-2. 偏离与原因：共享 legacy 路径协调消息到达前，曾在本 worktree 执行一次 `git submodule update --init --recursive`。收到消息后立即停止使用该副本；后续读取、审计和测试只使用指定共享 pinned checkout，且没有删除/改写 submodule 或 junction。
+2. 偏离与原因：共享 legacy 路径协调消息到达前，曾在本 worktree 执行一次 `git submodule update --init --recursive`。收到消息后立即停止使用该副本；后续读取、审计和测试只使用指定共享 pinned checkout，且没有删除/改写 submodule 或 junction。为使完整 migration `check` 也遵守此约束，Gradle 现支持 `-Plegacy_reference_root=...`，默认行为仍保持原路径。
 3. 已知风险点：① 单个 custom recipe 承载 38 条规则，虽然输入键歧义会在静态初始化时 fail-closed，仍应由 verifier 复核 NeoForge recipe-book/同步生命周期；② starter identity 有注册实例 fast path，外部物品则依赖 live common-tag reload；③ `XToY` 的 Thaumcraft container 特例当前按“依赖不存在，因此不可达”处理；④ 26 条 `1ToY` 的 DSL 只是确定性审计模型，不能被误读为生产注册。
 4. 改进建议：后续 `1ToY` brief 应明确现代空槽 selector 的 UI/匹配契约，并要求冲突网格样例；共享 legacy checkout 最好在分派首条消息中固定，以避免并行 worktree 的多余初始化。
