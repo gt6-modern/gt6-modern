@@ -30,8 +30,9 @@ class T128CandidateReview2Test {
         // Batch 3 (T128-TRIAGE-3) legitimately lowered this further; the
         // immutable lock is the 128-row batch itself plus the ceiling.
         assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_571);
-        assertEquals(426, summary.getAsJsonObject("resolutionCounts")
-            .get("PHASE_13_COMPAT").getAsInt());
+        // Later batches legitimately grow this; immutable lock = 128 rows.
+        assertTrue(summary.getAsJsonObject("resolutionCounts")
+            .get("PHASE_13_COMPAT").getAsInt() >= 426);
         int triaged = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
