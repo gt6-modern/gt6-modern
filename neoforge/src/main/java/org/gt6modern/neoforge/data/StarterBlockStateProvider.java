@@ -40,6 +40,22 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         var yellow = models().cubeBottomTop("fluid_spring_indicator_grass_yellow", mcLoc("block/sandstone"), mcLoc("block/dirt"), mcLoc("block/sand"));
         var brown = models().cubeBottomTop("fluid_spring_indicator_grass_brown", mcLoc("block/dirt"), mcLoc("block/dirt"), mcLoc("block/coarse_dirt"));
         getVariantBuilder(indicator).forAllStates(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder().modelFile(switch (state.getValue(org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.KIND)) { case GREEN -> green; case YELLOW -> yellow; case BROWN -> brown; }).build());
+        // T127G-MC-BEDROCK-FLOWERS: one generated-only modern identity per
+        // active FlowersA/B metadata value. This slice intentionally has no
+        // item models; it owns the world indicator surface only.
+        org.gt6modern.neoforge.registration.BedrockIndicatorFlowerBlocks.blocks()
+            .forEach((id, block) -> {
+                String texture = id.getPath().substring(
+                    "bedrock_indicator_".length()
+                );
+                simpleBlock(
+                    block.get(),
+                    models().cross(
+                        id.getPath(),
+                        modLoc("block/bedrock_indicator/" + texture)
+                    )
+                );
+            });
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
         ));

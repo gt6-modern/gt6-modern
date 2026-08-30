@@ -30,8 +30,10 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
  * by the core planner. Intentional deferrals (recorded in D091): the unminable
  * bedrock-ore floor blocks (machine-domain block + extractor interaction)
- * and the indicator flowers/rocks (no modern plant/multi-tile surface
- * decoration yet). Since D092 the small-ore positions (muffin scatter +
+ * and the indicator rocks (no modern multi-tile surface decoration yet).
+ * The bedrock-indicator flower batch resolves each legacy FlowersA/B metadata
+ * pair to a stable generated-only plant and continues the winner's placement
+ * RNG into the three legacy surface rings. Since D092 the small-ore positions (muffin scatter +
  * upward trails) place through the host-aware small-ore family; the
  * extractable muffin ORE positions resolve through the dimension-specific
  * host at the target (deepslate in the Overworld, Netherrack in the Nether).</p>
@@ -143,6 +145,16 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     }
                 });
             });
+            if (BedrockIndicatorFlowerPlacement.place(
+                    level,
+                    chunk,
+                    serverLevel.dimension(),
+                    winner.indicatorFlower(),
+                    winner.indicatorRocks(),
+                    random
+                ) > 0) {
+                placed[0] = true;
+            }
         }
         return placed[0];
     }

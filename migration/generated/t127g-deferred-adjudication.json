@@ -3627,7 +3627,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "plant surface batch",
+      "decision": "T127G-MC-BEDROCK-FLOWERS",
       "id": "mc-bedrock-flowers",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3635,8 +3635,8 @@
         "line": 147,
         "symbol": "WorldgenOresBedrock L147-177"
       },
-      "rationale": "bedrock-ore indicator flowers (D091(b))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, exact host gates, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3772,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MACHINE": 6,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 31,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

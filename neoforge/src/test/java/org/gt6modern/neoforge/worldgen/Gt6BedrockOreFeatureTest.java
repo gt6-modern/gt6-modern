@@ -18,4 +18,17 @@ class Gt6BedrockOreFeatureTest {
         assertEquals(-64, Gt6BedrockOreFeature.floorAnchorY(-64));
         assertEquals(0, Gt6BedrockOreFeature.floorAnchorY(0));
     }
+
+    @Test
+    void winnerPlacementIsLinkedToTheFlowerAdapter() throws Exception {
+        String source = java.nio.file.Files.readString(
+            java.nio.file.Path.of(
+                "src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeature.java"
+            )
+        );
+        assertEquals(true, source.contains(
+            "BedrockIndicatorFlowerPlacement.place("
+        ));
+        assertEquals(true, source.contains("winner.indicatorFlower()"));
+    }
 }

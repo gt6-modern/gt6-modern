@@ -417,7 +417,7 @@ Assert-Count 'stone-layer-nodeep items' @($items | Where-Object {
 $machines = @(
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-E2' },
   @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
-  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
+  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, exact host gates, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BEDROCK-FLOWERS' },
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
@@ -539,6 +539,13 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'bedrock indicator flowers migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-flowers' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-BEDROCK-FLOWERS'
+}).Count 1
+Assert-Count 'bedrock indicator flowers must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-flowers' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -551,9 +558,9 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
+Assert-Count 'MIGRATED_NOW total after bedrock indicator flowers and prior reconciliations' $byRuling['MIGRATED_NOW'] 31
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
-Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
+Assert-Count 'DEFERRED-MACHINE total after bedrock indicator flowers and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 6
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

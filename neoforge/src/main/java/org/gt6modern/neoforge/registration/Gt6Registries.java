@@ -37,6 +37,7 @@ public final class Gt6Registries {
         Gt6Worldgen.bootstrap(modEventBus);
         // Block suppliers must exist before their corresponding BlockItems are created.
         Gt6Blocks.bootstrap(modEventBus);
+        BedrockIndicatorFlowerBlocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);
         Gt6Menus.bootstrap();
         Gt6Items.bootstrap(modEventBus);
