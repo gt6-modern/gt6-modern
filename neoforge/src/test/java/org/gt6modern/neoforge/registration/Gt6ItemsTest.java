@@ -30,6 +30,12 @@ class Gt6ItemsTest {
         // closure adds 208 gravel/sand carriers for the 104-material
         // SMALL_ORE producer union: 494 + 40 + 208 = 742.
         assertEquals(742, Gt6Items.oreBlockItems().size());
+        org.junit.jupiter.api.Assertions.assertTrue(
+            Gt6Items.materialFormItems().containsKey(id("white_fluorite_dust"))
+        );
+        org.junit.jupiter.api.Assertions.assertTrue(
+            Gt6Items.materialFormItems().containsKey(id("fluorite_ingot"))
+        );
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;
