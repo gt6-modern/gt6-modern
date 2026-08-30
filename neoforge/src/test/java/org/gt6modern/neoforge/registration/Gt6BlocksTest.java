@@ -238,7 +238,8 @@ class Gt6BlocksTest {
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
-        // the alt-host total from 148 to 188; tree growth adds nine saplings.
+        // the alt-host total from 148 to 188; T127G-MC-TREE-GROWTH adds nine
+        // dedicated tree saplings on top.
         assertEquals(3_294, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
