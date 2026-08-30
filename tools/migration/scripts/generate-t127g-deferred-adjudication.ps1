@@ -321,7 +321,12 @@ foreach ($g in @($task11Gems + $amazoniteOpalGems)) {
   $isAmazoniteOpal = $amazoniteOpalGems -contains $g
   $batch = if ($isAmazoniteOpal) { 'T127G-MAT-RANDOM-GEM-AMAZONITE-OPAL' } else { 'T127G task 11' }
   $modernRef = if ($isAmazoniteOpal) { 'AmazoniteOpalMaterials + OverworldSmallOres' } else { 'OverworldSmallOres (task 11)' }
-  $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' ("RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in " + $batch)
+  $rationale = if ($isAmazoniteOpal) {
+    "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in " + $batch
+  } else {
+    'RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch'
+  }
+  $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' $rationale
   $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
   $it.modernRef = $modernRef
   $it.implementedInTask = $batch

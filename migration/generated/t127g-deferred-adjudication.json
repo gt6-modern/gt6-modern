@@ -3211,7 +3211,7 @@
         "symbol": "MT.Sapphire"
       },
       "modernRef": "OverworldSmallOres (task 11)",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in T127G task 11",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "sapphire"
     },
@@ -3226,7 +3226,7 @@
         "symbol": "MT.Topaz"
       },
       "modernRef": "OverworldSmallOres (task 11)",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in T127G task 11",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "topaz"
     },
@@ -3241,7 +3241,7 @@
         "symbol": "MT.BlueTopaz"
       },
       "modernRef": "OverworldSmallOres (task 11)",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in T127G task 11",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "blue_topaz"
     },
@@ -3256,7 +3256,7 @@
         "symbol": "MT.Tanzanite"
       },
       "modernRef": "OverworldSmallOres (task 11)",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in T127G task 11",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "tanzanite"
     },
@@ -3271,7 +3271,7 @@
         "symbol": "MT.Amethyst"
       },
       "modernRef": "OverworldSmallOres (task 11)",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a registered modern material; active through the GEN_GEMS loop (Loader_Worldgen L878) in T127G task 11",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "amethyst"
     },
