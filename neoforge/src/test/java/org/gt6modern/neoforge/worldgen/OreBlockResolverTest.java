@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.BedrockOreMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
@@ -40,8 +41,11 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(94, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(97, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
+        assertTrue(materials.contains(JasperColorMaterials.BLUE_JASPER.id()));
+        assertTrue(materials.contains(JasperColorMaterials.GREEN_JASPER.id()));
+        assertTrue(materials.contains(JasperColorMaterials.YELLOW_JASPER.id()));
         for (MaterialId material : materials) {
             String path = material.value().path();
             assertEquals(
