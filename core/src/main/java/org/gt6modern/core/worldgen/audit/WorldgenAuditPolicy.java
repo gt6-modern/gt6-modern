@@ -50,8 +50,9 @@ public final class WorldgenAuditPolicy {
      * (all ORE_FORMS materials, stone + deepslate host variants) plus the
      * T127G task 6 (D092) small-ore family for the Overworld small-ore
      * catalog primaries (the same family the bedrock-ore trails place), plus
-     * the exact gravel/sand alternate carriers for current vanilla-dimension
-     * small-ore primaries, the exact-Netherrack carriers (D099/D100), and
+     * the exact gravel/sand alternate carriers for every primary emitted by
+     * a current vanilla-dimension SMALL_ORE producer, the exact-Netherrack
+     * carriers (D099/D100), and
      * the exact-End-Stone carriers (D122).
      * Derived instead of hand-listed since T127G task 4 (D089): a static
      * list would silently drift.
@@ -297,6 +298,14 @@ public final class WorldgenAuditPolicy {
         }
         for (var definition
                 : org.gt6modern.core.worldgen.EndSmallOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldBedrockOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.NetherBedrockOres.catalog().definitions()) {
             activeSmallOrePaths.add(definition.primaryMaterial().value().path());
         }
         for (org.gt6modern.core.material.Material material

@@ -9,6 +9,8 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.material.BedrockOreMaterials;
+import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
@@ -17,20 +19,29 @@ import org.junit.jupiter.api.Test;
 
 class OreBlockResolverTest {
     @Test
-    void exactGravelAndSandHostsResolveEveryCurrentSmallOreCatalogPrimary() {
+    void exactGravelAndSandHostsResolveEveryCurrentSmallOreProducerPrimary() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
-        java.util.List<MaterialId> materials = java.util.stream.Stream.of(
-                org.gt6modern.core.worldgen.OverworldSmallOres.catalog(),
-                org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
-                org.gt6modern.core.worldgen.EndSmallOres.catalog()
+        java.util.List<MaterialId> materials = java.util.stream.Stream.concat(
+            java.util.stream.Stream.of(
+                    org.gt6modern.core.worldgen.OverworldSmallOres.catalog(),
+                    org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
+                    org.gt6modern.core.worldgen.EndSmallOres.catalog()
+                )
+                .flatMap(catalog -> catalog.definitions().stream())
+                .map(definition -> definition.primaryMaterial()),
+            java.util.stream.Stream.of(
+                    org.gt6modern.core.worldgen.OverworldBedrockOres.catalog(),
+                    org.gt6modern.core.worldgen.NetherBedrockOres.catalog()
+                )
+                .flatMap(catalog -> catalog.definitions().stream())
+                .map(definition -> definition.primaryMaterial())
             )
-            .flatMap(catalog -> catalog.definitions().stream())
-            .map(definition -> definition.primaryMaterial())
             .distinct()
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(74, materials.size(), "current catalog membership lock");
+        assertEquals(94, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         for (MaterialId material : materials) {
             String path = material.value().path();
             assertEquals(
@@ -46,6 +57,27 @@ class OreBlockResolverTest {
                 material.toString()
             );
         }
+    }
+
+    @Test
+    void bedrockOnlyPrimaryGetsAlternateHostsButUnrelatedOreMaterialDoesNot() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("gravel_small_ferberite_ore")).get(),
+            resolver.resolveSmall(
+                BedrockOreMaterials.FERBERITE.id(), Blocks.GRAVEL.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("sand_small_ferberite_ore")).get(),
+            resolver.resolveSmall(
+                BedrockOreMaterials.FERBERITE.id(), Blocks.SAND.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertTrue(resolver.resolveSmall(
+            ChemistryMaterials.RUTILE.id(), Blocks.GRAVEL.defaultBlockState()
+        ).isEmpty(), "non-producer ORE_FORMS material must fail closed");
     }
 
     @Test

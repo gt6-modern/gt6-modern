@@ -1,5 +1,7 @@
 {
   "values": [
+    "gt6modern:gravel_small_nether_quartz_ore",
+    "gt6modern:sand_small_nether_quartz_ore",
     "gt6modern:netherrack_small_nether_quartz_ore"
   ]
 }

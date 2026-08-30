@@ -12,6 +12,7 @@ import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.worldgen.NetherBedrockOres;
 import org.gt6modern.core.worldgen.NetherSmallOres;
+import org.gt6modern.core.worldgen.OverworldBedrockOres;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
 
 /**
@@ -153,9 +154,12 @@ public final class StarterOreBlockFamilies {
     }
 
     /**
-     * Current vanilla-dimension small-ore membership only. Gravel and sand
-     * are cross-dimensional exact hosts, but registering their carriers must
-     * not add definitions, materials or dimension membership to any catalog.
+     * Every material that an active vanilla-dimension producer can pass to
+     * {@code WD.setSmallOre}: the three small-ore catalogs plus both active
+     * bedrock-ore catalogs, whose muffin/trail plans emit {@code SMALL_ORE}.
+     * Gravel and sand are cross-dimensional exact hosts, but registering
+     * their carriers must not add definitions, materials or dimension
+     * membership to any catalog.
      */
     private static Set<String> activeSmallOrePaths() {
         Set<String> paths = new HashSet<>();
@@ -165,12 +169,23 @@ public final class StarterOreBlockFamilies {
             paths,
             org.gt6modern.core.worldgen.EndSmallOres.catalog().definitions()
         );
+        addBedrockSmallOrePaths(paths, OverworldBedrockOres.catalog().definitions());
+        addBedrockSmallOrePaths(paths, NetherBedrockOres.catalog().definitions());
         return Set.copyOf(paths);
     }
 
     private static void addSmallOrePaths(
         Set<String> paths,
         List<org.gt6modern.core.worldgen.SmallOreDefinition> definitions
+    ) {
+        for (var definition : definitions) {
+            paths.add(definition.primaryMaterial().value().path());
+        }
+    }
+
+    private static void addBedrockSmallOrePaths(
+        Set<String> paths,
+        List<org.gt6modern.core.worldgen.BedrockOreDefinition> definitions
     ) {
         for (var definition : definitions) {
             paths.add(definition.primaryMaterial().value().path());

@@ -77,6 +77,12 @@ class SmallOreAlternateHostResourcesTest {
             "gt6modern:sand_small_endium_ore",
             "gt6modern:end_stone_small_endium_ore"
         ), values("/data/c/tags/item/small_ores/endium.json"));
+
+        assertEquals(List.of(
+            "gt6modern:gravel_small_ferberite_ore",
+            "gt6modern:sand_small_ferberite_ore",
+            "gt6modern:netherrack_small_ferberite_ore"
+        ), values("/data/c/tags/item/small_ores/ferberite.json"));
     }
 
     private static void assertTaggedOnly(
