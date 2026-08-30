@@ -32911,14 +32911,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 106,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:bumble_queens",
-      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
-      "evidence": "Pinned gregapi/data/RM.java L106 declares BumbleQueens as gt.recipe.bumblequeen. The current pure-core StarterRecipeMaps.BUMBLE_QUEENS constant supplies the exact modern RecipeMapId gt6modern:bumble_queens. This closes only the map identity; it does not claim Bumblebee Queen recipes, Bumbliary processing, or runtime parity.",
-      "testEvidence": [
-        "RecipeMapUtilityResolutionLedgerTest"
-      ],
-      "reviewSource": "t128-rm-maps-utility"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.burnmixer-6413772f79d56cfa",
@@ -33376,14 +33369,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 98,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:pressure_washer",
-      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
-      "evidence": "Pinned gregapi/data/RM.java L98 declares PressureWasher as gt.recipe.pressurewasher and aliases Debarker to that same map. The current pure-core StarterRecipeMaps.PRESSURE_WASHER constant supplies the exact modern RecipeMapId gt6modern:pressure_washer. This closes only the shared map identity; it does not claim Pressure Washer/Debarker recipes or runtime parity.",
-      "testEvidence": [
-        "RecipeMapUtilityResolutionLedgerTest"
-      ],
-      "reviewSource": "t128-rm-maps-utility"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.printer-c311076bb14b1649",
@@ -33596,6 +33582,7 @@
       "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
       "testEvidence": [
         "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
         "FurnaceMirrorCandidateTest"
       ],
       "reviewSource": "t128-rm-maps-utility"
