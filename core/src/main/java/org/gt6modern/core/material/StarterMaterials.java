@@ -138,6 +138,10 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G random-small-gem extension: Balas Ruby 8303 and Spinel 8326.
+        for (Material material : SpinelBalasMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {

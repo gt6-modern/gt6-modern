@@ -191,6 +191,18 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Balas Ruby/Spinel extension. Both legacy identities use
+        // SET_GEM_VERTICAL; that shape family is not ported yet, so the
+        // existing D081 presentation policy uses METALLIC without changing
+        // their authoritative core RGBA colors.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

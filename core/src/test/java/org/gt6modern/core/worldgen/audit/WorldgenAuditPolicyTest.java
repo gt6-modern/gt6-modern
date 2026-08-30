@@ -238,10 +238,11 @@ class WorldgenAuditPolicyTest {
         // The alternate-host closure derives from the complete active
         // SMALL_ORE producer union: 74 small-catalog primaries plus 20
         // bedrock-only primaries add 188 gravel/sand carriers to the D122
-        // baseline (494 + 188 = 682). Unrelated ORE_FORMS materials remain
-        // absent.
+        // baseline (494 + 188 = 682). Balas Ruby/Spinel add 8 normal/small
+        // stone/deepslate carriers plus four exact gravel/sand carriers;
+        // unrelated ORE_FORMS materials remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            682,
+            694,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

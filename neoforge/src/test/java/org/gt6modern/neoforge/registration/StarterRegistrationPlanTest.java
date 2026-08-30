@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(958, entries.size()); // D122 (W-END): +33
-        assertEquals(958, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // D122 (W-END): +33
+        assertEquals(970, entries.size()); // Balas Ruby/Spinel: 2 x 6 minimal forms
+        assertEquals(970, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -36,6 +36,8 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:aluminium_tiny_dust"));
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
+        assertTrue(hasId(entries, "gt6modern:balas_ruby_ore"));
+        assertTrue(hasId(entries, "gt6modern:spinel_dust"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));

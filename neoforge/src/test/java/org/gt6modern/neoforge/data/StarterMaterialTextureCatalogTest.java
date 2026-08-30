@@ -12,6 +12,7 @@ import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.SpinelBalasMaterials;
 import org.gt6modern.core.material.ThermalProperties;
 import org.junit.jupiter.api.Test;
 
@@ -28,9 +29,16 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        // Both pinned definitions use SET_GEM_VERTICAL. Until that family is
+        // ported, they share the reviewed METALLIC placeholder shape while
+        // retaining distinct RGBA colors (alpha included in the core value).
+        assertProfile(SpinelBalasMaterials.BALAS_RUBY,
+            StaticMaterialTextureSet.METALLIC, "7FFF6464");
+        assertProfile(SpinelBalasMaterials.SPINEL,
+            StaticMaterialTextureSet.METALLIC, "7F006400");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(162, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

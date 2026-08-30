@@ -54,12 +54,12 @@ class RandomSmallGemOresTest {
     @Test
     void candidateOrderMatchesTheRegisteredLegacyMaterialArraySlice() {
         // Independent literal oracle: Loader_Worldgen L877-L879 appends
-        // MATERIAL_ARRAY flag entries in id order; these are the 25 that the
+        // MATERIAL_ARRAY flag entries in id order; these are the 27 that the
         // current small-ore registrations can resolve.
         List<String> expected = List.of(
-            "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
+            "emerald", "ruby", "balas_ruby", "sapphire", "green_sapphire", "topaz",
             "blue_topaz", "tanzanite", "peridot", "amethyst",
-            "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
+            "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite", "spinel",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
             "bixbite", "maxixe", "almandine", "andradite", "grossular",
             "pyrope", "spessartine", "uvarovite"
