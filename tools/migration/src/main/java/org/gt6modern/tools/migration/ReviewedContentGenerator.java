@@ -301,6 +301,18 @@ public final class ReviewedContentGenerator {
                 }
                 continue;
             }
+            if (reviewed.kind().equals("handler-rules")) {
+                if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()
+                        || !reviewed.recipes().isEmpty()
+                        || !reviewed.fluidRecipes().isEmpty()
+                        || !reviewed.generalizedRecipes().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A handler-rule batch must not emit static reviewed content: "
+                            + reviewed.batchId()
+                    );
+                }
+                continue;
+            }
             if (!reviewed.kind().equals("materials")) {
                 throw new IllegalArgumentException("Unknown reviewed batch kind: " + reviewed.kind());
             }
