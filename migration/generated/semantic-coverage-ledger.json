@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 11,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -33864,7 +33864,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 126,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L126 consumes the optional FL.Reikanol alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-127-c19-addrecipe0-9d1d9bab139259c2",
@@ -33873,7 +33880,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 127,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L127 consumes the optional FL.Reikanol alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-130-c19-addrecipe0-90655df78f3e4e09",
@@ -33882,7 +33896,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 130,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L130 consumes the optional FL.BioDiesel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-131-c19-addrecipe0-b807292b0b9b1400",
@@ -33891,7 +33912,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 131,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L131 consumes the optional FL.BioDiesel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-134-c19-addrecipe0-9f0103235973be45",
@@ -33900,7 +33928,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 134,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L134 consumes the optional FL.BioFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-135-c19-addrecipe0-3904a4294c37bde9",
@@ -33909,7 +33944,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 135,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L135 consumes the optional FL.BioFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-138-c19-addrecipe0-aed9cd51be4dd5b9",
@@ -33918,7 +33960,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 138,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L138 is guarded by FL.exists(\"hootch\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-139-c19-addrecipe0-e24e6153028736ef",
@@ -33927,7 +33976,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 139,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L139 is guarded by FL.exists(\"hootch\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-142-c19-addrecipe0-97c8ddcf8c08fdfc",
@@ -33936,7 +33992,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 142,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L142 is guarded by FL.exists(\"fire_water\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-143-c19-addrecipe0-260bec8a01a1d82b",
@@ -33945,7 +34008,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 143,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L143 is guarded by FL.exists(\"fire_water\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-146-c19-addrecipe0-7cbaec3d58386d05",
@@ -33954,7 +34024,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 146,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L146 is guarded by FL.exists(\"rocket_fuel\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-147-c19-addrecipe0-0acb3429b8c54d62",
@@ -33963,7 +34040,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 147,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L147 is guarded by FL.exists(\"rocket_fuel\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-152-c19-addrecipe0-4dafa9e49d6ff516",
@@ -34098,7 +34182,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 172,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L172 is guarded by FL.exists(\"ic2biogas\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-173-c19-addrecipe0-0169b851b072e70b",
@@ -34107,7 +34198,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 173,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Gas L173 is guarded by FL.exists(\"ic2biogas\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-176-c19-addrecipe0-37c35ee588dfe201",
@@ -34116,7 +34214,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 176,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L176 consumes the optional FL.LPG alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-179-c19-addrecipe0-ec03a07e5af3f87f",
@@ -34215,7 +34320,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 194,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Hot L194 is guarded by FL.Lava_Volcanic.exists(); its volcanic_lava_fluid name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-196-c19-addrecipe0-266890e2b3cd2098",
@@ -34224,7 +34336,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 196,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Hot L196 is guarded by FL.Hot_Water.exists(); its hot_water name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-198-c19-addrecipe0-1ce000a7f8bc1086",
@@ -34233,7 +34352,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 198,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Hot L198 is guarded by FL.Water_Hot.exists(); its ic2hotwater name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-200-c19-addrecipe0-827b0baedd9f61c1",
@@ -34242,7 +34368,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 200,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Hot L200 is guarded by FL.Water_Boiling.exists(); its boilingwater name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-201-c19-addrecipe0-72c725c3e8d0b1e3",
@@ -34566,7 +34699,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L65 consumes the optional FL.Oil_Canola alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-67-c19-addrecipe0-9661ef98f04f8003",
@@ -34575,7 +34715,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L67 consumes the optional FL.Oil_Plant alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-69-c19-addrecipe0-61b1dfb02f7a7444",
@@ -34584,7 +34731,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 69,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L69 consumes the optional FL.Oil_Heavy2 alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-71-c19-addrecipe0-bcd8162989801283",
@@ -34593,7 +34747,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 71,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L71 consumes the optional FL.Oil_HotCrude alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-73-c19-addrecipe0-da00d785a891395d",
@@ -34602,7 +34763,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 73,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L73 consumes the optional FL.Oil_Light2 alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-75-c19-addrecipe0-08257fdc240b0c9d",
@@ -34611,7 +34779,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 75,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L75 consumes the optional FL.Tar aliases only when their registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-78-c19-addrecipe0-7acb6cd180e6a150",
@@ -34620,7 +34795,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 78,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Burn L78 consumes the optional FL.JetFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-79-c19-addrecipe0-3835a20c2725aabf",
@@ -34629,7 +34811,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 79,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "D072",
+      "evidence": "FM.Engine L79 consumes the optional FL.JetFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": [
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-82-c19-addrecipe0-f1fdbe0a89c17fde",

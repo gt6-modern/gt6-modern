@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-recipes-fuels",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-SRC-FUELS",
+  "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+  "decisionSummary": {
+    "PHASE_13_COMPAT": 27,
+    "UNREVIEWED_BLOCKED": 81
+  },
+  "blockerSummary": {
+    "unreviewedSourceEntryCount": 81,
+    "dynamicFluidBedCallSiteCount": 5,
+    "baseOrOwnedFluidCallSiteCount": 76,
+    "reason": "The modern recipe runtime has no Burn, Engine, FluidBed, Gas, Hot or Turbine fuel map and cannot represent a fluid-only recipe whose negative legacy rate produces energy. These source entries remain UNREVIEWED until a fuel runtime, machine consumption wiring and parity tests exist."
+  },
+  "excludedCommentedLegacyLines": [
+    214,
+    215,
+    219,
+    224,
+    225,
+    226
+  ],
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-65-c19-addrecipe0-dd5b0bd70f308ed9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L65 consumes the optional FL.Oil_Canola alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 65,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "2",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 2)",
+        "inputFluidExpression": "FL.Oil_Canola.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Oil_Canola.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-67-c19-addrecipe0-9661ef98f04f8003",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L67 consumes the optional FL.Oil_Plant alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 67,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "1",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 1)",
+        "inputFluidExpression": "FL.Oil_Plant.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Oil_Plant.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-69-c19-addrecipe0-61b1dfb02f7a7444",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L69 consumes the optional FL.Oil_Heavy2 alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 69,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "36",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 36)",
+        "inputFluidExpression": "FL.Oil_Heavy2.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Oil_Heavy2.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-71-c19-addrecipe0-bcd8162989801283",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L71 consumes the optional FL.Oil_HotCrude alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 71,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "24",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 24)",
+        "inputFluidExpression": "FL.Oil_HotCrude.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Oil_HotCrude.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-73-c19-addrecipe0-da00d785a891395d",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L73 consumes the optional FL.Oil_Light2 alias only when its registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 73,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "18",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 18)",
+        "inputFluidExpression": "FL.Oil_Light2.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Oil_Light2.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-75-c19-addrecipe0-08257fdc240b0c9d",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L75 consumes the optional FL.Tar aliases only when their registered-name list is non-empty; D072 owns those foreign names in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 75,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "4",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 4)",
+        "inputFluidExpression": "FL.Tar.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Tar.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-78-c19-addrecipe0-7acb6cd180e6a150",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L78 consumes the optional FL.JetFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 78,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-128",
+        "durationTicksExpression": "9",
+        "absoluteEnergyUnitsExpression": "abs(-128 * 9)",
+        "inputFluidExpression": "FL.JetFuel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.JetFuel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-79-c19-addrecipe0-3835a20c2725aabf",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L79 consumes the optional FL.JetFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 79,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-128",
+        "durationTicksExpression": "12",
+        "absoluteEnergyUnitsExpression": "abs(-128 * 12)",
+        "inputFluidExpression": "FL.JetFuel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.JetFuel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-126-c19-addrecipe0-5562bdd77d4f8afe",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L126 consumes the optional FL.Reikanol alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 126,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "9",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 9)",
+        "inputFluidExpression": "FL.Reikanol.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Reikanol.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-127-c19-addrecipe0-9d1d9bab139259c2",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L127 consumes the optional FL.Reikanol alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 127,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "12",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 12)",
+        "inputFluidExpression": "FL.Reikanol.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.Reikanol.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-130-c19-addrecipe0-90655df78f3e4e09",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L130 consumes the optional FL.BioDiesel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 130,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "6",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 6)",
+        "inputFluidExpression": "FL.BioDiesel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.BioDiesel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-131-c19-addrecipe0-b807292b0b9b1400",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L131 consumes the optional FL.BioDiesel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 131,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "8",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 8)",
+        "inputFluidExpression": "FL.BioDiesel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.BioDiesel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-134-c19-addrecipe0-9f0103235973be45",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L134 consumes the optional FL.BioFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 134,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "9",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 9)",
+        "inputFluidExpression": "FL.BioFuel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.BioFuel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-135-c19-addrecipe0-3904a4294c37bde9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L135 consumes the optional FL.BioFuel alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 135,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "12",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 12)",
+        "inputFluidExpression": "FL.BioFuel.list(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.BioFuel.list(1) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-138-c19-addrecipe0-aed9cd51be4dd5b9",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L138 is guarded by FL.exists(\"hootch\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 138,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "5",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 5)",
+        "inputFluidExpression": "FL.make(\"hootch\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"hootch\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-139-c19-addrecipe0-e24e6153028736ef",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L139 is guarded by FL.exists(\"hootch\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 139,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "6",
+        "absoluteEnergyUnitsExpression": "abs(-16 * 6)",
+        "inputFluidExpression": "FL.make(\"hootch\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"hootch\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-142-c19-addrecipe0-97c8ddcf8c08fdfc",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L142 is guarded by FL.exists(\"fire_water\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 142,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-32",
+        "durationTicksExpression": "9",
+        "absoluteEnergyUnitsExpression": "abs(-32 * 9)",
+        "inputFluidExpression": "FL.make(\"fire_water\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"fire_water\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-143-c19-addrecipe0-260bec8a01a1d82b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L143 is guarded by FL.exists(\"fire_water\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 143,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-32",
+        "durationTicksExpression": "10",
+        "absoluteEnergyUnitsExpression": "abs(-32 * 10)",
+        "inputFluidExpression": "FL.make(\"fire_water\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"fire_water\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-146-c19-addrecipe0-7cbaec3d58386d05",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L146 is guarded by FL.exists(\"rocket_fuel\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 146,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "4",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 4)",
+        "inputFluidExpression": "FL.make(\"rocket_fuel\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"rocket_fuel\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-147-c19-addrecipe0-0acb3429b8c54d62",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Engine L147 is guarded by FL.exists(\"rocket_fuel\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 147,
+      "legacyFuelSemantics": {
+        "map": "FM.Engine",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "5",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 5)",
+        "inputFluidExpression": "FL.make(\"rocket_fuel\", 1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.CarbonDioxide.make(1)"],
+        "optionalGateExpression": "FL.exists(\"rocket_fuel\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-172-c19-addrecipe0-0e5766f372cf24d0",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L172 is guarded by FL.exists(\"ic2biogas\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 172,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "24",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 24)",
+        "inputFluidExpression": "FL.make(\"ic2biogas\", 20)",
+        "inputAmountMbExpression": "20",
+        "outputFluidExpressions": ["FL.Water.make(6)", "FL.CarbonDioxide.make(3)"],
+        "optionalGateExpression": "FL.exists(\"ic2biogas\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-173-c19-addrecipe0-0169b851b072e70b",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Gas L173 is guarded by FL.exists(\"ic2biogas\"); the name is absent from the GT6-owned T127C catalog and is optional Phase 13 compatibility.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 173,
+      "legacyFuelSemantics": {
+        "map": "FM.Gas",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "30",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 30)",
+        "inputFluidExpression": "FL.make(\"ic2biogas\", 20)",
+        "inputAmountMbExpression": "20",
+        "outputFluidExpressions": ["FL.Water.make(6)", "FL.CarbonDioxide.make(3)"],
+        "optionalGateExpression": "FL.exists(\"ic2biogas\")",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-176-c19-addrecipe0-37c35ee588dfe201",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Burn L176 consumes the optional FL.LPG alias only when its registered-name list is non-empty; D072 owns that foreign name in Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 176,
+      "legacyFuelSemantics": {
+        "map": "FM.Burn",
+        "rateUnitsPerTickExpression": "-64",
+        "durationTicksExpression": "42",
+        "absoluteEnergyUnitsExpression": "abs(-64 * 42)",
+        "inputFluidExpression": "FL.LPG.list(7)",
+        "inputAmountMbExpression": "7",
+        "outputFluidExpressions": ["FL.Water.make(7)", "FL.CarbonDioxide.make(6)"],
+        "optionalGateExpression": "FL.LPG.list(7) returns only registered aliases",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-194-c19-addrecipe0-4cb27588d37a6ecd",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Hot L194 is guarded by FL.Lava_Volcanic.exists(); its volcanic_lava_fluid name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 194,
+      "legacyFuelSemantics": {
+        "map": "FM.Hot",
+        "rateUnitsPerTickExpression": "-16",
+        "durationTicksExpression": "EU_PER_LAVA",
+        "absoluteEnergyUnitsExpression": "abs(-16 * EU_PER_LAVA)",
+        "inputFluidExpression": "FL.Lava_Volcanic.make(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.Lava_Pahoehoe.make(1)"],
+        "optionalGateExpression": "FL.Lava_Volcanic.exists()",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-196-c19-addrecipe0-266890e2b3cd2098",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Hot L196 is guarded by FL.Hot_Water.exists(); its hot_water name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 196,
+      "legacyFuelSemantics": {
+        "map": "FM.Hot",
+        "rateUnitsPerTickExpression": "-2",
+        "durationTicksExpression": "1",
+        "absoluteEnergyUnitsExpression": "abs(-2 * 1)",
+        "inputFluidExpression": "FL.Hot_Water.make(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.Water.make(1)"],
+        "optionalGateExpression": "FL.Hot_Water.exists()",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-198-c19-addrecipe0-1ce000a7f8bc1086",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Hot L198 is guarded by FL.Water_Hot.exists(); its ic2hotwater name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 198,
+      "legacyFuelSemantics": {
+        "map": "FM.Hot",
+        "rateUnitsPerTickExpression": "-2",
+        "durationTicksExpression": "1",
+        "absoluteEnergyUnitsExpression": "abs(-2 * 1)",
+        "inputFluidExpression": "FL.Water_Hot.make(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.Water.make(1)"],
+        "optionalGateExpression": "FL.Water_Hot.exists()",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-200-c19-addrecipe0-827b0baedd9f61c1",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "D072",
+      "evidence": "FM.Hot L200 is guarded by FL.Water_Boiling.exists(); its boilingwater name is a D072 foreign alias reserved for Phase 13.",
+      "testEvidence": ["FuelResolutionLedgerTest"],
+      "legacyLine": 200,
+      "legacyFuelSemantics": {
+        "map": "FM.Hot",
+        "rateUnitsPerTickExpression": "-2",
+        "durationTicksExpression": "1",
+        "absoluteEnergyUnitsExpression": "abs(-2 * 1)",
+        "inputFluidExpression": "FL.Water_Boiling.make(1)",
+        "inputAmountMbExpression": "1",
+        "outputFluidExpressions": ["FL.Water.make(1)"],
+        "optionalGateExpression": "FL.Water_Boiling.exists()",
+        "inputUnit": "mB",
+        "outputUnit": "mB"
+      }
+    }
+  ]
+}
