@@ -56,7 +56,7 @@ class Gt6BlocksTest {
         // netherrack small carriers (Efrine/Niter already existed).
         // D122 (W-END): +10 family hosts (4 End materials + platinum),
         // +9 endstone small, +14 endstone normal carriers.
-        assertEquals(494, Gt6Blocks.oreBlocks().size());
+        assertEquals(506, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -71,6 +71,9 @@ class Gt6BlocksTest {
             "small_sulfur_ore", "small_zinc_ore", "deepslate_small_bismuth_ore",
             "stannite_ore", "deepslate_kesterite_ore", "tantalite_ore",
             "deepslate_columbite_ore", "sapphire_ore",
+            "bromargyrite_ore", "deepslate_dioptase_ore", "dolomite_ore",
+            "deepslate_phosphorite_ore", "red_phosphorus_ore",
+            "deepslate_alexandrite_ore",
             "efrine_ore", "deepslate_efrine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",
@@ -194,7 +197,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(3_097, Gt6Blocks.selfDroppingBlockIds().size()); // D122 (W-END): +33 endstone/End-family ore carriers
+        assertEquals(3_109, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

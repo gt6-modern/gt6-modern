@@ -26,8 +26,11 @@ import org.gt6modern.core.registry.NamespacedId;
  * the explicit {@link #randomSmallGemEligible} capability corresponding to
  * legacy {@code mOreSmall != null}; all currently migrated layers have that
  * carrier. Legacy allowed several list entries to share one rock material -
- * frequency is entry share - so duplicate materials are legal here; only the
- * layer id must stay unique (it is the audit identity, not the noise index).</p>
+ * frequency is entry share - and a missing mod host may fall back to a
+ * different GT rock without implying {@code mNoDeep} (for example Dolomite
+ * on a Limestone host). Duplicate materials and such fallback hosts are legal
+ * here; only the layer id must stay unique (it is the audit identity, not the
+ * noise index).</p>
  */
 public record StoneLayerDefinition(
     String layerId,
@@ -48,9 +51,9 @@ public record StoneLayerDefinition(
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
-        if (!stoneBlock.equals(material.value()) && !noDeep) {
+        if (!stoneBlock.namespace().equals(material.value().namespace())) {
             throw new IllegalArgumentException(
-                "Stone layer material/host mismatch requires mNoDeep: " + layerId
+                "Stone layer material and fallback host must share a namespace: " + layerId
             );
         }
         if (!deepslateBlock.namespace().equals(stoneBlock.namespace())

@@ -68,16 +68,19 @@ class StoneLayerNoDeepSubstitutionTest {
     }
 
     @Test
-    void materialHostMismatchIsRestrictedToExplicitNoDeepLayers() {
-        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
-            "bad_mismatch",
-            MaterialId.gt6Modern("sulfur"),
-            NamespacedId.parse("gt6modern:granite"),
-            NamespacedId.parse("gt6modern:deepslate_granite"),
+    void fallbackHostMismatchIsIndependentFromNoDeepButNamespaceIsLocked() {
+        StoneLayerDefinition fallback = new StoneLayerDefinition(
+            "dolomite_fallback",
+            MaterialId.gt6Modern("dolomite"),
+            NamespacedId.parse("gt6modern:limestone"),
+            NamespacedId.parse("gt6modern:deepslate_limestone"),
             List.of(),
             false,
             true
-        ));
+        );
+        assertFalse(fallback.noDeep());
+        assertEquals(MaterialId.gt6Modern("dolomite"), fallback.material());
+        assertEquals("gt6modern:limestone", fallback.stoneBlock().toString());
         assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
             "bad_namespace",
             MaterialId.gt6Modern("sulfur"),

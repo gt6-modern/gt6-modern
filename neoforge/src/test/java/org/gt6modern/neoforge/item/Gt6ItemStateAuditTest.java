@@ -19,7 +19,7 @@ class Gt6ItemStateAuditTest {
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
         // shared by both sets = 6,268. D105 adds four colored clay blocks;
         // D101 (W-I3a) adds red clay.
-        assertEquals(6_334 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size()); // D122 (W-END): +61
+        assertEquals(6_382 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));

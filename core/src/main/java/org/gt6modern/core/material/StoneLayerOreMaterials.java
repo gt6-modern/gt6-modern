@@ -13,6 +13,10 @@ import java.util.Set;
  * T127G task 9 (D096) extends the catalog with the five primaries the
  * migrated inline in-layer site tables additionally require (Stannite,
  * Kesterite, Tantalite, Columbite, Sapphire).
+ * T127G-MAT-STONE-SITES adds the six still-deferred non-fluorite material
+ * identities needed by already-migrated stone-layer entries (Bromargyrite,
+ * Dioptase, Dolomite, Phosphorite, Red Phosphorus, Alexandrite). White
+ * Fluorite remains owned by the separate fluorite-family batch.
  *
  * <p>Every entry is locked to the T120 material catalog
  * ({@code migration/generated/material-catalog.json}, identities by
@@ -283,6 +287,131 @@ public final class StoneLayerOreMaterials {
         )
     );
 
+    // ---- T127G-MAT-STONE-SITES: material-ready deferred sites ---------
+
+    // MT.OREMATS.Bromargyrite, legacy id 9210, MT.java L3756:
+    // oredustelec(9210, "Bromargyrite", SET_DULL, 90, 45, 10, 255,
+    // MORTAR, BLACKLISTED_SMELTER, WASHING_MERCURY).setSmelting(Ag, U3)
+    // .addSourceOf(Ag,Br).setMcfg(0, Ag 1*U, Br 1*U)
+    public static final Material BROMARGYRITE = Material.alloy(
+        MaterialId.gt6Modern("bromargyrite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(90, 45, 10, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("silver"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("bromine"), 1)
+        )
+    );
+
+    // MT.Dioptase, legacy id 8325, MT.java L1437:
+    // valgemelec(8325, "Dioptase", SET_EMERALD, 0, 180, 180, 127,
+    // RANDOM_SMALL_GEM_ORE).uumMcfg(0, SiO2 3*U, Cu 1*U, O 1*U,
+    // H2O 3*U).qual(3, 7.0, 256, 2)
+    public static final Material DIOPTASE = Material.alloy(
+        MaterialId.gt6Modern("dioptase"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(0, 180, 180, 127),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("copper"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("water"), 3)
+        )
+    );
+
+    // MT.Dolomite, legacy id 9163, MT.java L1234:
+    // oredustcent(9163, "Dolomite", SET_FLINT, 225, 205, 205, 255,
+    // FURNACE, MORTAR).setSmelting(CaCO3, U2)
+    // .setMcfg(0, CaCO3 1*U, MgCO3 1*U)
+    public static final Material DOLOMITE = Material.alloy(
+        MaterialId.gt6Modern("dolomite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(225, 205, 205, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE,
+            MaterialTags.FURNACE_SMELTABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("calcite"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("magnesium_carbonate"), 1)
+        )
+    );
+
+    // MT.Phosphorite, legacy id 8226, MT.java L1299:
+    // elec(8226, "Phosphorite", SET_DIAMOND, 50, 50, 65, 255,
+    // G_GEM_ORES, FLAMMABLE, BRITTLE, MORTAR, CRYSTAL, CRYSTALLISABLE)
+    // .uumMcfg(0, Ca 5*U, PO4 3*U, F 1*U).addSourceOf(P,F)
+    public static final Material PHOSPHORITE = Material.alloy(
+        MaterialId.gt6Modern("phosphorite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(50, 50, 65, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("calcium"), 5),
+            new MaterialComponent(MaterialId.gt6Modern("phosphate"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("fluorine"), 1)
+        )
+    );
+
+    // MT.PhosphorusRed, legacy id 8459, MT.java L1296:
+    // cent(8459, "Red Phosphorus", SET_FLINT, 119, 4, 14, 255,
+    // G_GEM_ORES, FLAMMABLE, BRITTLE, MORTAR, EXPLOSIVE)
+    // .uumMcfg(0, Ca 3*U, PO4 2*U).addSourceOf(P)
+    public static final Material RED_PHOSPHORUS = Material.alloy(
+        MaterialId.gt6Modern("red_phosphorus"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(119, 4, 14, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("calcium"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("phosphate"), 2)
+        )
+    );
+
+    // MT.Alexandrite, legacy id 8388, MT.java L1430:
+    // valgemelec(8388, "Alexandrite", SET_OPAL, 200, 255, 170, 127)
+    // .uumMcfg(0, Al2O3 1*U, Be 1*U, O 1*U).qual(3, 7.0, 512, 3)
+    // (the source explicitly excludes RANDOM_SMALL_GEM_ORE).
+    public static final Material ALEXANDRITE = Material.alloy(
+        MaterialId.gt6Modern("alexandrite"),
+        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults
+        new RgbaColor(200, 255, 170, 127),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.DECOMPOSABLE
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("alumina"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("beryllium"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1)
+        )
+    );
+
     private StoneLayerOreMaterials() {
     }
 
@@ -300,7 +429,13 @@ public final class StoneLayerOreMaterials {
             KESTERITE,
             TANTALITE,
             COLUMBITE,
-            SAPPHIRE
+            SAPPHIRE,
+            BROMARGYRITE,
+            DIOPTASE,
+            DOLOMITE,
+            PHOSPHORITE,
+            RED_PHOSPHORUS,
+            ALEXANDRITE
         );
     }
 }

@@ -3317,79 +3317,91 @@
     {
       "category": "stone-layer-site-material",
       "id": "sls-bromargyrite",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 262,
         "symbol": "MT.Bromargyrite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
+      "modernRef": "StoneLayerOreMaterials.BROMARGYRITE + OverworldStoneLayers andesite_igneous_3 L262",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
       "unlockMaterial": "bromargyrite"
     },
     {
       "category": "stone-layer-site-material",
       "id": "sls-dioptase",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 286,
         "symbol": "MT.Dioptase"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
+      "modernRef": "StoneLayerOreMaterials.DIOPTASE + OverworldStoneLayers marble_ub L286",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
       "unlockMaterial": "dioptase"
     },
     {
       "category": "stone-layer-site-material",
       "id": "sls-dolomite",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 297,
         "symbol": "MT.Dolomite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
+      "modernRef": "StoneLayerOreMaterials.DOLOMITE + OverworldStoneLayers limestone_sedimentary_5 L299 semantic material",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
       "unlockMaterial": "dolomite"
     },
     {
       "category": "stone-layer-site-material",
       "id": "sls-phosphorite",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 380,
         "symbol": "MT.Phosphorite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
+      "modernRef": "StoneLayerOreMaterials.PHOSPHORITE + OverworldStoneLayers granite_apatite L380",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
       "unlockMaterial": "phosphorite"
     },
     {
       "category": "stone-layer-site-material",
-      "id": "sls-phosphorus_red",
+      "id": "sls-red_phosphorus",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 381,
         "symbol": "MT.PhosphorusRed"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "phosphorus_red"
+      "modernRef": "StoneLayerOreMaterials.RED_PHOSPHORUS + OverworldStoneLayers granite_apatite L381",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "red_phosphorus"
     },
     {
       "category": "stone-layer-site-material",
       "id": "sls-alexandrite",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 402,
         "symbol": "MT.Alexandrite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
+      "modernRef": "StoneLayerOreMaterials.ALEXANDRITE + OverworldStoneLayers diorite_nickel L402",
+      "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
+      "ruling": "MIGRATED_NOW",
       "unlockMaterial": "alexandrite"
     },
     {
@@ -3455,9 +3467,9 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "inline stratum-table site remainder (156 inline sites - 76 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 80"
     },
     {
       "category": "deepslate-mod-slot",
@@ -3773,10 +3785,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 47,
+      "DEFERRED-MATERIAL": 41,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 36,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

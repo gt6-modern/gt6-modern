@@ -173,6 +173,30 @@ class Gt6StoneLayerFeatureTest {
         );
     }
 
+    @Test
+    void dolomiteSemanticLayerUsesTheRegisteredLimestoneFallbackBlocks() {
+        var layers = OverworldStoneLayers.layers();
+        var dolomite = layers.get(indexOf(layers, "limestone_sedimentary_5"));
+
+        assertEquals(MaterialId.gt6Modern("dolomite"), dolomite.material());
+        assertEquals(
+            "gt6modern:limestone",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    dolomite, false, dolomite.material()
+                )
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:deepslate_limestone",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    dolomite, true, dolomite.material()
+                )
+            ).toString()
+        );
+    }
+
     private static int indexOf(
         java.util.List<org.gt6modern.core.worldgen.StoneLayerDefinition> layers,
         String id

@@ -804,13 +804,16 @@ survives a clean install, carrying 71 sites verbatim (U/n divisor, legacy Y
 band under the y−64 remap, biome groups, `generateIndicators = T`). The
 selector's interior branch now runs the current layer's inline table exactly
 like legacy `tScan[3].mOres` (wide-window normal/small, no band-edge 50/50).
-Seven sites stay deferred with their unregistered materials (fluorite_white,
-bromargyrite, dioptase, phosphorite, red phosphorus, alexandrite — the last
-is clean-install-live in legacy through an inverted HBM gate — and Bone on
-the L299 entry migrated in fix-round I-2, whose legacy material Dolomite is
-unregistered so the entry carries the limestone family identity). Five primaries
-register T120-verbatim (stannite, kesterite, tantalite, columbite, sapphire),
-extending the ore-block surface 348 → 358.
+T127G-MAT-STONE-SITES adds six T120-verbatim identities (bromargyrite,
+dioptase, dolomite, phosphorite, red_phosphorus, alexandrite) through the same
+reviewed form pipeline. Five exact inline sites become active, bringing the
+current table to 76 sites: L262 Bromargyrite, L286 Dioptase, L380 Phosphorite,
+L381 PhosphorusRed and the clean-install-live inverted-HBM L402 Alexandrite.
+The existing L299 entry now carries Dolomite as its semantic material while
+retaining Limestone as the absent-UB host fallback; its Bone site and the
+other Dolomite entries/interfaces remain deferred. FluoriteWhite also remains
+outside this batch under the separate fluorite-family dependency. No small-ore
+catalog membership or grouped layer remainder is inferred from these identities.
 
 The seven Overworld `WorldgenFluidSpring` registrations are active as
 `gt6modern:fluid_spring`: verbatim probabilities and payloads (four oils

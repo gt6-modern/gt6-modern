@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
@@ -69,6 +70,34 @@ class OreBlockResolverTest {
         assertTrue(
             resolver.resolve(MaterialId.gt6Modern("unknown"), OreHostRock.STONE).isEmpty()
         );
+    }
+
+    @Test
+    void materialReadyStoneSitesResolveOnlyReviewedNormalOreCarriers() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (var material : new org.gt6modern.core.material.Material[] {
+            StoneLayerOreMaterials.BROMARGYRITE,
+            StoneLayerOreMaterials.DIOPTASE,
+            StoneLayerOreMaterials.DOLOMITE,
+            StoneLayerOreMaterials.PHOSPHORITE,
+            StoneLayerOreMaterials.RED_PHOSPHORUS,
+            StoneLayerOreMaterials.ALEXANDRITE
+        }) {
+            String path = material.id().value().path();
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
+                block(resolver, material.id(), OreHostRock.STONE)
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
+                block(resolver, material.id(), OreHostRock.DEEPSLATE)
+            );
+            assertTrue(resolver.resolveSmall(material.id(), OreHostRock.STONE).isEmpty());
+            assertTrue(resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE).isEmpty());
+        }
+        assertTrue(resolver.resolve(
+            MaterialId.gt6Modern("white_fluorite"), OreHostRock.STONE
+        ).isEmpty());
     }
 
     @Test

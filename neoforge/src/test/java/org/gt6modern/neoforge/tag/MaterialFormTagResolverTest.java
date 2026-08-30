@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(958, StarterMaterialFormTags.entries().size()); // D122 (W-END): +33
+        assertEquals(994, StarterMaterialFormTags.entries().size());
         assertEquals(
-            958,
+            994,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
-        ); // D122 (W-END): +33 distinct tags (one per form item)
+        ); // One deterministic common tag per generated form item.
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
         assertTrue(hasTag("c:small_dusts/copper"));

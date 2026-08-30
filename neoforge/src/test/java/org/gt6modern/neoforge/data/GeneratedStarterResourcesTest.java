@@ -77,6 +77,35 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void stoneSiteMaterialsHaveExactBilingualKeysAndNormalOreResources() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        String[][] names = {
+            {"bromargyrite", "Bromargyrite", "溴银矿"},
+            {"dioptase", "Dioptase", "透视石"},
+            {"dolomite", "Dolomite", "白云石"},
+            {"phosphorite", "Phosphorite", "磷块岩"},
+            {"red_phosphorus", "Red Phosphorus", "红磷"},
+            {"alexandrite", "Alexandrite", "变石"}
+        };
+        for (String[] name : names) {
+            String path = name[0];
+            assertEquals(name[1] + " Ore", enUs.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals("Deepslate " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertEquals(name[2] + "矿石", zhCn.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals("深板岩" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertTrue(enUs.has("item.gt6modern." + path + "_dust"));
+            assertTrue(zhCn.has("item.gt6modern." + path + "_dust"));
+            loadJson("/assets/gt6modern/blockstates/" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/deepslate_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/deepslate_" + path + "_ore.json");
+        }
+        assertFalse(enUs.has("block.gt6modern.white_fluorite_ore"));
+        assertFalse(zhCn.has("block.gt6modern.white_fluorite_ore"));
+    }
+
+    @Test
     void everyNonOreMaterialFormUsesStaticTintedLegacyLayers() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             if (registration.variant().form().equals(StarterMaterialForms.ORE)) {
@@ -129,7 +158,7 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_352 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
+        int expected = 6_400 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

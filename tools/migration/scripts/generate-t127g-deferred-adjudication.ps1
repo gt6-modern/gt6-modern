@@ -331,7 +331,7 @@ $curated = @(
   @{ sym='Dioptase';            line=286; unlock='dioptase' },
   @{ sym='Dolomite';            line=297; unlock='dolomite' }  # plan said L300; actual first Dolomite layer add is L297 (L300 is MT.Bone) — corrected against source,
   @{ sym='Phosphorite';         line=380; unlock='phosphorite' },
-  @{ sym='PhosphorusRed';       line=381; unlock='phosphorus_red' },
+  @{ sym='PhosphorusRed';       line=381; unlock='red_phosphorus' },
   @{ sym='Alexandrite';         line=402; unlock='alexandrite' }
 )
 foreach ($c in $curated) {
@@ -341,6 +341,40 @@ foreach ($c in $curated) {
   $it.unlockMaterial = $c.unlock
   $items.Add($it)
 }
+
+# T127G-MAT-STONE-SITES: the six non-fluorite identities are now registered
+# through the reviewed material/form pipeline. Five exact inline sites become
+# live; Dolomite replaces the semantic material on the already-migrated L299
+# fallback entry. White Fluorite stays with the separate fluorite-family batch.
+$siteMigrations = [ordered]@{
+  'sls-bromargyrite'   = 'StoneLayerOreMaterials.BROMARGYRITE + OverworldStoneLayers andesite_igneous_3 L262'
+  'sls-dioptase'       = 'StoneLayerOreMaterials.DIOPTASE + OverworldStoneLayers marble_ub L286'
+  'sls-dolomite'       = 'StoneLayerOreMaterials.DOLOMITE + OverworldStoneLayers limestone_sedimentary_5 L299 semantic material'
+  'sls-phosphorite'    = 'StoneLayerOreMaterials.PHOSPHORITE + OverworldStoneLayers granite_apatite L380'
+  'sls-red_phosphorus' = 'StoneLayerOreMaterials.RED_PHOSPHORUS + OverworldStoneLayers granite_apatite L381'
+  'sls-alexandrite'    = 'StoneLayerOreMaterials.ALEXANDRITE + OverworldStoneLayers diorite_nickel L402'
+}
+foreach ($migration in $siteMigrations.GetEnumerator()) {
+  $hit = @($items | Where-Object { $_.id -eq $migration.Key })
+  Assert-Count ('material-ready stone-site row ' + $migration.Key) $hit.Count 1
+  $hit[0].ruling = 'MIGRATED_NOW'
+  $hit[0].rationale = 'reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred'
+  $hit[0].modernRef = $migration.Value
+  $hit[0].implementedInTask = 'T127G-MAT-STONE-SITES'
+}
+Assert-Count 'non-fluorite material-ready stone-site migrations' @($items | Where-Object {
+  $_.category -eq 'stone-layer-site-material' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.implementedInTask -eq 'T127G-MAT-STONE-SITES'
+}).Count 6
+$fluoriteSiteRows = @($items | Where-Object {
+  $_.category -eq 'stone-layer-site-material' -and
+  $_.legacyRef.symbol -eq 'MT.FluoriteWhite'
+})
+Assert-Count 'white fluorite row remains owned by the fluorite-family batch' $fluoriteSiteRows.Count 1
+Assert-Count 'white fluorite row is not claimed by this batch' @($fluoriteSiteRows | Where-Object {
+  $_.implementedInTask -eq 'T127G-MAT-STONE-SITES'
+}).Count 0
 
 # --- 16. pylon-embedding (MnO2 / Pyrolusite, D097(b) + D117) ----------------
 # D117 correction: legacy MT.MnO2 is the material named Pyrolusite (MT.java
@@ -361,7 +395,7 @@ Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
   @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
-  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+  @{ id='sl-group-inline-remainder';    count=80; what='inline stratum-table site remainder (156 inline sites - 76 migrated)' }
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
@@ -551,8 +585,8 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'MIGRATED_NOW total after material-ready stone-site reconciliation' $byRuling['MIGRATED_NOW'] 36
+Assert-Count 'DEFERRED-MATERIAL total after material-ready stone-site reconciliation' $byRuling['DEFERRED-MATERIAL'] 41
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

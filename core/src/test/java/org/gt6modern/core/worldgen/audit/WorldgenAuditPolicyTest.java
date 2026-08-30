@@ -235,11 +235,12 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // Site materials outside the small-ore
+        // T127G-MAT-STONE-SITES adds six normal host pairs: 494 + 12 =
+        // 506. Site materials outside the small-ore
         // catalog keep failing small placement and fall through, mirroring
         // the legacy oreSmall registration surface.
         org.junit.jupiter.api.Assertions.assertEquals(
-            494,
+            506,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked

@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(958, entries.size()); // D122 (W-END): +33
-        assertEquals(958, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // D122 (W-END): +33
+        assertEquals(994, entries.size()); // T127G-MAT-STONE-SITES: +36
+        assertEquals(994, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -39,6 +39,14 @@ class StarterRegistrationPlanTest {
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
+        assertTrue(hasId(entries, "gt6modern:bromargyrite_ore"));
+        assertTrue(hasId(entries, "gt6modern:dioptase_crushed_tiny"));
+        assertTrue(hasId(entries, "gt6modern:dolomite_dust"));
+        assertTrue(hasId(entries, "gt6modern:phosphorite_small_dust"));
+        assertTrue(hasId(entries, "gt6modern:red_phosphorus_tiny_dust"));
+        assertTrue(hasId(entries, "gt6modern:alexandrite_crushed"));
+        assertFalse(hasId(entries, "gt6modern:alexandrite_ingot"));
+        assertFalse(hasId(entries, "gt6modern:white_fluorite_ore"));
         assertThrows(UnsupportedOperationException.class, entries::clear);
     }
 

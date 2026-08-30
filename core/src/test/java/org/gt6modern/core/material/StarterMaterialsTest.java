@@ -61,7 +61,8 @@ class StarterMaterialsTest {
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        // + 6 T127G-MAT-STONE-SITES non-fluorite identities.
+        assertEquals(166, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
