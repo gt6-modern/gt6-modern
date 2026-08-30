@@ -359,7 +359,7 @@ $items.Add($it)
 # --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
+  @{ id='sl-group-site-remainder';      count=90; what='stone-layer grouped site remainder (123 adds - 33 migrated; Limestone L303-L306 clean-install fallback shares migrated)' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
@@ -368,9 +368,9 @@ foreach ($g in $grouped) {
   $it.specialCase = ("grouped count lock: " + $g.count)
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+Assert-Count 'Limestone remainder stone-layer grouped site count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+  $_.specialCase -eq 'grouped count lock: 90'
 }).Count 1
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------

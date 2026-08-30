@@ -33,11 +33,12 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (33
  * entries now, legacy 123 - absolute parity stays deferred to the complete
- * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice, while the bare mod-host entries without ore tables
- * are NOT added, so family shares are still partially compressed).</p>
+ * list, D093). D118 adds the two runtime-ready mNoDeep entries after the
+ * 27-entry D096 slice. The L297-L336 Limestone remainder then restores the
+ * four material-ready clean-install fallback shares at L303-L306; the
+ * Dolomite-backed L298 entry remains material-deferred.</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -128,7 +129,15 @@ public final class OverworldStoneLayers {
         // material batch. L300 Bone U8 30-60: material not registered ->
         // the only site is deferred (D096; andesite_igeous_3 precedent).
         entry("limestone_sedimentary_5", "limestone"),
-        // L303-L306 Limestone mod hosts (PFAA/EB/BoP/CHSL): deferred.
+        // L303-L306 Limestone optional-mod hosts. In a clean install each
+        // invalid foreign block falls back to BlocksGT.Limestone; Limestone
+        // and both modern host variants are already registered. Preserve the
+        // four frequency shares in exact legacy order without inventing any
+        // foreign-mod block identity.
+        entry("limestone_pfaa_medium_0", "limestone"),
+        entry("limestone_min", "limestone"),
+        entry("limestone_eb_3", "limestone"),
+        entry("limestone_bop_rocks", "limestone"),
         // L307 Limestone (CHSL limestone host -> Limestone fallback):
         entry("limestone_chsl", "limestone",
             // L308 NaCl U8 40-80 (dual-block target; clean install ->
