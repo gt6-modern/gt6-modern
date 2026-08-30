@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qa/derive-visual-families.js",
+  "source": "neoforge/src/generated/resources/assets/gt6modern/blockstates",
+  "policy": "one representative screenshot per family; entries stay pending-real-client until a real client capture (this Windows host cannot run the Xvfb visual QA lane; Docker unusable per t4 findings). To capture: on a Linux host run qa/run-visual-qa.sh, place per-family captures under docs/reports/screenshots/<family>.png, then fill screenshot+status in this manifest.",
+  "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; representative block ids per family are listed in .families[].representative",
+  "families": [
+    {
+      "family": "cross-plant",
+      "representative": "glowtus",
+      "members": 1,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "custom-element-cutout",
+      "representative": "almandine_ore",
+      "members": 512,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "liquid-fallback",
+      "representative": "gas_natural_gas",
+      "members": 9,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "machine-oriented",
+      "representative": "bronze_steam_engine",
+      "members": 2,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "multipart-connection",
+      "representative": "brass_item_pipe",
+      "members": 2,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "plain-cube",
+      "representative": "asphalt",
+      "members": 255,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "rotated-multi-variant",
+      "representative": "bluemahoe_log",
+      "members": 13,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "top-bottom-side",
+      "representative": "fluid_spring_indicator_grass",
+      "members": 1,
+      "screenshot": null,
+      "status": "pending-real-client"
+    }
+  ]
+}
