@@ -77,11 +77,15 @@ public final class Gt6WorldgenAudit {
     ) {
         try {
             // T127G-W-I2 (D100): the audit window dimension is
-            // request-owned (overworld or the_nether).
-            ResourceKey<Level> dimensionKey = request.dimension()
-                .equals(WorldgenLocationAdapter.adapt(Level.NETHER.location()))
-                ? Level.NETHER
-                : Level.OVERWORLD;
+            // request-owned (overworld, the_nether or, since D122, the_end).
+            ResourceKey<Level> dimensionKey;
+            if (request.dimension().equals(WorldgenLocationAdapter.adapt(Level.NETHER.location()))) {
+                dimensionKey = Level.NETHER;
+            } else if (request.dimension().equals(WorldgenLocationAdapter.adapt(Level.END.location()))) {
+                dimensionKey = Level.END;
+            } else {
+                dimensionKey = Level.OVERWORLD;
+            }
             run(event.getServer().getLevel(dimensionKey), request);
         } catch (Throwable throwable) {
             LOGGER.error("GT6 worldgen audit failed", throwable);

@@ -29,7 +29,8 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
-        assertEquals(156, StarterMaterialTextureCatalog.profiles().size());
+        // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
+        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test
