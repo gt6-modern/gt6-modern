@@ -36,8 +36,11 @@ import org.junit.jupiter.api.Test;
  * {@code material.gt6modern.*} keys currently have zh_cn == en_us
  * (untranslated legacy proper nouns); the count and the key-domain are
  * asserted so any new untranslated surface beyond that backlog fails this
- * test. The surface-water liquid blocks are skipped pending the in-flight
- * issue #39 blockstate fix.</p>
+ * test. The nine world-placed LiquidBlocks (six D096 fluid-spring bodies
+ * via {@link Gt6Blocks#fluidBodyBlocks()} and three D097 surface waters via
+ * {@link Gt6Blocks#surfaceWaterBlocks()}, blockstates fixed by #46/#47) are
+ * part of the census and each resolve through a per-id
+ * {@code block.gt6modern.<path>} key.</p>
  */
 class AssetCoverageLockTest {
     private static final Map<String, String> EN = loadLang("en_us");
@@ -49,6 +52,8 @@ class AssetCoverageLockTest {
         putAll(blocks, "oreBlocks", Gt6Blocks.oreBlocks());
         putAll(blocks, "stoneLayerBlocks", Gt6Blocks.stoneLayerBlocks());
         putAll(blocks, "decorBlocks", Gt6Blocks.decorBlocks());
+        putAll(blocks, "fluidBodyBlocks", Gt6Blocks.fluidBodyBlocks());
+        putAll(blocks, "surfaceWaterBlocks", Gt6Blocks.surfaceWaterBlocks());
         putAll(blocks, "coloredClayPitBlocks", Gt6Blocks.coloredClayPitBlocks());
         putAll(blocks, "netherCrystalBlocks", Gt6Blocks.netherCrystalBlocks());
         putAll(blocks, "catalogFormBlocks", Gt6Blocks.catalogFormBlocks());
@@ -92,6 +97,8 @@ class AssetCoverageLockTest {
         putAll(blocks, "blocks", Gt6Blocks.oreBlocks());
         putAll(blocks, "blocks", Gt6Blocks.stoneLayerBlocks());
         putAll(blocks, "blocks", Gt6Blocks.decorBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.fluidBodyBlocks());
+        putAll(blocks, "blocks", Gt6Blocks.surfaceWaterBlocks());
         putAll(blocks, "blocks", Gt6Blocks.coloredClayPitBlocks());
         putAll(blocks, "blocks", Gt6Blocks.netherCrystalBlocks());
         putAll(blocks, "blocks", Gt6Blocks.catalogFormBlocks());
@@ -138,9 +145,9 @@ class AssetCoverageLockTest {
     /**
      * Asserts the registration resolves a non-blank translation in both
      * locales, through the per-id key or the parameterized machine/
-     * transport family key. The three surface-water liquid blocks are
-     * covered by the in-flight issue #39 blockstate fix and resolve
-     * through the shared surface-water keys.
+     * transport family key. The nine world-placed LiquidBlocks (six
+     * fluid-spring bodies and three surface waters) are registered blocks
+     * without BlockItems and resolve through their per-id block keys.
      */
     private static void assertTranslatable(String path, boolean blockItem, String source) {
         String perId = (blockItem ? "block." : "item.") + "gt6modern." + path;
