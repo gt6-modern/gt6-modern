@@ -90,7 +90,8 @@ RM.Mixer.addRecipe0(T, 16, 16,
 - runtime source 与 reviewed-content manifest 只通过 `ReviewedContentGenerator` 产生，不手工修改生成文件。
 - 生成器精确改动 8 个 tracked output：fluid recipe Java 新增 1 个构造项；manifest 的 batch count/id、fluid recipe count/id 与 payload digest 更新；另外 6 个 material/localization JSON 仅因组合 batch id 增加 `batch-007-food-fluids` 而单行变化，内容计数不变。
 - 本分支不修改 `docs/COORDINATION/CLAIMS.md`、其他 legacy sourcePath、外部 resolution 012–016，也不把自测提升为 T129 completion。
-- 全局 semantic coverage ledger 留给 batch controller 合并并行 resolution 后统一重生成；批次测试在内存中运行 generator，锁定本 sourcePath 的结果必须是 `MIGRATED=1 / UNREVIEWED=303`。
+- 本隔离分支已运行 semantic coverage generator；tracked ledger 只把 L742 从 `UNREVIEWED` 改为 018 的 `MIGRATED`，summary 对应 terminal/MIGRATED `+1`、UNREVIEWED/pending `-1`，本 sourcePath 为 `MIGRATED=1 / UNREVIEWED=303`。后续并行分支集成仍需 controller 在组合 resolution 集上统一重生成。
+- progression report 同步增加唯一的 `batch-007-food-fluids` 节点：recipe total `55→56`、unreachable `51→52`、`no-producer` blocker `83→85`；L742 的 dark coffee 与 milk 在当前 migrated graph 都没有 producer，因此没有虚构可达性。
 
 ## 验证
 
@@ -99,9 +100,14 @@ RM.Mixer.addRecipe0(T, 16, 16,
 ```text
 :migration-tools:test --tests org.gt6modern.tools.migration.FoodRecipeSourceResolutionTest
 :migration-tools:verifyReviewedContent
+:migration-tools:generateSemanticCoverage
+:migration-tools:verifySemanticCoverage
+:migration-tools:generateProgressionReport
+:migration-tools:check
+:migration-tools:build
 :core:test --tests org.gt6modern.core.recipe.FoodFluidRecipeBatchTest
 ```
 
-远端完整 Gradle 验证仅在 batch controller 分配中央槽后执行；未获得槽前不触碰远端宿主。
+远端全仓 Gradle 验证仅在 batch controller 分配中央槽后执行；未获得槽前不触碰远端宿主。
 
-本地执行结果：上述两组 focused tests 均 `BUILD SUCCESSFUL`；`verifyReviewedContent` 通过，digest 为 `7658a5543d2bc2c3dd193942abf804823a5420523d9d34e4c1f45893a90976ed`；`git diff --check` 无输出。全局 `semantic-coverage-ledger/summary` 未在并行分支重生成，因此本报告不把 focused self-test 写成 T129 completion 或完整 build 通过。
+本地执行结果：上述两组 focused tests 均 `BUILD SUCCESSFUL`；`verifyReviewedContent` 通过，digest 为 `7658a5543d2bc2c3dd193942abf804823a5420523d9d34e4c1f45893a90976ed`；semantic coverage generator digest 为 `80d2be191b54ddc7166e7fd2a7cde464fb460cc42388600a9f5ce307901e9487`；完整 `:migration-tools:check`（14 tasks）和 `:migration-tools:build`（18 tasks）均 `BUILD SUCCESSFUL`；`git diff --check` 无输出。summary 仍有 21,939 个 `UNREVIEWED` 与 2,999 个 `PARTIALLY_MIGRATED`，因此这些自测不构成 T129 completion。
