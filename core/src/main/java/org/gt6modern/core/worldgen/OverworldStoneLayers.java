@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -12,7 +13,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * legacy stone-layer list ({@code Loader_Worldgen.java} L110-L475,
  * {@code StoneLayer.LAYERS.add}).
  *
- * <p>Order = a two-slice concatenation with per-family legacy order kept
+ * <p>Order = a three-slice concatenation with per-family legacy order kept
  * inside each slice (the noise index mapping is order-semantic; absolute
  * list parity stays deferred to the complete list, D093/D096(a) - e.g.
  * basalt_hbm is legacy position 7 but sits after the 8 task-7 entries
@@ -33,11 +34,13 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (34
  * entries now, legacy 123 - absolute parity stays deferred to the complete
  * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice, while the bare mod-host entries without ore tables
- * are NOT added, so family shares are still partially compressed).</p>
+ * 27-entry D096 slice. T127G-SL-REM-BASALTIC then appends the five independent
+ * clean-install Basalt fallback shares from L232-L236 in exact legacy order.
+ * Bare entries whose GT6 fallback host is unregistered are still deferred,
+ * so family shares remain partially compressed).</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -50,7 +53,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * {@link StoneLayerNoDeepSubstitution}.</p>
  */
 public final class OverworldStoneLayers {
-    private static final List<StoneLayerDefinition> LAYERS = List.of(
+    private static final List<StoneLayerDefinition> LAYERS = appendBasalticRemainder(List.of(
         // --- task 7 (D093) first slice, legacy first-appearance order ---
         layer("basalt"),
         layer("andesite"),
@@ -274,7 +277,7 @@ public final class OverworldStoneLayers {
             // L402 Alexandrite U64 24-48 JUNGLE (inverted HBM gate ->
             // clean-install present): material not registered -> site
             // deferred (D096).
-    );
+    ));
 
     private OverworldStoneLayers() {
     }
@@ -282,6 +285,14 @@ public final class OverworldStoneLayers {
     /** The ordered layer list; index positions are the noise-index targets. */
     public static List<StoneLayerDefinition> layers() {
         return LAYERS;
+    }
+
+    private static List<StoneLayerDefinition> appendBasalticRemainder(
+        List<StoneLayerDefinition> priorSlices
+    ) {
+        List<StoneLayerDefinition> layers = new ArrayList<>(priorSlices);
+        layers.addAll(BasalticStoneLayerRemainderCatalog.readyLayerDefinitions());
+        return List.copyOf(layers);
     }
 
     static StoneLayerDefinition layer(String materialPath) {

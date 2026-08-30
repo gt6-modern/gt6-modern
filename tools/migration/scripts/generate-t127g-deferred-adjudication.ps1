@@ -359,7 +359,7 @@ $items.Add($it)
 # --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
+  @{ id='sl-group-site-remainder';      count=89; what='stone-layer grouped site remainder (123 adds - 34 migrated; Basaltic audit conserves the prior 94 as 82 other remainder + 5 newly migrated + 7 still deferred)' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
@@ -368,10 +368,13 @@ foreach ($g in $grouped) {
   $it.specialCase = ("grouped count lock: " + $g.count)
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+Assert-Count 'Basaltic stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+  $_.specialCase -eq 'grouped count lock: 89'
 }).Count 1
+Assert-Count 'Basaltic layer-add conservation' (82 + 5 + 7) 94
+Assert-Count 'Basaltic migrated layer total' (29 + 5) 34
+Assert-Count 'Basaltic remaining layer total' (82 + 7) 89
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
