@@ -885,6 +885,17 @@
       ]
     },
     {
+      "sourceEntryKey": "worldgen/ore.small.-f5842d266807ecae",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:random_small_gem_ores",
+      "decision": "D098",
+      "evidence": "The RANDOM_SMALL_GEM_ORE loop registration at Loader_Worldgen L877-880 (this row is the loop head, not a custom template - R4 review finding): 25 expansions migrated with per-material deferrals recorded by D098/W-F4 (RandomSmallGemOres + production stone-layer orchestrator).",
+      "testEvidence": [
+        "RandomSmallGemOresTest",
+        "T128WorldgenAdjTest"
+      ]
+    },
+    {
       "sourceEntryKey": "worldgen/ore.small.amber-ba06a9f3ea85561c",
       "resolution": "MIGRATED",
       "target": "gt6modern:overworld_small_ores",
@@ -1336,7 +1347,7 @@
       "evidence": "Overworld registration overworld.fluid.gas.natural (Loader_Worldgen.java L786) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1348,7 +1359,7 @@
       "evidence": "Overworld registration overworld.fluid.lava (Loader_Worldgen.java L788) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1360,7 +1371,7 @@
       "evidence": "Overworld registration overworld.fluid.oil.extraheavy (Loader_Worldgen.java L782) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1372,7 +1383,7 @@
       "evidence": "Overworld registration overworld.fluid.oil.heavy (Loader_Worldgen.java L783) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1384,7 +1395,7 @@
       "evidence": "Overworld registration overworld.fluid.oil.light (Loader_Worldgen.java L785) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1396,7 +1407,7 @@
       "evidence": "Overworld registration overworld.fluid.oil.medium (Loader_Worldgen.java L784) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1408,7 +1419,7 @@
       "evidence": "Overworld registration overworld.fluid.water (Loader_Worldgen.java L787) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
         "OverworldFluidSpringsTest",
-        "Gt6FluidSpringFeatureTest",
+        "OverworldFluidSpringsTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1757,6 +1768,16 @@
       "evidence": "Legacy worldgen class WorldgenDeepOcean (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:deep_ocean_pylon_feature (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
       "testEvidence": [
         "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgenflowers-2302f00ab38abbc0",
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:worldgen",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "WorldgenFlowers serves five TC-gated GEN_TWILIGHT plant registrations (twilight.plant.*), all already adjudicated PHASE_13_COMPAT in the T127G ledger; the bedrock indicator flowers belong to WorldgenOresBedrock instead (R4 review finding). Class mirrors its content rulings.",
+      "testEvidence": [
         "T128WorldgenAdjTest"
       ]
     },

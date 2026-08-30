@@ -16,71 +16,92 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128-WORLDGEN-ADJ-1 (R2) locks: the audited worldgen adjudication
- * supplement (015-t128-worldgen-adj.json) resolved 183 previously-UNREVIEWED
- * worldgen entries (135 registrations MIGRATED + 37 classes
- * MODERN_REPLACEMENT + 10 rows PHASE_13_COMPAT + 1 spelling-normalized
- * russelite MIGRATED). Real invariants replace the former dead guard.
+ * T128-WORLDGEN-ADJ-1 (R4) locks: batch 015 carries exactly 185 rows in a
+ * 137/37/11 resolution split; the R4 corrections are locked by exact key
+ * (ore.small. loop head = MIGRATED/D098, WorldgenFlowers = PHASE_13); the
+ * russellite tuple is locked end-to-end; the worldgen needs-human
+ * remainder is exactly the thirteen documented keys.
  */
 class T128WorldgenAdjTest {
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
 
+    private static final String BATCH = "t128-worldgen-adj-1";
+
     @Test
-    void supplementBatchRowsAreAllTerminalWithEvidence() throws IOException {
+    void batchSplitIsExactly137Migrated37Replacement11Phase13() throws IOException {
+        int migrated = 0;
+        int replacement = 0;
+        int phase13 = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
-        int resolved = 0;
-        Set<String> resolutions = new HashSet<>();
         for (var element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
-            if (row.has("reviewSource")
-                    && row.get("reviewSource").getAsString().equals("t128-worldgen-adj-1")) {
-                resolved++;
+            if (row.has("reviewSource") && BATCH.equals(row.get("reviewSource").getAsString())) {
                 String resolution = row.get("resolution").getAsString();
-                assertFalse(resolution.equals("UNREVIEWED"));
-                assertFalse(resolution.equals("PARTIALLY_MIGRATED"));
-                assertTrue(row.has("evidence"));
+                assertFalse(resolution.equals("UNREVIEWED") || resolution.equals("PARTIALLY_MIGRATED"));
                 assertTrue(!row.get("evidence").getAsString().isBlank());
-                resolutions.add(resolution);
+                switch (resolution) {
+                    case "MIGRATED" -> migrated++;
+                    case "MODERN_REPLACEMENT" -> replacement++;
+                    case "PHASE_13_COMPAT" -> phase13++;
+                    default -> throw new IllegalStateException("unexpected: " + resolution);
+                }
             }
         }
-        assertEquals(183, resolved);
-        assertTrue(resolutions.contains("MIGRATED"));
-        assertTrue(resolutions.contains("MODERN_REPLACEMENT"));
-        assertTrue(resolutions.contains("PHASE_13_COMPAT"));
+        assertEquals(137, migrated);
+        assertEquals(37, replacement);
+        assertEquals(11, phase13);
+        assertEquals(185, migrated + replacement + phase13);
     }
 
     @Test
-    void russeliteIsResolvedNotParkedInNeedsHuman() throws IOException {
-        JsonObject triage = load("migration/generated/t128-triage.json");
-        for (String list : new String[] {"needsHuman", "machineDecisions"}) {
-            for (var element : triage.getAsJsonArray(list)) {
-                assertFalse(
-                    "ore.bedrock.russelite".equals(
-                        element.getAsJsonObject().get("legacyId").getAsString()),
-                    () -> list + " must not carry ore.bedrock.russelite (resolved MIGRATED/D100)"
-                );
+    void r4LoopHeadAndFlowersAreLockedByExactKey() throws IOException {
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        String loopHead = null;
+        String flowers = null;
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            if ("worldgen/ore.small.-f5842d266807ecae".equals(row.get("sourceEntryKey").getAsString())) {
+                loopHead = row.get("resolution").getAsString() + "/" + row.get("decision").getAsString();
+            }
+            if ("worldgen/worldgenflowers-2302f00ab38abbc0".equals(row.get("sourceEntryKey").getAsString())) {
+                flowers = row.get("resolution").getAsString();
             }
         }
+        assertEquals("MIGRATED/D098", loopHead, "RANDOM_SMALL_GEM_ORE loop head (L877-880)");
+        assertEquals("PHASE_13_COMPAT", flowers, "WorldgenFlowers mirrors its TC-gated content");
+    }
+
+    @Test
+    void russelliteTupleIsLockedEndToEnd() throws IOException {
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
-        boolean migrated = false;
+        boolean tuple = false;
         for (var element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
             if ("ore.bedrock.russelite".equals(row.get("legacyId").getAsString())) {
-                migrated = "MIGRATED".equals(row.get("resolution").getAsString());
+                tuple = "MIGRATED".equals(row.get("resolution").getAsString())
+                    && "D100".equals(row.get("decision").getAsString())
+                    && "gt6modern:nether_bedrock_ores".equals(row.get("target").getAsString())
+                    && row.get("evidence").getAsString().contains("russellite");
             }
         }
-        assertTrue(migrated, "russelite must be terminal MIGRATED via D100");
+        assertTrue(tuple, "russelite must be MIGRATED/D100/nether_bedrock_ores with the spelling documented");
     }
 
     @Test
-    void worldgenRemainderIsTheDocumentedFifteen() throws IOException {
+    void worldgenRemainderIsExactlyTheThirteenDocumentedKeys() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
-        assertTrue(triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt() <= 21_545);
-        // Batch 016 (ADJ-2) resolves 4 PFAA rows: 15 -> 11; the exact keys
-        // are locked in T128WorldgenAdj2Test.
-        assertTrue(triage.getAsJsonObject("summary").getAsJsonObject("needsHumanByCategory")
-            .get("worldgen").getAsInt() <= 15);
-        assertTrue(triage.getAsJsonObject("summary").get("machineDecided").getAsInt() <= 2);
+        Set<String> actual = new HashSet<>();
+        for (var element : triage.getAsJsonArray("needsHuman")) {
+            JsonObject row = element.getAsJsonObject();
+            if ("worldgen".equals(row.get("category").getAsString())) {
+                actual.add(row.get("sourceEntryKey").getAsString());
+            }
+        }
+        assertEquals(13, actual.size());
+        assertTrue(actual.contains("worldgen/ore.special.coltan-0d71ebcd09015559"), "D125 draft");
+        assertTrue(actual.contains("worldgen/overworld.bumblehives-92db0340fadb518e"), "D126 draft");
+        assertTrue(actual.contains("worldgen/overworld.structure.dungeon.large-1a3f01959ce33617"), "D123");
+        assertTrue(actual.stream().anyMatch(k -> k.contains("pfaa")), "PFAA drafts");
     }
 
     private static JsonObject load(String relative) throws IOException {

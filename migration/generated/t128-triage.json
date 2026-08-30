@@ -6,23 +6,62 @@
     "adjudication": "migration/generated/t127g-deferred-adjudication.json",
     "materialCatalog": "migration/generated/material-catalog.json",
     "machineCatalog": "migration/generated/machine-catalog.json",
-    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
+    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java",
+    "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21541,
-    "machineDecided": 2,
-    "needsHuman": 21539,
+    "unreviewedTotal": 21555,
+    "machineDecided": 12,
+    "needsHuman": 21543,
     "bySuggestedTerminal": {
-      "CANDIDATE_MIGRATED": 2
+      "CANDIDATE_INTENTIONAL_DROP": 5,
+      "CANDIDATE_MIGRATED": 2,
+      "CANDIDATE_PHASE_13_COMPAT": 5
     },
     "needsHumanByCategory": {
-      "assets": 20104,
+      "assets": 20106,
       "entities": 4,
       "recipes": 1420,
-      "worldgen": 11
+      "worldgen": 13
     }
   },
   "machineDecisions": [
+    {
+      "sourceEntryKey": "worldgen/end.bumblehives-3115a765fa01404a",
+      "category": "worldgen",
+      "legacyId": "end.bumblehives",
+      "kind": "worldgen-registration:WorldgenHives",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "bh-end.bumblehives"
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.bumblehives-c59a6c74a56c781c",
+      "category": "worldgen",
+      "legacyId": "nether.bumblehives",
+      "kind": "worldgen-registration:WorldgenHives",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "bh-nether.bumblehives"
+    },
+    {
+      "sourceEntryKey": "worldgen/ore.bedrock.ancientdebris-7bd97dda42832b23",
+      "category": "worldgen",
+      "legacyId": "ore.bedrock.ancientdebris",
+      "kind": "worldgen-registration:WorldgenOresBedrock",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "boax-ore.bedrock.ancientdebris"
+    },
+    {
+      "sourceEntryKey": "worldgen/ore.small.ancientdebris-efe94575b134ac7c",
+      "category": "worldgen",
+      "legacyId": "ore.small.ancientdebris",
+      "kind": "worldgen-registration:WorldgenOresSmall",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "cond-ore.small.ancientdebris"
+    },
     {
       "sourceEntryKey": "worldgen/ore.small.endium-61bb906072000a95",
       "category": "worldgen",
@@ -40,6 +79,60 @@
       "suggestedTerminal": "CANDIDATE_MIGRATED",
       "rule": "t127g-adjudication",
       "evidence": "smallax-ore.small.sugilite"
+    },
+    {
+      "sourceEntryKey": "worldgen/stonelayers-f9fb977b7a0b556e",
+      "category": "worldgen",
+      "legacyId": "stonelayers",
+      "kind": "worldgen-registration:WorldgenStoneLayers",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "ss-stonelayers"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgenbeacon-6f5941b11372737d",
+      "category": "worldgen",
+      "legacyId": "WorldgenBeacon",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgencenterbiomes-2f361eb7651072e4",
+      "category": "worldgen",
+      "legacyId": "WorldgenCenterBiomes",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgennexus-8cc43f399f3c0857",
+      "category": "worldgen",
+      "legacyId": "WorldgenNexus",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgenstreets-ee5a40e8dedb14ca",
+      "category": "worldgen",
+      "legacyId": "WorldgenStreets",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgentesting-e69ced2ba3e8566f",
+      "category": "worldgen",
+      "legacyId": "WorldgenTesting",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     }
   ],
   "needsHuman": [
@@ -140685,77 +140778,91 @@
       "category": "assets",
       "legacyId": "textures/model/BrainTech.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-crazy.png-07983e804482117e",
       "category": "assets",
       "legacyId": "textures/model/Crazy.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-dev.png-172e1fb5eb61df34",
       "category": "assets",
       "legacyId": "textures/model/Dev.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
+      "category": "assets",
+      "legacyId": "textures/model/Gold.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.colored.png-5572968479cce54c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.plain.png-b6e3ef917f54ad31",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.colored.png-baf0a08ecb19693c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.plain.png-d1019f7eb6b1f234",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.colored.png-3e1e4b4b57ef87d3",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.plain.png-947cb06099849e19",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-mrbrain.png-ba1c6eb4c50cd6da",
       "category": "assets",
       "legacyId": "textures/model/MrBrain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
+      "category": "assets",
+      "legacyId": "textures/model/Silver.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-sus.png-6384efb641429553",
       "category": "assets",
       "legacyId": "textures/model/Sus.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-random-rainbow.png-46447557d1549915",
@@ -150754,13 +150861,6 @@
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
-      "sourceEntryKey": "worldgen/ore.small.-f5842d266807ecae",
-      "category": "worldgen",
-      "legacyId": "ore.small.",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
       "sourceEntryKey": "worldgen/ore.small.custom-34b9dfe066682e85",
       "category": "worldgen",
       "legacyId": "ore.small.custom",
@@ -150772,14 +150872,14 @@
       "category": "worldgen",
       "legacyId": "ore.special.coltan",
       "kind": "worldgen-registration:WorldgenColtan",
-      "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/overworld.bumblehives-92db0340fadb518e",
       "category": "worldgen",
       "legacyId": "overworld.bumblehives",
       "kind": "worldgen-registration:WorldgenHives",
-      "reason": "T127G adjudication rules DEFERRED-ENTITY (deferral); terminal state waits for its unlock batch"
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
@@ -150787,6 +150887,34 @@
       "legacyId": "overworld.structure.dungeon.large",
       "kind": "worldgen-registration:WorldgenDungeonGT",
       "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
+      "category": "worldgen",
+      "legacyId": "pit.clay.pfaa.bentonite",
+      "kind": "worldgen-registration:WorldgenPit",
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.fullers-e477efd848ba3bd3",
+      "category": "worldgen",
+      "legacyId": "pit.clay.pfaa.fullers",
+      "kind": "worldgen-registration:WorldgenPit",
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.kaolinite-f38c050974d2b966",
+      "category": "worldgen",
+      "legacyId": "pit.clay.pfaa.kaolinite",
+      "kind": "worldgen-registration:WorldgenPit",
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.lateric-47ae4544ee80b957",
+      "category": "worldgen",
+      "legacyId": "pit.clay.pfaa.lateric",
+      "kind": "worldgen-registration:WorldgenPit",
+      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/worldgencoltan-2c08ba2ea4e729e0",
@@ -150799,13 +150927,6 @@
       "sourceEntryKey": "worldgen/worldgendungeongt-1b6a54a60148eee6",
       "category": "worldgen",
       "legacyId": "WorldgenDungeonGT",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenflowers-2302f00ab38abbc0",
-      "category": "worldgen",
-      "legacyId": "WorldgenFlowers",
       "kind": "worldgen-class",
       "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
     },

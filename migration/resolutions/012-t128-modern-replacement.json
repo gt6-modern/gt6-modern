@@ -163,7 +163,7 @@
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-helium-3.png-3c7e41099fd73468",
       "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/helium3",
+      "target": "gt6modern:generated_asset_system/helium_3",
       "decision": "T128-TRIAGE-1",
       "evidence": "Legacy texture textures/blocks/fluids/helium-3.png carries the catalog symbol helium_3 (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
       "testEvidence": [
@@ -247,9 +247,9 @@
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lithium.png-2890087aadea9b58",
       "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/lithium",
+      "target": "gt6modern:generated_asset_system/molten_lithium",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the catalog symbol lithium (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the fluid symbol rendered by the modern molten_lithium fluid (elemental lithium is not a fluid; catalog symbol corrected in R4); the modern tinted-layer and generated asset system supersedes the per-item texture.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview1Test",
@@ -394,30 +394,6 @@
       "target": "gt6modern:generated_asset_system/tea",
       "decision": "T128-TRIAGE-1",
       "evidence": "Legacy texture textures/blocks/fluids/tea.png carries the catalog symbol tea (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/gold",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Gold.png carries the catalog symbol gold (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ]
-    },
-    {
-      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/silver",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Silver.png carries the catalog symbol silver (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview1Test",
