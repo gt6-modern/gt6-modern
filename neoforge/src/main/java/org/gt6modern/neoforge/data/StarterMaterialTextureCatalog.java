@@ -191,6 +191,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-B. The pinned materials use
+        // SET_GLASS, which is not ported yet; retain the established
+        // presentation-only METALLIC placeholder without widening forms.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

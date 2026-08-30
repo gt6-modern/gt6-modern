@@ -33,7 +33,7 @@ class ChemistryMaterialsTest {
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        assertEquals(163, registry.size());
     }
 
     @Test

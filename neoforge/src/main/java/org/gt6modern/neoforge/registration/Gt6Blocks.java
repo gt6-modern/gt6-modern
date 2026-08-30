@@ -1124,11 +1124,12 @@ public final class Gt6Blocks {
         // carriers = 494. The alt-host closure adds gravel + sand carriers
         // for the 94 distinct primaries in the union of every active
         // vanilla-dimension SMALL_ORE producer (74 small-catalog primaries +
-        // 20 bedrock-only primaries): 494 + 188 = 682. Catalog definitions
-        // stay byte-for-byte unchanged.
-        if (ORE_BLOCKS.size() != 682) {
+        // 20 bedrock-only primaries): 494 + 188 = 682. Aventurine-B adds
+        // three normal/deepslate families plus three small families across
+        // stone/deepslate/gravel/sand: 682 + 18 = 700.
+        if (ORE_BLOCKS.size() != 700) {
             throw new IllegalStateException(
-                "Expected 682 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 700 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

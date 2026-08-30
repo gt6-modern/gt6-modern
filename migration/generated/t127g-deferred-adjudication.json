@@ -3111,45 +3111,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-aventurineblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1420,
-        "symbol": "MT.AventurineBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Black Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "black_aventurine"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-aventurineblue",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1421,
-        "symbol": "MT.AventurineBlue"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Blue Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "blue_aventurine"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-aventurinered",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1422,
-        "symbol": "MT.AventurineRed"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Red Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "red_aventurine"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-amazonite",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3300,6 +3261,51 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "amethyst"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurineblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1420,
+        "symbol": "MT.AventurineBlack"
+      },
+      "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "black_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurineblue",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1421,
+        "symbol": "MT.AventurineBlue"
+      },
+      "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "blue_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurinered",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1422,
+        "symbol": "MT.AventurineRed"
+      },
+      "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "red_aventurine"
     },
     {
       "category": "stone-layer-site-material",
@@ -3775,10 +3781,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 47,
+      "DEFERRED-MATERIAL": 44,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 33,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

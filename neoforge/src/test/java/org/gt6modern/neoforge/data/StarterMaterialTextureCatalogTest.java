@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.CoalFamilyMaterials;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
@@ -28,9 +29,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        assertProfile(AventurineBMaterials.BLACK, StaticMaterialTextureSet.METALLIC, "C8323232");
+        assertProfile(AventurineBMaterials.BLUE, StaticMaterialTextureSet.METALLIC, "C843678A");
+        assertProfile(AventurineBMaterials.RED, StaticMaterialTextureSet.METALLIC, "C8742E21");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test
