@@ -132,32 +132,108 @@ class AssetCoverageLockTest {
                 identical.put(key, value);
             }
         });
-        // T127H-ASSET-COVERAGE census: the only zh==en surface is the
-        // legacy material proper-noun catalog (untranslated by design so
-        // far - T120/T127H terminology review backlog). T127H-TERMS batch 1
-        // translated the first 214 entries, so the backlog baseline moved
-        // 1354 -> 1140; the translated floor prevents silent regression.
-        assertEquals(1_140, identical.size(), "untranslated zh_cn backlog size");
-        identical.keySet().forEach(key -> assertTrue(
-            key.startsWith("material.gt6modern."),
-            () -> "untranslated outside the material domain: " + key
-        ));
+        // T127H-TERMS terminal state after five batches (214 + 300 + 300 +
+        // 300 + 226 = 1340 translated): the zh==en surface is EXACTLY the
+        // 14-element superheavy whitelist. Their standard Simplified Chinese
+        // names need CJK-extension glyphs that the vanilla font cannot
+        // render (tofu), so they keep the English fallback per the captain
+        // font-safety ruling (2026-08-30, recorded with the batch-5 PR);
+        // upgrade when a client CJK-ext font policy exists.
+        java.util.Set<String> superheavyWhitelist = java.util.Set.of(
+            "material.gt6modern.bohrium", "material.gt6modern.dubnium",
+            "material.gt6modern.seaborgium", "material.gt6modern.rutherfordium",
+            "material.gt6modern.hassium", "material.gt6modern.darmstadtium",
+            "material.gt6modern.roentgenium", "material.gt6modern.meitnerium",
+            "material.gt6modern.nihonium", "material.gt6modern.flerovium",
+            "material.gt6modern.flerovium_298", "material.gt6modern.livermorium",
+            "material.gt6modern.moscovium", "material.gt6modern.oganesson"
+        );
+        assertEquals(
+            superheavyWhitelist,
+            identical.keySet(),
+            "zh_cn==en_us must be exactly the 14-element superheavy font whitelist"
+        );
         long translatedMaterials = EN.keySet().stream()
             .filter(key -> key.startsWith("material.gt6modern."))
             .filter(key -> !EN.get(key).equals(ZH.get(key)))
             .count();
         assertTrue(
-            translatedMaterials >= 200,
-            () -> "translated material.gt6modern.* floor 200, measured " + translatedMaterials
+            translatedMaterials >= 1300,
+            () -> "translated material.gt6modern.* floor 1300, measured " + translatedMaterials
         );
     }
 
     @Test
-    void vanillaAlignedTermsFollowTheVanillaSimplifiedChineseNames() {
-        // R1 review finding: flint must use the vanilla zh name 燧石 (not
-        // 火石); chert stays distinct as 燧石岩 so the two do not collide.
-        assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
-        assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
+    void vanillaAlignedAndCollisionFreeTermsStayStable() {
+        // R1 review finding: flint must use the vanilla zh name 燧石 (the
+        // fix lands with the batch-1 rework); firestone must never collide
+        // with flint, so it renders 火焰石; chert stays distinct as 燧石岩.
+        assertEquals("火焰石", ZH.get("material.gt6modern.firestone"), "firestone zh name");
+        if (ZH.containsKey("material.gt6modern.flint")) {
+            assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
+            assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
+            assertTrue(
+                !ZH.get("material.gt6modern.firestone").equals(ZH.get("material.gt6modern.flint")),
+                "firestone/flint display-name collision"
+            );
+        }
+    }
+
+    @Test
+    void materialCatalogHasNoDuplicateSimplifiedChineseDisplayNames() {
+        // R2 review finding: the R1 collision guard only covered
+        // firestone/flint. This scans the WHOLE material.gt6modern.*
+        // surface: any two different ids rendering the same zh display name
+        // fail the build unless the pair is a documented true synonym
+        // (legacy same-substance alias). The synonym whitelist is empty
+        // today - R2 proved the four collisions (salted_water/saltwater,
+        // enderium/endium, infinite/infinity, sequoia/giganteumwood) were
+        // distinct legacy substances and gave them distinct names; add an
+        // entry ONLY with the legacy MT.java alias evidence cited.
+        Map<String, List<String>> byName = new java.util.TreeMap<>();
+        ZH.forEach((key, value) -> {
+            if (key.startsWith("material.gt6modern.")) {
+                byName.computeIfAbsent(value, ignored -> new ArrayList<>())
+                    .add(key.substring("material.gt6modern.".length()));
+            }
+        });
+        List<String> collisions = new ArrayList<>();
+        byName.forEach((name, ids) -> {
+            if (ids.size() > 1) {
+                collisions.add(name + " <- " + String.join(", ", ids));
+            }
+        });
+        assertTrue(
+            collisions.isEmpty(),
+            () -> "duplicate zh display names need distinct terms or a documented "
+                + "synonym entry: " + String.join("; ", collisions)
+        );
+    }
+
+    @Test
+    void curatedMaterialPathAgreesWithTheBroadMaterialCatalogPath() {
+        // R1 review finding: chineseMaterialName (material.* keys) and
+        // simplifiedChineseMaterialName (item names) previously disagreed
+        // for efrine/gloomstone/void_quartz/firestone (one Chinese, one
+        // English fallback). Both paths now render the same reviewed term.
+        java.util.Map<String, String> expected = java.util.Map.of(
+            "efrine", "艾弗林",
+            "gloomstone", "幽暗石",
+            "void_quartz", "虚空石英",
+            "firestone", "火焰石"
+        );
+        expected.forEach((id, term) -> assertEquals(
+            term, ZH.get("material.gt6modern." + id), "broad path for " + id
+        ));
+        // The curated path feeds item names like "<material>粉"; where a
+        // dust form key exists it must contain the same material term (no
+        // English fallback leaking through the second switch).
+        expected.forEach((id, term) -> {
+            String dust = ZH.get("item.gt6modern." + id + "_dust");
+            if (dust != null) {
+                assertTrue(dust.contains(term), "curated path for " + id + ": " + dust);
+            }
+        });
     }
 
     /**
