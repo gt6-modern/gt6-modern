@@ -13,24 +13,22 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128-CANDIDATE-REVIEW-1 locks: the audited MODERN_REPLACEMENT conversion
- * batch (012-t128-modern-replacement.json, decision T128-TRIAGE-1) moved
- * exactly 241 previously-UNREVIEWED entries into terminal MODERN_REPLACEMENT
- * state, and the triage artifact no longer lists them (no remaining
- * CANDIDATE_MODERN_REPLACEMENT rows). PHASE_13_COMPAT candidates (128) stay
- * untouched for the next batch.
+ * T128-CANDIDATE-REVIEW-1 (R2) locks: after the #53 R2 path-ownership fix,
+ * the audited MODERN_REPLACEMENT conversion batch
+ * (012-t128-modern-replacement.json, decision T128-TRIAGE-1) carries
+ * exactly 75 rows - the original 241 minus the 166 systematic misjudgments
+ * (82+82 materialicons form-set overlay pairs misread as prefix+material,
+ * and the 2 grindstone machine-art textures misread via the Stone symbol).
+ * The removed rows return to needs-human under their path owners.
  */
 class T128CandidateReview1Test {
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
 
     @Test
-    void conversionBatchMovedExactly241EntriesIntoModernReplacement()
-            throws IOException {
+    void conversionBatchCarriesExactlyTheAudited75Rows() throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        // Batch 2 (T128-TRIAGE-2) legitimately lowered this further; the
-        // immutable lock is the 241-row batch itself plus the ceiling.
-        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_699);
-        assertEquals(276, summary.getAsJsonObject("resolutionCounts")
+        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_865);
+        assertEquals(110, summary.getAsJsonObject("resolutionCounts")
             .get("MODERN_REPLACEMENT").getAsInt());
         int triaged = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
@@ -42,7 +40,7 @@ class T128CandidateReview1Test {
                 assertTrue(row.has("target") && row.has("evidence"));
             }
         }
-        assertEquals(241, triaged, "the audited conversion batch must carry 241 rows");
+        assertEquals(75, triaged, "the R2-audited conversion batch carries 75 rows");
     }
 
     @Test
@@ -52,8 +50,30 @@ class T128CandidateReview1Test {
             .get("CANDIDATE_MODERN_REPLACEMENT") == null,
             "converted rows must leave the candidate lists entirely"
         );
-        // The PHASE_13 count lock moved to T128CandidateReview2Test after
-        // batch 2 converted those rows as well.
+    }
+
+    /**
+     * R2 golden locks: none of the known systematic misjudgment classes
+     * (materialicons form-set files, machine-domain textures) may appear
+     * as a converted MODERN_REPLACEMENT row of this batch.
+     */
+    @Test
+    void r2GoldenNoSystematicMisjudgmentClassConverted() throws IOException {
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            if ("T128-TRIAGE-1".equals(orEmpty(row, "decision"))) {
+                String legacyId = row.get("legacyId").getAsString();
+                assertTrue(
+                    !legacyId.contains("materialicons/"),
+                    () -> "form-set file must not be converted: " + legacyId
+                );
+                assertTrue(
+                    !legacyId.contains("/machines/"),
+                    () -> "machine-domain texture must not be converted: " + legacyId
+                );
+            }
+        }
     }
 
     private static String orEmpty(JsonObject object, String member) {

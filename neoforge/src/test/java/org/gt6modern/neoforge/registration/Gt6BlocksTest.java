@@ -30,9 +30,17 @@ class Gt6BlocksTest {
                     family.smallOreIds().stream().map(ResourceLocation::getPath)
                 ),
                 // T127G-W-I2 (D100): netherrack normal carriers.
-                family.hasNetherrackOre()
-                    ? java.util.stream.Stream.of(family.netherrackOreId().getPath())
-                    : java.util.stream.Stream.empty()
+                java.util.stream.Stream.concat(
+                    family.hasNetherrackOre()
+                        ? java.util.stream.Stream.of(family.netherrackOreId().getPath())
+                        : java.util.stream.Stream.empty(),
+                    // T127G-W-END (D122; renumbers the void predeclared
+                    // D103): endstone normal carriers (the endstone small
+                    // carriers already ride smallOreIds).
+                    family.hasEndStoneOre()
+                        ? java.util.stream.Stream.of(family.endStoneOreId().getPath())
+                        : java.util.stream.Stream.empty()
+                )
             ))
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
@@ -46,7 +54,9 @@ class Gt6BlocksTest {
         );
         // D100 (W-I2): +10 new-family hosts, +38 netherrack normal, +36
         // netherrack small carriers (Efrine/Niter already existed).
-        assertEquals(461, Gt6Blocks.oreBlocks().size());
+        // D122 (W-END): +10 family hosts (4 End materials + platinum),
+        // +9 endstone small, +14 endstone normal carriers.
+        assertEquals(494, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -184,7 +194,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(3_064, Gt6Blocks.selfDroppingBlockIds().size()); // D101 (W-I3a): +1 red clay on top of D100's 3,063
+        assertEquals(3_097, Gt6Blocks.selfDroppingBlockIds().size()); // D122 (W-END): +33 endstone/End-family ore carriers
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).
