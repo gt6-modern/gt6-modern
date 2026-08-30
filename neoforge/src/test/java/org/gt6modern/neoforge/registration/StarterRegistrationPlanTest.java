@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(958, entries.size()); // D122 (W-END): +33
-        assertEquals(958, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // D122 (W-END): +33
+        assertEquals(976, entries.size()); // warm Jasper: +18
+        assertEquals(976, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -37,6 +37,11 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
+        assertTrue(hasId(entries, "gt6modern:red_jasper_ore"));
+        assertTrue(hasId(entries, "gt6modern:ocean_jasper_dust"));
+        assertTrue(hasId(entries, "gt6modern:rainforest_jasper_tiny_dust"));
+        assertFalse(hasId(entries, "gt6modern:red_jasper_ingot"));
+        assertFalse(hasId(entries, "gt6modern:red_jasper_crushed_purified"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
         assertThrows(UnsupportedOperationException.class, entries::clear);

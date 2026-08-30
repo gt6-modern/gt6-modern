@@ -664,8 +664,8 @@ along with the remaining Nether large-vein/floor/decor work, stay deferred.
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
 named by `WD.setSmallOre` without changing any catalog definition, Y band,
 amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 97 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 77 from the
 current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
 primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
 eligibility remains the reviewed 39-material D099/D100
@@ -676,6 +676,12 @@ and legacy strengths 0.6/0.8 and 0.4/0.6; Netherrack and End Stone keep pickaxe
 tags and strengths 0.5/0.5 and 1.0/2.0. Loot remains D092's explosion-safe
 self-drop placeholder; the legacy `Drops_SmallOre` gem/crushed selector stays
 with the loot batch.
+
+T127G-MAT-RANDOM-GEM-JASPER-WARM adds only the three registered flag carriers
+Red Jasper 8309, Ocean Jasper 8425 and Rainforest Jasper 8426. They retain the
+legacy MATERIAL_ARRAY order, use `[-59,186)` with amount 1, and raise the
+Overworld catalog to 66 definitions (28 random-gem entries). Their separate
+Mountain/Jungle/Ocean-Beach stone-layer sites remain outside this slice.
 
 ## Stone layers (W-F first slice, D093)
 
