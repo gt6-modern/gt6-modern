@@ -329,9 +329,17 @@ foreach ($g in @($task11Gems + $fluoriteGems)) {
 }
 Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 26
 
-# --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
+# --- 15. stone-layer-site-material (1 migrated + 6 deferred) -----------------
+$whiteFluoriteLine = 239
+$whiteFluoriteActual = $loader[$whiteFluoriteLine - 1]
+if ($whiteFluoriteActual -notmatch 'FluoriteWhite') { throw ("curated line drift at Loader_Worldgen L239: " + $whiteFluoriteActual) }
+$it = New-Adj 'sls-white_fluorite' 'stone-layer-site-material' (New-Ref $loaderFile $whiteFluoriteLine 'MT.FluoriteWhite') 'MIGRATED_NOW' 'legacy L239 white-fluorite inline site is active in basalt_hbm with canonical modern material id white_fluorite, verbatim U16/0-48 values and original table order'
+$it.unlockMaterial = 'white_fluorite'
+$it.modernRef = 'FluoriteMaterials.WHITE + OverworldStoneLayers basalt_hbm'
+$it.implementedInTask = 'T127G-MAT-RANDOM-GEM-FLUORITES'
+$items.Add($it)
+
 $curated = @(
-  @{ sym='FluoriteWhite';       line=239; unlock='fluorite_white' },
   @{ sym='Bromargyrite';        line=262; unlock='bromargyrite' },
   @{ sym='Dioptase';            line=286; unlock='dioptase' },
   @{ sym='Dolomite';            line=297; unlock='dolomite' }  # plan said L300; actual first Dolomite layer add is L297 (L300 is MT.Bone) — corrected against source,
@@ -366,7 +374,7 @@ Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
 $grouped = @(
   @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
-  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+  @{ id='sl-group-inline-remainder';    count=84; what='inline stratum-table site remainder (156 inline sites - 72 migrated)' }
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
@@ -556,8 +564,18 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after fluorite, D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 40
-Assert-Count 'DEFERRED-MATERIAL total after fluorite and D118' $byRuling['DEFERRED-MATERIAL'] 37
+Assert-Count 'canonical L239 white-fluorite site row' @($items | Where-Object {
+  $_.id -eq 'sls-white_fluorite' -and
+  $_.category -eq 'stone-layer-site-material' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.unlockMaterial -eq 'white_fluorite' -and
+  $_.implementedInTask -eq 'T127G-MAT-RANDOM-GEM-FLUORITES'
+}).Count 1
+Assert-Count 'obsolete non-canonical L239 site row removed' @($items | Where-Object {
+  $_.id -eq 'sls-fluorite_white'
+}).Count 0
+Assert-Count 'MIGRATED_NOW total after fluorite L239, D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 41
+Assert-Count 'DEFERRED-MATERIAL total after fluorite L239 and D118' $byRuling['DEFERRED-MATERIAL'] 36
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

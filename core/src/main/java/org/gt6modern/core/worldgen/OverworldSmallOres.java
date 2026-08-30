@@ -130,18 +130,20 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — the 25
+        // ascending order, appended after every fixed registration — the 35
         // registered flag materials migrate in that order (emerald 8301
-        // first, garnets 9101-9135 last with almandine/andradite/grossular/
-        // pyrope/spessartine/uvarovite in id order), so the appended order
-        // now matches the legacy Overworld roll stream exactly. The legacy
+        // first; colored fluorites 8436-8444 follow maxixe and precede the
+        // garnets 9101-9135; base CaF2/Fluorite 9215 is last; equal-id garnet
+        // entries keep encounter order), so the appended order now matches
+        // the legacy Overworld roll stream exactly. The legacy
         // flag census is 61 materials (two-pass MT.java scan: 48 call sites
         // of the 7 flag factories plus 13 direct-put carriers); task 11
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
-        // the task-6 20; the 36 not-yet-registered flag materials
-        // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
-        // their own future material batches, ruled per-material in
+        // the task-6 20; the fluorite batch adds 10 more. The 26
+        // not-yet-registered flag materials (jasper/tigereye/aventurine and
+        // others) stay deferred with their own future material batches,
+        // ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),

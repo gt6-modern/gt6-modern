@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.FluoriteMaterials;
+import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -91,6 +93,17 @@ class OverworldStoneLayersTest {
         StoneLayerDefinition basaltHbm = byId("basalt_hbm");
         // L238 Asbestos U16 16-48 -> [-48, -16]
         assertSite(basaltHbm.inlineSites().get(0), "asbestos", 16, -48, -16, 0);
+        // L239 FluoriteWhite U16 0-48 -> [-60, -16]. Keep the material
+        // identity canonical: legacy's name maps to modern white_fluorite.
+        StoneLayerOreSite whiteFluorite = basaltHbm.inlineSites().get(1);
+        assertSite(whiteFluorite, "white_fluorite", 16, -60, -16, 0);
+        assertEquals(FluoriteMaterials.WHITE.id(), whiteFluorite.material());
+        assertEquals(
+            FluoriteMaterials.WHITE,
+            StarterMaterials.createRegistry().require(whiteFluorite.material())
+        );
+        // L240 S U8 0-32 -> [-60, -32]; the insertion preserves legacy order.
+        assertSite(basaltHbm.inlineSites().get(2), "sulfur", 8, -60, -32, 0);
 
         // Every task-9 site carries generateIndicators = T (the legacy
         // 4-arg inline constructor, StoneLayerOres.java L50-52).
@@ -104,7 +117,7 @@ class OverworldStoneLayersTest {
     @Test
     void migratedInlineSiteCountMatchesTheLegacySlice() {
         // Sites per migrated entry, counted from Loader_Worldgen.java:
-        // basalt_hbm 2 (fluorite_white deferred), basalt_igneous_5 3,
+        // basalt_hbm 3 (L239 white_fluorite activated), basalt_igneous_5 3,
         // basalt_primary 4, andesite_igneous_3 0 (bromargyrite deferred),
         // andesite_primary 2, marble_ub 1 (dioptase deferred),
         // marble_primary 6, limestone_sedimentary_5 0 (bone deferred,
@@ -114,7 +127,7 @@ class OverworldStoneLayersTest {
         // granite_topaz 2, granite_apatite 2 (phosphorite/red phosphorus
         // deferred), diorite_primary 0, diorite_sapphire 7,
         // diorite_nickel 5 (alexandrite deferred).
-        assertEquals(2, byId("basalt_hbm").inlineSites().size());
+        assertEquals(3, byId("basalt_hbm").inlineSites().size());
         assertEquals(3, byId("basalt_igneous_5").inlineSites().size());
         assertEquals(4, byId("basalt_primary").inlineSites().size());
         assertEquals(0, byId("andesite_igneous_3").inlineSites().size());
@@ -136,7 +149,7 @@ class OverworldStoneLayersTest {
         int total = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(71, total);
+        assertEquals(72, total);
     }
 
     @Test

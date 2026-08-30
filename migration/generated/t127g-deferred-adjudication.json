@@ -3323,16 +3323,18 @@
     },
     {
       "category": "stone-layer-site-material",
-      "id": "sls-fluorite_white",
+      "id": "sls-white_fluorite",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 239,
         "symbol": "MT.FluoriteWhite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "fluorite_white"
+      "modernRef": "FluoriteMaterials.WHITE + OverworldStoneLayers basalt_hbm",
+      "rationale": "legacy L239 white-fluorite inline site is active in basalt_hbm with canonical modern material id white_fluorite, verbatim U16/0-48 values and original table order",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "white_fluorite"
     },
     {
       "category": "stone-layer-site-material",
@@ -3475,9 +3477,9 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "inline stratum-table site remainder (156 inline sites - 72 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 84"
     },
     {
       "category": "deepslate-mod-slot",
@@ -3793,10 +3795,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 37,
+      "DEFERRED-MATERIAL": 36,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 40,
+      "MIGRATED_NOW": 41,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219
