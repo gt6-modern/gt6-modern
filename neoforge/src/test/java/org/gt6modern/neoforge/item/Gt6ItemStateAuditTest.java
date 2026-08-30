@@ -33,8 +33,9 @@ class Gt6ItemStateAuditTest {
                 ItemStateDeclaration::ownership,
                 Collectors.counting()
             ));
-        // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
-        // deepslate ore block items).
+        // 1,555 = 1,522 pre-batch + 18 Tiger-Eye-A material-form identities
+        // + 15 further ore-carrier identities; the three normal ore ids are
+        // shared by the material-form and ore-block views.
         assertEquals(1_555, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
