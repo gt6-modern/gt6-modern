@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 13,
+  "resolutionBatchCount": 15,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -87246,7 +87246,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenBlackSand.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:black_sand_feature",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenBlackSand (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:black_sand_feature (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenblob-15aeb4e80fdfad0e",
@@ -87255,7 +87263,15 @@
       "kind": "abstract-worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenBlob.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:core_worldgen_planners",
+      "decision": "D091",
+      "evidence": "Legacy worldgen class WorldgenBlob (abstract-worldgen-class) is superseded by the modern feature/core architecture of gt6modern:core_worldgen_planners (D091); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenbushes-b8a17df1f1a5869e",
@@ -87264,7 +87280,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenBushes.java",
       "sourceLine": 47,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenBushes (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_plants (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgencenterbiomes-2f361eb7651072e4",
@@ -87291,7 +87315,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenDeepOcean.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:deep_ocean_pylon_feature",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenDeepOcean (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:deep_ocean_pylon_feature (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgendungeongt-1b6a54a60148eee6",
@@ -87326,7 +87358,14 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenFlowers.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:worldgen",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "WorldgenFlowers serves five TC-gated GEN_TWILIGHT plant registrations (twilight.plant.*), all already adjudicated PHASE_13_COMPAT in the T127G ledger; the bedrock indicator flowers belong to WorldgenOresBedrock instead (R4 review finding). Class mirrors its content rulings.",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenfluid-5fe6076249bdcd90",
@@ -87335,7 +87374,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenFluid.java",
       "sourceLine": 36,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fluid_spring_feature",
+      "decision": "D096",
+      "evidence": "Legacy worldgen class WorldgenFluid (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:fluid_spring_feature (D096); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenfluidspring-f37361e2fad4caa9",
@@ -87344,7 +87391,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenFluidSpring.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fluid_spring_feature",
+      "decision": "D096",
+      "evidence": "Legacy worldgen class WorldgenFluidSpring (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:fluid_spring_feature (D096); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenglowtus-a7f3209ca7526162",
@@ -87353,7 +87408,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenGlowtus.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenGlowtus (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_plants (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenhives-ea3c2613d32048ce",
@@ -87371,7 +87434,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenLogDry.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenLogDry (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_ground_logs (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenlogfrozen-612e23ef441d6b7e",
@@ -87380,7 +87451,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenLogFrozen.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenLogFrozen (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_ground_logs (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenlogmossy-ffb0a5c5f8cfb83c",
@@ -87389,7 +87468,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenLogMossy.java",
       "sourceLine": 43,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenLogMossy (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_ground_logs (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenlogrotten-def35f37fc158d27",
@@ -87398,7 +87485,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenLogRotten.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenLogRotten (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_ground_logs (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenmarsrocks-49a83b9184f2b92d",
@@ -87441,7 +87536,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/nether/WorldgenNetherClay.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:nether_clay_red",
+      "decision": "D101",
+      "evidence": "Legacy worldgen class WorldgenNetherClay (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:nether_clay_red (D101); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgennethercrystals-6c8253ce55f8c28b",
@@ -87450,7 +87553,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/nether/WorldgenNetherCrystals.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:nether_crystals",
+      "decision": "D107",
+      "evidence": "Legacy worldgen class WorldgenNetherCrystals (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:nether_crystals (D107); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgennetherquartz-f1f32fe10df031f7",
@@ -87459,7 +87570,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/nether/WorldgenNetherQuartz.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:nether_netherquartz",
+      "decision": "D101",
+      "evidence": "Legacy worldgen class WorldgenNetherQuartz (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:nether_netherquartz (D101); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgennexus-8cc43f399f3c0857",
@@ -87477,7 +87596,15 @@
       "kind": "abstract-worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenObject.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:core_worldgen_planners",
+      "decision": "D091",
+      "evidence": "Legacy worldgen class WorldgenObject (abstract-worldgen-class) is superseded by the modern feature/core architecture of gt6modern:core_worldgen_planners (D091); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenocean-6495e8483b50dd28",
@@ -87486,7 +87613,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenOcean.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenOcean (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_waters (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenonsurface-a468972727ffcb24",
@@ -87495,7 +87630,15 @@
       "kind": "abstract-worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenOnSurface.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:core_worldgen_planners",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenOnSurface (abstract-worldgen-class) is superseded by the modern feature/core architecture of gt6modern:core_worldgen_planners (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenoresbedrock-a62f5aedf0cb59f6",
@@ -87504,7 +87647,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
       "sourceLine": 51,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_bedrock_ores",
+      "decision": "D091",
+      "evidence": "Legacy worldgen class WorldgenOresBedrock (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_bedrock_ores (D091); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenoreslarge-0ddb7c4f43235ad6",
@@ -87513,7 +87664,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenOresLarge.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Legacy worldgen class WorldgenOresLarge (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:starter_overworld_ore_veins (D089); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenoressmall-d4cb7a511aef286a",
@@ -87522,7 +87681,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenOresSmall.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Legacy worldgen class WorldgenOresSmall (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_small_ores (D092); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenoresvanilla-b23e1dcd50116613",
@@ -87531,7 +87698,14 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenOresVanilla.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:worldgen",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Class WorldgenOresVanilla serves only content already ruled PHASE_13_COMPAT by the T127G adjudication (vanilla-style-ore (twilight set) T127G category PHASE_13_COMPAT); mirrors those rulings.",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenpit-6f00d8edd98d5a53",
@@ -87540,7 +87714,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenPit.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D090",
+      "evidence": "Legacy worldgen class WorldgenPit (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_colored_clay_pits (D090); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenplanetrocks-3f682c1f5f73405f",
@@ -87566,7 +87748,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/nether/WorldgenRacks.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:nether_rocks",
+      "decision": "D102",
+      "evidence": "Legacy worldgen class WorldgenRacks (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:nether_rocks (D102); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenriver-2c76411e34e8b051",
@@ -87575,7 +87765,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenRiver.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenRiver (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_waters (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenrocks-8e433aef755862c4",
@@ -87584,7 +87782,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenRocks.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_rocks",
+      "decision": "D094",
+      "evidence": "Legacy worldgen class WorldgenRocks (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_rocks (D094); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgensticks-6a9c4c6339c8555b",
@@ -87593,7 +87799,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenSticks.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenSticks (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_plants (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenstone-ee8f88e249828756",
@@ -87602,7 +87816,14 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregapi/worldgen/WorldgenStone.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:worldgen",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Class WorldgenStone serves only content already ruled PHASE_13_COMPAT by the T127G adjudication (stone-blob template family (sb-657..660/dd-655/656) T127G rulings PHASE_13_COMPAT); mirrors those rulings.",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenstonelayers-09392f3cf0b9708f",
@@ -87611,7 +87832,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenStoneLayers.java",
       "sourceLine": 50,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_stone_layers",
+      "decision": "D093",
+      "evidence": "Legacy worldgen class WorldgenStoneLayers (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_stone_layers (D093); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenstreets-ee5a40e8dedb14ca",
@@ -87629,7 +87858,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenSwamp.java",
       "sourceLine": 43,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenSwamp (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_surface_waters (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentesting-e69ced2ba3e8566f",
@@ -87647,7 +87884,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeBlueMahoe.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeBlueMahoe (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreebluespruce-996fbe10cff3c554",
@@ -87656,7 +87901,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeBlueSpruce.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeBlueSpruce (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreecinnamon-08c9161041016589",
@@ -87665,7 +87918,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeCinnamon.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeCinnamon (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreecoconut-a42811bcfa6c50a3",
@@ -87674,7 +87935,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeCoconut.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeCoconut (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreehazel-623e8745c97e57a9",
@@ -87683,7 +87952,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeHazel.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeHazel (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreemaple-4782b75e1cd777d5",
@@ -87692,7 +87969,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeMaple.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeMaple (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreerainbowood-44ddc67efb685651",
@@ -87701,7 +87986,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeRainbowood.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeRainbowood (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreerubber-f564b94013a16cf8",
@@ -87710,7 +88003,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeRubber.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeRubber (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgentreewillow-cb381ac10947ef2d",
@@ -87719,7 +88020,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/tree/WorldgenTreeWillow.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTreeWillow (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_trees (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/worldgenturf-010dd0cf6fd9ab05",
@@ -87728,7 +88037,15 @@
       "kind": "worldgen-class",
       "sourcePath": "src/main/java/gregtech/worldgen/WorldgenTurf.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:overworld_turf",
+      "decision": "D097",
+      "evidence": "Legacy worldgen class WorldgenTurf (worldgen-class) is superseded by the modern feature/core architecture of gt6modern:overworld_turf (D097); class-level replacement per the AGENTS RWRITE_PLATFORM stance.",
+      "testEvidence": [
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/aether.bumblehives-10c40a938514aa8d",
@@ -87907,7 +88224,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 659,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template atum.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/betweenlands.bumblehives-093293ada60e3672",
@@ -87950,7 +88274,15 @@
       "kind": "worldgen-registration:WorldgenBeacon",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 649,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.beacon (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L649) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.biomes-3151dfe512e7cd79",
@@ -87959,7 +88291,15 @@
       "kind": "worldgen-registration:WorldgenCenterBiomes",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 646,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.biomes (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L646) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.nexus-5a37cac91280a255",
@@ -87968,7 +88308,15 @@
       "kind": "worldgen-registration:WorldgenNexus",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 648,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.nexus (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L648) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.streets-d994c4af503d48d4",
@@ -87977,7 +88325,15 @@
       "kind": "worldgen-registration:WorldgenStreets",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 647,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.streets (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L647) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.testing-bd2efced255ff6ed",
@@ -87986,7 +88342,15 @@
       "kind": "worldgen-registration:WorldgenTesting",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 650,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.testing (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L650) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/end.bumblehives-3115a765fa01404a",
@@ -88055,7 +88419,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 658,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template erebus.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/log.dry-559ce3bdfa10dff4",
@@ -88064,7 +88435,16 @@
       "kind": "worldgen-registration:WorldgenLogDry",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 603,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Overworld registration log.dry (Loader_Worldgen.java L603) is part of the groundLogs slice migrated by D097; modern catalog gt6modern:overworld_ground_logs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "GroundLogShapeTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/log.frozen-8cfa2dff0fe34920",
@@ -88073,7 +88453,16 @@
       "kind": "worldgen-registration:WorldgenLogFrozen",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 606,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Overworld registration log.frozen (Loader_Worldgen.java L606) is part of the groundLogs slice migrated by D097; modern catalog gt6modern:overworld_ground_logs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "GroundLogShapeTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/log.mossy-bcf037236017ef32",
@@ -88082,7 +88471,16 @@
       "kind": "worldgen-registration:WorldgenLogMossy",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 605,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Overworld registration log.mossy (Loader_Worldgen.java L605) is part of the groundLogs slice migrated by D097; modern catalog gt6modern:overworld_ground_logs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "GroundLogShapeTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/log.rotten-9f398937cb4b240e",
@@ -88091,7 +88489,16 @@
       "kind": "worldgen-registration:WorldgenLogRotten",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 604,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_ground_logs",
+      "decision": "D097",
+      "evidence": "Overworld registration log.rotten (Loader_Worldgen.java L604) is part of the groundLogs slice migrated by D097; modern catalog gt6modern:overworld_ground_logs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "GroundLogShapeTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/mars.rocks-36c5590b408d40f4",
@@ -88143,7 +88550,17 @@
       "kind": "worldgen-registration:WorldgenNetherClay",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 599,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.clay.red",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.clay.red (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L599) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherClayFeatureTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.fluid.lava-0a9735248c62ca79",
@@ -88152,7 +88569,17 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 797,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:fs-nether.fluid.lava",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row fs-nether.fluid.lava (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L797) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherLavaSpringFeatureTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.nethercrystals-5e7939d2d19c2362",
@@ -88161,7 +88588,16 @@
       "kind": "worldgen-registration:WorldgenNetherCrystals",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 601,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.nethercrystals",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.nethercrystals (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L601) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherCrystalGrowthTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.netherquartz-a5d63c50ab22a82b",
@@ -88170,7 +88606,16 @@
       "kind": "worldgen-registration:WorldgenNetherQuartz",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 600,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.netherquartz",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.netherquartz (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L600) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.rocks-798be3616e0d2439",
@@ -88179,7 +88624,16 @@
       "kind": "worldgen-registration:WorldgenRacks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 619,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:sr-nether.rocks",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row sr-nether.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L619) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherRacksTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.stone.-b6dce7549fb4f5db",
@@ -88188,7 +88642,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 656,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template nether.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ocean.prismacorals-4c005fd48a21f020",
@@ -88197,7 +88658,16 @@
       "kind": "worldgen-registration:WorldgenDeepOcean",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 580,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration ocean.prismacorals (Loader_Worldgen.java L580) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ocean.seawater-d9a817ace0aaa03c",
@@ -88206,7 +88676,16 @@
       "kind": "worldgen-registration:WorldgenOcean",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 576,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration ocean.seawater (Loader_Worldgen.java L576) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.adamantine-530b18fa9c8458b4",
@@ -88241,7 +88720,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 742,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.bastnasite (Loader_Worldgen.java L742) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.bauxite-d357ac060378a21c",
@@ -88250,7 +88738,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 755,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.bauxite (Loader_Worldgen.java L755) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.cassiterite-f83ec05c98475471",
@@ -88259,7 +88756,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 756,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.cassiterite (Loader_Worldgen.java L756) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.chalcopyrite-05c7124921b944ca",
@@ -88268,7 +88774,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 757,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.chalcopyrite (Loader_Worldgen.java L757) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.coal-683dd75d18fdba31",
@@ -88277,7 +88792,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 747,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.coal (Loader_Worldgen.java L747) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.cooperite-6151d5bf361d829d",
@@ -88286,7 +88810,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 738,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.cooperite (Loader_Worldgen.java L738) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.copper-152fe3e634b0fe1d",
@@ -88295,7 +88828,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 739,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.copper (Loader_Worldgen.java L739) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.custom-e1c1b57d1d8993b5",
@@ -88330,7 +88872,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 725,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.diamond (Loader_Worldgen.java L725) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.dolamide-567db3c37b176439",
@@ -88375,7 +88926,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 727,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.ferberite (Loader_Worldgen.java L727) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.firestone-b00386d6616e52d1",
@@ -88402,7 +88962,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 746,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.galena (Loader_Worldgen.java L746) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.gloomstone-73526949c1b0f0f7",
@@ -88447,7 +89016,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 736,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.gold.a (Loader_Worldgen.java L736) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.gold.b-d69263cd52b9835d",
@@ -88456,7 +89034,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 737,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.gold.b (Loader_Worldgen.java L737) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.graphite-295251a6723d9f65",
@@ -88465,7 +89052,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 748,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.graphite (Loader_Worldgen.java L748) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.hematite-67ce0d121aead7e7",
@@ -88474,7 +89070,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 750,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.hematite (Loader_Worldgen.java L750) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.hexorium-fcdfc1a70de265ef",
@@ -88483,7 +89088,14 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 772,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "HEX-mod-gated bedrock ore mirrors the existing T127G ruling bo-cond-ore.bedrock.hexorium (PHASE_13_COMPAT, gate MD.HEX.mLoaded).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.huebnerite-1cb9405d17c9a4c5",
@@ -88492,7 +89104,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 731,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.huebnerite (Loader_Worldgen.java L731) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.monazite-baeb7c89a40339d7",
@@ -88501,7 +89122,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 740,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.monazite (Loader_Worldgen.java L740) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.naquadah-67a2cab291f71766",
@@ -88562,7 +89192,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 753,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.pentlandite (Loader_Worldgen.java L753) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.pinalite-771bebdd82fc43fa",
@@ -88571,7 +89210,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 733,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.pinalite (Loader_Worldgen.java L733) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.pitchblende-a7cf98e090228b2a",
@@ -88580,7 +89228,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 735,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.pitchblende (Loader_Worldgen.java L735) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.powellite-3243deed15787098",
@@ -88589,7 +89246,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 741,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.powellite (Loader_Worldgen.java L741) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.redstone-e268f944603c413e",
@@ -88598,7 +89264,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 744,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.redstone (Loader_Worldgen.java L744) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
@@ -88607,7 +89282,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 732,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.russelite (Loader_Worldgen.java L732) is present in the D100 NetherBedrockOres catalog under the corrected modern spelling russellite - the legacy symbol carries the documented legacy typo (T128TriageGenerator SPELLING_NORMALIZATION). Resolved here rather than locked in needs-human per the #60 R2 finding.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.saltpeter-6a8f353e57c76d04",
@@ -88616,7 +89300,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 754,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.saltpeter (Loader_Worldgen.java L754) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.scheelite-61fab8e83a7f2cc3",
@@ -88625,7 +89318,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 730,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.scheelite (Loader_Worldgen.java L730) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.smithsonite-7fcdf4359ac83c34",
@@ -88634,7 +89336,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 752,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.smithsonite (Loader_Worldgen.java L752) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.sphalerite-53ed20e0bf68a96e",
@@ -88643,7 +89354,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 751,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.sphalerite (Loader_Worldgen.java L751) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.stibnite-7f448c04c825b39a",
@@ -88652,7 +89372,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 743,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.stibnite (Loader_Worldgen.java L743) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.stibnite-3173f8c8a40b8855",
@@ -88661,7 +89390,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 749,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.stibnite (Loader_Worldgen.java L749) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.stolzite-32dc612eda4695c2",
@@ -88670,7 +89408,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 729,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.stolzite (Loader_Worldgen.java L729) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.syrmorite-bbfd1631ebb17281",
@@ -88696,7 +89443,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 726,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.tungstate (Loader_Worldgen.java L726) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.uraninite-0533d750b25b14d9",
@@ -88705,7 +89461,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 734,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.uraninite (Loader_Worldgen.java L734) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.vanadium-20a4d0df2d64767d",
@@ -88714,7 +89479,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 745,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.vanadium (Loader_Worldgen.java L745) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.bedrock.voidquartz-e5dd6e3df34c7c22",
@@ -88741,7 +89515,16 @@
       "kind": "worldgen-registration:WorldgenOresBedrock",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 728,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.wolframite (Loader_Worldgen.java L728) is part of the Nether bedrock-ore catalog migrated by D100 (NetherBedrockOres carries the material); exact-Netherrack carriers verified by OreBlockResolverTest. T127G adjudication ledger omission - row added by T128-WORLDGEN-1.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.adamantium-05fa04b17cfc2591",
@@ -88767,7 +89550,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 888,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.apatite (Loader_Worldgen.java L888) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.asbestos-5e7e3f34f8056f12",
@@ -88776,7 +89568,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 893,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.asbestos (Loader_Worldgen.java L893) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.bauxite-5fb1d37b15e860cc",
@@ -88785,7 +89586,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 890,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.bauxite (Loader_Worldgen.java L890) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.beryllium-c5835f147fce7a3d",
@@ -88794,7 +89604,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 909,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.beryllium (Loader_Worldgen.java L909) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.beryllium2-06c470bd20003449",
@@ -88803,7 +89622,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 910,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.beryllium2 (Loader_Worldgen.java L910) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.cassiterite-c2bd7f4128bfef8f",
@@ -88812,7 +89640,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 906,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.cassiterite (Loader_Worldgen.java L906) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.cheese-66de2aee491f3c97",
@@ -88838,7 +89675,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 887,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.coal (Loader_Worldgen.java L887) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.copper-228e4fd13f637c99",
@@ -88847,7 +89693,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 916,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.copper (Loader_Worldgen.java L916) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.custom-74f52ed86de3986a",
@@ -88882,7 +89737,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 899,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.diamond (Loader_Worldgen.java L899) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.dolamide-f06e6f2eb74aa5e5",
@@ -88908,7 +89772,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 900,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.galena (Loader_Worldgen.java L900) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.garnet-511d86df668ea010",
@@ -88917,7 +89790,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 896,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.garnet (Loader_Worldgen.java L896) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.gold-572129bd37361f34",
@@ -88926,7 +89808,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 903,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.gold (Loader_Worldgen.java L903) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.iodinesalt-a491253bf58d14db",
@@ -88935,7 +89826,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 891,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.iodinesalt (Loader_Worldgen.java L891) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.iron-d9e741e9b643aa14",
@@ -88944,7 +89844,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 915,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.iron (Loader_Worldgen.java L915) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.lapis-a35e988d2bae8e20",
@@ -88953,7 +89862,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 889,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.lapis (Loader_Worldgen.java L889) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.lignite-ad4e892854b68b3a",
@@ -88962,7 +89880,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 886,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.lignite (Loader_Worldgen.java L886) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.manganese-70f03b48005887dc",
@@ -88971,7 +89898,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 908,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.manganese (Loader_Worldgen.java L908) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.molybdenum-299903ae5af00e51",
@@ -88980,7 +89916,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 905,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.molybdenum (Loader_Worldgen.java L905) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.monazite-c78530b2c8801f8c",
@@ -88989,7 +89934,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 898,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.monazite (Loader_Worldgen.java L898) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.moonmars-dd468a2a9660ac2a",
@@ -89032,7 +89986,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 912,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.nickel (Loader_Worldgen.java L912) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.octine-92386f357ac5a168",
@@ -89058,7 +90021,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 902,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.peridot (Loader_Worldgen.java L902) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.pitchblende-3f8705e78585acc9",
@@ -89067,7 +90039,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 897,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.pitchblende (Loader_Worldgen.java L897) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.platinum-abbda4668c434941",
@@ -89076,7 +90057,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 904,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.platinum (Loader_Worldgen.java L904) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.quartz-c77d112e4c1f778d",
@@ -89085,7 +90075,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 901,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.quartz (Loader_Worldgen.java L901) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.redstone-89679cd7f7e0bdd9",
@@ -89094,7 +90093,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 913,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.redstone (Loader_Worldgen.java L913) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.rocksalt-15fc17d95b901455",
@@ -89103,7 +90111,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 892,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.rocksalt (Loader_Worldgen.java L892) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.sapphire-28498cf4efc83e53",
@@ -89112,7 +90129,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 894,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.sapphire (Loader_Worldgen.java L894) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.sapphire2-251875051afa3968",
@@ -89121,7 +90147,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 895,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.sapphire2 (Loader_Worldgen.java L895) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.syrmorite-c518b0c1549ed7ce",
@@ -89147,7 +90182,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 914,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.tetrahedrite (Loader_Worldgen.java L914) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.titanium-bf2433ec4faa3d91",
@@ -89156,7 +90200,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 911,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.titanium (Loader_Worldgen.java L911) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.large.trinium-739641af1d4df999",
@@ -89182,7 +90235,16 @@
       "kind": "worldgen-registration:WorldgenOresLarge",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 907,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:starter_overworld_ore_veins",
+      "decision": "D089",
+      "evidence": "Overworld registration ore.large.tungstate (Loader_Worldgen.java L907) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "StarterOverworldOreVeinsTest",
+        "OreVeinPlacementPlannerTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.-f5842d266807ecae",
@@ -89191,7 +90253,15 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 878,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:random_small_gem_ores",
+      "decision": "D098",
+      "evidence": "The RANDOM_SMALL_GEM_ORE loop registration at Loader_Worldgen L877-880 (this row is the loop head, not a custom template - R4 review finding): 25 expansions migrated with per-material deferrals recorded by D098/W-F4 (RandomSmallGemOres + production stone-layer orchestrator).",
+      "testEvidence": [
+        "RandomSmallGemOresTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.aer-6c81bd58b4cd22b9",
@@ -89217,7 +90287,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 825,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.amber (Loader_Worldgen.java L825) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.ambrosium-518360e29e260f23",
@@ -89269,7 +90348,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 823,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.asbestos (Loader_Worldgen.java L823) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.azurite-b60fa3b29fec2f54",
@@ -89278,7 +90366,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 831,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.azurite (Loader_Worldgen.java L831) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.bischofite-4e1da05757f7f280",
@@ -89304,7 +90401,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 809,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.bismuth (Loader_Worldgen.java L809) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.blackquartz-75b528f0ab7cf629",
@@ -89330,7 +90436,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 822,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.borax (Loader_Worldgen.java L822) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.cassiterite-f18f0959e638b730",
@@ -89339,7 +90454,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 804,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.cassiterite (Loader_Worldgen.java L804) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.certus-8708e62ed959c391",
@@ -89365,7 +90489,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 801,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.chalcopyrite (Loader_Worldgen.java L801) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.chimerite-8bb44c35a7241bb1",
@@ -89409,7 +90542,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 832,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.coal (Loader_Worldgen.java L832) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.coltan-50ea6e7762e8a220",
@@ -89452,7 +90594,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 800,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.copper (Loader_Worldgen.java L800) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.craponite-ec24f21fb03831b8",
@@ -89461,7 +90612,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 826,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.craponite (Loader_Worldgen.java L826) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.custom-34b9dfe066682e85",
@@ -89496,7 +90656,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 824,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.diamond (Loader_Worldgen.java L824) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.dolamide-52e796050553da92",
@@ -89550,7 +90719,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 830,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.eudialyte (Loader_Worldgen.java L830) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.galena-221a5322dd25359e",
@@ -89559,7 +90737,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 811,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.galena (Loader_Worldgen.java L811) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.garnierite-21d0d1c4b0fe54b8",
@@ -89568,7 +90755,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 817,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.garnierite (Loader_Worldgen.java L817) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.gold-35ebd59d391ff216",
@@ -89577,7 +90773,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 813,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.gold (Loader_Worldgen.java L813) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.graphite-3abbda53449e5416",
@@ -89586,7 +90791,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 833,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.graphite (Loader_Worldgen.java L833) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.gypsum-3e32b3d1bc5d4836",
@@ -89612,7 +90826,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 815,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.hematite (Loader_Worldgen.java L815) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.hexorium_black-cab33f7a8e59e9e1",
@@ -89740,7 +90963,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 829,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.lapis (Loader_Worldgen.java L829) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.lead-35f6157f11fc87c7",
@@ -89749,7 +90981,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 810,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.lead (Loader_Worldgen.java L810) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.malachite-24c85497e9980a18",
@@ -89758,7 +90999,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 802,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.malachite (Loader_Worldgen.java L802) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.mica-d475bd7850b461e3",
@@ -89801,7 +91051,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 875,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:cond-ore.small.nikolite",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row cond-ore.small.nikolite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L875) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "OverworldSmallOresTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.niter-6c15fdc45d1eae5e",
@@ -89845,7 +91104,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 818,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.pentlandite (Loader_Worldgen.java L818) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.perdito-b1f395be068e6f1d",
@@ -89888,7 +91156,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 834,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.pollucite (Loader_Worldgen.java L834) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.potassiumfeldspar-0f027fa56bde7994",
@@ -89914,7 +91191,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 814,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.pyrite (Loader_Worldgen.java L814) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.pyrolusite-081f5dce05f2e337",
@@ -89923,7 +91209,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 816,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.pyrolusite (Loader_Worldgen.java L816) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.redcinnabar-adee546700edbe87",
@@ -89932,7 +91227,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 828,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.redcinnabar (Loader_Worldgen.java L828) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.redstone-880248e5066951db",
@@ -89941,7 +91245,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 827,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.redstone (Loader_Worldgen.java L827) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.rocksalt-87acf5791266a6e6",
@@ -89950,7 +91263,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 821,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.rocksalt (Loader_Worldgen.java L821) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.salt-49a15a785bba7a9f",
@@ -89959,7 +91281,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 820,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.salt (Loader_Worldgen.java L820) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.scheelite-d427599c0ce9964a",
@@ -89968,7 +91299,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 819,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.scheelite (Loader_Worldgen.java L819) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.silver-3d06d2b36553b02e",
@@ -89977,7 +91317,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 812,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.silver (Loader_Worldgen.java L812) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.smithsonite-6c16c954a8c89ecb",
@@ -89986,7 +91335,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 807,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.smithsonite (Loader_Worldgen.java L807) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.sperrylite-b2e404b0f0593cb0",
@@ -90012,7 +91370,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 806,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.sphalerite (Loader_Worldgen.java L806) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.stibnite-073d8e6bf1692ca5",
@@ -90021,7 +91388,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 808,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.stibnite (Loader_Worldgen.java L808) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.sugilite-ff39ec91e5f6367a",
@@ -90039,7 +91415,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 848,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.sulfur (Loader_Worldgen.java L848) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.terra-5c99b82f295c501c",
@@ -90065,7 +91450,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 803,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.tin (Loader_Worldgen.java L803) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.trinium-e2e31540e204b6bd",
@@ -90142,7 +91536,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 835,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.zeolite (Loader_Worldgen.java L835) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.zinc-11f727668db84aa4",
@@ -90151,7 +91554,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 805,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_small_ores",
+      "decision": "D092",
+      "evidence": "Overworld registration ore.small.zinc (Loader_Worldgen.java L805) is part of the smallOres slice migrated by D092; modern catalog gt6modern:overworld_small_ores. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldSmallOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/ore.special.coltan-0d71ebcd09015559",
@@ -90178,7 +91590,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 786,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.gas.natural (Loader_Worldgen.java L786) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.lava-551b40ef9df09231",
@@ -90187,7 +91607,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 788,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.lava (Loader_Worldgen.java L788) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.oil.extraheavy-2fe3c660d28a1267",
@@ -90196,7 +91624,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 782,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.oil.extraheavy (Loader_Worldgen.java L782) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.oil.heavy-f8a7e4a046d5ebd9",
@@ -90205,7 +91641,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 783,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.oil.heavy (Loader_Worldgen.java L783) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.oil.light-441510d481b8989f",
@@ -90214,7 +91658,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 785,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.oil.light (Loader_Worldgen.java L785) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.oil.medium-670ba40d62387122",
@@ -90223,7 +91675,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 784,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.oil.medium (Loader_Worldgen.java L784) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.fluid.water-ba60078760330c56",
@@ -90232,7 +91692,15 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 787,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_fluid_springs",
+      "decision": "D096",
+      "evidence": "Overworld registration overworld.fluid.water (Loader_Worldgen.java L787) is part of the fluidSprings slice migrated by D096; modern catalog gt6modern:overworld_fluid_springs. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldFluidSpringsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.rocks-4aae583a087a3e1f",
@@ -90241,7 +91709,16 @@
       "kind": "worldgen-registration:WorldgenRocks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 618,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_rocks",
+      "decision": "D094",
+      "evidence": "Overworld registration overworld.rocks (Loader_Worldgen.java L618) is part of the surfaceRocks slice migrated by D094; modern catalog gt6modern:overworld_surface_rocks. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.stone.-7263ac2745d40d7a",
@@ -90250,7 +91727,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 655,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template overworld.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
@@ -90268,7 +91752,16 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 596,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D105",
+      "evidence": "Clay pit registration pit.clay.blue (Loader_Worldgen.java L596) migrated by D105 (stable candidate replay + colored streams); verified against the audit clayPits entry.",
+      "testEvidence": [
+        "OverworldColoredClayPitsTest",
+        "ClayPitShapeTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.brown-33566bf2bef1dd72",
@@ -90277,7 +91770,16 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 593,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D105",
+      "evidence": "Clay pit registration pit.clay.brown (Loader_Worldgen.java L593) migrated by D105 (stable candidate replay + colored streams); verified against the audit clayPits entry.",
+      "testEvidence": [
+        "OverworldColoredClayPitsTest",
+        "ClayPitShapeTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
@@ -90322,7 +91824,14 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 594,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Default-disabled red clay pit registration mirrors the existing T127G ruling dd-594 (PHASE_13_COMPAT, parity-by-absence for clean installs).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.vanilla-37baf00da32ec91c",
@@ -90331,7 +91840,16 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 592,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D090",
+      "evidence": "Clay pit registration pit.clay.vanilla (Loader_Worldgen.java L592) migrated by D090 (stable candidate replay + colored streams); verified against the audit clayPits entry.",
+      "testEvidence": [
+        "OverworldColoredClayPitsTest",
+        "ClayPitShapeTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.white-e108be96771c05bc",
@@ -90340,7 +91858,16 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 597,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D105",
+      "evidence": "Clay pit registration pit.clay.white (Loader_Worldgen.java L597) migrated by D105 (stable candidate replay + colored streams); verified against the audit clayPits entry.",
+      "testEvidence": [
+        "OverworldColoredClayPitsTest",
+        "ClayPitShapeTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.yellow-f427be9aab9d59ce",
@@ -90349,7 +91876,16 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 595,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "D105",
+      "evidence": "Clay pit registration pit.clay.yellow (Loader_Worldgen.java L595) migrated by D105 (stable candidate replay + colored streams); verified against the audit clayPits entry.",
+      "testEvidence": [
+        "OverworldColoredClayPitsTest",
+        "ClayPitShapeTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/planet.rocks-dba7a7b6d7df7a6d",
@@ -90375,7 +91911,16 @@
       "kind": "worldgen-registration:WorldgenBushes",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 633,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Overworld registration plant.bush (Loader_Worldgen.java L633) is part of the plants slice migrated by D097; modern catalog gt6modern:overworld_surface_plants. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/plant.glowtus-94fa18b41d08a795",
@@ -90384,7 +91929,16 @@
       "kind": "worldgen-registration:WorldgenGlowtus",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 632,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Overworld registration plant.glowtus (Loader_Worldgen.java L632) is part of the plants slice migrated by D097; modern catalog gt6modern:overworld_surface_plants. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/river.magnetite-22a114168402861f",
@@ -90393,7 +91947,16 @@
       "kind": "worldgen-registration:WorldgenBlackSand",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 581,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration river.magnetite (Loader_Worldgen.java L581) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/river.riverwater-703b41e75ac7de82",
@@ -90402,7 +91965,16 @@
       "kind": "worldgen-registration:WorldgenRiver",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 577,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration river.riverwater (Loader_Worldgen.java L577) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/sticks-ce499446b524db0d",
@@ -90411,7 +91983,16 @@
       "kind": "worldgen-registration:WorldgenSticks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 630,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_plants",
+      "decision": "D097",
+      "evidence": "Overworld registration sticks (Loader_Worldgen.java L630) is part of the plants slice migrated by D097; modern catalog gt6modern:overworld_surface_plants. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/stonelayers-f9fb977b7a0b556e",
@@ -90429,7 +92010,16 @@
       "kind": "worldgen-registration:WorldgenSwamp",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 578,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration swamp.dirtywater (Loader_Worldgen.java L578) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/swamp.turf-c813314ec457b493",
@@ -90438,7 +92028,16 @@
       "kind": "worldgen-registration:WorldgenTurf",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 582,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_surface_waters",
+      "decision": "D097",
+      "evidence": "Overworld registration swamp.turf (Loader_Worldgen.java L582) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "OverworldDecorCatalogsTest",
+        "Gt6WorldgenTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.bluemahoe-8b346529bd54d2da",
@@ -90447,7 +92046,16 @@
       "kind": "worldgen-registration:WorldgenTreeBlueMahoe",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 611,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.bluemahoe (Loader_Worldgen.java L611) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.bluespruce-f34ee2cc1f6a9a53",
@@ -90456,7 +92064,16 @@
       "kind": "worldgen-registration:WorldgenTreeBlueSpruce",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 616,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.bluespruce (Loader_Worldgen.java L616) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.cinnamon-32a212af96a99c49",
@@ -90465,7 +92082,16 @@
       "kind": "worldgen-registration:WorldgenTreeCinnamon",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 613,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.cinnamon (Loader_Worldgen.java L613) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.coconut-1cd19738058ca985",
@@ -90474,7 +92100,16 @@
       "kind": "worldgen-registration:WorldgenTreeCoconut",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 614,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.coconut (Loader_Worldgen.java L614) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.hazel-f0597f8354d9a6a5",
@@ -90483,7 +92118,16 @@
       "kind": "worldgen-registration:WorldgenTreeHazel",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 612,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.hazel (Loader_Worldgen.java L612) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.maple-3b352e6408630a8b",
@@ -90492,7 +92136,16 @@
       "kind": "worldgen-registration:WorldgenTreeMaple",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 609,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.maple (Loader_Worldgen.java L609) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.rainbowood-74ad72c4ea4a7fb9",
@@ -90501,7 +92154,16 @@
       "kind": "worldgen-registration:WorldgenTreeRainbowood",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 615,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.rainbowood (Loader_Worldgen.java L615) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.rubber-30730d26bc3983ce",
@@ -90510,7 +92172,16 @@
       "kind": "worldgen-registration:WorldgenTreeRubber",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 608,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.rubber (Loader_Worldgen.java L608) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tree.willow-e53ba1ad88602b6f",
@@ -90519,7 +92190,16 @@
       "kind": "worldgen-registration:WorldgenTreeWillow",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 610,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:overworld_trees",
+      "decision": "D097",
+      "evidence": "Overworld registration tree.willow (Loader_Worldgen.java L610) is part of the trees slice migrated by D097; modern catalog gt6modern:overworld_trees. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "testEvidence": [
+        "TreeShapePlannerTest",
+        "OverworldDecorCatalogsTest",
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/tropics.bumblehives-1b44f337191dbfc9",
@@ -90562,7 +92242,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 660,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template tropics.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "worldgen/twilight.bumblehives-8d8223d8940cc5d7",
@@ -91319,7 +93006,14 @@
       "kind": "worldgen-registration:WorldgenStone",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 657,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:stone_blob_templates",
+      "decision": "T128-WORLDGEN-1",
+      "evidence": "Stone-blob config template twilight.stone. mirrors the existing T127G stone-blob/default-disabled rulings (sb-657..660 PHASE_13 for foreign dims; dd-655/656 for the default-disabled overworld/nether templates).",
+      "testEvidence": [
+        "T128WorldgenAdjTest"
+      ],
+      "reviewSource": "t128-worldgen-adj-1"
     },
     {
       "sourceEntryKey": "items/behavior_arrow-ce68e64a4e90f854",
