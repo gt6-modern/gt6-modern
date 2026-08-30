@@ -19,8 +19,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Pattern;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /** Locks the source-local T128 Woods audit without overstating unimplemented base content. */
@@ -46,7 +44,18 @@ class T128RecipesWoodsResolutionTest {
     private static final Set<Integer> BASE_BLOCKED_LINES = union(
         FIREPROOF_GT_LINES, GT_TREE_LINES, UNREACHABLE_SQUEEZER_LINES, WOOD_DICTIONARY_LINES
     );
-    private static final Pattern EXTERNAL_BATCH_FILE = Pattern.compile("01[2-6]-.*\\.json");
+    private static final String EXTERNAL_RESOLUTION_SNAPSHOT =
+        "tools/migration/src/test/resources/t128/external-resolutions-012-016-444b3fd.json";
+    private static final String EXTERNAL_RESOLUTION_HEAD =
+        "444b3fdede71622b0d9fe844cf320fc6c16167d5";
+    private static final Map<String, Integer> EXTERNAL_BATCH_COUNTS = Map.of(
+        "012-t128-modern-replacement.json", 73,
+        "013-t128-phase13-compat.json", 116,
+        "014-t128-machine-closing.json", 11,
+        "015-t128-worldgen-adj.json", 185,
+        "016-t128-worldgen-adj-2.json", 4
+    );
+    private static final int EXTERNAL_KEY_COUNT = 389;
 
     private final Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
 
@@ -149,14 +158,29 @@ class T128RecipesWoodsResolutionTest {
         );
         assertTrue(disjoint(owned, deformation), "Woods keys must not duplicate resolution 009");
 
-        Path resolutions = root.resolve("migration/resolutions");
-        try (Stream<Path> files = Files.list(resolutions)) {
-            for (Path file : files.filter(path -> EXTERNAL_BATCH_FILE.matcher(
-                path.getFileName().toString()).matches()).toList()) {
-                assertTrue(disjoint(owned, resolutionKeys(load(file))),
-                    "Woods keys must not duplicate external batch " + file.getFileName());
-            }
+        JsonObject snapshot = load(EXTERNAL_RESOLUTION_SNAPSHOT);
+        assertEquals(1, snapshot.get("schemaVersion").getAsInt());
+        assertEquals(EXTERNAL_RESOLUTION_HEAD, snapshot.get("sourceHead").getAsString());
+
+        Map<String, Integer> observedCounts = new HashMap<>();
+        int observedTotal = 0;
+        for (JsonObject batch : objects(snapshot.getAsJsonArray("batches"))) {
+            int entryCount = batch.get("entryCount").getAsInt();
+            observedCounts.put(batch.get("file").getAsString(), entryCount);
+            observedTotal += entryCount;
         }
+        assertEquals(EXTERNAL_BATCH_COUNTS, observedCounts);
+        assertEquals(EXTERNAL_KEY_COUNT, observedTotal);
+
+        JsonArray externalKeySnapshot = snapshot.getAsJsonArray("sourceEntryKeys");
+        Set<String> externalKeys = new HashSet<>();
+        for (JsonElement key : externalKeySnapshot) {
+            externalKeys.add(key.getAsString());
+        }
+        assertEquals(EXTERNAL_KEY_COUNT, externalKeySnapshot.size());
+        assertEquals(EXTERNAL_KEY_COUNT, externalKeys.size(), "external snapshot keys must be unique");
+        assertTrue(disjoint(owned, externalKeys),
+            "Woods keys must not duplicate the locked resolution 012-016 key snapshot");
     }
 
     @Test

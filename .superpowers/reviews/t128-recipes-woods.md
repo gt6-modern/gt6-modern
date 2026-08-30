@@ -10,7 +10,8 @@
 
 - 新增 `migration/resolutions/024-t128-recipes-woods.json`，只终态关闭经逐项证明的 15 条纯可选外模配方：Forestry 12 条（L104–117）与 Railcraft/Immersive Engineering 3 条（L157/L158/L172），全部为 `PHASE_13_COMPAT`。
 - 新增确定性草拟脚本 `tools/migration/scripts/generate-woods-resolutions.ps1`。脚本显式审计全部 71 条 Woods source keys，但只输出上述 15 条；其余 56 条没有已存在的 proven slice，保持 `UNREVIEWED`，不冒充 `PARTIALLY_MIGRATED`。
-- 新增 `T128RecipesWoodsResolutionTest`，锁定 sourcePath、71/15/56 边界、五类 blocker、current-main reachability、旧版可选模组 gate、WoodDictionary 产量/工具变量、009 与外部 012–016 无重叠。
+- 新增 `T128RecipesWoodsResolutionTest`，锁定 sourcePath、71/15/56 边界、五类 blocker、current-main reachability、旧版可选模组 gate、WoodDictionary 产量/工具变量及 resolution 009 无重叠。
+- 新增 batch-local 测试快照 `external-resolutions-012-016-444b3fd.json`：固定其他作者 PR #62 exact head 的 389 个唯一 source keys 与 `73/116/11/185/4` 分批计数；测试要求快照非空、计数和版本均精确匹配，并断言 Woods 15-key set overlap 为 `0`，不依赖候选 checkout 中并不存在的 012–016 文件。
 
 审计分桶（全部来自 T120 inventory 与 pinned source 逐行核对）：
 
@@ -49,10 +50,11 @@ None. 本批只做诚实裁定；没有改变运行时、配方值或木种语�
 
 - `generate-woods-resolutions.ps1` 双跑 SHA-256 一致：`C7465C4520927ACB31261A8305A8DB7DFAE6EB1696BCBB4DE8505590D9075F76`。
 - PowerShell 静态核对：Woods inventory `71`；resolution 024 `15`；residual `56`；15/15 keys 均属于唯一 sourcePath；与 resolution 009 overlap `0`。
-- 控制者放行本机共享 Temurin 21 后，`:migration-tools:generateSemanticCoverage`、`:migration-tools:test --tests org.gt6modern.tools.migration.T128RecipesWoodsResolutionTest`、`:migration-tools:verifySemanticCoverage` 三项均通过；generate/verify digest 同为 `fe54806929970fb227d82dab970be426917e39ff534ddab77cf588e383f65162`。
+- 修复外部 overlap 非死断言后，以控制者放行的本机共享 Temurin 21 重跑 `:migration-tools:generateSemanticCoverage`、`:migration-tools:test --tests org.gt6modern.tools.migration.T128RecipesWoodsResolutionTest`、`:migration-tools:verifySemanticCoverage`，三项均通过；generate/verify digest 同为 `fe54806929970fb227d82dab970be426917e39ff534ddab77cf588e383f65162`。
 - 官方生成结果相对候选提交恰改 15 个键，唯一 sourcePath 为 Woods，全部为 `PHASE_13_COMPAT`；其余 56 个 Woods keys 仍为 `UNREVIEWED`。ledger SHA-256 为 `27235E4050813D0C23B00633D13EF651A587B50624E765CAE019B69C1B01F880`，summary SHA-256 为 `58BD7DB1C91CDA56A6017EF1DD7B302113B55C087C24349E7025B01870F33993`。
 - Summary delta：terminal `4180 -> 4195`，partial 保持 `2999`，unreviewed `21940 -> 21925`，recipes terminal `0 -> 15`，recipes unreviewed `1460 -> 1445`，`PHASE_13_COMPAT` `298 -> 313`。
-- 2026-08-31 刷新其他作者开放堆叠 PR：PR #62 head `444b3fdede71622b0d9fe844cf320fc6c16167d5`；该 head 的 resolution 012/013/014/015/016 分别为 `73/116/11/185/4` 条，与 Woods 15-key set 的 overlap 均为 `0`。
+- 2026-08-31 live audit：从其他作者开放堆叠 PR #62 exact head `444b3fdede71622b0d9fe844cf320fc6c16167d5` 读取 resolution 012/013/014/015/016，分别为 `73/116/11/185/4` 条，共 389 个唯一 keys，与 Woods 15-key set 的 overlap 均为 `0`。
+- 本地 overlap 守卫不读取候选 checkout 中缺失的外部 resolution 文件；它读取上述 exact-head 导出的 batch-local 389-key 快照（SHA-256 `275857D3F2496A056081CF2A5E611A6719814217797658AC38BA768D07CEAFFB`），并强制断言 schema、head、逐批计数、总数、唯一性与 overlap，避免空循环通过。
 
 ## Documentation updated
 
