@@ -74,6 +74,18 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     Gt6Blocks.oreBlocks().get(family.smallDeepslateId()).get()
                 );
             }
+            if (family.hasGravelSmallOre()) {
+                staticMaterialOre(
+                    family.gravelSmallId(),
+                    Gt6Blocks.oreBlocks().get(family.gravelSmallId()).get()
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                staticMaterialOre(
+                    family.sandSmallId(),
+                    Gt6Blocks.oreBlocks().get(family.sandSmallId()).get()
+                );
+            }
             if (family.hasNetherrackSmallOre()) {
                 staticMaterialOre(
                     family.netherrackSmallId(),

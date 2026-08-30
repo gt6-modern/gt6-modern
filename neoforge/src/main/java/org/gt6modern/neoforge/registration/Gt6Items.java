@@ -557,6 +557,18 @@ public final class Gt6Items {
                     SMALL_ORE_ITEMS.get(family.smallDeepslateId())
                 );
             }
+            if (family.hasGravelSmallOre()) {
+                items.put(
+                    family.gravelSmallId(),
+                    SMALL_ORE_ITEMS.get(family.gravelSmallId())
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                items.put(
+                    family.sandSmallId(),
+                    SMALL_ORE_ITEMS.get(family.sandSmallId())
+                );
+            }
             if (family.hasNetherrackSmallOre()) {
                 items.put(
                     family.netherrackSmallId(),
