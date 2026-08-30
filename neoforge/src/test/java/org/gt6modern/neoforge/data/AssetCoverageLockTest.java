@@ -132,24 +132,34 @@ class AssetCoverageLockTest {
                 identical.put(key, value);
             }
         });
-        // T127H-ASSET-COVERAGE census: the only zh==en surface is the
-        // legacy material proper-noun catalog (untranslated by design so
-        // far - T120/T127H terminology review backlog). T127H-TERMS batches:
-        // 214 (1354 -> 1140), +300 (1140 -> 840), +300 (840 -> 540),
-        // +300 (540 -> 240); the
-        // translated floor prevents silent regression.
-        assertEquals(240, identical.size(), "untranslated zh_cn backlog size");
-        identical.keySet().forEach(key -> assertTrue(
-            key.startsWith("material.gt6modern."),
-            () -> "untranslated outside the material domain: " + key
-        ));
+        // T127H-TERMS terminal state after five batches (214 + 300 + 300 +
+        // 300 + 226 = 1340 translated): the zh==en surface is EXACTLY the
+        // 14-element superheavy whitelist. Their standard Simplified Chinese
+        // names need CJK-extension glyphs that the vanilla font cannot
+        // render (tofu), so they keep the English fallback per the captain
+        // font-safety ruling (2026-08-30, recorded with the batch-5 PR);
+        // upgrade when a client CJK-ext font policy exists.
+        java.util.Set<String> superheavyWhitelist = java.util.Set.of(
+            "material.gt6modern.bohrium", "material.gt6modern.dubnium",
+            "material.gt6modern.seaborgium", "material.gt6modern.rutherfordium",
+            "material.gt6modern.hassium", "material.gt6modern.darmstadtium",
+            "material.gt6modern.roentgenium", "material.gt6modern.meitnerium",
+            "material.gt6modern.nihonium", "material.gt6modern.flerovium",
+            "material.gt6modern.flerovium_298", "material.gt6modern.livermorium",
+            "material.gt6modern.moscovium", "material.gt6modern.oganesson"
+        );
+        assertEquals(
+            superheavyWhitelist,
+            identical.keySet(),
+            "zh_cn==en_us must be exactly the 14-element superheavy font whitelist"
+        );
         long translatedMaterials = EN.keySet().stream()
             .filter(key -> key.startsWith("material.gt6modern."))
             .filter(key -> !EN.get(key).equals(ZH.get(key)))
             .count();
         assertTrue(
-            translatedMaterials >= 1100,
-            () -> "translated material.gt6modern.* floor 1100, measured " + translatedMaterials
+            translatedMaterials >= 1300,
+            () -> "translated material.gt6modern.* floor 1300, measured " + translatedMaterials
         );
     }
 

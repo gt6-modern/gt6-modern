@@ -1492,6 +1492,258 @@ public final class StarterTranslations {
             case "workers_alloy" -> "工人合金";
             case "yellorite" -> "黄铀矿";
             case "yellorium" -> "黄铀";
+            // T127H-TERMS batch 5 (final): the remaining 226 terms -
+            // T120/legacy reviewed terms never mirrored at the material.*
+            // level, potassium salt series, simple organics/plastics,
+            // foods/waters, the seven technical.* legacy MT placeholders
+            // (圆石/水晶/空/空值/有机物/精炼铁/未知 - catalog entries with
+            // tooltip visibility), adjudicated mod nouns (alloys, meteoric
+            // steels, hexorium variants, Aether/Betweenlands/Thaumcraft
+            // woods and gems) and the last hypothetical superheavies with
+            // the IUPAC i-elision parse. The 14 REAL superheavy elements
+            // whose standard zh names need CJK-ext glyphs stay on the
+            // English fallback per the captain font-safety ruling:
+            //   bohrium
+            //   darmstadtium
+            //   dubnium
+            //   flerovium
+            //   flerovium_298
+            //   hassium
+            //   livermorium
+            //   meitnerium
+            //   moscovium
+            //   nihonium
+            //   oganesson
+            //   roentgenium
+            //   rutherfordium
+            //   seaborgium
+            // Backlog 240 -> 0 (14 whitelisted).
+            case "alumite" -> "阿卢米特";
+            case "arcane_ashes" -> "奥术灰烬";
+            case "arcane_compound" -> "奥术化合物";
+            case "aredrite" -> "阿雷德矿";
+            case "asbestos" -> "石棉";
+            case "asphalt" -> "沥青";
+            case "astral_silver" -> "星辉银";
+            case "autumnwood" -> "秋木";
+            case "bakelite" -> "电木";
+            case "bibitrium" -> "二二三号元素";
+            case "biennbium" -> "二九二号元素";
+            case "bienntrium" -> "二九三号元素";
+            case "bihexbium" -> "二六二号元素";
+            case "bihextrium" -> "二六三号元素";
+            case "binilbium" -> "二零二号元素";
+            case "biniltrium" -> "二零三号元素";
+            case "bioctbium" -> "二八二号元素";
+            case "biocttrium" -> "二八三号元素";
+            case "bipentbium" -> "二五二号元素";
+            case "bipenttrium" -> "二五三号元素";
+            case "biquadbium" -> "二四二号元素";
+            case "biquadtrium" -> "二四三号元素";
+            case "biseptbium" -> "二七二号元素";
+            case "bisepttrium" -> "二七三号元素";
+            case "bismuth" -> "铋";
+            case "bitribium" -> "二三二号元素";
+            case "bitritrium" -> "二三三号元素";
+            case "biunbium" -> "二一二号元素";
+            case "biuntrium" -> "二一三号元素";
+            case "blue_spruce" -> "蓝云杉木";
+            case "blue_topaz" -> "蓝托帕石";
+            case "brown_limonite" -> "褐铁矿";
+            case "carmot" -> "卡莫特矿";
+            case "cd_in_ag_alloy" -> "镉铟银合金";
+            case "clay_brown" -> "棕黏土";
+            case "clay_compound" -> "黏土混合物";
+            case "clay_red" -> "红黏土";
+            case "coal" -> "煤";
+            case "coal_coke" -> "焦炭";
+            case "construction_foam" -> "建筑泡沫";
+            case "craponite" -> "克拉波尼特";
+            case "crimsonwood" -> "绯红木";
+            case "crystal_matrix" -> "晶体矩阵";
+            case "crystalline_alloy" -> "晶体合金";
+            case "crystalline_pink_slime" -> "晶体粉红黏液";
+            case "cyanite" -> "青晶石";
+            case "diamantine" -> "钻石合金";
+            case "dilithium" -> "二锂";
+            case "dolamide" -> "多拉迈德";
+            case "electrotine_alloy" -> "电石合金";
+            case "electrum_flux" -> "通量琥珀金";
+            case "elvorium" -> "埃尔沃姆";
+            case "emeradic" -> "艾默拉迪克";
+            case "energetic_silver" -> "聚能银";
+            case "energium_cyan" -> "能量青晶";
+            case "energium_red" -> "能量红晶";
+            case "etherealwood" -> "缥缈木";
+            case "farnsium" -> "法恩西姆";
+            case "ferrite" -> "铁氧体";
+            case "figwood" -> "无花果木";
+            case "firestone" -> "火石";
+            case "fish_cooked" -> "熟鱼";
+            case "fish_raw" -> "生鱼";
+            case "fish_rotten" -> "腐鱼";
+            case "forcicium" -> "原力晶体";
+            case "forcillium" -> "原力矿";
+            case "frezarite" -> "弗雷扎矿";
+            case "goldwood" -> "金木";
+            case "gravitite" -> "重力石";
+            case "greenheart" -> "绿心木";
+            case "gypsum" -> "石膏";
+            case "hard_plastic" -> "硬塑料";
+            case "hazelnut" -> "榛子";
+            case "helium_3" -> "氦-3";
+            case "helium_neon" -> "氦氖混合";
+            case "hellbark" -> "地狱皮木";
+            case "hematite" -> "赤铁矿";
+            case "hepatizon" -> "肝铜";
+            case "hexorium_black" -> "黑六索矿";
+            case "hexorium_blue" -> "蓝六索矿";
+            case "hexorium_green" -> "绿六索矿";
+            case "hexorium_red" -> "红六索矿";
+            case "hexorium_white" -> "白六索矿";
+            case "hydrated_coal" -> "含水煤";
+            case "hydrogen_borate" -> "硼酸";
+            case "iodine_salt" -> "碘盐";
+            case "japanese_maple" -> "日本枫木";
+            case "kepler22b_rock" -> "开普勒22b岩石";
+            case "live_root" -> "活根";
+            case "lubricant" -> "润滑剂";
+            case "mac_guffium" -> "麦高芬元素";
+            case "meat_cooked" -> "熟肉";
+            case "meat_raw" -> "生肉";
+            case "meat_rotten" -> "腐肉";
+            case "melodic_alloy" -> "律动合金";
+            case "mendelevium" -> "钔";
+            case "meteoflame_black_steel" -> "黑陨焰钢";
+            case "meteoflame_blue_steel" -> "蓝陨焰钢";
+            case "meteoflame_red_steel" -> "红陨焰钢";
+            case "meteoflame_steel" -> "陨焰钢";
+            case "meteoric_black_steel" -> "陨质黑钢";
+            case "meteoric_blue_steel" -> "陨质蓝钢";
+            case "meteoric_red_steel" -> "陨质红钢";
+            case "mingrade" -> "明级";
+            case "mithril" -> "秘银";
+            case "muspelheim_power" -> "穆斯贝尔海姆之力";
+            case "neodymium" -> "钕";
+            case "niflheim_power" -> "尼福尔海姆之力";
+            case "nikoline_alloy" -> "尼古拉合金";
+            case "nikolite" -> "尼古拉石";
+            case "nobelium" -> "锘";
+            case "ogrewood" -> "食人魔木";
+            case "olivewood" -> "橄榄木";
+            case "osmium_elemental" -> "元素锇";
+            case "oureclase" -> "欧雷矿";
+            case "padauk" -> "缅茄木";
+            case "palis" -> "帕利斯";
+            case "peanut_wood" -> "花生木";
+            case "peat_bituminous" -> "沥青质泥炭";
+            case "peridot" -> "橄榄石";
+            case "petrified_wood" -> "化石木";
+            case "pez" -> "PEZ糖";
+            case "pig_iron" -> "生铁";
+            case "pink_ivory" -> "粉红象牙木";
+            case "plastic" -> "塑料";
+            case "platinum_group_sludge" -> "铂族泥浆";
+            case "porcelain" -> "瓷器";
+            case "potassium_aluminate" -> "铝酸钾";
+            case "potassium_bisulfate" -> "硫酸氢钾";
+            case "potassium_carbonate" -> "碳酸钾";
+            case "potassium_fluoride" -> "氟化钾";
+            case "potassium_heptafluorotantalate" -> "七氟钽酸钾";
+            case "potassium_hydroxide" -> "氢氧化钾";
+            case "potassium_nitrate" -> "硝酸钾";
+            case "potassium_persulfate" -> "过硫酸钾";
+            case "potassium_pyrosulfate" -> "焦硫酸钾";
+            case "potassium_sulfate" -> "硫酸钾";
+            case "potassium_sulfide" -> "硫化钾";
+            case "potassium_sulfite" -> "亚硫酸钾";
+            case "prismarine" -> "海晶石";
+            case "prismarine_dark" -> "暗海晶石";
+            case "purpleheart" -> "紫心木";
+            case "pvc" -> "聚氯乙烯";
+            case "rainbow_eucalyptus" -> "彩虹桉木";
+            case "rainbowood" -> "彩虹木";
+            case "rare_earth" -> "稀土";
+            case "red_steel" -> "红钢";
+            case "redstone" -> "红石";
+            case "sea_water" -> "海水";
+            case "silver_pine" -> "银松木";
+            case "sky_stone" -> "天空石";
+            case "skyroot" -> "天根木";
+            case "sluice_sand" -> "淘洗砂";
+            case "soylent_green" -> "索伦特绿";
+            case "space_stone" -> "太空石";
+            case "sperrylite" -> "砷铂矿";
+            case "stellar_alloy" -> "星辰合金";
+            case "stolzite" -> "钨铅矿";
+            case "sugilite" -> "苏纪石";
+            case "sulfur" -> "硫";
+            case "sunny_quartz" -> "阳光石英";
+            case "syzgium" -> "蒲桃木";
+            case "talc" -> "滑石";
+            case "technical/cobblestone" -> "圆石";
+            case "technical/crystal" -> "水晶";
+            case "technical/empty" -> "空";
+            case "technical/null" -> "空值";
+            case "technical/organic" -> "有机物";
+            case "technical/refined_iron" -> "精炼铁";
+            case "technical/unknown" -> "未知";
+            case "teflon" -> "特氟龙";
+            case "titania_rock" -> "天卫三岩石";
+            case "towerwood" -> "塔木";
+            case "tribibium" -> "三二二号元素";
+            case "tribitrium" -> "三二三号元素";
+            case "triennbium" -> "三九二号元素";
+            case "trienntrium" -> "三九三号元素";
+            case "trihexbium" -> "三六二号元素";
+            case "trihextrium" -> "三六三号元素";
+            case "trinilbium" -> "三零二号元素";
+            case "triniltrium" -> "三零三号元素";
+            case "trinitanium" -> "特里尼坦";
+            case "trioctbium" -> "三八二号元素";
+            case "triocttrium" -> "三八三号元素";
+            case "tripentbium" -> "三五二号元素";
+            case "tripenttrium" -> "三五三号元素";
+            case "triquadbium" -> "三四二号元素";
+            case "triquadtrium" -> "三四三号元素";
+            case "trisepttrium" -> "三七三号元素";
+            case "tritribium" -> "三三二号元素";
+            case "tritritrium" -> "三三三号元素";
+            case "triunbium" -> "三一二号元素";
+            case "triuntrium" -> "三一三号元素";
+            case "tungstate" -> "钨酸盐";
+            case "tungstensteel" -> "钨钢";
+            case "ultimet" -> "极限合金";
+            case "unbibium" -> "一二二号元素";
+            case "unbitrium" -> "一二三号元素";
+            case "unennbium" -> "一九二号元素";
+            case "unenntrium" -> "一九三号元素";
+            case "unhexbium" -> "一六二号元素";
+            case "unhextrium" -> "一六三号元素";
+            case "unoctbium" -> "一八二号元素";
+            case "unocttrium" -> "一八三号元素";
+            case "unpenttrium" -> "一五三号元素";
+            case "unquadbium" -> "一四二号元素";
+            case "unquadtrium" -> "一四三号元素";
+            case "unseptbium" -> "一七二号元素";
+            case "unsepttrium" -> "一七三号元素";
+            case "untribium" -> "一三二号元素";
+            case "untritrium" -> "一三三号元素";
+            case "ununennium" -> "一一九号元素";
+            case "vanadium_pentoxide" -> "五氧化二钒";
+            case "vivid_alloy" -> "鲜活合金";
+            case "volcanic_ashes" -> "火山灰";
+            case "warpedwood" -> "诡异木";
+            case "water_dirty" -> "污水";
+            case "water_distilled" -> "蒸馏水";
+            case "weedwood" -> "杂草木";
+            case "white_cedar" -> "白雪松木";
+            case "white_elm" -> "白榆木";
+            case "whitebeam" -> "白面子木";
+            case "wyvernwood" -> "飞龙木";
+            case "yellow_limonite" -> "沼铁矿";
+            case "zanite" -> "赞尼特";
+            case "zebrawood" -> "斑马木";
             default -> fallback;
         };
     }
