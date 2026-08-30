@@ -10,6 +10,7 @@ import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.material.ThermalProperties;
@@ -28,9 +29,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        assertProfile(OnyxJadeMaterials.JADE, StaticMaterialTextureSet.METALLIC, "FF64FF7D");
+        assertProfile(OnyxJadeMaterials.ONYX_RED, StaticMaterialTextureSet.METALLIC, "FFFF584D");
+        assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

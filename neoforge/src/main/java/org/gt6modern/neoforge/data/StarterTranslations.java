@@ -2478,6 +2478,12 @@ public final class StarterTranslations {
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
+            // T127G random-gem Jade/Onyx extension. The canonical ids keep
+            // the two legacy Onyx colours distinct; alias "Onyx" remains
+            // evidence rather than a third material identity.
+            case "jade" -> "翡翠";
+            case "onyx_red" -> "红玛瑙";
+            case "onyx_black" -> "黑玛瑙";
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
             // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
             // chineseMaterialName so both paths render the same name.
