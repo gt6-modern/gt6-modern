@@ -68,7 +68,7 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 ))).add(ResourceKey.create(Registries.ITEM, family.netherrackOreId()));
             }
             // T127G task 6 (D092): the legacy oreSmall prefix maps to the
-            // c:small_ores/<material> family (both host variants).
+            // c:small_ores/<material> family in deterministic declared-host order.
             if (!family.smallOreIds().isEmpty()) {
                 var smallOreTag = net.minecraft.tags.TagKey.create(
                     Registries.ITEM,
