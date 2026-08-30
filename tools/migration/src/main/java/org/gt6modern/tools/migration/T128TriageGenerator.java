@@ -296,6 +296,30 @@ public final class T128TriageGenerator {
         if (!legacyId.startsWith("textures/") || !legacyId.endsWith(".png")) {
             return Decision.human("non-texture asset; no triage rule");
         }
+        // R2 path-ownership rule: legacy FORM-SET texture files live under
+        // materialicons/<SET>/<form>.png (one overlay pair per legacy
+        // TextureSet, e.g. oreBedrock/gemLegendary) - they encode a FORM,
+        // not a material identity, and must never be decomposed by the
+        // form-prefix rule (the #53 R2 finding: all 164 form-prefix hits
+        // were such files mis-matched as ore+bedrock / gem+legendary).
+        if (legacyId.startsWith("textures/items/materialicons/")
+                || legacyId.startsWith("textures/blocks/materialicons/")) {
+            return Decision.human(
+                "legacy form-set texture (materialicons/<set>/<form>); owned by the"
+                    + " material form-asset batch - a form file, not a decomposable"
+                    + " prefix+material identity"
+            );
+        }
+        // R2: machine-domain art (e.g. the grindstone stone/overlay pair)
+        // belongs to the machine visual surface even when the stem ('stone')
+        // collides with a material symbol.
+        if (legacyId.startsWith("textures/blocks/machines/")
+                || legacyId.startsWith("textures/items/machines/")) {
+            return Decision.human(
+                "machine-domain texture; deferred to the machine visual batch"
+                    + " (path ownership beats stem/symbol matching)"
+            );
+        }
         String stem = legacyId.substring(legacyId.lastIndexOf('/') + 1,
             legacyId.length() - ".png".length());
         boolean overlay = stem.endsWith("_OVERLAY");
