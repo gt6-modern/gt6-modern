@@ -88,6 +88,9 @@ public final class Gt6SaplingBlock extends BushBlock implements BonemealableBloc
         BlockPos pos,
         RandomSource random
     ) {
+        if (!level.isAreaLoaded(pos, 1)) {
+            return;
+        }
         // BlockBaseSapling L100-L103: keep the short-circuit RNG order.
         int light = level.getMaxLocalRawBrightness(pos.above());
         if (light < TreeGrowthCycle.REQUIRED_LIGHT) {
@@ -106,13 +109,14 @@ public final class Gt6SaplingBlock extends BushBlock implements BonemealableBloc
         BlockState state,
         RandomSource random
     ) {
-        if (!state.is(this)) {
+        BlockState liveState = level.getBlockState(pos);
+        if (!liveState.is(this) || !liveState.equals(state)) {
             return false;
         }
-        return switch (TreeGrowthCycle.actionForStage(state.getValue(STAGE))) {
+        return switch (TreeGrowthCycle.actionForStage(liveState.getValue(STAGE))) {
             case ADVANCE_STAGE -> level.setBlock(
                 pos,
-                state.setValue(STAGE, TreeGrowthCycle.MATURE_STAGE),
+                liveState.setValue(STAGE, TreeGrowthCycle.MATURE_STAGE),
                 Block.UPDATE_CLIENTS
             );
             case GROW_TREE -> growTree(level, pos, random);

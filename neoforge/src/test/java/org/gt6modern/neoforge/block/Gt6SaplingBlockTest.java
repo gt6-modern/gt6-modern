@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -64,6 +66,22 @@ class Gt6SaplingBlockTest {
             "randomTick", BlockState.class, ServerLevel.class,
             net.minecraft.core.BlockPos.class, RandomSource.class
         );
+    }
+
+    @Test
+    void randomTickChecksLoadedAreaBeforeBrightnessAndRandom() throws Exception {
+        String source = Files.readString(Path.of(
+            System.getProperty("gt6modern.repoRoot"),
+            "neoforge/src/main/java/org/gt6modern/neoforge/block/Gt6SaplingBlock.java"
+        ));
+        int loadedArea = source.indexOf("if (!level.isAreaLoaded(pos, 1))");
+        int brightness = source.indexOf("level.getMaxLocalRawBrightness(pos.above())");
+        int randomRoll = source.indexOf(
+            "random.nextInt(TreeGrowthCycle.RANDOM_TICK_DIVISOR)"
+        );
+        assertTrue(loadedArea >= 0, "missing loaded-area guard");
+        assertTrue(loadedArea < brightness, "loaded-area guard must precede brightness");
+        assertTrue(brightness < randomRoll, "brightness gate must precede random consumption");
     }
 
     @Test
