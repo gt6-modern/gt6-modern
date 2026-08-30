@@ -58,10 +58,10 @@ class RandomSmallGemOresTest {
         // current small-ore registrations can resolve.
         List<String> expected = List.of(
             "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "peridot", "amethyst",
+            "blue_topaz", "tanzanite", "peridot", "opal", "amethyst",
             "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "almandine", "andradite", "grossular",
+            "bixbite", "maxixe", "amazonite", "almandine", "andradite", "grossular",
             "pyrope", "spessartine", "uvarovite"
         );
         assertEquals(expected, RandomSmallGemOres.MATERIALS.stream()

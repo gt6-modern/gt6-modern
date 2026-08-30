@@ -131,6 +131,32 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void opalAndAmazoniteResourcesAndBilingualNamesAreStable() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Opal Ore", enUs.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("蛋白石矿石", zhCn.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("Amazonite Dust",
+            enUs.get("item.gt6modern.amazonite_dust").getAsString());
+        assertEquals("天河石粉",
+            zhCn.get("item.gt6modern.amazonite_dust").getAsString());
+
+        assertTrue(loadJson(
+            "/assets/gt6modern/blockstates/deepslate_small_opal_ore.json"
+        ).has("variants"));
+        assertTrue(loadJson(
+            "/assets/gt6modern/models/item/amazonite_crushed_tiny.json"
+        ).has("loader"));
+        assertEquals(
+            "gt6modern:sand_small_amazonite_ore",
+            loadJson("/data/gt6modern/loot_table/blocks/sand_small_amazonite_ore.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
     void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
@@ -144,7 +170,8 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_540 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // Opal/Amazonite each add five item-form keys plus six host blocks.
+        int expected = 6_562 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

@@ -664,8 +664,8 @@ along with the remaining Nether large-vein/floor/decor work, stay deferred.
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
 named by `WD.setSmallOre` without changing any catalog definition, Y band,
 amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 96 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 76 from the
 current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
 primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
 eligibility remains the reviewed 39-material D099/D100
@@ -676,6 +676,15 @@ and legacy strengths 0.6/0.8 and 0.4/0.6; Netherrack and End Stone keep pickaxe
 tags and strengths 0.5/0.5 and 1.0/2.0. Loot remains D092's explosion-safe
 self-drop placeholder; the legacy `Drops_SmallOre` gem/crushed selector stays
 with the loot batch.
+
+The Amazonite/Opal material-ready follow-up adds the two L878 amount-1
+definitions without changing planning or dimension semantics. Opal 8312 sorts
+between Peridot and Amethyst; Amazonite 8417 sorts between Maxixe and the
+9101+ garnets in both `OverworldSmallOres` and `RandomSmallGemOres`. The
+current Overworld catalog is therefore 65 definitions (38 fixed/Nikolite plus
+27 registered flag materials). This id order is the shared integration
+contract for the parallel gem batches; concatenating batch order would change
+the legacy shared-random stream.
 
 ## Stone layers (W-F first slice, D093)
 

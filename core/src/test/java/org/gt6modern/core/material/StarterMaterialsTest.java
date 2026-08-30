@@ -58,10 +58,11 @@ class StarterMaterialsTest {
         // + 8 task 8 stone-layer ore primaries (D094)
         // + 5 task 9 inline-site primaries (D096)
         // + 1 task 11 small-ore primary nikolite (D098)
+        // + 2 deferred random-small-gem primaries (Opal/Amazonite)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        assertEquals(162, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -87,7 +88,10 @@ class StarterMaterialsTest {
                         Stream.concat(
                             Stream.concat(
                                 Stream.concat(
-                                    SmallOreMaterials.values().stream(),
+                                    Stream.concat(
+                                        SmallOreMaterials.values().stream(),
+                                        AmazoniteOpalMaterials.values().stream()
+                                    ),
                                     NetherBedrockOreMaterials.values().stream()
                                 ),
                                 Stream.concat(

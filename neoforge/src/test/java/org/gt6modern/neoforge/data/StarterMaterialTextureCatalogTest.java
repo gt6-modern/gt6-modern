@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
@@ -30,7 +31,9 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(AmazoniteOpalMaterials.OPAL, StaticMaterialTextureSet.METALLIC, "7F0000FF");
+        assertProfile(AmazoniteOpalMaterials.AMAZONITE, StaticMaterialTextureSet.METALLIC, "FF47F1AA");
+        assertEquals(162, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

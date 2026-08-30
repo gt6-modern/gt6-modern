@@ -58,9 +58,10 @@ class Gt6BlocksTest {
         // netherrack small carriers (Efrine/Niter already existed).
         // D122 (W-END): +10 family hosts (4 End materials + platinum),
         // +9 endstone small, +14 endstone normal carriers.
-        // The alternate-host closure adds 188 gravel/sand carriers for the
-        // 94-material SMALL_ORE producer union: 494 + 188 = 682.
-        assertEquals(682, Gt6Blocks.oreBlocks().size());
+        // Opal/Amazonite add eight stone/deepslate normal+small carriers;
+        // the 96-material producer union adds 192 gravel/sand carriers:
+        // 494 + 8 + 192 = 694.
+        assertEquals(694, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -81,6 +82,10 @@ class Gt6BlocksTest {
             "gravel_small_copper_ore", "sand_small_copper_ore",
             "gravel_small_efrine_ore", "sand_small_endium_ore",
             "gravel_small_ferberite_ore", "sand_small_ferberite_ore",
+            "opal_ore", "deepslate_small_opal_ore",
+            "gravel_small_opal_ore", "sand_small_opal_ore",
+            "amazonite_ore", "deepslate_small_amazonite_ore",
+            "gravel_small_amazonite_ore", "sand_small_amazonite_ore",
             // T127G-W-I2 (D100): netherrack normal + duplicated bedrock slice.
             "netherrack_diamond_ore", "netherrack_chalcopyrite_ore",
             "netherrack_glowstone_ore", "netherrack_firestone_ore",
@@ -97,9 +102,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(94, families.stream()
+        assertEquals(96, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(94, families.stream()
+        assertEquals(96, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -121,6 +126,12 @@ class Gt6BlocksTest {
         );
         assertSmallOreProperties(
             "sand_small_copper_ore", 0.4F, 0.6F, SoundType.SAND, true
+        );
+        assertSmallOreProperties(
+            "gravel_small_opal_ore", 0.6F, 0.8F, SoundType.GRAVEL, true
+        );
+        assertSmallOreProperties(
+            "sand_small_amazonite_ore", 0.4F, 0.6F, SoundType.SAND, true
         );
         assertSmallOreProperties(
             "netherrack_small_niter_ore", 0.5F, 0.5F, SoundType.STONE, false
@@ -237,9 +248,9 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        // The 40 review-fix gravel/sand carriers are self-dropping, raising
-        // the alt-host total from 148 to 188.
-        assertEquals(3_285, Gt6Blocks.selfDroppingBlockIds().size());
+        // Opal/Amazonite add twelve self-dropping normal/small/alternate
+        // carriers while retaining D092's temporary loot boundary.
+        assertEquals(3_297, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

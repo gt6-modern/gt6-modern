@@ -138,6 +138,11 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G deferred RANDOM_SMALL_GEM_ORE material slice: Opal 8312 and
+        // Amazonite 8417, registered in their exclusive batch catalog.
+        for (Material material : AmazoniteOpalMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {
