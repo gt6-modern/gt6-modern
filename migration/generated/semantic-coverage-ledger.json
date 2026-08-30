@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 11,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -73230,7 +73230,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 104,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:104 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 192 | plate.mat(MT.WaxRefractory, 6) | ST.make(tLog1 , 1, i) | ST.make(tLog2 , 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-105-c19-addrecipe2-a53b6d4689190b0a",
@@ -73239,7 +73246,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 105,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:105 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 32 | plate.mat(MT.WaxRefractory, 1) | ST.make(tPlank1, 1, i) | ST.make(tPlank2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-106-c19-addrecipe2-7f7b0f11a4f04ada",
@@ -73248,7 +73262,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 106,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:106 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 32 | plate.mat(MT.WaxRefractory, 1) | ST.make(tStair1, 1, i) | ST.make(tStair2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-107-c19-addrecipe2-75256d8d00cd3277",
@@ -73257,7 +73278,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 107,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:107 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 32 | plate.mat(MT.WaxRefractory, 1) | ST.make(tSlab1 , 2, i) | ST.make(tSlab2 , 2, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-109-c19-addrecipe2-91611176da7c0dda",
@@ -73266,7 +73294,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 109,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:109 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 192 | foil .mat(MT.WaxRefractory, 24) | ST.make(tLog1 , 1, i) | ST.make(tLog2 , 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-110-c19-addrecipe2-7a99293ff2ce86ad",
@@ -73275,7 +73310,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 110,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:110 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 32 | foil .mat(MT.WaxRefractory, 4) | ST.make(tPlank1, 1, i) | ST.make(tPlank2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-111-c19-addrecipe2-0c42da17d9f2ddc6",
@@ -73284,7 +73326,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 111,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:111 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 24 | foil .mat(MT.WaxRefractory, 3) | ST.make(tStair1, 1, i) | ST.make(tStair2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-112-c19-addrecipe2-54383335d914712a",
@@ -73293,7 +73342,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 112,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:112 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 16 | 16 | foil .mat(MT.WaxRefractory, 2) | ST.make(tSlab1 , 1, i) | ST.make(tSlab2 , 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-114-c19-addrecipe1-c2b59009b622837e",
@@ -73302,7 +73358,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:114 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 192 | ST.make(tLog1 , 1, i) | FL.Potion_FireResistance_1L.make(100) | NF | ST.make(tLog2 , 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-115-c19-addrecipe1-1793bca4d5786efb",
@@ -73311,7 +73374,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:115 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 32 | ST.make(tPlank1, 1, i) | FL.Potion_FireResistance_1L.make( 20) | NF | ST.make(tPlank2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-116-c19-addrecipe1-2489c890b340b22d",
@@ -73320,7 +73390,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 116,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:116 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 24 | ST.make(tStair1, 1, i) | FL.Potion_FireResistance_1L.make( 15) | NF | ST.make(tStair2, 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-117-c19-addrecipe1-d429532afffb3bbf",
@@ -73329,7 +73406,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 117,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:117 is gated by optional Forestry identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 16 | ST.make(tSlab1 , 1, i) | FL.Potion_FireResistance_1L.make( 10) | NF | ST.make(tSlab2 , 1, i)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-122-c19-addrecipe1-2568fbbca52563a6",
@@ -73419,7 +73503,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 157,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:157 is gated by optional Railcraft/Immersive Engineering identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 16 | IL.IE_Treated_Slab .get(1) | FL.Oil_Creosote.make(250) | NF | IL.RC_Tie_Wood.get(1)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-158-c11-addrecipe1-873ddf4c8a262688",
@@ -73428,7 +73519,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 158,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:158 is gated by optional Railcraft/Immersive Engineering identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 16 | IL.Treated_Planks_Slab.get(1) | FL.Oil_Creosote.make(250) | NF | IL.RC_Tie_Wood.get(1)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-172-c11-addrecipe1-d060b191918b3822",
@@ -73437,7 +73535,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Woods.java",
       "sourceLine": 172,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-WOODS/optional-foreign-compat",
+      "evidence": "Loader_Recipes_Woods.java:172 is gated by optional Railcraft/Immersive Engineering identities and has no GT6-owned base-progression output. The call remains Phase 13 soft compatibility; no foreign item is fabricated on current main. Legacy call: T | 0 | 144 | aEntry.mLog | FL.Oil_Creosote.make(1000) | NF | IL.RC_Creosote_Wood.get(1)",
+      "testEvidence": [
+        "T128RecipesWoodsResolutionTest"
+      ],
+      "reviewSource": "t128-recipes-woods"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_woods.java-179-c16-addrecipe1-d27bb1fac35a5572",
