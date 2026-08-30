@@ -7,7 +7,7 @@
 ### Changed
 
 - 新增 `migration/generated/t128-tools-craft-b-audit.json`，逐键记录本分片 10 个 `AdvancedCraftingTool` 注册调用点、现代工具/工具头身份、建议头部材料和三个最小充分 blocker。
-- 新增 `ToolsCraftBAuditTest`，锁定精确 10 键、旧 recipe catalog 调用、动态工具语义、现代身份/状态边界、运行时配方缺失、10 项 `UNREVIEWED` 状态以及全局 semantic ledger/summary 字节不变。
+- 新增 `ToolsCraftBAuditTest`，锁定精确 10 键、旧 recipe catalog 调用、动态工具语义、现代身份/状态边界、运行时配方缺失，以及这 10 项在当前聚合账本中的 `UNREVIEWED`/无 `reviewSource` 状态。
 - 10 项全部为 blocker-only 审计，ready=0；因此没有创建 `migration/resolutions/030-t128-tools-craft-b.json`，没有修改运行时或生成资源，也没有改语义账本。
 
 逐项结论：
@@ -54,12 +54,12 @@ None。本任务没有实现或改变玩法；它只如实记录当前缺口，�
 
 ### Validation
 
-- `gradlew :migration-tools:test --tests org.gt6modern.tools.migration.ToolsCraftBAuditTest --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL`；4 tests，0 failures/errors/skipped。
-- `gradlew test --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 2m 30s`；22 actionable tasks。
-- `gradlew build --console=plain --no-daemon`（与 test 分开调用，JDK 21）：`BUILD SUCCESSFUL in 37s`；48 actionable tasks；`verifySemanticCoverage`、T120/T127A–F 全部 verify 门通过。
+- `gradlew :migration-tools:test --tests org.gt6modern.tools.migration.ToolsCraftBAuditTest --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 14s`；4 tests，0 failures/errors/skipped。
+- `gradlew test --console=plain --no-daemon`（JDK 21）：`BUILD SUCCESSFUL in 24s`；22 actionable tasks；本地 XML 合计 946 tests，0 failures/errors/skipped。
+- `gradlew build --console=plain --no-daemon`（与 test 分开调用，JDK 21）：`BUILD SUCCESSFUL in 32s`；48 actionable tasks；`verifySemanticCoverage`、T120/T127A–F 全部 verify 门通过。
 - `git diff --check`：通过。
 - 审计 SHA-256：`a4a24d2d851cd9374d451b3a79c2704243524af3dd954914f4bc65b39a4d6613`。
-- 全局 `semantic-coverage-ledger.json` SHA-256 仍为 `481c3adf79128e28c84c2160a56399b3832b55a211a26a68ec8ea54a992d400e`；summary 仍为 `6515745f19cd5528f6d73ed8a3da4d987242dde2181c37217ef2b80743585ed6`。
+- `git diff d63fc8daee9b78630eacbbbf02c52ca65921868b..HEAD -- migration/generated/semantic-coverage-ledger.json migration/generated/semantic-coverage-summary.json`：空输出，证明 base→candidate 未修改两个全局聚合物。该比较是本候选提交时的范围证据，不是长期 SHA oracle；其他合法 resolution 可更新聚合物而不应使本分片测试失败。
 - `Test-Path migration/resolutions/030-t128-tools-craft-b.json`：`False`。
 
 ### Documentation updated
@@ -82,5 +82,5 @@ None。本任务没有实现或改变玩法；它只如实记录当前缺口，�
 
 1. 合规清单：✅ 只审计 L341–350 的精确 10 键；✅ 未改 CLAIMS；✅ 未接管 L332–340；✅ 只读固定 legacy；✅ 0 terminal 未创建 resolution030；✅ 10/10 保持 `UNREVIEWED`；✅ 局部测试与全仓 test/build 均通过。
 2. 偏离与原因：无。任务明确为 audit-only，因此未实现 speculative crafting serializer、工具状态组件或固定配方。
-3. 已知风险点：最可能被挑战的是 blocker 分类是否足够细；测试直接锁定旧 source 关键表达式、现代 catalog 状态和运行时 recipe 缺失，分类仅作为当前迁移前置，不冒充未来 runtime contract。
+3. 已知风险点：最可能被挑战的是 blocker 分类是否足够细；测试直接锁定旧 source 关键表达式、现代 catalog 状态、运行时 recipe 缺失及本 10 键状态，分类仅作为当前迁移前置，不冒充未来 runtime contract，也不固定无关聚合物的全局 SHA。
 4. 改进建议：后续工具 recipe 批应把“输入 material component 匹配、handle compatibility、结果双材料状态、save/reload/耐久行为”写成同一组验收条件，避免只生成固定 JSON 后误报 parity。
