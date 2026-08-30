@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 13,
+  "resolutionBatchCount": 14,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -87990,7 +87990,15 @@
       "kind": "worldgen-registration:WorldgenBeacon",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 649,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.beacon (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L649) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.biomes-3151dfe512e7cd79",
@@ -87999,7 +88007,15 @@
       "kind": "worldgen-registration:WorldgenCenterBiomes",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 646,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.biomes (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L646) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.nexus-5a37cac91280a255",
@@ -88008,7 +88024,15 @@
       "kind": "worldgen-registration:WorldgenNexus",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 648,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.nexus (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L648) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.streets-d994c4af503d48d4",
@@ -88017,7 +88041,15 @@
       "kind": "worldgen-registration:WorldgenStreets",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 647,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.streets (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L647) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/center.testing-bd2efced255ff6ed",
@@ -88026,7 +88058,15 @@
       "kind": "worldgen-registration:WorldgenTesting",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 650,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.testing (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L650) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/end.bumblehives-3115a765fa01404a",
@@ -88199,7 +88239,17 @@
       "kind": "worldgen-registration:WorldgenNetherClay",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 599,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.clay.red",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.clay.red (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L599) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherClayFeatureTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.fluid.lava-0a9735248c62ca79",
@@ -88208,7 +88258,17 @@
       "kind": "worldgen-registration:WorldgenFluidSpring",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 797,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:fs-nether.fluid.lava",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row fs-nether.fluid.lava (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L797) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherLavaSpringFeatureTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.nethercrystals-5e7939d2d19c2362",
@@ -88217,7 +88277,16 @@
       "kind": "worldgen-registration:WorldgenNetherCrystals",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 601,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.nethercrystals",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.nethercrystals (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L601) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherCrystalGrowthTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.netherquartz-a5d63c50ab22a82b",
@@ -88226,7 +88295,16 @@
       "kind": "worldgen-registration:WorldgenNetherQuartz",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 600,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.netherquartz",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.netherquartz (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L600) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.rocks-798be3616e0d2439",
@@ -88235,7 +88313,16 @@
       "kind": "worldgen-registration:WorldgenRacks",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 619,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:sr-nether.rocks",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row sr-nether.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L619) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherRacksTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/nether.stone.-b6dce7549fb4f5db",
@@ -89881,7 +89968,16 @@
       "kind": "worldgen-registration:WorldgenOresSmall",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 875,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:cond-ore.small.nikolite",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row cond-ore.small.nikolite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L875) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "OverworldSmallOresTest"
+      ],
+      "reviewSource": "t128-machine-closing-3"
     },
     {
       "sourceEntryKey": "worldgen/ore.small.niter-6c15fdc45d1eae5e",

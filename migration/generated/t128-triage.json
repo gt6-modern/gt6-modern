@@ -9,13 +9,10 @@
     "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
   },
   "summary": {
-    "unreviewedTotal": 21571,
-    "machineDecided": 11,
+    "unreviewedTotal": 21560,
+    "machineDecided": 0,
     "needsHuman": 21560,
-    "bySuggestedTerminal": {
-      "CANDIDATE_INTENTIONAL_DROP": 5,
-      "CANDIDATE_MIGRATED": 6
-    },
+    "bySuggestedTerminal": {},
     "needsHumanByCategory": {
       "assets": 19938,
       "entities": 4,
@@ -23,107 +20,7 @@
       "worldgen": 198
     }
   },
-  "machineDecisions": [
-    {
-      "sourceEntryKey": "worldgen/center.beacon-60c6a1437fc74725",
-      "category": "worldgen",
-      "legacyId": "center.beacon",
-      "kind": "worldgen-registration:WorldgenBeacon",
-      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
-      "rule": "t127g-adjudication",
-      "evidence": "dd-center.beacon"
-    },
-    {
-      "sourceEntryKey": "worldgen/center.biomes-3151dfe512e7cd79",
-      "category": "worldgen",
-      "legacyId": "center.biomes",
-      "kind": "worldgen-registration:WorldgenCenterBiomes",
-      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
-      "rule": "t127g-adjudication",
-      "evidence": "dd-center.biomes"
-    },
-    {
-      "sourceEntryKey": "worldgen/center.nexus-5a37cac91280a255",
-      "category": "worldgen",
-      "legacyId": "center.nexus",
-      "kind": "worldgen-registration:WorldgenNexus",
-      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
-      "rule": "t127g-adjudication",
-      "evidence": "dd-center.nexus"
-    },
-    {
-      "sourceEntryKey": "worldgen/center.streets-d994c4af503d48d4",
-      "category": "worldgen",
-      "legacyId": "center.streets",
-      "kind": "worldgen-registration:WorldgenStreets",
-      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
-      "rule": "t127g-adjudication",
-      "evidence": "dd-center.streets"
-    },
-    {
-      "sourceEntryKey": "worldgen/center.testing-bd2efced255ff6ed",
-      "category": "worldgen",
-      "legacyId": "center.testing",
-      "kind": "worldgen-registration:WorldgenTesting",
-      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
-      "rule": "t127g-adjudication",
-      "evidence": "dd-center.testing"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.clay.red-364abba26ea1dc92",
-      "category": "worldgen",
-      "legacyId": "nether.clay.red",
-      "kind": "worldgen-registration:WorldgenNetherClay",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "nd-nether.clay.red"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.fluid.lava-0a9735248c62ca79",
-      "category": "worldgen",
-      "legacyId": "nether.fluid.lava",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "fs-nether.fluid.lava"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.nethercrystals-5e7939d2d19c2362",
-      "category": "worldgen",
-      "legacyId": "nether.nethercrystals",
-      "kind": "worldgen-registration:WorldgenNetherCrystals",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "nd-nether.nethercrystals"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.netherquartz-a5d63c50ab22a82b",
-      "category": "worldgen",
-      "legacyId": "nether.netherquartz",
-      "kind": "worldgen-registration:WorldgenNetherQuartz",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "nd-nether.netherquartz"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.rocks-798be3616e0d2439",
-      "category": "worldgen",
-      "legacyId": "nether.rocks",
-      "kind": "worldgen-registration:WorldgenRacks",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "sr-nether.rocks"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.nikolite-95f9acb722e3214d",
-      "category": "worldgen",
-      "legacyId": "ore.small.nikolite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "suggestedTerminal": "CANDIDATE_MIGRATED",
-      "rule": "t127g-adjudication",
-      "evidence": "cond-ore.small.nikolite"
-    }
-  ],
+  "machineDecisions": [],
   "needsHuman": [
     {
       "sourceEntryKey": "assets/textures-armor-hazard_biochemgas-0.png-bd180452be632593",

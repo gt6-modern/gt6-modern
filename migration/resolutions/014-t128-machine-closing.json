@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-machine-closing-3",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "worldgen/center.beacon-60c6a1437fc74725",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.beacon (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L649) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/center.biomes-3151dfe512e7cd79",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.biomes (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L646) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/center.nexus-5a37cac91280a255",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.nexus (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L648) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/center.streets-d994c4af503d48d4",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.streets (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L647) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/center.testing-bd2efced255ff6ed",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row dd-center.testing (default-disabled-registration, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L650) rules INTENTIONAL_DROP; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.clay.red-364abba26ea1dc92",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.clay.red",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.clay.red (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L599) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherClayFeatureTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.fluid.lava-0a9735248c62ca79",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:fs-nether.fluid.lava",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row fs-nether.fluid.lava (fluid-spring-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L797) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest",
+        "Gt6NetherLavaSpringFeatureTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.nethercrystals-5e7939d2d19c2362",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.nethercrystals",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.nethercrystals (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L601) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherCrystalGrowthTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.netherquartz-a5d63c50ab22a82b",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:nd-nether.netherquartz",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row nd-nether.netherquartz (nether-decor, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L600) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherDecorCatalogsTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.rocks-798be3616e0d2439",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:sr-nether.rocks",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row sr-nether.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L619) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "NetherRacksTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/ore.small.nikolite-95f9acb722e3214d",
+      "resolution": "MIGRATED",
+      "target": "t127g-adjudication:cond-ore.small.nikolite",
+      "decision": "T128-TRIAGE-3",
+      "evidence": "T127G adjudication row cond-ore.small.nikolite (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L875) rules MIGRATED_NOW; this row mirrors that human ruling into the T128 ledger terminal state. Full-census audited T128-CANDIDATE-REVIEW-3 (11/11).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview3Test",
+        "OverworldSmallOresTest"
+      ]
+    }
+  ]
+}
