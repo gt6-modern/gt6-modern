@@ -2667,6 +2667,7 @@
     },
     {
       "category": "default-disabled-registration",
+      "decision": "D123",
       "id": "dd-center.biomes",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -2674,12 +2675,13 @@
         "line": 646,
         "symbol": "center.biomes"
       },
-      "rationale": "legacy default F (test-world center structures); parity by absence; config surface batch",
-      "ruling": "PHASE_13_COMPAT",
+      "rationale": "legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)",
+      "ruling": "INTENTIONAL_DROP",
       "specialCase": "debug/test structures, not gameplay content"
     },
     {
       "category": "default-disabled-registration",
+      "decision": "D123",
       "id": "dd-center.streets",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -2687,12 +2689,13 @@
         "line": 647,
         "symbol": "center.streets"
       },
-      "rationale": "legacy default F (test-world center structures); parity by absence; config surface batch",
-      "ruling": "PHASE_13_COMPAT",
+      "rationale": "legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)",
+      "ruling": "INTENTIONAL_DROP",
       "specialCase": "debug/test structures, not gameplay content"
     },
     {
       "category": "default-disabled-registration",
+      "decision": "D123",
       "id": "dd-center.nexus",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -2700,12 +2703,13 @@
         "line": 648,
         "symbol": "center.nexus"
       },
-      "rationale": "legacy default F (test-world center structures); parity by absence; config surface batch",
-      "ruling": "PHASE_13_COMPAT",
+      "rationale": "legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)",
+      "ruling": "INTENTIONAL_DROP",
       "specialCase": "debug/test structures, not gameplay content"
     },
     {
       "category": "default-disabled-registration",
+      "decision": "D123",
       "id": "dd-center.beacon",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -2713,12 +2717,13 @@
         "line": 649,
         "symbol": "center.beacon"
       },
-      "rationale": "legacy default F (test-world center structures); parity by absence; config surface batch",
-      "ruling": "PHASE_13_COMPAT",
+      "rationale": "legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)",
+      "ruling": "INTENTIONAL_DROP",
       "specialCase": "debug/test structures, not gameplay content"
     },
     {
       "category": "default-disabled-registration",
+      "decision": "D123",
       "id": "dd-center.testing",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -2726,9 +2731,30 @@
         "line": 650,
         "symbol": "center.testing"
       },
-      "rationale": "legacy default F (test-world center structures); parity by absence; config surface batch",
-      "ruling": "PHASE_13_COMPAT",
+      "rationale": "legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)",
+      "ruling": "INTENTIONAL_DROP",
       "specialCase": "debug/test structures, not gameplay content"
+    },
+    {
+      "category": "gt-owned-structure",
+      "decision": "D123",
+      "deferredBatch": "W-J",
+      "dims": [
+        "GEN_OVERWORLD",
+        "GEN_GT",
+        "GEN_PFAA",
+        "GEN_TFC"
+      ],
+      "id": "ss-overworld.structure.dungeon.large",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
+        "line": 652,
+        "symbol": "overworld.structure.dungeon.large"
+      },
+      "rationale": "default-T GT6-owned large dungeon (1/100 chunks, 3-7 chunk rooms, Y20-40, loot keys/ZPMs, portal rooms incl. Nether/End); blocked on the MTE loot-chest/key/lock domain and a structure-piece architecture decision - revisit in a dedicated structure batch (D123)",
+      "ruling": "DEFERRED-STRUCTURE",
+      "specialCase": "depends on multi-tileentity loot chests/keys + IDungeonChunk room family (25 classes)"
     },
     {
       "category": "flag-material",
@@ -3729,6 +3755,7 @@
       "fluid-spring-non-overworld": 9,
       "foreign-dim-membership-umbrella": 1,
       "gen-floor-nether-membership": 1,
+      "gt-owned-structure": 1,
       "large-vein-non-overworld": 9,
       "machine-domain": 11,
       "nether-decor": 3,
@@ -3745,9 +3772,11 @@
     "byRuling": {
       "DEFERRED-MACHINE": 7,
       "DEFERRED-MATERIAL": 47,
+      "DEFERRED-STRUCTURE": 1,
+      "INTENTIONAL_DROP": 5,
       "MIGRATED_NOW": 25,
-      "PHASE_13_COMPAT": 139
+      "PHASE_13_COMPAT": 134
     },
-    "totalItems": 218
+    "totalItems": 219
   }
 }

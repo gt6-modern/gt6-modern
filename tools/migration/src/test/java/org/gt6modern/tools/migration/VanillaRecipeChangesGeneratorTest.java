@@ -37,6 +37,12 @@ class VanillaRecipeChangesGeneratorTest {
         VanillaRecipeChangesGenerator.GeneratedFiles second =
             VanillaRecipeChangesGenerator.generate(root);
         assertEquals(first.files(), second.files());
+        // Regression guard (PR #6 review warning 1): tracked files are LF-only
+        // regardless of OS defaults (CONVENTIONS 8.5, .gitattributes *.json eol=lf),
+        // so generated content must never embed the platform line separator.
+        first.files().forEach((path, content) -> assertFalse(
+            content.contains("\r"),
+            path + " must use LF only, found CR (System.lineSeparator leak)"));
         // The tracked files on disk are exactly what a fresh run produces.
         first.verifyAgainst(root);
     }

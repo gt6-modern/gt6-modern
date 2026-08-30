@@ -8,13 +8,16 @@ import org.gt6modern.core.registry.NamespacedId;
  * {@code WorldgenNetherQuartz}, Loader_Worldgen.java L600, {@code GEN_NETHER}).
  *
  * <p>Legacy semantics (WorldgenNetherQuartz.java L47-L56): two independent
- * noise bands at {@code 40 + noise.get(x, 0|64, z, 200)} - i.e. roughly
- * y40 with a +/-~200 spread - and at each band column, if the block at that
- * Y is netherrack it is replaced by {@code BlocksGT.RockOres} meta 8 (Nether
- * Quartz surface ore). The modern port places the netherrack-hosted nether
- * quartz ore block (the single-block RockOres meta-8 equivalent, see
- * D101), replaying the two-band Y as a deterministic draw from the
- * world seed.</p>
+ * noise bands at {@code 40 + noise.get(x, 0|64, z, 200)}, where
+ * {@code get(..., optionCount)} returns {@code 0..optionCount-1}
+ * (NoiseGenerator.java L49-L51: {@code min(optionCount-1,
+ * (noise+1)/2*optionCount)}) - i.e. y40..y239, an upward-only
+ * {@code +0..199} offset from the y40 band anchor, never below it. At each
+ * band column, if the block at that Y is netherrack it is replaced by
+ * {@code BlocksGT.RockOres} meta 8 (Nether Quartz surface ore). The modern
+ * port places the netherrack-hosted nether quartz ore block (the
+ * single-block RockOres meta-8 equivalent, see D101), replaying the
+ * two-band Y as a deterministic draw from the world seed.</p>
  */
 public final class NetherQuartz {
     public static final NamespacedId CATALOG_ID = NamespacedId.parse(
@@ -23,7 +26,7 @@ public final class NetherQuartz {
 
     /** Legacy {@code 40 + get(...,200)} band center. */
     public static final int BAND_CENTER_Y = 40;
-    /** Legacy noise frequency 200 -> +/-~200 spread. */
+    /** Legacy {@code get(..., 200)} option count: band Y = 40 + 0..199. */
     public static final int NOISE_FREQUENCY = 200;
 
     private NetherQuartz() {
