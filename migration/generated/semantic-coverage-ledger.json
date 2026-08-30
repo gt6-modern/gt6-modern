@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 12,
+  "resolutionBatchCount": 11,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32848,15 +32848,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 91,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/autoclave",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.autoclave (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.autoclave identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.autocrafting-7699d875c04b411e",
@@ -32874,15 +32866,7 @@
       "kind": "recipe-map:RecipeMapBath",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 80,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/bath",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.bath (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.bath identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bedrockorelist-b91fba033decbd2e",
@@ -32909,15 +32893,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 149,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/boxinator",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.boxinator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.boxinator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bumblelyzer-9f9be81af93091e3",
@@ -32926,15 +32902,7 @@
       "kind": "recipe-map:RecipeMapBumblelyzer",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 107,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/bumblelyzer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.bumblelyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.bumblelyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bumblequeen-34c7648424d93e52",
@@ -32979,15 +32947,7 @@
       "kind": "recipe-map:RecipeMapFluidCanner",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 148,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/canner",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.canner (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.canner identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.catalyticcracking-4a836d9181613abb",
@@ -33005,15 +32965,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 122,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/centrifuge",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.centrifuge (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.centrifuge identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.chisel-0c2e80d5f31294ad",
@@ -33049,15 +33001,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 72,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/coagulator",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.coagulator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.coagulator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cokeoven-1ade08e7b9927de8",
@@ -33075,15 +33019,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 87,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/compressor",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.compressor (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.compressor identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cooker-b0c5cb9f7df4337d",
@@ -33163,15 +33099,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 130,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/cutter",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.cutter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.cutter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.distillationtower-1a50548a11152e66",
@@ -33189,15 +33117,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 70,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/distillery",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.distillery (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.distillery identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.drying-5829ab3782b833a3",
@@ -33206,15 +33126,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 71,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/drying",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.drying (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.drying identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.electrolyzer-d0eb0f262f097748",
@@ -33223,15 +33135,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 123,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/electrolyzer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.electrolyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.electrolyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.extruder-67378d8154c07395",
@@ -33240,15 +33144,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 136,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/extruder",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.extruder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.extruder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.fermenter-5e87ef398d0089f1",
@@ -33257,15 +33153,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 69,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/fermenter",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.fermenter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.fermenter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.freezer-5f72ba233febe6d7",
@@ -33274,15 +33162,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 92,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/freezer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.freezer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.freezer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.fusionreactor-8770b80b5bf986d7",
@@ -33300,15 +33180,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 151,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/generifier",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.generifier (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.generifier identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.hammer-7753f0cac13f16f6",
@@ -33335,15 +33207,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 88,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/injector",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.injector (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.injector identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.juicer-a99111e25516bedf",
@@ -33352,15 +33216,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 102,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/juicer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.juicer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.juicer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.laminator-cb7d13eb09285789",
@@ -33369,15 +33225,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 90,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/laminator",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.laminator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.laminator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.laserengraver-6d01d0cfd07d8041",
@@ -33395,15 +33243,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 97,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/lathe",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.lathe (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.lathe identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.lightning-2e28ae518caa60f9",
@@ -33412,15 +33252,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 94,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/lightning",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.lightning (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.lightning identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.loom-3a8bd83d73c89b7c",
@@ -33429,15 +33261,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 89,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/loom",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.loom (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.loom identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.magneticseparator-882c66bbd22ddf65",
@@ -33455,15 +33279,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 144,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/massfab",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.massfab (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.massfab identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.melter-725fbddd29f88cc2",
@@ -33472,15 +33288,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 131,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/melter",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.melter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.melter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.microwave-33127cdfb7eb6fbe",
@@ -33498,15 +33306,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 74,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/mixer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.mixer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.mixer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.mortar-01983a06648f7c86",
@@ -33515,15 +33315,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 133,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/mortar",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.mortar (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.mortar identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.nanofab-cd91b9e98694f2ec",
@@ -33532,15 +33324,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 140,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/nanofab",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.nanofab (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.nanofab identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.other-f50d5ad67801b1c6",
@@ -33558,15 +33342,7 @@
       "kind": "recipe-map:RecipeMapPlantalyzer",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 109,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/plantalyzer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.plantalyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.plantalyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.polarizer-aba598c5077fe42e",
@@ -33575,15 +33351,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 93,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/polarizer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.polarizer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.polarizer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.press-bcf63e058011a30f",
@@ -33592,15 +33360,7 @@
       "kind": "recipe-map:RecipeMapFormingPress",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 99,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/press",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.press (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.press identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.pressurewasher-13965a8da8290741",
@@ -33618,15 +33378,7 @@
       "kind": "recipe-map:RecipeMapPrinter",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 141,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/printer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.printer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.printer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.replicator-63fe6bb03e638ebb",
@@ -33635,15 +33387,7 @@
       "kind": "recipe-map:RecipeMapReplicator",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 145,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/replicator",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.replicator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.replicator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.roaster-536d3e8e9211b6de",
@@ -33715,15 +33459,7 @@
       "kind": "recipe-map:RecipeMapShredder",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 134,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/shredder",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.shredder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.shredder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.sifter-1537dc203989d28f",
@@ -33741,15 +33477,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 96,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/slicer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.slicer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.slicer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.sluice-e786b9cd493c57fe",
@@ -33758,15 +33486,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 81,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/sluice",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.sluice (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.sluice identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.smelter-89eed607e67586ac",
@@ -33775,15 +33495,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 132,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/smelter",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.smelter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.smelter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.squeezer-41d73358fa1e4007",
@@ -33792,15 +33504,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 101,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/squeezer",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.squeezer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.squeezer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.steamcracking-c183b6fb8d833d19",
@@ -33836,15 +33540,7 @@
       "kind": "recipe-map:RecipeMapUnboxinator",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 150,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/unboxinator",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.unboxinator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.unboxinator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.vacuumfreezer-20233855c1a903cb",
@@ -33862,15 +33558,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 117,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/welder",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.welder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.welder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.wiremill-e534e1654de2da7a",
@@ -33879,15 +33567,7 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 111,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:recipe_map/wiremill",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy recipe map gt.recipe.wiremill (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.wiremill identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample) and re-audited under R2 path-ownership rules (recipe maps are unaffected by the form-set fix).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "recipes/mc.recipe.furnace-beba8a09466e167e",
@@ -140154,16 +139834,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/aerotheum.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/aerotheum",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/aerotheum.png carries the catalog symbol aerotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-aerotheum.png.mcmeta-586c7ba45904660a",
@@ -140901,16 +140572,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/biomass.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/biomass",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/biomass.png carries the catalog symbol biomass (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-biomass.png.mcmeta-9b756d7f355c8963",
@@ -140964,16 +140626,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/blaze.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/blaze",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/blaze.png carries the catalog symbol blaze (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-blaze.png.mcmeta-f4000d512d7b9ccd",
@@ -141027,16 +140680,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/butane.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/butane",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/butane.png carries the catalog symbol butane (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-cactuswater.png-da79b959a13454c4",
@@ -141234,16 +140878,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/concrete.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/concrete",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/concrete.png carries the catalog symbol concrete (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-concrete.png.mcmeta-a2eba13c54a022b1",
@@ -141279,16 +140914,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/creosote.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/creosote",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/creosote.png carries the catalog symbol creosote (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-creosote.png.mcmeta-6fb29041b8cf7737",
@@ -141306,16 +140932,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/cryotheum.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/cryotheum",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/cryotheum.png carries the catalog symbol cryotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-cryotheum.png.mcmeta-8615932c7b8cd9f8",
@@ -141387,16 +141004,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/diesel.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/diesel",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/diesel.png carries the catalog symbol diesel (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-diesel.png.mcmeta-5e63677ae18a1976",
@@ -141531,16 +141139,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ethanol.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/ethanol",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ethanol.png carries the catalog symbol ethanol (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ethanol.png.mcmeta-5d46d9f95f2a3cdf",
@@ -141558,16 +141157,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ethylene.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/ethylene",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ethylene.png carries the catalog symbol ethylene (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-fieryblood.png-3a737dee9cd730dc",
@@ -141720,16 +141310,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/fuel.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/fuel",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/fuel.png carries the catalog symbol fuel (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-fuel.png.mcmeta-079b277bcb9a7b11",
@@ -141756,16 +141337,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/glass.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/glass",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/glass.png carries the catalog symbol glass (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-glass.png.mcmeta-bd1a295b56f52c29",
@@ -141801,16 +141373,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/glue.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/glue",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/glue.png carries the catalog symbol glue (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-glue.png.mcmeta-b1ce4ff16956dafa",
@@ -142017,16 +141580,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/helium-3.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/helium3",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/helium-3.png carries the catalog symbol helium_3 (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-heliumplasma.png-ae78ed97d65564c8",
@@ -142107,16 +141661,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/honey.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/honey",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/honey.png carries the catalog symbol honey (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-honey.png.mcmeta-6dbcffdeeea7581d",
@@ -142134,16 +141679,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/honeydew.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/honeydew",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/honeydew.png carries the catalog symbol honeydew (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-honeydew.png.mcmeta-83dd35f06fa1c0c4",
@@ -142449,16 +141985,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ice.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/ice",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ice.png carries the catalog symbol ice (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ice.png.mcmeta-cd9a51b56e869ba5",
@@ -142494,16 +142021,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/indigo.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/indigo",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/indigo.png carries the catalog symbol indigo (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-indigo.png.mcmeta-92c9a0bd04fcdc5a",
@@ -142557,16 +142075,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kerosine.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/kerosine",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/kerosine.png carries the catalog symbol kerosine (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kerosine.png.mcmeta-73d49e918cc7e5fa",
@@ -142638,16 +142147,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/latex.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/latex",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/latex.png carries the catalog symbol latex (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-latex.png.mcmeta-51d4dfab1c5f1c96",
@@ -142827,16 +142327,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lithium.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/lithium",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the catalog symbol lithium (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lithium.png.mcmeta-bbb7ff912c9d1e2e",
@@ -142854,16 +142345,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lubricant.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/lubricant",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lubricant.png carries the catalog symbol lubricant (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lubricant.png.mcmeta-ef55b2714b00badf",
@@ -143079,16 +142561,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/mercury.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/mercury",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/mercury.png carries the catalog symbol mercury (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-mercury.png.mcmeta-eb82f9a0b748b881",
@@ -143106,16 +142579,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/milk.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/milk",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/milk.png carries the catalog symbol milk (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-milk.png.mcmeta-d32ed5ce51fe90ca",
@@ -143331,16 +142795,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/oil.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/oil",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/oil.png carries the catalog symbol oil (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-oil.png.mcmeta-88cda055ebc7ab8b",
@@ -143493,16 +142948,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/petrol.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/petrol",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/petrol.png carries the catalog symbol petrol (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-petrol.png.mcmeta-4cf2885acfbb9e37",
@@ -143520,16 +142966,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/petrotheum.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/petrotheum",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/petrotheum.png carries the catalog symbol petrotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-petrotheum.png.mcmeta-45c6bab5fbec550b",
@@ -143583,16 +143020,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/plastic.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/plastic",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/plastic.png carries the catalog symbol plastic (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-plastic.png.mcmeta-ae847def6c6f01de",
@@ -145824,16 +145252,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/propane.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/propane",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/propane.png carries the catalog symbol propane (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-propylene.png-43c41a5c5251fddc",
@@ -145842,16 +145261,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/propylene.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/propylene",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/propylene.png carries the catalog symbol propylene (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pumpkinjuice.png-4a5203c6af687dc0",
@@ -145914,16 +145324,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pyrotheum.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/pyrotheum",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/pyrotheum.png carries the catalog symbol pyrotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pyrotheum.png.mcmeta-ef6094fba4d28f97",
@@ -146355,16 +145756,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/steam.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/steam",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/steam.png carries the catalog symbol steam (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-steam.png.mcmeta-c39dfbb253a2ca1c",
@@ -146454,16 +145846,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/tea.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/tea",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/tea.png carries the catalog symbol tea (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-tea.png.mcmeta-d1d729b34ac006fa",
@@ -318210,16 +317593,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/model/Gold.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/gold",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Gold.png carries the catalog symbol gold (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-model-mrbrain.png-ba1c6eb4c50cd6da",
@@ -318237,16 +317611,7 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/model/Silver.png",
       "sourceLine": 1,
-      "resolution": "MODERN_REPLACEMENT",
-      "target": "gt6modern:generated_asset_system/silver",
-      "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/model/Silver.png carries the catalog symbol silver (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
-      ],
-      "reviewSource": "t128-modern-replacement-1"
+      "resolution": "UNREVIEWED"
     },
     {
       "sourceEntryKey": "assets/textures-model-sus.png-6384efb641429553",

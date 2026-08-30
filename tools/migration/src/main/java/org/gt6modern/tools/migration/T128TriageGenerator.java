@@ -121,10 +121,45 @@ public final class T128TriageGenerator {
             throw new IllegalArgumentException("Coverage ledger has no entries");
         }
 
+        // R3 fail-closed: every entry must carry a well-formed resolution
+        // of a KNOWN enum value as a JSON string primitive - unknown
+        // spellings, raw non-string types or missing fields abort the run
+        // instead of silently dropping rows out of the triage.
+        Set<String> knownResolutions = Set.of(
+            "UNREVIEWED", "PARTIALLY_MIGRATED", "MIGRATED", "CANONICAL_ALIAS",
+            "MODERN_REPLACEMENT", "PHASE_13_COMPAT", "INTENTIONAL_DROP"
+        );
+        Set<String> seenKeys = new HashSet<>();
         List<JsonObject> unreviewed = new ArrayList<>();
         for (JsonElement element : entries) {
+            if (!element.isJsonObject()) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry is not a JSON object: " + element
+                );
+            }
             JsonObject entry = element.getAsJsonObject();
-            if ("UNREVIEWED".equals(requiredString(entry, "resolution"))) {
+            JsonElement resolution = entry.get("resolution");
+            if (resolution == null || !resolution.isJsonPrimitive()
+                    || !resolution.getAsJsonPrimitive().isString()) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry has a malformed resolution (missing or"
+                        + " non-string): " + requiredString(entry, "sourceEntryKey")
+                );
+            }
+            String value = resolution.getAsString();
+            if (!knownResolutions.contains(value)) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry has an unknown resolution '" + value
+                        + "': " + requiredString(entry, "sourceEntryKey")
+                );
+            }
+            String key = requiredString(entry, "sourceEntryKey");
+            if (!seenKeys.add(key)) {
+                throw new IllegalArgumentException(
+                    "Coverage ledger entry key collision: " + key
+                );
+            }
+            if ("UNREVIEWED".equals(value)) {
                 unreviewed.add(entry);
             }
         }
@@ -190,6 +225,7 @@ public final class T128TriageGenerator {
         basis.addProperty("materialCatalog", "migration/generated/material-catalog.json");
         basis.addProperty("machineCatalog", "migration/generated/machine-catalog.json");
         basis.addProperty("recipeMaps", "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java");
+        basis.addProperty("fluidCatalog", "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv");
         output.add("basis", basis);
         JsonObject summary = new JsonObject();
         summary.addProperty("unreviewedTotal", unreviewed.size());
@@ -274,6 +310,17 @@ public final class T128TriageGenerator {
             );
         }
         String path = requiredString(entry, "sourcePath");
+        // R3: the center package is GT6-owned Overworld content ruled by
+        // D123 (INTENTIONAL_DROP for the five debug structures) - it must
+        // never fall through to the foreign-dimension rule even though
+        // the classes live under worldgen/center/.
+        if (path.endsWith("/worldgen/center/" + legacyId + ".java")) {
+            return Decision.machine(
+                "CANDIDATE_INTENTIONAL_DROP",
+                "d123-center-structure",
+                "D123"
+            );
+        }
         String[] segments = path.split("/");
         for (int i = 0; i < segments.length - 1; i++) {
             if ("worldgen".equals(segments[i]) && i + 1 < segments.length - 1) {
