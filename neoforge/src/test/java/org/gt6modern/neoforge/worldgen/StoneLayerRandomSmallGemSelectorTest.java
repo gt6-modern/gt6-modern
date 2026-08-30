@@ -32,9 +32,11 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
+        // Aventurine-A expands the legacy-id-ordered candidate list 25 -> 28.
         assertEquals(List.of(
-            "ruby", "amethyst", "heliodor", "andradite", "maxixe",
-            "almandine", "topaz", "pyrope", "peridot", "almandine"
+            "blue_sapphire", "aquamarine", "green_sapphire", "spessartine",
+            "green_aventurine", "pyrope", "andradite", "bixbite", "maxixe",
+            "uvarovite"
         ), hits);
     }
 }
