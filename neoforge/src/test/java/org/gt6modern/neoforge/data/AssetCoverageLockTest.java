@@ -152,6 +152,14 @@ class AssetCoverageLockTest {
         );
     }
 
+    @Test
+    void vanillaAlignedTermsFollowTheVanillaSimplifiedChineseNames() {
+        // R1 review finding: flint must use the vanilla zh name 燧石 (not
+        // 火石); chert stays distinct as 燧石岩 so the two do not collide.
+        assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
+        assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
+    }
+
     /**
      * Asserts the registration resolves a non-blank translation in both
      * locales, through the per-id key or the parameterized machine/

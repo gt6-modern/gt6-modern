@@ -457,7 +457,7 @@ public final class StarterTranslations {
             case "charcoal" -> "木炭";
             case "cheese" -> "奶酪";
             case "cherrywood" -> "樱桃木";
-            case "chert" -> "燧石";
+            case "chert" -> "燧石岩";
             case "chestnutwood" -> "栗木";
             case "chili" -> "辣椒";
             case "chlorine" -> "氯";
@@ -523,7 +523,7 @@ public final class StarterTranslations {
             case "ferric_oxyhydroxide" -> "羟基氧化铁";
             case "ferrous_chloride" -> "氯化亚铁";
             case "fish_oil" -> "鱼油";
-            case "flint" -> "火石";
+            case "flint" -> "燧石";
             case "fluorine" -> "氟";
             case "fluorite" -> "萤石";
             case "francium" -> "钫";
