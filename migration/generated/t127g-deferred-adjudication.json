@@ -3666,15 +3666,28 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "machine/interaction domain batch",
+      "decision": "T127G-MC-TREE-GROWTH",
       "id": "mc-tree-growth",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 615,
-        "symbol": "tree growth/saplings/tree tap/resin/maple syrup"
+        "file": "src/main/java/gregapi/block/tree/BlockBaseSapling.java",
+        "line": 100,
+        "symbol": "random tick/two-stage/bonemeal sapling growth L100-L151"
       },
-      "rationale": "tree growth interactions (D097(d))",
+      "rationale": "T127G-MC-TREE-GROWTH: nine dedicated saplings preserve the light >= 9, one-in-seven random tick, two-stage and 45 percent bonemeal gates; mature growth uses the registered log/leaves outputs and retains the sapling on an obstructed full-shape preflight",
+      "ruling": "MIGRATED_NOW"
+    },
+    {
+      "category": "machine-domain",
+      "deferredBatch": "tree product interaction batch",
+      "id": "mc-tree-products",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java",
+        "line": 42,
+        "symbol": "tree holes/tree tap/resin/maple sap products"
+      },
+      "rationale": "Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots",
       "ruling": "DEFERRED-MACHINE"
     },
     {
@@ -3759,7 +3772,7 @@
       "gen-floor-nether-membership": 1,
       "gt-owned-structure": 1,
       "large-vein-non-overworld": 9,
-      "machine-domain": 11,
+      "machine-domain": 12,
       "nether-decor": 3,
       "plant-conditional": 5,
       "pylon-embedding": 2,
@@ -3776,9 +3789,9 @@
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 31,
       "PHASE_13_COMPAT": 129
     },
-    "totalItems": 219
+    "totalItems": 220
   }
 }

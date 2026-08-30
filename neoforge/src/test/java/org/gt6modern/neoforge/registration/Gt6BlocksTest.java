@@ -194,7 +194,7 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(3_097, Gt6Blocks.selfDroppingBlockIds().size()); // D122 (W-END): +33 endstone/End-family ore carriers
+        assertEquals(3_106, Gt6Blocks.selfDroppingBlockIds().size()); // +9 dedicated tree saplings
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

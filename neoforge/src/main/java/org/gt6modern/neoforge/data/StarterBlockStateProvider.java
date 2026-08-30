@@ -120,6 +120,15 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     side, end
                 );
                 simpleBlockItem(block.get(), side);
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.Gt6SaplingBlock sapling) {
+                ModelFile saplingModel = models().cross(
+                    path, mcLoc("block/oak_sapling")
+                );
+                getVariantBuilder(sapling).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(saplingModel).build()
+                );
+                simpleBlockItem(block.get(), saplingModel);
             } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock glowtus) {
                 // Textures.BlockIcons.GLOWTUS / CS.java DYE_INDEX order, D109.
                 String[] colors = {

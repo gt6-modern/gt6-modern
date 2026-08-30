@@ -107,9 +107,9 @@ public final class Gt6Blocks {
     // per GT-owned spring fluid; the lava spring uses the vanilla block).
     private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
         registerFluidBodyBlocks();
-    // T127G task 10 (D097): the W-G/H decoration blocks (31 blocks:
+    // T127G task 10 (D097) plus T127G-MC-TREE-GROWTH: decoration blocks:
     // prismarine pair, 3 GT sands, peat, 4 ground logs, 9 tree log/leaves
-    // pairs, sticks, glowtus, bush).
+    // pairs, 9 dedicated saplings, sticks, glowtus, bush and red clay).
     private static final Map<ResourceLocation, Supplier<Block>> DECOR_BLOCKS =
         registerDecorBlocks();
     // T127G task 10 (D097): the three surface-water fluid blocks (sea
@@ -842,6 +842,23 @@ public final class Gt6Blocks {
                         (state, level, pos, entity) -> false
                     ).isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false));
+            Supplier<Block> sapling = Gt6Registries.BLOCKS.register(
+                species.saplingBlock().path(),
+                () -> new org.gt6modern.neoforge.block.Gt6SaplingBlock(
+                    species,
+                    BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
+                        .sound(SoundType.GRASS).noCollission().noOcclusion()
+                        .randomTicks()
+                )
+            );
+            ResourceLocation saplingId = ResourceLocation.fromNamespaceAndPath(
+                species.saplingBlock().namespace(), species.saplingBlock().path()
+            );
+            if (blocks.put(saplingId, sapling) != null) {
+                throw new IllegalStateException(
+                    "Duplicate decor sapling Block: " + species.saplingBlock()
+                );
+            }
         }
         // Sticks (MTE 32756 equivalent; drops the vanilla stick).
         registerSimpleDecor(blocks, "sticks",
@@ -1095,13 +1112,13 @@ public final class Gt6Blocks {
                 FLUID_SPRING_INDICATOR_GRASS.get()))) {
             throw new IllegalStateException("Fluid spring indicator grass registry mismatch");
         }
-        // T127G task 10 (D097) + W-I3a (D101): 32 decoration blocks
+        // T127G task 10 (D097) + W-I3a (D101) + tree growth: 41 decoration blocks
         // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree
-        // logs+leaves 18, plants 3) + 3 surface-water fluid blocks (no
+        // logs+leaves 18, saplings 9, plants 3) + 3 surface-water fluid blocks (no
         // BlockItems).
-        if (DECOR_BLOCKS.size() != 32) {
+        if (DECOR_BLOCKS.size() != 41) {
             throw new IllegalStateException(
-                "Expected 32 decoration Blocks, found " + DECOR_BLOCKS.size()
+                "Expected 41 decoration Blocks, found " + DECOR_BLOCKS.size()
             );
         }
         if (SURFACE_WATER_BLOCKS.size() != 3) {

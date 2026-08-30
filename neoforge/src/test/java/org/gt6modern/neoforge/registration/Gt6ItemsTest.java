@@ -33,7 +33,7 @@ class Gt6ItemsTest {
         // prismarine 2,
         // sands 3, peat 1, red clay 1, ground logs 4, tree logs+leaves 18,
         // plants 3); the surface-water fluid blocks have no BlockItems.
-        assertEquals(32, Gt6Items.decorBlockItems().size());
+        assertEquals(41, Gt6Items.decorBlockItems().size());
         assertEquals(4, Gt6Items.coloredClayPitBlockItems().size());
         assertEquals(
             Gt6Blocks.coloredClayPitBlocks().keySet(),

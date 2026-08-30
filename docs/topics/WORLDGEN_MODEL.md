@@ -908,6 +908,18 @@ rainbowood 1/8192 fallback roll are chunk-gated; rainbowood's biome tag
 is empty (the Thaumcraft "Enchanted Forest" has no vanilla member), so
 only the fallback roll can fire.
 
+`T127G-MC-TREE-GROWTH` exposes those same nine catalog identities as
+dedicated `<species>_sapling` blocks. `TreeGrowthCycle` keeps the legacy
+`BlockBaseSapling` gates: light 9, a zero-of-seven random-tick roll, stage 0
+to stage 1 before any growth attempt, and a 45% bonemeal success roll.
+`Gt6SaplingBlock` is server-authoritative and reuses `TreeShapePlanner`; it
+preflights every registered log/leaves output cell before replacing the
+mature sapling, so an obstruction cannot consume the sapling or leave a
+partial tree. Coconut saplings additionally accept sand as in
+`BlockTreeSaplingAB` L71-L76. The rubber resin-hole slot remains a plain log;
+tree-hole BlockEntities and tap/resin/maple-sap production are tracked by the
+separate deferred `mc-tree-products` ledger row.
+
 **Plants (3).** `gt6modern:surface_plant`: sticks (the sticky x3/x2/x1
 biome multiplier ladder; grass/dirt contact; the block drops the
 vanilla stick — legacy MTE 32756), glowtus (jungle-gated; water contact
