@@ -24,6 +24,17 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // deliberately has no item model because the block has no BlockItem.
         simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
             models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
+        // Issue #39: every GT-owned liquid block (the 6 spring bodies + the
+        // 3 surface waters) needs a resolvable blockstate, otherwise the
+        // model manager logs a missing-blockstate exception per block. The
+        // shared cube model is the palette/item fallback only: in-world
+        // rendering goes through LiquidBlockRenderer and the FluidType
+        // client sprites (issue #38), never through this model.
+        var liquidFallback = models().cubeAll("gt_liquid_body", mcLoc("block/water_still"));
+        Gt6Blocks.fluidBodyBlocks().forEach((id, block) ->
+            simpleBlock(block.get(), liquidFallback));
+        Gt6Blocks.surfaceWaterBlocks().forEach((id, block) ->
+            simpleBlock(block.get(), liquidFallback));
         var indicator = Gt6Blocks.FLUID_SPRING_INDICATOR_GRASS.get();
         var green = models().cubeBottomTop("fluid_spring_indicator_grass_green", mcLoc("block/grass_block_side"), mcLoc("block/dirt"), mcLoc("block/grass_block_top"));
         var yellow = models().cubeBottomTop("fluid_spring_indicator_grass_yellow", mcLoc("block/sandstone"), mcLoc("block/dirt"), mcLoc("block/sand"));
@@ -74,6 +85,20 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 staticMaterialOre(
                     family.netherrackOreId(),
                     Gt6Blocks.oreBlocks().get(family.netherrackOreId()).get()
+                );
+            }
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // endstone carrier lanes.
+            if (family.hasEndStoneSmallOre()) {
+                staticMaterialOre(
+                    family.endStoneSmallId(),
+                    Gt6Blocks.oreBlocks().get(family.endStoneSmallId()).get()
+                );
+            }
+            if (family.hasEndStoneOre()) {
+                staticMaterialOre(
+                    family.endStoneOreId(),
+                    Gt6Blocks.oreBlocks().get(family.endStoneOreId()).get()
                 );
             }
         }
