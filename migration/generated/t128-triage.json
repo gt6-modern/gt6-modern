@@ -9,15 +9,15 @@
     "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
   },
   "summary": {
-    "unreviewedTotal": 21378,
+    "unreviewedTotal": 21373,
     "machineDecided": 0,
-    "needsHuman": 21378,
+    "needsHuman": 21373,
     "bySuggestedTerminal": {},
     "needsHumanByCategory": {
       "assets": 19938,
       "entities": 4,
       "recipes": 1420,
-      "worldgen": 16
+      "worldgen": 11
     }
   },
   "machineDecisions": [],
@@ -149564,13 +149564,6 @@
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
-      "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.russelite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
       "sourceEntryKey": "worldgen/ore.large.custom-74f52ed86de3986a",
       "category": "worldgen",
       "legacyId": "ore.large.custom",
@@ -149596,14 +149589,14 @@
       "category": "worldgen",
       "legacyId": "ore.special.coltan",
       "kind": "worldgen-registration:WorldgenColtan",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+      "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
     },
     {
       "sourceEntryKey": "worldgen/overworld.bumblehives-92db0340fadb518e",
       "category": "worldgen",
       "legacyId": "overworld.bumblehives",
       "kind": "worldgen-registration:WorldgenHives",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+      "reason": "T127G adjudication rules DEFERRED-ENTITY (deferral); terminal state waits for its unlock batch"
     },
     {
       "sourceEntryKey": "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
@@ -149611,34 +149604,6 @@
       "legacyId": "overworld.structure.dungeon.large",
       "kind": "worldgen-registration:WorldgenDungeonGT",
       "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.bentonite",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.fullers-e477efd848ba3bd3",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.fullers",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.kaolinite-f38c050974d2b966",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.kaolinite",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.lateric-47ae4544ee80b957",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.lateric",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/worldgencoltan-2c08ba2ea4e729e0",

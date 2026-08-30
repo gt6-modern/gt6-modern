@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-worldgen-adj-2",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
+      "resolution": "MIGRATED",
+      "target": "gt6modern:nether_bedrock_ores",
+      "decision": "D100",
+      "evidence": "GEN_FLOOR-only bedrock ore ore.bedrock.russelite (Loader_Worldgen.java L732: 96000, FlowersB 7, MT.OREMATS.Russellite) is present in the D100 NetherBedrockOres catalog under the corrected modern spelling russellite (the legacy symbol carries the legacy typo russelite); the T128-WORLDGEN-1 draft flagged it as a suspected omission only because of that spelling. Captain ruling T128-WORLDGEN-2 confirmed no catalog gap.",
+      "testEvidence": [
+        "NetherBedrockOresTest",
+        "OreBlockResolverTest",
+        "T128WorldgenAdj2Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-specific clay pit pit.clay.pfaa.bentonite is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.fullers-e477efd848ba3bd3",
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-specific clay pit pit.clay.pfaa.fullers is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.kaolinite-f38c050974d2b966",
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-specific clay pit pit.clay.pfaa.kaolinite is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "worldgen/pit.clay.pfaa.lateric-47ae4544ee80b957",
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-specific clay pit pit.clay.pfaa.lateric is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ]
+    }
+  ]
+}

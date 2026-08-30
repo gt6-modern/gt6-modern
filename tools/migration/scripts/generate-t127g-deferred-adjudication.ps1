@@ -275,6 +275,26 @@ $it.decision = 'D123'
 $it.specialCase = 'depends on multi-tileentity loot chests/keys + IDungeonChunk room family (25 classes)'
 $items.Add($it)
 
+# --- 12c. T128-WORLDGEN-2 captain rulings (D125/D126): the special coltan
+# bedrock generator and the Overworld bumble hives, both default-T
+# GT6-owned Overworld content that must NOT land on PHASE_13.
+$coltan = @($audit.specialStructures | Where-Object { $_.symbol -eq 'ore.special.coltan' })
+Assert-Count 'special coltan audit entry' $coltan.Count 1
+$it = New-Adj ('ss-' + $coltan[0].symbol) 'gt-owned-structure' (New-Ref $loaderFile $coltan[0].line $coltan[0].symbol) 'DEFERRED-STRUCTURE' 'default-T special coltan bedrock generator (L779: 20/40/32/480); blocked on the MultiTileEntity interaction domain like the D123 DungeonGT precedent - revisit in a dedicated structure batch (D125)'
+$it.dims = $coltan[0].dims
+$it.deferredBatch = 'T128-WORLDGEN-2'
+$it.decision = 'D125'
+$it.specialCase = 'special-bedrock generator class; the coltan MATERIAL itself is migrated (D089 large veins)'
+$items.Add($it)
+$hives = @($audit.bumbleHives | Where-Object { $_.symbol -eq 'overworld.bumblehives' })
+Assert-Count 'Overworld bumble hive audit entry' $hives.Count 1
+$it = New-Adj ('bh-' + $hives[0].symbol) 'bumble-hive-entity-deferral' (New-Ref $loaderFile $hives[0].line $hives[0].symbol) 'DEFERRED-ENTITY' 'enabled Overworld bumble-hive registration (D098 only adjudicated the 9 non-Overworld hives); blocked on the hive block + queen-entity semantics of the biome/creature domain batch (D126)'
+$it.dims = $hives[0].dims
+$it.deferredBatch = 'T128-WORLDGEN-2'
+$it.decision = 'D126'
+$it.specialCase = 'entity/biome-domain dependency; the void predeclared D103 end-hive lane is superseded by this ruling family'
+$items.Add($it)
+
 # --- 13. flag-material census (RANDOM_SMALL_GEM_ORE two-pass MT.java scan) --
 $flag = 'RANDOM_SMALL_GEM_ORE'
 $factoryNames = New-Object 'System.Collections.Generic.HashSet[string]'
@@ -484,7 +504,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
+Assert-Count 'adjudication total after D118 split, D123 structure and T128-WORLDGEN-2 rulings' $items.Count 221
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -528,7 +548,7 @@ Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL']
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 132
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
-Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
+Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT + D125 coltan)' $byRuling['DEFERRED-STRUCTURE'] 2
 
 $out = [ordered]@{
   schemaVersion = 1
