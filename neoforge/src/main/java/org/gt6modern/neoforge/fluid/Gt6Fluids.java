@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.gt6modern.core.Gt6ModernCore;
@@ -21,6 +23,7 @@ import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidPhase;
 import org.gt6modern.core.fluid.StarterFluids;
+import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Complete T127C GT6-owned fluid registration surface. */
@@ -84,6 +87,60 @@ public final class Gt6Fluids {
         return Collections.unmodifiableMap(result);
     }
 
+    /** Shared still/flowing sprite used by every GT6-owned {@link FluidType} (fixes issue #38). */
+    static final ResourceLocation CLIENT_STILL_TEXTURE =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid/still");
+    static final ResourceLocation CLIENT_FLOWING_TEXTURE =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid/flowing");
+
+    /**
+     * Builds the {@link FluidType} for a catalog entry. The client surface
+     * (still/flowing sprites and the tint derived from the catalog color) is
+     * installed through {@link FluidType#initializeClient} because the
+     * {@link FluidType.Properties} builder of NeoForge 21.1.230 has no texture
+     * setters; without extensions {@code IClientFluidTypeExtensions} defaults
+     * return {@code null} and any render of the fluid NPEs inside
+     * {@code FluidSpriteCache}.
+     */
+    static FluidType createFluidType(FluidCatalogEntry entry) {
+        FluidType.Properties properties = FluidType.Properties.create()
+            .descriptionId("fluid_type.gt6modern." + entry.id().value().path())
+            .density(entry.density())
+            .temperature(Math.toIntExact(entry.temperatureKelvin()))
+            .viscosity(entry.viscosity())
+            .lightLevel(entry.luminosity());
+        if (entry.phase() == FluidPhase.GAS || entry.phase() == FluidPhase.PLASMA) {
+            properties.canDrown(false)
+                .canSwim(false)
+                .canPushEntity(false)
+                .pathType(null)
+                .adjacentPathType(null);
+        }
+        RgbaColor color = entry.definition().color();
+        int tint = 0xFF000000 | (color.red() << 16) | (color.green() << 8) | color.blue();
+        return new FluidType(properties) {
+            @Override
+            public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+                consumer.accept(new IClientFluidTypeExtensions() {
+                    @Override
+                    public ResourceLocation getStillTexture() {
+                        return CLIENT_STILL_TEXTURE;
+                    }
+
+                    @Override
+                    public ResourceLocation getFlowingTexture() {
+                        return CLIENT_FLOWING_TEXTURE;
+                    }
+
+                    @Override
+                    public int getTintColor() {
+                        return tint;
+                    }
+                });
+            }
+        };
+    }
+
     private static RegisteredFluid registration(FluidId id) {
         RegisteredFluid registration = REGISTRATIONS.get(id);
         if (registration == null) {
@@ -110,20 +167,7 @@ public final class Gt6Fluids {
         }
 
         private FluidType createType() {
-            FluidType.Properties properties = FluidType.Properties.create()
-                .descriptionId("fluid_type.gt6modern." + entry.id().value().path())
-                .density(entry.density())
-                .temperature(Math.toIntExact(entry.temperatureKelvin()))
-                .viscosity(entry.viscosity())
-                .lightLevel(entry.luminosity());
-            if (entry.phase() == FluidPhase.GAS || entry.phase() == FluidPhase.PLASMA) {
-                properties.canDrown(false)
-                    .canSwim(false)
-                    .canPushEntity(false)
-                    .pathType(null)
-                    .adjacentPathType(null);
-            }
-            return new FluidType(properties);
+            return createFluidType(entry);
         }
 
         private BaseFlowingFluid.Properties properties() {
