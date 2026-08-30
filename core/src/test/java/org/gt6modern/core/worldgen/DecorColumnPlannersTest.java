@@ -2,6 +2,7 @@
 package org.gt6modern.core.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -18,21 +19,21 @@ class DecorColumnPlannersTest {
         var planner = SurfaceWaterColumnPlanner.class;
         // A sea column: water at the top three cells, a plant cell in
         // between, water below, then the floor.
-        var cells = new SurfaceWaterColumnPlanner.CellKind[] {
-            SurfaceWaterColumnPlanner.CellKind.WATER,
-            SurfaceWaterColumnPlanner.CellKind.WATER,
-            SurfaceWaterColumnPlanner.CellKind.OTHER,
-            SurfaceWaterColumnPlanner.CellKind.WATER,
-            SurfaceWaterColumnPlanner.CellKind.OPAQUE,
-            SurfaceWaterColumnPlanner.CellKind.WATER
+        var cells = new SurfaceWaterColumnPlanner.Cell[] {
+            SurfaceWaterColumnPlanner.Cell.replaceableWater(),
+            SurfaceWaterColumnPlanner.Cell.replaceableWater(),
+            SurfaceWaterColumnPlanner.Cell.other(),
+            SurfaceWaterColumnPlanner.Cell.replaceableWater(),
+            SurfaceWaterColumnPlanner.Cell.opaque(),
+            SurfaceWaterColumnPlanner.Cell.replaceableWater()
         };
         assertEquals(List.of(0, 1, 3), SurfaceWaterColumnPlanner.plan(cells));
         // All-opaque column yields nothing.
         assertEquals(
             List.of(),
             SurfaceWaterColumnPlanner.plan(
-                new SurfaceWaterColumnPlanner.CellKind[] {
-                    SurfaceWaterColumnPlanner.CellKind.OPAQUE
+                new SurfaceWaterColumnPlanner.Cell[] {
+                    SurfaceWaterColumnPlanner.Cell.opaque()
                 }
             )
         );
@@ -40,9 +41,34 @@ class DecorColumnPlannersTest {
         assertEquals(
             List.of(),
             SurfaceWaterColumnPlanner.plan(
-                new SurfaceWaterColumnPlanner.CellKind[] {
-                    SurfaceWaterColumnPlanner.CellKind.OTHER
+                new SurfaceWaterColumnPlanner.Cell[] {
+                    SurfaceWaterColumnPlanner.Cell.other()
                 }
+            )
+        );
+    }
+
+    @Test
+    void preservedWaterFamilyCellsKeepTheColumnContinuousWithoutBecomingWrites() {
+        var cells = new SurfaceWaterColumnPlanner.Cell[] {
+            SurfaceWaterColumnPlanner.Cell.replaceableWater(),
+            SurfaceWaterColumnPlanner.Cell.preservedWater(),
+            SurfaceWaterColumnPlanner.Cell.preservedWater(),
+            SurfaceWaterColumnPlanner.Cell.replaceableWater(),
+            SurfaceWaterColumnPlanner.Cell.opaque()
+        };
+
+        assertEquals(List.of(0, 3), SurfaceWaterColumnPlanner.plan(cells));
+        assertEquals(
+            SurfaceWaterColumnPlanner.CellKind.WATER,
+            cells[1].kind(),
+            "a preserved waterlogged host remains part of the water family"
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new SurfaceWaterColumnPlanner.Cell(
+                SurfaceWaterColumnPlanner.CellKind.OTHER,
+                true
             )
         );
     }

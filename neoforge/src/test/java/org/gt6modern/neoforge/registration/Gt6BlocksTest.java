@@ -9,9 +9,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.SoundType;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
 import org.junit.jupiter.api.Test;
 
@@ -56,9 +58,11 @@ class Gt6BlocksTest {
         // netherrack small carriers (Efrine/Niter already existed).
         // D122 (W-END): +10 family hosts (4 End materials + platinum),
         // +9 endstone small, +14 endstone normal carriers.
-        // T127G-MAT-STONE-SITES review fix: all six site materials now add
-        // their required stone/deepslate small carriers (+12).
-        assertEquals(518, Gt6Blocks.oreBlocks().size());
+        // T127G-MAT-STONE-SITES adds six normal pairs and six required
+        // stone/deepslate small pairs (+24). The alternate-host closure keeps
+        // its original 94-producer set (+188), and Dioptase extends the
+        // derived producer union by one gravel/sand pair (+2).
+        assertEquals(708, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -82,6 +86,9 @@ class Gt6BlocksTest {
             "efrine_ore", "deepslate_efrine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",
+            "gravel_small_copper_ore", "sand_small_copper_ore",
+            "gravel_small_efrine_ore", "sand_small_endium_ore",
+            "gravel_small_ferberite_ore", "sand_small_ferberite_ore",
             // T127G-W-I2 (D100): netherrack normal + duplicated bedrock slice.
             "netherrack_diamond_ore", "netherrack_chalcopyrite_ore",
             "netherrack_glowstone_ore", "netherrack_firestone_ore",
@@ -93,6 +100,42 @@ class Gt6BlocksTest {
             );
         }
         assertThrows(UnsupportedOperationException.class, Gt6Blocks.oreBlocks()::clear);
+    }
+
+    @Test
+    void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
+        var families = StarterOreBlockFamilies.entries();
+        assertEquals(95, families.stream()
+            .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
+        assertEquals(95, families.stream()
+            .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
+        assertEquals(39, families.stream()
+            .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
+        assertEquals(9, families.stream()
+            .filter(StarterOreBlockFamilies.Family::hasEndStoneSmallOre).count());
+
+        StarterOreBlockFamilies.Family cooperite = families.stream()
+            .filter(family -> family.material().id().value().path().equals("cooperite"))
+            .findFirst().orElseThrow();
+        assertEquals(List.of(
+            id("gravel_small_cooperite_ore"),
+            id("sand_small_cooperite_ore"),
+            id("netherrack_small_cooperite_ore"),
+            id("end_stone_small_cooperite_ore")
+        ), cooperite.smallOreIds(), "stable host enumeration order");
+
+        assertSmallOreProperties(
+            "gravel_small_copper_ore", 0.6F, 0.8F, SoundType.GRAVEL, true
+        );
+        assertSmallOreProperties(
+            "sand_small_copper_ore", 0.4F, 0.6F, SoundType.SAND, true
+        );
+        assertSmallOreProperties(
+            "netherrack_small_niter_ore", 0.5F, 0.5F, SoundType.STONE, false
+        );
+        assertSmallOreProperties(
+            "end_stone_small_endium_ore", 1.0F, 2.0F, SoundType.STONE, false
+        );
     }
 
     @Test
@@ -202,7 +245,9 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        assertEquals(3_121, Gt6Blocks.selfDroppingBlockIds().size());
+        // The retained #67 carriers plus Dioptase's newly derived pair and
+        // the six site material normal/small pairs are all self-dropping.
+        assertEquals(3_311, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).
@@ -255,5 +300,19 @@ class Gt6BlocksTest {
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("gt6modern", path);
+    }
+
+    private static void assertSmallOreProperties(
+        String path,
+        float destroyTime,
+        float explosionResistance,
+        SoundType sound,
+        boolean falling
+    ) {
+        var block = Gt6Blocks.oreBlocks().get(id(path)).get();
+        assertEquals(destroyTime, block.defaultDestroyTime(), path);
+        assertEquals(explosionResistance, block.getExplosionResistance(), path);
+        assertSame(sound, block.defaultBlockState().getSoundType(), path);
+        assertEquals(falling, block instanceof net.minecraft.world.level.block.FallingBlock, path);
     }
 }

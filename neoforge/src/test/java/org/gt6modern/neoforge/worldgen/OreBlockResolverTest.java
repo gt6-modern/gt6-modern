@@ -9,6 +9,8 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.material.BedrockOreMaterials;
+import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
@@ -17,6 +19,112 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
 class OreBlockResolverTest {
+    @Test
+    void exactGravelAndSandHostsResolveEveryCurrentSmallOreProducerPrimary() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        java.util.List<MaterialId> materials = java.util.stream.Stream.concat(
+            java.util.stream.Stream.of(
+                    org.gt6modern.core.worldgen.OverworldSmallOres.catalog(),
+                    org.gt6modern.core.worldgen.NetherSmallOres.catalog(),
+                    org.gt6modern.core.worldgen.EndSmallOres.catalog()
+                )
+                .flatMap(catalog -> catalog.definitions().stream())
+                .map(definition -> definition.primaryMaterial()),
+            java.util.stream.Stream.of(
+                    org.gt6modern.core.worldgen.OverworldBedrockOres.catalog(),
+                    org.gt6modern.core.worldgen.NetherBedrockOres.catalog()
+                )
+                .flatMap(catalog -> catalog.definitions().stream())
+                .map(definition -> definition.primaryMaterial())
+            )
+            .distinct()
+            .sorted(java.util.Comparator.comparing(MaterialId::toString))
+            .toList();
+
+        assertEquals(95, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
+        assertTrue(materials.contains(StoneLayerOreMaterials.DIOPTASE.id()));
+        for (MaterialId material : materials) {
+            String path = material.value().path();
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("gravel_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material, Blocks.GRAVEL.defaultBlockState())
+                    .orElseThrow().getBlock(),
+                material.toString()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("sand_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material, Blocks.SAND.defaultBlockState())
+                    .orElseThrow().getBlock(),
+                material.toString()
+            );
+        }
+    }
+
+    @Test
+    void bedrockOnlyPrimaryGetsAlternateHostsButUnrelatedOreMaterialDoesNot() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("gravel_small_ferberite_ore")).get(),
+            resolver.resolveSmall(
+                BedrockOreMaterials.FERBERITE.id(), Blocks.GRAVEL.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("sand_small_ferberite_ore")).get(),
+            resolver.resolveSmall(
+                BedrockOreMaterials.FERBERITE.id(), Blocks.SAND.defaultBlockState()
+            ).orElseThrow().getBlock()
+        );
+        assertTrue(resolver.resolveSmall(
+            ChemistryMaterials.RUTILE.id(), Blocks.GRAVEL.defaultBlockState()
+        ).isEmpty(), "non-producer ORE_FORMS material must fail closed");
+    }
+
+    @Test
+    void alternateHostsAreExactAndWrongCatalogHostCombinationsFailClosed() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        assertEquals(Optional.of(OreHostRock.GRAVEL), OreBlockResolver.classifyHost(
+            Blocks.GRAVEL.defaultBlockState()
+        ));
+        assertEquals(Optional.of(OreHostRock.SAND), OreBlockResolver.classifyHost(
+            Blocks.SAND.defaultBlockState()
+        ));
+        assertTrue(OreBlockResolver.classifyHost(
+            Blocks.SUSPICIOUS_GRAVEL.defaultBlockState()
+        ).isEmpty());
+        assertTrue(OreBlockResolver.classifyHost(
+            Blocks.RED_SAND.defaultBlockState()
+        ).isEmpty());
+        assertTrue(OreBlockResolver.classifyHost(
+            Blocks.SANDSTONE.defaultBlockState()
+        ).isEmpty());
+
+        assertTrue(resolver.resolveSmall(
+            MaterialId.gt6Modern("endium"), OreHostRock.NETHERRACK
+        ).isEmpty(), "End-only primary must not gain a Nether carrier");
+        assertTrue(resolver.resolveSmall(
+            SmallOreMaterials.EFRINE.id(), OreHostRock.END_STONE
+        ).isEmpty(), "Nether-only primary must not gain an End carrier");
+        assertTrue(resolver.resolveSmall(
+            MaterialId.gt6Modern("unknown"), OreHostRock.GRAVEL
+        ).isEmpty());
+        assertTrue(resolver.resolveSmall(
+            StarterMaterials.COPPER_ID, Blocks.RED_SAND.defaultBlockState()
+        ).isEmpty());
+
+        Block gravelCopper = resolver.resolveSmall(
+            StarterMaterials.COPPER_ID, OreHostRock.GRAVEL
+        ).orElseThrow().getBlock();
+        Block sandCopper = resolver.resolveSmall(
+            StarterMaterials.COPPER_ID, OreHostRock.SAND
+        ).orElseThrow().getBlock();
+        assertNotEquals(Blocks.COPPER_ORE, gravelCopper);
+        assertNotEquals(Blocks.DEEPSLATE_COPPER_ORE, sandCopper);
+    }
+
     @Test
     void everyStarterHostVariantUsesGt6OwnedBlocksAndNeverVanilla() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();

@@ -21,8 +21,10 @@ class Gt6ItemStateAuditTest {
         // D101 (W-I3a) adds red clay.
         // T127G-MAT-STONE-SITES: six material families add six form items
         // plus one deepslate carrier each (+42 declarations); the review fix
-        // adds the six stone/deepslate small-carrier pairs (+12).
-        assertEquals(6_388 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // adds the six stone/deepslate small-carrier pairs (+12). The #67
+        // producer set contributes 188 alternate carriers and Dioptase adds
+        // its newly derived gravel/sand pair (+2).
+        assertEquals(6_578 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -34,7 +36,7 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(1388, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM)); // site small carriers: +12
+        assertEquals(1578, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

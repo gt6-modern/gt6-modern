@@ -68,9 +68,18 @@ class T127gStoneSiteAdjudicationTest {
         assertEquals("DEFERRED-MATERIAL", require(items, "sl-group-interface-remainder")
             .get("ruling").getAsString());
 
+        JsonObject alternateHosts = require(items, "mc-small-ore-alt-hosts");
+        assertEquals("MIGRATED_NOW", alternateHosts.get("ruling").getAsString());
+        assertEquals(
+            "T127G-MC-SMALL-ORE-ALT-HOSTS",
+            alternateHosts.get("decision").getAsString()
+        );
+        assertFalse(alternateHosts.has("deferredBatch"));
+
         JsonObject summary = ledger.getAsJsonObject("summary").getAsJsonObject("byRuling");
-        assertEquals(37, summary.get("MIGRATED_NOW").getAsInt());
+        assertEquals(38, summary.get("MIGRATED_NOW").getAsInt());
         assertEquals(40, summary.get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(6, summary.get("DEFERRED-MACHINE").getAsInt());
     }
 
     @Test

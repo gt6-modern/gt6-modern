@@ -26,8 +26,10 @@ class Gt6ItemsTest {
         // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
-        // T127G-MAT-STONE-SITES adds six stone/deepslate small-carrier pairs.
-        assertEquals(518, Gt6Items.oreBlockItems().size());
+        // Six site-material normal pairs, six required stone/deepslate small
+        // pairs, #67's 188 alternate carriers, and Dioptase's derived
+        // gravel/sand pair extend the D122 baseline: 494 + 24 + 188 + 2 = 708.
+        assertEquals(708, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;

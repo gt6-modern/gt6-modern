@@ -464,7 +464,7 @@ $machines = @(
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
-  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
+  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel/Sand carriers derive from every active vanilla-dimension SMALL_ORE producer, while reviewed Netherrack/End Stone carrier sets remain active and all host gates fail closed'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
   @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='custom worldgen slot config templates; count 0 by default in clean installs'; dep='config surface batch' }
 )
 foreach ($m in $machines) {
@@ -580,6 +580,14 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'small-ore alternate hosts migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MC-SMALL-ORE-ALT-HOSTS'
+}).Count 1
+Assert-Count 'small-ore alternate hosts must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -592,9 +600,9 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after material-ready stone-site reconciliation' $byRuling['MIGRATED_NOW'] 37
+Assert-Count 'MIGRATED_NOW total after stone-site and alternate-host reconciliation' $byRuling['MIGRATED_NOW'] 38
 Assert-Count 'DEFERRED-MATERIAL total after material-ready stone-site reconciliation' $byRuling['DEFERRED-MATERIAL'] 40
-Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
+Assert-Count 'DEFERRED-MACHINE total after alternate-host reconciliation' $byRuling['DEFERRED-MACHINE'] 6
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

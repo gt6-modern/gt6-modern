@@ -73,6 +73,21 @@ class GeneratedStarterResourcesTest {
                     family, family.netherrackSmallId(), "minecraft:block/netherrack"
                 );
             }
+            if (family.hasGravelSmallOre()) {
+                assertStarterOreResources(
+                    family, family.gravelSmallId(), "minecraft:block/gravel"
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                assertStarterOreResources(
+                    family, family.sandSmallId(), "minecraft:block/sand"
+                );
+            }
+            if (family.hasEndStoneSmallOre()) {
+                assertStarterOreResources(
+                    family, family.endStoneSmallId(), "minecraft:block/end_stone"
+                );
+            }
         }
     }
 
@@ -168,8 +183,11 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MAT-STONE-SITES: six materials x seven generated language
         // keys (two host blocks plus five standalone form items) = +42; the
-        // review fix adds two small-host keys per material (+12).
-        int expected = 6_406 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // review fix adds two stone/deepslate small-host keys per material
+        // (+12). The alternate-host closure retains 188 keys and Dioptase's
+        // newly active producer adds its gravel/sand pair (+2).
+        int expected = 6_596
+            + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

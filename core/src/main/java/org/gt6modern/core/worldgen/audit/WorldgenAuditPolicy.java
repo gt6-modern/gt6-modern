@@ -50,7 +50,10 @@ public final class WorldgenAuditPolicy {
      * (all ORE_FORMS materials, stone + deepslate host variants) plus the
      * T127G task 6 (D092) small-ore family for the Overworld small-ore
      * catalog primaries (the same family the bedrock-ore trails place), plus
-     * the three exact-Netherrack W-I1 carriers (D099).
+     * the exact gravel/sand alternate carriers for every primary emitted by
+     * a current vanilla-dimension SMALL_ORE producer, the exact-Netherrack
+     * carriers (D099/D100), and
+     * the exact-End-Stone carriers (D122).
      * Derived instead of hand-listed since T127G task 4 (D089): a static
      * list would silently drift.
      */
@@ -283,9 +286,27 @@ public final class WorldgenAuditPolicy {
     private static Set<NamespacedId> gt6OreBlocks() {
         TreeSet<NamespacedId> ids = new TreeSet<>();
         java.util.Set<String> smallOrePaths = new java.util.HashSet<>();
+        java.util.Set<String> activeSmallOrePaths = new java.util.HashSet<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldSmallOres.catalog().definitions()) {
             smallOrePaths.add(definition.primaryMaterial().value().path());
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.EndSmallOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.OverworldBedrockOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
+        }
+        for (var definition
+                : org.gt6modern.core.worldgen.NetherBedrockOres.catalog().definitions()) {
+            activeSmallOrePaths.add(definition.primaryMaterial().value().path());
         }
         org.gt6modern.core.material.StoneLayerOreMaterials.siteOnlySmallCarrierIds()
             .forEach(id -> smallOrePaths.add(id.value().path()));
@@ -301,6 +322,10 @@ public final class WorldgenAuditPolicy {
                 ids.add(NamespacedId.parse("gt6modern:small_" + path + "_ore"));
                 ids.add(NamespacedId.parse("gt6modern:deepslate_small_" + path + "_ore"));
             }
+        }
+        for (String path : activeSmallOrePaths) {
+            ids.add(NamespacedId.parse("gt6modern:gravel_small_" + path + "_ore"));
+            ids.add(NamespacedId.parse("gt6modern:sand_small_" + path + "_ore"));
         }
         for (var definition
                 : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {

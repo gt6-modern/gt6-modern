@@ -235,13 +235,26 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // T127G-MAT-STONE-SITES adds six normal host pairs and, after review,
-        // the six stone/deepslate small-carrier pairs required by the inline
-        // selector: 494 + 12 + 12 = 518.
+        // T127G-MAT-STONE-SITES adds six normal host pairs and the six
+        // stone/deepslate small-carrier pairs required by the inline selector.
+        // The alternate-host closure retains its complete 94-primary producer
+        // union (+188 gravel/sand carriers); Dioptase's newly active L878
+        // definition extends that derived union by one more pair:
+        // 494 + 12 + 12 + 188 + 2 = 708. The five site-only primaries do not
+        // gain alternate hosts.
         org.junit.jupiter.api.Assertions.assertEquals(
-            518,
+            708,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:gravel_small_copper_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_endium_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:gravel_small_ferberite_ore")
+        ));
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
         // alongside the ores so the audit digest covers spring generation.
         org.junit.jupiter.api.Assertions.assertEquals(
