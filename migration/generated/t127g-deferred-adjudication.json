@@ -3731,7 +3731,8 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "config surface batch",
+      "decision": "D098",
+      "deferredBatch": "runtime config adapter + registered carrier manifest",
       "id": "mc-custom-slot-templates",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3739,7 +3740,8 @@
         "line": 775,
         "symbol": "custom-slot config templates L775/L883/L928"
       },
-      "rationale": "custom worldgen slot config templates; count 0 by default in clean installs",
+      "modelStatus": "MODEL_READY",
+      "rationale": "T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent",
       "ruling": "DEFERRED-MACHINE"
     },
     {
