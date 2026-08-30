@@ -854,6 +854,15 @@ exists, the ore passes have not run yet). The legacy first-cell
 placement gate (a 1.7.10 flow-tick guard) collapses to plain setBlock
 flag-2 writes (D097(g)).
 
+CW-1/D127 separates water-family identity from write eligibility. A block
+whose `getFluidState()` belongs to `FluidTags.WATER` keeps the column scan
+continuous, but only bare `Blocks.WATER` is a replacement target. Seagrass,
+tall seagrass, kelp, kelp plants, bubble columns and waterlogged structural
+hosts therefore remain byte-for-byte/block-entity-identical while bare water
+below them is still reached. The vanilla waterlogged host continues to report
+vanilla water because that fluid state is owned by the vanilla block; the pass
+does not replace the host block or attempt to redirect its internal fluid.
+
 **Deep-ocean pylons (1).** `gt6modern:deep_ocean_pylon` rolls the
 chunk-local anchor (3+rnd9, 30+rnd9, 3+rnd9) — the legacy absolute
 Y30-38 band — requires water at the anchor, and reads the cellular
