@@ -2,8 +2,11 @@
 package org.gt6modern.neoforge.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.world.level.Level;
+import org.gt6modern.core.worldgen.OverworldBedrockOres;
 import org.junit.jupiter.api.Test;
 
 class Gt6BedrockOreFeatureTest {
@@ -20,15 +23,18 @@ class Gt6BedrockOreFeatureTest {
     }
 
     @Test
-    void winnerPlacementIsLinkedToTheFlowerAdapter() throws Exception {
-        String source = java.nio.file.Files.readString(
-            java.nio.file.Path.of(
-                "src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeature.java"
-            )
-        );
-        assertEquals(true, source.contains(
-            "BedrockIndicatorFlowerPlacement.place("
+    void winnerPlacementForwardsExactFlowerAndRockSemantics() {
+        var winner = OverworldBedrockOres.catalog().definitions().getFirst();
+        assertTrue(Gt6BedrockOreFeature.placeIndicatorFlowers(
+            winner,
+            (flower, indicatorRocks) -> {
+                assertEquals(winner.indicatorFlower(), flower);
+                assertEquals(winner.indicatorRocks(), indicatorRocks);
+                return 1;
+            }
         ));
-        assertEquals(true, source.contains("winner.indicatorFlower()"));
+        assertFalse(Gt6BedrockOreFeature.placeIndicatorFlowers(
+            winner, (flower, indicatorRocks) -> 0
+        ));
     }
 }

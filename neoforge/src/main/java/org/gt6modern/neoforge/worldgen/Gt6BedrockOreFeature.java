@@ -145,14 +145,12 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     }
                 });
             });
-            if (BedrockIndicatorFlowerPlacement.place(
-                    level,
-                    chunk,
-                    serverLevel.dimension(),
-                    winner.indicatorFlower(),
-                    winner.indicatorRocks(),
-                    random
-                ) > 0) {
+            if (placeIndicatorFlowers(winner, (flower, indicatorRocks) ->
+                BedrockIndicatorFlowerPlacement.place(
+                    level, chunk, serverLevel.dimension(), flower,
+                    indicatorRocks, random
+                )
+            )) {
                 placed[0] = true;
             }
         }
@@ -167,6 +165,23 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         return Level.NETHER.equals(dimension)
             ? NetherWorldgenSemantics.WATER_LEVEL
             : seaLevel;
+    }
+
+    static boolean placeIndicatorFlowers(
+        BedrockOreDefinition winner,
+        IndicatorFlowerPlacer placer
+    ) {
+        return placer.place(
+            winner.indicatorFlower(), winner.indicatorRocks()
+        ) > 0;
+    }
+
+    @FunctionalInterface
+    interface IndicatorFlowerPlacer {
+        int place(
+            BedrockOreDefinition.IndicatorFlower flower,
+            boolean indicatorRocks
+        );
     }
 
     private static long chunkSeed(
