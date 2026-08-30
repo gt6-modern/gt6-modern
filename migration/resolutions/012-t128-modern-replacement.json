@@ -1,0 +1,2860 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-modern-replacement-1",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-aerotheum.png-1db6cdd901719b62",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/aerotheum",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/aerotheum.png carries the catalog symbol aerotheum (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-biomass.png-07033b0197aa3e4f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/biomass",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/biomass.png carries the catalog symbol biomass (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-blaze.png-6b6046aef67c0ba4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/blaze",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/blaze.png carries the catalog symbol blaze (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-butane.png-3fec8d8991b04279",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/butane",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/butane.png carries the catalog symbol butane (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-concrete.png-d8254adafcc7842c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/concrete",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/concrete.png carries the catalog symbol concrete (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-creosote.png-608dc085fac1b2ef",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/creosote",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/creosote.png carries the catalog symbol creosote (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-cryotheum.png-3737237ad53fc096",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/cryotheum",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/cryotheum.png carries the catalog symbol cryotheum (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-diesel.png-80b00189b80b0c6e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/diesel",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/diesel.png carries the catalog symbol diesel (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ethanol.png-f0e7c5720a7eeab5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/ethanol",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/ethanol.png carries the catalog symbol ethanol (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ethylene.png-d5dbbe357bb3531f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/ethylene",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/ethylene.png carries the catalog symbol ethylene (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fuel.png-ef3e20cfb4a6a162",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/fuel",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/fuel.png carries the catalog symbol fuel (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glass.png-69caa5de5b76b802",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/glass",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/glass.png carries the catalog symbol glass (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glue.png-0e9a08106f9001d7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/glue",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/glue.png carries the catalog symbol glue (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-helium-3.png-3c7e41099fd73468",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/helium3",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/helium-3.png carries the catalog symbol helium_3 (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-honey.png-9e854ba9f5f560d8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/honey",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/honey.png carries the catalog symbol honey (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-honeydew.png-035a38cad00f4282",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/honeydew",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/honeydew.png carries the catalog symbol honeydew (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ice.png-449b8ddf8907d440",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/ice",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/ice.png carries the catalog symbol ice (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-indigo.png-58fcefcba50b19f5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/indigo",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/indigo.png carries the catalog symbol indigo (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-kerosine.png-e29f3e113d59bd2f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/kerosine",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/kerosine.png carries the catalog symbol kerosine (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-latex.png-296714a426a656e4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/latex",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/latex.png carries the catalog symbol latex (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-lithium.png-2890087aadea9b58",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/lithium",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the catalog symbol lithium (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-lubricant.png-f7e8f22433ba6fcf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/lubricant",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/lubricant.png carries the catalog symbol lubricant (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-mercury.png-e2bde5e224c32f7d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/mercury",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/mercury.png carries the catalog symbol mercury (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-milk.png-938ddba11d1a8807",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/milk",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/milk.png carries the catalog symbol milk (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-oil.png-e0c7ab44b18dcc39",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/oil",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/oil.png carries the catalog symbol oil (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-petrol.png-b493b9768da3c7d4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/petrol",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/petrol.png carries the catalog symbol petrol (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-petrotheum.png-f8b15866a8197feb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/petrotheum",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/petrotheum.png carries the catalog symbol petrotheum (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-plastic.png-efbe9d122cfeee92",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/plastic",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/plastic.png carries the catalog symbol plastic (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-propane.png-b62805e57f5f9e9a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/propane",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/propane.png carries the catalog symbol propane (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-propylene.png-43c41a5c5251fddc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/propylene",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/propylene.png carries the catalog symbol propylene (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-pyrotheum.png-8303ff0ba0a6f5e5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/pyrotheum",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/pyrotheum.png carries the catalog symbol pyrotheum (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-steam.png-4292ce1b261d05db",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/steam",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/steam.png carries the catalog symbol steam (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-tea.png-4c1e1e380b1f26e7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/tea",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/fluids/tea.png carries the catalog symbol tea (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-tools-grindstone-colored-stone.png-6816d4aa6d98acbc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/stone",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/machines/tools/grindstone/colored/stone.png carries the catalog symbol stone (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-tools-grindstone-overlay-stone.png-89a4b6ad21cde41f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/stone",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/machines/tools/grindstone/overlay/stone.png carries the catalog symbol stone (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-brick-orebedrock.png-119ac2aa34d8b5fc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/BRICK/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-brick-orebedrock_overlay.png-6c5663f82e0eb205",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/BRICK/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-copper-orebedrock.png-86ec7169f5c6a2d3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/COPPER/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-copper-orebedrock_overlay.png-987658deeb68bfdf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/COPPER/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-cube-orebedrock.png-63a82752027992ad",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/CUBE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-cube-orebedrock_overlay.png-8764174e21b2e8f6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/CUBE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-cube_shiny-orebedrock.png-d361bede3cacda21",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/CUBE_SHINY/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-cube_shiny-orebedrock_overlay.png-8469fe2ca0430635",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/CUBE_SHINY/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-diamond-orebedrock.png-48da975afe743501",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/DIAMOND/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-diamond-orebedrock_overlay.png-4e4be6697eff1da3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/DIAMOND/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-dull-orebedrock.png-264f578d534a3a49",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/DULL/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-dull-orebedrock_overlay.png-7caedfaf10098316",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/DULL/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-emerald-orebedrock.png-1a4306682c613d8b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/EMERALD/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-emerald-orebedrock_overlay.png-26771b55099454d3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/EMERALD/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fiery-orebedrock.png-a2cc9b60bd040f79",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FIERY/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fiery-orebedrock_overlay.png-9b9f4f34fa6e499b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FIERY/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fine-orebedrock.png-028a00e4fa9821c9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FINE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fine-orebedrock_overlay.png-b7776b2bb4ea20f0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FINE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-flint-orebedrock.png-a1555bcb36ef97b4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FLINT/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-flint-orebedrock_overlay.png-7db51a1f0117a971",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FLINT/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fluid-orebedrock.png-e76cc7e5687ea0a9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FLUID/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-fluid-orebedrock_overlay.png-c9c1b4ca6133c77f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FLUID/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-food-orebedrock.png-2952427ce7a1cc68",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FOOD/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-food-orebedrock_overlay.png-4523f6c4dc778a10",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/FOOD/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gas-orebedrock.png-b6f37fbee750d688",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GAS/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gas-orebedrock_overlay.png-38d4b67072f9987c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GAS/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gem_horizontal-orebedrock.png-203bdbd7b521ab06",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GEM_HORIZONTAL/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gem_horizontal-orebedrock_overlay.png-47fe65ed2ab44e8c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GEM_HORIZONTAL/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gem_vertical-orebedrock.png-a03f67b966df423b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GEM_VERTICAL/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-gem_vertical-orebedrock_overlay.png-2eefe95d24e5bf09",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GEM_VERTICAL/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-glass-orebedrock.png-3678eb5a8b8916a6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GLASS/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-glass-orebedrock_overlay.png-5934078f7a6e7477",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/GLASS/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-hex-orebedrock.png-09d5d158c77f034a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/HEX/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-hex-orebedrock_overlay.png-ffece8390c51c698",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/HEX/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-lapis-orebedrock.png-2baae22ccf332045",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LAPIS/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-lapis-orebedrock_overlay.png-304f531b148eda26",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LAPIS/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-leaf-orebedrock.png-f42191c977f6ab1b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LEAF/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-leaf-orebedrock_overlay.png-8c51afa056e87711",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LEAF/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-lignite-orebedrock.png-050d5bb77c919d60",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LIGNITE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-lignite-orebedrock_overlay.png-61062a0b043e2c94",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/LIGNITE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-magnetic-orebedrock.png-14fb2702aa1ecfdb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/MAGNETIC/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-magnetic-orebedrock_overlay.png-4626409008652d53",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/MAGNETIC/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-metallic-orebedrock.png-996920025d32fb09",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/METALLIC/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-metallic-orebedrock_overlay.png-6c191976511aef1f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/METALLIC/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-netherstar-orebedrock.png-33df06b662955c5c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/NETHERSTAR/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-netherstar-orebedrock_overlay.png-88b2e518fe64bafc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/NETHERSTAR/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-none-orebedrock.png-67fdd3d437e16b98",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/NONE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-none-orebedrock_overlay.png-bfc7a5ab5440f573",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/NONE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-opal-orebedrock.png-d72301a83b126356",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/OPAL/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-opal-orebedrock_overlay.png-647d718c411213dc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/OPAL/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-paper-orebedrock.png-fa1dc34d9e451ce2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PAPER/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-paper-orebedrock_overlay.png-4ab758159e7355d3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PAPER/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-plasma-orebedrock.png-3998f96180ff2011",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PLASMA/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-plasma-orebedrock_overlay.png-49d8d97fc5391f50",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PLASMA/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-powder-orebedrock.png-58b91caecb20d72d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/POWDER/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-powder-orebedrock_overlay.png-2cf09464245b090d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/POWDER/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-prismarine-orebedrock.png-2632f90ddb2fa76b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PRISMARINE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-prismarine-orebedrock_overlay.png-5e8cdd05f379ca72",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/PRISMARINE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-quartz-orebedrock.png-16fc6edec3384f3a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/QUARTZ/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-quartz-orebedrock_overlay.png-46c3c8ead00b19ed",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/QUARTZ/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rad-orebedrock.png-fe46ea9b8221a1f0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RAD/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rad-orebedrock_overlay.png-6b683cc698025d6f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RAD/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-redstone-orebedrock.png-539fdabd15284f3f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/REDSTONE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-redstone-orebedrock_overlay.png-0e0e04647ad6c744",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/REDSTONE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rough-orebedrock.png-9d97a1425bd4d7a6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/ROUGH/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rough-orebedrock_overlay.png-c8c8419b06a908a7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/ROUGH/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rubber-orebedrock.png-90245e6101ae3ba2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RUBBER/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-rubber-orebedrock_overlay.png-4f0d9e034c5ae298",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RUBBER/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-ruby-orebedrock.png-a6dc7cbfc6782bd2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RUBY/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-ruby-orebedrock_overlay.png-48ed50d6b6da7736",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/RUBY/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-sand-orebedrock.png-58e1e81eb4e73528",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SAND/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-sand-orebedrock_overlay.png-0b1f68edddb35c5a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SAND/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-shards-orebedrock.png-b9a8e799bfe57985",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SHARDS/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-shards-orebedrock_overlay.png-9ae76a7a833fd0f8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SHARDS/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-shiny-orebedrock.png-ac102c320b2ad704",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SHINY/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-shiny-orebedrock_overlay.png-629e484e93875150",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SHINY/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-space-orebedrock.png-c3469e02c51a9361",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SPACE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-space-orebedrock_overlay.png-4501c1c6f035778a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/SPACE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-stone-orebedrock.png-a1dd548b260504bf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/STONE/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-stone-orebedrock_overlay.png-8b70bccd497c5816",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/STONE/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-wood-orebedrock.png-efbbe96c2de9d45d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/WOOD/oreBedrock.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-materialicons-wood-orebedrock_overlay.png-e2636b9d3b1c9984",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/bedrock",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/blocks/materialicons/WOOD/oreBedrock_OVERLAY.png decomposes as form prefix ore over catalog symbol bedrock; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-brick-gemlegendary.png-d2ba391909bc8639",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/BRICK/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-brick-gemlegendary_overlay.png-4cb060986a747528",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/BRICK/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-copper-gemlegendary.png-b11dd3269d267aa4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/COPPER/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-copper-gemlegendary_overlay.png-1b0417067378b497",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/COPPER/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-cube-gemlegendary.png-bf9ff8c50893880e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/CUBE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-cube-gemlegendary_overlay.png-b45686823947dde5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/CUBE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-cube_shiny-gemlegendary.png-46327a97aea71cb6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/CUBE_SHINY/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-cube_shiny-gemlegendary_overlay.png-514d1bba4555bb9d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/CUBE_SHINY/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-diamond-gemlegendary.png-757cbcd6c1620279",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/DIAMOND/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-diamond-gemlegendary_overlay.png-66d9895bc6ae32a6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/DIAMOND/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-dull-gemlegendary.png-2a28fd606e05aa55",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/DULL/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-dull-gemlegendary_overlay.png-2ecaa85e54f6ea17",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/DULL/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-emerald-gemlegendary.png-9dca0a45982d7619",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/EMERALD/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-emerald-gemlegendary_overlay.png-284dffb9f81db931",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/EMERALD/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fiery-gemlegendary.png-1f9c0145e438ee82",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FIERY/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fiery-gemlegendary_overlay.png-4a844036d583c5be",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FIERY/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fine-gemlegendary.png-3f9fe3d7692d12ae",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FINE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fine-gemlegendary_overlay.png-c1f98004484e5207",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FINE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-flint-gemlegendary.png-78b4d09609f73ce6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FLINT/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-flint-gemlegendary_overlay.png-acf608c8193a69c0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FLINT/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fluid-gemlegendary.png-30a50672f20adbda",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FLUID/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-fluid-gemlegendary_overlay.png-3acd9a4d72aac763",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FLUID/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-food-gemlegendary.png-a342cc0770817960",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FOOD/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-food-gemlegendary_overlay.png-9bb764563d689ebd",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/FOOD/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gas-gemlegendary.png-9e6c598f8a43870c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GAS/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gas-gemlegendary_overlay.png-215039fe5a542859",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GAS/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gem_horizontal-gemlegendary.png-f5990466f5560d20",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GEM_HORIZONTAL/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gem_horizontal-gemlegendary_overlay.png-9ba24a7dc664a46c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GEM_HORIZONTAL/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gem_vertical-gemlegendary.png-9a9a8ce27513b762",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GEM_VERTICAL/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-gem_vertical-gemlegendary_overlay.png-28b45b92571a99d7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GEM_VERTICAL/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-glass-gemlegendary.png-98a61f212ee292ff",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GLASS/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-glass-gemlegendary_overlay.png-0a91c7399b27111d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/GLASS/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-hex-gemlegendary.png-58d57353e5e2d3a2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/HEX/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-hex-gemlegendary_overlay.png-958b1863cbad687f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/HEX/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-lapis-gemlegendary.png-582ad31d1c7cedcc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LAPIS/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-lapis-gemlegendary_overlay.png-be4b151f9521ccaa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LAPIS/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-leaf-gemlegendary.png-50fee53781c77eb0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LEAF/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-leaf-gemlegendary_overlay.png-0daec90befa12e85",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LEAF/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-lignite-gemlegendary.png-f04c684973644a37",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LIGNITE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-lignite-gemlegendary_overlay.png-158828691b442fce",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/LIGNITE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-magnetic-gemlegendary.png-0eaf7337ff329fbd",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/MAGNETIC/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-magnetic-gemlegendary_overlay.png-6abd6a985baf798d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/MAGNETIC/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-metallic-gemlegendary.png-defc051cf8fefb75",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/METALLIC/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-metallic-gemlegendary_overlay.png-ea52bfc93d06d235",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/METALLIC/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-netherstar-gemlegendary.png-b89502723112203a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/NETHERSTAR/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-netherstar-gemlegendary_overlay.png-6da3da6703e0abe1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/NETHERSTAR/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-none-gemlegendary.png-b0f5f39f54b9503f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/NONE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-none-gemlegendary_overlay.png-f5da8959e5ebbafc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/NONE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-opal-gemlegendary.png-4f157632e7b37504",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/OPAL/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-opal-gemlegendary_overlay.png-219f9da57b019143",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/OPAL/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-paper-gemlegendary.png-b95e515df279b37e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PAPER/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-paper-gemlegendary_overlay.png-9bbbc703b8d27a58",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PAPER/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-plasma-gemlegendary.png-1c1a39390a3a4915",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PLASMA/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-plasma-gemlegendary_overlay.png-8d6ab528a98b2903",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PLASMA/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-powder-gemlegendary.png-8abb8202b93cd282",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/POWDER/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-powder-gemlegendary_overlay.png-ef80e0174d9bc130",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/POWDER/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-prismarine-gemlegendary.png-bebebc2450676273",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PRISMARINE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-prismarine-gemlegendary_overlay.png-438b40ffd97364e9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/PRISMARINE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-quartz-gemlegendary.png-4b4733c56c08eb65",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/QUARTZ/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-quartz-gemlegendary_overlay.png-5e16a79d40064996",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/QUARTZ/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rad-gemlegendary.png-a456d729c51be98a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RAD/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rad-gemlegendary_overlay.png-1ce828ddbf79cd07",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RAD/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-redstone-gemlegendary.png-f9d3259002b1c119",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/REDSTONE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-redstone-gemlegendary_overlay.png-b0a17e5fc449610b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/REDSTONE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rough-gemlegendary.png-7120915fa3ad0ad8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/ROUGH/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rough-gemlegendary_overlay.png-f727a6879c103a71",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/ROUGH/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rubber-gemlegendary.png-ae79558e9c624aaf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RUBBER/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-rubber-gemlegendary_overlay.png-0e26476c3d28b4d1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RUBBER/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-ruby-gemlegendary.png-b383e7ec64cabdfe",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RUBY/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-ruby-gemlegendary_overlay.png-2be596c47a741c23",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/RUBY/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-sand-gemlegendary.png-1147f661b8e91bd0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SAND/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-sand-gemlegendary_overlay.png-59832f25a264721d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SAND/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shards-gemlegendary.png-d5bf1759e51cdfc9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SHARDS/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shards-gemlegendary_overlay.png-bf2cd736d4d998ed",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SHARDS/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shiny-gemlegendary.png-e53ea4c36ae4cb57",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SHINY/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shiny-gemlegendary_overlay.png-faed47d9ed870382",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SHINY/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-space-gemlegendary.png-9a37cf158b3292a5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SPACE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-space-gemlegendary_overlay.png-ccb09849e8eb697e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/SPACE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-stone-gemlegendary.png-e2336ab7c83218d8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/STONE/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-stone-gemlegendary_overlay.png-d7d755b9b1df870e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/STONE/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-wood-gemlegendary.png-c7c1e7702e506eb3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/WOOD/gemLegendary.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-wood-gemlegendary_overlay.png-0660afaeccbcd21d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/legendary",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/items/materialicons/WOOD/gemLegendary_OVERLAY.png decomposes as form prefix gem over catalog symbol legendary; the modern tinted-layer and generated asset system supersedes the per-item form texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/gold",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/model/Gold.png carries the catalog symbol gold (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:generated_asset_system/silver",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy texture textures/model/Silver.png carries the catalog symbol silver (material/fluid/machine catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). File presence verified against the pinned legacy tree (audited sample 20/20).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test",
+        "AssetCoverageLockTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.autoclave-99d469b3bc68b9aa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/autoclave",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.autoclave (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.autoclave identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.bath-49108a4f7339c373",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/bath",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.bath (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.bath identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.boxinator-a0f0ffefab42554f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/boxinator",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.boxinator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.boxinator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.bumblelyzer-9f9be81af93091e3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/bumblelyzer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.bumblelyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.bumblelyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.canner-e04ce3f245ec9848",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/canner",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.canner (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.canner identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.centrifuge-628e719b394ad11e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/centrifuge",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.centrifuge (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.centrifuge identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.coagulator-5d6fd49be6d8fd53",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/coagulator",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.coagulator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.coagulator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.compressor-2db9d192969f6f2a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/compressor",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.compressor (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.compressor identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.cutter-2c57979b4ae580cc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/cutter",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.cutter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.cutter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.distillery-f259c9afbf2f997f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/distillery",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.distillery (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.distillery identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.drying-5829ab3782b833a3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/drying",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.drying (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.drying identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.electrolyzer-d0eb0f262f097748",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/electrolyzer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.electrolyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.electrolyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.extruder-67378d8154c07395",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/extruder",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.extruder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.extruder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.fermenter-5e87ef398d0089f1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/fermenter",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.fermenter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.fermenter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.freezer-5f72ba233febe6d7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/freezer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.freezer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.freezer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.generifier-4479d89105c8cc9f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/generifier",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.generifier (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.generifier identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.injector-f1357342b103380c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/injector",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.injector (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.injector identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.juicer-a99111e25516bedf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/juicer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.juicer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.juicer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.laminator-cb7d13eb09285789",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/laminator",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.laminator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.laminator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.lathe-26dc5e78790c6947",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/lathe",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.lathe (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.lathe identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.lightning-2e28ae518caa60f9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/lightning",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.lightning (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.lightning identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.loom-3a8bd83d73c89b7c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/loom",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.loom (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.loom identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.massfab-d0275505dc65c9a5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/massfab",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.massfab (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.massfab identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.melter-725fbddd29f88cc2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/melter",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.melter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.melter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.mixer-b383cac75cb2dd47",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/mixer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.mixer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.mixer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.mortar-01983a06648f7c86",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/mortar",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.mortar (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.mortar identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.nanofab-cd91b9e98694f2ec",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/nanofab",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.nanofab (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.nanofab identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.plantalyzer-c3d49d7897425fe4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/plantalyzer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.plantalyzer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.plantalyzer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.polarizer-aba598c5077fe42e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/polarizer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.polarizer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.polarizer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.press-bcf63e058011a30f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/press",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.press (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.press identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.printer-c311076bb14b1649",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/printer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.printer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.printer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.replicator-63fe6bb03e638ebb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/replicator",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.replicator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.replicator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.shredder-d792859cc3119286",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/shredder",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.shredder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.shredder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.slicer-823242eb3fb133f0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/slicer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.slicer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.slicer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.sluice-e786b9cd493c57fe",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/sluice",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.sluice (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.sluice identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.smelter-89eed607e67586ac",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/smelter",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.smelter (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.smelter identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.squeezer-41d73358fa1e4007",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/squeezer",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.squeezer (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.squeezer identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.unboxinator-02885e9e57c63519",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/unboxinator",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.unboxinator (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.unboxinator identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.welder-0c25cbfae01fe3ca",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/welder",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.welder (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.welder identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.wiremill-e534e1654de2da7a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:recipe_map/wiremill",
+      "decision": "T128-TRIAGE-1",
+      "evidence": "Legacy recipe map gt.recipe.wiremill (gregapi/data/RM.java) is superseded by the modern StarterRecipeMaps.wiremill identity; symbol match audited in T128-CANDIDATE-REVIEW-1 (20/20 sample).",
+      "testEvidence": [
+        "T128TriageGeneratorTest",
+        "T128CandidateReview1Test"
+      ]
+    }
+  ]
+}
