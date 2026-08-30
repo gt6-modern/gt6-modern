@@ -67,6 +67,32 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
                 tag(net.minecraft.tags.BlockTags.WITHER_IMMUNE).add(key);
                 tag(net.minecraft.tags.BlockTags.FEATURES_CANNOT_REPLACE).add(key);
             });
+        // Loader_Ores L71-L74: gravel/sand small ores use shovels; exact
+        // netherrack/endstone small ores use pickaxes. Harvest level is zero,
+        // so no needs_*_tool tier tag is added.
+        org.gt6modern.neoforge.registration.StarterOreBlockFamilies.entries()
+            .forEach(family -> {
+                if (family.hasGravelSmallOre()) {
+                    tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL).add(
+                        ResourceKey.create(Registries.BLOCK, family.gravelSmallId())
+                    );
+                }
+                if (family.hasSandSmallOre()) {
+                    tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL).add(
+                        ResourceKey.create(Registries.BLOCK, family.sandSmallId())
+                    );
+                }
+                if (family.hasNetherrackSmallOre()) {
+                    tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE).add(
+                        ResourceKey.create(Registries.BLOCK, family.netherrackSmallId())
+                    );
+                }
+                if (family.hasEndStoneSmallOre()) {
+                    tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE).add(
+                        ResourceKey.create(Registries.BLOCK, family.endStoneSmallId())
+                    );
+                }
+            });
     }
 
     private void add(String tagPath, String blockPath) {

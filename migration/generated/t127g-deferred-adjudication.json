@@ -3619,8 +3619,8 @@
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
-        "line": 141,
-        "symbol": "WorldgenOresBedrock L141-142"
+        "line": 181,
+        "symbol": "WorldgenOresBedrock floor L181-194 + Loader_Ores L44-54 carriers"
       },
       "rationale": "T127G-MC-BEDROCK-FLOOR: the generated-only large/small floor pair is unminable, no-drop, material-persistent and placed from every active Overworld/Nether catalog winner",
       "ruling": "MIGRATED_NOW"
