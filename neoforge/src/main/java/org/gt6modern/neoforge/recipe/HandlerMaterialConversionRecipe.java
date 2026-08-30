@@ -18,11 +18,17 @@ import org.gt6modern.core.recipe.rule.MaterialFormConversionRule.PrefixConversio
 import org.gt6modern.neoforge.item.MaterialFormBlockItem;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.registration.RegistryNames;
+import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
+import org.gt6modern.neoforge.tag.MaterialFormTagResolver;
 
 /** Runtime X-to-Y slice of the D086 handler crafting rule catalog. */
 public final class HandlerMaterialConversionRecipe extends CustomRecipe {
     private static final CompleteContentCatalog CONTENT = CompleteContentCatalog.loadDefault();
     private static final Map<InputKey, RuntimeConversion> CONVERSIONS = conversions();
+    private static final Map<net.minecraft.world.item.Item, FormIdentity> STARTER_IDENTITIES =
+        starterIdentities();
 
     public HandlerMaterialConversionRecipe(CraftingBookCategory category) {
         super(category);
@@ -56,40 +62,34 @@ public final class HandlerMaterialConversionRecipe extends CustomRecipe {
         if (input == null || input.ingredientCount() < 1 || input.ingredientCount() > 9) {
             return Optional.empty();
         }
-        String inputForm = null;
-        MaterialId materialId = null;
+        FormIdentity inputIdentity = null;
         int count = 0;
         for (ItemStack stack : input.items()) {
             if (stack.isEmpty()) {
                 continue;
             }
-            String stackForm = formPath(stack).orElse(null);
-            MaterialId stackMaterial;
-            try {
-                stackMaterial = MaterialFormStacks.material(stack);
-            } catch (IllegalArgumentException exception) {
+            FormIdentity stackIdentity = identity(stack).orElse(null);
+            if (stackIdentity == null
+                    || !CONTENT.supports(stackIdentity.materialId(), stackIdentity.formPath())) {
                 return Optional.empty();
             }
-            if (stackForm == null) {
-                return Optional.empty();
-            }
-            if (inputForm == null) {
-                inputForm = stackForm;
-                materialId = stackMaterial;
-            } else if (!inputForm.equals(stackForm) || !materialId.equals(stackMaterial)) {
+            if (inputIdentity == null) {
+                inputIdentity = stackIdentity;
+            } else if (!inputIdentity.equals(stackIdentity)) {
                 return Optional.empty();
             }
             count++;
         }
-        if (count != input.ingredientCount() || inputForm == null || materialId == null) {
+        if (count != input.ingredientCount() || inputIdentity == null) {
             return Optional.empty();
         }
-        RuntimeConversion conversion = CONVERSIONS.get(new InputKey(inputForm, count));
-        if (conversion == null || !CONTENT.supports(materialId, conversion.outputForm())) {
+        RuntimeConversion conversion = CONVERSIONS.get(new InputKey(inputIdentity.formPath(), count));
+        if (conversion == null
+                || !CONTENT.supports(inputIdentity.materialId(), conversion.outputForm())) {
             return Optional.empty();
         }
         return Optional.of(new Match(
-            conversion.sourceLine(), materialId, conversion.outputForm(), conversion.outputCount()
+            conversion.sourceLine(), inputIdentity.materialId(), conversion.outputForm(), conversion.outputCount()
         ));
     }
 
@@ -97,14 +97,46 @@ public final class HandlerMaterialConversionRecipe extends CustomRecipe {
         return HandlerCraftingRuleCatalog.runtimeRules().size();
     }
 
-    private static Optional<String> formPath(ItemStack stack) {
-        if (stack.getItem() instanceof MaterialFormItem item) {
-            return Optional.of(item.form().path());
+    private static Optional<FormIdentity> identity(ItemStack stack) {
+        try {
+            if (stack.getItem() instanceof MaterialFormItem item) {
+                return Optional.of(new FormIdentity(MaterialFormStacks.material(stack), item.form().path()));
+            }
+            if (stack.getItem() instanceof MaterialFormBlockItem item) {
+                return Optional.of(new FormIdentity(MaterialFormStacks.material(stack), item.form().path()));
+            }
+            FormIdentity starter = STARTER_IDENTITIES.get(stack.getItem());
+            if (starter != null) {
+                return Optional.of(starter);
+            }
+            return MaterialFormTagResolver.resolve(stack).map(variant -> new FormIdentity(
+                variant.materialId(), variant.formId().value().path()
+            ));
+        } catch (IllegalArgumentException exception) {
+            // Missing/invalid components and ambiguous common tags fail closed.
+            return Optional.empty();
         }
-        if (stack.getItem() instanceof MaterialFormBlockItem item) {
-            return Optional.of(item.form().path());
+    }
+
+    private static Map<net.minecraft.world.item.Item, FormIdentity> starterIdentities() {
+        LinkedHashMap<net.minecraft.world.item.Item, FormIdentity> result = new LinkedHashMap<>();
+        for (var registration : StarterRegistrationPlan.materialFormItems()) {
+            var supplier = Gt6Items.materialFormItems().get(
+                RegistryNames.materialFormItem(registration.variant())
+            );
+            if (supplier == null) {
+                throw new IllegalStateException("Missing starter material-form item " + registration.itemId());
+            }
+            FormIdentity identity = new FormIdentity(
+                registration.variant().materialId(),
+                registration.variant().formId().value().path()
+            );
+            FormIdentity previous = result.putIfAbsent(supplier.get(), identity);
+            if (previous != null && !previous.equals(identity)) {
+                throw new IllegalStateException("Ambiguous starter material-form item " + registration.itemId());
+            }
         }
-        return Optional.empty();
+        return Map.copyOf(result);
     }
 
     private static Map<InputKey, RuntimeConversion> conversions() {
@@ -128,6 +160,9 @@ public final class HandlerMaterialConversionRecipe extends CustomRecipe {
     }
 
     record Match(int sourceLine, MaterialId materialId, String outputForm, int outputCount) {
+    }
+
+    private record FormIdentity(MaterialId materialId, String formPath) {
     }
 
     private record InputKey(String form, int count) {

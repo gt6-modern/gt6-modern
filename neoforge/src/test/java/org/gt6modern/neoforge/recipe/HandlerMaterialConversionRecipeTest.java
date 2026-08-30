@@ -9,8 +9,14 @@ import java.util.List;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.registration.RegistryNames;
 import org.junit.jupiter.api.Test;
 
 /** Runtime parity checks for the non-ambiguous AdvancedCraftingXToY slice. */
@@ -35,6 +41,37 @@ class HandlerMaterialConversionRecipeTest {
         ItemStack output = recipe.assemble(input, null);
         assertEquals(3, output.getCount());
         assertEquals(MaterialId.gt6Modern("copper"), MaterialFormStacks.material(output));
+    }
+
+    @Test
+    void twoRegisteredStarterCopperIngotsAlsoProduceThreeCopperBillets() {
+        ItemStack copperIngot = new ItemStack(Gt6Items.materialFormItems().get(
+            RegistryNames.materialFormItem(new MaterialFormVariant(
+                StarterMaterials.COPPER, StarterMaterialForms.INGOT
+            ))
+        ).get());
+        CraftingInput input = input(copperIngot.copy(), copperIngot.copy());
+
+        var match = HandlerMaterialConversionRecipe.findMatch(input).orElseThrow();
+        assertEquals(580, match.sourceLine());
+        assertEquals(MaterialId.gt6Modern("copper"), match.materialId());
+        ItemStack output = recipe.assemble(input, null);
+        assertEquals(3, output.getCount());
+        assertEquals(MaterialId.gt6Modern("copper"), MaterialFormStacks.material(output));
+    }
+
+    @Test
+    void forgedComponentCannotTurnAnUnsupportedInputFormIntoABilletRecipe() {
+        ItemStack forgedIronIngot = stack("copper", "ingot");
+        forgedIronIngot.set(Gt6DataComponents.MATERIAL_ID.get(), "gt6modern:iron");
+        assertTrue(org.gt6modern.core.content.CompleteContentCatalog.loadDefault()
+            .supports(MaterialId.gt6Modern("iron"), "billet"));
+        assertFalse(org.gt6modern.core.content.CompleteContentCatalog.loadDefault()
+            .supports(MaterialId.gt6Modern("iron"), "ingot"));
+
+        CraftingInput input = input(forgedIronIngot.copy(), forgedIronIngot.copy());
+        assertFalse(recipe.matches(input, null));
+        assertTrue(recipe.assemble(input, null).isEmpty());
     }
 
     @Test
