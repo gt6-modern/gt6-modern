@@ -33,11 +33,12 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (30
  * entries now, legacy 123 - absolute parity stays deferred to the complete
  * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice, while the bare mod-host entries without ore tables
- * are NOT added, so family shares are still partially compressed).</p>
+ * 27-entry D096 slice. The T127G Andesite remainder audit restores L260 as
+ * its own clean-install fallback share; its optional PFAA host adapter stays
+ * deferred, so family shares are still partially compressed).</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -88,6 +89,14 @@ public final class OverworldStoneLayers {
             site("grossular", 32, 16, 48),
             // L251 Chromite U8 32-64
             site("chromite", 8, 32, 64)),
+        // L260 Andesite (PFAA strongStone 0 host -> Andesite fallback).
+        // The optional PFAA host/cobble adapter remains deferred, but legacy
+        // StoneLayer L85-L93 gives this registration its own clean-install
+        // Andesite frequency share.
+        entry(
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().modernLayerId(),
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().semanticMaterial()
+        ),
         // L261 Andesite (UB igneousStone 3+8 host -> Andesite fallback):
         // L262 Bromargyrite U8 0-32: material not registered -> the only
         // site is deferred (D096); the entry still migrates for its
