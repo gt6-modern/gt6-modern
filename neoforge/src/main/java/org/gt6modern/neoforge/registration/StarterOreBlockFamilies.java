@@ -118,6 +118,18 @@ public final class StarterOreBlockFamilies {
         for (var definition : OverworldSmallOres.catalog().definitions()) {
             paths.add(definition.primaryMaterial().value().path());
         }
+        // T127G-MAT-STONE-SITES: legacy StoneLayerOres selects the small lane
+        // at a wide-window boundary. These five reviewed inline-site materials
+        // therefore need the same stone/deepslate small carriers even though
+        // they do not carry RANDOM_SMALL_GEM_ORE. Dioptase joins through the
+        // OverworldSmallOres catalog above and is deliberately not duplicated.
+        paths.addAll(Set.of(
+            "bromargyrite",
+            "dolomite",
+            "phosphorite",
+            "red_phosphorus",
+            "alexandrite"
+        ));
         return Set.copyOf(paths);
     }
 

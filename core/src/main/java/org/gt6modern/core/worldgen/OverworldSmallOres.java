@@ -9,6 +9,7 @@ import org.gt6modern.core.material.LargeVeinMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.material.BedrockOreMaterials;
 
@@ -17,8 +18,9 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
  * L800-L835 plus L848, the L875 nikolite entry (T127G task 11, D098: the
  * legacy gate '!MT.Nikolite.mHidden' is live in clean installs), and
- * (controller final ruling) the 25 registered GEN_GEMS loop expansions of
- * L878 in legacy-id-ascending order — 63 definitions in total, migrated for
+ * (controller final ruling plus the T127G-MAT-STONE-SITES follow-up) the 26
+ * registered GEN_GEMS loop expansions of L878 in legacy-id-ascending order —
+ * 64 definitions in total, migrated for
  * the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
@@ -32,8 +34,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template and the 36 not-yet-registered GEN_GEMS flag materials (of the
- * 61-material legacy flag census, 25 now registered;
+ * template and the 35 not-yet-registered GEN_GEMS flag materials (of the
+ * 61-material legacy flag census, 26 now registered;
  * jasper/tigereye/aventurine/fluorite/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
@@ -130,7 +132,7 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — the 25
+        // ascending order, appended after every fixed registration — the 26
         // registered flag materials migrate in that order (emerald 8301
         // first, garnets 9101-9135 last with almandine/andradite/grossular/
         // pyrope/spessartine/uvarovite in id order), so the appended order
@@ -139,7 +141,9 @@ public final class OverworldSmallOres {
         // of the 7 flag factories plus 13 direct-put carriers); task 11
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
-        // the task-6 20; the 36 not-yet-registered flag materials
+        // the task-6 20. T127G-MAT-STONE-SITES subsequently unlocks Dioptase
+        // 8325 from the same audited flag census; the 35 not-yet-registered
+        // flag materials
         // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
         // their own future material batches, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
@@ -156,6 +160,7 @@ public final class OverworldSmallOres {
         smallOre("yellow_sapphire", -59, 186, 1, MaterialId.gt6Modern("yellow_sapphire")),
         smallOre("aquamarine", -59, 186, 1, MaterialId.gt6Modern("aquamarine")),
         smallOre("morganite", -59, 186, 1, MaterialId.gt6Modern("morganite")),
+        smallOre("dioptase", -59, 186, 1, StoneLayerOreMaterials.DIOPTASE.id()),
         smallOre("blue_sapphire", -59, 186, 1, MaterialId.gt6Modern("blue_sapphire")),
         smallOre("purple_sapphire", -59, 186, 1, MaterialId.gt6Modern("purple_sapphire")),
         smallOre("heliodor", -59, 186, 1, MaterialId.gt6Modern("heliodor")),

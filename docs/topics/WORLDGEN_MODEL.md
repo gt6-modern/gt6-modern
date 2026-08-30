@@ -593,8 +593,9 @@ metals, down to amount-1 singles (scheelite/amber/pollucite/zeolite).
 
 Core model: SmallOreDefinition (modern Y band, verbatim amount, primary,
 scope), SmallOreCatalog (order-preserving per-chunk planning),
-OverworldSmallOres (the 37 Overworld unconditional entries of
-Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
+OverworldSmallOres (the 37 fixed Overworld entries of Loader_Worldgen.java
+L800–L835 + L848, L875 Nikolite, and 26 L878 GEN_GEMS expansions). Heights
+follow one uniform rule
 `y' = y − 64` (relative depth preserved across the 1.7.10 0..255 → 1.21.1
 signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
 [−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
@@ -618,10 +619,9 @@ and other mod rocks remain deferred and produce no fallback carrier. D091
 handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
-flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the ~61-material legacy census; the 20 registered ones
-migrated in legacy-id order).
+flowers/rocks remain deferred, as do the 23 condition-gated entries and the
+remaining other-dimension rows. Of the exact 61-material RANDOM_SMALL_GEM_ORE
+census, 26 are now cataloged in legacy-id order and 35 remain material-deferred.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 
@@ -812,8 +812,11 @@ L381 PhosphorusRed and the clean-install-live inverted-HBM L402 Alexandrite.
 The existing L299 entry now carries Dolomite as its semantic material while
 retaining Limestone as the absent-UB host fallback; its Bone site and the
 other Dolomite entries/interfaces remain deferred. FluoriteWhite also remains
-outside this batch under the separate fluorite-family dependency. No small-ore
-catalog membership or grouped layer remainder is inferred from these identities.
+outside this batch under the separate fluorite-family dependency. Dioptase's
+independent RANDOM_SMALL_GEM_ORE flag proves its L878 catalog membership at
+legacy `(5,250,1)` / modern `[-59,186)`. All six site materials now have the
+stone/deepslate small carriers required by the production selector's wide-window
+`small=true` branch; no grouped layer remainder is inferred.
 
 The seven Overworld `WorldgenFluidSpring` registrations are active as
 `gt6modern:fluid_spring`: verbatim probabilities and payloads (four oils

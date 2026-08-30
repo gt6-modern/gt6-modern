@@ -3202,19 +3202,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-dioptase",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1437,
-        "symbol": "MT.Dioptase"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Dioptase') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "dioptase"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-jade",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3302,6 +3289,21 @@
       "unlockMaterial": "amethyst"
     },
     {
+      "category": "flag-material",
+      "id": "fm-dioptase",
+      "implementedInTask": "T127G-MAT-STONE-SITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1437,
+        "symbol": "MT.Dioptase"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-STONE-SITES D098 follow-up)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a reviewed modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres by the T127G-MAT-STONE-SITES review fix",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "dioptase"
+    },
+    {
       "category": "stone-layer-site-material",
       "id": "sls-fluorite_white",
       "legacyRef": {
@@ -3322,7 +3324,7 @@
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 262,
-        "symbol": "MT.Bromargyrite"
+        "symbol": "MT.OREMATS.Bromargyrite"
       },
       "modernRef": "StoneLayerOreMaterials.BROMARGYRITE + OverworldStoneLayers andesite_igneous_3 L262",
       "rationale": "reviewed modern material identity and its ore/dust forms are registered; the exact existing stone-layer dependency is now active while grouped entry/interface/inline remainders remain separately deferred",
@@ -3351,7 +3353,7 @@
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 297,
+        "line": 299,
         "symbol": "MT.Dolomite"
       },
       "modernRef": "StoneLayerOreMaterials.DOLOMITE + OverworldStoneLayers limestone_sedimentary_5 L299 semantic material",
@@ -3785,10 +3787,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 41,
+      "DEFERRED-MATERIAL": 40,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 36,
+      "MIGRATED_NOW": 37,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

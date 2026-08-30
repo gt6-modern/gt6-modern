@@ -56,7 +56,9 @@ class Gt6BlocksTest {
         // netherrack small carriers (Efrine/Niter already existed).
         // D122 (W-END): +10 family hosts (4 End materials + platinum),
         // +9 endstone small, +14 endstone normal carriers.
-        assertEquals(506, Gt6Blocks.oreBlocks().size());
+        // T127G-MAT-STONE-SITES review fix: all six site materials now add
+        // their required stone/deepslate small carriers (+12).
+        assertEquals(518, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -74,6 +76,9 @@ class Gt6BlocksTest {
             "bromargyrite_ore", "deepslate_dioptase_ore", "dolomite_ore",
             "deepslate_phosphorite_ore", "red_phosphorus_ore",
             "deepslate_alexandrite_ore",
+            "small_bromargyrite_ore", "deepslate_small_dioptase_ore",
+            "small_dolomite_ore", "deepslate_small_phosphorite_ore",
+            "small_red_phosphorus_ore", "deepslate_small_alexandrite_ore",
             "efrine_ore", "deepslate_efrine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",

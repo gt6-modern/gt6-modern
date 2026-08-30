@@ -40,6 +40,26 @@ class T127gStoneSiteAdjudicationTest {
             assertTrue(item.has("modernRef"));
         }
 
+        JsonObject bromargyrite = require(items, "sls-bromargyrite");
+        assertEquals(
+            "MT.OREMATS.Bromargyrite",
+            bromargyrite.getAsJsonObject("legacyRef").get("symbol").getAsString()
+        );
+        assertEquals(262, bromargyrite.getAsJsonObject("legacyRef").get("line").getAsInt());
+        JsonObject dolomite = require(items, "sls-dolomite");
+        assertEquals("MT.Dolomite", dolomite.getAsJsonObject("legacyRef")
+            .get("symbol").getAsString());
+        assertEquals(299, dolomite.getAsJsonObject("legacyRef").get("line").getAsInt());
+
+        JsonObject dioptaseFlag = require(items, "fm-dioptase");
+        assertEquals("flag-material", dioptaseFlag.get("category").getAsString());
+        assertEquals("MIGRATED_NOW", dioptaseFlag.get("ruling").getAsString());
+        assertEquals("dioptase", dioptaseFlag.get("unlockMaterial").getAsString());
+        assertEquals(
+            "T127G-MAT-STONE-SITES",
+            dioptaseFlag.get("implementedInTask").getAsString()
+        );
+
         JsonObject inlineRemainder = require(items, "sl-group-inline-remainder");
         assertEquals("DEFERRED-MATERIAL", inlineRemainder.get("ruling").getAsString());
         assertEquals("grouped count lock: 80", inlineRemainder.get("specialCase").getAsString());
@@ -49,8 +69,8 @@ class T127gStoneSiteAdjudicationTest {
             .get("ruling").getAsString());
 
         JsonObject summary = ledger.getAsJsonObject("summary").getAsJsonObject("byRuling");
-        assertEquals(36, summary.get("MIGRATED_NOW").getAsInt());
-        assertEquals(41, summary.get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(37, summary.get("MIGRATED_NOW").getAsInt());
+        assertEquals(40, summary.get("DEFERRED-MATERIAL").getAsInt());
     }
 
     @Test

@@ -73,7 +73,7 @@ class OreBlockResolverTest {
     }
 
     @Test
-    void materialReadyStoneSitesResolveOnlyReviewedNormalOreCarriers() {
+    void materialReadyStoneSitesResolveReviewedNormalAndSmallOreCarriers() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
         for (var material : new org.gt6modern.core.material.Material[] {
             StoneLayerOreMaterials.BROMARGYRITE,
@@ -92,8 +92,16 @@ class OreBlockResolverTest {
                 Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
                 block(resolver, material.id(), OreHostRock.DEEPSLATE)
             );
-            assertTrue(resolver.resolveSmall(material.id(), OreHostRock.STONE).isEmpty());
-            assertTrue(resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE).isEmpty());
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.STONE)
+                    .orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE)
+                    .orElseThrow().getBlock()
+            );
         }
         assertTrue(resolver.resolve(
             MaterialId.gt6Modern("white_fluorite"), OreHostRock.STONE

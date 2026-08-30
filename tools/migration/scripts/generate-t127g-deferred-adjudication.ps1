@@ -296,7 +296,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Dioptase','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
   $modernPath = ($m.name.ToLower() -replace ' ', '_')
@@ -309,10 +309,10 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 25
+Assert-Count 'registered flag materials' $regCount 26
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
-# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
+# --- 14. migrated-now: registered GEN_GEMS gems + loop items -----------------
 foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
@@ -322,22 +322,29 @@ foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
   $it.implementedInTask = 'T127G task 11'
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
+$dioptase = @($census | Where-Object { $_.sym -eq 'Dioptase' })
+Assert-Count 'census entry Dioptase' $dioptase.Count 1
+$it = New-Adj 'fm-dioptase' 'flag-material' (New-Ref $mtFile $dioptase[0].line 'MT.Dioptase') 'MIGRATED_NOW' 'RANDOM_SMALL_GEM_ORE flag carrier with a reviewed modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres by the T127G-MAT-STONE-SITES review fix'
+$it.unlockMaterial = 'dioptase'
+$it.modernRef = 'OverworldSmallOres (T127G-MAT-STONE-SITES D098 follow-up)'
+$it.implementedInTask = 'T127G-MAT-STONE-SITES'
+$items.Add($it)
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 35
 
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
-  @{ sym='FluoriteWhite';       line=239; unlock='fluorite_white' },
-  @{ sym='Bromargyrite';        line=262; unlock='bromargyrite' },
-  @{ sym='Dioptase';            line=286; unlock='dioptase' },
-  @{ sym='Dolomite';            line=297; unlock='dolomite' }  # plan said L300; actual first Dolomite layer add is L297 (L300 is MT.Bone) — corrected against source,
-  @{ sym='Phosphorite';         line=380; unlock='phosphorite' },
-  @{ sym='PhosphorusRed';       line=381; unlock='red_phosphorus' },
-  @{ sym='Alexandrite';         line=402; unlock='alexandrite' }
+  @{ match='FluoriteWhite'; symbol='MT.FluoriteWhite';           line=239; unlock='fluorite_white' },
+  @{ match='Bromargyrite';  symbol='MT.OREMATS.Bromargyrite';    line=262; unlock='bromargyrite' },
+  @{ match='Dioptase';      symbol='MT.Dioptase';                line=286; unlock='dioptase' },
+  @{ match='Dolomite';      symbol='MT.Dolomite';                line=299; unlock='dolomite' },
+  @{ match='Phosphorite';   symbol='MT.Phosphorite';             line=380; unlock='phosphorite' },
+  @{ match='PhosphorusRed'; symbol='MT.PhosphorusRed';           line=381; unlock='red_phosphorus' },
+  @{ match='Alexandrite';   symbol='MT.Alexandrite';             line=402; unlock='alexandrite' }
 )
 foreach ($c in $curated) {
   $actual = $loader[$c.line - 1]
-  if ($actual -notmatch $c.sym) { throw ("curated line drift at Loader_Worldgen L" + $c.line + ": " + $actual) }
-  $it = New-Adj ("sls-" + $c.unlock) 'stone-layer-site-material' (New-Ref $loaderFile $c.line ("MT." + $c.sym)) 'DEFERRED-MATERIAL' 'stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)'
+  if ($actual -notmatch $c.match) { throw ("curated line drift at Loader_Worldgen L" + $c.line + ": " + $actual) }
+  $it = New-Adj ("sls-" + $c.unlock) 'stone-layer-site-material' (New-Ref $loaderFile $c.line $c.symbol) 'DEFERRED-MATERIAL' 'stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)'
   $it.unlockMaterial = $c.unlock
   $items.Add($it)
 }
@@ -585,8 +592,8 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after material-ready stone-site reconciliation' $byRuling['MIGRATED_NOW'] 36
-Assert-Count 'DEFERRED-MATERIAL total after material-ready stone-site reconciliation' $byRuling['DEFERRED-MATERIAL'] 41
+Assert-Count 'MIGRATED_NOW total after material-ready stone-site reconciliation' $byRuling['MIGRATED_NOW'] 37
+Assert-Count 'DEFERRED-MATERIAL total after material-ready stone-site reconciliation' $byRuling['DEFERRED-MATERIAL'] 40
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

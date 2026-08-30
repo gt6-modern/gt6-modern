@@ -77,7 +77,7 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
-    void stoneSiteMaterialsHaveExactBilingualKeysAndNormalOreResources() throws IOException {
+    void stoneSiteMaterialsHaveExactBilingualKeysAndNormalAndSmallOreResources() throws IOException {
         JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
         JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
         String[][] names = {
@@ -94,12 +94,20 @@ class GeneratedStarterResourcesTest {
             assertEquals("Deepslate " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
             assertEquals(name[2] + "矿石", zhCn.get("block.gt6modern." + path + "_ore").getAsString());
             assertEquals("深层" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertEquals("Small " + name[1] + " Ore", enUs.get("block.gt6modern.small_" + path + "_ore").getAsString());
+            assertEquals("Deepslate Small " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_small_" + path + "_ore").getAsString());
+            assertEquals("小" + name[2] + "矿石", zhCn.get("block.gt6modern.small_" + path + "_ore").getAsString());
+            assertEquals("深层小" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_small_" + path + "_ore").getAsString());
             assertTrue(enUs.has("item.gt6modern." + path + "_dust"));
             assertTrue(zhCn.has("item.gt6modern." + path + "_dust"));
             loadJson("/assets/gt6modern/blockstates/" + path + "_ore.json");
             loadJson("/assets/gt6modern/blockstates/deepslate_" + path + "_ore.json");
             loadJson("/data/gt6modern/loot_table/blocks/" + path + "_ore.json");
             loadJson("/data/gt6modern/loot_table/blocks/deepslate_" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/small_" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/deepslate_small_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/small_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/deepslate_small_" + path + "_ore.json");
         }
         assertFalse(enUs.has("block.gt6modern.white_fluorite_ore"));
         assertFalse(zhCn.has("block.gt6modern.white_fluorite_ore"));
@@ -159,8 +167,9 @@ class GeneratedStarterResourcesTest {
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MAT-STONE-SITES: six materials x seven generated language
-        // keys (two host blocks plus five standalone form items) = +42.
-        int expected = 6_394 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // keys (two host blocks plus five standalone form items) = +42; the
+        // review fix adds two small-host keys per material (+12).
+        int expected = 6_406 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
