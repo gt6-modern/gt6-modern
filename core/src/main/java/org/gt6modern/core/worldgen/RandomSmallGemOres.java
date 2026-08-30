@@ -4,6 +4,7 @@ package org.gt6modern.core.worldgen;
 import java.util.List;
 import java.util.Objects;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.TigerEyeAMaterials;
 
 /**
  * T127G-W-F4: the random-small-gem fallback in the legacy stone-layer pass
@@ -42,6 +43,9 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("goshenite"),
         MaterialId.gt6Modern("bixbite"),
         MaterialId.gt6Modern("maxixe"),
+        TigerEyeAMaterials.TIGER_EYE.id(),
+        TigerEyeAMaterials.CAT_S_EYE.id(),
+        TigerEyeAMaterials.DRAGON_EYE.id(),
         MaterialId.gt6Modern("almandine"),
         MaterialId.gt6Modern("andradite"),
         MaterialId.gt6Modern("grossular"),

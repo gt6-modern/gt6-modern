@@ -144,11 +144,47 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_540 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        int expected = 6_540
+            + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size()
+            + org.gt6modern.core.material.TigerEyeAMaterials.values().size() * 11;
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void tigerEyeAMaterialsHaveExactBilingualResourcesAndSixCarrierFamilies()
+            throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        for (String[] expected : new String[][] {
+            {"tiger_eye", "Tiger Eye", "虎眼石"},
+            {"cat_s_eye", "Cat's Eye", "猫眼石"},
+            {"dragon_eye", "Dragon Eye", "龙之眼"}
+        }) {
+            String path = expected[0];
+            assertEquals(expected[1] + " Dust",
+                enUs.get("item.gt6modern." + path + "_dust").getAsString());
+            assertEquals(expected[2] + "粉",
+                zhCn.get("item.gt6modern." + path + "_dust").getAsString());
+            assertEquals(expected[1] + " Ore",
+                enUs.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals(expected[2] + "矿石",
+                zhCn.get("block.gt6modern." + path + "_ore").getAsString());
+
+            StarterOreBlockFamilies.Family family = StarterOreBlockFamilies.entries().stream()
+                .filter(candidate -> candidate.material().id().value().path().equals(path))
+                .findFirst().orElseThrow();
+            assertStarterOreResources(family, family.stoneId(), "minecraft:block/stone");
+            assertStarterOreResources(family, family.deepslateId(), "minecraft:block/deepslate");
+            assertStarterOreResources(family, family.smallStoneId(), "minecraft:block/stone");
+            assertStarterOreResources(
+                family, family.smallDeepslateId(), "minecraft:block/deepslate"
+            );
+            assertStarterOreResources(family, family.gravelSmallId(), "minecraft:block/gravel");
+            assertStarterOreResources(family, family.sandSmallId(), "minecraft:block/sand");
+        }
     }
 
     @Test

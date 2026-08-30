@@ -296,10 +296,22 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','TigerEyeYellow','TigerEyeGreen','TigerEyeRed','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+# Stable modern paths for legacy display names that punctuation or family
+# naming would otherwise derive incorrectly. Keep this batch-local: the
+# Tiger-Eye-B symbols remain owned by their separate claim.
+$canonicalFlagPaths = @{
+  TigerEyeYellow = 'tiger_eye'
+  TigerEyeGreen  = 'cat_s_eye'
+  TigerEyeRed    = 'dragon_eye'
+}
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
-  $modernPath = ($m.name.ToLower() -replace ' ', '_')
+  $modernPath = if ($canonicalFlagPaths.ContainsKey($m.sym)) {
+    $canonicalFlagPaths[$m.sym]
+  } else {
+    ($m.name.ToLower() -replace ' ', '_')
+  }
   if ($registeredSyms -contains $m.sym) {
     $regCount++
     if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
@@ -309,20 +321,28 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 25
+Assert-Count 'registered flag materials' $regCount 28
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
-# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
-foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
+# --- 14. migrated-now: registered GEN_GEMS material slices + loop items ------
+$task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
+$tigerEyeAGems = @('TigerEyeYellow','TigerEyeGreen','TigerEyeRed')
+foreach ($g in @($task11Gems + $tigerEyeAGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
+  $isTigerEyeA = $tigerEyeAGems -contains $g
+  $modernPath = if ($canonicalFlagPaths.ContainsKey($g)) {
+    $canonicalFlagPaths[$g]
+  } else {
+    ($hit[0].name.ToLower() -replace ' ', '_')
+  }
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
-  $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
-  $it.modernRef = 'OverworldSmallOres (task 11)'
-  $it.implementedInTask = 'T127G task 11'
+  $it.unlockMaterial = $modernPath
+  $it.modernRef = if ($isTigerEyeA) { 'TigerEyeAMaterials + OverworldSmallOres' } else { 'OverworldSmallOres (task 11)' }
+  $it.implementedInTask = if ($isTigerEyeA) { 'T127G-MAT-RANDOM-GEM-TIGER-EYE-A' } else { 'T127G task 11' }
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 33
 
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
@@ -560,8 +580,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'MIGRATED_NOW total with Tiger-Eye-A and custom runtime deferred' $byRuling['MIGRATED_NOW'] 33
+Assert-Count 'DEFERRED-MATERIAL total after Tiger-Eye-A and D118' $byRuling['DEFERRED-MATERIAL'] 44
 Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

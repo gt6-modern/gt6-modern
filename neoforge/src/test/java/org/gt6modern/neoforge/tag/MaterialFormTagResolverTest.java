@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(958, StarterMaterialFormTags.entries().size()); // D122 (W-END): +33
+        assertEquals(976, StarterMaterialFormTags.entries().size()); // Tiger-Eye-A: 3 x 6
         assertEquals(
-            958,
+            976,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
@@ -35,6 +35,9 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:tiny_crushed_ores/iron"));
         assertTrue(hasTag("c:crushed_ores/coal"));
         assertTrue(hasTag("c:tiny_dusts/asphalt"));
+        assertTrue(hasTag("c:ores/tiger_eye"));
+        assertTrue(hasTag("c:dusts/cat_s_eye"));
+        assertTrue(hasTag("c:tiny_crushed_ores/dragon_eye"));
     }
 
     @Test

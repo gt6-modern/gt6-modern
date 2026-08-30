@@ -191,6 +191,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Tiger-Eye-A extension. Legacy uses SET_GLASS; that shape
+        // family is not ported, so this reviewed presentation boundary
+        // follows the existing D081 METALLIC placeholder policy.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Tiger-Eye-A material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

@@ -2475,6 +2475,11 @@ public final class StarterTranslations {
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
             case "nikolite" -> "尼古拉石";
+            // T127G random-small-gem Tiger-Eye-A material slice. Keep these
+            // aligned with the reviewed T127H terminology catalog above.
+            case "tiger_eye" -> "虎眼石";
+            case "cat_s_eye" -> "猫眼石";
+            case "dragon_eye" -> "龙之眼";
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";

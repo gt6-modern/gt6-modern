@@ -2994,45 +2994,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-tigereyeyellow",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1409,
-        "symbol": "MT.TigerEyeYellow"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Tiger Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "tiger_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigereyegreen",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1410,
-        "symbol": "MT.TigerEyeGreen"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Cat's Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "cat's_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigereyered",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1411,
-        "symbol": "MT.TigerEyeRed"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Dragon Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "dragon_eye"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-tigereyeblue",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3300,6 +3261,51 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "amethyst"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyeyellow",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1409,
+        "symbol": "MT.TigerEyeYellow"
+      },
+      "modernRef": "TigerEyeAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "tiger_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyegreen",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1410,
+        "symbol": "MT.TigerEyeGreen"
+      },
+      "modernRef": "TigerEyeAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "cat_s_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyered",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1411,
+        "symbol": "MT.TigerEyeRed"
+      },
+      "modernRef": "TigerEyeAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "dragon_eye"
     },
     {
       "category": "stone-layer-site-material",
@@ -3775,10 +3781,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 47,
+      "DEFERRED-MATERIAL": 44,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 33,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

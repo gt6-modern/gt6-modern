@@ -138,6 +138,12 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G Tiger-Eye-A random-small-gem material-ready slice. Legacy
+        // MATERIAL_ARRAY ids 8430..8432 must stay in that order at the
+        // worldgen consumers; DomainRegistry still owns registry sorting.
+        for (Material material : TigerEyeAMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {

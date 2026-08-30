@@ -12,6 +12,7 @@ import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.TigerEyeAMaterials;
 import org.gt6modern.core.material.ThermalProperties;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +31,22 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(160, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(
+            TigerEyeAMaterials.TIGER_EYE,
+            StaticMaterialTextureSet.METALLIC,
+            "C88E743D"
+        );
+        assertProfile(
+            TigerEyeAMaterials.CAT_S_EYE,
+            StaticMaterialTextureSet.METALLIC,
+            "C84D7451"
+        );
+        assertProfile(
+            TigerEyeAMaterials.DRAGON_EYE,
+            StaticMaterialTextureSet.METALLIC,
+            "C8A45F53"
+        );
+        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test
