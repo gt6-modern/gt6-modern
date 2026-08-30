@@ -80,8 +80,8 @@ class FluidProcessingRecipeTest {
             StarterEnergyTypes.KINETIC_ROTATION,
             15
         ).isPresent());
-        // T127F batch D: the starter Bronze recipe plus the 23 reviewed chem/fluid recipes.
-        assertEquals(24, index.size());
+        // Starter Bronze + 23 reviewed chem/fluid recipes + the T128 Food L742 slice.
+        assertEquals(25, index.size());
         assertTrue(index.findById(StarterFluidProcessingRecipes.MOLTEN_BRONZE.id()).isPresent());
     }
 

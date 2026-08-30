@@ -48,17 +48,21 @@ class ReviewedContentGeneratorTest {
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
-        assertEquals(1, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(2, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
         );
+        assertEquals(
+            "batch-007-food-fluids",
+            manifest.getAsJsonArray("fluidRecipeBatchIds").get(1).getAsString()
+        );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(23, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(24, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
-        assertEquals(5, manifest.get("batchCount").getAsInt());
+        assertEquals(6, manifest.get("batchCount").getAsInt());
         assertEquals(27, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(2, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
@@ -76,6 +80,10 @@ class ReviewedContentGeneratorTest {
         assertEquals(
             "batch-005-coke-oven",
             manifest.getAsJsonArray("batchIds").get(4).getAsString()
+        );
+        assertEquals(
+            "batch-007-food-fluids",
+            manifest.getAsJsonArray("batchIds").get(5).getAsString()
         );
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
@@ -114,6 +122,19 @@ class ReviewedContentGeneratorTest {
         assertTrue(generalizedJava.contains(
             "new FluidVolume(FluidId.parse(\"gt6modern:oil\"), 250)"));
         assertTrue(generalizedJava.contains("List.of(),\n"));
+        // T128-RCP-SRC-FOOD: the only migrated food row is the item-free L742
+        // coffee mix, with verbatim D080 mB amounts and the existing Mixer map.
+        String fluidJava = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedFluidProcessingRecipes.java"
+        );
+        assertTrue(fluidJava.contains("RecipeId.gt6Modern(\"mixer/coffee_with_milk\")"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:potion_darkcoffee\"), 125)"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:milk\"), 125)"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:potion_coffee\"), 250)"));
     }
 
     @Test
