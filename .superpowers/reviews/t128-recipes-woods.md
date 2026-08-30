@@ -49,8 +49,10 @@ None. 本批只做诚实裁定；没有改变运行时、配方值或木种语�
 
 - `generate-woods-resolutions.ps1` 双跑 SHA-256 一致：`C7465C4520927ACB31261A8305A8DB7DFAE6EB1696BCBB4DE8505590D9075F76`。
 - PowerShell 静态核对：Woods inventory `71`；resolution 024 `15`；residual `56`；15/15 keys 均属于唯一 sourcePath；与 resolution 009 overlap `0`。
-- 本地 Gradle 启动前失败：宿主没有 `JAVA_HOME`，PATH 中也没有 `java.exe`。按 batch4 控制者要求，不再本机尝试、也不自行连接远端；候选分支 push 后由主控中央队列在隔离构建器执行最小 Gradle 门禁。
-- 待主控回填的最小门禁：`:migration-tools:generateSemanticCoverage`（独立调用）、`:migration-tools:test --tests org.gt6modern.tools.migration.T128RecipesWoodsResolutionTest`、`:migration-tools:verifySemanticCoverage`（独立调用），随后全仓 `test build` 由中央批次统一覆盖。
+- 控制者放行本机共享 Temurin 21 后，`:migration-tools:generateSemanticCoverage`、`:migration-tools:test --tests org.gt6modern.tools.migration.T128RecipesWoodsResolutionTest`、`:migration-tools:verifySemanticCoverage` 三项均通过；generate/verify digest 同为 `fe54806929970fb227d82dab970be426917e39ff534ddab77cf588e383f65162`。
+- 官方生成结果相对候选提交恰改 15 个键，唯一 sourcePath 为 Woods，全部为 `PHASE_13_COMPAT`；其余 56 个 Woods keys 仍为 `UNREVIEWED`。ledger SHA-256 为 `27235E4050813D0C23B00633D13EF651A587B50624E765CAE019B69C1B01F880`，summary SHA-256 为 `58BD7DB1C91CDA56A6017EF1DD7B302113B55C087C24349E7025B01870F33993`。
+- Summary delta：terminal `4180 -> 4195`，partial 保持 `2999`，unreviewed `21940 -> 21925`，recipes terminal `0 -> 15`，recipes unreviewed `1460 -> 1445`，`PHASE_13_COMPAT` `298 -> 313`。
+- 2026-08-31 刷新其他作者开放堆叠 PR：PR #62 head `444b3fdede71622b0d9fe844cf320fc6c16167d5`；该 head 的 resolution 012/013/014/015/016 分别为 `73/116/11/185/4` 条，与 Woods 15-key set 的 overlap 均为 `0`。
 
 ## Documentation updated
 
@@ -59,8 +61,8 @@ None. 本批只做诚实裁定；没有改变运行时、配方值或木种语�
 ## Risks / TODO
 
 - 56 条 GT6 base keys 仍为 `UNREVIEWED`，这是有意的诚实边界，不是完成声明。需要后续木块/树木资源、可达 producer 与 WoodDictionary parity rule 批次逐项关闭。
-- tracked semantic coverage ledger 尚待主控远端执行官方生成器后刷新；候选提交不手工改写 generated ledger。
 - 本批没有迁移 recipe，因此不存在可以诚实执行的 runtime parity acceptance；守卫只证明为何不应迁移及 15 条 Phase 13 边界。
+- 本批按控制者给定的最小门禁验证，未自行扩大到全仓 `test build`，也未连接或修改远端构建宿主。
 
 ## Next task
 
@@ -68,7 +70,7 @@ None. 本批只做诚实裁定；没有改变运行时、配方值或木种语�
 
 ## 自评
 
-1. 合规清单：✅ 完整读取治理/计划/T127F/T128；✅ 只审计 Woods 的 71 keys；✅ resolution024 changed-key set 恰为 15；✅ 56 个无 proven slice 的 base keys 保持 `UNREVIEWED`；✅ 不重复 009/外部 012–016；✅ 保留 OreDict/WoodDictionary 木种、产量与工具语义；✅ 未修改服务器宿主。
-2. 偏离与原因：本机无 Java，无法完成 Gradle 门禁；已按控制者指令停用本地 Gradle并转中央队列，不把静态审计写成构建通过。
+1. 合规清单：✅ 完整读取治理/计划/T127F/T128；✅ 只审计 Woods 的 71 keys；✅ resolution024 changed-key set 恰为 15；✅ 56 个无 proven slice 的 base keys 保持 `UNREVIEWED`；✅ 不重复 009/外部 012–016；✅ 保留 OreDict/WoodDictionary 木种、产量与工具语义；✅ focused Gradle 门禁通过；✅ 未修改服务器宿主。
+2. 偏离与原因：初次 Gradle 因宿主未配置 Java 而未启动；控制者随后明确放行共享 Temurin 21 路径，本机三项最小门禁均通过。未自行扩大到全仓 `test build`。
 3. 已知风险点：resolution 024 的 15 条终态依赖“输出全为外模 identity”的逐行判断；L158 输入是 GT6 treated slab，但输出为 Railcraft tie，仍不承担 base progression，因此归 Phase 13。
-4. 改进建议：后续 source-local T128 简报应明确“无 proven slice 时保持 UNREVIEWED”以及生成 ledger 由中央队列负责，避免并行 agent 各自误推 PARTIALLY_MIGRATED 或争用构建器。
+4. 改进建议：后续 source-local T128 简报应明确“无 proven slice 时保持 UNREVIEWED”以及 generated ledger 仅在控制者放行后刷新，避免并行 agent 各自误推 PARTIALLY_MIGRATED 或争用构建器。
