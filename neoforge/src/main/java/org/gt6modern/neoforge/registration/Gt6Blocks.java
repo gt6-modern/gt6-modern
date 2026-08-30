@@ -8,7 +8,9 @@ import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -944,6 +946,29 @@ public final class Gt6Blocks {
                 registerSmallOreBlock(blocks, family.smallStoneId(), 1.0F, 1.0F);
                 registerSmallOreBlock(blocks, family.smallDeepslateId(), 1.0F, 1.0F);
             }
+            // WD.setSmallOre L774-L775; Loader_Ores L73-L74. These exact
+            // gravel/sand carriers retain the host family's gravity, sound
+            // and legacy strength while keeping D092's temporary self-drop.
+            if (family.hasGravelSmallOre()) {
+                registerFallingSmallOreBlock(
+                    blocks,
+                    family.gravelSmallId(),
+                    0.6F,
+                    0.8F,
+                    SoundType.GRAVEL,
+                    -8_356_741
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                registerFallingSmallOreBlock(
+                    blocks,
+                    family.sandSmallId(),
+                    0.4F,
+                    0.6F,
+                    SoundType.SAND,
+                    0xDBD3A0
+                );
+            }
             // T127G-W-I1 (D099): exact netherrack carrier lane. These ids are
             // independent of the Overworld small-carrier eligibility and keep
             // Loader_Ores.java L71's softer 0.5/0.5 base strength.
@@ -963,14 +988,14 @@ public final class Gt6Blocks {
                 registerOreBlock(blocks, family.netherrackOreId(), 0.5F, 0.5F);
             }
             // T127G-W-END (D122; renumbers the void predeclared D103): the
-            // legacy BlocksGT.oreSmallEndstone lane keeps the soft 1.0/1.0
-            // small-ore strength (Loader_Ores.java L69-L71 precedent).
+            // legacy BlocksGT.oreSmallEndstone lane keeps Loader_Ores.java
+            // L72's exact 1.0/2.0 small-ore strength.
             if (family.hasEndStoneSmallOre()) {
                 registerSmallOreBlock(
                     blocks,
                     family.endStoneSmallId(),
                     1.0F,
-                    1.0F
+                    2.0F
                 );
             }
             // T127G-W-END (D122): normal end-stone-hosted ore carriers for
@@ -1000,6 +1025,31 @@ public final class Gt6Blocks {
         if (duplicate != null) {
             throw new IllegalStateException(
                 "Duplicate starter small-ore Block registration: " + id
+            );
+        }
+    }
+
+    private static void registerFallingSmallOreBlock(
+        Map<ResourceLocation, Supplier<Block>> blocks,
+        ResourceLocation id,
+        float destroyTime,
+        float explosionResistance,
+        SoundType sound,
+        int dustColor
+    ) {
+        Supplier<Block> block = Gt6Registries.BLOCKS.register(
+            id.getPath(),
+            () -> new ColoredFallingBlock(
+                new ColorRGBA(dustColor),
+                BlockBehaviour.Properties.of()
+                    .strength(destroyTime, explosionResistance)
+                    .sound(sound)
+            )
+        );
+        Supplier<Block> duplicate = blocks.putIfAbsent(id, block);
+        if (duplicate != null) {
+            throw new IllegalStateException(
+                "Duplicate falling small-ore Block registration: " + id
             );
         }
     }
@@ -1071,12 +1121,14 @@ public final class Gt6Blocks {
         // materials add their host pairs (+8), the nine End small-ore
         // primaries add endstone small carriers (+9) and platinum gains
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
-        // carriers = 494.
-        // T127G fluorite-family random-small-gem batch: ten new material
-        // families each add stone/deepslate normal and small carriers (+40).
-        if (ORE_BLOCKS.size() != 534) {
+        // carriers = 494. The alt-host closure adds gravel + sand carriers
+        // for the 94 distinct primaries in the union of every active
+        // vanilla-dimension SMALL_ORE producer (74 small-catalog primaries +
+        // 20 bedrock-only primaries): 494 + 188 = 682. Catalog definitions
+        // stay byte-for-byte unchanged.
+        if (ORE_BLOCKS.size() != 682) {
             throw new IllegalStateException(
-                "Expected 534 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 682 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
