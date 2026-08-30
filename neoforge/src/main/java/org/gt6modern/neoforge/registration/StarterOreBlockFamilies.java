@@ -10,6 +10,7 @@ import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.worldgen.NetherBedrockOres;
 import org.gt6modern.core.worldgen.NetherSmallOres;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
@@ -123,13 +124,9 @@ public final class StarterOreBlockFamilies {
         // therefore need the same stone/deepslate small carriers even though
         // they do not carry RANDOM_SMALL_GEM_ORE. Dioptase joins through the
         // OverworldSmallOres catalog above and is deliberately not duplicated.
-        paths.addAll(Set.of(
-            "bromargyrite",
-            "dolomite",
-            "phosphorite",
-            "red_phosphorus",
-            "alexandrite"
-        ));
+        StoneLayerOreMaterials.siteOnlySmallCarrierIds().forEach(
+            id -> paths.add(id.value().path())
+        );
         return Set.copyOf(paths);
     }
 

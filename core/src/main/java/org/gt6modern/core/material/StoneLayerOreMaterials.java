@@ -438,4 +438,20 @@ public final class StoneLayerOreMaterials {
             ALEXANDRITE
         );
     }
+
+    /**
+     * Reviewed inline-site materials that need stone/deepslate small carriers
+     * for {@code StoneLayerOreSelector}'s wide-window branch but do not carry
+     * the legacy RANDOM_SMALL_GEM_ORE flag. Dioptase is intentionally absent:
+     * its proven flag puts it in {@code OverworldSmallOres} directly.
+     */
+    public static Set<MaterialId> siteOnlySmallCarrierIds() {
+        return Set.of(
+            BROMARGYRITE.id(),
+            DOLOMITE.id(),
+            PHOSPHORITE.id(),
+            RED_PHOSPHORUS.id(),
+            ALEXANDRITE.id()
+        );
+    }
 }

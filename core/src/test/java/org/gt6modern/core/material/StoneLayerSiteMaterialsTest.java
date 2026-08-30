@@ -44,6 +44,22 @@ class StoneLayerSiteMaterialsTest {
     }
 
     @Test
+    void siteOnlySmallCarrierSetExcludesTheFlagBackedDioptase() {
+        assertEquals(
+            Set.of(
+                StoneLayerOreMaterials.BROMARGYRITE.id(),
+                StoneLayerOreMaterials.DOLOMITE.id(),
+                StoneLayerOreMaterials.PHOSPHORITE.id(),
+                StoneLayerOreMaterials.RED_PHOSPHORUS.id(),
+                StoneLayerOreMaterials.ALEXANDRITE.id()
+            ),
+            StoneLayerOreMaterials.siteOnlySmallCarrierIds()
+        );
+        assertFalse(StoneLayerOreMaterials.siteOnlySmallCarrierIds()
+            .contains(StoneLayerOreMaterials.DIOPTASE.id()));
+    }
+
+    @Test
     void exactLegacyColorsThermalsComponentsAndCapabilitiesAreLocked() {
         assertMaterial(
             StoneLayerOreMaterials.BROMARGYRITE,
