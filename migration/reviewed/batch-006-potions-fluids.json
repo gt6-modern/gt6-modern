@@ -1,0 +1,2808 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-006-potions-fluids",
+  "kind": "fluid-processing-recipes",
+  "domain": "T128 conservative Potions slice: all 30 fluid-only Mixer registrations and 69 catalog-owned Fermenter registrations from Loader_Recipes_Potions.java; optional FL.Poison and every item-to-fluid Distillery registration remain unreviewed.",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "fluidResolution": {
+    "basis": "T128: FL.<alias>.make(N) resolves case-sensitively through migration/generated/fluid-catalog.json legacyAliasLabels with verbatim N mB. Mixer addRecipe0 has selector 0. Fermenter ST.tag(0) resolves through ST.tag -> IL.Circuit_Selector.getWithDamage to selector 0. Duration and EUt are verbatim, with EUt bound to electricity."
+  },
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-325-c11-addrecipe0-f56454d525e6b215",
+      "modernId": "mixer/potion_damage_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Harm_1S 3 mB -> Potion_Harm_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "325",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-326-c11-addrecipe0-43467457d6b1ecac",
+      "modernId": "mixer/potion_health_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Heal_1S 3 mB -> Potion_Heal_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "326",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-327-c11-addrecipe0-c75f53f8a73fb71e",
+      "modernId": "mixer/potion_jump_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Jump_1S 3 mB -> Potion_Jump_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "327",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-328-c11-addrecipe0-adf0ca20c2c02070",
+      "modernId": "mixer/potion_speed_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Speed_1S 3 mB -> Potion_Speed_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "328",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-329-c11-addrecipe0-ad5218a9c08a437e",
+      "modernId": "mixer/potion_strength_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Strength_1S 3 mB -> Potion_Strength_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "329",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-330-c11-addrecipe0-434a3aa875b562fc",
+      "modernId": "mixer/potion_regen_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Regen_1S 3 mB -> Potion_Regen_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "330",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-331-c11-addrecipe0-f7b666d90a5516ea",
+      "modernId": "mixer/potion_poison_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Poison_1S 3 mB -> Potion_Poison_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "331",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-332-c11-addrecipe0-4cfff8365fd7e305",
+      "modernId": "mixer/potion_fireresistance_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_FireResistance_1S 3 mB -> Potion_FireResistance_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "332",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-333-c11-addrecipe0-2d7ff9333e97bba7",
+      "modernId": "mixer/potion_nightvision_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_NightVision_1S 3 mB -> Potion_NightVision_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "333",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-334-c11-addrecipe0-4da2c7dc3ee16ccd",
+      "modernId": "mixer/potion_weakness_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Weakness_1S 3 mB -> Potion_Weakness_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "334",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-335-c11-addrecipe0-5683564cc3d59285",
+      "modernId": "mixer/potion_slowness_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Slowness_1S 3 mB -> Potion_Slowness_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "335",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-336-c11-addrecipe0-0e7c03e6dbc6be14",
+      "modernId": "mixer/potion_waterbreathing_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_WaterBreathing_1S 3 mB -> Potion_WaterBreathing_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "336",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-337-c11-addrecipe0-db44c25fc815a193",
+      "modernId": "mixer/potion_invisibility_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Invisibility_1S 3 mB -> Potion_Invisibility_1D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "337",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-338-c11-addrecipe0-81ac2a5a825d4546",
+      "modernId": "mixer/potion_damage_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Harm_2S 3 mB -> Potion_Harm_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "338",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-339-c11-addrecipe0-b1cbfe7b4cd5d8a5",
+      "modernId": "mixer/potion_health_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Heal_2S 3 mB -> Potion_Heal_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "339",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-340-c11-addrecipe0-ac5ad8629d933379",
+      "modernId": "mixer/potion_jump_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Jump_2S 3 mB -> Potion_Jump_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "340",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-341-c11-addrecipe0-569c10c2a6e57429",
+      "modernId": "mixer/potion_speed_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Speed_2S 3 mB -> Potion_Speed_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "341",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-342-c11-addrecipe0-189581ab439740d0",
+      "modernId": "mixer/potion_strength_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Strength_2S 3 mB -> Potion_Strength_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "342",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-343-c11-addrecipe0-eb1dd1fa329c106a",
+      "modernId": "mixer/potion_regen_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Regen_2S 3 mB -> Potion_Regen_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "343",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-344-c11-addrecipe0-aac98e8e004c9584",
+      "modernId": "mixer/potion_poison_strong_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Poison_2S 3 mB -> Potion_Poison_2D 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "344",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-345-c11-addrecipe0-df2b3449ff6d9a1a",
+      "modernId": "mixer/potion_speed_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Speed_1LS 3 mB -> Potion_Speed_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "345",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-346-c11-addrecipe0-a7d07ff9e00d4ec2",
+      "modernId": "mixer/potion_strength_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Strength_1LS 3 mB -> Potion_Strength_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "346",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-347-c11-addrecipe0-c791cf1f795cab89",
+      "modernId": "mixer/potion_regen_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Regen_1LS 3 mB -> Potion_Regen_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "347",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-348-c11-addrecipe0-d1ba04dded27eaee",
+      "modernId": "mixer/potion_poison_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Poison_1LS 3 mB -> Potion_Poison_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "348",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-349-c11-addrecipe0-5529ff7c799db8ac",
+      "modernId": "mixer/potion_fireresistance_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_FireResistance_1LS 3 mB -> Potion_FireResistance_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "349",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-350-c11-addrecipe0-3ac817a1bb7f6d6f",
+      "modernId": "mixer/potion_nightvision_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_NightVision_1LS 3 mB -> Potion_NightVision_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "350",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-351-c11-addrecipe0-8aff41029f146d1f",
+      "modernId": "mixer/potion_weakness_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Weakness_1LS 3 mB -> Potion_Weakness_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "351",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-352-c11-addrecipe0-941901f099d5103f",
+      "modernId": "mixer/potion_slowness_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Slowness_1LS 3 mB -> Potion_Slowness_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "352",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-353-c11-addrecipe0-fde727a2bf7e0108",
+      "modernId": "mixer/potion_waterbreathing_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_WaterBreathing_1LS 3 mB -> Potion_WaterBreathing_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "353",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-354-c11-addrecipe0-4f078022981eb0e0",
+      "modernId": "mixer/potion_invisibility_long_lingering",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:dragonbreath",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 3
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_lingering",
+          "amountMb": 3
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: selector 0 for addRecipe0; Dragon_Breath 1 mB + Potion_Invisibility_1LS 3 mB -> Potion_Invisibility_1LD 3 mB; 1 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "354",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer.addRecipe0)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-357-c15-addrecipe1-bcab6c901b8c7830",
+      "modernId": "fermenter/potion_awkward_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_awkward",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Awkward 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "357",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-358-c15-addrecipe1-7fa8b83ef4ce421c",
+      "modernId": "fermenter/potion_mundane_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Mundane 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "358",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-359-c15-addrecipe1-f84f8663f553cb55",
+      "modernId": "fermenter/potion_thick_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_thick",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Thick 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "359",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-360-c15-addrecipe1-d3a0454a88870d46",
+      "modernId": "fermenter/potion_health_to_potion_damage",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "360",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-361-c15-addrecipe1-2a5b2e7d842e5376",
+      "modernId": "fermenter/potion_health_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "361",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-362-c15-addrecipe1-357cb6463a2e5811",
+      "modernId": "fermenter/potion_health_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "362",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-363-c15-addrecipe1-063669454e859a42",
+      "modernId": "fermenter/potion_health_strong_to_potion_damage_strong",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "363",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-364-c15-addrecipe1-7b934a74f11ca5d7",
+      "modernId": "fermenter/potion_health_strong_splash_to_potion_damage_strong_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "364",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-365-c15-addrecipe1-0bad4b43883b60b0",
+      "modernId": "fermenter/potion_health_strong_lingering_to_potion_damage_strong_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Heal_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "365",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-366-c15-addrecipe1-d7c53bded9d8288c",
+      "modernId": "fermenter/potion_jump_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "366",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-367-c15-addrecipe1-0c89b4a568ab97e1",
+      "modernId": "fermenter/potion_jump_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "367",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-368-c15-addrecipe1-9f76a707135d8d58",
+      "modernId": "fermenter/potion_jump_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "368",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-369-c15-addrecipe1-64e49d808f511fd0",
+      "modernId": "fermenter/potion_jump_strong_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "369",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-370-c15-addrecipe1-be841828761df219",
+      "modernId": "fermenter/potion_jump_strong_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "370",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-371-c15-addrecipe1-28df4e729ea56854",
+      "modernId": "fermenter/potion_jump_strong_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Jump_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "371",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-372-c15-addrecipe1-0379fa256c7c284e",
+      "modernId": "fermenter/potion_speed_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "372",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-373-c15-addrecipe1-16a883a57f22face",
+      "modernId": "fermenter/potion_speed_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "373",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-374-c15-addrecipe1-ef5c59c9cff41aaa",
+      "modernId": "fermenter/potion_speed_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "374",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-375-c15-addrecipe1-7f4ad7e27c669e4b",
+      "modernId": "fermenter/potion_speed_strong_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2 50 mB -> Potion_Slowness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "375",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-376-c15-addrecipe1-1262cc0b532ce217",
+      "modernId": "fermenter/potion_speed_strong_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2S 50 mB -> Potion_Slowness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "376",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-377-c15-addrecipe1-13e745b5b8727e04",
+      "modernId": "fermenter/potion_speed_strong_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_2D 50 mB -> Potion_Slowness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "377",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-378-c15-addrecipe1-7d695c17f22ac8be",
+      "modernId": "fermenter/potion_speed_long_to_potion_slowness_long",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "378",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-379-c15-addrecipe1-dced193665d12453",
+      "modernId": "fermenter/potion_speed_long_splash_to_potion_slowness_long_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "379",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-380-c15-addrecipe1-adc3e935dc644777",
+      "modernId": "fermenter/potion_speed_long_lingering_to_potion_slowness_long_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Speed_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "380",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-381-c15-addrecipe1-5ea2c02ed87f1597",
+      "modernId": "fermenter/potion_strength_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1 50 mB -> Potion_Weakness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "381",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-382-c15-addrecipe1-df83c409f92b7bd4",
+      "modernId": "fermenter/potion_strength_splash_to_potion_weakness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1S 50 mB -> Potion_Weakness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "382",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-383-c15-addrecipe1-8416f6800fb5947a",
+      "modernId": "fermenter/potion_strength_lingering_to_potion_weakness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1D 50 mB -> Potion_Weakness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "383",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-384-c15-addrecipe1-e2d2c90f04311eaa",
+      "modernId": "fermenter/potion_strength_strong_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2 50 mB -> Potion_Weakness_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "384",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-385-c15-addrecipe1-b6cd8746cd0d9191",
+      "modernId": "fermenter/potion_strength_strong_splash_to_potion_weakness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2S 50 mB -> Potion_Weakness_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "385",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-386-c15-addrecipe1-0e502a30e11c6107",
+      "modernId": "fermenter/potion_strength_strong_lingering_to_potion_weakness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_2D 50 mB -> Potion_Weakness_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "386",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-387-c15-addrecipe1-354ec0198294a90b",
+      "modernId": "fermenter/potion_strength_long_to_potion_weakness_long",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1L 50 mB -> Potion_Weakness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "387",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-388-c15-addrecipe1-f1180ffa43a64b3d",
+      "modernId": "fermenter/potion_strength_long_splash_to_potion_weakness_long_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LS 50 mB -> Potion_Weakness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "388",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-389-c15-addrecipe1-960dff3df93bab5b",
+      "modernId": "fermenter/potion_strength_long_lingering_to_potion_weakness_long_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Strength_1LD 50 mB -> Potion_Weakness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "389",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-390-c15-addrecipe1-c16e7a6cda61e413",
+      "modernId": "fermenter/potion_regen_to_potion_poison",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1 50 mB -> Potion_Poison_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "390",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-391-c15-addrecipe1-86d67041a977418e",
+      "modernId": "fermenter/potion_regen_splash_to_potion_poison_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1S 50 mB -> Potion_Poison_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "391",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-392-c15-addrecipe1-5389f69c2de9bf89",
+      "modernId": "fermenter/potion_regen_lingering_to_potion_poison_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1D 50 mB -> Potion_Poison_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "392",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-393-c15-addrecipe1-71a2b434e8834708",
+      "modernId": "fermenter/potion_regen_strong_to_potion_poison_strong",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2 50 mB -> Potion_Poison_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "393",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-394-c15-addrecipe1-405cd53a91f251ce",
+      "modernId": "fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2S 50 mB -> Potion_Poison_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "394",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-395-c15-addrecipe1-c7e6944f14ae3b75",
+      "modernId": "fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_2D 50 mB -> Potion_Poison_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "395",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-396-c15-addrecipe1-b14e976652e8192c",
+      "modernId": "fermenter/potion_regen_long_to_potion_poison_long",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1L 50 mB -> Potion_Poison_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "396",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-397-c15-addrecipe1-cd7a5dd9f220696e",
+      "modernId": "fermenter/potion_regen_long_splash_to_potion_poison_long_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LS 50 mB -> Potion_Poison_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "397",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-398-c15-addrecipe1-804c06a9b8fd1093",
+      "modernId": "fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Regen_1LD 50 mB -> Potion_Poison_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "398",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-399-c15-addrecipe1-6b47631bbfd01597",
+      "modernId": "fermenter/potion_poison_to_potion_damage",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "399",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-400-c15-addrecipe1-b82466c54ec7c388",
+      "modernId": "fermenter/potion_poison_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "400",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-401-c15-addrecipe1-4581630a4173d9ca",
+      "modernId": "fermenter/potion_poison_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "401",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-403-c15-addrecipe1-e2d477c3ece09915",
+      "modernId": "fermenter/potion_poison_strong_to_potion_damage_strong",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2 50 mB -> Potion_Harm_2 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "403",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-404-c15-addrecipe1-260bfc8fbc4e6b9f",
+      "modernId": "fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2S 50 mB -> Potion_Harm_2S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "404",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-405-c15-addrecipe1-5e58c2c2e52be95a",
+      "modernId": "fermenter/potion_poison_strong_lingering_to_potion_damage_strong_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_2D 50 mB -> Potion_Harm_2D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "405",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-406-c15-addrecipe1-a4401ff48a494987",
+      "modernId": "fermenter/potion_poison_long_to_potion_damage",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "406",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-407-c15-addrecipe1-dfa133a41c5b465d",
+      "modernId": "fermenter/potion_poison_long_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "407",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-408-c15-addrecipe1-bc89834276b303b0",
+      "modernId": "fermenter/potion_poison_long_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_Poison_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "408",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-409-c15-addrecipe1-62acf87470fb8abd",
+      "modernId": "fermenter/potion_fireresistance_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1 50 mB -> Potion_Slowness_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "409",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-410-c15-addrecipe1-cd869371ef7cdf0a",
+      "modernId": "fermenter/potion_fireresistance_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1S 50 mB -> Potion_Slowness_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "410",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-411-c15-addrecipe1-23539e0ff79ed4fe",
+      "modernId": "fermenter/potion_fireresistance_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1D 50 mB -> Potion_Slowness_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "411",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-412-c15-addrecipe1-b12fab0aecd70bef",
+      "modernId": "fermenter/potion_fireresistance_long_to_potion_slowness_long",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1L 50 mB -> Potion_Slowness_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "412",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-413-c15-addrecipe1-c4b4bec9ec9f9a37",
+      "modernId": "fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LS 50 mB -> Potion_Slowness_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "413",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-414-c15-addrecipe1-d0a73dc0581cbfee",
+      "modernId": "fermenter/potion_fireresistance_long_lingering_to_potion_slowness_long_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_FireResistance_1LD 50 mB -> Potion_Slowness_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "414",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-415-c15-addrecipe1-3d2e4b4c7aed153e",
+      "modernId": "fermenter/potion_nightvision_to_potion_invisibility",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1 50 mB -> Potion_Invisibility_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "415",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-416-c15-addrecipe1-ca53f9acbd845579",
+      "modernId": "fermenter/potion_nightvision_splash_to_potion_invisibility_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1S 50 mB -> Potion_Invisibility_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "416",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-417-c15-addrecipe1-46916eca627f8f10",
+      "modernId": "fermenter/potion_nightvision_lingering_to_potion_invisibility_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1D 50 mB -> Potion_Invisibility_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "417",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-418-c15-addrecipe1-4b5b5115d9477b9b",
+      "modernId": "fermenter/potion_nightvision_long_to_potion_invisibility_long",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1L 50 mB -> Potion_Invisibility_1L 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "418",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-419-c15-addrecipe1-e63774e1a06e11cc",
+      "modernId": "fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LS 50 mB -> Potion_Invisibility_1LS 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "419",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-420-c15-addrecipe1-a03649c75284a8c8",
+      "modernId": "fermenter/potion_nightvision_long_lingering_to_potion_invisibility_long_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_NightVision_1LD 50 mB -> Potion_Invisibility_1LD 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "420",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-421-c15-addrecipe1-c7c6e0b0e4e3c7b1",
+      "modernId": "fermenter/potion_waterbreathing_to_potion_damage",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1 50 mB -> Potion_Harm_1 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "421",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-422-c15-addrecipe1-eeba36a017947782",
+      "modernId": "fermenter/potion_waterbreathing_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1S 50 mB -> Potion_Harm_1S 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "422",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-423-c15-addrecipe1-2823df8e2a2fc369",
+      "modernId": "fermenter/potion_waterbreathing_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 25
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1D 50 mB -> Potion_Harm_1D 25 mB; 64 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "423",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-424-c15-addrecipe1-452306b161cc266c",
+      "modernId": "fermenter/potion_waterbreathing_long_to_potion_damage",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1L 50 mB -> Potion_Harm_1 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "424",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-425-c15-addrecipe1-617b3e24bd9342b8",
+      "modernId": "fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LS 50 mB -> Potion_Harm_1S 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "425",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-426-c15-addrecipe1-4ee614ed4d2e68cf",
+      "modernId": "fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_lingering",
+          "amountMb": 50
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 10
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "T128 exact source-line parity: ST.tag(0) is Circuit_Selector damage 0; Potion_WaterBreathing_1LD 50 mB -> Potion_Harm_1D 10 mB; 128 ticks; legacy EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "426",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter.addRecipe1)"
+      }
+    }
+  ]
+}
