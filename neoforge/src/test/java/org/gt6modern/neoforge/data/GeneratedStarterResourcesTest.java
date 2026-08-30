@@ -73,6 +73,21 @@ class GeneratedStarterResourcesTest {
                     family, family.netherrackSmallId(), "minecraft:block/netherrack"
                 );
             }
+            if (family.hasGravelSmallOre()) {
+                assertStarterOreResources(
+                    family, family.gravelSmallId(), "minecraft:block/gravel"
+                );
+            }
+            if (family.hasSandSmallOre()) {
+                assertStarterOreResources(
+                    family, family.sandSmallId(), "minecraft:block/sand"
+                );
+            }
+            if (family.hasEndStoneSmallOre()) {
+                assertStarterOreResources(
+                    family, family.endStoneSmallId(), "minecraft:block/end_stone"
+                );
+            }
         }
     }
 
@@ -130,7 +145,7 @@ class GeneratedStarterResourcesTest {
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
-        int expected = 6_353 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
+        int expected = 6_541 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
