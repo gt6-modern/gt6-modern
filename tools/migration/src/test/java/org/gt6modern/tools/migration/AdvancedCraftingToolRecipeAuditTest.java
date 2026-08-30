@@ -133,6 +133,9 @@ class AdvancedCraftingToolRecipeAuditTest {
         Path root = repoRoot();
         String recipe = Files.readString(root.resolve(ADVANCED_TOOL_SOURCE), StandardCharsets.UTF_8);
 
+        assertContains(recipe,
+            "AdvancedCraftingTool(long aToolID, OreDictPrefix aToolHead, ICondition aCondition) "
+                + "{this(ToolsGT.sMetaTool, aToolID, aToolHead, aCondition, MT.Steel);}");
         assertContains(recipe, "aToolHead.addListener(this);");
         assertContains(recipe, "mCondition.isTrue(aEvent.mMaterial)");
         assertContains(recipe, "aEvent.mMaterial.mHandleMaterial");

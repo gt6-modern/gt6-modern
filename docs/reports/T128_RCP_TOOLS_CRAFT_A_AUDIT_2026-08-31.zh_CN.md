@@ -15,7 +15,7 @@
 | Legacy 行 | 工具 | 工具头 | 附加条件/推荐头材 | 审计结论 |
 |---:|---|---|---|---|
 | 332 | `MAGNIFYING_GLASS` | `lens` | `typemin(1)`；Glass | `UNREVIEWED` |
-| 333 | `HARDHAMMER` | `toolHeadHammer` | 非 Wood/Bouncy/Stretchy | `UNREVIEWED` |
+| 333 | `HARDHAMMER` | `toolHeadHammer` | 非 Wood/Bouncy/Stretchy；默认 Steel | `UNREVIEWED` |
 | 334 | `SOFTHAMMER` | `toolHeadHammer` | Wood/Bouncy/Stretchy；Rubber | `UNREVIEWED` |
 | 335 | `SWORD` | `toolHeadSword` | 默认 Steel | `UNREVIEWED` |
 | 336 | `BUILDERWAND` | `toolHeadBuilderwand` | Yellow Sapphire | `UNREVIEWED` |
