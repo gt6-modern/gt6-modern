@@ -112,6 +112,28 @@ class OreBlockResolverTest {
         ).isEmpty());
     }
 
+    @Test
+    void endStoneHostResolvesTheEndStoneCarrierLanes() {
+        // T127G-W-END (D122; renumbers the void predeclared D103): the
+        // legacy WD.setOre/setSmallOre endstone lanes bind to exact vanilla
+        // end stone only.
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+
+        assertEquals(Optional.of(OreHostRock.END_STONE), OreBlockResolver.classifyHost(
+            Blocks.END_STONE.defaultBlockState()
+        ));
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("end_stone_naquadah_ore")).get(),
+            block(resolver, MaterialId.gt6Modern("naquadah"), OreHostRock.END_STONE)
+        );
+        assertEquals(
+            Gt6Blocks.oreBlocks().get(id("end_stone_small_endium_ore")).get(),
+            resolver.resolveSmall(
+                MaterialId.gt6Modern("endium"), OreHostRock.END_STONE
+            ).orElseThrow().getBlock()
+        );
+    }
+
     private static Block block(
         OreBlockResolver resolver,
         MaterialId material,
