@@ -248,12 +248,32 @@ foreach ($d in (Sort-Gt6ByLine $disabledRefs)) {
   $it = New-Adj ("dd-" + $d.line) 'default-disabled-registration' (New-Ref $loaderFile $d.line $d.symbol) 'PHASE_13_COMPAT' 'legacy default F; parity by absence; config surface batch'
   $items.Add($it)
 }
+# T127G W-J/W-K (D123; the predeclared D104 number was void after the
+# remote DECISIONS ledger advanced past D121): the five center.* registrations
+# are GT6-owned (GEN_OVERWORLD/GT/PFAA/TFC lists, no foreign-dim membership)
+# and ship disabled in legacy clean installs - Greg's spawn-area test-world
+# structures. Ruled INTENTIONAL_DROP, not PHASE_13_COMPAT: no compatibility
+# phase would ever resurrect a default-off debug structure.
 $centerStructures = @($audit.specialStructures | Where-Object { $_.symbol -like 'center.*' })
+Assert-Count 'center.* audit entries' $centerStructures.Count 5
 foreach ($e in (Sort-Gt6ByLine $centerStructures)) {
-  $it = New-Adj ("dd-" + $e.symbol) 'default-disabled-registration' (New-Ref $loaderFile $e.line $e.symbol) 'PHASE_13_COMPAT' 'legacy default F (test-world center structures); parity by absence; config surface batch'
+  $it = New-Adj ("dd-" + $e.symbol) 'default-disabled-registration' (New-Ref $loaderFile $e.line $e.symbol) 'INTENTIONAL_DROP' 'legacy default F (GT6-owned spawn-area test-world structures, off in clean installs); parity by absence is the faithful clean-install translation (D123)'
   $it.specialCase = 'debug/test structures, not gameplay content'
+  $it.decision = 'D123'
   $items.Add($it)
 }
+
+# --- 12b. DungeonGT structure (W-J, D123): the one default-T GT6-owned -----
+# special structure previously missing from the ledger entirely. Real
+# gameplay content (loot, keys, ZPMs, portal rooms) - deferred, not dropped.
+$dungeon = @($audit.specialStructures | Where-Object { $_.symbol -eq 'overworld.structure.dungeon.large' })
+Assert-Count 'DungeonGT audit entry' $dungeon.Count 1
+$it = New-Adj ('ss-' + $dungeon[0].symbol) 'gt-owned-structure' (New-Ref $loaderFile $dungeon[0].line $dungeon[0].symbol) 'DEFERRED-STRUCTURE' 'default-T GT6-owned large dungeon (1/100 chunks, 3-7 chunk rooms, Y20-40, loot keys/ZPMs, portal rooms incl. Nether/End); blocked on the MTE loot-chest/key/lock domain and a structure-piece architecture decision - revisit in a dedicated structure batch (D123)'
+$it.dims = $dungeon[0].dims
+$it.deferredBatch = 'W-J'
+$it.decision = 'D123'
+$it.specialCase = 'depends on multi-tileentity loot chests/keys + IDungeonChunk room family (25 classes)'
+$items.Add($it)
 
 # --- 13. flag-material census (RANDOM_SMALL_GEM_ORE two-pass MT.java scan) --
 $flag = 'RANDOM_SMALL_GEM_ORE'
@@ -432,7 +452,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split' $items.Count 218
+Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -474,7 +494,9 @@ Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where
 Assert-Count 'MIGRATED_NOW total after D118 and completed-slice reconciliation' $byRuling['MIGRATED_NOW'] 25
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
 Assert-Count 'DEFERRED-MACHINE total after D118 and completed-slice reconciliation' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after D118' $byRuling['PHASE_13_COMPAT'] 139
+Assert-Count 'PHASE_13_COMPAT total after D118 and D123 center.* reclassification' $byRuling['PHASE_13_COMPAT'] 134
+Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
+Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
 $out = [ordered]@{
   schemaVersion = 1
