@@ -230,6 +230,16 @@ public final class Gt6Blocks {
         return FLUID_BODY_BLOCKS.size();
     }
 
+    /**
+     * Issue #39: the GT-owned spring body blocks (audit access for the
+     * client resource generators; in-world rendering goes through
+     * LiquidBlockRenderer, the generated blockstate/model is the palette
+     * fallback).
+     */
+    public static Map<ResourceLocation, Supplier<Block>> fluidBodyBlocks() {
+        return FLUID_BODY_BLOCKS;
+    }
+
     /** T127G task 10 (D097): the decoration blocks (audit access). */
     public static Map<ResourceLocation, Supplier<Block>> decorBlocks() {
         return DECOR_BLOCKS;
