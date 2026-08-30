@@ -60,6 +60,17 @@ class SurfaceWaterFamilyClassificationTest {
         assertFalse(dryChest.replaceable());
     }
 
+    @Test
+    void acceptedGtSurfaceWaterWinsOverGenericWaterFamilyPreservation() {
+        SurfaceWaterColumnPlanner.Cell acceptedGtWater =
+            Gt6SurfaceWaterFeature.classify(
+                Blocks.SEAGRASS.defaultBlockState(), true, false, true
+            );
+
+        assertEquals(SurfaceWaterColumnPlanner.CellKind.WATER, acceptedGtWater.kind());
+        assertTrue(acceptedGtWater.replaceable());
+    }
+
     private static BlockState waterlogged(BlockState state) {
         return state.setValue(BlockStateProperties.WATERLOGGED, true);
     }

@@ -129,7 +129,7 @@ public final class Gt6SurfaceWaterFeature
      * (its own and the other passes' blocks) as water in swamp-tagged
      * columns - the legacy {@code BlockWaterlike} acceptance.
      */
-    private static SurfaceWaterColumnPlanner.Cell classify(
+    static SurfaceWaterColumnPlanner.Cell classify(
         WorldGenLevel level, BlockPos pos,
         OverworldSurfaceWaters.Kind kind, Holder<Biome> biome
     ) {
@@ -162,13 +162,13 @@ public final class Gt6SurfaceWaterFeature
         boolean solidRender,
         boolean replaceableGtSurfaceWater
     ) {
+        if (replaceableGtSurfaceWater) {
+            return SurfaceWaterColumnPlanner.Cell.replaceableWater();
+        }
         if (waterFamily) {
             return state.getBlock() == Blocks.WATER
                 ? SurfaceWaterColumnPlanner.Cell.replaceableWater()
                 : SurfaceWaterColumnPlanner.Cell.preservedWater();
-        }
-        if (replaceableGtSurfaceWater) {
-            return SurfaceWaterColumnPlanner.Cell.replaceableWater();
         }
         return solidRender
             ? SurfaceWaterColumnPlanner.Cell.opaque()
