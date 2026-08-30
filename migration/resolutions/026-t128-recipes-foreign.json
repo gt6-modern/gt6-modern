@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-recipes-foreign",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-SRC-FOREIGN",
+  "domain": "All 58 T120 recipe-registration calls pinned to Loader_Recipes_Foreign.java",
+  "catalog": "migration/generated/recipe-catalog.json",
+  "audit": {
+    "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
+    "inventoryCount": 58,
+    "resolvedCount": 5,
+    "unreviewedCount": 53,
+    "buckets": {
+      "GT_BASE_CANNER_GAP": [
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-44-c35-addrecipe1-e79364d572961920",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-47-c13-addrecipe1-ea1e92c2758148fd"
+      ],
+      "FORESTRY_ONLY_COMPAT": [
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-49-c72-addrecipe1-742c41f09688975f",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-50-c72-addrecipe1-d779698dc5622c20",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-51-c72-addrecipe1-573d321444497ec8",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-67-c20-addrecipe-c4d43843fa737e80",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-76-c18-addrecipe-034b40f2b51e5a9d"
+      ],
+      "IE_ARC_GT_RECIPE_GAP": [
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-86-c21-addrecipe-1abb26d19aa1c2af",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-87-c21-addrecipe-d32bdf74377bd5f8",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-88-c21-addrecipe-be19c19733db432c",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-89-c21-addrecipe-49eb5131789d7856",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-90-c21-addrecipe-02f9a0011d9e1e71",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-91-c21-addrecipe-830ab30132665824",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-93-c21-addrecipe-0f9fa069988809b7",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-94-c21-addrecipe-58613ae09a47876d",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-95-c21-addrecipe-09dd4722f3e03e1b",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-96-c21-addrecipe-3ef7ba026604d482",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-97-c21-addrecipe-191db85302dd19fb",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-98-c21-addrecipe-8d9aa3a27566c10e",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-99-c21-addrecipe-195c91f8703dfd08",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-100-c21-addrecipe-c98081b709609944",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-101-c21-addrecipe-f026bc1b143acc4a",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-102-c21-addrecipe-f48df1f4e45d8bde",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-103-c21-addrecipe-3775e2ce4f7645c9",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-104-c21-addrecipe-5567eff1829d6932",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-105-c21-addrecipe-829f269784b84c44",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-106-c21-addrecipe-d59a46a548fee2f6",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-107-c21-addrecipe-ac40ca93f7863bcc",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-108-c21-addrecipe-362f23ec5ce775f1",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-109-c21-addrecipe-6198c8163854ae2e",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-110-c21-addrecipe-d2c115d4c974f28f",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-111-c21-addrecipe-dbee4b361d0d4536",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-112-c21-addrecipe-62bd739f019d507d",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-113-c21-addrecipe-bd636c5d7e2ded1f",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-114-c21-addrecipe-5b1451d4382b7858",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-115-c21-addrecipe-5c690700db80e89e",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-116-c21-addrecipe-c0731a9f57fb9853",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-117-c21-addrecipe-a5d5ae203cee42fa",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-118-c21-addrecipe-c7951dfcf2f4459a",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-119-c21-addrecipe-6cb3bd245f49cb10",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-120-c21-addrecipe-50773024d60eb89e",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-121-c21-addrecipe-6ec31a02a1bb9ebd",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-122-c21-addrecipe-50ed4884286c61ee",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-123-c21-addrecipe-d5daaceabb3725e6",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-124-c21-addrecipe-b1d94b0af3112c2e"
+      ],
+      "IE_CRUSHER_GT_RECIPE_GAP": [
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-131-c18-addrecipe-e5a953de5d11e128",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-132-c18-addrecipe-b43bea149561e509",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-133-c18-addrecipe-621e36d6c829bbaf",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-134-c18-addrecipe-65ebabfc898a8524",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-135-c18-addrecipe-cde38be541e90ba0",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-136-c18-addrecipe-f4186195bbafaa6d",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-137-c18-addrecipe-7c57ca262f917a0a",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-138-c18-addrecipe-67739104ddb9b057",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-140-c18-addrecipe-7010d61cc2efa811",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-141-c18-addrecipe-b455c938f9780c97",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-144-c18-addrecipe-b4682a5cda9fe86c",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-147-c18-addrecipe-cdd1f15931be55ca",
+        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-150-c18-addrecipe-286afb79b5790bc0"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-49-c72-addrecipe1-742c41f09688975f",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L49: registration is inside MD.FR.mLoaded and requires IL.FR_TinCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": ["ForeignRecipesResolutionLedgerTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-50-c72-addrecipe1-d779698dc5622c20",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L50: registration is inside MD.FR.mLoaded and requires IL.FR_WaxCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": ["ForeignRecipesResolutionLedgerTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-51-c72-addrecipe1-573d321444497ec8",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L51: registration is inside MD.FR.mLoaded and requires IL.FR_RefractoryCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": ["ForeignRecipesResolutionLedgerTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-67-c20-addrecipe-c4d43843fa737e80",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L54-L67: the entire loop is inside MD.FR.mLoaded and copies Forestry RecipeManagers.centrifugeManager recipes; no Forestry-free registration exists at this call.",
+      "testEvidence": ["ForeignRecipesResolutionLedgerTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-76-c18-addrecipe-034b40f2b51e5a9d",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L54-L76: the entire loop is inside MD.FR.mLoaded and copies Forestry RecipeManagers.squeezerManager recipes; no Forestry-free registration exists at this call.",
+      "testEvidence": ["ForeignRecipesResolutionLedgerTest"]
+    }
+  ]
+}
