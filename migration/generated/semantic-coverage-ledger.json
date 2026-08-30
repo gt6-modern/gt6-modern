@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 15,
+  "resolutionBatchCount": 16,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -91788,7 +91788,14 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 588,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ],
+      "reviewSource": "t128-worldgen-adj-2"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.pfaa.fullers-e477efd848ba3bd3",
@@ -91797,7 +91804,14 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 589,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ],
+      "reviewSource": "t128-worldgen-adj-2"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.pfaa.kaolinite-f38c050974d2b966",
@@ -91806,7 +91820,14 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 590,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ],
+      "reviewSource": "t128-worldgen-adj-2"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.pfaa.lateric-47ae4544ee80b957",
@@ -91815,7 +91836,14 @@
       "kind": "worldgen-registration:WorldgenPit",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
       "sourceLine": 587,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "gt6modern:overworld_colored_clay_pits",
+      "decision": "T128-WORLDGEN-2",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
+      "testEvidence": [
+        "T128WorldgenAdj2Test"
+      ],
+      "reviewSource": "t128-worldgen-adj-2"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.red-d7162d05b8201da3",

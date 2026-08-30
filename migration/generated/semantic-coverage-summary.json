@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 4556,
+  "terminalEntryCount": 4560,
   "partiallyMigratedEntryCount": 3008,
-  "unreviewedEntryCount": 21555,
-  "pendingEntryCount": 24563,
+  "unreviewedEntryCount": 21551,
+  "pendingEntryCount": 24559,
   "complete": false,
-  "coverageBasisPoints": 1564,
-  "reviewedBasisPoints": 2597,
+  "coverageBasisPoints": 1565,
+  "reviewedBasisPoints": 2598,
   "resolutionCounts": {
-    "UNREVIEWED": 21555,
+    "UNREVIEWED": 21551,
     "PARTIALLY_MIGRATED": 3008,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
     "MIGRATED": 3990,
     "MODERN_REPLACEMENT": 145,
-    "PHASE_13_COMPAT": 416
+    "PHASE_13_COMPAT": 420
   },
   "categories": {
     "materials": {
@@ -111,17 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-      "terminal": 312,
+      "terminal": 316,
       "partiallyMigrated": 9,
-      "unreviewed": 25,
+      "unreviewed": 21,
       "resolutionCounts": {
-        "UNREVIEWED": 25,
+        "UNREVIEWED": 21,
         "PARTIALLY_MIGRATED": 9,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
         "MIGRATED": 152,
         "MODERN_REPLACEMENT": 37,
-        "PHASE_13_COMPAT": 118
+        "PHASE_13_COMPAT": 122
       }
     },
     "items": {

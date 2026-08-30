@@ -9,7 +9,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "gt6modern:overworld_colored_clay_pits",
       "decision": "T128-WORLDGEN-2",
-      "evidence": "PFAA-specific clay pit pit.clay.pfaa.bentonite is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
       "testEvidence": [
         "T128WorldgenAdj2Test"
       ]
@@ -19,7 +19,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "gt6modern:overworld_colored_clay_pits",
       "decision": "T128-WORLDGEN-2",
-      "evidence": "PFAA-specific clay pit pit.clay.pfaa.fullers is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
       "testEvidence": [
         "T128WorldgenAdj2Test"
       ]
@@ -29,7 +29,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "gt6modern:overworld_colored_clay_pits",
       "decision": "T128-WORLDGEN-2",
-      "evidence": "PFAA-specific clay pit pit.clay.pfaa.kaolinite is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
       "testEvidence": [
         "T128WorldgenAdj2Test"
       ]
@@ -39,7 +39,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "gt6modern:overworld_colored_clay_pits",
       "decision": "T128-WORLDGEN-2",
-      "evidence": "PFAA-specific clay pit pit.clay.pfaa.lateric is gated on external-mod dimension content (audit dims reference GEN_PFAA; the registration binds PFAA stone materials) - pure PHASE_13_COMPAT per the established foreign-mod policy (Twilight/Aether precedent), captain ruling T128-WORLDGEN-2; no new decision number needed.",
+      "evidence": "PFAA-gated clay pit: the registration binds PFAA weakClay/weakOreClay blocks behind the MD.PFAA.mLoaded gate (dims include Overworld/GT/PFAA) - external mod + block dependency, pure PHASE_13_COMPAT per the established foreign-mod policy (captain ruling T128-WORLDGEN-2, R4 evidence wording).",
       "testEvidence": [
         "T128WorldgenAdj2Test"
       ]

@@ -1508,3 +1508,25 @@ Do not record routine implementation details.
 - **Context:** 术语线五批将 1354 条 material.gt6modern.* zh_cn==en_us 积压清零（1340 新译 + 14 白名单）。其中 14 个真实超重元素（bohrium/dubnium/seaborgium/rutherfordium/hassium/darmstadtium/roentgenium/meitnerium/nihonium/flerovium(+flerovium-298)/livermorium/moscovium/oganesson）的简体中文标准元素名依赖 CJK 扩展区（BMP 之外或 U+9Fxx 罕用区）字形；Minecraft vanilla 客户端字体不携带这些字形，渲染为 tofu 方块。
 - **Decision:** 这 14 条保留英文显示名（zh==en 显式白名单），AssetCoverageLockTest 断言 zh==en 面恰好等于该白名单（注释 awaiting CJK-ext font support）。未来客户端字体政策支持 CJK-ext 后升级为标准中文元素名并清空白名单（届时断言收严为空集）。系统性假想元素（bibiennium 等数字词根名）不在此列——它们按 <中文数字>号元素 规则全量翻译（BMP 数字字形安全）。
 - **Evidence:** 字形范围证据：7 个真非 BMP（U+2B1xx 区，如 𬭛/𬭳/𬭶/𬭸/𬭊/𬭋）+ 5 个 U+9Fxx 罕用 BMP（MC 字体缺字）+ flerovium 鈇（U+9207 罕用）+ 其同位素 flerovium-298；moscovium 镆 虽常见但与 oganesson/livermorium 同批裁定保持一致性。AssetCoverageLockTest.untranslatedChineseBacklogIsExactlyTheLegacyMaterialProperNouns 锁定恰好 14 条白名单。
+
+### D125 — Special coltan generator ore.special.coltan ruled DEFERRED-STRUCTURE (special-point planner/carrier architecture)
+
+- **Status:** Accepted (R4 re-adjudication)
+- **Date:** 2026-08-31
+- **Task:** T128-WORLDGEN-2 (captain ruling on the T128-WORLDGEN-ADJ-1 draft list; R4 re-adjudicated on the real legacy facts).
+- **Context:** `Loader_Worldgen.java` L779 registers `new WorldgenColtan("ore.special.coltan", T, 20, 40, 32, 480, GEN_OVERWORLD, GEN_GT, GEN_PFAA, GEN_TFC)` — **default T**, GT6-owned Overworld content. `WorldgenColtan.java` L39-L81: per-dimension world-seed special point (minY 20 / maxY 40 / amount 32 / **range radius 480**, not a body size), bedrock-anchored vein placement with per-dimension carrier blocks and small/large ore writes through the `gt.multitileentity` registry.
+- **Decision:** `ss-ore.special.coltan` ledger entry, category `gt-owned-structure`, ruling **DEFERRED-STRUCTURE**: blocked on a special-point planner and per-dimension carrier architecture decision; revisit in a dedicated structure batch. The coltan MATERIAL itself is migrated (D089 large veins). Ledger totals 219 → 221 (together with D126).
+- **Legacy behavior:** `Loader_Worldgen.java` L779; `WorldgenColtan.java` L39-L81 (special-point selection, bedrock anchor, enclosure scan, MTE registry ore writes).
+- **Intentional differences:** None behavioral — zero worldgen implementation ships in this ruling batch.
+- **Tests or evidence:** adjudication generator double-run with the D125/D126 rows (221 items); `T128WorldgenAdj2Test.d125AndD126AdjudicationRowsAreLocked` locks id/category/ruling/decision.
+
+### D126 — Overworld bumble hives overworld.bumblehives ruled DEFERRED-MACHINE (hive MTE + bee item genetics)
+
+- **Status:** Accepted (R4 re-adjudication)
+- **Date:** 2026-08-31
+- **Task:** T128-WORLDGEN-2 (captain ruling on the T128-WORLDGEN-ADJ-1 draft list; R4 re-classified around the real placement semantics).
+- **Context:** `Loader_Worldgen.java` L635 registers `new WorldgenHives("overworld.bumblehives", T, GEN_OVERWORLD, ...)` — **default T**, enabled. `WorldgenHives.java` L55-L203 places **MultiTileEntity 32755** hive blocks; queens and offspring are `IItemBumbleBee` item stacks carrying genetic NBT — **no queen entity is spawned**. D098 adjudicated only the 9 non-Overworld hives; the Overworld row was an adjudication omission surfaced by the T128 triage.
+- **Decision:** `bh-overworld.bumblehives` ledger entry in the new category `bumble-hive-machine-deferral`, ruling **DEFERRED-MACHINE**: blocked on the hive MTE family (32755), the bee item/genetics domain and the biome placement policy of a dedicated batch. The void predeclared D103 end-hive lane is superseded by this ruling family. Ledger totals 219 → 221.
+- **Legacy behavior:** `Loader_Worldgen.java` L635; `WorldgenHives.java` L55-L203 (biome-filtered placement, MTE 32755 hive placement, IItemBumbleBee genetic stacks).
+- **Intentional differences:** None behavioral — zero worldgen implementation ships in this ruling batch.
+- **Tests or evidence:** adjudication generator double-run (221 items, DEFERRED-MACHINE 8); `T128WorldgenAdj2Test.d125AndD126AdjudicationRowsAreLocked`.

@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21555,
+    "unreviewedTotal": 21551,
     "machineDecided": 12,
-    "needsHuman": 21543,
+    "needsHuman": 21539,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 5,
       "CANDIDATE_MIGRATED": 2,
@@ -22,7 +22,7 @@
       "assets": 20106,
       "entities": 4,
       "recipes": 1420,
-      "worldgen": 13
+      "worldgen": 9
     }
   },
   "machineDecisions": [
@@ -150872,14 +150872,14 @@
       "category": "worldgen",
       "legacyId": "ore.special.coltan",
       "kind": "worldgen-registration:WorldgenColtan",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+      "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
     },
     {
       "sourceEntryKey": "worldgen/overworld.bumblehives-92db0340fadb518e",
       "category": "worldgen",
       "legacyId": "overworld.bumblehives",
       "kind": "worldgen-registration:WorldgenHives",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
+      "reason": "T127G adjudication rules DEFERRED-MACHINE (deferral); terminal state waits for its unlock batch"
     },
     {
       "sourceEntryKey": "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
@@ -150887,34 +150887,6 @@
       "legacyId": "overworld.structure.dungeon.large",
       "kind": "worldgen-registration:WorldgenDungeonGT",
       "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.bentonite",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.fullers-e477efd848ba3bd3",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.fullers",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.kaolinite-f38c050974d2b966",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.kaolinite",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.pfaa.lateric-47ae4544ee80b957",
-      "category": "worldgen",
-      "legacyId": "pit.clay.pfaa.lateric",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/worldgencoltan-2c08ba2ea4e729e0",
