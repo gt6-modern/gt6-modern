@@ -952,6 +952,24 @@ public final class Gt6Blocks {
             if (family.hasNetherrackOre()) {
                 registerOreBlock(blocks, family.netherrackOreId(), 0.5F, 0.5F);
             }
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // legacy BlocksGT.oreSmallEndstone lane keeps the soft 1.0/1.0
+            // small-ore strength (Loader_Ores.java L69-L71 precedent).
+            if (family.hasEndStoneSmallOre()) {
+                registerSmallOreBlock(
+                    blocks,
+                    family.endStoneSmallId(),
+                    1.0F,
+                    1.0F
+                );
+            }
+            // T127G-W-END (D122): normal end-stone-hosted ore carriers for
+            // the End large-vein role materials (legacy BlocksGT.oreEndstone
+            // lane). Vanilla end stone is 3.0/3.0, so the dedicated carrier
+            // inherits the normal ore family strength.
+            if (family.hasEndStoneOre()) {
+                registerOreBlock(blocks, family.endStoneOreId(), 3.0F, 3.0F);
+            }
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -1039,9 +1057,14 @@ public final class Gt6Blocks {
         // pairs, the 38 Nether-bedrock material paths add normal
         // netherrack carriers and 36 more small netherrack carriers:
         // 377 + 10 + 38 + 36 = 461.
-        if (ORE_BLOCKS.size() != 461) {
+        // D122 (W-END; renumbers the void predeclared D103): the four End
+        // materials add their host pairs (+8), the nine End small-ore
+        // primaries add endstone small carriers (+9) and platinum gains
+        // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
+        // carriers = 494.
+        if (ORE_BLOCKS.size() != 494) {
             throw new IllegalStateException(
-                "Expected 461 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 494 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

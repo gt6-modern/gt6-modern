@@ -63,6 +63,10 @@ public final class Gt6Items {
     // T127G-W-I2 (D100): normal netherrack-hosted ore BlockItems.
     private static final Map<ResourceLocation, Supplier<? extends Item>> NETHERRACK_ORE_ITEMS =
         registerNetherrackOreItems();
+    // T127G-W-END (D122; renumbers the void predeclared D103): normal
+    // end-stone-hosted ore BlockItems (End large-vein role materials).
+    private static final Map<ResourceLocation, Supplier<? extends Item>> END_STONE_ORE_ITEMS =
+        registerEndStoneOreItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> SMALL_ORE_ITEMS =
         registerSmallOreItems();
     // T127G task 10 (D097): BlockItems for the decoration blocks (the
@@ -499,6 +503,30 @@ public final class Gt6Items {
         return Collections.unmodifiableMap(items);
     }
 
+    /**
+     * T127G-W-END (D122; renumbers the void predeclared D103):
+     * end-stone-hosted ore items (End large-vein catalog, the legacy
+     * BlocksGT.oreEndstone lane).
+     */
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerEndStoneOreItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            if (!family.hasEndStoneOre()) {
+                continue;
+            }
+            ResourceLocation id = family.endStoneOreId();
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(),
+                Gt6Blocks.oreBlocks().get(id),
+                new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate endstone ore Item: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(items);
+    }
+
     /** T127G task 6 (D092): host-aware small-ore block items. */
     private static Map<ResourceLocation, Supplier<? extends Item>> registerSmallOreItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
@@ -540,6 +568,20 @@ public final class Gt6Items {
                 items.put(
                     family.netherrackOreId(),
                     NETHERRACK_ORE_ITEMS.get(family.netherrackOreId())
+                );
+            }
+            // T127G-W-END (D122): the endstone carriers (small + the legacy
+            // BlocksGT.oreEndstone normal lane).
+            if (family.hasEndStoneSmallOre()) {
+                items.put(
+                    family.endStoneSmallId(),
+                    SMALL_ORE_ITEMS.get(family.endStoneSmallId())
+                );
+            }
+            if (family.hasEndStoneOre()) {
+                items.put(
+                    family.endStoneOreId(),
+                    END_STONE_ORE_ITEMS.get(family.endStoneOreId())
                 );
             }
         }

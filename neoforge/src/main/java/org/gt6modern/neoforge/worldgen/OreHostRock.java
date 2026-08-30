@@ -6,5 +6,9 @@ public enum OreHostRock {
     STONE,
     DEEPSLATE,
     /** T127G-W-I1 (D099): exact vanilla netherrack, never a broad Nether tag. */
-    NETHERRACK
+    NETHERRACK,
+    /** T127G-W-END (D122; renumbers the void predeclared D103): exact
+     * vanilla end stone, the legacy {@code BlocksGT.oreEndstone}/
+     * {@code oreSmallEndstone} lane. */
+    END_STONE
 }

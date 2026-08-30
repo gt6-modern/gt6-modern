@@ -90,6 +90,25 @@ public final class StarterTranslations {
                         : "Netherrack " + englishMaterialName(path) + " Ore"
                 );
             }
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // endstone carrier lanes (legacy oreEndstone / oreSmallEndstone
+            // host names).
+            if (family.hasEndStoneSmallOre()) {
+                translations.put(
+                    "block.gt6modern." + family.endStoneSmallId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "末地石小" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Small " + englishMaterialName(path) + " Ore (End Stone)"
+                );
+            }
+            if (family.hasEndStoneOre()) {
+                translations.put(
+                    "block.gt6modern." + family.endStoneOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "末地石" + simplifiedChineseMaterialName(path) + "矿石"
+                        : englishMaterialName(path) + " Ore (End Stone)"
+                );
+            }
         }
     }
 
@@ -905,6 +924,10 @@ public final class StarterTranslations {
             case "lead" -> "铅";
             case "neodymium" -> "钕";
             case "palladium" -> "钯";
+            // T127G-W-END (D122; renumbers the void predeclared D103):
+            // platinum gains ORE_FORMS, so its ore-family carrier names now
+            // resolve through this switch too.
+            case "platinum" -> "铂";
             case "iridium" -> "铱";
             case "molybdenum" -> "钼";
             case "nickel" -> "镍";
@@ -1038,6 +1061,12 @@ public final class StarterTranslations {
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";
             case "bismuth" -> "铋";
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // End-dimension material identities.
+            case "naquadah" -> "钠克达";
+            case "trinium" -> "特里尼姆";
+            case "endium" -> "末地合金";
+            case "sugilite" -> "苏纪石";
             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
         };
     }

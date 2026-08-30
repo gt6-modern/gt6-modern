@@ -76,6 +76,20 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     Gt6Blocks.oreBlocks().get(family.netherrackOreId()).get()
                 );
             }
+            // T127G-W-END (D122; renumbers the void predeclared D103): the
+            // endstone carrier lanes.
+            if (family.hasEndStoneSmallOre()) {
+                staticMaterialOre(
+                    family.endStoneSmallId(),
+                    Gt6Blocks.oreBlocks().get(family.endStoneSmallId()).get()
+                );
+            }
+            if (family.hasEndStoneOre()) {
+                staticMaterialOre(
+                    family.endStoneOreId(),
+                    Gt6Blocks.oreBlocks().get(family.endStoneOreId()).get()
+                );
+            }
         }
         // T127G task 7 (D093): stone-layer blockstates + items (models come
         // from StaticMaterialModelProvider's tinted host cubes).

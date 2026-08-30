@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.worldgen.EndLargeOreVeins;
 import org.gt6modern.core.worldgen.OreVeinCatalog;
 import org.gt6modern.core.worldgen.StarterOverworldOreVeins;
 
@@ -16,6 +17,9 @@ public final class Gt6OreVeinCatalogs {
 
     static {
         register(starterOverworldId(), StarterOverworldOreVeins.catalog());
+        // T127G-W-END (D122; renumbers the void predeclared D103): the
+        // ORE_END membership slice.
+        register(endLargeOreVeinsId(), EndLargeOreVeins.catalog());
     }
 
     private Gt6OreVeinCatalogs() {
@@ -35,6 +39,12 @@ public final class Gt6OreVeinCatalogs {
 
     public static synchronized Optional<OreVeinCatalog> find(ResourceLocation id) {
         return Optional.ofNullable(CATALOGS.get(Objects.requireNonNull(id, "id")));
+    }
+
+    /** T127G-W-END (D122; renumbers the void predeclared D103). */
+    public static ResourceLocation endLargeOreVeinsId() {
+        var id = EndLargeOreVeins.CATALOG_ID;
+        return ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path());
     }
 
     public static ResourceLocation starterOverworldId() {

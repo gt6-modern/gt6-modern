@@ -15,7 +15,8 @@ param(
     # T127G-W-I2 (D100): audit window dimension. The Nether stance keeps the
     # vanilla Nether ores untracked/allowed and drops the Overworld-only
     # vein/surface-rock assertions.
-    [ValidateSet('minecraft:overworld', 'minecraft:the_nether')]
+    # T127G-W-END (D122): the End main-island window joins the audit set.
+    [ValidateSet('minecraft:overworld', 'minecraft:the_nether', 'minecraft:the_end')]
     [string]$AuditDimension = 'minecraft:overworld',
     [string]$AuditCatalog = 'gt6modern:starter_overworld',
     [int]$GridSpacing = 3,

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": "gt6modern:end_large_veins",
+  "step": "top_layer_modification"
+}
