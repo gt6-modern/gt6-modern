@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "batchId": "036-t128-itemiterator-ic2-cans",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-ITEMITER-IC2-CANS",
+  "domain": "The six IC2 food-can recipe registrations pinned to Loader_ItemIterator.java lines 45, 46, 47, 48, 49 and 63",
+  "catalog": "migration/generated/recipe-catalog.json",
+  "audit": {
+    "sourcePath": "src/main/java/gregtech/loaders/b/Loader_ItemIterator.java",
+    "inventoryCount": 6,
+    "resolvedCount": 6,
+    "unreviewedCount": 0,
+    "runtimeReadyCount": 0,
+    "classification": "OPTIONAL_IC2_FOOD_CAN_COMPAT"
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-45-c12-addrecipe2-0d478c25c774ad30",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L42-L45: the rotten-flesh Canner row is inside tCheckCans, which requires both IC2_Food_Can_Empty and IC2_Food_Can_Filled to exist; its only product is the IC2 spoiled-can identity with the IC2 filled can as fallback, so no clean-install GT6 recipe facet exists.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-46-c12-addrecipe2-94f958bbdc3ca45c",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L42-L46: the spider-eye Canner row is inside tCheckCans, which requires both IC2_Food_Can_Empty and IC2_Food_Can_Filled to exist; its only product is the IC2 poisonous-can identity with the IC2 filled can as fallback, so no clean-install GT6 recipe facet exists.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-47-c12-addrecipe2-95a66ef8cec41f35",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L42-L47 plus LoaderItemList.java L766: Food_Potato_Poisonous is only an alias for vanilla Items.poisonous_potato, while this Canner row is gated by the two required IC2 can identities and produces only the IC2 poisonous/filled can identity; it carries no independent GT6 base recipe.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-48-c12-addrecipe2-0cc34cc13d3e6929",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L42-L48: the vanilla-cake Canner row is inside tCheckCans and both its required secondary input and output are IC2 empty/filled food cans; the call disappears when either IC2 identity is absent and has no GT6-owned output.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-49-c12-addrecipe2-5ae892eb70253897",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L42-L49: the vanilla mushroom-stew row is inside tCheckCans and converts IC2 empty cans only to IC2 filled cans, returning the vanilla bowl; without both required IC2 can identities no recipe is registered and no GT6 base product remains.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-63-c34-addrecipe2-7ec88260df032cff",
+      "resolution": "PHASE_13_COMPAT",
+      "decision": "T128-ITEMITER/optional-ic2-food-cans",
+      "evidence": "Pinned Loader_ItemIterator.java L53-L63: the registry walk excludes GT-owned items, then registers this dynamic non-GT ItemFood Canner row only when tCheckCans is true; it consumes IC2 empty cans and produces IC2 filled cans in the food-value amount, so the entire dynamic rule is an optional IC2 bridge rather than a base GT6 recipe.",
+      "testEvidence": [
+        "ItemIteratorIc2CanResolutionLedgerTest"
+      ]
+    }
+  ]
+}
