@@ -768,6 +768,18 @@ fallback is the registered Granite host. KNO3 (L369) is cataloged as
 `potassium_nitrate` but is not in the runtime material registry, so its
 adjacent entry remains explicitly deferred.
 
+The Schist remainder at pinned `Loader_Worldgen.java` L406-L434 is represented
+by the non-runtime `SchistStoneLayerAuditCatalog`: 12 ordered layer adds, zero
+interface directions and 8 inline sites (6 clean-install and 2 HBM-gated).
+Gneiss/Pinkschist/Grayschist have a vanilla-stone clean-install fallback but
+their materials are absent; Greenschist/Blueschist lack both their materials
+and the dedicated legacy `BlocksGT.SchistGreen`/`SchistBlue` hosts. Seven site
+materials already have modern ore carriers, but no site can execute without a
+ready parent layer. The catalog therefore adds no production definition and
+does not invent a Schist host. It classifies a subset of the existing grouped
+ledger remainders (94 layer adds / 31 interface directions / 85 inline sites)
+without changing the 219-row ruling summary.
+
 ## Overworld surface rocks (W-F1, D094)
 
 `overworld.rocks` is a surface scheduler, not an ore-vein indicator in this
