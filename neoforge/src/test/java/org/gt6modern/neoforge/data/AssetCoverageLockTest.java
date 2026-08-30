@@ -134,12 +134,30 @@ class AssetCoverageLockTest {
         });
         // T127H-ASSET-COVERAGE census: the only zh==en surface is the
         // legacy material proper-noun catalog (untranslated by design so
-        // far - T120/T127H terminology review backlog).
-        assertEquals(1_354, identical.size(), "untranslated zh_cn backlog size");
+        // far - T120/T127H terminology review backlog). T127H-TERMS batch 1
+        // translated the first 214 entries, so the backlog baseline moved
+        // 1354 -> 1140; the translated floor prevents silent regression.
+        assertEquals(1_140, identical.size(), "untranslated zh_cn backlog size");
         identical.keySet().forEach(key -> assertTrue(
             key.startsWith("material.gt6modern."),
             () -> "untranslated outside the material domain: " + key
         ));
+        long translatedMaterials = EN.keySet().stream()
+            .filter(key -> key.startsWith("material.gt6modern."))
+            .filter(key -> !EN.get(key).equals(ZH.get(key)))
+            .count();
+        assertTrue(
+            translatedMaterials >= 200,
+            () -> "translated material.gt6modern.* floor 200, measured " + translatedMaterials
+        );
+    }
+
+    @Test
+    void vanillaAlignedTermsFollowTheVanillaSimplifiedChineseNames() {
+        // R1 review finding: flint must use the vanilla zh name 燧石 (not
+        // 火石); chert stays distinct as 燧石岩 so the two do not collide.
+        assertEquals("燧石", ZH.get("material.gt6modern.flint"), "flint vanilla zh name");
+        assertEquals("燧石岩", ZH.get("material.gt6modern.chert"), "chert distinct zh name");
     }
 
     /**
