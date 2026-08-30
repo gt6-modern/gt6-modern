@@ -215,6 +215,24 @@ def verifyProgressionReport = tasks.register('verifyProgressionReport', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateOreDictRecipeRuleAudit', JavaExec) {
+    group = 'migration'
+    description = 'Generates the T128 Loader_Recipes_OreDict listener-rule audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.OreDictRecipeRuleAuditGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyOreDictRecipeRuleAudit = tasks.register('verifyOreDictRecipeRuleAudit', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T128 Loader_Recipes_OreDict listener-rule audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.OreDictRecipeRuleAuditGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateSemanticCoverage', JavaExec) {
     group = 'migration'
     description = 'Generates the fail-closed T128 semantic coverage ledger.'
@@ -257,7 +275,7 @@ tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
-        verifyProgressionReport,
+        verifyProgressionReport, verifyOreDictRecipeRuleAudit,
         verifySemanticCoverage
 }
 

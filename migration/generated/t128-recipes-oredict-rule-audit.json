@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": 1,
+  "batchId": "T128-RCP-SRC-OREDICT",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_OreDict.java",
+  "sourceFileSha256": "b56a2e24bff741edb1b029cccb00bf8ce9b5a7c194110723d20831b7ebef76c5",
+  "sourceEntryCount": 74,
+  "listenerRuleCount": 16,
+  "catalogCallCount": 70,
+  "noCatalogExtractionCount": 4,
+  "runtimeRecipeCount": 0,
+  "readySourceEntryCount": 0,
+  "legacyExpansionParity": "NOT_ESTABLISHED",
+  "resolutionBatchEmitted": false,
+  "plannedResolutionBatch": "migration/resolutions/023-t128-recipes-oredict.json",
+  "boundary": "Each rule expands once per concrete OreDict registration event. The registered aEvent.mStack, listener order, duplicate registrations and all rule guards remain semantic inputs; the 74 call sites are not a static recipe expansion.",
+  "outcome": "No current-main runtime subset is ready: ProcessingRecipe item inputs and outputs are MaterialFormVariant-only, while this surface requires arbitrary registered item/tag identities and several raw vanilla/standalone outputs. D086 parity proof is absent, so every source key remains non-terminal.",
+  "catalogClassificationCounts": {
+    "dynamic-argument": 63,
+    "loop-context": 7,
+    "not-extracted-addRecipeX": 4
+  },
+  "rules": [
+    {
+      "ruleId": "white-lens-engraving",
+      "trigger": "DYE_OREDICTS_LENS[DYE_INDEX_White]",
+      "sourceLines": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "sourceEntryCount": 4,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "zero-count registered lens remains a non-consumed template"
+      ],
+      "blockers": [
+        "arbitrary registered lens identity",
+        "module and fallback item outputs"
+      ]
+    },
+    {
+      "ruleId": "obsidian-block-processing",
+      "trigger": "OP.blockSolid.dat(MT.Obsidian)",
+      "sourceLines": [
+        81,
+        82,
+        84
+      ],
+      "sourceEntryCount": 3,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "Railcraft/HBM output fallback",
+        "Twilight Forest giant-pick existence"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "optional output identity",
+        "chance outputs"
+      ]
+    },
+    {
+      "ruleId": "nether-brick-processing",
+      "trigger": "stoneNetherBrick",
+      "sourceLines": [
+        87,
+        88
+      ],
+      "sourceEntryCount": 2,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [],
+      "blockers": [
+        "arbitrary registered stone identity",
+        "vanilla item outputs"
+      ]
+    },
+    {
+      "ruleId": "netherrack-rock-processing",
+      "trigger": "stoneNetherrack",
+      "sourceLines": [
+        91,
+        92
+      ],
+      "sourceEntryCount": 2,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [],
+      "blockers": [
+        "arbitrary registered stone identity",
+        "listener expansion parity"
+      ]
+    },
+    {
+      "ruleId": "endstone-rock-processing",
+      "trigger": "stoneEndstone",
+      "sourceLines": [
+        95,
+        96
+      ],
+      "sourceEntryCount": 2,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [],
+      "blockers": [
+        "arbitrary registered stone identity",
+        "listener expansion parity"
+      ]
+    },
+    {
+      "ruleId": "fur-slicing",
+      "trigger": "OD.craftingFur",
+      "sourceLines": [
+        99
+      ],
+      "sourceEntryCount": 1,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "flat slicer shape is a zero-count template"
+      ],
+      "blockers": [
+        "arbitrary fur identity",
+        "template/raw item recipe representation"
+      ]
+    },
+    {
+      "ruleId": "tar-processing",
+      "trigger": "OD.itemTar",
+      "sourceLines": [
+        103,
+        105,
+        107,
+        108
+      ],
+      "sourceEntryCount": 4,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "ST.ingredable",
+        "FL.waters(250, 200) family"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "ST.array multi-inputs"
+      ]
+    },
+    {
+      "ruleId": "generic-slime-processing",
+      "trigger": "OD.slimeball",
+      "sourceLines": [
+        113,
+        114,
+        116,
+        117,
+        119,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "sourceEntryCount": 10,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "itemTar and non-ingredient rejection",
+        "owner and slime subtype early return",
+        "FL.waters(250, 200) family"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "raw/foreign item outputs"
+      ]
+    },
+    {
+      "ruleId": "blue-slime-processing",
+      "trigger": "OD.slimeballBlue",
+      "sourceLines": [
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "sourceEntryCount": 5,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "FL.waters(250, 200) family",
+        "fluid fallback to green slime"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "foreign drying output"
+      ]
+    },
+    {
+      "ruleId": "pink-slime-processing",
+      "trigger": "OD.slimeballPink",
+      "sourceLines": [
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "sourceEntryCount": 5,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "FL.waters(250, 200) family",
+        "fluid fallback to green slime"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "foreign drying output"
+      ]
+    },
+    {
+      "ruleId": "swet-slime-processing",
+      "trigger": "OD.slimeballSwet",
+      "sourceLines": [
+        150,
+        151,
+        152,
+        153,
+        154
+      ],
+      "sourceEntryCount": 5,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "FL.waters(250, 200) family"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "foreign drying output"
+      ]
+    },
+    {
+      "ruleId": "animal-slime-processing",
+      "trigger": "OD.slimeballAnimal",
+      "sourceLines": [
+        159,
+        160
+      ],
+      "sourceEntryCount": 2,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "FL.waters(250, 200) family"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family"
+      ]
+    },
+    {
+      "ruleId": "raw-jellyfish-processing",
+      "trigger": "foodJellyfishraw",
+      "sourceLines": [
+        163,
+        164,
+        165
+      ],
+      "sourceEntryCount": 3,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "9000/7000 basis-point item-output chances"
+      ],
+      "blockers": [
+        "arbitrary food identity",
+        "raw vanilla item output"
+      ]
+    },
+    {
+      "ruleId": "rubber-log-squeezing",
+      "trigger": "OD.logRubber",
+      "sourceLines": [
+        177
+      ],
+      "sourceEntryCount": 1,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "Resin_Rubber existence",
+        "IC2/GT resin output fallback"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "optional fluid/item identities"
+      ]
+    },
+    {
+      "ruleId": "log-processing",
+      "trigger": "OD.logWood + OD.logRubber",
+      "sourceLines": [
+        185,
+        186,
+        189,
+        190,
+        191,
+        204,
+        205
+      ],
+      "sourceEntryCount": 7,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "wood2charcoalsmelting configuration",
+        "BlocksGT.Log1 exclusion",
+        "WoodDictionary ignored-registration set",
+        "rubber/non-rubber material branch",
+        "FL.waters(1000) family",
+        "runtime metadata and crafting-result lookup outside T120 recipe calls"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "water family",
+        "dynamic wood/material outputs"
+      ]
+    },
+    {
+      "ruleId": "plank-processing",
+      "trigger": "OD.plankSkyroot + OD.plankWeedwood + OD.plankWood",
+      "sourceLines": [
+        237,
+        238,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        253,
+        254,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ],
+      "sourceEntryCount": 18,
+      "expansionBoundary": "one application per matching OreDict registration; concrete aEvent.mStack retained",
+      "guards": [
+        "WoodDictionary ignored-registration set",
+        "Magic Cookies polished-plank existence",
+        "Immersive Engineering/GT treated-plank fallback"
+      ],
+      "blockers": [
+        "listener input expansion",
+        "circuit selectors",
+        "vanilla and optional standalone outputs"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-75-c24-addrecipe2-888cfa43e96cc740",
+      "sourceLine": 75,
+      "ruleId": "white-lens-engraving",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.LaserEngraver .addRecipe2(T, 16, 64, ST.make(Blocks.stone, 1, W), ST.amount(0, aEvent.mStack), ST.make(Blocks.stonebrick, 1, 3));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-76-c24-addrecipe2-2f90bcbf2463cef5",
+      "sourceLine": 76,
+      "ruleId": "white-lens-engraving",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.LaserEngraver .addRecipe2(T, 16, 128, IL.Module_Stone_Generator .get(0), ST.amount(0, aEvent.mStack), ST.make(Blocks.stonebrick, 1, 3));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-77-c24-addrecipe2-00262e197b3ef0cf",
+      "sourceLine": 77,
+      "ruleId": "white-lens-engraving",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.LaserEngraver .addRecipe2(T, 16, 128, IL.Module_Basalt_Generator .get(0), ST.amount(0, aEvent.mStack), IL.NeLi_Basalt_Polished.get(1, IL.NePl_Basalt_Polished.get(1, ST.make(BlocksGT.Basalt, 1, BlockStones.BRICK))));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-78-c24-addrecipe2-25fbc210800e85fe",
+      "sourceLine": 78,
+      "ruleId": "white-lens-engraving",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.LaserEngraver .addRecipe2(T, 16, 128, IL.Module_Blackstone_Generator.get(0), ST.amount(0, aEvent.mStack), IL.NeLi_Blackstone_Bricks.get(1, IL.NePl_Blackstone_Bricks.get(1, ST.make(BlocksGT.Basalt, 1, BlockStones.BRICK))));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-81-c20-addrecipe1-37372b6c9b5645ea",
+      "sourceLine": 81,
+      "ruleId": "obsidian-block-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Hammer .addRecipe1(T, 16, 64, aEvent.mStack, IL.RC_Crushed_Obsidian.get(1, IL.HBM_Crushed_Obsidian.get(1, OP.dust.mat(MT.Obsidian, 8))));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-82-c20-addrecipe1-3b134d4a2f6d94a4",
+      "sourceLine": 82,
+      "ruleId": "obsidian-block-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Crusher .addRecipe1(T, 16, 600, new long[] {10000, 2500}, aEvent.mStack, IL.RC_Crushed_Obsidian.get(1, IL.HBM_Crushed_Obsidian.get(1, OP.dust.mat(MT.Obsidian, 8))), OP.dust.mat(MT.Obsidian, 1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-84-c47-addrecipe2-3ab7a6c45f368851",
+      "sourceLine": 84,
+      "ruleId": "obsidian-block-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "if (IL.TF_Pick_Giant.exists()) RM.Boxinator.addRecipe2(T,128,128, ST.amount(64, aEvent.mStack), IL.TF_Pick_Giant.getWildcard(0), IL.TF_Giant_Obsidian.get(1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-87-c20-addrecipe1-58fbf7d6bcf3f385",
+      "sourceLine": 87,
+      "ruleId": "nether-brick-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Hammer .addRecipe1(T, 16, 16, aEvent.mStack, ST.make(Items.netherbrick, 3, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-88-c20-addrecipe1-ca623a14ec83b7fc",
+      "sourceLine": 88,
+      "ruleId": "nether-brick-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Crusher .addRecipe1(T, 16, 16, new long[] {10000, 9000, 8000, 7000}, aEvent.mStack, ST.make(Items.netherbrick, 1, 0), ST.make(Items.netherbrick, 1, 0), ST.make(Items.netherbrick, 1, 0), ST.make(Items.netherbrick, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-91-c20-addrecipe1-a6f1b0578ed68be2",
+      "sourceLine": 91,
+      "ruleId": "netherrack-rock-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Hammer .addRecipe1(T, 16, 16, aEvent.mStack, OP.rockGt.mat(MT.Netherrack, 4));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-92-c20-addrecipe1-0c0cd919ed164d51",
+      "sourceLine": 92,
+      "ruleId": "netherrack-rock-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Crusher .addRecipe1(T, 16, 16, aEvent.mStack, OP.rockGt.mat(MT.Netherrack, 4));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-95-c20-addrecipe1-b9c2cc51962d060a",
+      "sourceLine": 95,
+      "ruleId": "endstone-rock-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Hammer .addRecipe1(T, 16, 16, aEvent.mStack, OP.rockGt.mat(MT.Endstone, 4));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-96-c20-addrecipe1-978e9ddaf325418f",
+      "sourceLine": 96,
+      "ruleId": "endstone-rock-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Crusher .addRecipe1(T, 16, 16, aEvent.mStack, OP.rockGt.mat(MT.Endstone, 4));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-99-c20-addrecipe2-85e5b68d60d7f206",
+      "sourceLine": 99,
+      "ruleId": "fur-slicing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Slicer .addRecipe2(T, 16, 16, aEvent.mStack, IL.Shape_Slicer_Flat.get(0), ST.make(Items.leather, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-103-c20-addrecipe2-621134bf755c1045",
+      "sourceLine": 103,
+      "ruleId": "tar-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Laminator .addRecipe2(T, 16, 16, aEvent.mStack , ST.make(Blocks.piston, 1, W), ST.make(Blocks.sticky_piston, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-105-c20-addrecipe1-2cbad45312e77efd",
+      "sourceLine": 105,
+      "ruleId": "tar-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-107-c20-addrecipex-ae5891fd73bff864",
+      "sourceLine": 107,
+      "ruleId": "tar-processing",
+      "bucket": "multi-input-extraction-pending",
+      "catalogClassification": "not-extracted-addRecipeX",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make((Item)OP.plantGtFiber.mRegisteredPrefixItems.get(0), 4, W)), ST.make(Items.lead, 2, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-108-c20-addrecipex-8f492a4ef029c2b2",
+      "sourceLine": 108,
+      "ruleId": "tar-processing",
+      "bucket": "multi-input-extraction-pending",
+      "catalogClassification": "not-extracted-addRecipeX",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make(Items.string, 4, W)), ST.make(Items.lead, 2, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-113-c20-addrecipe2-a2c332de39faee4f",
+      "sourceLine": 113,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe2(T, 16, 16, aEvent.mStack , OM.dust(MT.Blaze, U9), ST.make(Items.magma_cream, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-114-c20-addrecipe2-d1f9c2a20f7be771",
+      "sourceLine": 114,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe2(T, 16, 16, ST.amount(9, aEvent.mStack), OM.dust(MT.Blaze ), ST.make(Items.magma_cream, 9, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-116-c20-addrecipex-e491c17e0ea20f86",
+      "sourceLine": 116,
+      "ruleId": "generic-slime-processing",
+      "bucket": "multi-input-extraction-pending",
+      "catalogClassification": "not-extracted-addRecipeX",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make((Item)OP.plantGtFiber.mRegisteredPrefixItems.get(0), 4, W)), ST.make(Items.lead, 2, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-117-c20-addrecipex-5d759a7fe0d2731f",
+      "sourceLine": 117,
+      "ruleId": "generic-slime-processing",
+      "bucket": "multi-input-extraction-pending",
+      "catalogClassification": "not-extracted-addRecipeX",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make(Items.string, 4, W)), ST.make(Items.lead, 2, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-119-c20-addrecipe2-53840ab889d63608",
+      "sourceLine": 119,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Laminator .addRecipe2(T, 16, 16, aEvent.mStack , ST.make(Blocks.piston, 1, W), ST.make(Blocks.sticky_piston, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-124-c20-addrecipe1-df8aeb060ac765f6",
+      "sourceLine": 124,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-125-c20-addrecipe1-39537551b6ea58bb",
+      "sourceLine": 125,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Green.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-126-c20-addrecipe1-91ab5727f130eef5",
+      "sourceLine": 126,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Juicer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Green.make(125), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-127-c20-addrecipe1-40634744b84e03ad",
+      "sourceLine": 127,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Latex.make(L/2), FL.Glue.make(250));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-128-c20-addrecipe1-065fd383a8730969",
+      "sourceLine": 128,
+      "ruleId": "generic-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Drying .addRecipe1(T, 16, 128, aEvent.mStack , NF, FL.DistW.make(50), ST.make(MD.SC2, \"ItemSlimeRubber\", 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-132-c20-addrecipe1-a4b9def7913cf7d8",
+      "sourceLine": 132,
+      "ruleId": "blue-slime-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-133-c20-addrecipe1-d5dff624035f1621",
+      "sourceLine": 133,
+      "ruleId": "blue-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Blue.make(250, FL.Slime_Green), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-134-c20-addrecipe1-ce38554f555b306a",
+      "sourceLine": 134,
+      "ruleId": "blue-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Juicer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Blue.make(125, FL.Slime_Green), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-135-c20-addrecipe1-bf3ccd4326573998",
+      "sourceLine": 135,
+      "ruleId": "blue-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Latex.make(L/2), FL.Glue.make(250));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-136-c20-addrecipe1-d3b02ed5d4e76f33",
+      "sourceLine": 136,
+      "ruleId": "blue-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Drying .addRecipe1(T, 16, 128, aEvent.mStack , NF, FL.DistW.make(50), ST.make(MD.SC2, \"ItemSlimeRubber\", 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-141-c20-addrecipe1-640308cc2903ce6e",
+      "sourceLine": 141,
+      "ruleId": "pink-slime-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-142-c20-addrecipe1-f7053a59151f2519",
+      "sourceLine": 142,
+      "ruleId": "pink-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Pink.make(250, FL.Slime_Green), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-143-c20-addrecipe1-ea567a939779f748",
+      "sourceLine": 143,
+      "ruleId": "pink-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Juicer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Pink.make(125, FL.Slime_Green), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-144-c20-addrecipe1-d57180818c1fcfb4",
+      "sourceLine": 144,
+      "ruleId": "pink-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Latex.make(L/2), FL.Glue.make(250));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-145-c20-addrecipe1-8eb368c71816ad91",
+      "sourceLine": 145,
+      "ruleId": "pink-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Drying .addRecipe1(T, 16, 128, aEvent.mStack , NF, FL.DistW.make(50), ST.make(MD.SC2, \"ItemSlimeRubber\", 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-150-c20-addrecipe1-f15f57ca1e22f81a",
+      "sourceLine": 150,
+      "ruleId": "swet-slime-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-151-c20-addrecipe1-5079e8314337725b",
+      "sourceLine": 151,
+      "ruleId": "swet-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Green.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-152-c20-addrecipe1-c17860c22ae29fc7",
+      "sourceLine": 152,
+      "ruleId": "swet-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Juicer .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Slime_Green.make(125), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-153-c20-addrecipe1-737d4b7a55783079",
+      "sourceLine": 153,
+      "ruleId": "swet-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Latex.make(L/2), FL.Glue.make(250));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-154-c20-addrecipe1-96a2767585f8bf3c",
+      "sourceLine": 154,
+      "ruleId": "swet-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Drying .addRecipe1(T, 16, 128, aEvent.mStack , NF, FL.DistW.make(50), ST.make(MD.SC2, \"ItemSlimeRubber\", 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-159-c20-addrecipe1-4c92e7d29838d637",
+      "sourceLine": 159,
+      "ruleId": "animal-slime-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Mixer .addRecipe1(T, 16, 16, aEvent.mStack , tWater, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-160-c20-addrecipe1-b2c19eebca17ba49",
+      "sourceLine": 160,
+      "ruleId": "animal-slime-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 64, aEvent.mStack , NF, FL.Glue.make(250), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-163-c20-addrecipe1-14b764917bf56e04",
+      "sourceLine": 163,
+      "ruleId": "raw-jellyfish-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer .addRecipe1(T, 16, 16, 9000, aEvent.mStack, NF, NF, ST.make(Items.slime_ball, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-164-c20-addrecipe1-571094f9b2dac424",
+      "sourceLine": 164,
+      "ruleId": "raw-jellyfish-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Juicer .addRecipe1(T, 16, 16, 7000, aEvent.mStack, NF, NF, ST.make(Items.slime_ball, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-165-c20-addrecipe1-ad772721bd9cab32",
+      "sourceLine": 165,
+      "ruleId": "raw-jellyfish-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Centrifuge .addRecipe1(T, 16, 16 , aEvent.mStack, NF, FL.Glue.make(500), ZL_IS);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-177-c15-addrecipe1-ad4d86ccd6ff8624",
+      "sourceLine": 177,
+      "ruleId": "rubber-log-squeezing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Squeezer.addRecipe1(T, 16, 64, 5000, aEvent.mStack, NF, FL.Resin_Rubber.make(200), IL.IC2_Resin.get(1, IL.Resin.get(1)));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-185-c20-addrecipe1-b255183335f3ce34",
+      "sourceLine": 185,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Fish .make(3000), NF , IL.MaCu_Polished_Logs.get(1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-186-c20-addrecipe1-c0be595b9008fc93",
+      "sourceLine": 186,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Whale.make(1500), NF , IL.MaCu_Polished_Logs.get(1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-189-c20-addrecipe1-a618f2c9332dbb79",
+      "sourceLine": 189,
+      "ruleId": "log-processing",
+      "bucket": "listener-water-expansion-pending",
+      "catalogClassification": "loop-context",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Freezer .addRecipe1(T, 16, 16, aEvent.mStack, tWater, NF , ST.make(BlocksGT.Log1, 1, 3));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-190-c20-addrecipe1-93436dce115489e6",
+      "sourceLine": 190,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Drying .addRecipe1(T, 16, 128, aEvent.mStack, NF, FL.DistW.make(64) , ST.make(BlocksGT.Log1, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-191-c20-addrecipe1-09aa5f4639cf3c93",
+      "sourceLine": 191,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Fermenter .addRecipe1(T, 16, 128, aEvent.mStack , ST.make(BlocksGT.Log1, 1, 1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-204-c20-addrecipe1-ae41b2053bebb543",
+      "sourceLine": 204,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Lathe .addRecipe1(T, 16, 80, aEvent.mStack, stickLong.mat(tWood, 4), dust.mat(tWood, 2));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-205-c20-addrecipe1-d989d7231c2b8321",
+      "sourceLine": 205,
+      "ruleId": "log-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.CokeOven .addRecipe1(T, 0, 3600, aEvent.mStack, NF, FL.Oil_Creosote.make(200), OP.gem.mat(MT.Charcoal, 1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-237-c16-addrecipe2-20889467ba45ad9e",
+      "sourceLine": 237,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 32, ST.amount(8, aEvent.mStack), dust.mat(MT.Redstone, 1), ST.make(Blocks.noteblock, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-238-c16-addrecipe2-aaef2ba271340c3d",
+      "sourceLine": 238,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 64, ST.amount(8, aEvent.mStack), gem .mat(MT.Diamond , 1), ST.make(Blocks.jukebox, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-242-c16-addrecipe2-18bf1f50f510b8e6",
+      "sourceLine": 242,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 16, aEvent.mStack, ST.tag(1), ST.make(Blocks.wooden_button, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-243-c16-addrecipe2-5d265975171283bc",
+      "sourceLine": 243,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 32, ST.amount(2, aEvent.mStack), ST.tag(2), ST.make(Blocks.wooden_pressure_plate, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-244-c16-addrecipe2-88fe2ba8913c3d41",
+      "sourceLine": 244,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 48, ST.amount(3, aEvent.mStack), ST.tag(3), ST.make(Blocks.trapdoor, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-245-c16-addrecipe2-b9a2fe2ea8c9f2c9",
+      "sourceLine": 245,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 64, ST.amount(4, aEvent.mStack), ST.tag(4), ST.make(Blocks.crafting_table, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-246-c16-addrecipe2-be7d4a48d6b64a44",
+      "sourceLine": 246,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 96, ST.amount(2, aEvent.mStack), ST.tag(6), ST.make(Items.wooden_door, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-247-c16-addrecipe2-07a11232ccb08e21",
+      "sourceLine": 247,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 128, ST.amount(8, aEvent.mStack), ST.tag(8), ST.make(Blocks.chest, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-248-c16-addrecipe2-29afda0f7d9bfd01",
+      "sourceLine": 248,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Assembler.addRecipe2(T, 16, 64, ST.amount(6, aEvent.mStack), ST.make(Items.book, 3, 0), ST.make(Blocks.bookshelf, 1, 0));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-253-c16-addrecipe1-b1fe0a8ebb388c6c",
+      "sourceLine": 253,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Fish .make(1000), NF, IL.MaCu_Polished_Planks.get(1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-254-c16-addrecipe1-32ccc428d3b107ae",
+      "sourceLine": 254,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Whale .make( 500), NF, IL.MaCu_Polished_Planks.get(1));"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-257-c16-addrecipe1-be13035d4b81c5ab",
+      "sourceLine": 257,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Seed .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-258-c16-addrecipe1-a6ce2850d71dc7dc",
+      "sourceLine": 258,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Lin .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-259-c16-addrecipe1-e5b887d021a95e6e",
+      "sourceLine": 259,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Hemp .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-260-c16-addrecipe1-ff7604ae73c3319f",
+      "sourceLine": 260,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Nut .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-261-c16-addrecipe1-96cbede21b4a2a1b",
+      "sourceLine": 261,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Olive .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-262-c16-addrecipe1-262356591d461f62",
+      "sourceLine": 262,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Sunflower .make( 100), NF, tTreated);"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-263-c16-addrecipe1-3c6ec110e4f6f34b",
+      "sourceLine": 263,
+      "ruleId": "plank-processing",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
+      "ledgerResolution": "UNREVIEWED",
+      "readiness": "BLOCKED_NO_PARITY",
+      "evidence": "RM.Bath .addRecipe1(T, 0, 144, aEvent.mStack, FL.Oil_Creosote .make( 100), NF, tTreated);"
+    }
+  ]
+}
