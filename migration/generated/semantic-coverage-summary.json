@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
+<<<<<<< HEAD
   "terminalEntryCount": 4747,
   "partiallyMigratedEntryCount": 2999,
   "unreviewedEntryCount": 21373,
@@ -11,12 +12,28 @@
   "reviewedBasisPoints": 2660,
   "resolutionCounts": {
     "UNREVIEWED": 21373,
+=======
+  "terminalEntryCount": 4575,
+  "partiallyMigratedEntryCount": 2999,
+  "unreviewedEntryCount": 21545,
+  "pendingEntryCount": 24544,
+  "complete": false,
+  "coverageBasisPoints": 1571,
+  "reviewedBasisPoints": 2601,
+  "resolutionCounts": {
+    "UNREVIEWED": 21545,
+>>>>>>> agent/dsh-glm/t128-worldgen-adj
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
     "MIGRATED": 3989,
+<<<<<<< HEAD
     "MODERN_REPLACEMENT": 313,
     "PHASE_13_COMPAT": 440
+=======
+    "MODERN_REPLACEMENT": 147,
+    "PHASE_13_COMPAT": 434
+>>>>>>> agent/dsh-glm/t128-worldgen-adj
   },
   "categories": {
     "materials": {
@@ -111,17 +128,29 @@
     },
     "worldgen": {
       "inventory": 346,
+<<<<<<< HEAD
       "terminal": 335,
       "partiallyMigrated": 0,
       "unreviewed": 11,
       "resolutionCounts": {
         "UNREVIEWED": 11,
+=======
+      "terminal": 329,
+      "partiallyMigrated": 0,
+      "unreviewed": 17,
+      "resolutionCounts": {
+        "UNREVIEWED": 17,
+>>>>>>> agent/dsh-glm/t128-worldgen-adj
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
         "MIGRATED": 151,
         "MODERN_REPLACEMENT": 37,
+<<<<<<< HEAD
         "PHASE_13_COMPAT": 142
+=======
+        "PHASE_13_COMPAT": 136
+>>>>>>> agent/dsh-glm/t128-worldgen-adj
       }
     },
     "items": {
@@ -201,16 +230,16 @@
     },
     "assets": {
       "inventory": 20139,
-      "terminal": 201,
+      "terminal": 35,
       "partiallyMigrated": 0,
-      "unreviewed": 19938,
+      "unreviewed": 20104,
       "resolutionCounts": {
-        "UNREVIEWED": 19938,
+        "UNREVIEWED": 20104,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 0,
-        "MODERN_REPLACEMENT": 201,
+        "MODERN_REPLACEMENT": 35,
         "PHASE_13_COMPAT": 0
       }
     }

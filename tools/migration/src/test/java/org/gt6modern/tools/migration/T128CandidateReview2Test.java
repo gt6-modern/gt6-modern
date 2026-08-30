@@ -27,12 +27,10 @@ class T128CandidateReview2Test {
     void conversionBatchMovedExactly128EntriesIntoPhase13Compat()
             throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        // Batch 3 (T128-TRIAGE-3) legitimately lowered this further; the
-        // immutable lock is the 128-row batch itself plus the ceiling.
-        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_571);
-        // Later batches legitimately grow this; immutable lock = 128 rows.
+        // R2: 21,571 -> 21,737 after the #57 batch shrink (241 -> 75).
+        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_739);
         assertTrue(summary.getAsJsonObject("resolutionCounts")
-            .get("PHASE_13_COMPAT").getAsInt() >= 426);
+            .get("PHASE_13_COMPAT").getAsInt() >= 424);
         int triaged = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
@@ -43,16 +41,45 @@ class T128CandidateReview2Test {
                 assertTrue(row.has("evidence"));
             }
         }
-        assertEquals(128, triaged, "the audited conversion batch must carry 128 rows");
+        assertEquals(126, triaged, "R2: the batch carries 126 rows (128 minus the 2 stale-data endium/sugilite misjudgments)");
     }
 
     @Test
     void triageKeepsOnlyTheThirdBatchRemainder() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
+        assertTrue(triage.getAsJsonObject("summary").get("unreviewedTotal").getAsInt() <= 21_739);
+        assertTrue(triage.getAsJsonObject("summary").get("machineDecided").getAsInt() <= 13);
         assertNull(triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
             .get("CANDIDATE_PHASE_13_COMPAT"), "converted rows must leave the lists");
-        // The 6+5 remainder count locks moved to T128CandidateReview3Test
-        // after batch 3 converted those rows as well.
+        // R2: endium/sugilite rejoin as CANDIDATE_MIGRATED (later batches
+        // may legitimately convert them - ceiling only).
+        assertTrue(triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
+            .get("CANDIDATE_MIGRATED").getAsInt() <= 8);
+        assertTrue(triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
+            .get("CANDIDATE_INTENTIONAL_DROP") == null
+            || triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
+                .get("CANDIDATE_INTENTIONAL_DROP").getAsInt() <= 5);
+    }
+
+    /**
+     * R2 focus locks (#58): the two End small ores may never again produce
+     * a terminal PHASE_13_COMPAT row - D122 rules their GEN_END slice
+     * MIGRATED_NOW; the earlier misjudgment came solely from stale
+     * pre-D122 data.
+     */
+    @Test
+    void r2EndSmallOresCanNeverBeTerminalPhase13() throws IOException {
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            String legacyId = row.get("legacyId").getAsString();
+            if ("ore.small.endium".equals(legacyId) || "ore.small.sugilite".equals(legacyId)) {
+                assertTrue(
+                    !"PHASE_13_COMPAT".equals(row.get("resolution").getAsString()),
+                    () -> legacyId + " is D122 MIGRATED_NOW - PHASE_13 is forbidden"
+                );
+            }
+        }
     }
 
     private static String orEmpty(JsonObject object, String member) {

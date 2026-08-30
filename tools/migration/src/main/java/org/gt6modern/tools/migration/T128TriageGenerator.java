@@ -81,6 +81,17 @@ public final class T128TriageGenerator {
         "erebus", "betweenlands", "twilight"
     );
 
+    /**
+     * R2 (#60): documented legacy symbol typos -> corrected modern ids.
+     * The legacy bedrock symbol 'ore.bedrock.russelite' misspells the
+     * material (MT.OREMATS.Russellite); NetherBedrockOres registers the
+     * corrected 'russellite'. Normalizing here lets the symbol match
+     * instead of parking the row in needs-human.
+     */
+    private static final Map<String, String> SPELLING_NORMALIZATION = Map.of(
+        "russelite", "russellite"
+    );
+
     /** Adjudication ruling -> suggested terminal state. */
     private static final Map<String, String> RULING_TO_SUGGESTION = Map.of(
         "MIGRATED_NOW", "CANDIDATE_MIGRATED",
@@ -296,6 +307,30 @@ public final class T128TriageGenerator {
         if (!legacyId.startsWith("textures/") || !legacyId.endsWith(".png")) {
             return Decision.human("non-texture asset; no triage rule");
         }
+        // R2 path-ownership rule: legacy FORM-SET texture files live under
+        // materialicons/<SET>/<form>.png (one overlay pair per legacy
+        // TextureSet, e.g. oreBedrock/gemLegendary) - they encode a FORM,
+        // not a material identity, and must never be decomposed by the
+        // form-prefix rule (the #53 R2 finding: all 164 form-prefix hits
+        // were such files mis-matched as ore+bedrock / gem+legendary).
+        if (legacyId.startsWith("textures/items/materialicons/")
+                || legacyId.startsWith("textures/blocks/materialicons/")) {
+            return Decision.human(
+                "legacy form-set texture (materialicons/<set>/<form>); owned by the"
+                    + " material form-asset batch - a form file, not a decomposable"
+                    + " prefix+material identity"
+            );
+        }
+        // R2: machine-domain art (e.g. the grindstone stone/overlay pair)
+        // belongs to the machine visual surface even when the stem ('stone')
+        // collides with a material symbol.
+        if (legacyId.startsWith("textures/blocks/machines/")
+                || legacyId.startsWith("textures/items/machines/")) {
+            return Decision.human(
+                "machine-domain texture; deferred to the machine visual batch"
+                    + " (path ownership beats stem/symbol matching)"
+            );
+        }
         String stem = legacyId.substring(legacyId.lastIndexOf('/') + 1,
             legacyId.length() - ".png".length());
         boolean overlay = stem.endsWith("_OVERLAY");
@@ -309,6 +344,7 @@ public final class T128TriageGenerator {
             return Decision.human("machine face texture; deferred to the machine visual batch");
         }
         String normalized = normalizeSymbol(stem);
+        normalized = SPELLING_NORMALIZATION.getOrDefault(normalized, normalized);
         if (index.symbols.contains(normalized)) {
             return Decision.machine(
                 "CANDIDATE_MODERN_REPLACEMENT",

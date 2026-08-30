@@ -1500,6 +1500,7 @@ Do not record routine implementation details.
 - **Intentional differences:** None behavioral — zero worldgen implementation ships in this batch (both rulings are adjudications). The DungeonGT portal-room flags that legacy gates on Twilight/Aether/Mystcraft load state map to "not applicable" until those dimensions exist (PHASE_13); the Nether/End portal rooms stay in-scope for the future structure batch.
 - **Tests or evidence:** generator two runs byte-identical (SHA-256 `9e4ffd0b1e30a2cb5b690d20f540a19e93b6f0ea67a33d36aa2a825390d4c8aa`, 219 items); in-script asserts extended (`center.* audit entries` = 5, `DungeonGT audit entry` = 1, ruling totals 25/47/7/134/5/1); `gradle test build` green with no worldgen behavior change (no feature/block/registration touched — Overworld audit surface untouched).
 
+<<<<<<< HEAD
 ### D125 — Special coltan bedrock generator ore.special.coltan ruled DEFERRED-STRUCTURE (MTE interaction domain)
 
 - **Status:** Accepted
@@ -1521,3 +1522,13 @@ Do not record routine implementation details.
 - **Legacy behavior:** `Loader_Worldgen.java` L635 and the `WorldgenHives` class (gregtech/worldgen/WorldgenHives.java): per-hive-biome placement with hive-block mutation and queen-bee entity spawning.
 - **Intentional differences:** None behavioral — zero worldgen implementation ships in this ruling batch. The registration and class rows stay deferral-recorded until the biome/creature batch; the void predeclared D103 end-hive lane is superseded (its content folds into the same future batch family).
 - **Tests or evidence:** generator two runs byte-identical with the D125/D126 rows; `T128WorldgenAdj2Test.worldgenRemainderIsExactlyTheElevenRuledDeferrals` locks both decision rows and the 221-item total; `gradle test build` green with no worldgen behavior change.
+=======
+### D124 — 14 个无 BMP 字形的真实超重元素保留英文显示名（客户端字体安全裁定）
+
+- **Status:** Accepted
+- **Date:** 2026-08-30
+- **Task:** T127H-TERMS-B5（终批，PR #54）；captain 2026-08-30 字体安全裁定。
+- **Context:** 术语线五批将 1354 条 material.gt6modern.* zh_cn==en_us 积压清零（1340 新译 + 14 白名单）。其中 14 个真实超重元素（bohrium/dubnium/seaborgium/rutherfordium/hassium/darmstadtium/roentgenium/meitnerium/nihonium/flerovium(+flerovium-298)/livermorium/moscovium/oganesson）的简体中文标准元素名依赖 CJK 扩展区（BMP 之外或 U+9Fxx 罕用区）字形；Minecraft vanilla 客户端字体不携带这些字形，渲染为 tofu 方块。
+- **Decision:** 这 14 条保留英文显示名（zh==en 显式白名单），AssetCoverageLockTest 断言 zh==en 面恰好等于该白名单（注释 awaiting CJK-ext font support）。未来客户端字体政策支持 CJK-ext 后升级为标准中文元素名并清空白名单（届时断言收严为空集）。系统性假想元素（bibiennium 等数字词根名）不在此列——它们按 <中文数字>号元素 规则全量翻译（BMP 数字字形安全）。
+- **Evidence:** 字形范围证据：7 个真非 BMP（U+2B1xx 区，如 𬭛/𬭳/𬭶/𬭸/𬭊/𬭋）+ 5 个 U+9Fxx 罕用 BMP（MC 字体缺字）+ flerovium 鈇（U+9207 罕用）+ 其同位素 flerovium-298；moscovium 镆 虽常见但与 oganesson/livermorium 同批裁定保持一致性。AssetCoverageLockTest.untranslatedChineseBacklogIsExactlyTheLegacyMaterialProperNouns 锁定恰好 14 条白名单。
+>>>>>>> agent/dsh-glm/t128-worldgen-adj

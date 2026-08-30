@@ -85,6 +85,75 @@ class T128TriageGeneratorTest {
         );
     }
 
+    /**
+     * R2 golden locks (#53): the legacy form-set textures under
+     * materialicons/<set>/ (oreBedrock / gemLegendary overlay pairs) and the
+     * machine-domain grindstone stone pair must land in needs-human via the
+     * path-ownership rules - never as decomposed prefix+material or
+     * stem-symbol machine decisions. Positive counterpart: real per-fluid
+     * textures and the D122-migrated End small ores still machine-decide.
+     */
+    @Test
+    void r2GoldenPathOwnershipLocks() throws IOException {
+        JsonObject triage = load("migration/generated/t128-triage.json");
+        Set<String> machineIds = new HashSet<>();
+        for (JsonElement element : triage.getAsJsonArray("machineDecisions")) {
+            machineIds.add(element.getAsJsonObject().get("legacyId").getAsString());
+        }
+        // Negative goldens: no materialicons/ or machines/ path may be
+        // machine-decided (the 164 form-set + 2 grindstone misjudgments).
+        for (String id : machineIds) {
+            assertTrue(
+                !id.startsWith("textures/items/materialicons/")
+                    && !id.startsWith("textures/blocks/materialicons/")
+                    && !id.startsWith("textures/blocks/machines/")
+                    && !id.startsWith("textures/items/machines/"),
+                () -> "path-owned asset must stay needs-human: " + id
+            );
+        }
+        // Specific negatives: the named R2 offenders exist as needs-human rows.
+        Set<String> needsHumanIds = new HashSet<>();
+        for (JsonElement element : triage.getAsJsonArray("needsHuman")) {
+            needsHumanIds.add(element.getAsJsonObject().get("legacyId").getAsString());
+        }
+        assertTrue(
+            needsHumanIds.contains("textures/blocks/materialicons/DULL/oreBedrock.png"),
+            "oreBedrock form-set file must be needs-human"
+        );
+        assertTrue(
+            needsHumanIds.stream().anyMatch(id -> id.endsWith("/gemLegendary.png")),
+            "gemLegendary form-set file must be needs-human"
+        );
+        assertTrue(
+            needsHumanIds.contains("textures/blocks/machines/tools/grindstone/colored/stone.png"),
+            "grindstone stone texture must be needs-human (machine visual)"
+        );
+        // Positive golden: per-fluid texture holds a terminal
+        // MODERN_REPLACEMENT row once converted (on pre-conversion trees
+        // it appears in machineDecisions instead).
+        boolean steamTerminal = machineIds.contains("textures/blocks/fluids/steam.png");
+        if (!steamTerminal) {
+            JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+            for (var element : ledger.getAsJsonArray("entries")) {
+                JsonObject row = element.getAsJsonObject();
+                if ("textures/blocks/fluids/steam.png".equals(row.get("legacyId").getAsString())) {
+                    steamTerminal = "MODERN_REPLACEMENT".equals(
+                        row.get("resolution").getAsString());
+                }
+            }
+        }
+        assertTrue(steamTerminal, "fluid still texture must be MODERN_REPLACEMENT (candidate or terminal)");
+        boolean endiumMigrated = false;
+        for (JsonElement element : triage.getAsJsonArray("machineDecisions")) {
+            JsonObject row = element.getAsJsonObject();
+            if ("ore.small.endium".equals(row.get("legacyId").getAsString())) {
+                endiumMigrated = "CANDIDATE_MIGRATED".equals(
+                    row.get("suggestedTerminal").getAsString());
+            }
+        }
+        assertTrue(endiumMigrated, "ore.small.endium must follow the D122 MIGRATED_NOW ruling");
+    }
+
     @Test
     void suggestionsAreCandidatePrefixedAndHumansCarryReasons() throws IOException {
         JsonObject triage = load("migration/generated/t128-triage.json");
