@@ -583,23 +583,41 @@ capture '22-t127-zinc-ingot-tooltip.png'
 xdotool key --window "$window_id" e
 
 
-# T127H-VISUAL family representatives (R2): the visual-families manifest
-# drives this capture loop - every family's representative block is placed,
-# screenshotted into docs/reports/screenshots/<family>.png and the manifest
-# entry is flipped to captured, so the manifest policy and the capture lane
-# cannot drift apart again.
+
+# T127H-VISUAL family representatives (R2/R3): the visual-families manifest
+# drives this capture loop. R3: the tracked manifest is NEVER mutated by a
+# capture run (the byte-exact freshness gate node qa/derive-visual-families.js
+# --check must keep passing); capture progress is recorded in this lane's own
+# report artifacts and the PNGs are published to docs/reports/screenshots/.
 manifest_path="$repository_root/docs/reports/screenshots/visual-families-manifest.json"
 [[ -f $manifest_path ]] || fail "Missing visual-family manifest: $manifest_path"
 families_report="$report_directory/t127h-visual-families.txt"
 : > "$families_report"
+
+assert_family_screenshot_has_content() {
+    # R3: a family capture must contain rendered pixels, not merely exist:
+    # the centre crop (where the representative block renders) must deviate
+    # measurably from both a flat black and a flat white frame.
+    local filename="$1"
+    local mean=''
+    mean="$(convert "$screenshot_directory/$filename" -crop 640x360+320+180 -resize 1x1 -format '%[fx:int(mean*255)]' info:-)"
+    [[ $mean =~ ^[0-9]+$ ]] || fail "Family screenshot is unreadable: $filename"
+    (( mean > 8 && mean < 247 )) \
+        || fail "Family screenshot centre is an empty flat frame (mean=$mean): $filename"
+}
+
 while IFS=$'\t' read -r family representative; do
     [[ -n $family ]] || continue
     rcon 'fill -2 70 -2 2 76 2 minecraft:air' >/dev/null
     if ! rcon "setblock 0 70 0 gt6modern:$representative" >/dev/null 2>&1; then
         fail "Family representative did not place: $family -> gt6modern:$representative"
     fi
-    rcon 'tp VisualQA 2.5 71 2.5 225 35' >/dev/null
+    # R3: the player stands at (2.5, 71, 2.5) and must look at the block at
+    # (0, 70, 0): facing (-x, -z) is yaw 135 (MC yaw: 0=south, 90=west,
+    # 180=north), pitch ~30 down.
+    rcon 'tp VisualQA 2.5 71 2.5 135 30' >/dev/null
     capture "t127h-family-$family.png"
+    assert_family_screenshot_has_content "t127h-family-$family.png"
     printf '%s\t%s\tt127h-family-%s.png\n' "$family" "$representative" "$family" \
         >> "$families_report"
 done < <(
@@ -618,29 +636,13 @@ PYCOUNT
 captured_families="$(wc -l < "$families_report")"
 [[ $captured_families -eq $expected_families ]] \
     || fail "Family capture loop covered $captured_families of $expected_families manifest families"
-# Publish the captures into the tracked screenshot directory and flip the
-# manifest entries to captured (the tracked files are committed from there).
+# R3: publish the captures into the tracked screenshot directory ONLY - the
+# manifest stays the pristine generator output (freshness gate stays green).
 publish_dir="$repository_root/docs/reports/screenshots"
 for png in "$screenshot_directory"/t127h-family-*.png; do
     [[ -e $png ]] || continue
     cp "$png" "$publish_dir/"
 done
-python3 - "$manifest_path" "$families_report" <<'PYUPDATE'
-import json, sys
-manifest_path, report_path = sys.argv[1], sys.argv[2]
-captured = {}
-for line in open(report_path, encoding='utf-8'):
-    family, _representative, filename = line.rstrip('\n').split('\t')
-    captured[family] = filename
-manifest = json.load(open(manifest_path, encoding='utf-8'))
-for family in manifest['families']:
-    if family['family'] in captured:
-        family['screenshot'] = captured[family['family']]
-        family['status'] = 'captured'
-with open(manifest_path, 'w', encoding='utf-8', newline='\n') as handle:
-    json.dump(manifest, handle, indent=2, ensure_ascii=False)
-    handle.write('\n')
-PYUPDATE
 
 stop_client_gracefully
 

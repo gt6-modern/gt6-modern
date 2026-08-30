@@ -126,10 +126,21 @@ class VisualFamiliesManifestTest {
             source.contains("setblock 0 70 0 gt6modern:$representative"),
             "capture lane places each family representative from the manifest"
         );
+
+        // R3: the lane must NOT mutate the tracked manifest (the byte-exact
+        // freshness gate would fail); progress is recorded in the lane's own
+        // report artifacts and the PNGs are published to the screenshot dir.
         assertTrue(
-            source.contains("'status': 'captured'") || source.contains("\"status\": \"captured\"")
-                || source.contains("family['status'] = 'captured'"),
-            "capture lane flips manifest entries to captured after the run"
+            source.contains("publish_dir=") && source.contains("docs/reports/screenshots"),
+            "capture lane publishes per-family PNGs into the tracked screenshot directory"
+        );
+        assertTrue(
+            !source.contains("'captured'") && !source.contains("\"captured\""),
+            "capture lane must not flip manifest entries (tracked manifest stays generator-pure)"
+        );
+        assertTrue(
+            source.contains("assert_family_screenshot_has_content"),
+            "capture lane verifies family screenshots contain rendered pixels, not mere existence"
         );
     }
 

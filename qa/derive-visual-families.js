@@ -54,7 +54,9 @@ function classifyOne(id, state) {
     const rel = ref.replace('gt6modern:block/', '');
     const p = path.join(modelDir, rel + '.json');
     if (fs.existsSync(p)) {
-      try { parents.push(readJson(p).parent || ''); } catch { /* model parents only */ }
+      // R3: malformed model input is fail-closed - a broken reference must
+      // abort the derivation, never silently drop the parent signal.
+      parents.push(readJson(p).parent || '');
     } else if (ref.startsWith('minecraft:')) {
       parents.push(ref.replace('minecraft:block/', 'minecraft:'));
     }
@@ -73,13 +75,10 @@ function walk(dir, prefix) {
     }
     if (!entry.name.endsWith('.json')) continue;
     const id = prefix + entry.name.slice(0, -'.json'.length);
-    let state;
-    try {
-      state = readJson(path.join(dir, entry.name));
-    } catch (error) {
-      skipped.push({ id: id, reason: 'unparseable-json: ' + error.message });
-      continue;
-    }
+    // R3: malformed blockstate input is fail-closed - the derivation aborts
+    // instead of recording a skip (skipped stays structurally present but is
+    // only ever empty; a non-empty skip is a bug, asserted by the test).
+    const state = readJson(path.join(dir, entry.name));
     classifyOne(id, state);
   }
 }
@@ -91,8 +90,8 @@ const manifest = {
   schemaVersion: 1,
   generatedBy: 'qa/derive-visual-families.js',
   source: 'neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)',
-  policy: 'one representative screenshot per family; entries stay pending-real-client until a real client capture (this Windows host cannot run the Xvfb visual QA lane; Docker unusable per t4 findings). To capture: on a Linux host run qa/run-visual-qa.sh, place per-family captures under docs/reports/screenshots/<family>.png, then fill screenshot+status in this manifest.',
-  captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; representative block ids per family are listed in .families[].representative',
+  policy: 'one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png (the tracked manifest itself is NEVER mutated by a capture run - freshness is byte-exact against this generator, so a run flipping entries here would fail node qa/derive-visual-families.js --check). Entries conceptually stay pending until the PNG for their family exists in that directory; capture progress is recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). This Windows host cannot run the Xvfb lane (Docker unusable per t4 findings); a Linux host run publishes the PNGs directly.',
+  captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family',
   skipped: skipped,
   families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => ({
     family: name,
