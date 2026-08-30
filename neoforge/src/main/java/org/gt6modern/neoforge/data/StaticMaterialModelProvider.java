@@ -67,6 +67,20 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     blockModelPath(family.smallDeepslateId())
                 ));
             }
+            if (family.hasGravelSmallOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    gravelOreModel(family.material()),
+                    blockModelPath(family.gravelSmallId())
+                ));
+            }
+            if (family.hasSandSmallOre()) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    sandOreModel(family.material()),
+                    blockModelPath(family.sandSmallId())
+                ));
+            }
             // T127G-W-I1 (D099): netherrack has its own exact small-ore
             // carrier and host texture; normal stone/deepslate output above
             // remains unchanged.
@@ -214,6 +228,18 @@ public final class StaticMaterialModelProvider implements DataProvider {
         org.gt6modern.core.material.Material material
     ) {
         return oreModel(material, "minecraft:block/netherrack");
+    }
+
+    private static JsonObject gravelOreModel(
+        org.gt6modern.core.material.Material material
+    ) {
+        return oreModel(material, "minecraft:block/gravel");
+    }
+
+    private static JsonObject sandOreModel(
+        org.gt6modern.core.material.Material material
+    ) {
+        return oreModel(material, "minecraft:block/sand");
     }
 
     /** T127G-W-END (D122): explicit end-stone host lane. */

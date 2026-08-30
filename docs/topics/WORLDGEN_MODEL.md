@@ -614,9 +614,10 @@ references) is the lesson recorded in D092.
 Adapter: `gt6modern:small_ore` rolls per chunk with the same (seed,
 dimension, catalog, chunk) mixing family as the bedrock ores and resolves
 host-aware through OreBlockResolver.resolveSmall. The Overworld catalog still
-uses only stone/deepslate hosts; D099 adds exact vanilla Netherrack only for
-the three reviewed Nether entries. Gravel, sand, End Stone, broad Nether tags
-and other mod rocks remain deferred and produce no fallback carrier. D091
+uses stone/deepslate as its dimension-native rock hosts; D099 adds exact
+vanilla Netherrack for the reviewed Nether slice and D122 adds exact End Stone
+for the End slice. Broad host tags and other mod rocks remain absent and
+produce no fallback carrier; the exact Gravel/Sand closure is recorded below. D091
 handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
@@ -659,6 +660,22 @@ Activation is additive: the configured and placed feature
 Debris. T128 resolution batch 010 closes only these three audit keys. The 17
 shared-Nether membership proposals described in the 2026-08-24 W-I recce,
 along with the remaining Nether large-vein/floor/decor work, stay deferred.
+
+T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
+named by `WD.setSmallOre` without changing any catalog definition, Y band,
+amount or dimension membership. Exact vanilla Gravel and Sand resolve
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 94 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union: 74 from the
+current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
+primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
+eligibility remains the reviewed 39-material D099/D100
+set, and End Stone eligibility remains the nine-material D122 set. Suspicious
+Gravel, Red Sand, Sandstone, Basalt, Blackstone, tags and unknown materials
+fail closed. Gravel/Sand carriers retain falling-block behavior, shovel tags
+and legacy strengths 0.6/0.8 and 0.4/0.6; Netherrack and End Stone keep pickaxe
+tags and strengths 0.5/0.5 and 1.0/2.0. Loot remains D092's explosion-safe
+self-drop placeholder; the legacy `Drops_SmallOre` gem/crushed selector stays
+with the loot batch.
 
 ## Stone layers (W-F first slice, D093)
 
@@ -855,6 +872,15 @@ features run at the `lakes` decoration step (the aquifer water already
 exists, the ore passes have not run yet). The legacy first-cell
 placement gate (a 1.7.10 flow-tick guard) collapses to plain setBlock
 flag-2 writes (D097(g)).
+
+CW-1/D127 separates water-family identity from write eligibility. A block
+whose `getFluidState()` belongs to `FluidTags.WATER` keeps the column scan
+continuous, but only bare `Blocks.WATER` is a replacement target. Seagrass,
+tall seagrass, kelp, kelp plants, bubble columns and waterlogged structural
+hosts therefore remain byte-for-byte/block-entity-identical while bare water
+below them is still reached. The vanilla waterlogged host continues to report
+vanilla water because that fluid state is owned by the vanilla block; the pass
+does not replace the host block or attempt to redirect its internal fluid.
 
 **Deep-ocean pylons (1).** `gt6modern:deep_ocean_pylon` rolls the
 chunk-local anchor (3+rnd9, 30+rnd9, 3+rnd9) — the legacy absolute
