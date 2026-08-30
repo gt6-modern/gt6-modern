@@ -57,10 +57,22 @@ admission, and matching/conservation tests.
   union 90; missing 0; extra 0; overlap 0; foreign source path 0; drops 0.
 - Resolution-state check: all 76 `entries` are `PHASE_13_COMPAT`; all 14 audit
   records are `UNREVIEWED`.
+- Generated-ledger delta: exactly 76 rows changed, all from this batch's `entries`;
+  all became `PHASE_13_COMPAT` with review source `t128-recipes-temporary`; the 14
+  audited GT6-owned keys remained `UNREVIEWED`.
+- Generated summary: terminal 4,180 -> 4,256; unreviewed 21,940 -> 21,864;
+  recipe terminal 0 -> 76; recipe unreviewed 1,460 -> 1,384; partial unchanged at
+  2,999 globally / 1,709 recipes; no migrated or drop increase.
+- `:migration-tools:test --tests org.gt6modern.tools.migration.TemporaryRecipeResolutionLedgerTest`
+  plus `:migration-tools:verifySemanticCoverage`: passed (`BUILD SUCCESSFUL`, four
+  focused tests, semantic digest
+  `31978ea31f2819605046659b266563e5956264dc8becaabdd2a4da9238a05c8e`).
+- A second standalone `:migration-tools:generateSemanticCoverage` passed with the
+  same semantic digest; tracked ledger SHA-256 stayed
+  `1b646a1df020777e2371a7c4a4aba943e36a3d40623244cd76e111a1ddee99a0`
+  and summary SHA-256 stayed
+  `760a108e1be8d24e12147eb37c95678851c33cf06ad81155ef78ebf7bf55123d`.
 - `git diff --check`: passed.
-- Local focused Gradle attempt: blocked before Gradle startup because this host has
-  no `JAVA_HOME` and no `java` on `PATH`. Remote Gradle validation is centrally
-  scheduled against the pushed exact candidate HEAD; it is not claimed here yet.
 
 The focused test `TemporaryRecipeResolutionLedgerTest` locks the exact 90-key
 partition, the optional gates and their counts, the no-drop boundary, and the two
