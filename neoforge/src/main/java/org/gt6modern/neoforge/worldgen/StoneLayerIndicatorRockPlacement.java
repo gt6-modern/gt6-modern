@@ -59,7 +59,10 @@ final class StoneLayerIndicatorRockPlacement {
 
     /**
      * Writes the marker and payload as one logical mutation. Unsupported
-     * material, failed placement or a missing BlockEntity leaves the old state.
+     * material and failed placement do not mutate the world. A missing or
+     * rejecting BlockEntity restores the old state; if that recovery is
+     * refused, placement fails fast instead of silently leaving an
+     * uninitialized marker behind.
      */
     static boolean placeInitialized(WorldAccess world, BlockState indicator, MaterialId material) {
         if (!StoneLayerIndicatorRockDrops.supports(material)) {
@@ -73,7 +76,11 @@ final class StoneLayerIndicatorRockPlacement {
         if (blockEntity != null && blockEntity.initialize(material)) {
             return true;
         }
-        world.setBlock(oldState);
+        if (!world.setBlock(oldState) || !world.blockState().equals(oldState)) {
+            throw new IllegalStateException(
+                "Indicator-rock payload initialization failed and the old block state could not be restored"
+            );
+        }
         return false;
     }
 }

@@ -4,8 +4,10 @@ package org.gt6modern.neoforge.worldgen;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Blocks;
@@ -79,6 +81,42 @@ class StoneLayerIndicatorRockPlacementTest {
             MaterialId.gt6Modern("basalt")
         ));
         assertTrue(state.get().isAir());
+    }
+
+    @Test
+    void rollbackRefusalFailsFastInsteadOfLeavingASilentPayloadlessMarker() {
+        AtomicReference<BlockState> state = new AtomicReference<>(Blocks.AIR.defaultBlockState());
+        AtomicInteger writes = new AtomicInteger();
+        var world = new StoneLayerIndicatorRockPlacement.WorldAccess() {
+            @Override
+            public BlockState blockState() {
+                return state.get();
+            }
+
+            @Override
+            public boolean setBlock(BlockState next) {
+                if (writes.getAndIncrement() == 0) {
+                    state.set(next);
+                    return true;
+                }
+                return false;
+            }
+
+            @Override
+            public StoneLayerIndicatorRockBlockEntity blockEntity() {
+                return null;
+            }
+        };
+
+        assertThrows(IllegalStateException.class, () ->
+            StoneLayerIndicatorRockPlacement.placeInitialized(
+                world,
+                Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get().defaultBlockState(),
+                MaterialId.gt6Modern("basalt")
+            )
+        );
+        assertEquals(2, writes.get(), "placement and rollback must each be attempted exactly once");
+        assertSame(Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get(), state.get().getBlock());
     }
 
     @Test
