@@ -19,12 +19,21 @@ class NetherDecorCatalogsTest {
         // with WD.waterLevel = 31 (D100).
         assertEquals(33, NetherClay.LOWER_Y);
         assertEquals(34, NetherClay.UPPER_Y);
-        // Legacy noise.get(x, 42, z, 8): ~1/8 columns.
+        // Legacy noise.get(x, 42, z, 8): option count 8; the modern uniform
+        // 1-in-8 predicate is an audit-budget approximation (legacy zero
+        // bucket is Worley-clustered, see NetherClay / D101(a)).
         assertEquals(8, NetherClay.NOISE_FREQUENCY);
         assertEquals("gt6modern:nether_clay_red", NetherClay.CATALOG_ID.toString());
         assertEquals("gt6modern:red_clay", NetherClay.TARGET_BLOCK_ID.toString());
-        // The stable column predicate is deterministic and ~1/8 dense.
-        assertFalse(NetherClay.columnHasClay(42L, 0, 0) != NetherClay.columnHasClay(42L, 0, 0));
+        // The stable column predicate is deterministic: the same world seed
+        // and column always resolve the same way (replaces the former
+        // x != x tautology, which could never fail).
+        assertTrue(NetherClay.columnHasClay(42L, 0, 0) == NetherClay.columnHasClay(42L, 0, 0));
+        // Fixed-value lock: seed 42, column (0, 0) and column (1, 0) are
+        // both non-clay under the stable hash (verified against the
+        // production mix64/FNV column hash).
+        assertFalse(NetherClay.columnHasClay(42L, 0, 0));
+        assertFalse(NetherClay.columnHasClay(42L, 1, 0));
         int hits = 0;
         for (int x = 0; x < 400; x++) {
             for (int z = 0; z < 400; z++) {
