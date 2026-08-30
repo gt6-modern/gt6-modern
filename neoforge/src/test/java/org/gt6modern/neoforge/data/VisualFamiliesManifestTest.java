@@ -28,7 +28,7 @@ class VisualFamiliesManifestTest {
     private static final List<String> EXPECTED_FAMILIES = List.of(
         "cross-plant", "custom-element-cutout", "liquid-fallback",
         "machine-oriented", "multipart-connection", "plain-cube",
-        "rotated-multi-variant", "top-bottom-side"
+        "rotated-multi-variant", "single-variant", "top-bottom-side"
     );
 
     @Test
@@ -58,7 +58,18 @@ class VisualFamiliesManifestTest {
         }
         assertEquals(EXPECTED_FAMILIES, seen.stream().sorted().toList(),
             "family census must match the derivation script");
-        assertTrue(members >= 790, "member census covers the full blockstate surface");
+        // R1: the census must cover the FULL blockstate surface including
+        // the machine/ and transport/ subtrees (3,245 blockstates total).
+        assertTrue(members >= 3240, "member census covers the full blockstate surface");
+        assertTrue(
+            manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
+            "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
+        );
+        boolean subtreeRepresentative = manifest.getAsJsonArray("families").asList().stream()
+            .map(e -> e.getAsJsonObject().get("representative").getAsString())
+            .anyMatch(id -> id.contains("/"));
+        assertTrue(subtreeRepresentative,
+            "at least one representative comes from the machine/ or transport/ subtree");
     }
 
     @Test

@@ -3,8 +3,11 @@
 // T127H-VISUAL: derive the visual-family census from the datagen output.
 // Families cluster generated blockstates by their referenced model
 // structure (model parent / variant cardinality), the same signal a
-// screenshot representative has to exercise. Writes a deterministic
-// manifest JSON (families, representative ids, member counts, structure).
+// screenshot representative has to exercise. The enumeration is
+// RECURSIVE: the machine/ and transport/ subtrees carry 2,450 of the
+// 3,245 generated blockstates and are part of the census (R1 finding F1).
+// Unparseable blockstates are recorded in manifest.skipped, never
+// silently dropped (R1 finding F2). Writes a deterministic manifest.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +18,6 @@ const modelDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6mod
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
-// family rule: (variantCount, modelParent) -> family name
 function classify(state, parents, modelRefs) {
   if (state.multipart) return 'multipart-connection';
   const variants = Object.keys(state.variants || {});
@@ -23,7 +25,7 @@ function classify(state, parents, modelRefs) {
   const refs = [...modelRefs].join(' ');
   if (refs.includes('gt_liquid_body')) return 'liquid-fallback';
   const parent = parents[0] || 'none';
-  if (parent.includes('cube_column')) return n > 1 ? 'rotatable-pillar' : 'pillar-log';
+  if (parent.includes('cube_column')) return 'rotatable-pillar';
   const rotated = Object.values(state.variants || {}).some(v =>
     [].concat(v).some(m => m && typeof m === 'object' && (m.y || m.x))
   );
@@ -39,10 +41,9 @@ function classify(state, parents, modelRefs) {
 }
 
 const families = new Map();
-for (const file of fs.readdirSync(bsDir).sort()) {
-  const id = file.replace(/\.json$/, '');
-  let state;
-  try { state = readJson(path.join(bsDir, file)); } catch { continue; }
+const skipped = [];
+
+function classifyOne(id, state) {
   const modelRefs = new Set();
   for (const v of Object.values(state.variants || {})) {
     for (const m of [].concat(v)) modelRefs.add(typeof m === 'string' ? m : m.model);
@@ -53,7 +54,7 @@ for (const file of fs.readdirSync(bsDir).sort()) {
     const rel = ref.replace('gt6modern:block/', '');
     const p = path.join(modelDir, rel + '.json');
     if (fs.existsSync(p)) {
-      try { parents.push(readJson(p).parent || ''); } catch { /* ignore */ }
+      try { parents.push(readJson(p).parent || ''); } catch { /* model parents only */ }
     } else if (ref.startsWith('minecraft:')) {
       parents.push(ref.replace('minecraft:block/', 'minecraft:'));
     }
@@ -63,18 +64,41 @@ for (const file of fs.readdirSync(bsDir).sort()) {
   families.get(family).push(id);
 }
 
-// representative = alphabetically first id of the largest natural family
-// ordering keeps the manifest deterministic.
+function walk(dir, prefix) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.isDirectory()) {
+      walk(path.join(dir, entry.name), prefix + entry.name + '/');
+      continue;
+    }
+    if (!entry.name.endsWith('.json')) continue;
+    const id = prefix + entry.name.slice(0, -'.json'.length);
+    let state;
+    try {
+      state = readJson(path.join(dir, entry.name));
+    } catch (error) {
+      skipped.push({ id: id, reason: 'unparseable-json: ' + error.message });
+      continue;
+    }
+    classifyOne(id, state);
+  }
+}
+
+walk(bsDir, '');
+
+const sorted = name => families.get(name).slice().sort();
 const manifest = {
   schemaVersion: 1,
   generatedBy: 'qa/derive-visual-families.js',
-  source: 'neoforge/src/generated/resources/assets/gt6modern/blockstates',
+  source: 'neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)',
   policy: 'one representative screenshot per family; entries stay pending-real-client until a real client capture (this Windows host cannot run the Xvfb visual QA lane; Docker unusable per t4 findings). To capture: on a Linux host run qa/run-visual-qa.sh, place per-family captures under docs/reports/screenshots/<family>.png, then fill screenshot+status in this manifest.',
   captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; representative block ids per family are listed in .families[].representative',
-  families: [...families.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, members]) => ({
+  skipped: skipped,
+  families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => ({
     family: name,
-    representative: members.slice().sort()[0],
-    members: members.length,
+    representative: sorted(name)[0],
+    blockstate: 'assets/gt6modern/blockstates/' + sorted(name)[0] + '.json',
+    members: families.get(name).length,
     screenshot: null,
     status: 'pending-real-client',
   })),
@@ -82,5 +106,5 @@ const manifest = {
 const out = path.join(repo, 'docs/reports/screenshots');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'visual-families-manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-console.log('families:', manifest.families.length, 'blocks:', manifest.families.reduce((s, f) => s + f.members, 0));
+console.log('families:', manifest.families.length, 'blocks:', manifest.families.reduce((s, f) => s + f.members, 0), 'skipped:', skipped.length);
 for (const f of manifest.families) console.log(' ', f.family, f.members, '->', f.representative);
