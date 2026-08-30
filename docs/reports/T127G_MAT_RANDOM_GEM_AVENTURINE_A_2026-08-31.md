@@ -35,5 +35,14 @@ The adjudication ledger changes exactly the three `fm-aventurine*` rows from
 counts 33 migrated and 44 material-deferred. All batch07 materials remain
 outside this branch.
 
-Validation evidence is recorded in the PR after the focused/full test, build,
-double datagen, ledger, reviewed-content, and diff checks complete.
+Validation completed in the isolated `local/gt6-modern-builder:java21` image:
+
+- focused core material/worldgen tests: passed;
+- focused NeoForge resources/registration/audit/resolver tests: 53/53 passed;
+- full `./gradlew test`: passed;
+- separate `./gradlew build`: passed, including every migration catalog gate;
+- `:neoforge:runData` twice: second run reported `written: 0` and left no diff;
+- deferred-adjudication generator twice: identical SHA-256
+  `AAA80F4AC54E312674DEDB828D3514394BEAEA741D0CAB2F299432CE98E5399E`;
+- reviewed-content generate twice plus verify: passed with digest
+  `341e0ed65703a5a98f7778d1fd8ad222062545c7232dd583228a2f4c00a2dcac`.
