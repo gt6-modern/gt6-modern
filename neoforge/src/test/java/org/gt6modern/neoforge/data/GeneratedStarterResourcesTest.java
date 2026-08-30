@@ -129,7 +129,8 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        int expected = 6_352 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
+        // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
+        int expected = 6_353 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

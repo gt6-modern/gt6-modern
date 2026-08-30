@@ -3640,7 +3640,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "decoration indicator batch",
+      "decision": "T127G-MC-STONE-INDICATOR-ROCKS",
       "id": "mc-sl-indicator-rocks",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3648,8 +3648,8 @@
         "line": 130,
         "symbol": "stone-layer indicator rocks 1/128"
       },
-      "rationale": "stone-layer indicator rocks 1/128 (D095(d)/D096)",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3772,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MACHINE": 6,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 31,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

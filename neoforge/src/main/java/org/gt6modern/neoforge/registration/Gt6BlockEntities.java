@@ -24,10 +24,20 @@ import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<StoneLayerIndicatorRockBlockEntity>>
+        STONE_LAYER_INDICATOR_ROCK = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID.getPath(),
+            () -> new BlockEntityType<>(
+                StoneLayerIndicatorRockBlockEntity::new,
+                Set.of(Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get()),
+                null
+            )
+        );
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("fluid_spring", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity::new,
@@ -189,6 +199,15 @@ public final class Gt6BlockEntities {
                     "gt6modern", "catalog_material_form"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_MATERIAL_FORM.get()))) {
                 throw new IllegalStateException("Catalog material-form BlockEntity registry mismatch");
+            }
+            if (!Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID.equals(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                    STONE_LAYER_INDICATOR_ROCK.get()
+                )
+            )) {
+                throw new IllegalStateException(
+                    "Stone-layer indicator Rock BlockEntity registry mismatch"
+                );
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "measuring_pot"

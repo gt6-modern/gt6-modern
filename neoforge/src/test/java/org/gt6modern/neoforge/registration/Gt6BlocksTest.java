@@ -13,6 +13,7 @@ import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 import org.junit.jupiter.api.Test;
 
 class Gt6BlocksTest {
@@ -192,10 +193,22 @@ class Gt6BlocksTest {
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
+        assertEquals(
+            "stone_layer_indicator_rock",
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID.getPath()
+        );
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
+        assertInstanceOf(
+            StoneLayerIndicatorRockBlock.class,
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get()
+        );
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
+        assertSame(Items.AIR, Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get().asItem());
         assertEquals(3_097, Gt6Blocks.selfDroppingBlockIds().size()); // D122 (W-END): +33 endstone/End-family ore carriers
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
+        assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID
+        ));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).
         assertEquals(6, Gt6Blocks.fluidBodyBlockCount());

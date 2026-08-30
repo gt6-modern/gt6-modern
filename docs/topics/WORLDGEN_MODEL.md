@@ -679,8 +679,9 @@ tails plus the ~115 mod-hosted or vanilla-stone-collapsed entries stay with
 the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
-layer-interface conversion ores are task 8; indicator rocks remain a later
-slice, while W-F4 activates random small gems. D118 subsequently activates the sulfur and lignite
+layer-interface conversion ores are task 8; W-F4 activates random small gems,
+and T127G-MC-STONE-INDICATOR-ROCKS activates the distinct 1/128 surface marker
+lane. D118 subsequently activates the sulfur and lignite
 mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
 
 Vanilla-stone relation (D093): the modern feature replaces exactly the
@@ -731,9 +732,22 @@ clean-install parity). 8 primaries register T120-verbatim
 yellow limonite; Mithril's fictional Magic component follows the D081
 precedent), extending the ore-block surface 332 → 348. Still deferred
 with the next layer batches: the 156 inline sites, the interface pairs of
-unmigrated rocks, indicator rocks (1/128), the KNO3 mNoDeep entry and the
-per-layer config gating. W-F4/PR #21 already activates the 1/100 random-small-
+unmigrated rocks, the KNO3 mNoDeep entry and the per-layer config gating.
+W-F4/PR #21 already activates the 1/100 random-small-
 gem fallback through the production selector/orchestrator path.
+
+T127G-MC-STONE-INDICATOR-ROCKS keeps one state object per X/Z column. Bedrock,
+stone-layer hosts, natural migrated layer blocks, cobble/mossy cobble and the
+legacy clay/sand/grass/ground successor families arm it. The first air or
+easy-replaceable surface consumes exactly one `nextInt(128)` when armed and
+dry; only a hit consumes `nextBoolean`, with a true result preferring the most
+recent successfully placed `generateIndicators` ore and otherwise falling
+back to the latest physical layer-rock identity. That surface always clears
+the arm and remembered ore, including misses and failed platform placement.
+The no-BlockItem marker persists one validated modern material id, returns the
+existing `rock_gt` form, and rolls back atomically if its payload cannot be
+initialized. Random-small-gem placements do not update the indicator payload,
+matching the separate legacy branch.
 
 D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
 (L371) entries, bringing this slice from 27 to 29 definitions without
