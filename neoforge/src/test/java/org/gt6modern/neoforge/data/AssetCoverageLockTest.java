@@ -134,11 +134,10 @@ class AssetCoverageLockTest {
         });
         // T127H-ASSET-COVERAGE census: the only zh==en surface is the
         // legacy material proper-noun catalog (untranslated by design so
-        // far - T120/T127H terminology review backlog). T127H-TERMS batch 1
-        // translated the first 214 entries (1354 -> 1140) and batch 2 added
-        // 300 more (1140 -> 840); the translated floor prevents silent
-        // regression.
-        assertEquals(840, identical.size(), "untranslated zh_cn backlog size");
+        // far - T120/T127H terminology review backlog). T127H-TERMS batches:
+        // 214 (1354 -> 1140), +300 (1140 -> 840), +300 (840 -> 540); the
+        // translated floor prevents silent regression.
+        assertEquals(540, identical.size(), "untranslated zh_cn backlog size");
         identical.keySet().forEach(key -> assertTrue(
             key.startsWith("material.gt6modern."),
             () -> "untranslated outside the material domain: " + key
@@ -148,8 +147,8 @@ class AssetCoverageLockTest {
             .filter(key -> !EN.get(key).equals(ZH.get(key)))
             .count();
         assertTrue(
-            translatedMaterials >= 500,
-            () -> "translated material.gt6modern.* floor 500, measured " + translatedMaterials
+            translatedMaterials >= 800,
+            () -> "translated material.gt6modern.* floor 800, measured " + translatedMaterials
         );
     }
 
