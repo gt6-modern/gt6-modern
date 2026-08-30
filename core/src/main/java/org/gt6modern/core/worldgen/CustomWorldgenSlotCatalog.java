@@ -15,8 +15,10 @@ import org.gt6modern.core.registry.NamespacedId;
  * <p>The legacy loader allocated numbered placeholder objects in loop order.
  * The modern surface has no placeholder objects: an empty input creates an
  * empty catalog, while explicit definitions are ordered by stable ID before
- * they reach the existing family-specific catalogs. This keeps registration
- * and shared-random ordering independent of input row order.</p>
+ * they reach the existing family-specific catalogs. This intentionally
+ * replaces legacy numeric-slot order: future adapters must consume the lists
+ * unchanged so shared-random execution is independent of input row order.
+ * Renaming an ID can therefore change that execution order.</p>
  */
 public final class CustomWorldgenSlotCatalog {
     private final BedrockOreCatalog bedrockOres;
@@ -64,6 +66,22 @@ public final class CustomWorldgenSlotCatalog {
 
     public OreVeinCatalog largeVeins() {
         return largeVeins;
+    }
+
+    /** Stable per-family order that a future runtime adapter must preserve. */
+    public List<NamespacedId> executionOrder(CustomWorldgenSlotFamily family) {
+        Objects.requireNonNull(family, "family");
+        return switch (family) {
+            case BEDROCK -> bedrockOres.definitions().stream()
+                .map(BedrockOreDefinition::id)
+                .toList();
+            case SMALL_ORE -> smallOres.definitions().stream()
+                .map(SmallOreDefinition::id)
+                .toList();
+            case LARGE_VEIN -> largeVeins.definitions().stream()
+                .map(definition -> definition.id().value())
+                .toList();
+        };
     }
 
     public int size() {

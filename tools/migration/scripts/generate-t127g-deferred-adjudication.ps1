@@ -424,13 +424,14 @@ $machines = @(
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
-  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config parser/generator covers explicit bedrock, small-ore and large-vein entries; empty clean-install template creates exactly zero custom definitions'; dep=$null; ruling='MIGRATED_NOW'; decision='D098' }
+  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
 )
 foreach ($m in $machines) {
   $ruling = if ($null -eq $m.ruling) { 'DEFERRED-MACHINE' } else { $m.ruling }
   $it = New-Adj $m.id 'machine-domain' (New-Ref $m.file $m.line $m.sym) $ruling $m.what
   if ($null -ne $m.dep) { $it.deferredBatch = $m.dep }
   if ($null -ne $m.decision) { $it.decision = $m.decision }
+  if ($null -ne $m.modelStatus) { $it.modelStatus = $m.modelStatus }
   $items.Add($it)
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
@@ -551,16 +552,17 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'custom worldgen config surface migrated with zero clean-install slots' @($items | Where-Object {
+Assert-Count 'custom worldgen model ready while runtime adapter remains deferred' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and
-  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D098'
+  $_.ruling -eq 'DEFERRED-MACHINE' -and $_.modelStatus -eq 'MODEL_READY' -and
+  $_.decision -eq 'D098'
 }).Count 1
-Assert-Count 'custom worldgen config surface must not remain deferred' @($items | Where-Object {
-  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'DEFERRED-MACHINE'
+Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after custom-slot config surface' $byRuling['MIGRATED_NOW'] 31
+Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
 Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
-Assert-Count 'DEFERRED-MACHINE total after custom-slot config surface' $byRuling['DEFERRED-MACHINE'] 6
+Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

@@ -23,6 +23,7 @@ class CustomWorldgenSlotConfigTest {
     private static final NamespacedId OVERWORLD = NamespacedId.parse("minecraft:overworld");
     private static final NamespacedId NETHER = NamespacedId.parse("minecraft:the_nether");
     private static final NamespacedId PLAINS = NamespacedId.parse("minecraft:plains");
+    private static final NamespacedId DESERT = NamespacedId.parse("minecraft:desert");
 
     @Test
     void cleanInstallTemplateContainsExactlyZeroCustomEntries() {
@@ -48,7 +49,8 @@ class CustomWorldgenSlotConfigTest {
 
         CustomWorldgenSlotCatalog parsed = CustomWorldgenSlotConfig.parse(
             encoded,
-            StarterMaterials.createRegistry()
+            StarterMaterials.createRegistry(),
+            carriers()
         );
 
         assertEquals(4, parsed.size());
@@ -75,7 +77,8 @@ class CustomWorldgenSlotConfigTest {
 
         CustomWorldgenSlotCatalog reparsed = CustomWorldgenSlotConfig.parse(
             forward,
-            StarterMaterials.createRegistry()
+            StarterMaterials.createRegistry(),
+            carriers()
         );
         assertArrayEquals(forward, CustomWorldgenSlotConfig.generateBytes(reparsed));
 
@@ -99,7 +102,8 @@ class CustomWorldgenSlotConfigTest {
             IllegalArgumentException.class,
             () -> CustomWorldgenSlotConfig.parse(
                 valid + smallRow + "\n",
-                StarterMaterials.createRegistry()
+                StarterMaterials.createRegistry(),
+                carriers()
             )
         );
         assertTrue(duplicateRow.getMessage().contains("Duplicate custom worldgen ID"));
@@ -128,14 +132,16 @@ class CustomWorldgenSlotConfigTest {
                     "gt6modern:custom/bedrock",
                     "GT6Modern:custom/bedrock"
                 ),
-                materials
+                materials,
+                carriers()
             )
         );
         assertThrows(
             IllegalArgumentException.class,
             () -> CustomWorldgenSlotConfig.parse(
                 valid.replace("gt6modern:iron", "example:missing_material"),
-                materials
+                materials,
+                carriers()
             )
         );
 
@@ -145,7 +151,9 @@ class CustomWorldgenSlotConfigTest {
         );
         assertThrows(
             IllegalArgumentException.class,
-            () -> CustomWorldgenSlotConfig.parse(invalidBedrockProbability, materials)
+            () -> CustomWorldgenSlotConfig.parse(
+                invalidBedrockProbability, materials, carriers()
+            )
         );
 
         String invalidSmallRange = valid.replace(
@@ -154,7 +162,7 @@ class CustomWorldgenSlotConfigTest {
         );
         assertThrows(
             IllegalArgumentException.class,
-            () -> CustomWorldgenSlotConfig.parse(invalidSmallRange, materials)
+            () -> CustomWorldgenSlotConfig.parse(invalidSmallRange, materials, carriers())
         );
 
         String invalidLargeRange = valid.replace(
@@ -163,7 +171,130 @@ class CustomWorldgenSlotConfigTest {
         );
         assertThrows(
             IllegalArgumentException.class,
-            () -> CustomWorldgenSlotConfig.parse(invalidLargeRange, materials)
+            () -> CustomWorldgenSlotConfig.parse(invalidLargeRange, materials, carriers())
+        );
+    }
+
+    @Test
+    void explicitRowsFailClosedWithoutDeclaredFamilyCarriers() {
+        String encoded = CustomWorldgenSlotConfig.generate(sampleCatalog(false));
+        MaterialRegistry materials = StarterMaterials.createRegistry();
+
+        IllegalArgumentException noCarriers = assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(encoded, materials)
+        );
+        assertTrue(noCarriers.getMessage().contains("bedrock carrier"));
+
+        CustomWorldgenCarrierCapabilities bedrockOnly = capabilities(
+            Set.of(StarterMaterials.IRON_ID), Set.of(), Set.of()
+        );
+        IllegalArgumentException noSmallCarrier = assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(encoded, materials, bedrockOnly)
+        );
+        assertTrue(noSmallCarrier.getMessage().contains("small_ore carrier"));
+
+        CustomWorldgenCarrierCapabilities noLargeCarrier = capabilities(
+            Set.of(StarterMaterials.IRON_ID),
+            Set.of(StarterMaterials.COPPER_ID, StarterMaterials.TIN_ID),
+            Set.of()
+        );
+        IllegalArgumentException noLarge = assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(encoded, materials, noLargeCarrier)
+        );
+        assertTrue(noLarge.getMessage().contains("large_vein carrier"));
+    }
+
+    @Test
+    void executableNumericBoundsRejectExtremeValues() {
+        String valid = CustomWorldgenSlotConfig.generate(sampleCatalog(false));
+        MaterialRegistry materials = StarterMaterials.createRegistry();
+
+        assertInvalidReplacement(valid, materials, "\t4000\t", "\t1000001\t");
+        assertInvalidReplacement(valid, materials, "\t-32\t48\t4\t", "\t-2033\t48\t4\t");
+        assertInvalidReplacement(valid, materials, "\t-32\t48\t4\t", "\t-32\t2033\t4\t");
+        assertInvalidReplacement(valid, materials, "\t-32\t48\t4\t", "\t-32\t48\t257\t");
+        assertInvalidReplacement(valid, materials, "\t-48\t72\t40\t3\t24\t16\t", "\t-2032\t72\t40\t3\t24\t16\t");
+        assertInvalidReplacement(valid, materials, "\t-48\t72\t40\t3\t24\t16\t", "\t-48\t2033\t40\t3\t24\t16\t");
+        assertInvalidReplacement(valid, materials, "\t40\t3\t24\t16\t", "\t1000001\t3\t24\t16\t");
+        assertInvalidReplacement(valid, materials, "\t40\t3\t24\t16\t", "\t40\t257\t24\t16\t");
+        assertInvalidReplacement(valid, materials, "\t40\t3\t24\t16\t", "\t40\t3\t257\t16\t");
+        assertInvalidReplacement(valid, materials, "\t40\t3\t24\t16\t", "\t40\t3\t24\t30000001\t");
+
+        SmallOreDefinition excessiveAmount = new SmallOreDefinition(
+            NamespacedId.parse("gt6modern:custom/excessive_amount"),
+            true,
+            0,
+            1,
+            CustomWorldgenSlotConfig.MAX_SMALL_ORE_AMOUNT + 1,
+            StarterMaterials.COPPER_ID,
+            scope()
+        );
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.generate(
+                new CustomWorldgenSlotCatalog(
+                    List.of(), List.of(excessiveAmount), List.of()
+                )
+            )
+        );
+    }
+
+    @Test
+    void inputSizeAndPerFamilySlotCountAreBounded() {
+        MaterialRegistry materials = StarterMaterials.createRegistry();
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(
+                "x".repeat(CustomWorldgenSlotConfig.MAX_CONFIG_BYTES + 1),
+                materials,
+                carriers()
+            )
+        );
+
+        StringBuilder rows = new StringBuilder("schemaVersion\t1\n");
+        for (int index = 0; index <= CustomWorldgenSlotConfig.MAX_SLOTS_PER_FAMILY;
+             index++) {
+            rows.append("small\tgt6modern:custom/slot_")
+                .append(index)
+                .append("\ttrue\t0\t1\t1\tgt6modern:copper")
+                .append("\tminecraft:overworld\t-\t-\t-\t-\t-\n");
+        }
+        IllegalArgumentException tooMany = assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(rows.toString(), materials, carriers())
+        );
+        assertTrue(
+            tooMany.getMessage().contains("at most 256 slots"),
+            tooMany::getMessage
+        );
+    }
+
+    @Test
+    void stableIdOrderLocksTheFutureSharedRandomIterationOrder() {
+        CustomWorldgenSlotCatalog parsed = CustomWorldgenSlotConfig.parse(
+            CustomWorldgenSlotConfig.generate(sampleCatalog(true)),
+            StarterMaterials.createRegistry(),
+            carriers()
+        );
+        List<NamespacedId> expected = List.of(
+            NamespacedId.parse("gt6modern:custom/small_a"),
+            NamespacedId.parse("gt6modern:custom/small_b")
+        );
+        assertEquals(
+            expected,
+            parsed.executionOrder(CustomWorldgenSlotFamily.SMALL_ORE)
+        );
+
+        List<NamespacedId> plannedOrder = parsed.smallOres().plan(
+            new WorldgenLocation(OVERWORLD, Set.of(), DESERT, Set.of()),
+            bound -> 0
+        ).stream().map(placement -> placement.definition().id()).toList();
+        assertEquals(
+            List.of(expected.get(0), expected.get(0), expected.get(1), expected.get(1)),
+            plannedOrder
         );
     }
 
@@ -234,6 +365,40 @@ class CustomWorldgenSlotConfigTest {
             Set.of(),
             Set.of(PLAINS),
             Set.of()
+        );
+    }
+
+    private static CustomWorldgenCarrierCapabilities carriers() {
+        return capabilities(
+            Set.of(StarterMaterials.IRON_ID),
+            Set.of(StarterMaterials.COPPER_ID, StarterMaterials.TIN_ID),
+            Set.of(
+                StarterMaterials.GOLD_ID,
+                StarterMaterials.IRON_ID,
+                StarterMaterials.COPPER_ID
+            )
+        );
+    }
+
+    private static CustomWorldgenCarrierCapabilities capabilities(
+        Set<MaterialId> bedrock,
+        Set<MaterialId> small,
+        Set<MaterialId> large
+    ) {
+        return new CustomWorldgenCarrierCapabilities(bedrock, small, large);
+    }
+
+    private static void assertInvalidReplacement(
+        String valid,
+        MaterialRegistry materials,
+        String original,
+        String replacement
+    ) {
+        String invalid = valid.replace(original, replacement);
+        assertFalse(valid.equals(invalid), "replacement must mutate the fixture");
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> CustomWorldgenSlotConfig.parse(invalid, materials, carriers())
         );
     }
 }

@@ -278,8 +278,9 @@ Deferrals (recorded in D091): the unminable bedrock-ore floor blocks
 (no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
 surface). The HEX-conditional `ore.bedrock.hexorium` (L772) and the seven
 non-vanilla-dimension pure entries stay deferred. The L775 custom-slot
-registration point is now represented by the zero-default pure config surface
-described below. D100 (W-I2) migrates the six pure-Nether registrations
+registration point has a zero-default pure config model described below, while
+its runtime adapter remains deferred. D100 (W-I2) migrates the six pure-Nether
+registrations
 (L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
 GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
 catalog with the explicit Nether water level 31 as the trail bound; the
@@ -953,11 +954,21 @@ worldgen entry.
 
 `CustomWorldgenSlotConfig` replaces numbered invalid placeholders with a
 schema-1 explicit-row surface. It decodes into the existing
-`BedrockOreDefinition`, `SmallOreDefinition` and `OreVeinDefinition` types;
-requires namespaced IDs and runtime-known materials; validates probability,
-height, amount, weight, density, size, indicator and placement-scope fields;
-and rejects duplicates across all three families. Canonical output uses LF,
-fixed family order and stable ID order, so equivalent input catalogs produce
-identical bytes. The canonical empty template has no data rows and creates
-exactly zero definitions. No built-in catalog or NeoForge worldgen
-registration is changed by this configuration-only slice.
+`BedrockOreDefinition`, `SmallOreDefinition` and `OreVeinDefinition` types.
+The parser bounds the file and per-family slot counts, the modern legal Y
+interval, per-chunk small-ore amount, large-vein weight/density/footprint and
+spawn distance before those values can reach planners. It also requires
+namespaced IDs, runtime-known materials, and an explicit capability manifest
+proving that each material has a placeable carrier for BEDROCK, SMALL_ORE or
+LARGE_VEIN; non-empty input without that manifest fails closed.
+
+Canonical output uses LF, fixed family order and stable ID order, so equivalent
+input catalogs produce identical bytes. Stable ID order is an intentional
+replacement for the legacy count-loop's numeric slot order and is the order a
+future adapter must preserve when a family consumes shared random draws; input
+row order is ignored, while renaming an ID can change execution order. The
+canonical empty template has no data rows and creates exactly zero definitions.
+The ledger therefore marks the pure model `MODEL_READY` but keeps
+`mc-custom-slot-templates` `DEFERRED-MACHINE`: no NeoForge config-file loader,
+carrier capability adapter, feature application, built-in catalog mutation or
+GUI ships in this slice.

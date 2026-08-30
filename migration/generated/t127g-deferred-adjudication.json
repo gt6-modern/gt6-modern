@@ -3719,6 +3719,7 @@
     {
       "category": "machine-domain",
       "decision": "D098",
+      "deferredBatch": "runtime config adapter + registered carrier manifest",
       "id": "mc-custom-slot-templates",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3726,8 +3727,9 @@
         "line": 775,
         "symbol": "custom-slot config templates L775/L883/L928"
       },
-      "rationale": "T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config parser/generator covers explicit bedrock, small-ore and large-vein entries; empty clean-install template creates exactly zero custom definitions",
-      "ruling": "MIGRATED_NOW"
+      "modelStatus": "MODEL_READY",
+      "rationale": "T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent",
+      "ruling": "DEFERRED-MACHINE"
     },
     {
       "category": "machine-domain",
@@ -3772,11 +3774,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 6,
+      "DEFERRED-MACHINE": 7,
       "DEFERRED-MATERIAL": 47,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 31,
+      "MIGRATED_NOW": 30,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219
