@@ -3431,9 +3431,9 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 35 migrated); the L270-L295 audit conserves the old 94 as 6 newly migrated fallback shares + 2 material-deferred Chalk entries + 86 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 36 migrated); conserves the old 94 as 6 chalky fallback shares + the L385 Diorite Mineralogy-hosted share + 2 material-deferred Chalk entries + 85 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 88",
+      "specialCase": "grouped count lock: 87",
       "subgroups": [
         {
           "classification": "DEFERRED-MATERIAL",
@@ -3443,9 +3443,9 @@
         },
         {
           "classification": "DEFERRED-MATERIAL",
-          "count": 63,
+          "count": 62,
           "id": "other-loader-worldgen-ranges",
-          "reason": "not adjudicated by this slice; six L270-L295 chalky fallback shares migrated by T127G stone-rem-chalky (94 - 6 = 88)"
+          "reason": "not adjudicated by this slice; six L270-L295 chalky fallback shares plus the L385 Diorite share migrated (94 - 7 = 87)"
         }
       ]
     },
