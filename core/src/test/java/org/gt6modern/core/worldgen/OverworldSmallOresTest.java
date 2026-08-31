@@ -14,7 +14,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 6 (D092) + task 11 (D098) + Aventurine-B: the 66 Overworld
+ * T127G task 6 (D092) + task 11 (D098) + Aventurine-B: the 69 Overworld
  * unconditional small-ore definitions (37 fixed registrations of Loader_Worldgen.java
  * L800-L835, L848 plus the L875 nikolite entry and the 28 registered
  * GEN_GEMS loop expansions of L878) locked verbatim with the D092
@@ -25,7 +25,8 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(66, definitions.size());
+        assertEquals(75, definitions.size());
+        assertEquals(75, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -70,24 +71,27 @@ class OverworldSmallOresTest {
         // the legacy gate '!MT.Nikolite.mHidden' is live in clean installs.
         assertEntry(definitions.get(37), "nikolite", -54, -24, 4, "nikolite");
         // L836-L847 hold condition-gated/other-dimension rows. L878 GEN_GEMS
-        // loop (controller final ruling + task 11 D098 + Aventurine-B): 28
+        // loop (controller final ruling + task 11 D098 + Aventurine-B): 31
         // registered flag materials at the loop's (5, 250, 1) parameters, appended after the
         // fixed entries in legacy-id-ascending order (the loop iterates
         // MATERIAL_ARRAY) — emerald 8301 first, garnets 9101-9135 last.
         String[] gems = {
             "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "peridot", "amethyst",
-            "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
-            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "black_aventurine", "blue_aventurine",
-            "red_aventurine", "almandine", "andradite", "grossular",
-            "pyrope", "spessartine", "uvarovite"
+            "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
+            "orange_sapphire", "yellow_sapphire", "jade", "aquamarine", "morganite",
+            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
+            "maxixe", "onyx_red", "onyx_black", "ocean_jasper", "rainforest_jasper",
+            "brown_aventurine", "yellow_aventurine", "green_aventurine",
+            "black_aventurine", "blue_aventurine", "red_aventurine",
+            "almandine", "andradite",
+            "grossular", "pyrope", "spessartine", "uvarovite"
         };
         for (int index = 0; index < gems.length; index++) {
             assertEntry(definitions.get(38 + index), gems[index], -59, 186, 1, gems[index]);
         }
         // The 33 not-yet-registered GEN_GEMS flag materials (of the
-        // 61-material legacy flag census; jasper/tigereye/remaining aventurine/
+        // 61-material legacy flag census; jasper/tigereye/remaining
+        // aventurine/fluorite/others) stay deferred, ruled per-material in
         // fluorite/others) stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json (D098).
 
@@ -115,7 +119,8 @@ class OverworldSmallOresTest {
         // plus the 28 GEN_GEMS amount-1 entries = 179.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(179, planned.size());
+        assertEquals(188, planned.size());
+        assertEquals(188, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

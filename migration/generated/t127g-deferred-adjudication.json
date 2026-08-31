@@ -1,6 +1,7 @@
 {
   "dependsOn": [
-    "migration/generated/worldgen-audit.json"
+    "migration/generated/worldgen-audit.json",
+    "migration/generated/t127g-stone-layer-vanilla-l107-207.json"
   ],
   "items": [
     {
@@ -2916,45 +2917,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-jasper",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1401,
-        "symbol": "MT.Jasper"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Red Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "red_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jasperocean",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1402,
-        "symbol": "MT.JasperOcean"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Ocean Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "ocean_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jasperrainforest",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1403,
-        "symbol": "MT.JasperRainforest"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Rainforest Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "rainforest_jasper"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-jasperblue",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3072,45 +3034,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-aventurinegreen",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1417,
-        "symbol": "MT.AventurineGreen"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Green Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "green_aventurine"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-aventurinebrown",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1418,
-        "symbol": "MT.AventurineBrown"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Brown Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "brown_aventurine"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-aventurineyellow",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1419,
-        "symbol": "MT.AventurineYellow"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Yellow Aventurine') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "yellow_aventurine"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-amazonite",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3137,32 +3060,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-onyxred",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1432,
-        "symbol": "MT.OnyxRed"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'OnyxRed') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "onyxred"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-onyxblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1433,
-        "symbol": "MT.OnyxBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'OnyxBlack') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "onyxblack"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-dioptase",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3173,19 +3070,6 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Dioptase') not yet a registered modern material; small-ore registration unlocks with the material",
       "ruling": "DEFERRED-MATERIAL",
       "unlockMaterial": "dioptase"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jade",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1443,
-        "symbol": "MT.Jade"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Jade') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "jade"
     },
     {
       "category": "flag-material",
@@ -3261,6 +3145,141 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "amethyst"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasper",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1401,
+        "symbol": "MT.Jasper"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "red_jasper"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasperocean",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1402,
+        "symbol": "MT.JasperOcean"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "ocean_jasper"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasperrainforest",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1403,
+        "symbol": "MT.JasperRainforest"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "rainforest_jasper"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurinebrown",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1418,
+        "symbol": "MT.AventurineBrown"
+      },
+      "modernRef": "AventurineAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "brown_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurineyellow",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1419,
+        "symbol": "MT.AventurineYellow"
+      },
+      "modernRef": "AventurineAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "yellow_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-aventurinegreen",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AVENTURINE-A",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1417,
+        "symbol": "MT.AventurineGreen"
+      },
+      "modernRef": "AventurineAMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "green_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jade",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1443,
+        "symbol": "MT.Jade"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "jade"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-onyxred",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1432,
+        "symbol": "MT.OnyxRed"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "onyx_red"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-onyxblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1433,
+        "symbol": "MT.OnyxBlack"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "onyx_black"
     },
     {
       "category": "flag-material",
@@ -3427,6 +3446,7 @@
       "ruling": "MIGRATED_NOW"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-site-remainder",
       "legacyRef": {
@@ -3435,9 +3455,24 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
+      "rationale": "stone-layer grouped site remainder (123 unique adds - 47 unique migrated source rows); conserves the old 94 as 18 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306 + 1 granite L343/L358 with the duplicate L367 placeholder removed) + 2 material-deferred Chalk entries + 74 other remaining entries; SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 94"
+      "specialCase": "grouped count lock: 76",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 25,
+          "id": "vanilla-l107-207",
+          "reason": "clean-install-live, but current main lacks the required material/host model"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 51,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 + granite 1 migrated (94 - 18 = 76)"
+        }
+      ]
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3448,11 +3483,13 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "interface-directed site remainder (40 directed - 9 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
+      "rationale": "interface-directed site remainder (40 directed - 9 migrated); the audited Schist paragraph contains zero interface calls; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
       "specialCase": "grouped count lock: 31"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-inline-remainder",
       "legacyRef": {
@@ -3461,9 +3498,30 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
+      "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 85",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "vanilla-l107-207-clean-install",
+          "reason": "parent layer is not runtime-ready"
+        },
+        {
+          "classification": "PHASE_13_COMPAT",
+          "count": 31,
+          "id": "vanilla-l107-207-foreign-conditional",
+          "reason": "pure foreign-mod-loaded gate; null in clean install"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice"
+        }
+      ]
     },
     {
       "category": "deepslate-mod-slot",
@@ -3781,10 +3839,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 44,
+      "DEFERRED-MATERIAL": 35,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 33,
+      "MIGRATED_NOW": 42,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

@@ -56,18 +56,23 @@ class T127gAventurineBAdjudicationTest {
             );
         }
 
+        // Aventurine-A rows were migrated by their own earlier slice (#86).
         for (String id : List.of(
             "fm-aventurinegreen", "fm-aventurinebrown", "fm-aventurineyellow"
         )) {
             JsonObject row = rows.get(id);
-            assertEquals("DEFERRED-MATERIAL", row.get("ruling").getAsString(), id);
-            assertFalse(row.has("implementedInTask"), id);
+            assertEquals("MIGRATED_NOW", row.get("ruling").getAsString(), id);
+            assertEquals(
+                "T127G-MAT-RANDOM-GEM-AVENTURINE-A",
+                row.get("implementedInTask").getAsString(),
+                id
+            );
         }
 
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(219, summary.get("totalItems").getAsInt());
-        assertEquals(33, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(44, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(42, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(35, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
     }
 
     private static JsonObject loadLedger() throws IOException {
