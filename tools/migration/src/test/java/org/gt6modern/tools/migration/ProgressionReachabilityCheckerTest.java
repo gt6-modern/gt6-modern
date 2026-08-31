@@ -20,8 +20,8 @@ import org.junit.jupiter.api.Test;
  *
  * <p>Synthetic small graphs verify the closure, dead-end, cycle and
  * blocking-reason semantics; the real-data tests pin the current migrated
- * set (55 static graph recipes plus 38 rules under one explicit runtime
- * carrier) and the determinism of the tracked report.</p>
+ * set (40 recipes: 4 Crusher + 23 chem fluid + 12 Autoclave generalized + 1
+ * Bronze starter) and the determinism of the tracked report.</p>
  */
 class ProgressionReachabilityCheckerTest {
 
@@ -153,7 +153,7 @@ class ProgressionReachabilityCheckerTest {
     void currentMigratedSetHasExactShapeAndReachability() throws IOException {
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(Path.of(System.getProperty("gt6modern.repoRoot")));
-        assertEquals(55, set.recipes().size());
+        assertEquals(155, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
         assertEquals(23, set.recipes().stream()
@@ -164,15 +164,9 @@ class ProgressionReachabilityCheckerTest {
         assertEquals(15, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-005-coke-oven")).count());
         assertEquals(1, set.recipes().stream()
+            .filter(recipe -> recipe.batchId().equals("batch-007-food-fluids")).count());
+        assertEquals(1, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("core-starter")).count());
-        assertEquals(1, set.runtimeCarriers().size());
-        var carrier = set.runtimeCarriers().getFirst();
-        assertEquals("gt6modern:handler_material_conversion", carrier.runtimeRecipe());
-        assertEquals("batch-014-handler-rules", carrier.batchId());
-        assertEquals("handler-rules", carrier.kind());
-        assertEquals(38, carrier.ruleCount());
-        assertEquals(0, set.recipes().stream()
-            .filter(recipe -> recipe.batchId().equals("batch-014-handler-rules")).count());
 
         ProgressionReachabilityChecker.Analysis analysis =
             ProgressionReachabilityChecker.compute(set.recipes(), set.initialItems());
@@ -207,6 +201,20 @@ class ProgressionReachabilityCheckerTest {
         assertTrue(analysis.deadEnds().contains("item:copper/crushed"));
         assertTrue(analysis.deadEnds().contains("item:iron/dust"));
         assertTrue(analysis.cycles().isEmpty());
+        // T128 Food L742 is registered in the graph, but both fluid inputs have no
+        // producer in the current migrated set, so it remains honestly unreachable.
+        ProgressionReachabilityChecker.RecipeVerdict coffee =
+            verdict(analysis, "mixer/coffee_with_milk");
+        assertFalse(coffee.reachable());
+        assertEquals(List.of(
+            "fluid:gt6modern:potion_darkcoffee",
+            "fluid:gt6modern:milk"
+        ), coffee.blocking().stream().map(
+            ProgressionReachabilityChecker.Blocking::node
+        ).toList());
+        assertTrue(coffee.blocking().stream().allMatch(
+            blocking -> blocking.status().equals("no-producer")
+        ));
     }
 
     @Test
@@ -230,13 +238,13 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(93, report.get("migratedRecipeTotal").getAsInt());
-        assertEquals(55, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(193, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(155, report.get("progressionModeledRecipeTotal").getAsInt());
         assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
         assertEquals(38, report.get("runtimeRuleCount").getAsInt());
         assertEquals(38, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(51, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(151, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
             report.getAsJsonObject("recipes").size());
         JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")

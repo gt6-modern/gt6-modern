@@ -65,6 +65,10 @@ public final class ReviewedContentGenerator {
         "steam_cracking", "catalytic_cracking", "electrolyzer", "roasting",
         "autoclave", "injector", "fermenter", "lightning"
     );
+    /** D128: fluid-only batches may use only the reviewed EU or HU families. */
+    private static final Set<String> ALLOWED_FLUID_RECIPE_ENERGY_TYPES = Set.of(
+        "electricity", "heat"
+    );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
         "autoclave", "coke_oven"
@@ -526,7 +530,7 @@ public final class ReviewedContentGenerator {
                 "Unsupported fluid recipe map: " + recipe.recipeMap()
             );
         }
-        if (!recipe.energyType().equals("electricity")) {
+        if (!ALLOWED_FLUID_RECIPE_ENERGY_TYPES.contains(recipe.energyType())) {
             throw new IllegalArgumentException(
                 "Unsupported fluid recipe energy type: " + recipe.energyType()
             );
@@ -742,7 +746,8 @@ public final class ReviewedContentGenerator {
                 .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
                 .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
-                .append("                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, ")
+                .append("                new EnergyRequirement(StarterEnergyTypes.")
+                .append(fluidEnergyTypeConstant(recipe.energyType())).append(", ")
                 .append(recipe.energyUnitsPerTick()).append(")\n")
                 .append("            )")
                 .append(index + 1 == batch.fluidRecipes().size() ? "\n" : ",\n");
@@ -891,6 +896,16 @@ public final class ReviewedContentGenerator {
             throw new IllegalArgumentException("Malformed recipe map id: " + recipeMap);
         }
         return constant;
+    }
+
+    private static String fluidEnergyTypeConstant(String energyType) {
+        return switch (energyType) {
+            case "electricity" -> "ELECTRICITY";
+            case "heat" -> "HEAT";
+            default -> throw new IllegalArgumentException(
+                "Unsupported fluid recipe energy type: " + energyType
+            );
+        };
     }
 
     private static String fluidVolumesJava(List<FluidVolumeDef> volumes) {
