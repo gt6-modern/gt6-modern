@@ -1,6 +1,7 @@
 {
   "dependsOn": [
-    "migration/generated/worldgen-audit.json"
+    "migration/generated/worldgen-audit.json",
+    "migration/generated/t127g-stone-layer-vanilla-l107-207.json"
   ],
   "items": [
     {
@@ -3421,6 +3422,7 @@
       "ruling": "MIGRATED_NOW"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-site-remainder",
       "legacyRef": {
@@ -3430,9 +3432,23 @@
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
       "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
-      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object, including six vanilla-stone fallbacks whose distinct Schist/Gneiss semantic material cannot be represented by the current StoneLayerDefinition host-family invariant; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 46 migrated); conserves the old 94 as 17 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306) + 2 material-deferred Chalk entries + 75 other remaining entries; SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object, including six vanilla-stone fallbacks whose distinct Schist/Gneiss semantic material cannot be represented by the current StoneLayerDefinition host-family invariant; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 94"
+      "specialCase": "grouped count lock: 77",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 25,
+          "id": "vanilla-l107-207",
+          "reason": "clean-install-live, but current main lacks the required material/host model"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 52,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 migrated (94 - 17 = 77)"
+        }
+      ]
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3449,6 +3465,7 @@
       "specialCase": "grouped count lock: 31"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-inline-remainder",
       "legacyRef": {
@@ -3460,7 +3477,27 @@
       "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
       "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 85",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "vanilla-l107-207-clean-install",
+          "reason": "parent layer is not runtime-ready"
+        },
+        {
+          "classification": "PHASE_13_COMPAT",
+          "count": 31,
+          "id": "vanilla-l107-207-foreign-conditional",
+          "reason": "pure foreign-mod-loaded gate; null in clean install"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice"
+        }
+      ]
     },
     {
       "category": "deepslate-mod-slot",
