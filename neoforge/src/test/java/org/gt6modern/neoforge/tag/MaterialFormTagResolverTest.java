@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(976, StarterMaterialFormTags.entries().size());
+        assertEquals(1030, StarterMaterialFormTags.entries().size()); // all four gem slices: +18 x2 x... combined
         assertEquals(
-            976,
+            1030,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
-        ); // Jasper colours add 3 x 6 distinct form tags.
+        ); // Jade/Onyx: +18 distinct tags (one per form item)
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
         assertTrue(hasTag("c:small_dusts/copper"));
@@ -35,6 +35,9 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:tiny_crushed_ores/iron"));
         assertTrue(hasTag("c:crushed_ores/coal"));
         assertTrue(hasTag("c:tiny_dusts/asphalt"));
+        assertTrue(hasTag("c:ores/red_jasper"));
+        assertTrue(hasTag("c:dusts/ocean_jasper"));
+        assertTrue(hasTag("c:tiny_dusts/rainforest_jasper"));
     }
 
     @Test

@@ -191,6 +191,37 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
+        // family is not ported yet, so the reviewed placeholder stays METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.OnyxJadeMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Onyx/Jade material texture set: " + material.id()
+                );
+            }
+        }
+        // Aventurine-A preserves SET_GLASS in its core legacy metadata. The
+        // GLASS shape family is not ported, so use the same D081 METALLIC
+        // placeholder policy until the presentation batch owns that asset.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-A material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G warm Jasper slice. SET_GLASS is not a ported static shape
+        // family, so these materials use the reviewed METALLIC placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.WarmJasperMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate warm Jasper material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-MAT-RANDOM-GEM-JASPER-COLORS. Legacy SET_GLASS is not yet a
         // modern shape family, so the three Jaspers use the established D081
         // METALLIC placeholder while preserving their exact alpha-150 tints.

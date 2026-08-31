@@ -19,12 +19,13 @@ class Gt6ItemStateAuditTest {
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
         // shared by both sets = 6,268. D105 adds four colored clay blocks;
         // D101 (W-I3a) adds red clay.
-        // The three Jasper colours add 18 material-form items and 15 ore
-        // BlockItems: 6,522 + 33 plus the Nether Crystal family.
-        assertEquals(
-            6_555 + NetherCrystalCatalog.MATERIAL_IDS.size(),
-            Gt6ItemStateAudit.declarations().size()
-        );
+        // Jade/Onyx add 18 form-owned items plus 15 non-overlapping alternate
+        // ore BlockItems, all stateless material identities.
+        assertEquals(6_654 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size()); // four gem slices: +45
+        // Aventurine-A adds 18 forms + 18 blocks - 3 shared normal-ore ids.
+        // Warm Jasper adds 18 material-form ids and 18 ore-block ids; each
+        // material's normal ore id is shared by the two catalog views (+33 unique).
+        assertEquals(6_654 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size()); // dedup: same lock
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -34,9 +35,9 @@ class Gt6ItemStateAuditTest {
                 ItemStateDeclaration::ownership,
                 Collectors.counting()
             ));
-        // Jasper colours add the same 33 material/form and ore BlockItems to
-        // the state-owner bucket as they add to the declaration total.
-        assertEquals(1_555, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
+        // deepslate ore block items).
+        assertEquals(1_654, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

@@ -25,7 +25,8 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(66, definitions.size());
+        assertEquals(75, definitions.size());
+        assertEquals(75, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -76,12 +77,13 @@ class OverworldSmallOresTest {
         // MATERIAL_ARRAY) — emerald 8301 first, garnets 9101-9135 last.
         String[] gems = {
             "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "peridot", "amethyst",
-            "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
-            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "blue_jasper", "green_jasper", "yellow_jasper",
-            "almandine", "andradite", "grossular",
-            "pyrope", "spessartine", "uvarovite"
+            "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
+            "orange_sapphire", "yellow_sapphire", "jade", "aquamarine", "morganite",
+            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
+            "maxixe", "onyx_red", "onyx_black", "ocean_jasper", "rainforest_jasper",
+            "blue_jasper", "green_jasper", "yellow_jasper",
+            "brown_aventurine", "yellow_aventurine", "green_aventurine", "almandine", "andradite",
+            "grossular", "pyrope", "spessartine", "uvarovite"
         };
         for (int index = 0; index < gems.length; index++) {
             assertEntry(definitions.get(38 + index), gems[index], -59, 186, 1, gems[index]);
@@ -115,7 +117,8 @@ class OverworldSmallOresTest {
         // plus the 28 GEN_GEMS amount-1 entries = 179.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(179, planned.size());
+        assertEquals(188, planned.size());
+        assertEquals(188, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;
