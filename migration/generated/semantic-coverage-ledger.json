@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 27,
+  "resolutionBatchCount": 28,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -174495,7 +174495,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/base.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/base.png",
+      "decision": "D047",
+      "evidence": "Pinned cover base.png at source line 1 is an exact byte-identical copy at the production renderer target gt6modern:block/legacy/cover/base; both sides have SHA-256 1e69e5b9205f64da1f3f24b6f717ce5e95d9b11394769cbccc820852789f8bdc and D047 records the non-logo CC0 import.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-blank-0.png-42b0fa617e33c24b",
@@ -174819,7 +174828,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/coverswitch/base.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/coverswitch/base.png",
+      "decision": "D047",
+      "evidence": "Pinned coverswitch/base.png at source line 1 is an exact byte-identical copy selected by the production Cover Controller renderer at gt6modern:block/legacy/cover/coverswitch/base; both sides have SHA-256 29775ad9a45b231e3725fe4336a2f00b35b6ecf1568cf9f66b15b6d646a58db7.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-coverswitch-circuit.png-5f27db5004613801",
@@ -174828,7 +174846,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/coverswitch/circuit.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/coverswitch/circuit.png",
+      "decision": "D047",
+      "evidence": "Pinned coverswitch/circuit.png at source line 1 is an exact byte-identical copy selected by the production Cover Controller renderer at gt6modern:block/legacy/cover/coverswitch/circuit; both sides have SHA-256 c7a5e3ba9a69ee6c43146d098dec8d582be88aff2bc9d6222775bfc050e46bf6.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-crafting-0.png-aeb1445161a0d40a",
@@ -175071,7 +175098,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/filterfluid/inverted.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/filterfluid/inverted.png",
+      "decision": "D047",
+      "evidence": "Pinned filterfluid/inverted.png at source line 1 is an exact byte-identical copy selected by the production Fluid Filter mode renderer at gt6modern:block/legacy/cover/filterfluid/inverted; both sides have SHA-256 46232aae011f38ef95c897f32ee5f4e2d58577ad773022174d15acb014606600.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-filterfluid-normal.png-9713f3946e844566",
@@ -175080,7 +175116,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/filterfluid/normal.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/filterfluid/normal.png",
+      "decision": "D047",
+      "evidence": "Pinned filterfluid/normal.png at source line 1 is an exact byte-identical copy selected by the production Fluid Filter mode renderer at gt6modern:block/legacy/cover/filterfluid/normal; both sides have SHA-256 7b702c34170fe65b3f1998916fb054af02578835813ecd0f40d44999b07d04f8.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-filteritem-inverted.png-a70333a56b8562b5",
@@ -175089,7 +175134,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/filteritem/inverted.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/filteritem/inverted.png",
+      "decision": "D047",
+      "evidence": "Pinned filteritem/inverted.png at source line 1 is an exact byte-identical copy selected by the production Item Filter mode renderer at gt6modern:block/legacy/cover/filteritem/inverted; both sides have SHA-256 a61b9b8e49fbd86c10abe840264398de8c71f0f02f1a8ecb092d9231fe00bd39.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-filteritem-normal.png-120e2d60feb41992",
@@ -175098,7 +175152,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/filteritem/normal.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/filteritem/normal.png",
+      "decision": "D047",
+      "evidence": "Pinned filteritem/normal.png at source line 1 is an exact byte-identical copy selected by the production Item Filter mode renderer at gt6modern:block/legacy/cover/filteritem/normal; both sides have SHA-256 142c9ef5b8327f195273557ede3bb2e77b83a1a8881e1b81bd76e27f9c0c7d4c.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-logistics-base.png-0298133aa4e7920b",
@@ -175872,7 +175935,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/0.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/0.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/0.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/0; both sides have SHA-256 da225602274cd7769c7ce7c74e23d29f84cd6e08d77f3a6cedf5cc8f7efa1cc7.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-1.png-22ec6d1ec7226b2b",
@@ -175881,7 +175953,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/1.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/1.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/1.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/1; both sides have SHA-256 a407c167ef8365400016a797e34577a8d9c9b6da6e7049d0b7a280307b7c0731.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-10.png-a796aed31516a2d2",
@@ -175890,7 +175971,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/10.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/10.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/10.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/10; both sides have SHA-256 b4025444ec680bc3cbc8f22bd66fb8c4c64294fbbea8ed932c83cbc917bbf23a.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-11.png-605d3725a66f3c10",
@@ -175899,7 +175989,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/11.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/11.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/11.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/11; both sides have SHA-256 cab01fef8674e5611ec99e5a87b0595ec1e4df8379a10b6c9f4806c30550a592.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-12.png-a4af854064489fb2",
@@ -175908,7 +176007,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/12.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/12.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/12.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/12; both sides have SHA-256 1eba237ba18bd29f2800e326118adba65a39dbf0dca9fb037d3fd6bbc96aea85.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-13.png-394e4ce9734e8cfb",
@@ -175917,7 +176025,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/13.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/13.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/13.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/13; both sides have SHA-256 4d02bba819e7368ae9b8ef5441fca9d586ddc37f4a9b3b553af2802fa2e923c3.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-14.png-2d7645eff4fabac9",
@@ -175926,7 +176043,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/14.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/14.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/14.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/14; both sides have SHA-256 3ac3ffc4f17a13b6ffdb9ed2c18f845100315854467acdec0c45b7ca772969d0.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-15.png-33d2d71875cb2093",
@@ -175935,7 +176061,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/15.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/15.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/15.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/15; both sides have SHA-256 797d94f589520541dfb74922a86e1f40b48454a3083880e23a78e620504caa48.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-2.png-6bcbe806ceab4458",
@@ -175944,7 +176079,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/2.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/2.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/2.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/2; both sides have SHA-256 622d6f2a90b342366a98180f0a4b8a257b4c718908abd2b96deae4f6a9f1a0f1.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-3.png-2695bf70da741426",
@@ -175953,7 +176097,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/3.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/3.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/3.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/3; both sides have SHA-256 d0d30c15da3f7bcddadbd347a99756e3c59c17870ba00238dc9e771290ee2b3f.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-4.png-4be6b2d13074f8b3",
@@ -175962,7 +176115,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/4.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/4.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/4.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/4; both sides have SHA-256 ffb243256575a2e80a6a18cf1aa057241959b745ee02ce50b420a03933d94a6a.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-5.png-bcc9ea27cda7f5e5",
@@ -175971,7 +176133,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/5.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/5.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/5.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/5; both sides have SHA-256 751b8ced7db40f0a5b284d1763f4b1d03fb4a559f73277da8c389ca7502bb8bf.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-6.png-698903e9ee59fa93",
@@ -175980,7 +176151,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/6.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/6.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/6.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/6; both sides have SHA-256 bd47d5cd7bb3ed1fc17d30c4c405716c46246f359a276c56be8d5f0282ff33f5.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-7.png-3499b067aad7ec2d",
@@ -175989,7 +176169,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/7.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/7.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/7.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/7; both sides have SHA-256 945780fdf0e036b853ac844fdd9e2fc17bb5740098a6b48786c6f1389391b9a2.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-8.png-81117c3a762fc409",
@@ -175998,7 +176187,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/8.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/8.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/8.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/8; both sides have SHA-256 50577244ea9ba4406d6541eda6e042ec2f284bb1fce673293ae726faf0ab45cc.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-9.png-91396ac7076f5cd5",
@@ -176007,7 +176205,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/9.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/9.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/9.png at source line 1 is an exact byte-identical copy selected by the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/9; both sides have SHA-256 e09830ea78842c0b11d1e9f0e9be0fb697859177be7e6ab684363c0fc7ab2b20.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstoneemitter-underlay.png-caaadf1acf713741",
@@ -176016,7 +176223,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/redstoneemitter/underlay.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/redstoneemitter/underlay.png",
+      "decision": "D047",
+      "evidence": "Pinned redstoneemitter/underlay.png at source line 1 is an exact byte-identical copy selected beneath the production 0-15 signal renderer at gt6modern:block/legacy/cover/redstoneemitter/underlay; both sides have SHA-256 5951db3704bfc3346837196c66207e99e58a26e9079abfaa2376fb3e87962c37.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-redstonerepeater-off-front.png-76767ea485986e5b",
@@ -176466,7 +176682,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/shutter/inverted.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/shutter/inverted.png",
+      "decision": "D047",
+      "evidence": "Pinned shutter/inverted.png at source line 1 is an exact byte-identical copy selected by the production Shutter mode renderer at gt6modern:block/legacy/cover/shutter/inverted; both sides have SHA-256 f028857975fd9b231b9d4a79b5c2c18d6d95d41be6bbbecec85fa35ccb9a5db6.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-shutter-normal.png-b722d4c69ca5ea34",
@@ -176475,7 +176700,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/covers/shutter/normal.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/legacy/cover/shutter/normal.png",
+      "decision": "D047",
+      "evidence": "Pinned shutter/normal.png at source line 1 is an exact byte-identical copy selected by the production Shutter mode renderer at gt6modern:block/legacy/cover/shutter/normal; both sides have SHA-256 ba4629fca0823fc13e82ae33ecf3fded2fa23ec27f6b9ff8b47fecd8df9caadd.",
+      "testEvidence": [
+        "CoverBlockAssetResolutionLedgerTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "038-t128-assets-cover-blocks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-covers-statusdisplay-bottom-1_off.png-909eae4b2bda0f1e",
