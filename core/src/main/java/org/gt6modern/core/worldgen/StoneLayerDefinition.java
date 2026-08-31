@@ -48,9 +48,9 @@ public record StoneLayerDefinition(
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
-        if (!stoneBlock.equals(material.value()) && !noDeep) {
+        if (!stoneBlock.namespace().equals(material.value().namespace())) {
             throw new IllegalArgumentException(
-                "Stone layer material/host mismatch requires mNoDeep: " + layerId
+                "Stone layer material and fallback host must share a namespace: " + layerId
             );
         }
         if (!deepslateBlock.namespace().equals(stoneBlock.namespace())

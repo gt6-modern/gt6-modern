@@ -24,6 +24,7 @@ import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
+import org.gt6modern.neoforge.block.BushBlockEntity;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
@@ -39,8 +40,10 @@ public final class Gt6BlockEntities {
                 ),
                 null
             )
-        );
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
+        );    public static final Supplier<BlockEntityType<BushBlockEntity>> BUSH =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("bush", () -> new BlockEntityType<>(
+            BushBlockEntity::new, Set.of(Gt6Blocks.bushBlock()), null
+        ));    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("fluid_spring", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity::new,
             Set.of(Gt6Blocks.FLUID_SPRING.get()), null));

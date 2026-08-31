@@ -159,6 +159,13 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
                 // BlockItems have no blockstate: keep the legacy default meta 0/black explicit.
                 simpleBlockItem(block.get(), flowers[0]);
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
+                ModelFile model = models().cubeAll(path, mcLoc("block/stone"));
+                getVariantBuilder(bush).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(model).build()
+                );
+                simpleBlockItem(block.get(), model);
             } else {
                 simpleBlockWithItem(
                     block.get(), models().cubeAll(path, mcLoc("block/stone"))
