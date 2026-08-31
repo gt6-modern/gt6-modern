@@ -3737,7 +3737,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "interaction domain batch",
+      "decision": "T127G-MC-BUSH-BERRY",
       "id": "mc-bush-berry",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3745,8 +3745,8 @@
         "line": 633,
         "symbol": "bush berry"
       },
-      "rationale": "bush berry picking/maturity (D097(d))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3763,7 +3763,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "host-variant block batch",
+      "decision": "T127G-MC-SMALL-ORE-ALT-HOSTS",
       "id": "mc-small-ore-alt-hosts",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3771,8 +3771,8 @@
         "line": 800,
         "symbol": "WD.setSmallOre alt hosts"
       },
-      "rationale": "small-ore gravel/sand/netherrack/endstone host variants (D092(c))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3832,11 +3832,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
+      "DEFERRED-MACHINE": 5,
       "DEFERRED-MATERIAL": 38,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 39,
+      "MIGRATED_NOW": 41,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

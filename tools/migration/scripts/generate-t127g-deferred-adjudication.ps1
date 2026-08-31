@@ -512,9 +512,9 @@ $machines = @(
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
-  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
+  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BUSH-BERRY' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
-  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
+  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
   @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
 )
 foreach ($m in $machines) {
@@ -631,6 +631,20 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'T127G-MC-BUSH-BERRY migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-bush-berry' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-BUSH-BERRY'
+}).Count 1
+Assert-Count 'T127G-MC-BUSH-BERRY must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-bush-berry' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-SMALL-ORE-ALT-HOSTS'
+}).Count 1
+Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -651,10 +665,10 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with all four gem slices' $byRuling['MIGRATED_NOW'] 39
-Assert-Count 'DEFERRED-MATERIAL total after all four gem slices' $byRuling['DEFERRED-MATERIAL'] 38
-Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
+Assert-Count 'MIGRATED_NOW total after all four gem slices plus bush and small-ore alternate-host reconciliation' $byRuling['MIGRATED_NOW'] 41
+Assert-Count 'DEFERRED-MATERIAL total after all four gem slices and D118' $byRuling['DEFERRED-MATERIAL'] 38
+Assert-Count 'DEFERRED-MACHINE total after bush and small-ore alternate-host reconciliation with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 5
+Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End reclassification and L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 

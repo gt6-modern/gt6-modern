@@ -1011,7 +1011,17 @@ variant blockstate, exact legacy-colour cross model, and light level 15 —
 legacy 16 metas; D109) and bush (plains/woods; the
 core+spread+side geometry of WorldgenBushes with grass converting to
 dirt; the berry is the clean-install BushesGT default, string —
-CS.java L1590, D097(d)).
+CS.java L1590, D097(d)). T127G-MC-BUSH-BERRY keeps that existing bush
+identity and makes every generated core/side cell immediately mature
+(stage 3), matching `WorldgenBushes` L71-L94. Player-placed bushes start
+at stage 0. A server-only BlockEntity persists stage 0..3 and the legacy
+unsigned-byte-style 0..255 progress, checks growth every 128 ticks, and
+uses the exposed-sky plus rain bonus or covered light>9 gates from
+`MultiTileEntityBush` L126-L139. Mature right-click with a held item or
+empty hand gives 1+rng(2) String and resets only the stage; immature and
+repeat clicks are non-mutating and do not consume the reward RNG
+(`MultiTileEntityBush` L165-L180). Side-facing/support propagation remains
+deferred with the bush multi-tile geometry.
 
 **Biome mapping.** The legacy BIOMES_* name sets map onto 17
 `gt6modern:decor_biomes/*` tags through their vanilla 1.21.1

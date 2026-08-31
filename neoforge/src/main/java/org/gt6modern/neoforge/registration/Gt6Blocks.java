@@ -41,6 +41,7 @@ import org.gt6modern.core.transport.CompleteTransportCatalog;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
+import org.gt6modern.neoforge.block.BushBlock;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
@@ -286,6 +287,13 @@ public final class Gt6Blocks {
             ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path())
         );
         return block == null ? null : block.get();
+    }
+
+    /** The existing {@code gt6modern:bush} identity with berry behavior. */
+    public static BushBlock bushBlock() {
+        return (BushBlock) decorBlock(
+            org.gt6modern.core.worldgen.OverworldSurfacePlants.Kind.BUSH.blockId()
+        );
     }
 
     /** The surface-water fluid block for a core catalog id, or null. */
@@ -807,8 +815,9 @@ public final class Gt6Blocks {
      * T127G task 10 (D097): the W-G/H decoration block family. The log
      * blocks are {@code RotatedPillarBlock}s so the ground-log axis cases
      * and tree trunks keep their orientation; everything else is a plain
-     * block (the bush multi-tile geometry and the glowtus light assets
-     * are deferred domains, D097). Hardness follows the legacy families:
+     * block (the bush multi-tile side geometry remains deferred; berry
+     * maturity/picking is supplied by {@link BushBlock}). Hardness follows
+     * the legacy families:
      * logs/leaves ride the vanilla wood/leaves tiers, sands/peat the
      * shovel tiers, prismarine the stone tier.
      */
@@ -863,10 +872,18 @@ public final class Gt6Blocks {
                 Gt6ModernCore.MOD_ID, "glowtus"), glowtus) != null) {
             throw new IllegalStateException("Duplicate glowtus Block");
         }
-        // Bush (MTE 32759; geometry/berry behavior deferred, D097).
-        registerSimpleDecor(blocks, "bush",
-            BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
-                .sound(SoundType.GRASS).noOcclusion());
+        // Bush (MTE 32759): same existing identity, now with berry maturity/picking.
+        Supplier<Block> bush = Gt6Registries.BLOCKS.register(
+            "bush",
+            () -> new BushBlock(
+                BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
+                    .sound(SoundType.GRASS).noOcclusion()
+            )
+        );
+        if (blocks.put(ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "bush"), bush) != null) {
+            throw new IllegalStateException("Duplicate bush Block");
+        }
         return Collections.unmodifiableMap(blocks);
     }
 
