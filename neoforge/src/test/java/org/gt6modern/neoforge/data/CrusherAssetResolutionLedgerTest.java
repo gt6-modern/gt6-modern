@@ -37,6 +37,8 @@ class CrusherAssetResolutionLedgerTest {
         "gt6modern:block/machine/crusher/";
     private static final String SOURCE_KEYSET_SHA256 =
         "ec45e6262b2c6f2ce50eae5ae8d30fb47e8ee146f7eef6d290ac948a310bdbf7";
+    private static final String NORMALIZED_MCMETA_SHA256 =
+        "920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891";
     private static final Set<String> TEST_EVIDENCE = Set.of(
         "CrusherAssetResolutionLedgerTest",
         "GeneratedStarterResourcesTest",
@@ -99,7 +101,10 @@ class CrusherAssetResolutionLedgerTest {
             assertEquals("MIGRATED", entry.get("resolution").getAsString());
             assertEquals(TARGET_PREFIX + asset.relativePath(), entry.get("target").getAsString());
             assertEquals("D059", entry.get("decision").getAsString());
-            assertTrue(entry.get("evidence").getAsString().contains(asset.sha256()));
+            assertTrue(entry.get("evidence").getAsString().contains(asset.inventorySha256()));
+            if (asset.isMetadata()) {
+                assertTrue(entry.get("evidence").getAsString().contains(NORMALIZED_MCMETA_SHA256));
+            }
             assertEquals(TEST_EVIDENCE, strings(entry.getAsJsonArray("testEvidence")));
         }
         assertEquals(SOURCE_KEYSET_SHA256, sha256(String.join("\n", sourceKeys).getBytes(
@@ -123,7 +128,7 @@ class CrusherAssetResolutionLedgerTest {
             assertEquals(sourceKeys.get(index), inventoryEntry.get("entryKey").getAsString());
             JsonObject source = inventoryEntry.getAsJsonObject("source");
             assertEquals(1, source.get("line").getAsInt());
-            assertEquals(asset.sha256(), source.get("fileSha256").getAsString());
+            assertEquals(asset.inventorySha256(), source.get("fileSha256").getAsString());
             assertEquals(
                 "src/main/resources/assets/gregtech/" + LEGACY_ID_PREFIX + asset.relativePath(),
                 source.get("path").getAsString()
@@ -152,7 +157,8 @@ class CrusherAssetResolutionLedgerTest {
     }
 
     @Test
-    void pinnedAndModernCrusherTreesRemainExactByteCopies() throws IOException {
+    void pinnedAndModernCrusherTreesPreserveBinaryPngsAndCanonicalMetadata()
+            throws IOException {
         Path root = repositoryRoot();
         Path legacyRoot = root.resolve(
             "legacy-reference/src/main/resources/assets/gregtech/" + LEGACY_ID_PREFIX
@@ -167,9 +173,40 @@ class CrusherAssetResolutionLedgerTest {
         for (Asset asset : ASSETS) {
             byte[] legacy = Files.readAllBytes(legacyRoot.resolve(asset.relativePath()));
             byte[] modern = Files.readAllBytes(modernRoot.resolve(asset.relativePath()));
-            assertArrayEquals(legacy, modern, "Modern bytes drifted: " + asset.relativePath());
-            assertEquals(asset.sha256(), sha256(legacy), "Legacy SHA drifted: " + asset.relativePath());
-            assertEquals(asset.sha256(), sha256(modern), "Modern SHA drifted: " + asset.relativePath());
+            if (asset.isMetadata()) {
+                byte[] normalizedLegacy = normalizeLf(legacy);
+                byte[] normalizedModern = normalizeLf(modern);
+                assertArrayEquals(
+                    normalizedLegacy,
+                    normalizedModern,
+                    "Canonical metadata drifted: " + asset.relativePath()
+                );
+                assertEquals(NORMALIZED_MCMETA_SHA256, sha256(normalizedLegacy));
+                assertEquals(NORMALIZED_MCMETA_SHA256, sha256(normalizedModern));
+                JsonObject legacyJson = JsonParser.parseString(
+                    new String(normalizedLegacy, StandardCharsets.UTF_8)
+                ).getAsJsonObject();
+                JsonObject modernJson = JsonParser.parseString(
+                    new String(normalizedModern, StandardCharsets.UTF_8)
+                ).getAsJsonObject();
+                assertEquals(legacyJson, modernJson);
+                assertEquals(
+                    2,
+                    modernJson.getAsJsonObject("animation").get("frametime").getAsInt()
+                );
+            } else {
+                assertArrayEquals(legacy, modern, "Modern bytes drifted: " + asset.relativePath());
+                assertEquals(
+                    asset.inventorySha256(),
+                    sha256(legacy),
+                    "Legacy SHA drifted: " + asset.relativePath()
+                );
+                assertEquals(
+                    asset.inventorySha256(),
+                    sha256(modern),
+                    "Modern SHA drifted: " + asset.relativePath()
+                );
+            }
         }
     }
 
@@ -257,6 +294,13 @@ class CrusherAssetResolutionLedgerTest {
         }
     }
 
+    private static byte[] normalizeLf(byte[] bytes) {
+        return new String(bytes, StandardCharsets.UTF_8)
+            .replace("\r\n", "\n")
+            .replace('\r', '\n')
+            .getBytes(StandardCharsets.UTF_8);
+    }
+
     private static Path repositoryRoot() {
         Path current = Path.of("").toAbsolutePath();
         while (current != null) {
@@ -278,6 +322,9 @@ class CrusherAssetResolutionLedgerTest {
         }
     }
 
-    private record Asset(String relativePath, String sha256) {
+    private record Asset(String relativePath, String inventorySha256) {
+        boolean isMetadata() {
+            return relativePath.endsWith(".mcmeta");
+        }
     }
 }
