@@ -690,10 +690,13 @@ noise frequencies. The ported `StoneLayerNoise` is bit-identical to
 mismatches; the CELL_3D gradient table was extracted from the legacy source
 programmatically, not hand-transcribed).
 
-First slice (8 rock types): basalt, andesite, marble, limestone,
-granite_black, granite_red, granite, diorite — legacy first-appearance order
-of the own-identity `BlocksGT.*` entries, covering the basaltic/chalky/
-granite groups. Komatiite/Kimberlite and the schist/shale/slate/quartzite
+First body slice registered 8 rock families: basalt, andesite, marble,
+limestone, granite_black, granite_red, granite and diorite. The Granite
+remainder audit later corrected the list identity: pinned L367 is semantic
+sulfur with a Granite fallback, not a separate plain-Granite layer. The
+Granite material/block remains the required fallback host, while only
+`granite_sulfur` owns that source row. Komatiite/Kimberlite and the
+schist/shale/slate/quartzite
 tails plus the ~115 mod-hosted or vanilla-stone-collapsed entries stay with
 the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
@@ -758,8 +761,12 @@ per-layer config gating. W-F4/PR #21 already activates the 1/100 random-small-
 gem fallback through the production selector/orchestrator path.
 
 D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
-(L371) entries, bringing this slice from 27 to 29 definitions without
-inventing sulfur/lignite stone blocks. The raw layer identity remains sulfur
+(L371) entries without inventing sulfur/lignite stone blocks. The Granite
+remainder audit subsequently removes the obsolete plain-Granite placeholder
+that had double-counted L367 and restores the two clean-install-ready fallback
+shares at L343/L358. The result is 30 definitions over 30 unique legacy source
+rows (the pre-audit state was 29 definitions over only 28 unique rows). The
+raw layer identity remains sulfur
 or lignite above the noDeep boundary, but initial seven-window slots replace
 either entry with the DEEPSLATE sentinel unconditionally and rolling slots do
 so only when their candidate Y is strictly below 24 (WorldgenStoneLayers
@@ -864,7 +871,7 @@ surface rocks generated.
 
 ## Stone-layer balance + fluid springs (task 9, D096)
 
-The layer list grows 8 → 27 entries (a two-slice concatenation with per-family legacy order kept inside each slice; fix-round I-2 adds the L299 limestone entry). Legacy frequency is
+The layer list originally grew 8 → 27 entries (a two-slice concatenation with per-family legacy order kept inside each slice; fix-round I-2 adds the L299 limestone entry). The later Granite audit corrects the initial L367 placeholder and restores L343/L358 as described above. Legacy frequency is
 entry share with no weight field, and many of the 123 legacy entries share one
 rock material — so duplicate materials became legal in the modern
 `StoneLayerDefinition`, each entry distinguished by a suffixed layer id

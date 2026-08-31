@@ -31,7 +31,7 @@ public final class SchistStoneLayerAuditCatalog {
         "d83dc89de9505eea32ad299764ea09c5f025a60b";
 
     /** Existing grouped-ledger totals; this audit is a classified subset, not a split. */
-    public static final int GROUPED_LAYER_ADD_REMAINDER = 77;
+    public static final int GROUPED_LAYER_ADD_REMAINDER = 76;
     public static final int GROUPED_INTERFACE_DIRECTION_REMAINDER = 31;
     public static final int GROUPED_INLINE_SITE_REMAINDER = 85;
 
@@ -226,7 +226,7 @@ public final class SchistStoneLayerAuditCatalog {
 
     static {
         validateCatalog(ENTRIES);
-        if (46 + GROUPED_LAYER_ADD_REMAINDER != 123
+        if (47 + GROUPED_LAYER_ADD_REMAINDER != 123
             || 9 + GROUPED_INTERFACE_DIRECTION_REMAINDER != 40
             || 71 + GROUPED_INLINE_SITE_REMAINDER != 156) {
             throw new IllegalStateException("Stone-layer aggregate remainder conservation failed");
