@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.tools.migration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.gt6modern.core.recipe.rule.HandlerCraftingRuleCatalog;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class HandlerRecipeRuleAuditGeneratorTest {
+    @Test
+    void trackedAuditIsDeterministicAndKeepsOneToYNonTerminal() throws IOException {
+        Path root = repoRoot();
+        String generated = HandlerRecipeRuleAuditGenerator.generate(root, legacyRoot(), legacyCommit(root));
+        assertEquals(Files.readString(root.resolve(HandlerRecipeRuleAuditGenerator.OUTPUT), StandardCharsets.UTF_8), generated);
+
+        // Regression guard (CONVENTIONS 8.5, .gitattributes *.json eol=lf): the
+        // tracked audit is LF-only regardless of OS defaults, so generation must
+        // never embed the platform line separator.
+        assertFalse(generated.contains("\r"),
+            "rendered audit must use LF only, found CR (System.lineSeparator leak)");
+        JsonObject audit = JsonParser.parseString(generated).getAsJsonObject();
+        assertEquals(64, audit.get("sourceEntryCount").getAsInt());
+        assertEquals(64, audit.get("ruleCount").getAsInt());
+        assertEquals(38, audit.get("runtimeRuleCount").getAsInt());
+        assertEquals(26, audit.get("auditOnlyRuleCount").getAsInt());
+        assertEquals("NOT_MODELED", audit.getAsJsonObject("auditOnlyBlocker")
+            .get("legacyEmptySlotModuloSelector").getAsString());
+        assertFalse(audit.getAsJsonObject("auditOnlyBlocker").get("terminalEligible").getAsBoolean());
+        assertEquals(26, audit.getAsJsonObject("auditOnlyBlocker").getAsJsonArray("sourceLines").size());
+    }
+
+    @Test
+    void alteredPinnedSourceFailsParity(@TempDir Path temp) throws IOException {
+        Path target = temp.resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE);
+        Files.createDirectories(target.getParent());
+        String source = Files.readString(
+            legacyRoot().resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE), StandardCharsets.UTF_8
+        ).replace(
+            "AdvancedCraftingXToY(ingot                   ,  2, billet                    , 3, F)",
+            "AdvancedCraftingXToY(ingot                   ,  2, billet                    , 2, F)"
+        );
+        Files.writeString(target, source, StandardCharsets.UTF_8);
+        assertThrows(IllegalStateException.class, () -> HandlerRecipeRuleAuditGenerator.generate(
+            repoRoot(), temp, legacyCommit(repoRoot())
+        ));
+    }
+
+    private static Path repoRoot() {
+        return Path.of(System.getProperty("gt6modern.repoRoot"));
+    }
+
+    private static Path legacyRoot() {
+        return Path.of(System.getProperty("gt6modern.handlerLegacyRoot"));
+    }
+
+    private static String legacyCommit(Path root) throws IOException {
+        return Files.readString(root.resolve("gradle.properties"), StandardCharsets.UTF_8).lines()
+            .filter(line -> line.startsWith("legacy_reference_commit="))
+            .map(line -> line.substring("legacy_reference_commit=".length()).trim())
+            .findFirst().orElseThrow();
+    }
+}
