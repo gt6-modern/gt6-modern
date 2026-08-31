@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21297,
+    "unreviewedTotal": 21281,
     "machineDecided": 212,
-    "needsHuman": 21085,
+    "needsHuman": 21069,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19463,
+      "assets": 19447,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -25160,118 +25160,6 @@
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_rotation-overlay_active-side.png-f03c89b209a55c0d",
       "category": "assets",
       "legacyId": "textures/blocks/machines/engines/kinetic_rotation/overlay_active/side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-back.png-6e3a33648c7bf403",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-cage.png-ed57f45738540480",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/cage.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine.png-f0ecfaaffeaa979b",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/engine.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine_hull.png-73209fca62ee100f",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/engine_hull.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-front.png-ca855ebdda46b338",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe.png-7db2d9e301ea9058",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/pipe.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe_side.png-54f6a975910452ed",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/pipe_side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-side.png-1dec11777a587611",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-back.png-77dcd843b3abb229",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-cage.png-1eeaacbcc246cbe9",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/cage.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine.png-2723ad907de2a0f6",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/engine.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine_hull.png-c54255567b88eb88",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/engine_hull.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-front.png-90cd577e15f31ce2",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe.png-1291d837691b2141",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/pipe.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe_side.png-c323e2c049a0d047",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/pipe_side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-side.png-edda147d5d25ccbd",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/side.png",
       "kind": "asset-file",
       "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
     },
