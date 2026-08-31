@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "batchId": "045-t128-assets-colored-clay",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-ASSET-COLORED-CLAY",
+  "domain": "The four D105 colored-clay block textures imported from the pinned CLAY_BLUE, CLAY_BROWN, CLAY_WHITE and CLAY_YELLOW assets",
+  "audit": {
+    "inventoryCount": 4,
+    "resolvedCount": 4,
+    "unreviewedCount": 0,
+    "classification": "EXACT_PINNED_ASSET_MIGRATION"
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-clay_blue.png-a40a3a248b14f408",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/blue_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_BLUE.png unchanged as textures/block/blue_clay.png; both files are 444 bytes with SHA-256 4c2a70debbcf819e5318da77df4d2d58d3a1bb0cfe4b566519e720c46355fe04, and the generated blue_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-clay_brown.png-7af2e4e247143b41",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/brown_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_BROWN.png unchanged as textures/block/brown_clay.png; both files are 505 bytes with SHA-256 da41a22d561d56ab77557c3aba8c8dee8e659dd7fe4fe57db9297a00c96323a0, and the generated brown_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-clay_white.png-047447d2c44755fc",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/white_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_WHITE.png unchanged as textures/block/white_clay.png; both files are 413 bytes with SHA-256 e39c4fb3660f6c000390c06498a70010ef6f3594b6232b754cb39f891953beb1, and the generated white_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-clay_yellow.png-aa897470f7d49c1f",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/yellow_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_YELLOW.png unchanged as textures/block/yellow_clay.png; both files are 428 bytes with SHA-256 3fb4ce6729fd5ca99dcd64d7cbf22de82b59caa3e833736fdeb33672b543a67c, and the generated yellow_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ]
+    }
+  ]
+}
