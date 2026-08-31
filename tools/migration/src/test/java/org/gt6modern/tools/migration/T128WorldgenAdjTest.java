@@ -104,6 +104,22 @@ class T128WorldgenAdjTest {
         assertTrue(actual.stream().anyMatch(k -> k.contains("pfaa")), "PFAA drafts");
     }
 
+    /** R5: the four T103 starter veins cite T103, not D089. */
+    @Test
+    void r5T103StarterVeinsCarryT103Provenance() throws IOException {
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            String legacyId = row.get("legacyId").getAsString();
+            if (legacyId.equals("ore.large.iron") || legacyId.equals("ore.large.copper")
+                    || legacyId.equals("ore.large.gold") || legacyId.equals("ore.large.cassiterite")) {
+                assertTrue(row.has("decision")
+                        && row.get("decision").getAsString().equals("T103"),
+                    () -> legacyId + " must cite T103 (starter surrogate veins), not D089");
+            }
+        }
+    }
+
     private static JsonObject load(String relative) throws IOException {
         return JsonParser.parseString(Files.readString(
             ROOT.resolve(relative), StandardCharsets.UTF_8

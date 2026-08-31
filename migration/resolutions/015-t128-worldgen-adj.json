@@ -85,7 +85,7 @@
     {
       "sourceEntryKey": "worldgen/ocean.prismacorals-4c005fd48a21f020",
       "resolution": "MIGRATED",
-      "target": "gt6modern:overworld_surface_waters",
+      "target": "gt6modern:overworld_decor",
       "decision": "D097",
       "evidence": "Overworld registration ocean.prismacorals (Loader_Worldgen.java L580) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
@@ -576,11 +576,10 @@
       "sourceEntryKey": "worldgen/ore.large.cassiterite-c2bd7f4128bfef8f",
       "resolution": "MIGRATED",
       "target": "gt6modern:starter_overworld_ore_veins",
-      "decision": "D089",
-      "evidence": "Overworld registration ore.large.cassiterite (Loader_Worldgen.java L906) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "decision": "T103",
+      "evidence": "Overworld large-vein registration is part of the T103 starter veins (migrated before D089; cassiterite maps to the T103 tin surrogate); modern catalog gt6modern:starter_overworld_ore_veins. R5 provenance correction - D089 covered the later 24-vein batch, not the T103 four.",
       "testEvidence": [
         "StarterOverworldOreVeinsTest",
-        "OreVeinPlacementPlannerTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -600,11 +599,10 @@
       "sourceEntryKey": "worldgen/ore.large.copper-228e4fd13f637c99",
       "resolution": "MIGRATED",
       "target": "gt6modern:starter_overworld_ore_veins",
-      "decision": "D089",
-      "evidence": "Overworld registration ore.large.copper (Loader_Worldgen.java L916) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "decision": "T103",
+      "evidence": "Overworld large-vein registration is part of the T103 starter veins (migrated before D089; cassiterite maps to the T103 tin surrogate); modern catalog gt6modern:starter_overworld_ore_veins. R5 provenance correction - D089 covered the later 24-vein batch, not the T103 four.",
       "testEvidence": [
         "StarterOverworldOreVeinsTest",
-        "OreVeinPlacementPlannerTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -648,11 +646,10 @@
       "sourceEntryKey": "worldgen/ore.large.gold-572129bd37361f34",
       "resolution": "MIGRATED",
       "target": "gt6modern:starter_overworld_ore_veins",
-      "decision": "D089",
-      "evidence": "Overworld registration ore.large.gold (Loader_Worldgen.java L903) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "decision": "T103",
+      "evidence": "Overworld large-vein registration is part of the T103 starter veins (migrated before D089; cassiterite maps to the T103 tin surrogate); modern catalog gt6modern:starter_overworld_ore_veins. R5 provenance correction - D089 covered the later 24-vein batch, not the T103 four.",
       "testEvidence": [
         "StarterOverworldOreVeinsTest",
-        "OreVeinPlacementPlannerTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -672,11 +669,10 @@
       "sourceEntryKey": "worldgen/ore.large.iron-d9e741e9b643aa14",
       "resolution": "MIGRATED",
       "target": "gt6modern:starter_overworld_ore_veins",
-      "decision": "D089",
-      "evidence": "Overworld registration ore.large.iron (Loader_Worldgen.java L915) is part of the largeVeins slice migrated by D089; modern catalog gt6modern:starter_overworld_ore_veins. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
+      "decision": "T103",
+      "evidence": "Overworld large-vein registration is part of the T103 starter veins (migrated before D089; cassiterite maps to the T103 tin surrogate); modern catalog gt6modern:starter_overworld_ore_veins. R5 provenance correction - D089 covered the later 24-vein batch, not the T103 four.",
       "testEvidence": [
         "StarterOverworldOreVeinsTest",
-        "OreVeinPlacementPlannerTest",
         "T128WorldgenAdjTest"
       ]
     },
@@ -1542,7 +1538,7 @@
     {
       "sourceEntryKey": "worldgen/river.magnetite-22a114168402861f",
       "resolution": "MIGRATED",
-      "target": "gt6modern:overworld_surface_waters",
+      "target": "gt6modern:overworld_surface_rocks",
       "decision": "D097",
       "evidence": "Overworld registration river.magnetite (Loader_Worldgen.java L581) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
@@ -1590,7 +1586,7 @@
     {
       "sourceEntryKey": "worldgen/swamp.turf-c813314ec457b493",
       "resolution": "MIGRATED",
-      "target": "gt6modern:overworld_surface_waters",
+      "target": "gt6modern:overworld_turf",
       "decision": "D097",
       "evidence": "Overworld registration swamp.turf (Loader_Worldgen.java L582) is part of the waterDecor slice migrated by D097; modern catalog gt6modern:overworld_surface_waters. Verified against worldgen-audit dims and the pinned Loader_Worldgen registration line.",
       "testEvidence": [
