@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-assets-machine-steam-engine",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-back.png-6e3a33648c7bf403",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/back.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/back.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the south face.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-cage.png-ed57f45738540480",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/cage.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/cage.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately leaves cage motion unrendered because the pinned active legacy renderer does not consume piston phase; this resolution claims the imported asset, not unsupported moving geometry.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine_hull.png-73209fca62ee100f",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/engine_hull.png",
+      "decision": "D059-D060",
+      "evidence": "T111-T112 copy the pinned non-logo CC0 colored/engine_hull.png byte-for-byte; all three generated visual-state models bind it as the static front status base around the dynamic energy core.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine.png-f0ecfaaffeaa979b",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/engine.png",
+      "decision": "D060",
+      "evidence": "T112 copies the pinned non-logo CC0 colored/engine.png byte-for-byte and BronzeSteamEngineDynamicRenderer binds it to the server-synchronized 32-band stored-KU color core.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest", "SteamEngineVisualBandsTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-front.png-ca855ebdda46b338",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/front.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/front.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the north face.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe_side.png-54f6a975910452ed",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/pipe_side.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/pipe_side.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe.png-7db2d9e301ea9058",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/pipe.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/pipe.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-side.png-1dec11777a587611",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/side.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/side.png byte-for-byte; every generated stopped/ready/running model binds it to down, up, west and east faces and as the particle texture.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-back.png-77dcd843b3abb229",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/back.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/back.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the south overlay face.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-cage.png-1eeaacbcc246cbe9",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/cage.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/cage.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately leaves cage motion unrendered because the pinned active legacy renderer does not consume piston phase; this resolution claims the imported asset, not unsupported moving geometry.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine_hull.png-c54255567b88eb88",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/engine_hull.png",
+      "decision": "D059-D060",
+      "evidence": "T111-T112 copy the pinned non-logo CC0 overlay/engine_hull.png byte-for-byte; all three generated visual-state models bind it as the static front status overlay around the dynamic energy core.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine.png-2723ad907de2a0f6",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/engine.png",
+      "decision": "D060",
+      "evidence": "T112 copies the pinned non-logo CC0 overlay/engine.png byte-for-byte and BronzeSteamEngineDynamicRenderer binds it over the server-synchronized 32-band stored-KU color core.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest", "SteamEngineVisualBandsTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-front.png-90cd577e15f31ce2",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/front.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/front.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the north overlay face.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe_side.png-c323e2c049a0d047",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/pipe_side.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/pipe_side.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe.png-1291d837691b2141",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/pipe.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/pipe.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-side.png-edda147d5d25ccbd",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/side.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/side.png byte-for-byte; every generated stopped/ready/running model binds it to down, up, west and east overlay faces.",
+      "testEvidence": ["T128SteamEngineAssetResolutionTest", "GeneratedStarterResourcesTest"]
+    }
+  ]
+}
