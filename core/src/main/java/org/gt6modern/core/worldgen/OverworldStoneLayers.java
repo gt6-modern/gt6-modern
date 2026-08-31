@@ -43,6 +43,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * Dioptase L286 inline site remain material-deferred. The Diorite remainder restores the L385 Mineralogy-hosted entry as its own frequency share: when Mineralogy is absent, the legacy constructor falls back to the registered GT Diorite block. Other layer tails remain deferred.</p>
  * clean-install Basalt fallback shares from L232-L236 in exact legacy order.
  * Bare entries whose GT6 fallback host is unregistered are still deferred,
+ * 27-entry D096 slice. The T127G Andesite remainder audit restores L260 as
+ * its own clean-install fallback share; its optional PFAA host adapter stays
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -95,6 +97,14 @@ public final class OverworldStoneLayers {
             site("grossular", 32, 16, 48),
             // L251 Chromite U8 32-64
             site("chromite", 8, 32, 64)),
+        // L260 Andesite (PFAA strongStone 0 host -> Andesite fallback).
+        // The optional PFAA host/cobble adapter remains deferred, but legacy
+        // StoneLayer L85-L93 gives this registration its own clean-install
+        // Andesite frequency share.
+        entry(
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().modernLayerId(),
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().semanticMaterial()
+        ),
         // L261 Andesite (UB igneousStone 3+8 host -> Andesite fallback):
         // L262 Bromargyrite U8 0-32: material not registered -> the only
         // site is deferred (D096); the entry still migrates for its
