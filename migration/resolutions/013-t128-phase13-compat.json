@@ -1117,7 +1117,7 @@
       "sourceEntryKey": "worldgen/worldgenaetherrocks-21bf913efdc659d8",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAetherRocks lives in the foreign-dimension package aether (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenAetherRocks lives in the foreign-dimension package aether (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1127,7 +1127,7 @@
       "sourceEntryKey": "worldgen/worldgenalfheimrocks-5b2f8da8216d2af0",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAlfheimRocks lives in the foreign-dimension package alfheim (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenAlfheimRocks lives in the foreign-dimension package alfheim (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1137,7 +1137,7 @@
       "sourceEntryKey": "worldgen/worldgenerebusrocks-8eae8c68ffc19862",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenErebusRocks lives in the foreign-dimension package erebus (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenErebusRocks lives in the foreign-dimension package erebus (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1147,7 +1147,7 @@
       "sourceEntryKey": "worldgen/worldgenmarsrocks-49a83b9184f2b92d",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMarsRocks lives in the foreign-dimension package mars (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenMarsRocks lives in the foreign-dimension package mars (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1157,7 +1157,7 @@
       "sourceEntryKey": "worldgen/worldgenmoonrocks-628cc4c9868cfafb",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMoonRocks lives in the foreign-dimension package moon (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenMoonRocks lives in the foreign-dimension package moon (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1167,7 +1167,7 @@
       "sourceEntryKey": "worldgen/worldgenplanetrocks-3f682c1f5f73405f",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenPlanetRocks lives in the foreign-dimension package planets (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenPlanetRocks lives in the foreign-dimension package planets (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
