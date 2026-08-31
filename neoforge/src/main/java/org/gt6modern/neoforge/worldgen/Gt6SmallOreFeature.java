@@ -27,9 +27,10 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * remapped bands; D099's Nether catalog stores the legacy Y values verbatim.
  * Small ores have no probability gate, no weight competition and no grid —
  * they are the early-game acquisition path. Blocks resolve host-aware through
- * the stone/deepslate carriers used by the Overworld and bedrock-trail lanes,
- * or through D099's three exact-Netherrack carriers. Any other host, including
- * air above the Nether terrain body, Basalt and Blackstone, is skipped.</p>
+ * the catalog-owned stone/deepslate carriers and the exact vanilla Gravel,
+ * Sand, Netherrack and End Stone alternate lanes. Eligibility stays derived
+ * from the reviewed catalogs; air, tags, Red Sand, Sandstone, Basalt,
+ * Blackstone and wrong catalog-host combinations are skipped.</p>
  */
 public final class Gt6SmallOreFeature extends Feature<Gt6SmallOreFeatureConfiguration> {
     private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;

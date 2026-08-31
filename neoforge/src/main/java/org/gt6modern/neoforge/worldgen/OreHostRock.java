@@ -5,6 +5,10 @@ package org.gt6modern.neoforge.worldgen;
 public enum OreHostRock {
     STONE,
     DEEPSLATE,
+    /** T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla gravel. */
+    GRAVEL,
+    /** T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla sand, not red sand. */
+    SAND,
     /** T127G-W-I1 (D099): exact vanilla netherrack, never a broad Nether tag. */
     NETHERRACK,
     /** T127G-W-END (D122; renumbers the void predeclared D103): exact
