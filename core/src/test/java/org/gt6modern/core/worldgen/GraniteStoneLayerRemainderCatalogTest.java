@@ -141,7 +141,7 @@ class GraniteStoneLayerRemainderCatalogTest {
         int migratedInlineSites = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(123, migratedLayers + 93);
+        assertEquals(123, migratedLayers + 76);
         assertEquals(40, migratedInterfaces + 31);
         assertEquals(156, migratedInlineSites + 85);
     }

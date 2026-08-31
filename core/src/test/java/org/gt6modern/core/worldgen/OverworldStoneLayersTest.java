@@ -33,7 +33,7 @@ class OverworldStoneLayersTest {
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
-                "granite_black", "granite_red", "granite", "diorite",
+                "granite_black", "granite_black_igneous_9", "granite_red", "granite_red_min_granite", "diorite",
                 "diorite_mineralogy",
                 "basalt_hbm", "basalt_igneous_5", "basalt_primary",
                 "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary",
