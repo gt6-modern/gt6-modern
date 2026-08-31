@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "batchId": "046-t128-assets-glowtus",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-ASSET-GLOWTUS",
+  "domain": "D109 exact Glowtus colour assets",
+  "runtimeReadyCount": 16,
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_black.png-f31d580a57470d24",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/black.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BLACK.png and the modern black texture are byte-identical at SHA-256 862ccd951d8521a36a449035457343cd57a616bb0361be5bdca7fc2b346c18ba; generated Glowtus state 0 uses its dedicated black cross model and the BlockItem default is black.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_blue.png-0a12fed7128328b4",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/blue.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BLUE.png and the modern blue texture are byte-identical at SHA-256 a2490641e78642e21e6934395ca6d2e07d7bf4be736a05d1c5d787d19bf931c9; generated Glowtus state 4 uses its dedicated blue cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_brown.png-2134e900dadaf357",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/brown.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BROWN.png and the modern brown texture are byte-identical at SHA-256 f36b9d1dd7740bc1b84e78be3d4388ddaa4b33a8449014a1b9b618f3e5e2fd3f; generated Glowtus state 3 uses its dedicated brown cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_cyan.png-2a409d4e7faedcdf",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/cyan.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_CYAN.png and the modern cyan texture are byte-identical at SHA-256 09dd946b27258f0718a6db15f30c7c387c4dcf3fc3105087ca5a310caba9b894; generated Glowtus state 6 uses its dedicated cyan cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_gray.png-eeb2fef3000a81e4",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/gray.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_GRAY.png and the modern gray texture are byte-identical at SHA-256 93cd63048436a25c3a096cce38d7df54485a93e8af6a3aecbceff3e9a44c08f4; generated Glowtus state 8 uses its dedicated gray cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_green.png-c7b49d06cdc7d101",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/green.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_GREEN.png and the modern green texture are byte-identical at SHA-256 52986651284823b3f253cbd6a7165c3ed8fb2ecee8567cb4b38e043ee32e48f7; generated Glowtus state 2 uses its dedicated green cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_blue.png-74d23c7b47e83f06",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/light_blue.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIGHT_BLUE.png and the modern light_blue texture are byte-identical at SHA-256 a719b4209aab347aad33eb1c4a1837c96dd3e0417927085a3a4b818c1d925eff; generated Glowtus state 12 uses its dedicated light_blue cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_gray.png-96cefcc2b3a77a9c",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/light_gray.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIGHT_GRAY.png and the modern light_gray texture are byte-identical at SHA-256 f543df2d480bec55486f70f6aa09f5659787272c6f6e65a713643ed557f5c470; generated Glowtus state 7 uses its dedicated light_gray cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_lime.png-7ce35e5ddaccbc03",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/lime.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIME.png and the modern lime texture are byte-identical at SHA-256 70ded381419441ee4dee76b2381f501528b3a82e87b34c7adc914ea54692ddd6; generated Glowtus state 10 uses its dedicated lime cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_magenta.png-bad9a64224a8480a",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/magenta.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_MAGENTA.png and the modern magenta texture are byte-identical at SHA-256 195e2827790fcddff190b4bd0ba28290773b5272f5413614cd83ac86396070b7; generated Glowtus state 13 uses its dedicated magenta cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_orange.png-e28351508e67199b",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/orange.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_ORANGE.png and the modern orange texture are byte-identical at SHA-256 b4ce4f7761ca4f22270d8a1131f5706be7096d6cd273f0e3f1795e47137fc284; generated Glowtus state 14 uses its dedicated orange cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_pink.png-edf78c8790ddd7f0",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/pink.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_PINK.png and the modern pink texture are byte-identical at SHA-256 27699752c7a59bbc5702564129f58a471896116e9d6493176a73fa46d84b4745; generated Glowtus state 9 uses its dedicated pink cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_purple.png-162050cc0f07d7ed",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/purple.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_PURPLE.png and the modern purple texture are byte-identical at SHA-256 5f9e2f8df7dcc8b3713c4df31682b8340b9928707c5813c5ceda5ad97c74ac37; generated Glowtus state 5 uses its dedicated purple cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_red.png-9c28df708aa99bd1",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/red.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_RED.png and the modern red texture are byte-identical at SHA-256 905791fa84f360b0c34e5baddfcc43455a6206cf20864d84b154a05cb3fc6b4d; generated Glowtus state 1 uses its dedicated red cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_white.png-f65942197da99f15",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/white.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_WHITE.png and the modern white texture are byte-identical at SHA-256 4fd8e422eba637edacfee6259056dda4cf653262df70644e87eaa4ca2b5e9540; generated Glowtus state 15 uses its dedicated white cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_yellow.png-98b90471864da347",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/yellow.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_YELLOW.png and the modern yellow texture are byte-identical at SHA-256 724da7d31c0c1795a8cb815950a69c4f9bb0c97176ff9b824a43866547bd557a; generated Glowtus state 11 uses its dedicated yellow cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ]
+    }
+  ]
+}
