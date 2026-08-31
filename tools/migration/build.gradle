@@ -215,6 +215,26 @@ def verifyProgressionReport = tasks.register('verifyProgressionReport', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateT128Triage', JavaExec) {
+    group = 'migration'
+    description = 'Generates the deterministic T128 UNREVIEWED triage (machine decisions + needs-human).'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.T128TriageGenerator'
+    args 'generate',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyT128Triage = tasks.register('verifyT128Triage', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T128 triage artifact is current.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.T128TriageGenerator'
+    args 'verify',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateSemanticCoverage', JavaExec) {
     group = 'migration'
     description = 'Generates the fail-closed T128 semantic coverage ledger.'
@@ -258,7 +278,8 @@ tasks.named('check') {
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
-        verifySemanticCoverage
+        verifySemanticCoverage,
+        verifyT128Triage
 }
 
 tasks.withType(JavaCompile).configureEach {
