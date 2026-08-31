@@ -367,7 +367,7 @@ Assert-Count 'vanilla L107-L207 foreign-conditional inline sites' $vanillaStoneR
 Assert-Count 'vanilla L107-L207 runtime-ready layers' $vanillaStoneRemainder.summary.runtimeReadyLayerAdds 0
 Assert-Count 'vanilla L107-L207 runtime-ready inline sites' $vanillaStoneRemainder.summary.runtimeReadyInlineSites 0
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
+  @{ id='sl-group-site-remainder';      count=88; what='stone-layer grouped site remainder (123 adds - 35 migrated); the L270-L295 audit conserves the old 94 as 6 newly migrated fallback shares + 2 material-deferred Chalk entries + 86 other remaining entries' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
@@ -378,7 +378,7 @@ foreach ($g in $grouped) {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
     $it.subgroups = @(
       [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
-      [ordered]@{ id='other-loader-worldgen-ranges'; count=69; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=63; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; six L270-L295 chalky fallback shares migrated by T127G stone-rem-chalky (94 - 6 = 88)' }
     )
   } elseif ($g.id -eq 'sl-group-inline-remainder') {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
@@ -390,9 +390,9 @@ foreach ($g in $grouped) {
   }
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+  $_.specialCase -eq 'grouped count lock: 88'
 }).Count 1
 Assert-Count 'L107-L207 grouped object count remains stable' @($items | Where-Object {
   $_.id -in @('sl-group-site-remainder', 'sl-group-inline-remainder') -and
