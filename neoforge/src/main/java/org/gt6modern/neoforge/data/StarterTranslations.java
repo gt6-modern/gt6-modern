@@ -2399,6 +2399,11 @@ public final class StarterTranslations {
             case "topaz" -> "托帕石";
             case "tanzanite" -> "坦桑石";
             case "blue_topaz" -> "蓝托帕石";
+            // T127G warm Jasper slice; canonical terms match the complete
+            // catalog's reviewed zh_cn material-name table.
+            case "red_jasper" -> "红碧玉";
+            case "ocean_jasper" -> "海洋碧玉";
+            case "rainforest_jasper" -> "雨林碧玉";
             case "mithril" -> "秘银";
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";

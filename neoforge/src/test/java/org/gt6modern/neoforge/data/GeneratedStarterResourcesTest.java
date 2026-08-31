@@ -146,6 +146,9 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // Aventurine-A adds 18 form + 18 ore-block keys minus the three
         // normal-stone ore/form registry-id overlaps = 33 canonical keys.
+        // Warm Jasper adds 18 form keys + 18 block keys, with the three
+        // normal-ore description ids shared by form/block views. Material
+        // names already belong to the complete T120 catalog language surface.
         int expected = 6_573 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

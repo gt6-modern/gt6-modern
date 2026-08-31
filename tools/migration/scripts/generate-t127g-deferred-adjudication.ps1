@@ -23,6 +23,7 @@ $loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
 $mtFile = 'src/main/java/gregapi/data/MT.java'
 
 $audit = Get-Content (Join-Path $root 'migration/generated/worldgen-audit.json') -Raw | ConvertFrom-Json
+$vanillaStoneRemainder = Get-Content (Join-Path $root 'migration/generated/t127g-stone-layer-vanilla-l107-207.json') -Raw | ConvertFrom-Json
 $loader = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregtech/loaders/b/Loader_Worldgen.java')
 $mt = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregapi/data/MT.java')
 $smallOresJava = Get-Content (Join-Path $root 'core/src/main/java/org/gt6modern/core/worldgen/OverworldSmallOres.java') -Raw
@@ -368,22 +369,70 @@ $it.decision = 'D117'
 $it.modernRef = 'LargeVeinMaterials.PYROLUSITE + Gt6DeepOceanPylonFeature'
 $items.Add($it)
 
-# --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
+# --- 17. stone-layer grouped remainder, with L107-L207 adjudicated ----------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
+Assert-Count 'vanilla L107-L207 layer adds' $vanillaStoneRemainder.summary.layerAdds 25
+Assert-Count 'vanilla L107-L207 inline sites' $vanillaStoneRemainder.summary.inlineSites 58
+Assert-Count 'vanilla L107-L207 directed interfaces' $vanillaStoneRemainder.summary.directedInterfaces 0
+Assert-Count 'vanilla L107-L207 clean-install inline sites' $vanillaStoneRemainder.summary.cleanInstallInlineSites 27
+Assert-Count 'vanilla L107-L207 foreign-conditional inline sites' $vanillaStoneRemainder.summary.foreignConditionalInlineSites 31
+Assert-Count 'vanilla L107-L207 runtime-ready layers' $vanillaStoneRemainder.summary.runtimeReadyLayerAdds 0
+Assert-Count 'vanilla L107-L207 runtime-ready inline sites' $vanillaStoneRemainder.summary.runtimeReadyInlineSites 0
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
-  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
-  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+
+
+
+
+  @{ id='sl-group-site-remainder';      count=76; what='stone-layer grouped site remainder (123 unique adds - 47 unique migrated source rows); conserves the old 94 as 18 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306 + 1 granite L343/L358 with the duplicate L367 placeholder removed) + 2 material-deferred Chalk entries + 74 other remaining entries; SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object' },
+
+
+  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated); the audited Schist paragraph contains zero interface calls' },
+  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host' }
+
+
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
   $it.specialCase = ("grouped count lock: " + $g.count)
+  $it.modernRef = 'SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)'
+
+  if ($g.id -eq 'sl-group-site-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=51; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 + granite 1 migrated (94 - 18 = 76)' }
+    )
+  } elseif ($g.id -eq 'sl-group-inline-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207-clean-install'; count=27; classification='DEFERRED-MATERIAL'; reason='parent layer is not runtime-ready' },
+      [ordered]@{ id='vanilla-l107-207-foreign-conditional'; count=31; classification='PHASE_13_COMPAT'; reason='pure foreign-mod-loaded gate; null in clean install' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=27; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
+    )
+  }
+
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+
+
+Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+
+  $_.specialCase -eq 'grouped count lock: 76'
+
+
+
 }).Count 1
+Assert-Count 'L107-L207 grouped object count remains stable' @($items | Where-Object {
+  $_.id -in @('sl-group-site-remainder', 'sl-group-inline-remainder') -and
+  $_.auditRef -eq 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+}).Count 2
+Assert-Count 'combined remainder conservation (76 remaining + 18 migrated shares) = 94' (76 + 18) 94
+Assert-Count 'migrated layer total after chalky/diorite/basaltic/andesite/limestone/granite' (46 + 1) 47
+$interfaceRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-interface-remainder' })[0].count
+$inlineRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-inline-remainder' })[0].count
+Assert-Count 'Basaltic interface-site conservation' $interfaceRemainder 31
+Assert-Count 'Basaltic inline-site conservation' (77 + 8) $inlineRemainder
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -525,7 +574,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
+Assert-Count 'adjudication total remains stable after L107-L207 subgroup audit' $items.Count 219
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -574,15 +623,20 @@ Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($it
 }).Count 0
 Assert-Count 'MIGRATED_NOW total with Aventurine-A' $byRuling['MIGRATED_NOW'] 33
 Assert-Count 'DEFERRED-MATERIAL total after Aventurine-A' $byRuling['DEFERRED-MATERIAL'] 44
+Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
+Assert-Count 'DEFERRED-MATERIAL total after L107-L207 subgroup audit' $byRuling['DEFERRED-MATERIAL'] 47
 Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
+Assert-Count 'PHASE_13_COMPAT total after L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
 $out = [ordered]@{
   schemaVersion = 1
   legacyCommit  = $commit
-  dependsOn     = @('migration/generated/worldgen-audit.json')
+  dependsOn     = @(
+    'migration/generated/worldgen-audit.json',
+    'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+  )
   method        = 'adjudication ledger: every ruled item derives from the machine-measured worldgen audit, the pinned legacy sources, and the modern OverworldSmallOres registration cross-check; category counts are asserted in the generator and abort on drift'
   items         = $items
   summary       = [ordered]@{ totalItems = $items.Count; byRuling = $sortedRuling; byCategory = $sortedCategory }

@@ -36,6 +36,8 @@ class StoneLayerRandomSmallGemSelectorTest {
         assertEquals(List.of(
             "blue_sapphire", "aquamarine", "green_sapphire", "spessartine",
             "green_aventurine", "pyrope", "andradite", "bixbite", "maxixe",
+            "morganite", "yellow_sapphire", "green_sapphire", "spessartine",
+            "rainforest_jasper", "pyrope", "andradite", "goshenite", "bixbite",
             "uvarovite"
         ), hits);
     }

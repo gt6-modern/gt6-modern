@@ -20,6 +20,8 @@ class Gt6ItemStateAuditTest {
         // shared by both sets = 6,268. D105 adds four colored clay blocks;
         // D101 (W-I3a) adds red clay.
         // Aventurine-A adds 18 forms + 18 blocks - 3 shared normal-ore ids.
+        // Warm Jasper adds 18 material-form ids and 18 ore-block ids; each
+        // material's normal ore id is shared by the two catalog views (+33 unique).
         assertEquals(6_555 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()

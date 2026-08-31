@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.registration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -19,6 +20,7 @@ class Gt6ItemsTest {
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
         assertEquals(976, Gt6Items.materialFormItems().size()); // Aventurine-A: +18 ore/dust forms
+        assertEquals(976, Gt6Items.materialFormItems().size()); // warm Jasper: +18 forms
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -27,6 +29,8 @@ class Gt6ItemsTest {
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
         // Aventurine-A adds 18 host-aware ore block items in total.
+        // Warm Jasper raises the active producer union to 97 and contributes
+        // 18 total host-aware ore blocks/items: 682 + 18 = 700.
         assertEquals(700, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
@@ -60,6 +64,9 @@ class Gt6ItemsTest {
         );
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
+        assertTrue(Gt6Items.materialFormItems().containsKey(id("red_jasper_dust")));
+        assertTrue(Gt6Items.materialFormItems().containsKey(id("ocean_jasper_ore")));
+        assertTrue(Gt6Items.oreBlockItems().containsKey(id("sand_small_rainforest_jasper_ore")));
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
         assertEquals("distilled_water_bucket", Gt6Items.DISTILLED_WATER_BUCKET_ID.getPath());
         assertEquals("molten_copper_bucket", Gt6Items.MOLTEN_COPPER_BUCKET_ID.getPath());

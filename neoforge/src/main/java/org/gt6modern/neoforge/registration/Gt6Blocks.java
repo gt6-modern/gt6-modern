@@ -1126,6 +1126,11 @@ public final class Gt6Blocks {
         // vanilla-dimension SMALL_ORE producer (77 small-catalog primaries +
         // 20 bedrock-only primaries): 494 + 12 Aventurine stone/deepslate
         // normal+small carriers + 194 alternate carriers = 700.
+        // carriers = 494. The warm Jasper slice adds three ORE_FORMS host
+        // pairs and three stone/deepslate small pairs (+12). The alt-host
+        // closure adds gravel + sand carriers for the 97 distinct primaries
+        // in the active vanilla-dimension SMALL_ORE producer union (77
+        // small-catalog primaries + 20 bedrock-only primaries): 506 + 194 = 700.
         if (ORE_BLOCKS.size() != 700) {
             throw new IllegalStateException(
                 "Expected 700 host-aware ore Blocks, found " + ORE_BLOCKS.size()

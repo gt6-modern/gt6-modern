@@ -90,6 +90,11 @@ class SmallOreAlternateHostResourcesTest {
             "gt6modern:gravel_small_brown_aventurine_ore",
             "gt6modern:sand_small_brown_aventurine_ore"
         ), values("/data/c/tags/item/small_ores/brown_aventurine.json"));
+            "gt6modern:small_red_jasper_ore",
+            "gt6modern:deepslate_small_red_jasper_ore",
+            "gt6modern:gravel_small_red_jasper_ore",
+            "gt6modern:sand_small_red_jasper_ore"
+        ), values("/data/c/tags/item/small_ores/red_jasper.json"));
     }
 
     private static void assertTaggedOnly(

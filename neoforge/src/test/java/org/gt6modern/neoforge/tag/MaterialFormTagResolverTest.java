@@ -16,6 +16,7 @@ class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
         assertEquals(976, StarterMaterialFormTags.entries().size()); // Aventurine-A: +18
+        assertEquals(976, StarterMaterialFormTags.entries().size()); // warm Jasper: +18
         assertEquals(
             976,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
@@ -35,6 +36,9 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:tiny_crushed_ores/iron"));
         assertTrue(hasTag("c:crushed_ores/coal"));
         assertTrue(hasTag("c:tiny_dusts/asphalt"));
+        assertTrue(hasTag("c:ores/red_jasper"));
+        assertTrue(hasTag("c:dusts/ocean_jasper"));
+        assertTrue(hasTag("c:tiny_dusts/rainforest_jasper"));
     }
 
     @Test
