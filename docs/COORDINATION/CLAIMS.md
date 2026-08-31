@@ -146,6 +146,8 @@
 | T128-ASSET-FLUID-RENDER-I shared sprite/tint 分片 I | codex-sol-09 | agent/codex-sol/t128-fluid-assets-i | ACTIVE | 2026-08-31 | — | — | batch7 controller=codex-sol-root；独占 resolution055，`gt6modern:potion_speed_strong_splash`…`gt6modern:redgrapesmoothie`，63 keys/32 targets（key SHA `acbf0521…`）；排除 external012/13 无法 join 项，PR 到 main、勿合并 |
 | T128-ASSET-FLUID-RENDER-J shared sprite/tint 分片 J | codex-sol-10 | agent/codex-sol/t128-fluid-assets-j | ACTIVE | 2026-08-31 | — | — | batch7 controller=codex-sol-root；独占 resolution056，`gt6modern:reedwater`…`gt6modern:wine`，64 keys/33 targets（key SHA `e55f4d34…`）；只裁 `MODERN_REPLACEMENT`、不代表客户端审美/T127H 验收，PR 到 main、勿合并 |
 
+- PR 状态勘误（2026-08-31）：此前把“PR 到 `main`、不要合并”错误执行并记录为“保护性关闭 / CLOSED Draft”。最终有效 PR #74–#81、#83、#86、#88–#89、#91–#97、#99、#101、#103、#105–#112、#114–#126、#129–#143 均已恢复为 `OPEN + Ready for review + mergedAt=null`。被后续精确快照替代的旧 PR #65、#66、#68–#73、#82、#84、#85、#87、#90、#98、#100、#102、#104、#113、#127、#128 保持 `CLOSED + unmerged`。今后最终 PR 必须保持开放并进入请求审核状态；禁止为了防止误合并而关闭，且仍然禁止 Agent 自行合并。
+
 - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
 - Agent：稳定标识（区分异地 agent）；
 - Branch：认领时声明，产出只进该分支；
