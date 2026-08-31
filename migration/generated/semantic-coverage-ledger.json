@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 31,
+  "resolutionBatchCount": 32,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -48526,7 +48526,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
       "sourceLine": 742,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "migration/reviewed/batch-007-food-fluids.json",
+      "decision": "T127H-FOOD/migrated-coffee-fluid-slice",
+      "evidence": "Loader_Recipes_Food.java:742 is an item-free RM.Mixer addRecipe0 call. D080 resolves FL.make(\"potion.darkcoffee\"), FL.Milk and FL.make(\"potion.coffee\") to T127C GT-owned runtime fluids (milk alias MIGRATED in 004; both coffee fluids EXPLICIT_CREATE); batch-007 preserves 125+125 -> 250 mB, selector 0, 16 ticks and 16 EU/t. D085 permits the dedicated food sub-batch under T127H ownership; T128-RCP-SRC-FOOD records source-audit coverage only.",
+      "testEvidence": [
+        "FoodFluidRecipeBatchTest",
+        "FoodRecipeSourceResolutionTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "018-t128-recipes-food"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-743-c23-addrecipe0-45cfdb58b4fdbcf5",
