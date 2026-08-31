@@ -45,7 +45,7 @@ class OverworldStoneLayersTest {
                 "granite_topaz", "granite_apatite",
                 "diorite_primary", "diorite_sapphire", "diorite_nickel",
                 "marble_talc", "marble_rc", "marble_pr_exploration",
-                "marble_bp", "marble_eb", "marble_pfaa"
+                "marble_bp", "marble_eb", "marble_pfaa", "basalt_projectred_exploration", "basalt_bluepower", "basalt_pfaa_strong_1", "basalt_min", "basalt_enhanced_biomes"
             ),
             layers.stream().map(StoneLayerDefinition::layerId).toList()
         );

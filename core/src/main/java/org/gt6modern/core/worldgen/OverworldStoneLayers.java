@@ -295,7 +295,7 @@ public final class OverworldStoneLayers {
         entry("marble_bp", "marble"),
         entry("marble_eb", "marble"),
         entry("marble_pfaa", "marble")
-    );
+    ));
 
     private OverworldStoneLayers() {
     }
