@@ -20,7 +20,9 @@ class BasalticStoneLayerAdjudicationTest {
         JsonObject ledger = loadLedger();
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(219, summary.get("totalItems").getAsInt());
-        assertEquals(39, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        // bush-berry integration (#78): mc-bush-berry and mc-small-ore-alt-hosts flip to MIGRATED_NOW (+2).
+        // bedrock-ore-floor integration (#80): mc-bedrock-floor flips to MIGRATED_NOW (+1).
+        assertEquals(42, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(
             38,
             summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()

@@ -1,9 +1,17 @@
 {
+<<<<<<< HEAD
   "canonical_keys": 6684,
+=======
+  "canonical_keys": 6653,
+>>>>>>> origin/main
   "canonical_locale": "en_us",
   "extra_keys": [],
   "locale": "zh_cn",
   "missing_keys": [],
   "schema": 1,
+<<<<<<< HEAD
   "translated_keys": 6684
+=======
+  "translated_keys": 6653
+>>>>>>> origin/main
 }

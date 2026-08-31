@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 31,
+  "resolutionBatchCount": 38,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32857,7 +32857,14 @@
       "kind": "recipe-map:RecipeMapAutocrafting",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:autocrafter",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L63 declares Autocrafter as gt.recipe.autocrafting; the existing T127E-owned StarterRecipeMaps.AUTOCRAFTER is the stable modern RecipeMapId gt6modern:autocrafter. This resolves only the map-declaration identity, not autocrafting recipe behavior or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bath-49108a4f7339c373",
@@ -32920,7 +32927,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 76,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:burn_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L76 constructs the mutable BurnMixer map under gt.recipe.burnmixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.BURN_MIXER RecipeMapId; four T127E machine-catalog rows retain the BurnMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.byproductlist-88712eaf86033e8a",
@@ -32956,7 +32970,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 68,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:catalytic_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L68 declares CatalyticCracking as gt.recipe.catalyticcracking; the existing T127E-owned StarterRecipeMaps.CATALYTIC_CRACKING is the stable modern RecipeMapId gt6modern:catalytic_cracking. This resolves only the map-declaration identity, not catalytic-cracking recipes or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.centrifuge-628e719b394ad11e",
@@ -32983,7 +33004,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 112,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cluster_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L112 declares ClusterMill as legacy gt.recipe.clustermill; modern StarterRecipeMaps.CLUSTER_MILL is the exact RecipeMapId.gt6Modern(\"cluster_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cncmachine-cbc4b25602b7fd62",
@@ -33010,7 +33038,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 78,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:coke_oven",
+      "decision": "D075",
+      "evidence": "RM.java L78 constructs the mutable CokeOven map under gt.recipe.cokeoven. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.COKE_OVEN RecipeMapId; one T127E machine-catalog row retains the CokeOven consumer symbol. This is identity coverage only and does not widen the separately reviewed Coke Oven recipe slice.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.compressor-2db9d192969f6f2a",
@@ -33037,7 +33072,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 128,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_alloying",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L128 declares CrucibleAlloying as legacy gt.recipe.cruciblealloying; modern StarterRecipeMaps.CRUCIBLE_ALLOYING is the exact RecipeMapId.gt6Modern(\"crucible_alloying\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
@@ -33046,7 +33088,14 @@
       "kind": "recipe-map:RecipeMapCrucible",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 129,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_smelting",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L129 declares CrucibleSmelting as legacy gt.recipe.cruciblesmelting; modern StarterRecipeMaps.CRUCIBLE_SMELTING is the exact RecipeMapId.gt6Modern(\"crucible_smelting\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
@@ -33072,7 +33121,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 66,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L66 declares CryoDistillationTower as gt.recipe.cryodistillationtower; the existing T127E-owned StarterRecipeMaps.CRYO_DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:cryo_distillation_tower. This resolves only the map-declaration identity, not cryogenic tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
@@ -33081,7 +33137,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 77,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L77 constructs the mutable CryoMixer map under gt.recipe.cryomixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYO_MIXER RecipeMapId; five T127E machine-catalog rows retain the CryoMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
@@ -33090,7 +33153,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 73,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crystallisation_crucible",
+      "decision": "D075",
+      "evidence": "RM.java L73 constructs the mutable CrystallisationCrucible map under gt.recipe.crystallisationcrucible. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE RecipeMapId; four T127E machine-catalog rows retain the CrystallisationCrucible consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cutter-2c57979b4ae580cc",
@@ -33108,7 +33178,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L65 declares DistillationTower as gt.recipe.distillationtower; the existing T127E-owned StarterRecipeMaps.DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:distillation_tower. This resolves only the map-declaration identity, not tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.distillery-f259c9afbf2f997f",
@@ -33198,7 +33275,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 86,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:implosion_compressor",
+      "decision": "D075",
+      "evidence": "RM.java L86 constructs the mutable ImplosionCompressor map under gt.recipe.implosioncompressor. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.IMPLOSION_COMPRESSOR RecipeMapId; one T127E machine-catalog row retains the ImplosionCompressor consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.injector-f1357342b103380c",
@@ -33234,7 +33318,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 116,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:laser_engraver",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L116 declares LaserEngraver as legacy gt.recipe.laserengraver; modern StarterRecipeMaps.LASER_ENGRAVER is the exact RecipeMapId.gt6Modern(\"laser_engraver\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.lathe-26dc5e78790c6947",
@@ -33270,7 +33361,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 82,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:magnetic_separator",
+      "decision": "D075",
+      "evidence": "RM.java L82 constructs the mutable MagneticSeparator map under gt.recipe.magneticseparator. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.MAGNETIC_SEPARATOR RecipeMapId; five T127E machine-catalog rows retain the MagneticSeparator consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.massfab-d0275505dc65c9a5",
@@ -33396,7 +33494,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 79,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roasting",
+      "decision": "D075",
+      "evidence": "RM.java L79 constructs the mutable Roasting map under the legacy registry id gt.recipe.roaster. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.ROASTING RecipeMapId; four T127E machine-catalog rows retain the Roasting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollbender-c9f8e7e44ecc2eff",
@@ -33405,7 +33510,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_bender",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L114 declares RollBender as legacy gt.recipe.rollbender; modern StarterRecipeMaps.ROLL_BENDER is the exact RecipeMapId.gt6Modern(\"roll_bender\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
@@ -33414,7 +33526,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_former",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L115 declares RollFormer as legacy gt.recipe.rollformer; modern StarterRecipeMaps.ROLL_FORMER is the exact RecipeMapId.gt6Modern(\"roll_former\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
@@ -33423,7 +33542,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 113,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rolling_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L113 declares RollingMill as legacy gt.recipe.rollingmill; modern StarterRecipeMaps.ROLLING_MILL is the exact RecipeMapId.gt6Modern(\"rolling_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
@@ -33450,7 +33576,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 126,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sharpening",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L126 declares Sharpening as legacy gt.recipe.sharpener; modern StarterRecipeMaps.SHARPENING is the exact RecipeMapId.gt6Modern(\"sharpening\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.shredder-d792859cc3119286",
@@ -33468,7 +33601,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 83,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sifting",
+      "decision": "D075",
+      "evidence": "RM.java L83 constructs the mutable Sifting map under the legacy registry id gt.recipe.sifter. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.SIFTING RecipeMapId; ten T127E machine-catalog rows retain the Sifting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.slicer-823242eb3fb133f0",
@@ -33513,7 +33653,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L67 declares SteamCracking as gt.recipe.steamcracking; the existing T127E-owned StarterRecipeMaps.STEAM_CRACKING is the stable modern RecipeMapId gt6modern:steam_cracking. This resolves only the map-declaration identity, not the complete cracking recipe set or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.toolhead-ccfc0521d2030065",
@@ -33576,7 +33723,16 @@
       "kind": "recipe-map:RecipeMapFurnace",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 103,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
+        "FurnaceMirrorCandidateTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-332-c15-addrecipe-31eeee6cc837b3e3",
@@ -48526,7 +48682,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
       "sourceLine": 742,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "migration/reviewed/batch-007-food-fluids.json",
+      "decision": "T127H-FOOD/migrated-coffee-fluid-slice",
+      "evidence": "Loader_Recipes_Food.java:742 is an item-free RM.Mixer addRecipe0 call. D080 resolves FL.make(\"potion.darkcoffee\"), FL.Milk and FL.make(\"potion.coffee\") to T127C GT-owned runtime fluids (milk alias MIGRATED in 004; both coffee fluids EXPLICIT_CREATE); batch-007 preserves 125+125 -> 250 mB, selector 0, 16 ticks and 16 EU/t. D085 permits the dedicated food sub-batch under T127H ownership; T128-RCP-SRC-FOOD records source-audit coverage only.",
+      "testEvidence": [
+        "FoodFluidRecipeBatchTest",
+        "FoodRecipeSourceResolutionTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "018-t128-recipes-food"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-743-c23-addrecipe0-45cfdb58b4fdbcf5",
@@ -50114,7 +50279,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 576,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L576 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-577-c15-addrecipe-42714bf079de3b57",
@@ -50123,7 +50297,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 577,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L577 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-578-c15-addrecipe-5c45bac4537c979c",
@@ -50132,7 +50315,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 578,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L578 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-579-c15-addrecipe-2291f24585ac30fe",
@@ -50141,7 +50333,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 579,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L579 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-580-c15-addrecipe-8b4ed17973a33b64",
@@ -50150,7 +50351,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 580,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L580 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-581-c15-addrecipe-54b51ed619df8bae",
@@ -50159,7 +50369,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 581,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L581 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-582-c15-addrecipe-7cd7b742c6fe56a9",
@@ -50168,7 +50387,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 582,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L582 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-583-c15-addrecipe-300e92d396fc2ea8",
@@ -50177,7 +50405,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 583,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L583 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-584-c15-addrecipe-bfc2bad0f400de42",
@@ -50186,7 +50423,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 584,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L584 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-585-c15-addrecipe-1058195e49ff514a",
@@ -50195,7 +50441,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 585,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L585 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-586-c15-addrecipe-7fd8defd0d74067e",
@@ -50204,7 +50459,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 586,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L586 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-587-c15-addrecipe-f92e4ca949a79c84",
@@ -50213,7 +50477,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 587,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L587 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-588-c15-addrecipe-0b733b08dac33e4e",
@@ -50222,7 +50495,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 588,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L588 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-589-c15-addrecipe-fe0b7789e51385f1",
@@ -50231,7 +50513,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 589,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L589 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-590-c15-addrecipe-46552f4aa7f9da3f",
@@ -50240,7 +50531,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 590,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L590 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-591-c15-addrecipe-b0c48a00f4bb7c7c",
@@ -50249,7 +50549,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 591,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L591 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-592-c15-addrecipe-4734812f84728da8",
@@ -50258,7 +50567,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 592,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L592 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-593-c15-addrecipe-d9ad36ae55583e09",
@@ -50267,7 +50585,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 593,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L593 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-594-c15-addrecipe-1ed31eb59b2ecf8d",
@@ -50276,7 +50603,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 594,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L594 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-595-c15-addrecipe-abc0f0e02d1c268e",
@@ -50285,7 +50621,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 595,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L595 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-596-c15-addrecipe-6e153c18195ec74d",
@@ -50294,7 +50639,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 596,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L596 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-597-c15-addrecipe-5c4bdc5d30fe8d14",
@@ -50303,7 +50657,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 597,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L597 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-598-c15-addrecipe-adaeccbd2be905c7",
@@ -50312,7 +50675,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 598,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L598 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-599-c15-addrecipe-7e8b6723969210e6",
@@ -50321,7 +50693,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 599,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L599 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-600-c15-addrecipe-9ef4b8aed2048f1f",
@@ -50330,7 +50711,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 600,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L600 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-601-c15-addrecipe-a5e2e2badee24618",
@@ -50339,7 +50729,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 601,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L601 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-602-c15-addrecipe-640e46962c996434",
@@ -50348,7 +50747,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 602,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L602 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-603-c15-addrecipe-0672891228b9efd8",
@@ -50357,7 +50765,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 603,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L603 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-604-c15-addrecipe-3a5a6da51d99bafd",
@@ -50366,7 +50783,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 604,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L604 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-605-c15-addrecipe-6bc92197aea4e1dd",
@@ -50375,7 +50801,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 605,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L605 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-606-c15-addrecipe-0ba395251efdd32e",
@@ -50384,7 +50819,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 606,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L606 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-607-c15-addrecipe-413195b1b6091a15",
@@ -50393,7 +50837,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 607,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L607 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-608-c15-addrecipe-93458081ed1439db",
@@ -50402,7 +50855,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 608,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L608 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-609-c15-addrecipe-a1b80613835036b8",
@@ -50411,7 +50873,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 609,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L609 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-610-c15-addrecipe-c840bb74f5f00c4a",
@@ -50420,7 +50891,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 610,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L610 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-611-c15-addrecipe-7917808b2a302907",
@@ -50429,7 +50909,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 611,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L611 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-612-c15-addrecipe-d398d675de196d13",
@@ -50438,7 +50927,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 612,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L612 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-615-c52-addrecipe-4e3ede56dd91103c",
@@ -50465,7 +50963,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 624,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L624 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-625-c15-addrecipe-1b9e405bac12de72",
@@ -67245,7 +67752,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 325,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_damage_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:325 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-326-c11-addrecipe0-43467457d6b1ecac",
@@ -67254,7 +67770,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 326,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_health_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:326 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-327-c11-addrecipe0-c75f53f8a73fb71e",
@@ -67263,7 +67788,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 327,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_jump_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:327 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-328-c11-addrecipe0-adf0ca20c2c02070",
@@ -67272,7 +67806,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 328,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_speed_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:328 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-329-c11-addrecipe0-ad5218a9c08a437e",
@@ -67281,7 +67824,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 329,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_strength_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:329 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-330-c11-addrecipe0-434a3aa875b562fc",
@@ -67290,7 +67842,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 330,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_regen_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:330 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-331-c11-addrecipe0-f7b666d90a5516ea",
@@ -67299,7 +67860,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 331,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_poison_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:331 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-332-c11-addrecipe0-4cfff8365fd7e305",
@@ -67308,7 +67878,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 332,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_fireresistance_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:332 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-333-c11-addrecipe0-2d7ff9333e97bba7",
@@ -67317,7 +67896,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 333,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_nightvision_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:333 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-334-c11-addrecipe0-4da2c7dc3ee16ccd",
@@ -67326,7 +67914,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 334,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_weakness_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:334 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-335-c11-addrecipe0-5683564cc3d59285",
@@ -67335,7 +67932,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 335,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_slowness_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:335 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-336-c11-addrecipe0-0e7c03e6dbc6be14",
@@ -67344,7 +67950,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 336,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_waterbreathing_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:336 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-337-c11-addrecipe0-db44c25fc815a193",
@@ -67353,7 +67968,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 337,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_invisibility_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:337 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-338-c11-addrecipe0-81ac2a5a825d4546",
@@ -67362,7 +67986,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 338,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_damage_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:338 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-339-c11-addrecipe0-b1cbfe7b4cd5d8a5",
@@ -67371,7 +68004,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 339,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_health_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:339 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-340-c11-addrecipe0-ac5ad8629d933379",
@@ -67380,7 +68022,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 340,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_jump_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:340 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-341-c11-addrecipe0-569c10c2a6e57429",
@@ -67389,7 +68040,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 341,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_speed_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:341 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-342-c11-addrecipe0-189581ab439740d0",
@@ -67398,7 +68058,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 342,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_strength_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:342 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-343-c11-addrecipe0-eb1dd1fa329c106a",
@@ -67407,7 +68076,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 343,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_regen_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:343 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-344-c11-addrecipe0-aac98e8e004c9584",
@@ -67416,7 +68094,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 344,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_poison_strong_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:344 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-345-c11-addrecipe0-df2b3449ff6d9a1a",
@@ -67425,7 +68112,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 345,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_speed_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:345 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-346-c11-addrecipe0-a7d07ff9e00d4ec2",
@@ -67434,7 +68130,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 346,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_strength_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:346 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-347-c11-addrecipe0-c791cf1f795cab89",
@@ -67443,7 +68148,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 347,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_regen_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:347 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-348-c11-addrecipe0-d1ba04dded27eaee",
@@ -67452,7 +68166,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 348,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_poison_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:348 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-349-c11-addrecipe0-5529ff7c799db8ac",
@@ -67461,7 +68184,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 349,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_fireresistance_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:349 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-350-c11-addrecipe0-3ac817a1bb7f6d6f",
@@ -67470,7 +68202,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 350,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_nightvision_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:350 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-351-c11-addrecipe0-8aff41029f146d1f",
@@ -67479,7 +68220,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 351,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_weakness_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:351 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-352-c11-addrecipe0-941901f099d5103f",
@@ -67488,7 +68238,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 352,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_slowness_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:352 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-353-c11-addrecipe0-fde727a2bf7e0108",
@@ -67497,7 +68256,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 353,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_waterbreathing_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:353 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-354-c11-addrecipe0-4f078022981eb0e0",
@@ -67506,7 +68274,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 354,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/mixer/potion_invisibility_long_lingering",
+      "decision": "T128-RCP-SRC-POTIONS/proven-fluid-only-slice",
+      "evidence": "Loader_Recipes_Potions.java:354 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and electricity EUt are source-parity locked; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-357-c15-addrecipe1-bcab6c901b8c7830",
@@ -67515,7 +68292,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 357,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_awkward_to_potion_weakness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:357 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-358-c15-addrecipe1-7fa8b83ef4ce421c",
@@ -67524,7 +68310,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 358,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_mundane_to_potion_weakness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:358 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-359-c15-addrecipe1-f84f8663f553cb55",
@@ -67533,7 +68328,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 359,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_thick_to_potion_weakness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:359 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-35-c16-addrecipe1-494a1f6234da0769",
@@ -67551,7 +68355,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 360,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_to_potion_damage",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:360 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-361-c15-addrecipe1-2a5b2e7d842e5376",
@@ -67560,7 +68373,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 361,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_splash_to_potion_damage_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:361 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-362-c15-addrecipe1-357cb6463a2e5811",
@@ -67569,7 +68391,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 362,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_lingering_to_potion_damage_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:362 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-363-c15-addrecipe1-063669454e859a42",
@@ -67578,7 +68409,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 363,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_strong_to_potion_damage_strong",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:363 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-364-c15-addrecipe1-7b934a74f11ca5d7",
@@ -67587,7 +68427,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 364,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_strong_splash_to_potion_damage_strong_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:364 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-365-c15-addrecipe1-0bad4b43883b60b0",
@@ -67596,7 +68445,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 365,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_health_strong_lingering_to_potion_damage_strong_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:365 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-366-c15-addrecipe1-d7c53bded9d8288c",
@@ -67605,7 +68463,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 366,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_to_potion_slowness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:366 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-367-c15-addrecipe1-0c89b4a568ab97e1",
@@ -67614,7 +68481,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 367,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_splash_to_potion_slowness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:367 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-368-c15-addrecipe1-9f76a707135d8d58",
@@ -67623,7 +68499,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 368,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_lingering_to_potion_slowness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:368 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-369-c15-addrecipe1-64e49d808f511fd0",
@@ -67632,7 +68517,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 369,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_strong_to_potion_slowness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:369 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-370-c15-addrecipe1-be841828761df219",
@@ -67641,7 +68535,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 370,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_strong_splash_to_potion_slowness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:370 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-371-c15-addrecipe1-28df4e729ea56854",
@@ -67650,7 +68553,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 371,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_jump_strong_lingering_to_potion_slowness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:371 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-372-c15-addrecipe1-0379fa256c7c284e",
@@ -67659,7 +68571,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 372,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_to_potion_slowness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:372 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-373-c15-addrecipe1-16a883a57f22face",
@@ -67668,7 +68589,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 373,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_splash_to_potion_slowness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:373 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-374-c15-addrecipe1-ef5c59c9cff41aaa",
@@ -67677,7 +68607,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 374,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_lingering_to_potion_slowness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:374 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-375-c15-addrecipe1-7f4ad7e27c669e4b",
@@ -67686,7 +68625,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 375,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_strong_to_potion_slowness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:375 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-376-c15-addrecipe1-1262cc0b532ce217",
@@ -67695,7 +68643,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 376,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_strong_splash_to_potion_slowness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:376 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-377-c15-addrecipe1-13e745b5b8727e04",
@@ -67704,7 +68661,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 377,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_strong_lingering_to_potion_slowness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:377 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-378-c15-addrecipe1-7d695c17f22ac8be",
@@ -67713,7 +68679,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 378,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_long_to_potion_slowness_long",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:378 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-379-c15-addrecipe1-dced193665d12453",
@@ -67722,7 +68697,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 379,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_long_splash_to_potion_slowness_long_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:379 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-37-c16-addrecipe1-ae5709926c6c993b",
@@ -67740,7 +68724,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 380,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_speed_long_lingering_to_potion_slowness_long_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:380 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-381-c15-addrecipe1-5ea2c02ed87f1597",
@@ -67749,7 +68742,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 381,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_to_potion_weakness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:381 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-382-c15-addrecipe1-df83c409f92b7bd4",
@@ -67758,7 +68760,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 382,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_splash_to_potion_weakness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:382 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-383-c15-addrecipe1-8416f6800fb5947a",
@@ -67767,7 +68778,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 383,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_lingering_to_potion_weakness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:383 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-384-c15-addrecipe1-e2d2c90f04311eaa",
@@ -67776,7 +68796,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 384,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_strong_to_potion_weakness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:384 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-385-c15-addrecipe1-b6cd8746cd0d9191",
@@ -67785,7 +68814,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 385,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_strong_splash_to_potion_weakness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:385 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-386-c15-addrecipe1-0e502a30e11c6107",
@@ -67794,7 +68832,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 386,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_strong_lingering_to_potion_weakness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:386 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-387-c15-addrecipe1-354ec0198294a90b",
@@ -67803,7 +68850,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 387,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_long_to_potion_weakness_long",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:387 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-388-c15-addrecipe1-f1180ffa43a64b3d",
@@ -67812,7 +68868,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 388,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_long_splash_to_potion_weakness_long_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:388 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-389-c15-addrecipe1-960dff3df93bab5b",
@@ -67821,7 +68886,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 389,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_strength_long_lingering_to_potion_weakness_long_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:389 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-38-c16-addrecipe1-a7cd966a056805d4",
@@ -67839,7 +68913,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 390,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_to_potion_poison",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:390 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-391-c15-addrecipe1-86d67041a977418e",
@@ -67848,7 +68931,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 391,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_splash_to_potion_poison_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:391 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-392-c15-addrecipe1-5389f69c2de9bf89",
@@ -67857,7 +68949,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 392,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_lingering_to_potion_poison_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:392 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-393-c15-addrecipe1-71a2b434e8834708",
@@ -67866,7 +68967,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 393,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_strong_to_potion_poison_strong",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:393 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-394-c15-addrecipe1-405cd53a91f251ce",
@@ -67875,7 +68985,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 394,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:394 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-395-c15-addrecipe1-c7e6944f14ae3b75",
@@ -67884,7 +69003,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 395,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:395 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-396-c15-addrecipe1-b14e976652e8192c",
@@ -67893,7 +69021,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 396,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_long_to_potion_poison_long",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:396 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-397-c15-addrecipe1-cd7a5dd9f220696e",
@@ -67902,7 +69039,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 397,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_long_splash_to_potion_poison_long_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:397 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-398-c15-addrecipe1-804c06a9b8fd1093",
@@ -67911,7 +69057,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 398,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:398 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-399-c15-addrecipe1-6b47631bbfd01597",
@@ -67920,7 +69075,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 399,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_to_potion_damage",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:399 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-39-c16-addrecipe1-89cd3982d3c52179",
@@ -67938,7 +69102,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 400,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_splash_to_potion_damage_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:400 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-401-c15-addrecipe1-4581630a4173d9ca",
@@ -67947,7 +69120,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 401,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_lingering_to_potion_damage_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:401 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-402-c15-addrecipe1-57c1ce39440b1668",
@@ -67965,7 +69147,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 403,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_strong_to_potion_damage_strong",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:403 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-404-c15-addrecipe1-260bfc8fbc4e6b9f",
@@ -67974,7 +69165,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 404,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:404 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-405-c15-addrecipe1-5e58c2c2e52be95a",
@@ -67983,7 +69183,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 405,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_strong_lingering_to_potion_damage_strong_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:405 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-406-c15-addrecipe1-a4401ff48a494987",
@@ -67992,7 +69201,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 406,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_long_to_potion_damage",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:406 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-407-c15-addrecipe1-dfa133a41c5b465d",
@@ -68001,7 +69219,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 407,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_long_splash_to_potion_damage_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:407 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-408-c15-addrecipe1-bc89834276b303b0",
@@ -68010,7 +69237,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 408,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_poison_long_lingering_to_potion_damage_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:408 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-409-c15-addrecipe1-62acf87470fb8abd",
@@ -68019,7 +69255,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 409,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_to_potion_slowness",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:409 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-410-c15-addrecipe1-cd869371ef7cdf0a",
@@ -68028,7 +69273,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 410,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_splash_to_potion_slowness_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:410 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-411-c15-addrecipe1-23539e0ff79ed4fe",
@@ -68037,7 +69291,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 411,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_lingering_to_potion_slowness_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:411 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-412-c15-addrecipe1-b12fab0aecd70bef",
@@ -68046,7 +69309,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 412,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_long_to_potion_slowness_long",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:412 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-413-c15-addrecipe1-c4b4bec9ec9f9a37",
@@ -68055,7 +69327,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 413,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:413 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-414-c15-addrecipe1-d0a73dc0581cbfee",
@@ -68064,7 +69345,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 414,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_fireresistance_long_lingering_to_potion_slowness_long_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:414 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-415-c15-addrecipe1-3d2e4b4c7aed153e",
@@ -68073,7 +69363,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 415,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_to_potion_invisibility",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:415 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-416-c15-addrecipe1-ca53f9acbd845579",
@@ -68082,7 +69381,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 416,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_splash_to_potion_invisibility_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:416 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-417-c15-addrecipe1-46916eca627f8f10",
@@ -68091,7 +69399,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 417,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_lingering_to_potion_invisibility_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:417 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-418-c15-addrecipe1-4b5b5115d9477b9b",
@@ -68100,7 +69417,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 418,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_long_to_potion_invisibility_long",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:418 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-419-c15-addrecipe1-e63774e1a06e11cc",
@@ -68109,7 +69435,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 419,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:419 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-41-c16-addrecipe1-68f3d2954a93dde3",
@@ -68127,7 +69462,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 420,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_nightvision_long_lingering_to_potion_invisibility_long_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:420 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-421-c15-addrecipe1-c7c6e0b0e4e3c7b1",
@@ -68136,7 +69480,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 421,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_to_potion_damage",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:421 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-422-c15-addrecipe1-eeba36a017947782",
@@ -68145,7 +69498,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 422,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_splash_to_potion_damage_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:422 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-423-c15-addrecipe1-2823df8e2a2fc369",
@@ -68154,7 +69516,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 423,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_lingering_to_potion_damage_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:423 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-424-c15-addrecipe1-452306b161cc266c",
@@ -68163,7 +69534,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 424,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_long_to_potion_damage",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:424 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-425-c15-addrecipe1-617b3e24bd9342b8",
@@ -68172,7 +69552,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 425,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:425 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-426-c15-addrecipe1-4ee614ed4d2e68cf",
@@ -68181,7 +69570,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
       "sourceLine": 426,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:fluid_processing_recipes/fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering",
+      "decision": "D128",
+      "evidence": "Loader_Recipes_Potions.java:426 is represented exactly by batch-006-potions-fluids: recipe identity/map, selector, ordered fluid inputs/outputs with mB amounts, duration ticks, and 16 HU/t Fermenter binding are source-parity locked under D128; the generated core recipe and NeoForge datagen resource share that reviewed definition.",
+      "testEvidence": [
+        "PotionsResolutionLedgerTest",
+        "PotionsFluidRecipeBatchTest",
+        "ReviewedContentGeneratorTest"
+      ],
+      "reviewSource": "017-t128-recipes-potions"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-42-c16-addrecipe1-b84da9747a838148",

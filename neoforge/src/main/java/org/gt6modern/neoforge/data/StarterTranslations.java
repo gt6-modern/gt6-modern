@@ -34,11 +34,27 @@ public final class StarterTranslations {
             );
         }
         addDeepslateOreTranslations(translations, locale);
+        addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addBedrockOreFloorTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "bedrock_ore", "Bedrock Ore", "基岩矿");
+        put(
+            translations,
+            chinese,
+            "bedrock_small_ore",
+            "Small Bedrock Ore",
+            "小型基岩矿"
+        );
     }
 
     /**
