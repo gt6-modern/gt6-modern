@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21747,
+    "unreviewedTotal": 21742,
     "machineDecided": 212,
-    "needsHuman": 21535,
+    "needsHuman": 21530,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19913,
+      "assets": 19908,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -77734,13 +77734,6 @@
       "reason": "numeric meta texture; owner machine not machine-resolvable"
     },
     {
-      "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1021.png-074945cabb6cfed2",
-      "category": "assets",
-      "legacyId": "textures/items/gt.multiitem.technological/1021.png",
-      "kind": "asset-file",
-      "reason": "numeric meta texture; owner machine not machine-resolvable"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10210.png-68858de921740ae7",
       "category": "assets",
       "legacyId": "textures/items/gt.multiitem.technological/10210.png",
@@ -77888,13 +77881,6 @@
       "reason": "numeric meta texture; owner machine not machine-resolvable"
     },
     {
-      "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1023.png-8e649288c489a89c",
-      "category": "assets",
-      "legacyId": "textures/items/gt.multiitem.technological/1023.png",
-      "kind": "asset-file",
-      "reason": "numeric meta texture; owner machine not machine-resolvable"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10230.png-e097dff373d4a822",
       "category": "assets",
       "legacyId": "textures/items/gt.multiitem.technological/10230.png",
@@ -77905,27 +77891,6 @@
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10231.png-becc63a4c46aed96",
       "category": "assets",
       "legacyId": "textures/items/gt.multiitem.technological/10231.png",
-      "kind": "asset-file",
-      "reason": "numeric meta texture; owner machine not machine-resolvable"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1024.png-d6f5a99f52368de4",
-      "category": "assets",
-      "legacyId": "textures/items/gt.multiitem.technological/1024.png",
-      "kind": "asset-file",
-      "reason": "numeric meta texture; owner machine not machine-resolvable"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1025.png-dc2dc22467fd02eb",
-      "category": "assets",
-      "legacyId": "textures/items/gt.multiitem.technological/1025.png",
-      "kind": "asset-file",
-      "reason": "numeric meta texture; owner machine not machine-resolvable"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1026.png-e7430290ad283333",
-      "category": "assets",
-      "legacyId": "textures/items/gt.multiitem.technological/1026.png",
       "kind": "asset-file",
       "reason": "numeric meta texture; owner machine not machine-resolvable"
     },
