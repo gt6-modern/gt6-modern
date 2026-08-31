@@ -1,5 +1,7 @@
 # T127G 实施计划 — Complete world and gameplay content
 
+> 状态（2026-08-31）：本文件及勘察批次表保留为历史证据/包内检查点，不再提供新的可认领项目任务。T127G 剩余工作只按 `PHASE12-capability-packages.md` 的 P12-G01–P12-G09 认领；`Task 3+`、W-*、文件或账本分片不得继续扩张 CLAIMS。
+
 依据：`docs/PORTING_PLAN.md` T127G 节 + T127F 收口报告 §4 + HANDOFF T127G 前置。基线：HEAD `89a8609`；旧参考 `legacy-reference@3703e403` 只读。执行协议：`docs/WORKFLOW/`（多角色循环，每任务 实现→验证→修复→记账）。
 
 ## 全局约束
