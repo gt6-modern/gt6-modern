@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 25,
+  "resolutionBatchCount": 26,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -152407,7 +152407,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/CLAY_BLUE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/blue_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_BLUE.png unchanged as textures/block/blue_clay.png; both files are 444 bytes with SHA-256 4c2a70debbcf819e5318da77df4d2d58d3a1bb0cfe4b566519e720c46355fe04, and the generated blue_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "045-t128-assets-colored-clay"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-clay_brown.png-7af2e4e247143b41",
@@ -152416,7 +152425,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/CLAY_BROWN.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/brown_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_BROWN.png unchanged as textures/block/brown_clay.png; both files are 505 bytes with SHA-256 da41a22d561d56ab77557c3aba8c8dee8e659dd7fe4fe57db9297a00c96323a0, and the generated brown_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "045-t128-assets-colored-clay"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-clay_red.png-adb064b3e586c20d",
@@ -152434,7 +152452,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/CLAY_WHITE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/white_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_WHITE.png unchanged as textures/block/white_clay.png; both files are 413 bytes with SHA-256 e39c4fb3660f6c000390c06498a70010ef6f3594b6232b754cb39f891953beb1, and the generated white_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "045-t128-assets-colored-clay"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-clay_yellow.png-aa897470f7d49c1f",
@@ -152443,7 +152470,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/CLAY_YELLOW.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/yellow_clay.png",
+      "decision": "D105",
+      "evidence": "D105 imports pinned legacy CLAY_YELLOW.png unchanged as textures/block/yellow_clay.png; both files are 428 bytes with SHA-256 3fb4ce6729fd5ca99dcd64d7cbf22de82b59caa3e833736fdeb33672b543a67c, and the generated yellow_clay block model plus configured clay-pit target bind the asset to the implemented block.",
+      "testEvidence": [
+        "ColoredClayAssetResolutionLedgerTest",
+        "ColoredClayPitResourcesTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "045-t128-assets-colored-clay"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-coin.png-596a95c56f940d6b",
