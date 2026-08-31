@@ -369,20 +369,26 @@ Assert-Count 'vanilla L107-L207 runtime-ready inline sites' $vanillaStoneRemaind
 $grouped = @(
 
 
-  @{ id='sl-group-site-remainder';      count=77; what='stone-layer grouped site remainder (123 adds - 46 migrated); conserves the old 94 as 17 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306) + 2 material-deferred Chalk entries + 75 other remaining entries' },
 
 
-  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
-  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+  @{ id='sl-group-site-remainder';      count=76; what='stone-layer grouped site remainder (123 unique adds - 47 unique migrated source rows); conserves the old 94 as 18 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306 + 1 granite L343/L358 with the duplicate L367 placeholder removed) + 2 material-deferred Chalk entries + 74 other remaining entries; SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object' },
+
+
+  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated); the audited Schist paragraph contains zero interface calls' },
+  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host' }
+
+
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
   $it.specialCase = ("grouped count lock: " + $g.count)
+  $it.modernRef = 'SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)'
+
   if ($g.id -eq 'sl-group-site-remainder') {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
     $it.subgroups = @(
       [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
-      [ordered]@{ id='other-loader-worldgen-ranges'; count=52; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 migrated (94 - 17 = 77)' }
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=51; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 + granite 1 migrated (94 - 18 = 76)' }
     )
   } elseif ($g.id -eq 'sl-group-inline-remainder') {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
@@ -392,13 +398,16 @@ foreach ($g in $grouped) {
       [ordered]@{ id='other-loader-worldgen-ranges'; count=27; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
     )
   }
+
   $items.Add($it)
 }
+
 
 Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
 
-  $_.specialCase -eq 'grouped count lock: 77'
+  $_.specialCase -eq 'grouped count lock: 76'
+
 
 
 }).Count 1
@@ -406,8 +415,8 @@ Assert-Count 'L107-L207 grouped object count remains stable' @($items | Where-Ob
   $_.id -in @('sl-group-site-remainder', 'sl-group-inline-remainder') -and
   $_.auditRef -eq 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
 }).Count 2
-Assert-Count 'combined remainder conservation (77 remaining + 17 migrated shares) = 94' (77 + 17) 94
-Assert-Count 'migrated layer total after chalky/diorite/basaltic/andesite/limestone' (42 + 4) 46
+Assert-Count 'combined remainder conservation (76 remaining + 18 migrated shares) = 94' (76 + 18) 94
+Assert-Count 'migrated layer total after chalky/diorite/basaltic/andesite/limestone/granite' (46 + 1) 47
 $interfaceRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-interface-remainder' })[0].count
 $inlineRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-inline-remainder' })[0].count
 Assert-Count 'Basaltic interface-site conservation' $interfaceRemainder 31
