@@ -1,5 +1,7 @@
 # T127F 实施计划 — Complete recipes and progression
 
+> 状态（2026-08-31）：本文件保留为历史六批执行记录，不再提供新的可认领任务。未完成能力已重映射到 `PHASE12-capability-packages.md` 的 P12-F01–P12-F09；禁止继续按 map、源文件或 ≤300 条账本切片新增项目任务。
+
 依据：`docs/reports/T127F_RECCE_2026-08-22.zh_CN.md`（旧源勘察，全部结论附符号路径）。
 基线：HEAD `05c8e2c`；旧参考 `legacy-reference@3703e403` 只读。
 
