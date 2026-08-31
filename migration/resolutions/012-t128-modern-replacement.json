@@ -9,11 +9,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/aerotheum",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/aerotheum.png carries the catalog symbol aerotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -21,11 +20,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/biomass",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/biomass.png carries the catalog symbol biomass (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -33,11 +31,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/blaze",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/blaze.png carries the catalog symbol blaze (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -45,11 +42,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/butane",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/butane.png carries the catalog symbol butane (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -57,11 +53,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/concrete",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/concrete.png carries the catalog symbol concrete (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -69,11 +64,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/creosote",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/creosote.png carries the catalog symbol creosote (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -81,11 +75,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/cryotheum",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/cryotheum.png carries the catalog symbol cryotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -93,11 +86,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/diesel",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/diesel.png carries the catalog symbol diesel (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -105,11 +97,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/ethanol",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ethanol.png carries the catalog symbol ethanol (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -117,11 +108,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/ethylene",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ethylene.png carries the catalog symbol ethylene (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -129,11 +119,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/fuel",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/fuel.png carries the catalog symbol fuel (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -141,11 +130,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/glass",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/glass.png carries the catalog symbol glass (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -153,11 +141,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/glue",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/glue.png carries the catalog symbol glue (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -165,11 +152,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/helium_3",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/helium-3.png carries the catalog symbol helium_3 (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -177,11 +163,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/honey",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/honey.png carries the catalog symbol honey (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -189,11 +174,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/honeydew",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/honeydew.png carries the catalog symbol honeydew (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -201,11 +185,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/ice",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/ice.png carries the catalog symbol ice (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -213,11 +196,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/indigo",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/indigo.png carries the catalog symbol indigo (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -225,11 +207,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/kerosine",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/kerosine.png carries the catalog symbol kerosine (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -237,11 +218,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/latex",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/latex.png carries the catalog symbol latex (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -249,11 +229,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/molten_lithium",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lithium.png carries the fluid symbol rendered by the modern molten_lithium fluid (elemental lithium is not a fluid; catalog symbol corrected in R4); the modern tinted-layer and generated asset system supersedes the per-item texture.",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -261,11 +240,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/lubricant",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/lubricant.png carries the catalog symbol lubricant (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -273,11 +251,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/mercury",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/mercury.png carries the catalog symbol mercury (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -285,11 +262,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/milk",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/milk.png carries the catalog symbol milk (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -297,11 +273,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/oil",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/oil.png carries the catalog symbol oil (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -309,11 +284,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/petrol",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/petrol.png carries the catalog symbol petrol (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -321,11 +295,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/petrotheum",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/petrotheum.png carries the catalog symbol petrotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -333,11 +306,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/plastic",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/plastic.png carries the catalog symbol plastic (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -345,11 +317,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/propane",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/propane.png carries the catalog symbol propane (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -357,11 +328,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/propylene",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/propylene.png carries the catalog symbol propylene (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -369,11 +339,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/pyrotheum",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/pyrotheum.png carries the catalog symbol pyrotheum (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -381,11 +350,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/steam",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/steam.png carries the catalog symbol steam (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {
@@ -393,11 +361,10 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:generated_asset_system/tea",
       "decision": "T128-TRIAGE-1",
-      "evidence": "Legacy texture textures/blocks/fluids/tea.png carries the catalog symbol tea (material/fluid catalog match); the modern tinted-layer and generated asset system supersedes the per-item texture (D101/t15 asset coverage). R2 re-audit: path-ownership rules confirm this is a genuine per-item texture (not a materialicons form-set or machine-domain file).",
+      "evidence": "Legacy fluid still-texture assets/textures.png is superseded by the modern generated fluid sprite/tint system (Gt6Fluids FluidType initializeClient + FluidTypeClientExtensionTest lock still/flowing/tint per fluid); catalog symbol verified against the decoded fluid-catalog.tsv (R4/R5 corrections: molten_lithium, helium_3).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview1Test",
-        "AssetCoverageLockTest"
+        "FluidTypeClientExtensionTest",
+        "T128CandidateReview1Test"
       ]
     },
     {

@@ -14,17 +14,16 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128-CANDIDATE-REVIEW-2 locks: the audited PHASE_13_COMPAT conversion
- * batch (013-t128-phase13-compat.json, decision T128-TRIAGE-2) moved
- * exactly 128 previously-UNREVIEWED entries into terminal PHASE_13_COMPAT
- * state, and the triage artifact keeps only the third-batch remainder
- * (6 CANDIDATE_MIGRATED + 5 CANDIDATE_INTENTIONAL_DROP).
+ * T128-CANDIDATE-REVIEW-2 (R5) locks: batch 013 carries a 116-decision
+ * increment - 107 terminal PHASE_13_COMPAT rows plus 9
+ * PARTIALLY_MIGRATED D122 End-slice rows (R4) - with the six
+ * foreign-package census claims corrected to the 6/6 current set.
  */
 class T128CandidateReview2Test {
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
 
     @Test
-    void conversionBatchMovedExactly128EntriesIntoPhase13Compat()
+    void conversionBatchCarries116Decisions107Phase13Plus9Partial()
             throws IOException {
         JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
         // R2: 21,571 -> 21,737 after the #57 batch shrink (241 -> 75).
