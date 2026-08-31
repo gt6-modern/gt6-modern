@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21810,
+    "unreviewedTotal": 21774,
     "machineDecided": 212,
-    "needsHuman": 21598,
+    "needsHuman": 21562,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19976,
+      "assets": 19940,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -82998,20 +82998,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushed.png-dff8ac05d9de66b0",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushed.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushed_overlay.png-787e708df51224f0",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushed_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifuged.png-74c4a129812028e1",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/crushedCentrifuged.png",
@@ -83082,20 +83068,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dust.png-c7414aa7f51a79d3",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dust.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dust_overlay.png-e769c2f64beb6ac6",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dust_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dustdiv72.png-2067d527bc183535",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/dustDiv72.png",
@@ -83106,34 +83078,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dustdiv72_overlay.png-1a465850a90d566f",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/dustDiv72_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dustsmall.png-a80eda3faefd9c42",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dustSmall.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dustsmall_overlay.png-857c03b888610330",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dustSmall_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dusttiny.png-3faffb24085fcedb",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dustTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-dusttiny_overlay.png-dfc3dc2078a8b51c",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/dustTiny_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
@@ -83264,20 +83208,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-ingot.png-227d32bd7b246630",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/ingot.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-ingot_overlay.png-39c458c73a76c470",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/ingot_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-ingotdouble.png-07a1b83d626d34af",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/ingotDouble.png",
@@ -83372,20 +83302,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-copper-minecartwheels_overlay.png-d60cb9ffbb18e8b1",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/minecartWheels_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-nugget.png-14cf90fe596b24ad",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/nugget.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-nugget_overlay.png-f19432c9560dbd29",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/nugget_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
@@ -112433,20 +112349,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushed.png-58438c93b8c46e36",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushed.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushed_overlay.png-b2e32acf4c3dab80",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushed_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifuged.png-ef6bb393a94632a5",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/crushedCentrifuged.png",
@@ -112517,20 +112419,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dust.png-df4f5d6d575c001d",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dust.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dust_overlay.png-8dbedb248ffd6701",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dust_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustdiv72.png-a54ebe967eb7698a",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/dustDiv72.png",
@@ -112541,34 +112429,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustdiv72_overlay.png-8bf5d4abab95f056",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/dustDiv72_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustsmall.png-baae13aa19fc8e0a",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dustSmall.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustsmall_overlay.png-7b3137da91d57419",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dustSmall_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dusttiny.png-321c20d246ed1bfb",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dustTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-dusttiny_overlay.png-15a78e6cb50530b1",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/dustTiny_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
@@ -112699,20 +112559,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-ingot.png-9b27cb2b2a60ada6",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/ingot.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-ingot_overlay.png-d376bd31c622506d",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/ingot_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-ingotdouble.png-25854ff9bf9831ea",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/ingotDouble.png",
@@ -112807,20 +112653,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-minecartwheels_overlay.png-40b55f27d5424acd",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/minecartWheels_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-nugget.png-52a6d5fdad9d8b01",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/nugget.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-nugget_overlay.png-9637af3f7f4089aa",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/nugget_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
@@ -135953,20 +135785,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushed.png-bd2cf374c2dfa254",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushed.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushed_overlay.png-19b9c33cca27115d",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushed_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifuged.png-d01f3b9197b6226c",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/crushedCentrifuged.png",
@@ -136037,20 +135855,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dust.png-fa2ec7ead54fc129",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dust.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dust_overlay.png-504037186986ee73",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dust_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustdiv72.png-e34bed2b2ff47c02",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/dustDiv72.png",
@@ -136061,34 +135865,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustdiv72_overlay.png-1f4a09b97213327a",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/dustDiv72_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustsmall.png-c47269f22474a1a7",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dustSmall.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustsmall_overlay.png-4c35f894a09e269d",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dustSmall_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dusttiny.png-d521a255e614037e",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dustTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-dusttiny_overlay.png-3d68edcef86e8d36",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/dustTiny_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
@@ -136219,20 +135995,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-ingot.png-1118a8bb51f41de3",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/ingot.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-ingot_overlay.png-3bf1a618b781ca71",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/ingot_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-ingotdouble.png-bf3bf399795286eb",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/ingotDouble.png",
@@ -136327,20 +136089,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-minecartwheels_overlay.png-7d7ebae5158c5949",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/minecartWheels_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-nugget.png-034ca312197667f5",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/nugget.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-nugget_overlay.png-952e96e6e50534b4",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/nugget_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
