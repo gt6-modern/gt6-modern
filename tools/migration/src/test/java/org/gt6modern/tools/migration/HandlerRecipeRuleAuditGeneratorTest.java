@@ -22,6 +22,11 @@ class HandlerRecipeRuleAuditGeneratorTest {
         String generated = HandlerRecipeRuleAuditGenerator.generate(root, legacyRoot(), legacyCommit(root));
         assertEquals(Files.readString(root.resolve(HandlerRecipeRuleAuditGenerator.OUTPUT), StandardCharsets.UTF_8), generated);
 
+        // Regression guard (CONVENTIONS 8.5, .gitattributes *.json eol=lf): the
+        // tracked audit is LF-only regardless of OS defaults, so generation must
+        // never embed the platform line separator.
+        assertFalse(generated.contains("\r"),
+            "rendered audit must use LF only, found CR (System.lineSeparator leak)");
         JsonObject audit = JsonParser.parseString(generated).getAsJsonObject();
         assertEquals(64, audit.get("sourceEntryCount").getAsInt());
         assertEquals(64, audit.get("ruleCount").getAsInt());

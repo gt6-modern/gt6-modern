@@ -163,7 +163,7 @@ public final class HandlerRecipeRuleAuditGenerator {
         blocker.add("sourceLines", blockedLines);
         output.add("auditOnlyBlocker", blocker);
         output.add("rules", reportRules);
-        return GSON.toJson(output) + System.lineSeparator();
+        return GSON.toJson(output) + "\n";
     }
 
     private static List<InventoryEntry> inventoryEntries(JsonObject inventory, String sourceSha) {
