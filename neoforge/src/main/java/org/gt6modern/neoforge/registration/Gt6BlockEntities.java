@@ -29,11 +29,21 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
-    public static final Supplier<BlockEntityType<BushBlockEntity>> BUSH =
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.BedrockOreFloorBlockEntity>>
+        BEDROCK_ORE_FLOOR = Gt6Registries.BLOCK_ENTITY_TYPES.register(
+            "bedrock_ore_floor",
+            () -> new BlockEntityType<>(
+                org.gt6modern.neoforge.worldgen.BedrockOreFloorBlockEntity::new,
+                Set.of(
+                    Gt6Blocks.BEDROCK_ORE_FLOOR.get(),
+                    Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get()
+                ),
+                null
+            )
+        );    public static final Supplier<BlockEntityType<BushBlockEntity>> BUSH =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("bush", () -> new BlockEntityType<>(
             BushBlockEntity::new, Set.of(Gt6Blocks.bushBlock()), null
-        ));
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
+        ));    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity>> FLUID_SPRING =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("fluid_spring", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.worldgen.FluidSpringBlockEntity::new,
             Set.of(Gt6Blocks.FLUID_SPRING.get()), null));
@@ -185,6 +195,15 @@ public final class Gt6BlockEntities {
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "bedrock_ore_floor"
+                ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                    BEDROCK_ORE_FLOOR.get()
+                ))) {
+                throw new IllegalStateException(
+                    "Bedrock-ore floor BlockEntity registry mismatch"
+                );
+            }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "gt6modern", "catalog_transport"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_TRANSPORT.get()))) {

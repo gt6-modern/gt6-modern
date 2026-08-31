@@ -24,6 +24,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // deliberately has no item model because the block has no BlockItem.
         simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
             models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
+        // D091 floor carriers are generated-only, so they deliberately have
+        // blockstates/models but no inventory model.
+        Gt6Blocks.bedrockOreFloorBlocks().forEach((id, block) -> simpleBlock(
+            block.get(), models().cubeAll(id.getPath(), mcLoc("block/bedrock"))
+        ));
         // Issue #39: every GT-owned liquid block (the 6 spring bodies + the
         // 3 surface waters) needs a resolvable blockstate, otherwise the
         // model manager logs a missing-blockstate exception per block. The
