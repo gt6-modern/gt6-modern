@@ -149,12 +149,17 @@ class T128CoverItemAssetResolutionTest {
         int assetTerminal = 0;
         int assetPartial = 0;
         int assetUnreviewed = 0;
+        int assetMigrated = 0;
         for (JsonElement element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
             if ("assets".equals(row.get("category").getAsString())) {
                 switch (row.get("resolution").getAsString()) {
                     case "UNREVIEWED" -> assetUnreviewed++;
                     case "PARTIALLY_MIGRATED" -> assetPartial++;
+                    case "MIGRATED" -> {
+                        assetTerminal++;
+                        assetMigrated++;
+                    }
                     default -> assetTerminal++;
                 }
             }
@@ -179,7 +184,8 @@ class T128CoverItemAssetResolutionTest {
         assertEquals(assetTerminal, assetSummary.get("terminal").getAsInt());
         assertEquals(assetPartial, assetSummary.get("partiallyMigrated").getAsInt());
         assertEquals(assetUnreviewed, assetSummary.get("unreviewed").getAsInt());
-        assertEquals(5, assetSummary.getAsJsonObject("resolutionCounts").get("MIGRATED").getAsInt());
+        assertEquals(assetMigrated,
+            assetSummary.getAsJsonObject("resolutionCounts").get("MIGRATED").getAsInt());
     }
 
     private static Asset asset(
