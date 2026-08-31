@@ -116,6 +116,161 @@ Statuses:
 | Covers / side attachments 
 | `TESTED` | M5→M6 | T090-T094/T127D/D042-D047/D073: complete 83-definition catalog covers all 51 concrete legacy Cover classes and 77 item-backed variants. Specialized first-five behavior remains, while every other sensor/controller/selector/mover/logistics/redstone/decorative definition has deterministic runtime action and fail-closed host compatibility; final art/complex GUI presentation remains T127H |
 | Worldgen/ore veins 
+| `PLATFORM_PORT` | M5→M6 | T100-T103/T127G/D048-D057/D088-D099: all 31 Overworld-class veins are active — the four T103 metal surrogates, the W-A1 coal-family/bauxite slice (D088) and the 24-entry W-A2/W-A3 balance (D089) with real legacy role materials, vanilla coal/diamond/lapis/redstone feature removal and two-run fixed-seed evidence. This is 31 active fixed entries of the 41 legacy registration-point count: 9 fixed entries remain for other-dimension batches and the 41st custom-slot registration point remains runtime-deferred, although its zero-default pure model is ready; bauxite is counted once, in W-A1, per the D089 no-double-count note. The reviewed host-aware ore registry remains unchanged by custom slots. |
+| Worldgen/bedrock ores 
+| `PLATFORM_PORT` | M6 | T127G/D091: the 33 unconditional GEN_FLOOR registrations (Loader_Worldgen.java L725-L757) are active as the `gt6modern:overworld_bedrock_ores` catalog with per-chunk 1/N probability rolls in legacy registration order and a roll-for-roll pure-core muffin-footprint planner; 12 new T120-locked primaries extend the ORE_FORMS catalog. Floor-ore blocks and indicator flowers/rocks stay deferred (D091; the deposit SMALL_ORE positions place since D092 through the small-ore family), as do the HEX conditional and the 7 remaining non-vanilla-dimension entries. The custom-slot point has a strict bounded pure-core parser/generator and fail-closed per-family carrier model; its clean-install template creates zero entries, while runtime loading and platform application remain deferred. W-I2/D100 activates the Nether slice: a `gt6modern:nether_bedrock_ores` catalog with the 33 GEN_FLOOR values duplicated plus the six pure-Nether entries (39 registrations), exact-Netherrack normal+small muffin carriers, the explicit water level 31 trail bound and a dimension-parameterized audit lane. |
+| Worldgen/small ores 
+| `PLATFORM_PORT` | M6 | T127G/D092+D098+D099+D122 + T127G-MC-SMALL-ORE-ALT-HOSTS: the catalog surface remains Overworld 63 (y−64 remap), pure Nether 3 (verbatim bands) and End 9 (verbatim bands), with unchanged definitions, amounts, order and dimension membership. Exact vanilla Gravel and Sand now resolve falling/shovel `gravel_small_<m>_ore` and `sand_small_<m>_ore` carriers for the 94 distinct primaries in the active vanilla-dimension `SMALL_ORE` producer union (74 small-catalog + 20 bedrock-only); exact Netherrack remains the reviewed 39-material D099/D100 carrier set and exact End Stone remains the nine-material D122 set. Suspicious Gravel, Red Sand, Sandstone, Basalt, Blackstone, broad tags and wrong catalog-host combinations fail closed; all 188 new carriers have deterministic resources, ordered common tags and D092 explosion-safe self-drops. The legacy gem/crushed + secondary-host drop selector, 21 mod-gated entries, 17 shared-Nether memberships, other-dimension memberships and 36 unregistered GEN_GEMS materials remain deferred/adjudicated. Vanilla Nether Gold/Quartz/Ancient Debris and vanilla Emerald coexistence remain unchanged. |
+| Worldgen/deferred-item adjudication 
+| `PLATFORM_PORT` | M6 | T127G/D098 through W-J/D123 plus the D098 custom-slot model follow-up and `T127G-MC-TREE-GROWTH`: the generator-derived ledger has 220 items and measures MIGRATED_NOW 31, DEFERRED-MATERIAL 47, DEFERRED-MACHINE 7, INTENTIONAL_DROP 5, DEFERRED-STRUCTURE 1, PHASE_13_COMPAT 129. `mc-tree-growth` is migrated while tree-hole/tap products remain split into deferred `mc-tree-products`. `mc-custom-slot-templates` stays DEFERRED-MACHINE with `modelStatus=MODEL_READY`: pure bounded parsing, zero-default generation, explicit carrier capabilities and stable-ID ordering exist, but runtime loading/registration/application does not. D123 rules the five GT6-owned `center.*` test-world structures INTENTIONAL_DROP and gives the default-T DungeonGT large dungeon its first DEFERRED-STRUCTURE row. D118 retains the sulfur/lignite versus KNO3 split; D099/D122 and completed-slice reconciliation account for the other current totals. Crystalline Crag remains an exclusion, not a dependency; the ancient-debris gate inversion remains parity by absence. |
+
+| Worldgen/stone layers 
+| `PLATFORM_PORT` | M6 | T127G/D093 + task 8/D095 + task 9/D096 + W-F4 + W-D3/D118: the legacy `WorldgenStoneLayers` pass is active as `gt6modern:stone_layer` with a bit-identical layer-noise port and ordered-list share semantics. D118 extends the 27-entry D096 slice to 29 by adding only the clean-install-live Granite-hosted sulfur L367 and lignite L371 definitions. Initial seven-window slots substitute either mNoDeep entry with the DEEPSLATE sentinel unconditionally; rolling additions substitute only at candidate Y `< 24`. The sentinel activates the DEEPSLATE special ore table even on ordinary stone-family hosts and ultimately replaces the host with vanilla Deepslate; above the boundary the registered Granite fallback is used. No sulfur/lignite stone-layer blocks are invented. KNO3 L369 remains material-deferred because `potassium_nitrate` is cataloged but not runtime-registered. The 71 migrated inline sites, 36 unconditional DEEPSLATE special sites, 11 interface site lines over 9 directed entries, exact U=648648000 selector semantics, 19 biome tags and W-F4/PR #21 random-small-gem fallback remain active. The 6 material-missing inline sites, remaining interface pairs, indicator rocks, config gating, cobble replacement, other layer tails and the null/bare mod-hosted entries remain deferred. |
+| Worldgen/fluid springs 
+| `PLATFORM_PORT` | M6 | T127G task 9/D096 plus W-E1/D106 and W-E2: the seven Overworld registrations and the Nether lava registration retain their existing bodies, probabilities and modifier ordering. A generated-only indestructible `gt6modern:fluid_spring` BlockEntity now persists each of the eight current definitions, consumes the legacy `i -> x -> z`, `i>2`, roll-before-bedrock stream while building bodies, activates only when uncovered on the 20-tick legacy cadence, then regenerates source blocks at `1/payload` per tick in NORTH/SOUTH/WEST/EAST order. It has no FluidHandler, item or loot. W-E2 activates the seven Overworld springs' post-body indicator path with the exact 216×bound16 then 12 literal bound8 draws, six surface samples, 138..62 downward scan, 1/9 placement coin and type 1/2/3 → yellow/brown/green state mapping; the dedicated block has no BlockItem or loot. Eight foreign-dimension registrations, finite-fluid metadata branch, exact legacy art/screenshots and configuration toggles remain pending. |
+| Worldgen/surface rocks 
+| `PLATFORM_PORT` | M6 | T127G-W-F1/D094 keeps `overworld.rocks` active as `gt6modern:overworld_surface_rocks`; T127G-W-I3b/D102 adds base-Nether `nether.rocks` as `gt6modern:nether_rocks`. The Nether pass locks the 50% gate, 16 attempts, logical-ceiling y127 probe, 47..246/47..126 bands, at-most-40 scan, reviewed terrain contacts and exact 24-branch table. Its one ten-state, no-BlockItem rack returns vanilla quartz/flint or existing gem/`rock_gt` plus the single reviewed Ancient Debris `ore_raw` variant; it runs before lava/small ores and is audit-tracked as decoration. The fixed-seed final/disabled-rack differential is exactly +508 rack blocks and zero for every other tracked block. Eight other-dimensional surface-rock registrations, optional-mod biomes and non-rack indicator rocks remain deferred. |
+| Worldgen/decoration (trees/logs/plants/water) 
+| `PLATFORM_PORT` | M6 | T127G task 10/D097 keeps the 22 W-G/H Overworld registrations active. `T127G-MC-TREE-GROWTH` makes all nine tree identities player-growable through dedicated registered saplings with the legacy light/1-in-7 random-tick gate, two-stage maturity and 45% bonemeal success gate; successful server commits consume the sapling into the existing registered log/leaves shape, while a blocked full-shape preflight retains the mature sapling with no output mutation. CW-1/D127 classifies `FluidTags.WATER` hosts as preserved water-family cells: seagrass/tall_seagrass/kelp/kelp_plant/bubble columns and waterlogged structure blocks are not replaced, do not interrupt the surface-water scan, and a real chest fixture locks exact blockstate/BlockEntity/payload preservation. W-I3a/D101 activates Nether red clay, quartz scatter and the body-only lava spring; W-I3b/D102 activates the Nether surface rack; W-I3c/D107 activates NetherCrystals; W-G1/D109 completes Glowtus with all 16 exact CC0 legacy colour textures/cross models and light level 15. W-H1/D117 restores the light-pylon 1/8 Pyrolusite embedding with the same 203 rolls and upper-cell placement as the dark Garnierite path. The scoped Nether same-step order is bedrock → clay → quartz scatter → rack → crystals → lava spring → small ores. TC flowers, tree-hole/tapping/resin/maple-sap products, berry behavior and MajorWorldgen yields remain deferred under explicit ledger rows. |
+| Worldgen/ore veins and clay pits 
+| `PLATFORM_PORT` | M5→M6 | T100-T103/T127G/D048-D057/D088-D090/D105: all 31 Overworld-class veins are active — the four T103 metal surrogates, the W-A1 coal-family/bauxite slice (D088) and the 24-entry W-A2/W-A3 balance (D089) with real legacy role materials — and the five clean-install clay pits `pit.clay.{vanilla,brown,yellow,blue,white}` are active as independent stable 1/320 current-chunk-clipped streams with the exact shared 48×48 mask and a data-driven vanilla Plains/Sunflower Plains/Meadow/Savanna candidate gate. The four colored targets use exact legacy CC0 textures, shovel blocks and their existing catalog clay-ball drops; five same-step modifier IDs lock legacy order vanilla→brown→yellow→blue→white. Clay candidate biomes are sampled from the generator without reading unloaded neighbours; Overworld activation is data-driven. Major-worldgen suppression, PFAA's optional 1/512 divider and automatic name-by-name compatibility with legacy optional-mod biome lists are intentional differences. The custom-slot registration point has a zero-default validated pure model but remains runtime-deferred; the default-F red pit and four optional-PFAA pits remain absent, while 35 small-ore (23 condition-gated + 12 other-dimension), 7 non-vanilla-dimension bedrock entries plus the HEX conditional, 35 vanilla-style ore and remaining GT6-owned world content still require migration and validation. |
+| Connection-aware transport rendering 
+| `TESTED` | M5 | T085/T092-T094/D041/D044-D047: generated centre/arm multipart models plus BlockEntity-driven attachment surfaces without a 4096-state explosion; implemented covers use exact state-specific GT6 textures, while final pipe material art remains later work |
+| Static material texture system 
+| `TESTED` | M6 | T110/T127/D058/D065: five starter materials plus 20 reviewed batch metals use 129 layered item and eight host-aware ore models through the existing GT6 `METALLIC`/`COPPER`/`SHINY` templates; 39 exact non-logo CC0 PNGs, deterministic datagen and real-client screenshots are verified; no `IIcon` port |
+| Machine facing/state visuals 
+| `TESTED` | M6 | T111/D059: Crusher and Bronze Steam Engine each expose four horizontal facings plus three server-derived visual states through 12 normal blockstates; six layered models use 42 exact non-logo CC0 GT6 resources. Optimized FPS screenshots and RCON prove real idle/processing/output-blocked and stopped/ready/KU-offered states |
+| Necessary dynamic machine visuals 
+| `TESTED` | M6 | T112/D060: only the Steam Engine's exact 32-band stored-KU color scale uses a custom front-core renderer and change-only standard BlockEntity tag. Five identical stopped/south blockstates at 0/6,000/12,000/18,000/23,999 KU render blue through red in the Optimized FPS client; Crusher animation stays resource driven, and no piston motion is invented because the pinned active legacy renderer does not consume its phase |
+| Legacy content inventory tooling 
+| `TESTED` | M6 | T120/T127B/D062/D068/D070-D071: comment-aware schema-2 scanner records 29,119 candidates across 13 categories, including 1,497 materials, 1,123 item candidates (with live tools/armour) and 20,139 assets; exact regeneration is part of `check` |
+| Bulk material/content migration 
+| `PLATFORM_PORT` | M6 | T121-T127C/D063-D072: all material/form/fluid identities and aliases are cataloged; NeoForge registers 326 form containers, 1,397 standalone items, 119 material-form blocks, 101 standalone blocks, 681 fluids and 681 buckets with exhaustive resource/state audits. T127D-H behavior and final art/localization remain open |
+| Bulk recipe generation 
+| `CORE_MODEL` | M6 | T123/T127F/D063/D079-D084: reviewed generator owns the four Crusher definitions plus 23 chemistry/fluid, 12 chance-bearing generalized Autoclave and 15 CokeOven recipes (55 with the Bronze starter, T127G/D087) without behavior drift; 1,709 further call sites arbitrated in ledgers 007/008/009 and the dynamic-handler surface (705 rows) explicitly deferred to the rule-DSL batch (D086) |
+| Progression reachability 
+| `TESTED` | M6 | T127F-F/D085-D086: offline `ProgressionReachabilityChecker` computes the fixpoint closure of the 40 migrated recipes from an explicit worldgen-ore initial set (4 reachable Crusher rows, 36 unreachable with per-input no-producer/unreachable-producer reasons, 4 dead ends, 0 cycles); deterministic tracked report is part of `check`; Food/Potions (304+352 legacy sites) deferred to T127H (D085) |
+| Bulk localization workflow 
+| `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
+| Large/advanced machines 
+| `NOT_STARTED` | M6 | subsystem batches |
+| Phase 12 semantic inventory closure 
+| `CORE_MODEL` | M6 | T128/D069-D072: deterministic ledger and fail-closed T129 task are implemented; after T127C it has 2,402 terminal, 1,290 partial and 25,427 unreviewed entries, so no Phase 12 completion claim is made |
+| Phase 12 full-content exit gate 
+| `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus server, persistence, multiplayer and graphical validation must pass before compatibility work |
+| EMI/JEI 
+| `NOT_STARTED` | M6 | isolated compat |
+| Jade 
+| `NOT_STARTED` | M6 | isolated compat |
+| AE2/other integrations 
+| `NOT_STARTED` | M7 | optional integrations |
+| Broad GT6 feature parity 
+| `NOT_STARTED` | M6→M7 | T127A-T129 must close base content before Phase 13 compatibility and Phase 14 release hardening |
+| Build / loader bootstrap 
+| `TESTED` | M0 | T000/D035: Java 21 + Minecraft 1.21.1 + tested NeoForge minimum 21.1.230; remote `test` and `build` passed |
+| Continuous integration 
+| `PLATFORM_PORT` | M0 | T003: GitHub Actions workflow committed; equivalent Java 21 commands pass, first hosted run pending repository publication |
+| Optimized modpack compatibility 
+| `TESTED` | M0+ | D035: pinned Optimized FPS 3.1.23/NeoForge 21.1.230, verified downloads, real 24-mod graphical client load, server join and machine interactions |
+| Legacy reference pinning 
+| `TESTED` | M0 | T001: read-only submodule pinned and verified at `3703e40308c8c030763fd6297dea8b210d2a77b1` |
+| License/provenance tracking 
+| `TESTED` | M0 | T002/D074: AGPL-3.0-or-later project license, third-party notice and audited asset inventory established; upstream texts stay in the pinned reference |
+| Core architecture guard 
+| `TESTED` | M0 | T004: `verifyCoreArchitecture` is wired into `check`; normal and intentional-violation tests passed |
+| Localization architecture 
+| `TESTED` | M0 | T005: the same translatable Component resolves through `en_us`/`zh_cn`; resource-only third locale and dedicated-server startup validated |
+| English catalog (`en_us`) 
+| `TESTED` | M0→ | T005 bootstrap canonical fallback/catalog is packaged and validated |
+| Simplified Chinese (`zh_cn`) 
+| `TESTED` | M1→ | T025 keeps the complete project-original base catalog and supports pinned TeamNED terminology as a separately generated external resource pack |
+| Legacy `GregTech.lang` importer 
+| `TESTED` | M1 | T025: Java 21 parser, `.name` normalization, 25 reviewed starter mappings, pinned-input SHA verification and exhaustive deterministic report |
+| Translation CI/coverage 
+| `TESTED` | M1 | T024–T025: generated coverage plus UTF-8/parity/placeholder validation; importer tests cover duplicates, ambiguity, obsolete/unmapped/missing keys and exhaustive input classification |
+| Material IDs/registries 
+| `TESTED` | M1 | T010: namespaced IDs, strict duplicate validation and deterministic registry ordering are pure-core tested |
+| Material properties / catalog 
+| `TESTED` | M1→M6 | T011–T012/T103/T121/T127A-T127B/D070-D071: the complete catalog resolves all 1,497 live MT declarations, 160 aliases and 382 factory profiles with zero unmapped identities; 1,373 base-owned material identities participate in capability-derived forms |
+| Ore/material forms 
+| `TESTED` | M1→M6 | T013/T127B/T127G-W-F1/T127G-W-I3b/D071/D094/D102: seven starter forms remain tested; the complete catalog evaluates 452 legacy definitions into 78,655 capability-derived variants plus two reviewed worldgen call-site additions (78,657 total) over 326 active forms, never a Cartesian product |
+| Material/form quantities 
+| `TESTED` | M1 | T014: exact U-based immutable amounts/stacks, checked arithmetic and starter conversions tested without floating point |
+| Platform registry adapter 
+| `TESTED` | M1 | T020: one DeferredRegister boundary plus deterministic, collision-checked `gt6modern:<material>_<form>` naming plan |
+| Material-form items 
+| `TESTED` | M1→M6 | T021/T103/T122/T127B/T127G-W-F1/T127G-W-I3b/D071/D094/D102: 133 starter/batch direct IDs remain compatible; 326 component-backed containers expose all 78,657 reviewed variants (78,655 capability-derived plus two worldgen call-site additions), reject unsupported pairs and avoid registry expansion |
+| Starter ore blocks 
+| `TESTED` | M1→M6 | T022/T103/T110/D008/D055/D057/D058: all eight normal/deepslate Copper/Iron/Gold/Tin Blocks + BlockItems load, self-drop safely, are the active first GT6 vein identities and use host-aware colored GT6 ore masks; final loot/Fortune semantics remain deferred |
+| Tags 
+| `TESTED` | M1→M6 | T023/T103/T122/T127B-T127C/D009/D063/D071-D072: earlier common material tags remain; every complete form, standalone item and standalone block has generated semantic tags, while all 681 owned fluids belong to the complete catalog plus phase-specific liquid/gas/plasma tags |
+| Datagen 
+| `TESTED` | M1→M6 | T024/T034/T103/T110/T122-T127D: deterministic generation produces 8,244 tracked resources and 5,078-key `en_us`/`zh_cn` parity, including every complete fluid resource plus all 1,096 transport blockstates, block/item models and loot tables; reviewed-output verification is in `check` |
+| Recipe model 
+| `TESTED` | M2→M5 | T030/T034/T103/T127F-A/D012/D016/D057/D077: generalized ProcessingRecipe (multi-input/templates, fluids, chance outputs, map-typed special value, map-bound energy) with the exact four-recipe starter set pure-core tested |
+| Ore-processing recipe migration 
+| `CORE_MODEL` | M5 | T127F-C/D079: first reviewed recipe batch (`batch-002-ore-processing`, processing-recipes kind with per-recipe provenance) regenerates the locked four-recipe Crusher slice byte-identically through the reviewed-batch pipeline and datagen; all 296 ore-domain T120 entries are arbitrated in resolutions 007 (295 deferral gaps: dynamic-handler 71, form-fluid-item 29, form 43, material 121, item-symbol 30, fake 1 — counts re-run after the D081 form extension) pending the rule-DSL batch (R1) |
+| Chemistry/fluid recipe migration 
+| `CORE_MODEL` | M5 | T127F-D/D080 (+review-fix): first fluid-domain reviewed batch (`batch-003-chem-fluids`, new `fluid-processing-recipes` kind) migrates 23 fluid-only recipes (Smelter annealing, Mixer chemistry incl. NO oxidation and the UF4 calciothermic family, SteamCracking, Centrifuge isotopes + UF6 enrichment, Drying) with FL.make/material-unit amount arbitration and full-catalog fluid validation in decode; T127F-D2/D081-D082 add the chemistry material/form catalog extension and `batch-004-autoclave-bauxite` (new `generalized-recipes` kind): twelve chance-bearing item+fluid Autoclave recipes migrate through `ProcessingRecipe.generalized` with verbatim mChances {10000,5000,5000}, steam/distilled-water mB amounts and EUt 0 (steam-carried energy); all 415 chem-domain T120 entries arbitrated in resolutions 008 (migrated 23+12, dynamic-handler 194, material 121, circuit-selector 38, form 5, fluid-not-in-catalog 15, item-input 6, item-symbol 1, migratable 0) pending R1/material/form/circuit batches |
+| Deformation + vanilla interaction migration 
+| `CORE_MODEL` | M5 | T127F-E/D083-D084 (+task-6 review fixes, +T127G/D087): of the 998 deformation/vanilla-domain T120 entries (resolutions 009), 15 rows now migrate — the rescued CokeOven coal/lignite/oilshale family (L775-815) moves its core-form rows into `batch-005-coke-oven` through `ProcessingRecipe.generalized` once the T127G coal-family material extension (D087: Coal/CoalCoke/Lignite/LigniteCoke/Oilshale/Asphalt + the crushed_tiny form) lands; Creosote 500/750 mB and Oil 250 mB are evaluated from MT.X.liquid U-fractions (default liquid unit U = 1000 mB), Oil resolved by legacy fluid name (EXPLICIT_CREATE, no material binding); remaining buckets: dynamic-handler 440 incl. the entire metal deformation matrix (legacy `Loader_Recipes_Handlers.java` prefix handlers, R1/D086), no-catalog-extraction 192, form-pending 155 (incl. the 24 CokeOven gem/chunkGt/billet/oreRaw/block* rows), item-symbol-pending 138 (the vanilla L682 Mortar coal row joins once Coal registers), material 37, circuit-selector 20, fluid 1, migratable 0; the vanilla furnace mirror (Listener_Furnace_Smelting dust→ingot re-adds, candidate set {copper,tin,bronze} locked by `FurnaceMirrorCandidateTest`) stays deferred because vanilla smelting INGREDIENTS cannot filter component-backed form item ids by MATERIAL_ID (input-side blocker; the result side supports components since 1.20.5 — D083 correction); the CR.* vanilla crafting rewrites are inventoried machine-readably in `migration/generated/vanilla-recipe-changes.json` (delete 82 / modify 38 / add 91) instead of a runtime rewrite, pending the datapack-era implementation batch |
+| Recipe matching 
+| `TESTED` | M2 | T031/T034/D013: indexed material/form lookup, amounts, KU/t, tag-equivalent identity and deterministic ambiguity are tested through every starter input |
+| Minecraft recipe adapter 
+| `TESTED` | M2 | T032/D014: live common-tag ItemStack inputs and canonical registered outputs bridge to core with invalid/oversize count rejection |
+| Recipe serialization/reload 
+| `TESTED` | M2 | T033/T034/D015: Codec round-trip, transactional reload and generated recipe equivalence tested; dedicated server reload count audited |
+| Fluid recipe model/reload 
+| `TESTED` | M5→M6 | T062/T127F-D/D029/D080: exact 3:1:4 molten Bronze Mixer definition plus the 23 reviewed chemistry/fluid recipes (24 total) with selector, deterministic matching, JSON/datagen and transactional reload tested against the complete T127C fluid catalog; powered fluid machines wait for EU wiring |
+| Basic machine state machine 
+| `TESTED` | M3 | T040/D017: pure-core start, pause, progress, buffered output blocking, one-shot completion and snapshot recovery are deterministic |
+| First processing BlockEntity 
+| `PLATFORM_PORT` | M3 | T041/D018: registered kinetic Crusher Block/BlockItem/BlockEntity with a server-only ticker and generated static resources |
+| Machine inventory/storage adapter 
+| `TESTED` | M3 | T042/D019: top input, bottom output, live semantic snapshot and non-interleaved start/completion transactions prevent loss and duplication |
+| First real Crusher processor 
+| `TESTED` | M3→M5 | T043/T053/T103/D020/D025/D057: all four ore recipes run server-authoritatively; production requires rear-sided real KU and consumes exact 16 KU per progress tick; legacy parallel four and strict completion alternation remain deferred |
+| Save/reload mid-process 
+| `TESTED` | M3 | T044/D021: schema-v1 inventory plus semantic active snapshot resumes at the saved tick without second input consumption or duplicate output; unsupported schemas fail closed |
+| Persistent schema migration 
+| `TESTED` | M4 | T070/D030: shared adjacent-version hooks migrate Crusher 1 -> 2 and Engine 1 -> 2 -> 3; missing, skipped, invalid and future schemas fail closed; no 1.7.10 world conversion |
+| ItemStack Data Components 
+| `TESTED` | M4→M6 | T071/T103/T127B-T127D/D031/D071-D073: all 3,747 current items have explicit ownership declarations. The 326 form containers use the one justified namespaced material component; 119 placed forms preserve it through schema-1 BlockEntity save/pick/drop, while fluid containers and 1,098 transport BlockItems use vanilla/stateless ownership rather than new components |
+| Custom payload networking 
+| `TESTED` | M4 | T072/D032: one 8-byte Engine-control request is server-validated for player, bounds, loaded chunk, range, permission and target; no client-authoritative or per-tick custom state traffic |
+| Multiplayer abuse / duplication 
+| `TESTED` | M4 | T073/D033: rapid control, close mid-process, blocked-output reload, disconnect rejection and two-viewer rapid transfer preserve exact item/fluid/energy totals; long soak remains T142 |
+| Basic GUI/menu 
+| `TESTED` | M3 | T044/D021: two live machine slots and progress/duration use the vanilla server-authoritative menu protocol; two viewers share server state and client data writes cannot alter processing |
+| UI component extraction gate 
+| `TESTED` | M6 | T113/D061: exactly one real modern machine screen exists, so no speculative component library is extracted; `check` must fail and require review when that inventory changes |
+| Water/steam 
+| `TESTED` | M3 | T050/D022: stable water/steam identities, exact 1 mB = 1 L units, bounded one-fluid tank, NeoForge adapter and schema-v1 save/load |
+| Bronze Steam Engine 
+| `TESTED` | M4→M5 | T051/T053/T061/D023/D025/D028: exact 200 L to 50 KU conversion/loss, rear steam, front signed KU, four-side buffered distilled-water output, rollback and schema migrations tested |
+| GT6 energy vocabulary 
+| `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
+| KU energy family 
+| `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
+| Other GT6 energy families 
+| `TESTED` | M4→M6 | T127D/D073: EU, RU and HU now have distinct native catalog identities, signed/size-irrelevant packet rules, whole-packet receivers, schema-1 snapshots and a custom NeoForge packet capability; concrete machine producers/consumers and world damage belong to T127E |
+| Complete machine catalog 
+| `TESTED` | M6 | T127E/D075: 1,354 live machine variants across 26 behavior families are generated, registered as catalog world blocks sharing per-family BlockEntityTypes, and resolved to terminal T128 states; energy-family shells tick with conservation and overflow accounting; machine blockstates/models/loot are catalog-driven (13,661 generated resources) |
+| Measuring Pot fluid containers 
+| `PLATFORM_PORT` | M6 | T127E-MEASURING-POT: the four 1000 L catalog identities (32738/32743/32744/32077) have dedicated top-port-only placed BlockEntities with a persisted adjustable 1..1000 L limit, no-loss lowering, standard held-container interaction and half-height collision; item-form state, rain/source/crop behavior, temperature/proof filters, GUI and recipes remain deferred |
+| Fluids 
+| `TESTED` | M4→M6 | T050/T060/T127C/D022/D026/D072: 681 GT6-owned runtime fluids cover 637 liquids, 42 gases and 2 plasmas with preserved state/thermal/flow properties, 453 resolved aliases, phase tags, buckets and 152 conservation-tested fixed bottles; machine recipes/effects that consume them remain T127E-F rather than a fluid-catalog gap |
+| Transport graph 
+| `TESTED` | M4 | T080-T085/D036-D041: deterministic topology, local world/chunk lifecycle, conservation-checked fluid flow, weighted item routes and server-owned connection rendering; no whole-world or per-tick whole-network scan |
+| Fluid pipes 
+| `TESTED` | M4 | T082-T085/D038-D041: medium Bronze type, six-side family connectivity, 900 mB persisted tank, 450 mB/t per-edge flow, endpoint capabilities, anti-backflow, no-duplication tests and matching 8/16 multipart/collision geometry |
+| Item pipes 
+| `TESTED` | M5 | T084-T085/D040-D041: medium Brass family, one saved slot, weighted cached-component routing, one stack movement/s capacity, transactional endpoint insertion and matching 8/16 multipart/collision geometry; side configuration/restrictive variants remain pending |
+| Other transport types 
+| `TESTED` | M5→M6 | T127D/D073: complete generated catalog and world registration for 52 RU axles, 480 electric wires, 150 cables, 126 item pipes, 280 fluid pipes, six redstone wires, one laser wire and one logistics wire; native limits, transactional transfer reservations, proof flags, persistence and all 1,096 resource sets are tested. The existing Bronze/Brass lanes still provide the physical item/fluid routing reference; complete machine endpoint use belongs to T127E |
+| Covers / side attachments 
+| `TESTED` | M5→M6 | T090-T094/T127D/D042-D047/D073: complete 83-definition catalog covers all 51 concrete legacy Cover classes and 77 item-backed variants. Specialized first-five behavior remains, while every other sensor/controller/selector/mover/logistics/redstone/decorative definition has deterministic runtime action and fail-closed host compatibility; final art/complex GUI presentation remains T127H |
+| Worldgen/ore veins 
 | `PLATFORM_PORT` | M5→M6 | T100-T103/T127G/D048-D057/D088-D099: all 31 fixed Overworld-class veins are active — the four T103 metal surrogates, W-A1 coal-family/bauxite and the 24-entry W-A2/W-A3 balance — with reviewed role materials and vanilla replacement removals. Nine fixed registrations remain for other-dimension batches; the 41st registration point is the zero-default custom-slot surface, whose bounded pure model is ready but runtime-deferred. The reviewed host-aware ore registry remains unchanged by custom slots. |
 | Worldgen/bedrock ores 
 | `PLATFORM_PORT` | M6 | T127G/D091+D092+D100: the 33-entry Overworld and 39-entry Nether catalogs preserve independent 1/N rolls, registration order, floor/muffin/trail plans, exact dimension hosts and Nether water level 31. FLOOR_LARGE/FLOOR_SMALL cells now place generated-only, material-persistent, unminable/no-drop blocks; vanilla bedrock or either sibling floor kind is accepted so catalog winners retain legacy later-write behavior, with atomic host restoration on BlockEntity initialization failure. #67's exact alternate-host SMALL_ORE carrier union remains active for muffin/trail output. Indicator flowers/rocks and extraction machines remain deferred, along with HEX and non-active foreign-dimension entries; the zero-default custom-slot pure model is ready, but runtime loading/application remains deferred. |

@@ -8,9 +8,9 @@
   "families": [
     {
       "family": "cross-plant",
-      "representative": "glowtus",
-      "blockstate": "assets/gt6modern/blockstates/glowtus.json",
-      "members": 1,
+      "representative": "bluemahoe_sapling",
+      "blockstate": "assets/gt6modern/blockstates/bluemahoe_sapling.json",
+      "members": 10,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "almandine_ore",
       "blockstate": "assets/gt6modern/blockstates/almandine_ore.json",
-      "members": 755,
+      "members": 773,
       "screenshot": null,
       "status": "pending-real-client"
     },

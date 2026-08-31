@@ -15,8 +15,16 @@
 # verbatim from the spot-verified plan table.
 #
 # Usage: powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-t127g-deferred-adjudication.ps1
+#        [-LegacyRoot <path-to-pinned-legacy-checkout>]
+param([string]$LegacyRoot = '')
+
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
+$legacy = if ([string]::IsNullOrWhiteSpace($LegacyRoot)) {
+  Join-Path $root 'legacy-reference'
+} else {
+  (Resolve-Path -LiteralPath $LegacyRoot).Path
+}
 . (Join-Path $root 'tools/migration/scripts/lib/canonical-json.ps1')
 $commit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
 $loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
@@ -305,7 +313,8 @@ $modernPathOverrides = @{
 }
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
-  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }  if ($registeredSyms -contains $m.sym) {
+  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }
+  if ($registeredSyms -contains $m.sym) {
     $regCount++
     if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
   } else {
@@ -524,7 +533,8 @@ $machines = @(
   @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-STONE-INDICATOR-ROCKS' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
-  @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
+  @{ id='mc-tree-growth';           line=100; file='src/main/java/gregapi/block/tree/BlockBaseSapling.java'; sym='random tick/two-stage/bonemeal sapling growth L100-L151'; what='T127G-MC-TREE-GROWTH: nine dedicated saplings preserve the light >= 9, one-in-seven random tick, two-stage and 45 percent bonemeal gates; mature growth uses the registered log/leaves outputs and retains the sapling on an obstructed full-shape preflight'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-TREE-GROWTH' },
+  @{ id='mc-tree-products';         line=42; file='src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java'; sym='tree holes/tree tap/resin/maple sap products'; what='Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots'; dep='tree product interaction batch' },
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BUSH-BERRY' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
@@ -540,7 +550,7 @@ foreach ($m in $machines) {
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
 $items.Add($it)
-Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 11
+Assert-Count 'machine-domain items after tree-growth split' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 12
 
 # --- 23. D122 End-slice reconciliation (PR #41 R1 finding 2) ------------------
 # The End dimension slice migrated in D122: the GEN_END/ORE_END membership of
@@ -617,7 +627,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total stable across Jasper and Aventurine-A slices' $items.Count 219
+Assert-Count 'adjudication total after tree-growth split' $items.Count 220
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -644,6 +654,17 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'tree sapling growth migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-tree-growth' -and $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MC-TREE-GROWTH'
+}).Count 1
+Assert-Count 'tree growth must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-tree-growth' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'tree product interactions remain fail-closed deferred' @($items | Where-Object {
+  $_.id -eq 'mc-tree-products' -and $_.ruling -eq 'DEFERRED-MACHINE' -and
+  $_.deferredBatch -eq 'tree product interaction batch'
+}).Count 1
 Assert-Count 'stone-layer indicator rocks migrated row' @($items | Where-Object {
   $_.id -eq 'mc-sl-indicator-rocks' -and
   $_.ruling -eq 'MIGRATED_NOW' -and
@@ -693,11 +714,10 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after gem slices, bush/small-ore/D091 floor reconciliation and stone-layer indicators' $byRuling['MIGRATED_NOW'] 43
-Assert-Count 'DEFERRED-MATERIAL total after all four gem slices and D118' $byRuling['DEFERRED-MATERIAL'] 38
-Assert-Count 'DEFERRED-MACHINE total after bush, small-ore, D091 floor and stone-layer indicator reconciliation with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 3
+Assert-Count 'MIGRATED_NOW total after gem slices incl. tiger-eye B, bush/small-ore/D091/indicator reconciliation and tree-growth split' $byRuling['MIGRATED_NOW'] 47
+Assert-Count 'DEFERRED-MATERIAL total after all gem slices incl. tiger-eye B and D118' $byRuling['DEFERRED-MATERIAL'] 35
+Assert-Count 'DEFERRED-MACHINE total after tree-growth split leaves mc-tree-products deferred with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 3
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End reclassification and L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
-origin/main
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
