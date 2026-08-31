@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 23,
+  "resolutionBatchCount": 25,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -248263,7 +248263,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny_overlay.png-76d6af2ef0f656da",
@@ -248272,7 +248279,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushed_overlay.png-787e708df51224f0",
@@ -286063,7 +286077,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny_overlay.png-7a4c83d142d8ed62",
@@ -286072,7 +286093,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushed_overlay.png-b2e32acf4c3dab80",
@@ -316303,7 +316331,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny_overlay.png-8c9ebc1782da10af",
@@ -316312,7 +316347,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushed_overlay.png-19b9c33cca27115d",
