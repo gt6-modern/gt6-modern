@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "batchId": "043-t128-assets-machine-crusher",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "scopeEntryCount": 26,
+  "terminalEntryCount": 26,
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-back.png-80e49b3346c9c8a2",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/back.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/back.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-bottom.png-f3ac0dabb76bf206",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/bottom.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/bottom.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-front.png-779329e2cc4538af",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/front.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/front.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face and particle texture into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-left.png-bc445e87282d2289",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/left.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/left.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-right.png-2843a6d42839ed63",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/right.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/right.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-top.png-b1980292570398a9",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/colored/top.png",
+      "decision": "D059",
+      "evidence": "Pinned colored/top.png and the modern target are byte-identical at SHA-256 db9560d38648fee70a0c8618e793d5c262cb269a408af0fdba99518343e4372e; T111/D059 binds this face into every Crusher state model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-back.png-3f71e46231b68da1",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/back.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/back.png and the modern target are byte-identical at SHA-256 79587c544b954621e675e9da925d6f5bf9bcacfd7a2a4c6bbab7c8933b75df09; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-bottom.png-35e05dab3a64c9e3",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/bottom.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/bottom.png and the modern target are byte-identical at SHA-256 c7a4765d842b42d645ebce6eb0848c4d792d44f87117b02399520f299027cfc3; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-front.png-b5dcbcdbc03cffbc",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/front.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/front.png and the modern target are byte-identical at SHA-256 84e4deec9a2653627feb48946343b839d73709d8614f57adf1d3a19001ae12c3; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-front.png.mcmeta-982e8aeadd867255",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/front.png.mcmeta",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/front.png.mcmeta and the modern target are byte-identical at SHA-256 95f5ff49de6550ce4619e971492ba11a1304dc5a03e44e4dcd9239d001653eb8; T111/D059 retains it as the animation metadata for the PROCESSING front texture.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-left.png-2dbd1cc1dfe5512d",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/left.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/left.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-right.png-f6c56a89dfc10b4e",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/right.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/right.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-top.png-2bc75332aa0703f4",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/top.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_active/top.png and the modern target are byte-identical at SHA-256 a8ebffe7a5f7e4fe6b9cb606d0142372441bac9cba5b32b7be456a6bef4e241a; T111/D059 binds it to the PROCESSING model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-back.png-58b0d6cf7161ea9f",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/back.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/back.png and the modern target are byte-identical at SHA-256 79587c544b954621e675e9da925d6f5bf9bcacfd7a2a4c6bbab7c8933b75df09; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-bottom.png-277d2de280569273",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/bottom.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/bottom.png and the modern target are byte-identical at SHA-256 c7a4765d842b42d645ebce6eb0848c4d792d44f87117b02399520f299027cfc3; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-front.png-1f62309c697f62f1",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/front.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/front.png and the modern target are byte-identical at SHA-256 8b1448355e209cb60c894b42b564302bd12b5f960738c89eb022fca01667694b; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-front.png.mcmeta-eec65cac3d06b7e8",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/front.png.mcmeta",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/front.png.mcmeta and the modern target are byte-identical at SHA-256 95f5ff49de6550ce4619e971492ba11a1304dc5a03e44e4dcd9239d001653eb8; T111/D059 retains it as the animation metadata for the OUTPUT_BLOCKED front texture.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-left.png-8eebce4efe52b139",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/left.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/left.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-right.png-2fb80648dd7c9aba",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/right.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/right.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-top.png-19dc5a35c86d72dc",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/top.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay_running/top.png and the modern target are byte-identical at SHA-256 a8ebffe7a5f7e4fe6b9cb606d0142372441bac9cba5b32b7be456a6bef4e241a; T111/D059 binds it to the OUTPUT_BLOCKED model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-back.png-88bf7eba2929b9e5",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/back.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/back.png and the modern target are byte-identical at SHA-256 79587c544b954621e675e9da925d6f5bf9bcacfd7a2a4c6bbab7c8933b75df09; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-bottom.png-36ec9fee867ca854",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/bottom.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/bottom.png and the modern target are byte-identical at SHA-256 c7a4765d842b42d645ebce6eb0848c4d792d44f87117b02399520f299027cfc3; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-front.png-eb8117ee5a6dac56",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/front.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/front.png and the modern target are byte-identical at SHA-256 8306618d4de778652178fb8761174baeebbefb8bae4c80b61598618af6ae7fd0; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-left.png-b7b500784dd4d6bd",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/left.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/left.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-right.png-61d083bbfebaba7a",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/right.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/right.png and the modern target are byte-identical at SHA-256 02fc1d92864f19600bd1abd5bd455bb2ea8932f340050c913a198736e1eca27d; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-top.png-000d1c50373a04a9",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/crusher/overlay/top.png",
+      "decision": "D059",
+      "evidence": "Pinned overlay/top.png and the modern target are byte-identical at SHA-256 a8ebffe7a5f7e4fe6b9cb606d0142372441bac9cba5b32b7be456a6bef4e241a; T111/D059 binds it to the IDLE model.",
+      "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
+    }
+  ]
+}
