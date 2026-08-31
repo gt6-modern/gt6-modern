@@ -34,11 +34,27 @@ public final class StarterTranslations {
             );
         }
         addDeepslateOreTranslations(translations, locale);
+        addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addBedrockOreFloorTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "bedrock_ore", "Bedrock Ore", "基岩矿");
+        put(
+            translations,
+            chinese,
+            "bedrock_small_ore",
+            "Small Bedrock Ore",
+            "小型基岩矿"
+        );
     }
 
     /**
@@ -1886,6 +1902,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
+                translations.put(
+                    "block.gt6modern.stone_layer_indicator_rock",
+                    "Stone Layer Indicator Rock"
+                );
                 // W-I3b (D102): the Nether rack (zh placeholder pending T127H).
                 translations.put("block.gt6modern.nether_rock_indicator", "Nether Surface Rack");
                 for (String material : org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS) {
@@ -2088,6 +2108,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
                 translations.put("block.gt6modern.surface_rock", "地表岩石");
+                translations.put(
+                    "block.gt6modern.stone_layer_indicator_rock",
+                    "岩层指示石"
+                );
                 translations.put("block.gt6modern.nether_rock_indicator", "下界地表岩架");
                 for (String material : org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS) {
                     translations.put("block.gt6modern.nether_crystal_" + material,
@@ -2399,11 +2423,20 @@ public final class StarterTranslations {
             case "goshenite" -> "透绿柱石";
             case "heliodor" -> "金绿柱石";
             case "morganite" -> "摩根石";
+            // T127G-MAT-RANDOM-GEM-AVENTURINE-A, legacy ids 8446-8448.
+            case "brown_aventurine" -> "棕砂金石";
+            case "yellow_aventurine" -> "黄砂金石";
+            case "green_aventurine" -> "绿砂金石";
             // T127G task 8 stone-layer ore primaries (D094).
             case "amethyst" -> "紫水晶";
             case "topaz" -> "托帕石";
             case "tanzanite" -> "坦桑石";
             case "blue_topaz" -> "蓝托帕石";
+            // T127G warm Jasper slice; canonical terms match the complete
+            // catalog's reviewed zh_cn material-name table.
+            case "red_jasper" -> "红碧玉";
+            case "ocean_jasper" -> "海洋碧玉";
+            case "rainforest_jasper" -> "雨林碧玉";
             case "mithril" -> "秘银";
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";
@@ -2487,6 +2520,12 @@ public final class StarterTranslations {
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
+            // T127G random-gem Jade/Onyx extension. The canonical ids keep
+            // the two legacy Onyx colours distinct; alias "Onyx" remains
+            // evidence rather than a third material identity.
+            case "jade" -> "翡翠";
+            case "onyx_red" -> "红玛瑙";
+            case "onyx_black" -> "黑玛瑙";
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
             // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
             // chineseMaterialName so both paths render the same name.

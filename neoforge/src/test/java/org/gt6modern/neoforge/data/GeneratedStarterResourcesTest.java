@@ -145,7 +145,9 @@ class GeneratedStarterResourcesTest {
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
-        int expected = 6_549 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // D122 (W-END): +61
+        // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
+        // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
+        int expected = 6_651 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // +9 sapling keys on 6_642
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

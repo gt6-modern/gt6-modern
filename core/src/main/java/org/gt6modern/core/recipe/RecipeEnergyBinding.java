@@ -64,14 +64,31 @@ public final class RecipeEnergyBinding {
      */
     public static boolean isEnergyTypeAccepted(MachineCatalog catalog, ProcessingRecipe recipe) {
         Objects.requireNonNull(recipe, "recipe");
-        if (recipe.energy().unitsPerTick() == 0) {
+        return isEnergyTypeAccepted(catalog, recipe.recipeMapId(), recipe.energy());
+    }
+
+    /** Applies the same machine-catalog unit-code join to a fluid-only recipe. */
+    public static boolean isEnergyTypeAccepted(
+        MachineCatalog catalog, FluidProcessingRecipe recipe
+    ) {
+        Objects.requireNonNull(recipe, "recipe");
+        return isEnergyTypeAccepted(catalog, recipe.recipeMapId(), recipe.requiredEnergy());
+    }
+
+    private static boolean isEnergyTypeAccepted(
+        MachineCatalog catalog, RecipeMapId recipeMapId, EnergyRequirement energy
+    ) {
+        Objects.requireNonNull(catalog, "catalog");
+        Objects.requireNonNull(recipeMapId, "recipeMapId");
+        Objects.requireNonNull(energy, "energy");
+        if (energy.unitsPerTick() == 0) {
             return true;
         }
-        Set<String> accepted = acceptedLegacyUnitCodes(catalog, recipe.recipeMapId());
+        Set<String> accepted = acceptedLegacyUnitCodes(catalog, recipeMapId);
         if (accepted.isEmpty()) {
             return true;
         }
-        return legacyUnitCode(recipe.energy().energyType())
+        return legacyUnitCode(energy.energyType())
             .map(accepted::contains)
             .orElse(false);
     }
