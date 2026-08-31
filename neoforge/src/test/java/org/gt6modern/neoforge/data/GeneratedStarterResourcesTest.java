@@ -145,7 +145,13 @@ class GeneratedStarterResourcesTest {
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
-        int expected = 6_541 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
+        // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
+        // Jade/Onyx add 33 bilingual keys: 18 ore-block carriers and 15
+        // standalone crushed/dust form items. All four gem slices
+        // (Jade/Onyx, Aventurine-A, warm Jasper) each add 18 form keys and
+        // 18 ore-block keys with shared normal-ore description ids.
+        int expected = 6_642 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // gem slices (+2 bedrock-floor, +1 indicator-rock marker) keys
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
