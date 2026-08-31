@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 17,
+  "resolutionBatchCount": 18,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -147061,7 +147061,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.lingering.png.mcmeta-e52cea4acae7b71f",
@@ -147070,7 +147079,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.png-c5546781701984ba",
@@ -147115,7 +147133,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.splash.png.mcmeta-124ce2e6de7cc85c",
@@ -147124,7 +147151,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.lingering.png-379132cf5f1783ee",
@@ -147133,7 +147169,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.lingering.png.mcmeta-505a52f672919cc8",
@@ -147142,7 +147187,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.png-b8aae75815a8fd9c",
@@ -147151,7 +147205,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.png.mcmeta-ea28ae68e89825fe",
@@ -147160,7 +147223,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.splash.png-76b864e318edf312",
@@ -147169,7 +147241,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.strong.splash.png.mcmeta-730c2d318f9b31a0",
@@ -147178,7 +147259,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health_strong_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.health.strong.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_health_strong_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.hotsauce.png-be6342fbb0ef1628",
@@ -147187,7 +147277,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.hotsauce.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_hotsauce",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.hotsauce.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_hotsauce.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.hotsauce.png.mcmeta-4ce995956184d578",
@@ -147196,7 +147295,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.hotsauce.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_hotsauce",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.hotsauce.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_hotsauce.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.idunsapplejuice.png-3c5dd4d3875b809c",
@@ -147205,7 +147313,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.idunsapplejuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_idunsapplejuice",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.idunsapplejuice.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_idunsapplejuice.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.idunsapplejuice.png.mcmeta-d0652ffc07258ba0",
@@ -147214,7 +147331,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.idunsapplejuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_idunsapplejuice",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.idunsapplejuice.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_idunsapplejuice.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.lingering.png-df666d23f8b97800",
@@ -147223,7 +147349,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.lingering.png.mcmeta-6838de65484b69b0",
@@ -147232,7 +147367,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.lingering.png-7772fb89c9cdf8fd",
@@ -147241,7 +147385,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.lingering.png.mcmeta-d6418f48b61158ee",
@@ -147250,7 +147403,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.png-3e41bde5f1694451",
@@ -147259,7 +147421,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.png.mcmeta-d9b44c857e60e07c",
@@ -147268,7 +147439,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.splash.png-8cdadc3d90ffc1d6",
@@ -147277,7 +147457,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.long.splash.png.mcmeta-ff0e24784a84b6fa",
@@ -147286,7 +147475,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_long_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.long.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_long_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.png-3d5d3ae4215c9b0c",
@@ -147295,7 +147493,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.png.mcmeta-0de945bb80ecb28b",
@@ -147304,7 +147511,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.splash.png-4f20414f46a6d2b6",
@@ -147313,7 +147529,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.invisibility.splash.png.mcmeta-02b020dff7bdd322",
@@ -147322,7 +147547,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.invisibility.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_invisibility_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.invisibility.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_invisibility_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.lingering.png-4f7b95cff013d37e",
@@ -147331,7 +147565,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.lingering.png.mcmeta-b6049d8fccdab2d5",
@@ -147340,7 +147583,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.png-9d142bb2e76d3e84",
@@ -147349,7 +147601,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.png.mcmeta-a92049f3e4f3c23f",
@@ -147358,7 +147619,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.splash.png-9367f8d17f7a891b",
@@ -147367,7 +147637,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.splash.png.mcmeta-3598bb8af0a1793e",
@@ -147376,7 +147655,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.lingering.png-737575a01f871fce",
@@ -147385,7 +147673,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.lingering.png.mcmeta-d631ee9f4abf50d4",
@@ -147394,7 +147691,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.png-55b2ae8cefbf5972",
@@ -147403,7 +147709,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.png.mcmeta-48cf4ea87c036343",
@@ -147412,7 +147727,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.splash.png-38ed4b71cfd6d5cc",
@@ -147421,7 +147745,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.jump.strong.splash.png.mcmeta-27a7be50c739a0ba",
@@ -147430,7 +147763,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.jump.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_jump_strong_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.jump.strong.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_jump_strong_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.laitaucafe.png-a95c796e9c255ba8",
@@ -147439,7 +147781,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.laitaucafe.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_laitaucafe",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.laitaucafe.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_laitaucafe.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.laitaucafe.png.mcmeta-8505d0f68f5c28f3",
@@ -147448,7 +147799,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.laitaucafe.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_laitaucafe",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.laitaucafe.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_laitaucafe.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.lemonade.png-dcf4f4f5f3056d01",
@@ -147457,7 +147817,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.lemonade.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_lemonade",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.lemonade.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_lemonade.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.lemonade.png.mcmeta-78cd5d68d4060b6d",
@@ -147466,7 +147835,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.lemonade.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_lemonade",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.lemonade.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_lemonade.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.leninade.png-371079db29967c5c",
@@ -147475,7 +147853,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.leninade.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_leninade",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.leninade.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_leninade.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.leninade.png.mcmeta-895d4cd7c4d16ea6",
@@ -147484,7 +147871,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.leninade.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_leninade",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.leninade.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_leninade.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.mineralwater.png-b1f86bafc648aa33",
@@ -147493,7 +147889,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.mineralwater.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_mineralwater",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.mineralwater.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_mineralwater.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.mineralwater.png.mcmeta-16f18239e525ccf0",
@@ -147502,7 +147907,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.mineralwater.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_mineralwater",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.mineralwater.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_mineralwater.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.mundane.png-2fe074970990fc20",
@@ -147511,7 +147925,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.mundane.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_mundane",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.mundane.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_mundane.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.mundane.png.mcmeta-a2c13e9ea74a20b9",
@@ -147520,7 +147943,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.mundane.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_mundane",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.mundane.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_mundane.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.lingering.png-a3d5bcc82d160570",
@@ -147529,7 +147961,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.lingering.png.mcmeta-51ea2f5c4d259e9c",
@@ -147538,7 +147979,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.lingering.png-082f6e9d99b8a105",
@@ -147547,7 +147997,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.lingering.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.lingering.png.mcmeta-38ae86f914cfec1d",
@@ -147556,7 +148015,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long_lingering",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.lingering.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long_lingering.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.png-7049c44a116f4b14",
@@ -147565,7 +148033,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.png.mcmeta-d80831401391d56b",
@@ -147574,7 +148051,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.splash.png-9ec6e06d31c8de6a",
@@ -147583,7 +148069,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.long.splash.png.mcmeta-cb0a7b112aa60c8a",
@@ -147592,7 +148087,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_long_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.long.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_long_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.png-b51d3ce265060f14",
@@ -147601,7 +148105,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.png.mcmeta-c6e7abd49473ec20",
@@ -147610,7 +148123,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.splash.png-974708aa4a9aa516",
@@ -147619,7 +148141,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.splash.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.nightvision.splash.png.mcmeta-1cf63f07670cfbbe",
@@ -147628,7 +148159,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.nightvision.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_nightvision_splash",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.nightvision.splash.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_nightvision_splash.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.notchesbrew.png-4af5ffd98503fd24",
@@ -147637,7 +148177,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.notchesbrew.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_notchesbrew",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.notchesbrew.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_notchesbrew.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.notchesbrew.png.mcmeta-a1cea4ee3cf8bbf2",
@@ -147646,7 +148195,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.notchesbrew.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_notchesbrew",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.notchesbrew.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_notchesbrew.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.png-ebf6d5290aaf2159",
@@ -147745,7 +148303,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.poison.png is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_poison.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.png.mcmeta-a2c0a4d80a894bf3",
@@ -147754,7 +148321,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison",
+      "decision": "D072",
+      "evidence": "The pinned per-fluid asset textures/blocks/fluids/potion.poison.png.mcmeta is replaced by shared block-atlas sprites plus the catalog tint for gt6modern:potion_poison.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolution053Test"
+      ],
+      "reviewSource": "053-t128-fluid-assets-g"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.splash.png-13911eb097e144ac",
