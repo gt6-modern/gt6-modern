@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 20992,
+    "unreviewedTotal": 20987,
     "machineDecided": 212,
-    "needsHuman": 20780,
+    "needsHuman": 20775,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1274,
+      "recipes": 1269,
       "worldgen": 198
     }
   },
@@ -137122,13 +137122,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.autocrafting-7699d875c04b411e",
-      "category": "recipes",
-      "legacyId": "gt.recipe.autocrafting",
-      "kind": "recipe-map:RecipeMapAutocrafting",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.bedrockorelist-b91fba033decbd2e",
       "category": "recipes",
       "legacyId": "gt.recipe.bedrockorelist",
@@ -137160,13 +137153,6 @@
       "sourceEntryKey": "recipes/gt.recipe.calciner-6fa13d41abce59dc",
       "category": "recipes",
       "legacyId": "gt.recipe.calciner",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.catalyticcracking-4a836d9181613abb",
-      "category": "recipes",
-      "legacyId": "gt.recipe.catalyticcracking",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
@@ -137210,20 +137196,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.cruciblesmelting",
       "kind": "recipe-map:RecipeMapCrucible",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cryodistillationtower-0ea744d78228a9c4",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cryodistillationtower",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.distillationtower-1a50548a11152e66",
-      "category": "recipes",
-      "legacyId": "gt.recipe.distillationtower",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -137307,13 +137279,6 @@
       "sourceEntryKey": "recipes/gt.recipe.sharpener-0fbf104a7c8b770d",
       "category": "recipes",
       "legacyId": "gt.recipe.sharpener",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.steamcracking-c183b6fb8d833d19",
-      "category": "recipes",
-      "legacyId": "gt.recipe.steamcracking",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },

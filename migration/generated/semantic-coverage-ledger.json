@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 35,
+  "resolutionBatchCount": 36,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32857,7 +32857,14 @@
       "kind": "recipe-map:RecipeMapAutocrafting",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:autocrafter",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L63 declares Autocrafter as gt.recipe.autocrafting; the existing T127E-owned StarterRecipeMaps.AUTOCRAFTER is the stable modern RecipeMapId gt6modern:autocrafter. This resolves only the map-declaration identity, not autocrafting recipe behavior or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bath-49108a4f7339c373",
@@ -32963,7 +32970,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 68,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:catalytic_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L68 declares CatalyticCracking as gt.recipe.catalyticcracking; the existing T127E-owned StarterRecipeMaps.CATALYTIC_CRACKING is the stable modern RecipeMapId gt6modern:catalytic_cracking. This resolves only the map-declaration identity, not catalytic-cracking recipes or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.centrifuge-628e719b394ad11e",
@@ -33086,7 +33100,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 66,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L66 declares CryoDistillationTower as gt.recipe.cryodistillationtower; the existing T127E-owned StarterRecipeMaps.CRYO_DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:cryo_distillation_tower. This resolves only the map-declaration identity, not cryogenic tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
@@ -33136,7 +33157,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L65 declares DistillationTower as gt.recipe.distillationtower; the existing T127E-owned StarterRecipeMaps.DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:distillation_tower. This resolves only the map-declaration identity, not tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.distillery-f259c9afbf2f997f",
@@ -33569,7 +33597,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L67 declares SteamCracking as gt.recipe.steamcracking; the existing T127E-owned StarterRecipeMaps.STEAM_CRACKING is the stable modern RecipeMapId gt6modern:steam_cracking. This resolves only the map-declaration identity, not the complete cracking recipe set or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.toolhead-ccfc0521d2030065",
