@@ -522,7 +522,7 @@ $machines = @(
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-E2' },
   @{ id='mc-bedrock-floor';         line=181; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock floor L181-194 + Loader_Ores L44-54 carriers'; what='T127G-MC-BEDROCK-FLOOR: the generated-only large/small floor pair is unminable, no-drop, material-persistent and placed from every active Overworld/Nether catalog winner'; dep=$null; ruling='MIGRATED_NOW'; decision='D091' },
   @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
-  @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
+  @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-STONE-INDICATOR-ROCKS' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BUSH-BERRY' },
@@ -644,6 +644,14 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'stone-layer indicator rocks migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-sl-indicator-rocks' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MC-STONE-INDICATOR-ROCKS'
+}).Count 1
+Assert-Count 'stone-layer indicator rocks must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-sl-indicator-rocks' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D091 bedrock floor migrated row' @($items | Where-Object {
   $_.id -eq 'mc-bedrock-floor' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D091'
@@ -663,7 +671,8 @@ Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS migrated row' @($items | Where-Object
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-SMALL-ORE-ALT-HOSTS'
 }).Count 1
 Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS must not remain deferred' @($items | Where-Object {
-  $_.id -eq 'mc-small-ore-alt-hosts' -and $_.ruling -eq 'DEFERRED-MACHINE'}).Count 0
+  $_.id -eq 'mc-small-ore-alt-hosts' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -684,9 +693,9 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after all four gem slices, bush/small-ore reconciliation and D091 bedrock floor' $byRuling['MIGRATED_NOW'] 42
+Assert-Count 'MIGRATED_NOW total after gem slices, bush/small-ore/D091 floor reconciliation and stone-layer indicators' $byRuling['MIGRATED_NOW'] 43
 Assert-Count 'DEFERRED-MATERIAL total after all four gem slices and D118' $byRuling['DEFERRED-MATERIAL'] 38
-Assert-Count 'DEFERRED-MACHINE total after bush, small-ore alternate-host and D091 floor reconciliation with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 4
+Assert-Count 'DEFERRED-MACHINE total after bush, small-ore, D091 floor and stone-layer indicator reconciliation with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 3
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End reclassification and L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 origin/main
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

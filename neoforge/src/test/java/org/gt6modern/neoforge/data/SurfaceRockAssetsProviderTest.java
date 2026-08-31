@@ -36,4 +36,16 @@ class SurfaceRockAssetsProviderTest {
         assertEquals(4, element.getAsJsonArray("to").get(1).getAsInt());
         assertEquals(6, element.getAsJsonObject("faces").size());
     }
+
+    @Test
+    void stoneLayerIndicatorReusesTheGenericStoneRockModel() {
+        assertEquals(
+            "gt6modern:block/surface_rock_stone_rock",
+            SurfaceRockAssetsProvider.stoneLayerIndicatorBlockstateJson()
+                .getAsJsonObject("variants")
+                .getAsJsonObject("")
+                .get("model")
+                .getAsString()
+        );
+    }
 }

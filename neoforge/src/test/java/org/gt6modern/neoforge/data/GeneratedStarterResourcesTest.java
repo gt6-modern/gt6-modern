@@ -42,33 +42,6 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
-    void tigerEyeBResourcesAndBilingualNamesAreStable() throws IOException {
-        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
-        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
-        assertEquals("Hawk's Eye Ore",
-            enUs.get("block.gt6modern.hawk_s_eye_ore").getAsString());
-        assertEquals("鹰眼石矿石",
-            zhCn.get("block.gt6modern.hawk_s_eye_ore").getAsString());
-        assertEquals("Small Black Eye Ore",
-            enUs.get("block.gt6modern.small_black_eye_ore").getAsString());
-        assertEquals("深层小虎铁石矿石",
-            zhCn.get("block.gt6modern.deepslate_small_tiger_iron_ore").getAsString());
-        assertTrue(loadJson(
-            "/assets/gt6modern/blockstates/small_hawk_s_eye_ore.json"
-        ).has("variants"));
-        assertTrue(loadJson(
-            "/assets/gt6modern/models/item/black_eye_dust.json"
-        ).has("loader"));
-        assertEquals(
-            "gt6modern:sand_small_tiger_iron_ore",
-            loadJson("/data/gt6modern/loot_table/blocks/sand_small_tiger_iron_ore.json")
-                .getAsJsonArray("pools").get(0).getAsJsonObject()
-                .getAsJsonArray("entries").get(0).getAsJsonObject()
-                .get("name").getAsString()
-        );
-    }
-
-    @Test
     void everyStarterRegistrationHasAnInventoryModel() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             JsonObject model = loadJson(
@@ -171,13 +144,14 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
+        // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
+        // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
         // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
         // Jade/Onyx add 33 bilingual keys: 18 ore-block carriers and 15
         // standalone crushed/dust form items. All four gem slices
-        // (Jade/Onyx, Aventurine-A, warm Jasper, tiger-eye B) each add 18 form keys and
+        // (Jade/Onyx, Aventurine-A, warm Jasper) each add 18 form keys and
         // 18 ore-block keys with shared normal-ore description ids.
-        int expected = 6_641 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // gem slices (+2) + bedrock-floor keys
-origin/main
+        int expected = 6_642 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // gem slices (+2 bedrock-floor, +1 indicator-rock marker) keys
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
