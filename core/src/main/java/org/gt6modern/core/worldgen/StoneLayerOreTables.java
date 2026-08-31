@@ -220,7 +220,7 @@ public final class StoneLayerOreTables {
     /**
      * Interface-map site: the legacy 4/5-arg constructors delegate with
      * {@code aGenerateIndicators = T} (StoneLayerOres.java L50-52), which
-     * only matters for the deferred indicator rocks — carried as data.
+     * feeds the migrated stone-layer indicator-rock lane.
      */
     private static StoneLayerOreSite interfaceSite(
         String materialPath,

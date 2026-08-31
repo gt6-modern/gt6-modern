@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SoundType;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 import org.junit.jupiter.api.Test;
 
 class Gt6BlocksTest {
@@ -246,15 +247,25 @@ class Gt6BlocksTest {
         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
+        assertEquals(
+            "stone_layer_indicator_rock",
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID.getPath()
+        );
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
+        assertInstanceOf(
+            StoneLayerIndicatorRockBlock.class,
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get()
+        );
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        // The Jade/Onyx normal/small/alternate carriers are self-dropping.
-        assertEquals(3_339, Gt6Blocks.selfDroppingBlockIds().size());
+        assertSame(Items.AIR, Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get().asItem());
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188.
         // Warm Jasper contributes 18 self-dropping normal/small/alt-host blocks.
         assertEquals(3_339, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
+        assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
+            Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID
+        ));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).
         assertEquals(6, Gt6Blocks.fluidBodyBlockCount());

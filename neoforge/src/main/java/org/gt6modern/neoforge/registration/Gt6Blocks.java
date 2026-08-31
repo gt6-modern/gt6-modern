@@ -43,6 +43,7 @@ import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
 import org.gt6modern.neoforge.block.BushBlock;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
@@ -149,6 +150,24 @@ public final class Gt6Blocks {
                     .sound(SoundType.STONE)
                     .noCollission()
                     .noOcclusion()
+            )
+        );
+    // T127G-MC-STONE-INDICATOR-ROCKS: generic MTE-32757 successor whose
+    // BlockEntity stores the exact layer/ore material payload.
+    public static final ResourceLocation STONE_LAYER_INDICATOR_ROCK_ID =
+        ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, "stone_layer_indicator_rock"
+        );
+    public static final Supplier<StoneLayerIndicatorRockBlock> STONE_LAYER_INDICATOR_ROCK =
+        Gt6Registries.BLOCKS.register(
+            STONE_LAYER_INDICATOR_ROCK_ID.getPath(),
+            () -> new StoneLayerIndicatorRockBlock(
+                BlockBehaviour.Properties.of()
+                    .strength(0.25F, 0.0F)
+                    .sound(SoundType.STONE)
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
             )
         );
     // T127G-W-I3b (D102): the Nether surface rack (legacy MTE 32757 lane).
@@ -1373,6 +1392,17 @@ public final class Gt6Blocks {
         }
         if (SURFACE_ROCK.get().asItem() != net.minecraft.world.item.Items.AIR) {
             throw new IllegalStateException("Surface Rock must not have a BlockItem");
+        }
+        if (!STONE_LAYER_INDICATOR_ROCK_ID.equals(
+            BuiltInRegistries.BLOCK.getKey(STONE_LAYER_INDICATOR_ROCK.get())
+        )) {
+            throw new IllegalStateException("Stone-layer indicator Rock registry mismatch");
+        }
+        if (STONE_LAYER_INDICATOR_ROCK.get().asItem()
+            != net.minecraft.world.item.Items.AIR) {
+            throw new IllegalStateException(
+                "Stone-layer indicator Rock must not have a BlockItem"
+            );
         }
     }
 

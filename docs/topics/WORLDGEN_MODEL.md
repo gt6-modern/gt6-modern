@@ -102,10 +102,14 @@ spawn exclusion and four direct-metal surrogate definitions:
 
 | Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Current four roles |
 |---|---:|---:|---:|---:|---|
-| Copper | `[-48, -16)` | 80 | 4 | 24 | Copper |
-| Gold | `[-40, -8)` | 5 | 3 | 16 | Gold |
-| Iron | `[-32, 16)` | 120 | 4 | 24 | Iron |
-| Tin | `[-8, 64)` | 170 | 5 | 24 | Tin |
+| Copper 
+| `[-48, -16)` | 80 | 4 | 24 | Copper |
+| Gold 
+| `[-40, -8)` | 5 | 3 | 16 | Gold |
+| Iron 
+| `[-32, 16)` | 120 | 4 | 24 | Iron |
+| Tin 
+| `[-8, 64)` | 170 | 5 | 24 | Tin |
 
 The weights, density and size come from the reviewed legacy Copper, Gold, Iron
 and Cassiterite registrations. Heights are individual signed-Y remaps. Direct
@@ -187,9 +191,12 @@ veins (legacy `Loader_Worldgen.java` L886/L887/L890):
 
 | Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Four roles |
 |---|---:|---:|---:|---:|---|
-| Bauxite | `[0, 64)` | 80 | 4 | 24 | Bauxite x3 + Ilmenite spread |
-| Coal | `[0, 48)` | 80 | 6 | 32 | Coal x3 + Lignite spread |
-| Lignite | `[0, 96)` | 160 | 8 | 32 | Lignite x3 + Coal spread |
+| Bauxite 
+| `[0, 64)` | 80 | 4 | 24 | Bauxite x3 + Ilmenite spread |
+| Coal 
+| `[0, 48)` | 80 | 6 | 32 | Coal x3 + Lignite spread |
+| Lignite 
+| `[0, 96)` | 160 | 8 | 32 | Lignite x3 + Coal spread |
 
 All three stay at or above the deepslate boundary (the shallowest legacy
 family keeps the shallowest modern bands, above T103's cassiterite `[-8,64)`);
@@ -217,18 +224,42 @@ g(70)=24; width ceil(1.6·(maxY−minY)); top capped at 96:
 
 | Vein (legacy band) | Modern range | Vein (legacy band) | Modern range |
 |---|---|---|---|
-| apatite [40,60] | `[-8, 24)` | diamond [5,20] | `[-60, -36)` |
-| lapis [20,50] | `[-40, 8)` | beryllium [5,30] | `[-60, -20)` |
-| iodinesalt [50,60] | `[0, 16)` | beryllium2 [5,30] | `[-60, -20)` |
-| rocksalt [50,60] | `[0, 16)` | galena [30,60] | `[-24, 24)` |
-| asbestos [10,40] | `[-48, 0)` | quartz [40,80] | `[-8, 56)` |
-| sapphire [10,40] | `[-48, 0)` | peridot [10,40] | `[-48, 0)` |
-| sapphire2 [10,40] | `[-48, 0)` | platinum [40,50] | `[-8, 8)` |
-| garnet [10,40] | `[-48, 0)` | molybdenum [20,50] | `[-40, 8)` |
-| pitchblende [10,40] | `[-48, 0)` | tungstate [20,50] | `[-40, 8)` |
-| monazite [20,40] | `[-40, -8)` | manganese [20,30] | `[-40, -24)` |
-| titanium [10,40] | `[-48, 0)` | nickel [10,40] | `[-48, 0)` |
-| redstone [10,40] | `[-48, 0)` | tetrahedrite [70,120] | `[24, 96)` |
+| apatite [40,60] 
+| `[-8, 24)` | diamond [5,20] 
+| `[-60, -36)` |
+| lapis [20,50] 
+| `[-40, 8)` | beryllium [5,30] 
+| `[-60, -20)` |
+| iodinesalt [50,60] 
+| `[0, 16)` | beryllium2 [5,30] 
+| `[-60, -20)` |
+| rocksalt [50,60] 
+| `[0, 16)` | galena [30,60] 
+| `[-24, 24)` |
+| asbestos [10,40] 
+| `[-48, 0)` | quartz [40,80] 
+| `[-8, 56)` |
+| sapphire [10,40] 
+| `[-48, 0)` | peridot [10,40] 
+| `[-48, 0)` |
+| sapphire2 [10,40] 
+| `[-48, 0)` | platinum [40,50] 
+| `[-8, 8)` |
+| garnet [10,40] 
+| `[-48, 0)` | molybdenum [20,50] 
+| `[-40, 8)` |
+| pitchblende [10,40] 
+| `[-48, 0)` | tungstate [20,50] 
+| `[-40, 8)` |
+| monazite [20,40] 
+| `[-40, -8)` | manganese [20,30] 
+| `[-40, -24)` |
+| titanium [10,40] 
+| `[-48, 0)` | nickel [10,40] 
+| `[-48, 0)` |
+| redstone [10,40] 
+| `[-48, 0)` | tetrahedrite [70,120] 
+| `[24, 96)` |
 
 The nine legacy `[10,40]` veins share one band exactly as legacy co-located
 them (iron keeps its T103 `[-32,16)` outlier — overlapping bands are the
@@ -392,10 +423,14 @@ spawn exclusion and four direct-metal surrogate definitions:
 
 | Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Current four roles |
 |---|---:|---:|---:|---:|---|
-| Copper | `[-48, -16)` | 80 | 4 | 24 | Copper |
-| Gold | `[-40, -8)` | 5 | 3 | 16 | Gold |
-| Iron | `[-32, 16)` | 120 | 4 | 24 | Iron |
-| Tin | `[-8, 64)` | 170 | 5 | 24 | Tin |
+| Copper 
+| `[-48, -16)` | 80 | 4 | 24 | Copper |
+| Gold 
+| `[-40, -8)` | 5 | 3 | 16 | Gold |
+| Iron 
+| `[-32, 16)` | 120 | 4 | 24 | Iron |
+| Tin 
+| `[-8, 64)` | 170 | 5 | 24 | Tin |
 
 The weights, density and size come from the reviewed legacy Copper, Gold, Iron
 and Cassiterite registrations. Heights are individual signed-Y remaps. Direct
@@ -477,9 +512,12 @@ veins (legacy `Loader_Worldgen.java` L886/L887/L890):
 
 | Vein | Base-Y range / maximum layer exclusive | Weight | Density | Size | Four roles |
 |---|---:|---:|---:|---:|---|
-| Bauxite | `[0, 64)` | 80 | 4 | 24 | Bauxite x3 + Ilmenite spread |
-| Coal | `[0, 48)` | 80 | 6 | 32 | Coal x3 + Lignite spread |
-| Lignite | `[0, 96)` | 160 | 8 | 32 | Lignite x3 + Coal spread |
+| Bauxite 
+| `[0, 64)` | 80 | 4 | 24 | Bauxite x3 + Ilmenite spread |
+| Coal 
+| `[0, 48)` | 80 | 6 | 32 | Coal x3 + Lignite spread |
+| Lignite 
+| `[0, 96)` | 160 | 8 | 32 | Lignite x3 + Coal spread |
 
 All three stay at or above the deepslate boundary (the shallowest legacy
 family keeps the shallowest modern bands, above T103's cassiterite `[-8,64)`);
@@ -507,18 +545,42 @@ g(70)=24; width ceil(1.6·(maxY−minY)); top capped at 96:
 
 | Vein (legacy band) | Modern range | Vein (legacy band) | Modern range |
 |---|---|---|---|
-| apatite [40,60] | `[-8, 24)` | diamond [5,20] | `[-60, -36)` |
-| lapis [20,50] | `[-40, 8)` | beryllium [5,30] | `[-60, -20)` |
-| iodinesalt [50,60] | `[0, 16)` | beryllium2 [5,30] | `[-60, -20)` |
-| rocksalt [50,60] | `[0, 16)` | galena [30,60] | `[-24, 24)` |
-| asbestos [10,40] | `[-48, 0)` | quartz [40,80] | `[-8, 56)` |
-| sapphire [10,40] | `[-48, 0)` | peridot [10,40] | `[-48, 0)` |
-| sapphire2 [10,40] | `[-48, 0)` | platinum [40,50] | `[-8, 8)` |
-| garnet [10,40] | `[-48, 0)` | molybdenum [20,50] | `[-40, 8)` |
-| pitchblende [10,40] | `[-48, 0)` | tungstate [20,50] | `[-40, 8)` |
-| monazite [20,40] | `[-40, -8)` | manganese [20,30] | `[-40, -24)` |
-| titanium [10,40] | `[-48, 0)` | nickel [10,40] | `[-48, 0)` |
-| redstone [10,40] | `[-48, 0)` | tetrahedrite [70,120] | `[24, 96)` |
+| apatite [40,60] 
+| `[-8, 24)` | diamond [5,20] 
+| `[-60, -36)` |
+| lapis [20,50] 
+| `[-40, 8)` | beryllium [5,30] 
+| `[-60, -20)` |
+| iodinesalt [50,60] 
+| `[0, 16)` | beryllium2 [5,30] 
+| `[-60, -20)` |
+| rocksalt [50,60] 
+| `[0, 16)` | galena [30,60] 
+| `[-24, 24)` |
+| asbestos [10,40] 
+| `[-48, 0)` | quartz [40,80] 
+| `[-8, 56)` |
+| sapphire [10,40] 
+| `[-48, 0)` | peridot [10,40] 
+| `[-48, 0)` |
+| sapphire2 [10,40] 
+| `[-48, 0)` | platinum [40,50] 
+| `[-8, 8)` |
+| garnet [10,40] 
+| `[-48, 0)` | molybdenum [20,50] 
+| `[-40, 8)` |
+| pitchblende [10,40] 
+| `[-48, 0)` | tungstate [20,50] 
+| `[-40, 8)` |
+| monazite [20,40] 
+| `[-40, -8)` | manganese [20,30] 
+| `[-40, -24)` |
+| titanium [10,40] 
+| `[-48, 0)` | nickel [10,40] 
+| `[-48, 0)` |
+| redstone [10,40] 
+| `[-48, 0)` | tetrahedrite [70,120] 
+| `[24, 96)` |
 
 The nine legacy `[10,40]` veins share one band exactly as legacy co-located
 them (iron keeps its T103 `[-32,16)` outlier — overlapping bands are the
@@ -709,13 +771,16 @@ tails plus the ~115 mod-hosted or vanilla-stone-collapsed entries stay with
 the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
+layer-interface conversion ores are task 8; W-F4 activates random small gems,
+and T127G-MC-STONE-INDICATOR-ROCKS activates the distinct 1/128 surface marker
+lane. D118 subsequently activates the sulfur and lignite
+mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
 layer-interface conversion ores are task 8; indicator rocks remain a later
 slice, while W-F4 activates random small gems. D118 subsequently activates the
 sulfur and lignite mNoDeep entries; the adjacent KNO3 entry remains
 material-deferred. The L270-L295 remainder audit then adds the runtime-ready
 Talc L273 and five bare Marble fallback shares L279-L283, bringing the current
 slice to 35 entries; Chalk L275-L276 remains runtime-material-deferred.
-
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
 `deepslate_ore_replaceables` (deepslate/tuff) hosts — legacy replaced
@@ -764,9 +829,22 @@ clean-install parity). 8 primaries register T120-verbatim
 yellow limonite; Mithril's fictional Magic component follows the D081
 precedent), extending the ore-block surface 332 → 348. Still deferred
 with the next layer batches: the 156 inline sites, the interface pairs of
-unmigrated rocks, indicator rocks (1/128), the KNO3 mNoDeep entry and the
-per-layer config gating. W-F4/PR #21 already activates the 1/100 random-small-
+unmigrated rocks, the KNO3 mNoDeep entry and the per-layer config gating.
+W-F4/PR #21 already activates the 1/100 random-small-
 gem fallback through the production selector/orchestrator path.
+
+T127G-MC-STONE-INDICATOR-ROCKS keeps one state object per X/Z column. Bedrock,
+stone-layer hosts, natural migrated layer blocks, cobble/mossy cobble and the
+legacy clay/sand/grass/ground successor families arm it. The first air or
+easy-replaceable surface consumes exactly one `nextInt(128)` when armed and
+dry; only a hit consumes `nextBoolean`, with a true result preferring the most
+recent successfully placed `generateIndicators` ore and otherwise falling
+back to the latest physical layer-rock identity. That surface always clears
+the arm and remembered ore, including misses and failed platform placement.
+The no-BlockItem marker persists one validated modern material id, returns the
+existing `rock_gt` form, and rolls back atomically if its payload cannot be
+initialized. Random-small-gem placements do not update the indicator payload,
+matching the separate legacy branch.
 
 D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
 (L371) entries without inventing sulfur/lignite stone blocks. The Granite
@@ -786,7 +864,6 @@ fallback is the registered Granite host. KNO3 (L369) is cataloged as
 `potassium_nitrate` but is not in the runtime material registry, so its
 adjacent entry remains explicitly deferred.
 
-<<<<<<< HEAD
 The Schist remainder at pinned `Loader_Worldgen.java` L406-L434 is represented
 by the non-runtime `SchistStoneLayerAuditCatalog`: 12 ordered layer adds, zero
 interface directions and 8 inline sites (6 clean-install and 2 HBM-gated).
@@ -805,7 +882,6 @@ Schist/Gneiss semantic material on `minecraft:stone`. Those six entries carry
 an explicit `MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH` ruling even if their
 semantic materials are later registered; production is deliberately not
 relaxed by this audit.
-=======
 The later T127G-SL-REM-LIMESTONE slice appends exactly the four clean-install
 Limestone fallback shares at L303-L306 (`limestone_pfaa_medium_0`,
 `limestone_min`, `limestone_eb_3`, `limestone_bop_rocks`), bringing the live
@@ -833,8 +909,6 @@ never enters the DEEPSLATE sentinel path. The optional 1.7.10 hosts remain
 Phase 13 compatibility scope. Chalk L275-L276 and Dioptase L286 stay
 runtime-material-deferred, so the current totals are 35 layer definitions and
 71 inline sites.
->>>>>>> origin/main
-
 ## Overworld surface rocks (W-F1, D094)
 
 `overworld.rocks` is a surface scheduler, not an ore-vein indicator in this
