@@ -3431,9 +3431,9 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 42 migrated); conserves the old 94 as 13 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260) + 2 material-deferred Chalk entries + 79 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 46 migrated); conserves the old 94 as 17 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306) + 2 material-deferred Chalk entries + 75 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 81",
+      "specialCase": "grouped count lock: 77",
       "subgroups": [
         {
           "classification": "DEFERRED-MATERIAL",
@@ -3443,9 +3443,9 @@
         },
         {
           "classification": "DEFERRED-MATERIAL",
-          "count": 56,
+          "count": 52,
           "id": "other-loader-worldgen-ranges",
-          "reason": "not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 migrated (94 - 13 = 81)"
+          "reason": "not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 migrated (94 - 17 = 77)"
         }
       ]
     },

@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 7 (D093) + task 9 (D096) + W-D3 plus the chalky remainder: the
- * 42-entry Overworld stone-layer
+ * 46-entry Overworld stone-layer
  * slice locked as a two-slice concatenation with per-family legacy order
  * kept inside each slice, plus regression locks for the verbatim legacy
  * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
@@ -28,7 +28,7 @@ class OverworldStoneLayersTest {
         // I-2 adds limestone_sedimentary_5/L299). The composite is a
         // two-slice concatenation, not the absolute legacy list order
         // (review M-1).
-        assertEquals(42, layers.size());
+        assertEquals(46, layers.size());
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
@@ -38,6 +38,8 @@ class OverworldStoneLayersTest {
                 "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary",
                 "marble_ub", "marble_primary",
                 "limestone_sedimentary_5",
+                "limestone_pfaa_medium_0", "limestone_min",
+                "limestone_eb_3", "limestone_bop_rocks",
                 "limestone_chsl", "limestone_sedimentary_0",
                 "limestone_primary", "limestone_tungsten",
                 "granite_black_primary", "granite_red_primary",

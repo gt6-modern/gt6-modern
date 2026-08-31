@@ -45,6 +45,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * Bare entries whose GT6 fallback host is unregistered are still deferred,
  * 27-entry D096 slice. The T127G Andesite remainder audit restores L260 as
  * its own clean-install fallback share; its optional PFAA host adapter stays
+ * 27-entry D096 slice. The L297-L336 Limestone remainder then restores the
+ * four material-ready clean-install fallback shares at L303-L306; the
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -145,7 +147,15 @@ public final class OverworldStoneLayers {
         // material batch. L300 Bone U8 30-60: material not registered ->
         // the only site is deferred (D096; andesite_igeous_3 precedent).
         entry("limestone_sedimentary_5", "limestone"),
-        // L303-L306 Limestone mod hosts (PFAA/EB/BoP/CHSL): deferred.
+        // L303-L306 Limestone optional-mod hosts. In a clean install each
+        // invalid foreign block falls back to BlocksGT.Limestone; Limestone
+        // and both modern host variants are already registered. Preserve the
+        // four frequency shares in exact legacy order without inventing any
+        // foreign-mod block identity.
+        entry("limestone_pfaa_medium_0", "limestone"),
+        entry("limestone_min", "limestone"),
+        entry("limestone_eb_3", "limestone"),
+        entry("limestone_bop_rocks", "limestone"),
         // L307 Limestone (CHSL limestone host -> Limestone fallback):
         entry("limestone_chsl", "limestone",
             // L308 NaCl U8 40-80 (dual-block target; clean install ->
