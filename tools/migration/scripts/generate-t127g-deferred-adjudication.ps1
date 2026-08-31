@@ -297,10 +297,14 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$modernPathOverrides = @{
+  OnyxRed = 'onyx_red'
+  OnyxBlack = 'onyx_black'
+}
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
-  $modernPath = ($m.name.ToLower() -replace ' ', '_')
+  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }
   if ($registeredSyms -contains $m.sym) {
     $regCount++
     if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
@@ -310,7 +314,7 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 31
+Assert-Count 'registered flag materials across all four gem slices' $regCount 34
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
 # --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
@@ -334,12 +338,34 @@ foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems)) {
   }
   $items.Add($it)
 }
+
+# T127G-MAT-RANDOM-GEM-ONYX-JADE: keep the pre-existing stable ids while
+# overriding only the two modern canonical paths whose legacy names are
+# unseparated OnyxRed/OnyxBlack.
+foreach ($g in @(
+  @{ sym='Jade'; unlock='jade' },
+  @{ sym='OnyxRed'; unlock='onyx_red' },
+  @{ sym='OnyxBlack'; unlock='onyx_black' }
+)) {
+  $hit = @($census | Where-Object { $_.sym -eq $g.sym })
+  Assert-Count ("census entry " + $g.sym) $hit.Count 1
+  $it = New-Adj ("fm-" + $g.sym.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g.sym)) 'MIGRATED_NOW' 'RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters'
+  $it.unlockMaterial = $g.unlock
+  $it.modernRef = 'OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)'
+  $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-ONYX-JADE'
+  $items.Add($it)
+}
+Assert-Count 'Jade/Onyx canonical unlock rows' @($items | Where-Object {
+  ($_.id -eq 'fm-jade' -and $_.unlockMaterial -eq 'jade') -or
+  ($_.id -eq 'fm-onyxred' -and $_.unlockMaterial -eq 'onyx_red') -or
+  ($_.id -eq 'fm-onyxblack' -and $_.unlockMaterial -eq 'onyx_black')
+}).Count 3
 $aventurineARows = @($items | Where-Object { $_.implementedInTask -eq 'T127G-MAT-RANDOM-GEM-AVENTURINE-A' })
 Assert-Count 'Aventurine-A migrated rows' $aventurineARows.Count 3
 Assert-Count 'Aventurine-A exact fm ids' @($aventurineARows | Where-Object {
   $_.id -in @('fm-aventurinebrown','fm-aventurineyellow','fm-aventurinegreen')
 }).Count 3
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 30
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 27
 
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
@@ -625,8 +651,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with warm Jasper and Aventurine-A flips' $byRuling['MIGRATED_NOW'] 36
-Assert-Count 'DEFERRED-MATERIAL total after warm Jasper and Aventurine-A flips' $byRuling['DEFERRED-MATERIAL'] 41
+Assert-Count 'MIGRATED_NOW total with all four gem slices' $byRuling['MIGRATED_NOW'] 39
+Assert-Count 'DEFERRED-MATERIAL total after all four gem slices' $byRuling['DEFERRED-MATERIAL'] 38
 Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

@@ -20,9 +20,9 @@ class BasalticStoneLayerAdjudicationTest {
         JsonObject ledger = loadLedger();
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(219, summary.get("totalItems").getAsInt());
-        assertEquals(36, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(39, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(
-            41,
+            38,
             summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()
         );
 

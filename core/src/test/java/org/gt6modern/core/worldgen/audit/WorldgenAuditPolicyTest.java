@@ -240,22 +240,19 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // The alternate-host closure derives from the complete active
-        // SMALL_ORE producer union: Aventurine-A grows the small catalog to
-        // 77 primaries; with 20 bedrock-only primaries this adds 194
-        // gravel/sand carriers, plus 12 normal/small stone carriers, to the
-        // D122 baseline (494 + 12 + 194 = 700). Unrelated ORE_FORMS
-        // materials remain absent.
-        // Warm Jasper adds 3 ORE_FORMS families and 3 small-ore definitions:
-        // 12 stone/deepslate normal+small carriers plus 6 gravel/sand carriers.
-        // The producer union is now 77 small-catalog + 20 bedrock-only = 97,
-        // for 194 alternate-host carriers and 700 total tracked ore blocks.
+        // Jade/Onyx add three ORE_FORMS host pairs plus three stone/deepslate
+        // small-ore pairs (+12). The alternate-host closure derives from the
+        // complete active SMALL_ORE producer union: 77 small-catalog primaries
+        // plus 20 bedrock-only primaries add 194 gravel/sand carriers to the
+        // resulting baseline (506 + 194 = 700). Unrelated ORE_FORMS materials
+        // remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            // 700 + 18 (9 warm Jasper + 9 Aventurine carriers across
-            // stone/deepslate normal+small and gravel/sand alternates).
-            718,
+            736,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
+        ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_copper_ore")
         ));

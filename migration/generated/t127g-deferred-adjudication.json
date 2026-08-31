@@ -3099,32 +3099,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-onyxred",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1432,
-        "symbol": "MT.OnyxRed"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'OnyxRed') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "onyxred"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-onyxblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1433,
-        "symbol": "MT.OnyxBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'OnyxBlack') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "onyxblack"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-dioptase",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3135,19 +3109,6 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Dioptase') not yet a registered modern material; small-ore registration unlocks with the material",
       "ruling": "DEFERRED-MATERIAL",
       "unlockMaterial": "dioptase"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jade",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1443,
-        "symbol": "MT.Jade"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Jade') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "jade"
     },
     {
       "category": "flag-material",
@@ -3313,6 +3274,51 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "green_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jade",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1443,
+        "symbol": "MT.Jade"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "jade"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-onyxred",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1432,
+        "symbol": "MT.OnyxRed"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "onyx_red"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-onyxblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1433,
+        "symbol": "MT.OnyxBlack"
+      },
+      "modernRef": "OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "onyx_black"
     },
     {
       "category": "stone-layer-site-material",
@@ -3827,10 +3833,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 41,
+      "DEFERRED-MATERIAL": 38,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 36,
+      "MIGRATED_NOW": 39,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

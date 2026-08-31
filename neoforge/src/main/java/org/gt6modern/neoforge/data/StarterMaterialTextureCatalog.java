@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
+        // family is not ported yet, so the reviewed placeholder stays METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.OnyxJadeMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Onyx/Jade material texture set: " + material.id()
+                );
+            }
+        }
         // Aventurine-A preserves SET_GLASS in its core legacy metadata. The
         // GLASS shape family is not ported, so use the same D081 METALLIC
         // placeholder policy until the presentation batch owns that asset.
