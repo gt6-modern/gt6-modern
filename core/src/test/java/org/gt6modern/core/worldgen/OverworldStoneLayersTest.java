@@ -2,6 +2,7 @@
 package org.gt6modern.core.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -11,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 7 (D093) + task 9 (D096) + W-D3 plus the chalky remainder: the
- * 42-entry Overworld stone-layer
+ * 47-entry Overworld stone-layer
  * slice locked as a two-slice concatenation with per-family legacy order
  * kept inside each slice, plus regression locks for the verbatim legacy
  * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
@@ -28,16 +29,18 @@ class OverworldStoneLayersTest {
         // I-2 adds limestone_sedimentary_5/L299). The composite is a
         // two-slice concatenation, not the absolute legacy list order
         // (review M-1).
-        assertEquals(42, layers.size());
+        assertEquals(47, layers.size());
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
-                "granite_black", "granite_red", "granite", "diorite",
+                "granite_black", "granite_black_igneous_9", "granite_red", "granite_red_min_granite", "diorite",
                 "diorite_mineralogy",
                 "basalt_hbm", "basalt_igneous_5", "basalt_primary",
                 "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary",
                 "marble_ub", "marble_primary",
                 "limestone_sedimentary_5",
+                "limestone_pfaa_medium_0", "limestone_min",
+                "limestone_eb_3", "limestone_bop_rocks",
                 "limestone_chsl", "limestone_sedimentary_0",
                 "limestone_primary", "limestone_tungsten",
                 "granite_black_primary", "granite_red_primary",
@@ -53,6 +56,18 @@ class OverworldStoneLayersTest {
             String hostPath = layer.stoneBlock().path();
             assertEquals("gt6modern:deepslate_" + hostPath, layer.deepslateBlock().toString());
         }
+    }
+
+    @Test
+    void graniteCorrectionRemovesTheDuplicateL367PlaceholderButKeepsSulfur() {
+        List<String> ids = OverworldStoneLayers.layers().stream()
+            .map(StoneLayerDefinition::layerId)
+            .toList();
+        assertFalse(ids.contains("granite"),
+            "pinned L339-L382 contains no plain-Granite layer registration");
+        assertEquals(1, ids.stream().filter("granite_sulfur"::equals).count(),
+            "D118 sulfur must remain the sole owner of legacy L367");
+        assertTrue(byId("granite_sulfur").noDeep());
     }
 
     @Test

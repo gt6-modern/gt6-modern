@@ -20,8 +20,8 @@ public final class AndesiteStoneLayerRemainderCatalog {
         "3703e40308c8c030763fd6297dea8b210d2a77b1";
 
     public static final int LEGACY_GLOBAL_LAYER_ADDS = 123;
-    public static final int MODERN_GLOBAL_LAYER_ADDS = 42;
-    public static final int DEFERRED_GLOBAL_LAYER_ADDS = 81;
+    public static final int MODERN_GLOBAL_LAYER_ADDS = 47;
+    public static final int DEFERRED_GLOBAL_LAYER_ADDS = 76;
     public static final int LEGACY_GLOBAL_INLINE_SITES = 156;
     public static final int MODERN_GLOBAL_INLINE_SITES = 71;
     public static final int DEFERRED_GLOBAL_INLINE_SITES = 85;

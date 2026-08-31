@@ -29,7 +29,7 @@ class BasalticStoneLayerAdjudicationTest {
         List<JsonObject> items = ledger.getAsJsonArray("items").asList().stream()
             .map(element -> element.getAsJsonObject())
             .toList();
-        assertEquals("grouped count lock: 81", specialCase(items, "sl-group-site-remainder"));
+        assertEquals("grouped count lock: 76", specialCase(items, "sl-group-site-remainder"));
         assertEquals("grouped count lock: 31",
             specialCase(items, "sl-group-interface-remainder"));
         assertEquals("grouped count lock: 85", specialCase(items, "sl-group-inline-remainder"));
