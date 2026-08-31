@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 19,
+  "resolutionBatchCount": 20,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -149437,7 +149437,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.splash.png with exact basename 'potion.speed.strong.splash' is represented by gt6modern:potion_speed_strong_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.splash.png.mcmeta-8078425118fbcfc4",
@@ -149446,7 +149455,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.splash.png.mcmeta with exact basename 'potion.speed.strong.splash' is represented by gt6modern:potion_speed_strong_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.lingering.png-2833d5eb01016908",
@@ -149455,7 +149473,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.lingering.png with exact basename 'potion.strength.lingering' is represented by gt6modern:potion_strength_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.lingering.png.mcmeta-cccf852255f1c679",
@@ -149464,7 +149491,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.lingering.png.mcmeta with exact basename 'potion.strength.lingering' is represented by gt6modern:potion_strength_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.lingering.png-b5ee1d505f5a3d4f",
@@ -149473,7 +149509,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.lingering.png with exact basename 'potion.strength.long.lingering' is represented by gt6modern:potion_strength_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.lingering.png.mcmeta-9631ad851251fc79",
@@ -149482,7 +149527,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.lingering.png.mcmeta with exact basename 'potion.strength.long.lingering' is represented by gt6modern:potion_strength_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.png-ffb05e7c3e295806",
@@ -149491,7 +149545,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.png with exact basename 'potion.strength.long' is represented by gt6modern:potion_strength_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.png.mcmeta-c19dee3f91fc4eae",
@@ -149500,7 +149563,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.png.mcmeta with exact basename 'potion.strength.long' is represented by gt6modern:potion_strength_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.splash.png-87b458e2993275bc",
@@ -149509,7 +149581,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.splash.png with exact basename 'potion.strength.long.splash' is represented by gt6modern:potion_strength_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.long.splash.png.mcmeta-ec2a7b46cf4ca2f0",
@@ -149518,7 +149599,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.long.splash.png.mcmeta with exact basename 'potion.strength.long.splash' is represented by gt6modern:potion_strength_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.png-f98a86bb0e6e86d4",
@@ -149527,7 +149617,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.png with exact basename 'potion.strength' is represented by gt6modern:potion_strength using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.png.mcmeta-51fe496930be73d4",
@@ -149536,7 +149635,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.png.mcmeta with exact basename 'potion.strength' is represented by gt6modern:potion_strength using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.splash.png-e6ea301ffd63ba33",
@@ -149545,7 +149653,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.splash.png with exact basename 'potion.strength.splash' is represented by gt6modern:potion_strength_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.splash.png.mcmeta-82e2f56f73e1edfd",
@@ -149554,7 +149671,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.splash.png.mcmeta with exact basename 'potion.strength.splash' is represented by gt6modern:potion_strength_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.lingering.png-d57fe1e9cc8e1036",
@@ -149563,7 +149689,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.lingering.png with exact basename 'potion.strength.strong.lingering' is represented by gt6modern:potion_strength_strong_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.lingering.png.mcmeta-76d701cc3ce3237d",
@@ -149572,7 +149707,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.lingering.png.mcmeta with exact basename 'potion.strength.strong.lingering' is represented by gt6modern:potion_strength_strong_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.png-59c13ac4459b241f",
@@ -149581,7 +149725,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.png with exact basename 'potion.strength.strong' is represented by gt6modern:potion_strength_strong using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.png.mcmeta-940e6744edfd24b6",
@@ -149590,7 +149743,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.png.mcmeta with exact basename 'potion.strength.strong' is represented by gt6modern:potion_strength_strong using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.splash.png-b6f4686bdbaea614",
@@ -149599,7 +149761,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.splash.png with exact basename 'potion.strength.strong.splash' is represented by gt6modern:potion_strength_strong_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.strength.strong.splash.png.mcmeta-c799e329024c32d2",
@@ -149608,7 +149779,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.strength.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_strength_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.strength.strong.splash.png.mcmeta with exact basename 'potion.strength.strong.splash' is represented by gt6modern:potion_strength_strong_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.tainted.png-0f1ac001627c8694",
@@ -149617,7 +149797,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.tainted.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_tainted",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.tainted.png with exact basename 'potion.tainted' is represented by gt6modern:potion_tainted using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.tainted.png.mcmeta-ead5b7fee434c6e2",
@@ -149626,7 +149815,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.tainted.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_tainted",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.tainted.png.mcmeta with exact basename 'potion.tainted' is represented by gt6modern:potion_tainted using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.thick.png-e8aa0f7a67dd0f35",
@@ -149635,7 +149833,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.thick.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_thick",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.thick.png with exact basename 'potion.thick' is represented by gt6modern:potion_thick using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.thick.png.mcmeta-1647a498e752906b",
@@ -149644,7 +149851,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.thick.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_thick",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.thick.png.mcmeta with exact basename 'potion.thick' is represented by gt6modern:potion_thick using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.lingering.png-1123e65098feea9a",
@@ -149653,7 +149869,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.lingering.png with exact basename 'potion.waterbreathing.lingering' is represented by gt6modern:potion_waterbreathing_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.lingering.png.mcmeta-291b15f8271ee58b",
@@ -149662,7 +149887,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.lingering.png.mcmeta with exact basename 'potion.waterbreathing.lingering' is represented by gt6modern:potion_waterbreathing_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.lingering.png-0a7a2cec6c636739",
@@ -149671,7 +149905,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.lingering.png with exact basename 'potion.waterbreathing.long.lingering' is represented by gt6modern:potion_waterbreathing_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.lingering.png.mcmeta-b738eeeea3ae02dc",
@@ -149680,7 +149923,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.lingering.png.mcmeta with exact basename 'potion.waterbreathing.long.lingering' is represented by gt6modern:potion_waterbreathing_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.png-149f7222d3b1c863",
@@ -149689,7 +149941,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.png with exact basename 'potion.waterbreathing.long' is represented by gt6modern:potion_waterbreathing_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.png.mcmeta-102a7938d3b2c7de",
@@ -149698,7 +149959,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.png.mcmeta with exact basename 'potion.waterbreathing.long' is represented by gt6modern:potion_waterbreathing_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.splash.png-b501c023a04347e6",
@@ -149707,7 +149977,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.splash.png with exact basename 'potion.waterbreathing.long.splash' is represented by gt6modern:potion_waterbreathing_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.long.splash.png.mcmeta-eaa3335c9e113570",
@@ -149716,7 +149995,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.long.splash.png.mcmeta with exact basename 'potion.waterbreathing.long.splash' is represented by gt6modern:potion_waterbreathing_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.png-b24423bb56cefa90",
@@ -149725,7 +150013,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.png with exact basename 'potion.waterbreathing' is represented by gt6modern:potion_waterbreathing using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.png.mcmeta-438d1fb76ca245ba",
@@ -149734,7 +150031,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.png.mcmeta with exact basename 'potion.waterbreathing' is represented by gt6modern:potion_waterbreathing using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.splash.png-b4fcc16829c68f3b",
@@ -149743,7 +150049,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.splash.png with exact basename 'potion.waterbreathing.splash' is represented by gt6modern:potion_waterbreathing_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.waterbreathing.splash.png.mcmeta-26be963afe6d393a",
@@ -149752,7 +150067,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.waterbreathing.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_waterbreathing_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.waterbreathing.splash.png.mcmeta with exact basename 'potion.waterbreathing.splash' is represented by gt6modern:potion_waterbreathing_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.lingering.png-52b4bb2daf005604",
@@ -149761,7 +150085,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.lingering.png with exact basename 'potion.weakness.lingering' is represented by gt6modern:potion_weakness_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.lingering.png.mcmeta-bc51948689487048",
@@ -149770,7 +150103,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.lingering.png.mcmeta with exact basename 'potion.weakness.lingering' is represented by gt6modern:potion_weakness_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.lingering.png-e353ce21ec34f4bf",
@@ -149779,7 +150121,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.lingering.png with exact basename 'potion.weakness.long.lingering' is represented by gt6modern:potion_weakness_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.lingering.png.mcmeta-bf1f44a7b678e7d1",
@@ -149788,7 +150139,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.lingering.png.mcmeta with exact basename 'potion.weakness.long.lingering' is represented by gt6modern:potion_weakness_long_lingering using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.png-371ae5794956a4ed",
@@ -149797,7 +150157,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.png with exact basename 'potion.weakness.long' is represented by gt6modern:potion_weakness_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.png.mcmeta-e13657c1fda3d84b",
@@ -149806,7 +150175,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.png.mcmeta with exact basename 'potion.weakness.long' is represented by gt6modern:potion_weakness_long using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.splash.png-5e1780af305c303e",
@@ -149815,7 +150193,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.splash.png with exact basename 'potion.weakness.long.splash' is represented by gt6modern:potion_weakness_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.long.splash.png.mcmeta-f0bbbd942b4e5371",
@@ -149824,7 +150211,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.long.splash.png.mcmeta with exact basename 'potion.weakness.long.splash' is represented by gt6modern:potion_weakness_long_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.png-ba1ab1bb70b2de80",
@@ -149833,7 +150229,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.png with exact basename 'potion.weakness' is represented by gt6modern:potion_weakness using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.png.mcmeta-d54c34187ce7ab2e",
@@ -149842,7 +150247,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.png.mcmeta with exact basename 'potion.weakness' is represented by gt6modern:potion_weakness using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.splash.png-5e263852c508f830",
@@ -149851,7 +150265,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.splash.png with exact basename 'potion.weakness.splash' is represented by gt6modern:potion_weakness_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.weakness.splash.png.mcmeta-2a8a5da20ccae773",
@@ -149860,7 +150283,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.weakness.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_weakness_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.weakness.splash.png.mcmeta with exact basename 'potion.weakness.splash' is represented by gt6modern:potion_weakness_splash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-propane.png-b62805e57f5f9e9a",
@@ -149887,7 +150319,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pumpkinjuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pumpkinjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/pumpkinjuice.png with exact basename 'pumpkinjuice' is represented by gt6modern:pumpkinjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pumpkinjuice.png.mcmeta-42da3f311a7eb181",
@@ -149896,7 +150337,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pumpkinjuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pumpkinjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/pumpkinjuice.png.mcmeta with exact basename 'pumpkinjuice' is represented by gt6modern:pumpkinjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-purpledrink.png-2d757e18aab1cc5c",
@@ -149905,7 +150355,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/purpledrink.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:purpledrink",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/purpledrink.png with exact basename 'purpledrink' is represented by gt6modern:purpledrink using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-purpledrink.png.mcmeta-413cdb1e47f3afd0",
@@ -149914,7 +150373,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/purpledrink.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:purpledrink",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/purpledrink.png.mcmeta with exact basename 'purpledrink' is represented by gt6modern:purpledrink using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-purplegrapesmoothie.png-bfacd72f075fabf7",
@@ -149923,7 +150391,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/purplegrapesmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:purplegrapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/purplegrapesmoothie.png with exact basename 'purplegrapesmoothie' is represented by gt6modern:purplegrapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-purplegrapesmoothie.png.mcmeta-3e9ce70e3a0d3e65",
@@ -149932,7 +150409,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/purplegrapesmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:purplegrapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/purplegrapesmoothie.png.mcmeta with exact basename 'purplegrapesmoothie' is represented by gt6modern:purplegrapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pyrotheum.png-8303ff0ba0a6f5e5",
@@ -149950,7 +150436,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pyrotheum.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pyrotheum",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/pyrotheum.png.mcmeta with exact basename 'pyrotheum' is represented by gt6modern:pyrotheum using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-rainbowsap.png-7dc26cb9137ce0ac",
@@ -149959,7 +150454,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/rainbowsap.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rainbowsap",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/rainbowsap.png with exact basename 'rainbowsap' is represented by gt6modern:rainbowsap using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-rainbowsap.png.mcmeta-884bb7a08c380720",
@@ -149968,7 +150472,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/rainbowsap.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rainbowsap",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/rainbowsap.png.mcmeta with exact basename 'rainbowsap' is represented by gt6modern:rainbowsap using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-raspberryjuice.png-58c612d99ec23bb6",
@@ -149977,7 +150490,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/raspberryjuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:raspberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/raspberryjuice.png with exact basename 'raspberryjuice' is represented by gt6modern:raspberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-raspberryjuice.png.mcmeta-c3b76c4953ddaaf2",
@@ -149986,7 +150508,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/raspberryjuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:raspberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/raspberryjuice.png.mcmeta with exact basename 'raspberryjuice' is represented by gt6modern:raspberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-raspberrysmoothie.png-371dc663af6de351",
@@ -149995,7 +150526,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/raspberrysmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:raspberrysmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/raspberrysmoothie.png with exact basename 'raspberrysmoothie' is represented by gt6modern:raspberrysmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-raspberrysmoothie.png.mcmeta-e7f1d2bb0368bd2a",
@@ -150004,7 +150544,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/raspberrysmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:raspberrysmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/raspberrysmoothie.png.mcmeta with exact basename 'raspberrysmoothie' is represented by gt6modern:raspberrysmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-redgrapesmoothie.png-3b84300e76bf806a",
@@ -150013,7 +150562,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/redgrapesmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:redgrapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/redgrapesmoothie.png with exact basename 'redgrapesmoothie' is represented by gt6modern:redgrapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-redgrapesmoothie.png.mcmeta-8a7b2b0cb540dffd",
@@ -150022,7 +150580,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/redgrapesmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:redgrapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-I/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/redgrapesmoothie.png.mcmeta with exact basename 'redgrapesmoothie' is represented by gt6modern:redgrapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionITest"
+      ],
+      "reviewSource": "055-t128-fluid-assets-i"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-reedwater.png-f5f74ec29f161e11",
