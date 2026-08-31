@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 15,
+  "resolutionBatchCount": 16,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -143470,7 +143470,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hothelium.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hothelium",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hothelium.png (raw SHA-256 7af6be79a6c19b87525c573eb03dc399ebff60689d3c375f52d968691502c540) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hothelium to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltenlicl.png-998f489141d16b56",
@@ -143479,7 +143488,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltenlicl.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltenlicl",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltenlicl.png (raw SHA-256 0ffba71846817a77c91b75645277cf674bcf5d140616648409c4790af403a861) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltenlicl to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltenlicl.png.mcmeta-ec4bcc7320703099",
@@ -143488,7 +143506,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltenlicl.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltenlicl",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltenlicl.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltenlicl to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltensodium.png-c2b8a0ce48361be6",
@@ -143497,7 +143524,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltensodium.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltensodium",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltensodium.png (raw SHA-256 cfb99a0ad6ba4df9d6575e98835afaa2b4ad48f2dc976d8d882e281b1af430fa) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltensodium to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltensodium.png.mcmeta-000053d62e51b04d",
@@ -143506,7 +143542,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltensodium.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltensodium",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltensodium.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltensodium to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltentin.png-6c25c1dfe5709e88",
@@ -143515,7 +143560,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltentin.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltentin",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltentin.png (raw SHA-256 944553b5eb4cbe312ceb195e8a919ed43953f0496f8c19e0a61165d12a4a56fb) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltentin to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotmoltentin.png.mcmeta-81a3fcb2d9997133",
@@ -143524,7 +143578,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotmoltentin.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotmoltentin",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotmoltentin.png.mcmeta (raw SHA-256 84a0ef2a3eef33b8d2cde7a87b5156909a302b2acc30ded568dcc7a92c6fb9bd) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotmoltentin to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotsemiheavywater.png-fc500a3a78984666",
@@ -143533,7 +143596,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotsemiheavywater.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotsemiheavywater",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotsemiheavywater.png (raw SHA-256 d93bbf05e769cd9b667371fd225ee11e6376086752b1cea8919c52ccba794e84) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotsemiheavywater to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hotsemiheavywater.png.mcmeta-83e6a257a78cb86f",
@@ -143542,7 +143614,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hotsemiheavywater.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotsemiheavywater",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hotsemiheavywater.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hotsemiheavywater to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hottritiatedwater.png-4b1ce653b01d33a4",
@@ -143551,7 +143632,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hottritiatedwater.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hottritiatedwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hottritiatedwater.png (raw SHA-256 420016930d8ea5ddd0f5eef1033e2148889292eb27b46e435972a11b84ae79e3) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hottritiatedwater to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-hottritiatedwater.png.mcmeta-1c21f127196b8cee",
@@ -143560,7 +143650,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/hottritiatedwater.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hottritiatedwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/hottritiatedwater.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:hottritiatedwater to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2biomass.png-f72b4905a02bb5bd",
@@ -143569,7 +143668,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2biomass.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2biomass",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2biomass.png (raw SHA-256 7fcd2c6a001e973c49f77f3814af77234cc078ecefa9ded7cdd45b1d786033af) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2biomass to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2biomass.png.mcmeta-d455e47db1e8936e",
@@ -143578,7 +143686,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2biomass.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2biomass",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2biomass.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2biomass to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2constructionfoam.png-071b7289f6df66dd",
@@ -143587,7 +143704,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2constructionfoam.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2constructionfoam",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2constructionfoam.png (raw SHA-256 73a1832f8bb3bd4918ed05089da5d78beff10960694e4c53ae5c23094c2b0f97) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2constructionfoam to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2constructionfoam.png.mcmeta-2a0084a8c5e67f15",
@@ -143596,7 +143722,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2constructionfoam.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2constructionfoam",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2constructionfoam.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2constructionfoam to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2coolant.png-88e45a0a3753495f",
@@ -143605,7 +143740,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2coolant.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2coolant",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2coolant.png (raw SHA-256 4ded2b2af49419d18f3d59457aae896daf0cc1b40ac440f16483b5c5e9c51bee) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2coolant to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2coolant.png.mcmeta-fe7d9064bd11ff6a",
@@ -143614,7 +143758,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2coolant.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2coolant",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2coolant.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2coolant to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2distilledwater.png-5892a6d9f34f2753",
@@ -143659,7 +143812,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2hotcoolant.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2hotcoolant",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2hotcoolant.png (raw SHA-256 aafa6656bc68c391fc6d20ea33741f5527f7c0d96acee80a66c20005bfd8bd17) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2hotcoolant to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2hotcoolant.png.mcmeta-9b38165198ab5cae",
@@ -143668,7 +143830,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2hotcoolant.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2hotcoolant",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2hotcoolant.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2hotcoolant to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2pahoehoelava.png-b35e180153eac6bd",
@@ -143677,7 +143848,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2pahoehoelava.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2pahoehoelava",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2pahoehoelava.png (raw SHA-256 3624896dbbdc86ff01f6f3e90f1dffe805ef3084a960726c6f2bb631aed2123f) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2pahoehoelava to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2pahoehoelava.png.mcmeta-ee4d1f64acc0ad4f",
@@ -143686,7 +143866,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2pahoehoelava.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2pahoehoelava",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2pahoehoelava.png.mcmeta (raw SHA-256 84a0ef2a3eef33b8d2cde7a87b5156909a302b2acc30ded568dcc7a92c6fb9bd) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2pahoehoelava to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2uumatter.png-373f6b011a716479",
@@ -143695,7 +143884,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2uumatter.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2uumatter",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2uumatter.png (raw SHA-256 88c935567f75fd1656837d0dafe666e54b1516eb8e880fe0fcfc17d9d6abaa36) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2uumatter to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ic2uumatter.png.mcmeta-191e02880d8687b4",
@@ -143704,7 +143902,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ic2uumatter.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ic2uumatter",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ic2uumatter.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ic2uumatter to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ice.png-449b8ddf8907d440",
@@ -143722,7 +143929,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ice.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-icetea.png-c57821c414840b07",
@@ -143731,7 +143947,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/icetea.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:icetea",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/icetea.png (raw SHA-256 8a3986c9cc02c322d708e1523cf6773173bb2918ba332c9316c3f8b377ece71d) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:icetea to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-icetea.png.mcmeta-2d1ff14d73af565f",
@@ -143740,7 +143965,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/icetea.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:icetea",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/icetea.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:icetea to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-indigo.png-58fcefcba50b19f5",
@@ -143758,7 +143992,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/indigo.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:indigo",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/indigo.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:indigo to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-juice.png-e7cdcf16e04eceb6",
@@ -143767,7 +144010,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/juice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:juice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/juice.png (raw SHA-256 19ef7ba887b2e00b91f737efb08d953e740b2061df9d40f709fd9db732d8cad5) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:juice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-juice.png.mcmeta-032983544c4d860f",
@@ -143776,7 +144028,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/juice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:juice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/juice.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:juice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kerosene.png-a65dc868210fc948",
@@ -143785,7 +144046,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kerosene.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kerosene",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kerosene.png (raw SHA-256 bdeeaa7a3bf85119ce95f18c9c5a342c77d53743eb7ce1fe4e789033bd5086ba) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kerosene to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kerosene.png.mcmeta-17d5620c556216b3",
@@ -143794,7 +144064,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kerosene.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kerosene",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kerosene.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kerosene to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kerosine.png-e29f3e113d59bd2f",
@@ -143812,7 +144091,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kerosine.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kerosine",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kerosine.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kerosine to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ketchup.png-4004c46664ab5e78",
@@ -143821,7 +144109,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ketchup.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ketchup",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ketchup.png (raw SHA-256 f67172dd6fe3642347eee8f673b95f12164ed1d805e015a8230b823c9dec5258) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ketchup to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-ketchup.png.mcmeta-940c982f5f06cf32",
@@ -143830,7 +144127,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/ketchup.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ketchup",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/ketchup.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:ketchup to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kiwijuice.png-ed20e1117d8398fc",
@@ -143839,7 +144145,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kiwijuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kiwijuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kiwijuice.png (raw SHA-256 17ca4fb68612eb15412da9f51454a06ff41085d36cf5163615376d38f02c6adc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kiwijuice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kiwijuice.png.mcmeta-0934136bfdd0e43c",
@@ -143848,7 +144163,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kiwijuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kiwijuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kiwijuice.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kiwijuice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kiwismoothie.png-02c9c4dfc1e414b1",
@@ -143857,7 +144181,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kiwismoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kiwismoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kiwismoothie.png (raw SHA-256 03ce17127c6a4ca3956143abeea58e05b1de26d350d29b79a6e85e67cfa5e704) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kiwismoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-kiwismoothie.png.mcmeta-d9fd6a2335fa9d0d",
@@ -143866,7 +144199,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/kiwismoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:kiwismoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/kiwismoothie.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:kiwismoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-latex.png-296714a426a656e4",
@@ -143884,7 +144226,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/latex.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:latex",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/latex.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:latex to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lemonsmoothie.png-a20f2d84f8b28575",
@@ -143893,7 +144244,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lemonsmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:lemonsmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/lemonsmoothie.png (raw SHA-256 b3291873c84e5fb57216d9b631e8c29912896e3a6f7a805c7916f61ddfcc47a6) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:lemonsmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lemonsmoothie.png.mcmeta-44c3735487258883",
@@ -143902,7 +144262,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lemonsmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:lemonsmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/lemonsmoothie.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:lemonsmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-limesmoothie.png-7a3449a1754301c3",
@@ -143911,7 +144280,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/limesmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:limesmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/limesmoothie.png (raw SHA-256 dd32f35e16b7fb3800c6503dc788fd096e1c294eddfaa55659453b67a7afba40) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:limesmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-limesmoothie.png.mcmeta-c3fd705d1f8f4b36",
@@ -143920,7 +144298,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/limesmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:limesmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/limesmoothie.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:limesmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-limoncello.png-f65e42b3fbbc5b5c",
@@ -143929,7 +144316,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/limoncello.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:limoncello",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/limoncello.png (raw SHA-256 fb742864bd199ff96af00797cfc5468eb9858e79b029ff1bd7841caf1062c2d4) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:limoncello to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-limoncello.png.mcmeta-16e9764f7e5e5509",
@@ -143938,7 +144334,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/limoncello.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:limoncello",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/limoncello.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:limoncello to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-linoil.png-9db68fe357817104",
@@ -143947,7 +144352,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/linoil.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:lin_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/linoil.png (raw SHA-256 f8775ab0d134ff16f55b01951dcb3c69bba94802bde016ed44447dda3ddbd492) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:lin_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-linoil.png.mcmeta-676c6751dcc1b1b4",
@@ -143956,7 +144370,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/linoil.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:lin_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/linoil.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:lin_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_extra_heavy_oil.png-9a416532f46c450f",
@@ -143965,7 +144388,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_extra_heavy_oil.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_extra_heavy_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_extra_heavy_oil.png (raw SHA-256 34d0f860b6ae1a4c67854f774652fb3715d65e586b09ebaf454e3662665c4668) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_extra_heavy_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_extra_heavy_oil.png.mcmeta-b6f2acc309bc9e9d",
@@ -143974,7 +144406,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_extra_heavy_oil.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_extra_heavy_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_extra_heavy_oil.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_extra_heavy_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_heavy_oil.png-bd492acc00088890",
@@ -143983,7 +144424,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_heavy_oil.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_heavy_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_heavy_oil.png (raw SHA-256 34d0f860b6ae1a4c67854f774652fb3715d65e586b09ebaf454e3662665c4668) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_heavy_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_heavy_oil.png.mcmeta-9c7e5d6d59364e8a",
@@ -143992,7 +144442,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_heavy_oil.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_heavy_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_heavy_oil.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_heavy_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_light_oil.png-ca368fbddf4958a7",
@@ -144001,7 +144460,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_light_oil.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_light_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_light_oil.png (raw SHA-256 34d0f860b6ae1a4c67854f774652fb3715d65e586b09ebaf454e3662665c4668) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_light_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_light_oil.png.mcmeta-b3b9589be201ac63",
@@ -144010,7 +144478,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_light_oil.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_light_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_light_oil.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_light_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_medium_oil.png-a4bb054097b97c11",
@@ -144019,7 +144496,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_medium_oil.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_medium_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_medium_oil.png (raw SHA-256 34d0f860b6ae1a4c67854f774652fb3715d65e586b09ebaf454e3662665c4668) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_medium_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquid_medium_oil.png.mcmeta-28c14c619f75332b",
@@ -144028,7 +144514,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquid_medium_oil.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquid_medium_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquid_medium_oil.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquid_medium_oil to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquidoxygen.png-f4545c25a2f91ed5",
@@ -144037,7 +144532,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquidoxygen.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquidoxygen",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquidoxygen.png (raw SHA-256 3934371ba13a1ad3bc4718c0df832c98df19e0c205f8e6a31b4628fbe15c5a9c) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquidoxygen to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-liquidoxygen.png.mcmeta-21b66d6acd7ea2a7",
@@ -144046,7 +144550,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/liquidoxygen.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:liquidoxygen",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/liquidoxygen.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:liquidoxygen to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-lithium.png-2890087aadea9b58",
@@ -144082,7 +144595,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/lubricant.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:lubricant",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/lubricant.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:lubricant to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-mangojuice.png-e805db59b914b8fd",
@@ -144091,7 +144613,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/mangojuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:mangojuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/mangojuice.png (raw SHA-256 c84d537c40e87ee81abd2b9184e6e9dfffa7443388ad38345c5325455db12eaf) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:mangojuice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-mangojuice.png.mcmeta-525a25ef2e06695f",
@@ -144100,7 +144631,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/mangojuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:mangojuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/mangojuice.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:mangojuice to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-mangosmoothie.png-6f785ba158d4e2c8",
@@ -144109,7 +144649,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/mangosmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:mangosmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/mangosmoothie.png (raw SHA-256 9ce9c7005855f07f030a982e9e917fbecb3a6ee3ce6ab76a773d68051855d4bc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:mangosmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-mangosmoothie.png.mcmeta-ceb7c4cc28ee3d10",
@@ -144118,7 +144667,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/mangosmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:mangosmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/mangosmoothie.png.mcmeta (raw SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:mangosmoothie to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-maplesap.png-264528b28aafdbbe",
@@ -144127,7 +144685,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/maplesap.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:maplesap",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/maplesap.png (raw SHA-256 2c21bf38635b9fae7407d0bf463bead27582c2bc96c8f5e99212bafa790a51ed) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:maplesap to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-maplesap.png.mcmeta-f3db3e4ea0fb2a42",
@@ -144136,7 +144703,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/maplesap.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:maplesap",
+      "decision": "D072",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/maplesap.png.mcmeta (raw SHA-256 29d02919757b09a2707bd9d45e163c95a12a885fd72af246c4cf9c7c0a4b89db) is an obsolete per-fluid sprite/animation sidecar. T127C/D072 binds gt6modern:maplesap to the complete catalog; Gt6Fluids replaces the per-fluid rendering path with shared block/fluid/{still,flowing} sprites and catalog-derived tint under FluidTypeClientExtensionTest, so byte-for-byte visual equivalence is not claimed.",
+      "testEvidence": [
+        "FluidAssetResolutionDLedgerTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "050-t128-assets-fluid-render-d"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-maplesyrup.png-a20c3cb2253953c7",
