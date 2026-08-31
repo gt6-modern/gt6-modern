@@ -711,6 +711,15 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/coffee_with_milk"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_darkcoffee"), 125), new FluidVolume(FluidId.parse("gt6modern:milk"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_coffee"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("mixer/disulfuric_acid"),
                 StarterRecipeMaps.MIXER,
                 0,

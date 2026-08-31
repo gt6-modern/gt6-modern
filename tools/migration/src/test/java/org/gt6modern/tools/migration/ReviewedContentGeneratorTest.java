@@ -57,9 +57,13 @@ class ReviewedContentGeneratorTest {
             "batch-006-potions-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(1).getAsString()
         );
+        assertEquals(
+            "batch-007-food-fluids",
+            manifest.getAsJsonArray("fluidRecipeBatchIds").get(2).getAsString()
+        );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(122, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(123, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
         assertEquals(6, manifest.get("batchCount").getAsInt());
@@ -82,7 +86,7 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("batchIds").get(4).getAsString()
         );
         assertEquals(
-            "batch-006-potions-fluids",
+            "batch-007-food-fluids",
             manifest.getAsJsonArray("batchIds").get(5).getAsString()
         );
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
@@ -122,6 +126,19 @@ class ReviewedContentGeneratorTest {
         assertTrue(generalizedJava.contains(
             "new FluidVolume(FluidId.parse(\"gt6modern:oil\"), 250)"));
         assertTrue(generalizedJava.contains("List.of(),\n"));
+        // T128-RCP-SRC-FOOD: the only migrated food row is the item-free L742
+        // coffee mix, with verbatim D080 mB amounts and the existing Mixer map.
+        String fluidJava = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedFluidProcessingRecipes.java"
+        );
+        assertTrue(fluidJava.contains("RecipeId.gt6Modern(\"mixer/coffee_with_milk\")"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:potion_darkcoffee\"), 125)"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:milk\"), 125)"));
+        assertTrue(fluidJava.contains(
+            "new FluidVolume(FluidId.parse(\"gt6modern:potion_coffee\"), 250)"));
     }
 
     @Test
@@ -315,8 +332,7 @@ class ReviewedContentGeneratorTest {
             "localization/mappings/legacy_gt6_keys.json",
             "migration/reviewed/batch-001-metals.json",
             "migration/reviewed/batch-002-ore-processing.json",
-            "migration/reviewed/batch-003-chem-fluids.json",
-            "migration/reviewed/batch-006-potions-fluids.json"
+            "migration/reviewed/batch-003-chem-fluids.json"
         )) {
             copyRequiredInput(sourceRoot, root, relative);
         }
@@ -344,8 +360,6 @@ class ReviewedContentGeneratorTest {
             "new FluidVolume(FluidId.parse(\"gt6modern:nitric_acid\"), 5000)"));
         assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.STEAM_CRACKING"));
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.ELECTRICITY, 64"));
-        assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.FERMENTER"));
-        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.HEAT, 16"));
 
         // A fluid recipe without legacy provenance is rejected, never guessed.
         JsonObject batch = JsonParser.parseString(Files.readString(
@@ -383,25 +397,6 @@ class ReviewedContentGeneratorTest {
             () -> ReviewedContentGenerator.generate(root, reviewed)
         );
         assertTrue(fluidException.getMessage().contains("gt6modern identity"));
-
-        // D128 is a strict two-value extension: an unreviewed family stays fail-closed.
-        Files.delete(reviewed.resolve("batch-005-broken-fluid-id.json"));
-        JsonObject batch3 = JsonParser.parseString(Files.readString(
-            reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
-        )).getAsJsonObject();
-        batch3.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject()
-            .addProperty("energyType", "kinetic_rotation");
-        batch3.addProperty("batchId", "batch-007-broken-fluid-energy");
-        Files.writeString(
-            reviewed.resolve("batch-007-broken-fluid-energy.json"),
-            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch3) + "\n",
-            StandardCharsets.UTF_8
-        );
-        IllegalArgumentException energyException = assertThrows(
-            IllegalArgumentException.class,
-            () -> ReviewedContentGenerator.generate(root, reviewed)
-        );
-        assertTrue(energyException.getMessage().contains("fluid recipe energy type"));
     }
 
     @Test

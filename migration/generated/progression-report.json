@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 154,
+  "migratedRecipeTotal": 155,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 150,
+  "unreachableRecipeCount": 151,
   "assumptions": {
     "initialItems": {
       "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
@@ -18,7 +18,7 @@
     "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only"
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 173,
+    "no-producer": 175,
     "unreachable-producers": 47
   },
   "deadEndCount": 4,
@@ -2450,6 +2450,24 @@
           "producerRecipes": [
             "mixer/potion_waterbreathing_long_lingering"
           ]
+        }
+      ]
+    },
+    "mixer/coffee_with_milk": {
+      "batch": "batch-007-food-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java L742",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_darkcoffee",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:milk",
+          "status": "no-producer",
+          "producerRecipes": []
         }
       ]
     },
