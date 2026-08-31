@@ -60,50 +60,50 @@ class StarterMaterialsTest {
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 2 deferred random-small-gem primaries (Opal/Amazonite)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
+        // + 3 random-gem primaries Jade/Onyx Red/Onyx Black
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(162, registry.size());
+        assertEquals(174, registry.size());
+        // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
+        // + 5 W-I2 Nether bedrock-ore primaries (D100)
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103).
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103)
+        // + 3 warm Jasper random-small-gem materials
+        // + 3 tiger-eye batch B random-small-gem primaries
+        // + 2 Opal/Amazonite random-small-gem materials.
+        assertEquals(174, registry.size());
         assertEquals(
             Stream.concat(
-                Stream.concat(
-                    Stream.concat(
-                        Stream.of(
-                            StarterMaterials.BRONZE,
-                            StarterMaterials.COPPER,
-                            StarterMaterials.GOLD,
-                            StarterMaterials.IRON,
-                            StarterMaterials.TIN
-                        ),
-                        GeneratedBulkMaterials.values().stream()
-                    ),
-                    Stream.concat(
-                        ChemistryMaterials.values().stream(),
-                        CoalFamilyMaterials.values().stream()
-                    )
-                ),
-                Stream.concat(
-                    LargeVeinMaterials.values().stream(),
-                    Stream.concat(
-                        BedrockOreMaterials.values().stream(),
-                        Stream.concat(
-                            Stream.concat(
-                                Stream.concat(
-                                    Stream.concat(
-                                        SmallOreMaterials.values().stream(),
-                                        AmazoniteOpalMaterials.values().stream()
-                                    ),
-                                    NetherBedrockOreMaterials.values().stream()
-                                ),
-                                Stream.concat(
-                                    StoneLayerMaterials.values().stream(),
-                                    StoneLayerOreMaterials.values().stream()
-                                )
-                            ),
-                            org.gt6modern.core.material.EndMaterials.values().stream()
-                        )
-                    )
-                )
-            ).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
+            Stream.of(StarterMaterials.BRONZE, StarterMaterials.COPPER, StarterMaterials.GOLD, StarterMaterials.IRON, StarterMaterials.TIN),
+            Stream.concat(
+            GeneratedBulkMaterials.values().stream(),
+            Stream.concat(
+            ChemistryMaterials.values().stream(),
+            Stream.concat(
+            CoalFamilyMaterials.values().stream(),
+            Stream.concat(
+            LargeVeinMaterials.values().stream(),
+            Stream.concat(
+            BedrockOreMaterials.values().stream(),
+            Stream.concat(
+            SmallOreMaterials.values().stream(),
+            Stream.concat(
+            OnyxJadeMaterials.values().stream(),
+            Stream.concat(
+            AventurineAMaterials.values().stream(),
+            Stream.concat(
+            NetherBedrockOreMaterials.values().stream(),
+            Stream.concat(
+            StoneLayerMaterials.values().stream(),
+            Stream.concat(
+            StoneLayerOreMaterials.values().stream(),
+            Stream.concat(
+            WarmJasperMaterials.values().stream(),
+            Stream.concat(
+            TigerEyeBMaterials.values().stream(),
+            Stream.concat(
+            AmazoniteOpalMaterials.values().stream(),
+            org.gt6modern.core.material.EndMaterials.values().stream()))))))))))))))).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
             registry.values()
         );
         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));

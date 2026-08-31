@@ -23,8 +23,14 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(970, entries.size()); // Opal/Amazonite: 2 x 6 reviewed forms
-        assertEquals(970, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1042, entries.size()); // gem slices incl. tiger-eye B
+        assertEquals(1042, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1042, entries.size());
+        assertEquals(1042, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1042, entries.size());
+        assertEquals(1042, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
+        
+        
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -37,10 +43,19 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
-        assertTrue(hasId(entries, "gt6modern:opal_ore"));
-        assertTrue(hasId(entries, "gt6modern:amazonite_crushed_tiny"));
-        assertFalse(hasId(entries, "gt6modern:opal_ingot"));
-        assertFalse(hasId(entries, "gt6modern:amazonite_crushed_purified"));
+        assertTrue(hasId(entries, "gt6modern:brown_aventurine_ore"));
+        assertTrue(hasId(entries, "gt6modern:green_aventurine_tiny_dust"));
+        assertFalse(hasId(entries, "gt6modern:yellow_aventurine_ingot"));
+        assertFalse(hasId(entries, "gt6modern:yellow_aventurine_crushed_purified"));
+        assertTrue(hasId(entries, "gt6modern:red_jasper_ore"));
+        assertTrue(hasId(entries, "gt6modern:ocean_jasper_dust"));
+        assertTrue(hasId(entries, "gt6modern:rainforest_jasper_tiny_dust"));
+        assertFalse(hasId(entries, "gt6modern:red_jasper_ingot"));
+        assertFalse(hasId(entries, "gt6modern:red_jasper_crushed_purified"));
+        assertTrue(hasId(entries, "gt6modern:hawk_s_eye_ore"));
+        assertTrue(hasId(entries, "gt6modern:black_eye_crushed_tiny"));
+        assertTrue(hasId(entries, "gt6modern:tiger_iron_dust"));
+        assertFalse(hasId(entries, "gt6modern:hawk_s_eye_ingot"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
         assertThrows(UnsupportedOperationException.class, entries::clear);
