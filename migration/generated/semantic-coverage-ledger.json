@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 20,
+  "resolutionBatchCount": 21,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -198730,7 +198730,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/materialicons/COPPER/ore.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/material/copper/ore.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy textures/blocks/materialicons/COPPER/ore.png is an exact unmodified 200-byte copy at the modern target (SHA-256 406b03465bbf84a9fb1d1be0a0aa750d11572e5e72e44eed466f8b6906c57081). StarterMaterialTextureCatalog and StaticMaterialModelProvider bind that target as the colored ore layer over host-aware Stone and Deepslate models under T110/D058.",
+      "testEvidence": [
+        "T128OreMaskAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest"
+      ],
+      "reviewSource": "042-t128-assets-ore-masks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-materialicons-copper-orebedrock.png-86ec7169f5c6a2d3",
@@ -212221,7 +212230,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/materialicons/METALLIC/ore.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/material/metallic/ore.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy textures/blocks/materialicons/METALLIC/ore.png is an exact unmodified 200-byte copy at the modern target (SHA-256 406b03465bbf84a9fb1d1be0a0aa750d11572e5e72e44eed466f8b6906c57081). StarterMaterialTextureCatalog and StaticMaterialModelProvider bind that target as the colored ore layer over host-aware Stone and Deepslate models under T110/D058.",
+      "testEvidence": [
+        "T128OreMaskAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest"
+      ],
+      "reviewSource": "042-t128-assets-ore-masks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-materialicons-metallic-orebedrock.png-996920025d32fb09",
@@ -223102,7 +223120,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/materialicons/SHINY/ore.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/material/shiny/ore.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy textures/blocks/materialicons/SHINY/ore.png is an exact unmodified 209-byte copy at the modern target (SHA-256 95322b721304c5b4bd9798bb61461aef7a2e1e95c0f1b9f75396368af9c6412c). StarterMaterialTextureCatalog and StaticMaterialModelProvider bind that target as the colored ore layer over host-aware Stone and Deepslate models under T110/D058.",
+      "testEvidence": [
+        "T128OreMaskAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest"
+      ],
+      "reviewSource": "042-t128-assets-ore-masks"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-materialicons-shiny-orebedrock.png-ac102c320b2ad704",
