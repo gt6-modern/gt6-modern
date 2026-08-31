@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21000,
+    "unreviewedTotal": 20992,
     "machineDecided": 212,
-    "needsHuman": 20788,
+    "needsHuman": 20780,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1282,
+      "recipes": 1274,
       "worldgen": 198
     }
   },
@@ -137150,13 +137150,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.burnmixer-6413772f79d56cfa",
-      "category": "recipes",
-      "legacyId": "gt.recipe.burnmixer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.byproductlist-88712eaf86033e8a",
       "category": "recipes",
       "legacyId": "gt.recipe.byproductlist",
@@ -137199,13 +137192,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.cokeoven-1ade08e7b9927de8",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cokeoven",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.cooker-b0c5cb9f7df4337d",
       "category": "recipes",
       "legacyId": "gt.recipe.cooker",
@@ -137234,20 +137220,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cryomixer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
-      "category": "recipes",
-      "legacyId": "gt.recipe.crystallisationcrucible",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.distillationtower-1a50548a11152e66",
       "category": "recipes",
       "legacyId": "gt.recipe.distillationtower",
@@ -137269,23 +137241,9 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.implosioncompressor-7de568c257156b7d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.implosioncompressor",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.laserengraver-6d01d0cfd07d8041",
       "category": "recipes",
       "legacyId": "gt.recipe.laserengraver",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.magneticseparator-882c66bbd22ddf65",
-      "category": "recipes",
-      "legacyId": "gt.recipe.magneticseparator",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
@@ -137307,13 +137265,6 @@
       "sourceEntryKey": "recipes/gt.recipe.pressurewasher-13965a8da8290741",
       "category": "recipes",
       "legacyId": "gt.recipe.pressurewasher",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.roaster-536d3e8e9211b6de",
-      "category": "recipes",
-      "legacyId": "gt.recipe.roaster",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
@@ -137356,13 +137307,6 @@
       "sourceEntryKey": "recipes/gt.recipe.sharpener-0fbf104a7c8b770d",
       "category": "recipes",
       "legacyId": "gt.recipe.sharpener",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.sifter-1537dc203989d28f",
-      "category": "recipes",
-      "legacyId": "gt.recipe.sifter",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
