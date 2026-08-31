@@ -33,13 +33,13 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (30
+ * modern slice's distribution toward legacy's within these families (36
  * entries now, legacy 123 - absolute parity stays deferred to the complete
  * list, D093). D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice. The Diorite remainder then restores the L385
- * Mineralogy-hosted entry as its own frequency share: when Mineralogy is
- * absent, the legacy constructor falls back to the registered GT Diorite
- * block. Other layer tails remain deferred.</p>
+ * 27-entry D096 slice. The L270-L295 remainder then adds the six
+ * current-main-ready clean-install Marble fallback shares: Talc L273 and the
+ * five bare Marble optional-host entries L279-L283. Chalk L275-L276 and the
+ * Dioptase L286 inline site remain material-deferred. The Diorite remainder restores the L385 Mineralogy-hosted entry as its own frequency share: when Mineralogy is absent, the legacy constructor falls back to the registered GT Diorite block. Other layer tails remain deferred.</p>
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -274,10 +274,24 @@ public final class OverworldStoneLayers {
             // L400 Craponite U64 24-48 JUNGLE
             site("craponite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
             // L401 Amethyst U64 24-48 TAIGA
-            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA))
+            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA)),
             // L402 Alexandrite U64 24-48 JUNGLE (inverted HBM gate ->
             // clean-install present): material not registered -> site
             // deferred (D096).
+        // --- T127G-SL-REM-CHALKY L270-L295 ready remainder ---
+        // L273 Talc on the clean-install BlocksGT.Marble fallback. The
+        // distinct semantic material is required by interface lookup; UB's
+        // metamorphicStone/cobble host stays optional-compat scope.
+        entry("marble_talc", "talc", "marble"),
+        // L275-L276 Chalk entries: runtime material absent -> deferred.
+        // L278 CHSL Marble is the first-slice "marble" entry above.
+        // L279-L283 bare optional hosts collapse to BlocksGT.Marble in a
+        // clean install and each retains one ordered-list frequency share.
+        entry("marble_rc", "marble"),
+        entry("marble_pr_exploration", "marble"),
+        entry("marble_bp", "marble"),
+        entry("marble_eb", "marble"),
+        entry("marble_pfaa", "marble")
     );
 
     private OverworldStoneLayers() {
@@ -303,6 +317,15 @@ public final class OverworldStoneLayers {
         StoneLayerOreSite... inlineSites
     ) {
         return entry(layerId, materialPath, materialPath, false, inlineSites);
+    }
+
+    static StoneLayerDefinition entry(
+        String layerId,
+        String materialPath,
+        String hostMaterialPath,
+        StoneLayerOreSite... inlineSites
+    ) {
+        return entry(layerId, materialPath, hostMaterialPath, false, inlineSites);
     }
 
     static StoneLayerDefinition noDeepEntry(
