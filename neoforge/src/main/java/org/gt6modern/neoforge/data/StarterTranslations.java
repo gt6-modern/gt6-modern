@@ -37,6 +37,7 @@ public final class StarterTranslations {
         addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
+        addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
@@ -217,6 +218,48 @@ public final class StarterTranslations {
             "block.gt6modern." + path,
             chinese ? chineseName : english
         );
+    }
+
+    /** Legacy BlockFlowersA/B display names, keyed by stable modern blocks. */
+    private static void addBedrockIndicatorFlowerTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "bedrock_indicator_altered_andesite_buckwheat",
+            "Altered Andesite Buckwheat", "蚀变安山岩荞麦");
+        put(translations, chinese, "bedrock_indicator_crosby_buckwheat",
+            "Crosby Buckwheat", "克罗斯比荞麦");
+        put(translations, chinese, "bedrock_indicator_alpine_catchfly",
+            "Alpine Catchfly", "高山蝇子草");
+        put(translations, chinese, "bedrock_indicator_viola_calaminaria",
+            "Viola Calaminaria", "锌堇菜");
+        put(translations, chinese, "bedrock_indicator_thlaspi_lereschianum",
+            "Thlaspi Lereschianum", "莱雷希亚菥蓂");
+        put(translations, chinese, "bedrock_indicator_tufted_evening_primrose",
+            "Tufted Evening Primrose", "丛生月见草");
+        put(translations, chinese, "bedrock_indicator_narcissus_sheldonia",
+            "Narcissus Sheldonia", "雪多尼亚水仙");
+        put(translations, chinese, "bedrock_indicator_orechid",
+            "Orechid", "矿兰");
+        put(translations, chinese, "bedrock_indicator_vindicator_flower",
+            "Vindicator Flower", "稀土指示花");
+        put(translations, chinese, "bedrock_indicator_artemisia_tridentata",
+            "Artemisia Tridentata", "三齿蒿");
+        put(translations, chinese, "bedrock_indicator_atriplex_canescens",
+            "Atriplex Canescens", "灰白滨藜");
+        put(translations, chinese, "bedrock_indicator_desert_trumpet",
+            "Desert Trumpet", "沙漠号角花");
+        put(translations, chinese, "bedrock_indicator_becium_homblei",
+            "Becium Homblei", "霍姆布莱贝西姆草");
+        put(translations, chinese, "bedrock_indicator_princes_plume",
+            "Prince's Plume", "王子羽花");
+        put(translations, chinese, "bedrock_indicator_thompsons_locoweed",
+            "Thompsons Locoweed", "汤普森疯草");
+        put(translations, chinese, "bedrock_indicator_pandanus_candelabrum",
+            "Pandanus Candelabrum", "烛台露兜树");
+        put(translations, chinese, "bedrock_indicator_tungstus",
+            "Tungstus", "钨花");
     }
 
     /** T127G-W-F2b (D105): legacy BlockDiggable L52/L55-L57 names. */
