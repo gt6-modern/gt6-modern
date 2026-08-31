@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 4253,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21867,
-  "pendingEntryCount": 24866,
+  "terminalEntryCount": 4360,
+  "partiallyMigratedEntryCount": 3008,
+  "unreviewedEntryCount": 21751,
+  "pendingEntryCount": 24759,
   "complete": false,
-  "coverageBasisPoints": 1460,
-  "reviewedBasisPoints": 2490,
+  "coverageBasisPoints": 1497,
+  "reviewedBasisPoints": 2530,
   "resolutionCounts": {
-    "UNREVIEWED": 21867,
-    "PARTIALLY_MIGRATED": 2999,
+    "UNREVIEWED": 21751,
+    "PARTIALLY_MIGRATED": 3008,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
     "MIGRATED": 3847,
     "MODERN_REPLACEMENT": 108,
-    "PHASE_13_COMPAT": 298
+    "PHASE_13_COMPAT": 405
   },
   "categories": {
     "materials": {
@@ -111,17 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-      "terminal": 9,
-      "partiallyMigrated": 0,
-      "unreviewed": 337,
+      "terminal": 116,
+      "partiallyMigrated": 9,
+      "unreviewed": 221,
       "resolutionCounts": {
-        "UNREVIEWED": 337,
-        "PARTIALLY_MIGRATED": 0,
+        "UNREVIEWED": 221,
+        "PARTIALLY_MIGRATED": 9,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 9,
         "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 0
+        "PHASE_13_COMPAT": 107
       }
     },
     "items": {
