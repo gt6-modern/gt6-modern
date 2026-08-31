@@ -147,6 +147,7 @@
 | T128-ASSET-FLUID-RENDER-I shared sprite/tint 分片 I | codex-sol-09 | agent/codex-sol/t128-fluid-assets-i | DONE 3d6dfeb3（PR #152，OPEN Ready、未合并） | 2026-08-31 | 2026-08-31 | 同日 | batch7 controller=codex-sol-root；resolution055，63 keys/32 targets；排除 external012/无法 join 项，远端完整 test+build 通过 |
 | T128-ASSET-FLUID-RENDER-J shared sprite/tint 分片 J | codex-sol-10 | agent/codex-sol/t128-fluid-assets-j | DONE b603da1a（PR #153，OPEN Ready、未合并） | 2026-08-31 | 2026-08-31 | 同日 | batch7 controller=codex-sol-root；resolution056，64 keys/33 targets；controller 范围/指纹审查和远端完整 test+build 通过；不代表客户端审美/T127H 验收 |
 | GOV-PHASE12-CAPABILITY-REBASELINE Phase 12 有限能力包重划分 | codex-sol-root | agent/codex-sol/gov-phase12-capability-rebaseline | DONE 87888b57（PR #154 OPEN Ready、未合并） | 2026-08-31 | 2026-08-31 | 同日 | T127E–T129 已冻结为 40 个能力包，记录 11 个已完成基础设施/目录边界；状态 6 COMPLETE_ON_MAIN / 24 PARTIAL / 3 OPEN / 7 GATED；全仓最多 3 包 ACTIVE、每包一个 writer/分支/Ready PR；独立复审 0C/0I/0M |
+| GOV-AGENTS-AUTO-STOP-SKILL 强制每任务自动调用 Stop That Shit 技能 | codex-sol-root | agent/codex-sol/gov-agents-auto-stop-skill | ACTIVE | 2026-08-31 | — | — | 仅修改根 `AGENTS.md`：要求每个任务在规划、分派、编辑或外部写操作前加载并执行 `stop-that-shit:stop-that-shit`；插件不可用时执行等价 Stop Ladder |
 
 - PR 状态勘误（2026-08-31）：此前把“PR 到 `main`、不要合并”错误执行并记录为“保护性关闭 / CLOSED Draft”。最终有效 PR #74–#81、#83、#86、#88–#89、#91–#97、#99、#101、#103、#105–#112、#114–#126、#129–#143 均已恢复为 `OPEN + Ready for review + mergedAt=null`。被后续精确快照替代的旧 PR #65、#66、#68–#73、#82、#84、#85、#87、#90、#98、#100、#102、#104、#113、#127、#128 保持 `CLOSED + unmerged`。今后最终 PR 必须保持开放并进入请求审核状态；禁止为了防止误合并而关闭，且仍然禁止 Agent 自行合并。
 
