@@ -21,8 +21,9 @@ class Gt6ItemStateAuditTest {
         // D101 (W-I3a) adds red clay.
         // Jade/Onyx add 18 form-owned items plus 15 non-overlapping alternate
         // ore BlockItems, all stateless material identities.
-        // T127G-MC-TREE-GROWTH adds nine dedicated sapling items (+9).
-        assertEquals(6_630 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size()); // four gem slices +45, tree saplings +9
+        // Tiger-eye-B raises the gem-slice lock to 6_654; T127G-MC-TREE-GROWTH
+        // adds nine dedicated sapling items (+9).
+        assertEquals(6_663 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size()); // gem slices + tiger-eye B + tree saplings
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -34,7 +35,7 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(1_621, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        assertEquals(1_654, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

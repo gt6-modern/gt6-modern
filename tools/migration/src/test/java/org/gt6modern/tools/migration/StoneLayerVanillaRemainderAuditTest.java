@@ -133,8 +133,9 @@ class StoneLayerVanillaRemainderAuditTest {
         // bedrock-ore-floor integration (#80): mc-bedrock-floor flips to MIGRATED_NOW (+1).
         // stone-layer indicator-rocks integration (#79): mc-sl-indicator-rocks flips to MIGRATED_NOW (+1).
         // tree-growth integration (#76): mc-tree-growth flips to MIGRATED_NOW and the split adds the mc-tree-products row (total 220).
-        assertEquals(44, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(38, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
+        assertEquals(47, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(35, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(129, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt());
         assertEquals("grouped count lock: 76", specialCase(ledger, "sl-group-site-remainder")); // + granite 1: 94 - 18 migrated
         assertEquals("grouped count lock: 85", specialCase(ledger, "sl-group-inline-remainder"));

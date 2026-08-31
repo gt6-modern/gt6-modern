@@ -147,7 +147,7 @@ class GeneratedStarterResourcesTest {
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-STONE-INDICATOR-ROCKS adds the material-backed marker key.
         // T127G-MC-BEDROCK-FLOOR adds the generated-only large/small block keys.
-        int expected = 6_651 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // +9 sapling keys on 6_642
+        int expected = 6_684 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // tiger-eye B +33, +9 sapling keys on 6_642
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

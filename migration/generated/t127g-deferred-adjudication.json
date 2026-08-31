@@ -2995,45 +2995,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-tigereyeblue",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1412,
-        "symbol": "MT.TigerEyeBlue"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Hawk's Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "hawk's_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigereyeblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1413,
-        "symbol": "MT.TigerEyeBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Black Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "black_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigeriron",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1414,
-        "symbol": "MT.TigerIron"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Tiger Iron') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "tiger_iron"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-aventurineblack",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3319,6 +3280,51 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "onyx_black"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyeblue",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1412,
+        "symbol": "MT.TigerEyeBlue"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "hawk_s_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyeblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1413,
+        "symbol": "MT.TigerEyeBlack"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "black_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigeriron",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1414,
+        "symbol": "MT.TigerIron"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "tiger_iron"
     },
     {
       "category": "stone-layer-site-material",
@@ -3846,10 +3852,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 3,
-      "DEFERRED-MATERIAL": 38,
+      "DEFERRED-MATERIAL": 35,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 44,
+      "MIGRATED_NOW": 47,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 220
