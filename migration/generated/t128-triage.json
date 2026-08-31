@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 20979,
+    "unreviewedTotal": 20978,
     "machineDecided": 212,
-    "needsHuman": 20767,
+    "needsHuman": 20766,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1261,
+      "recipes": 1260,
       "worldgen": 198
     }
   },
@@ -137245,13 +137245,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.vacuumfreezer",
       "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/mc.recipe.furnace-beba8a09466e167e",
-      "category": "recipes",
-      "legacyId": "mc.recipe.furnace",
-      "kind": "recipe-map:RecipeMapFurnace",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {

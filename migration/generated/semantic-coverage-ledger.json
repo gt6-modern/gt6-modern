@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 37,
+  "resolutionBatchCount": 38,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -33723,7 +33723,16 @@
       "kind": "recipe-map:RecipeMapFurnace",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 103,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
+        "FurnaceMirrorCandidateTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-332-c15-addrecipe-31eeee6cc837b3e3",
