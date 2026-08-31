@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21293,
+    "unreviewedTotal": 21231,
     "machineDecided": 212,
-    "needsHuman": 21081,
+    "needsHuman": 21019,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19459,
+      "assets": 19397,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -5497,118 +5497,6 @@
       "sourceEntryKey": "assets/textures-blocks-iconsets-glass_clear.png-060624526907c6db",
       "category": "assets",
       "legacyId": "textures/blocks/iconsets/GLASS_CLEAR.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_black.png-f31d580a57470d24",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_BLACK.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_blue.png-0a12fed7128328b4",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_BLUE.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_brown.png-2134e900dadaf357",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_BROWN.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_cyan.png-2a409d4e7faedcdf",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_CYAN.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_gray.png-eeb2fef3000a81e4",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_GRAY.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_green.png-c7b49d06cdc7d101",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_GREEN.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_blue.png-74d23c7b47e83f06",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_LIGHT_BLUE.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_gray.png-96cefcc2b3a77a9c",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_LIGHT_GRAY.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_lime.png-7ce35e5ddaccbc03",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_LIME.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_magenta.png-bad9a64224a8480a",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_MAGENTA.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_orange.png-e28351508e67199b",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_ORANGE.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_pink.png-edf78c8790ddd7f0",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_PINK.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_purple.png-162050cc0f07d7ed",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_PURPLE.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_red.png-9c28df708aa99bd1",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_RED.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_white.png-f65942197da99f15",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_WHITE.png",
-      "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_yellow.png-98b90471864da347",
-      "category": "assets",
-      "legacyId": "textures/blocks/iconsets/GLOWTUS_YELLOW.png",
       "kind": "asset-file",
       "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
     },
@@ -25132,118 +25020,6 @@
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_rotation-overlay_active-side.png-f03c89b209a55c0d",
       "category": "assets",
       "legacyId": "textures/blocks/machines/engines/kinetic_rotation/overlay_active/side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-back.png-6e3a33648c7bf403",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-cage.png-ed57f45738540480",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/cage.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine.png-f0ecfaaffeaa979b",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/engine.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine_hull.png-73209fca62ee100f",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/engine_hull.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-front.png-ca855ebdda46b338",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe.png-7db2d9e301ea9058",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/pipe.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe_side.png-54f6a975910452ed",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/pipe_side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-side.png-1dec11777a587611",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/colored/side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-back.png-77dcd843b3abb229",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-cage.png-1eeaacbcc246cbe9",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/cage.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine.png-2723ad907de2a0f6",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/engine.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine_hull.png-c54255567b88eb88",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/engine_hull.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-front.png-90cd577e15f31ce2",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe.png-1291d837691b2141",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/pipe.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe_side.png-c323e2c049a0d047",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/pipe_side.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-side.png-edda147d5d25ccbd",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/engines/kinetic_steam/overlay/side.png",
       "kind": "asset-file",
       "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
     },
@@ -79393,76 +79169,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifuged.png-74c4a129812028e1",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedCentrifuged.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifuged_overlay.png-11f7d7592ac50ea5",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedCentrifuged_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifugedtiny.png-5114adbd4b77d394",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedCentrifugedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifugedtiny_overlay.png-3321a80dd75d0e3a",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedCentrifugedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurified.png-0deb7af6da767262",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedPurified.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurified_overlay.png-07acb3b5b4958482",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedPurified_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurifiedtiny.png-35d64bf1569d8947",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedPurifiedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurifiedtiny_overlay.png-ee1aa093f8e1db45",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedPurifiedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny.png-79b7b71f72959210",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny_overlay.png-76d6af2ef0f656da",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/COPPER/crushedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dust.png-c7414aa7f51a79d3",
       "category": "assets",
       "legacyId": "textures/items/materialicons/COPPER/dust.png",
@@ -108828,76 +108534,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifuged.png-ef6bb393a94632a5",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedCentrifuged.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifuged_overlay.png-4210d6d1afa535c8",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedCentrifuged_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifugedtiny.png-5b0896fef3e83867",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedCentrifugedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifugedtiny_overlay.png-67c4408124e3ee26",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedCentrifugedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurified.png-28879229b5294553",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedPurified.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurified_overlay.png-f4708f341e1db388",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedPurified_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurifiedtiny.png-ed5c02796932ac75",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedPurifiedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurifiedtiny_overlay.png-b5e49879a438aba3",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedPurifiedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny.png-3739405fd79da776",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny_overlay.png-7a4c83d142d8ed62",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/METALLIC/crushedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dust.png-df4f5d6d575c001d",
       "category": "assets",
       "legacyId": "textures/items/materialicons/METALLIC/dust.png",
@@ -132344,76 +131980,6 @@
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushed_overlay.png-19b9c33cca27115d",
       "category": "assets",
       "legacyId": "textures/items/materialicons/SHINY/crushed_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifuged.png-d01f3b9197b6226c",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedCentrifuged.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifuged_overlay.png-c83dd6b1b5ce25ad",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedCentrifuged_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifugedtiny.png-1a45d82f5be4479c",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedCentrifugedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifugedtiny_overlay.png-a71cfe90ec69e607",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedCentrifugedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurified.png-8a853932a03474e0",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedPurified.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurified_overlay.png-89f04ac88a598b58",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedPurified_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurifiedtiny.png-16a56c96807ea14d",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedPurifiedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurifiedtiny_overlay.png-7cab57ac3987b7c7",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedPurifiedTiny_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny.png-772bbfdfc5256b6c",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedTiny.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny_overlay.png-8c9ebc1782da10af",
-      "category": "assets",
-      "legacyId": "textures/items/materialicons/SHINY/crushedTiny_OVERLAY.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
