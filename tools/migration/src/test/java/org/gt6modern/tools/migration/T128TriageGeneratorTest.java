@@ -181,26 +181,21 @@ class T128TriageGeneratorTest {
      */
     @Test
     void r5AllFiveCenterClassesFollowD123Exactly() throws IOException {
-        // Integration note (chain-tail merge): main's semantic ledger now carries
-        // the five center.* classes under the merged T128-TRIAGE-2 line as
-        // PHASE_13_COMPAT, while the t127g adjudication ledger rules them
-        // INTENTIONAL_DROP via D123. Both agree the structures are not ported;
-        // the terminal category diverges and needs a follow-up reconciliation
-        // resolution. Until then this lock pins the merged terminal reality
-        // (all five present, uniformly TRIAGE-2/PHASE_13_COMPAT) so a silent
-        // zero-match escape or partial drift still fails.
         java.util.Set<String> expected = java.util.Set.of(
             "WorldgenCenterBiomes", "WorldgenStreets", "WorldgenNexus",
             "WorldgenBeacon", "WorldgenTesting"
         );
         java.util.Set<String> seen = new java.util.HashSet<>();
-        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
-        for (var element : ledger.getAsJsonArray("entries")) {
+        JsonObject triage = load("migration/generated/t128-triage.json");
+        for (var element : triage.getAsJsonArray("machineDecisions")) {
             JsonObject row = element.getAsJsonObject();
             String legacyId = row.get("legacyId").getAsString();
             if (expected.contains(legacyId)) {
-                assertEquals("PHASE_13_COMPAT", row.get("resolution").getAsString(), legacyId);
-                assertEquals("T128-TRIAGE-2", row.get("decision").getAsString(), legacyId);
+                assertEquals("CANDIDATE_INTENTIONAL_DROP",
+                    row.get("suggestedTerminal").getAsString(), legacyId);
+                assertEquals("d123-center-structure",
+                    row.get("rule").getAsString(), legacyId);
+                assertEquals("D123", row.get("evidence").getAsString(), legacyId);
                 seen.add(legacyId);
             }
         }
