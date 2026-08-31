@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 11,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -242146,7 +242146,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedCentrifuged.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_centrifuged.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedCentrifuged.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_centrifuged.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_centrifuged layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifugedtiny.png-5114adbd4b77d394",
@@ -242155,7 +242165,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedCentrifugedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_centrifuged_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedCentrifugedTiny.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_centrifuged_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_centrifuged_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifugedtiny_overlay.png-3321a80dd75d0e3a",
@@ -242164,7 +242184,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedCentrifugedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_centrifuged_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedCentrifugedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_centrifuged_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_centrifuged_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifuged_overlay.png-11f7d7592ac50ea5",
@@ -242173,7 +242203,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedCentrifuged_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_centrifuged_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedCentrifuged_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_centrifuged_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_centrifuged layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurified.png-0deb7af6da767262",
@@ -242182,7 +242222,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedPurified.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_purified.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedPurified.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_purified.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_purified layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurifiedtiny.png-35d64bf1569d8947",
@@ -242191,7 +242241,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedPurifiedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_purified_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedPurifiedTiny.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_purified_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_purified_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurifiedtiny_overlay.png-ee1aa093f8e1db45",
@@ -242200,7 +242260,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedPurifiedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_purified_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedPurifiedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_purified_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_purified_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedpurified_overlay.png-07acb3b5b4958482",
@@ -242209,7 +242279,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedPurified_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_purified_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/COPPER/crushedPurified_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/copper/crushed_purified_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated copper_crushed_purified layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny.png-79b7b71f72959210",
@@ -279946,7 +280026,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedCentrifuged.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_centrifuged.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedCentrifuged.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_centrifuged.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_centrifuged layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifugedtiny.png-5b0896fef3e83867",
@@ -279955,7 +280045,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedCentrifugedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedCentrifugedTiny.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_centrifuged_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifugedtiny_overlay.png-67c4408124e3ee26",
@@ -279964,7 +280064,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedCentrifugedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedCentrifugedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_centrifuged_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifuged_overlay.png-4210d6d1afa535c8",
@@ -279973,7 +280083,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedCentrifuged_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedCentrifuged_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_centrifuged_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_centrifuged layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurified.png-28879229b5294553",
@@ -279982,7 +280102,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedPurified.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_purified.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedPurified.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_purified.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_purified layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurifiedtiny.png-ed5c02796932ac75",
@@ -279991,7 +280121,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedPurifiedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_purified_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedPurifiedTiny.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_purified_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_purified_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurifiedtiny_overlay.png-b5e49879a438aba3",
@@ -280000,7 +280140,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedPurifiedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_purified_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedPurifiedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_purified_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_purified_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedpurified_overlay.png-f4708f341e1db388",
@@ -280009,7 +280159,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedPurified_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_purified_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/METALLIC/crushedPurified_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/metallic/crushed_purified_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated iron_crushed_purified layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny.png-3739405fd79da776",
@@ -310186,7 +310346,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedCentrifuged.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_centrifuged.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedCentrifuged.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_centrifuged.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_centrifuged layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifugedtiny.png-1a45d82f5be4479c",
@@ -310195,7 +310365,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedCentrifugedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedCentrifugedTiny.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_centrifuged_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifugedtiny_overlay.png-a71cfe90ec69e607",
@@ -310204,7 +310384,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedCentrifugedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedCentrifugedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_centrifuged_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifuged_overlay.png-c83dd6b1b5ce25ad",
@@ -310213,7 +310403,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedCentrifuged_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedCentrifuged_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_centrifuged_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_centrifuged layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurified.png-8a853932a03474e0",
@@ -310222,7 +310422,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedPurified.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_purified.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedPurified.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_purified.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_purified layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurifiedtiny.png-16a56c96807ea14d",
@@ -310231,7 +310441,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedPurifiedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_purified_tiny.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedPurifiedTiny.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_purified_tiny.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_purified_tiny layered item-model base binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurifiedtiny_overlay.png-7cab57ac3987b7c7",
@@ -310240,7 +310460,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedPurifiedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_purified_tiny_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedPurifiedTiny_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_purified_tiny_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_purified_tiny layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedpurified_overlay.png-89f04ac88a598b58",
@@ -310249,7 +310479,17 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedPurified_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_purified_overlay.png",
+      "decision": "D081",
+      "evidence": "D081 packages pinned textures/items/materialicons/SHINY/crushedPurified_OVERLAY.png unchanged at assets/gt6modern/textures/item/material/shiny/crushed_purified_overlay.png; ProcessedMaterialAssetResolutionTest verifies the semantic-ledger identity, exact pinned/modern SHA-256 equality, and the generated gold_crushed_purified layered item-model overlay binding.",
+      "testEvidence": [
+        "ProcessedMaterialAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "StarterMaterialTextureCatalogTest",
+        "MaterialFormModelTest"
+      ],
+      "reviewSource": "040-t128-assets-material-processed"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny.png-772bbfdfc5256b6c",
