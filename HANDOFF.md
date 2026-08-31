@@ -1,6 +1,15 @@
 # GT6 Modern Handoff
 
-更新时间：2026-08-23
+更新时间：2026-08-31
+
+## 2026-08-31 会话：Phase 12 有限能力包重基线
+
+- 认领广播已在 `main@7bda550f`：`GOV-PHASE12-CAPABILITY-REBASELINE`；实际文档变更分支为 `agent/codex-sol/gov-phase12-capability-rebaseline`。
+- `docs/PLANS/PHASE12-capability-packages.md` 把 T127E–T129 冻结为 40 个能力包：当前 `COMPLETE_ON_MAIN` 6、`PARTIAL` 24、`OPEN` 3、`GATED` 7。另单列 T120–T127D 共 11 个已完成基础设施/目录边界及其不可外推范围。
+- 新认领只能使用固定 `P12-*` ID；全仓同时最多 3 包 ACTIVE；每包一个写 owner、一个最终分支、一个 Ready PR。十个 agent 在 2–3 个包内承担实现、旧版核对、测试、验证、修复和集成角色，不再机械生成十个项目任务。
+- 历史 133 条 CLAIMS 保留为审计轨迹。语义账本 29,119 条是覆盖证据，不是项目任务；当前 24,939 pending 不得按几十 key 一个任务继续切分。
+- 工期重基线：旧微切片方式按近期约 64 key/任务外推还会生成约 390 个任务、39 轮十任务批次，只做账本切片的理论下限也约 8 个工作周，实际 Phase 12 可能继续拖 4–8 个月且无固定分母。新能力包方式预计 T129 为 8–12 周，T145/1.0 总计 12–20 周，前提与统计口径见能力包计划。
+- 旧 `T127H-VISUAL` ACTIVE 行映射 P12-H06 并占 1 个 ACTIVE 名额；它结束前，第一波最多再从 P12-E03（basic processing）、P12-F02（矿石处理链）、P12-H02（资产视觉族整合）中启动两个。P12-R02 不得抢在运行时能力前强制关闭账本。
 
 ## 2026-08-23 会话：T127F 全六批完成（子 agent 驱动，批 F 收口）
 
@@ -22,7 +31,9 @@
 - 批 A（core 值模型扩展）提交 `70100a7`（DONE，审查中）；批 B 简报已备：`task-2-brief.md`。
 - 本机构建备注：wrapper 被沙箱拒写用户目录，直连 `C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat`，或重定向 `GRADLE_USER_HOME` 到工作区 `.tmp`。
 
-## Goal
+## 历史快照：2026-08-21 目标与状态（已被顶部 2026-08-31 重基线取代）
+
+> 以下旧路径、HEAD、工作树和“下一任务”只保留为历史证据，不得作为当前执行入口。
 
 把 GregTech 6 从 Minecraft 1.7.10 以“行为迁移、架构现代化”的方式完整迁移到 Minecraft 1.21.1 + NeoForge + Java 21。
 
@@ -36,15 +47,15 @@
 - 固定旧版参考：`GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
 - GT6 Modern 项目许可证：`AGPL-3.0-or-later`
 - 只读 GT6 上游参考许可证：`LGPL-3.0-or-later`
-- 本地项目：`E:\src\gt6-modern`（历史会话工作区 `C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`）
-- 当前分支：`main`
-- 当前 HEAD：`da2fc44`（`Record full acceptance and WSL Docker validation for T127E`）
+- 当时本地项目：`E:\src\gt6-modern`（历史会话工作区 `C:\Users\45928\Documents\Codex\2026-08-16\new-chat-2\work\gt6-modern`）
+- 当时分支：`main`
+- 当时 HEAD：`da2fc44`（`Record full acceptance and WSL Docker validation for T127E`）
 - `legacy-reference` 子模块已本地初始化（只读参考），检出 pin `3703e403` 与文档一致
-- 工作树**未提交**：T127E 机器能量壳加固 + 机器物品注册/翻译/创造栏（26 个改动文件 + 新增 `MachineBlockItem`、`Gt6CreativeTabs`、`MachineBlockAssetsProviderTest`，详见下方 2026-08-21 会话记录）；构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`、`tmp_out_energy/`）不入库
+- 当时工作树**未提交**：T127E 机器能量壳加固 + 机器物品注册/翻译/创造栏（26 个改动文件 + 新增 `MachineBlockItem`、`Gt6CreativeTabs`、`MachineBlockAssetsProviderTest`，详见下方 2026-08-21 会话记录）；构建产物（`.vscode/`、`core/bin/`、`neoforge/bin/`、`tools/*/bin/`、`tmp_out_energy/`）不入库
 
 必须首先阅读根目录 `AGENTS.md`。它要求一次只完成一个任务、完整验证、更新文档、提交，然后停止在下一任务之前。
 
-## Current Progress
+## 历史快照：2026-08-21 Current Progress
 
 ### 已完成的基础和纵向切片
 
@@ -212,14 +223,14 @@ sudo docker exec gt6-modern-builder bash qa/run-acceptance.sh
 - 机器壳测试的包类型必须取自被测壳自身（`nativeEnergyHandler(null).energyType()`）。向 RU 发射壳发 HEAT 包会被整包拒绝，持久化断言会「通过但不测任何内容」。
 - 单元测试调用包级辅助方法（如 `registries()`）时记得带括号；裸标识符 `registries` 是编译错误，别把「改完代码」当「验证过」——每次改动后实际运行 `./gradlew test`。
 
-## Next Steps
+## 历史快照：2026-08-21 Next Steps（不得作为当前任务入口）
 
 ### 第一步：提交当前未提交的机器能量壳加固
 
 - 审阅 `git diff` 后按仓库身份提交，例如：`git -c user.name=Codex -c user.email=codex@local.invalid commit -m "Harden machine energy shells; register machine items, creative tab and translations"`。
 - 提交前确认 `:migration-tools:generateReviewedContent` 已同步（本次翻译键 5078→5105 已重生成 3 个生成物并重跑 `check` 通过）；提交后如需完整验收，在本机 `./gradlew test build` 之上再跑 WSL Docker 的 `qa/run-acceptance.sh`。
 
-### 当前唯一任务：T127F — Complete recipes and progression
+### 当时的唯一任务：T127F — Complete recipes and progression（历史）
 
 目标是迁移全部 GT6 自有机器、发电机、储能设备和多方块结构，不接受只做少量代表性机器后宣告完成。
 
