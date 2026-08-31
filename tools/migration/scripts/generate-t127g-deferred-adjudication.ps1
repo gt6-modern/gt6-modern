@@ -23,6 +23,7 @@ $loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
 $mtFile = 'src/main/java/gregapi/data/MT.java'
 
 $audit = Get-Content (Join-Path $root 'migration/generated/worldgen-audit.json') -Raw | ConvertFrom-Json
+$vanillaStoneRemainder = Get-Content (Join-Path $root 'migration/generated/t127g-stone-layer-vanilla-l107-207.json') -Raw | ConvertFrom-Json
 $loader = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregtech/loaders/b/Loader_Worldgen.java')
 $mt = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregapi/data/MT.java')
 $smallOresJava = Get-Content (Join-Path $root 'core/src/main/java/org/gt6modern/core/worldgen/OverworldSmallOres.java') -Raw
@@ -278,7 +279,7 @@ $items.Add($it)
 # --- 12c. T128-WORLDGEN-2 rulings (D125/D126, R4 re-adjudicated) -------------
 $coltan = @($audit.specialStructures | Where-Object { $_.symbol -eq 'ore.special.coltan' })
 Assert-Count 'special coltan audit entry' $coltan.Count 1
-$it = New-Adj ('ss-' + $coltan[0].symbol) 'gt-owned-structure' (New-Ref $loaderFile $coltan[0].line $coltan[0].symbol) 'DEFERRED-STRUCTURE' 'default-T special coltan generator (L779: minY 20, maxY 40, amount 32, range radius 480; WorldgenColtan.java L39-81 uses a per-dimension world-seed special point with bedrock-anchored vein placement and small/large ore writes through the MTE registry) - blocked on a special-point planner/carrier architecture decision (D125, R4 re-adjudication)'
+$it = New-Adj ('ss-' + $coltan[0].symbol) 'gt-owned-structure' (New-Ref $loaderFile $coltan[0].line $coltan[0].symbol) 'DEFERRED-STRUCTURE' 'default-T special coltan generator (L779: minY 20, maxY 40, amount 32, range radius 480; WorldgenColtan.java L39-81 uses a gaussian-offset world special point, delegates the bedrock vein to WorldgenOresBedrock.generateVein and scatters WD.setSmallOre/setOre Coltan/Columbite/Tantalite writes) - blocked on a special-point planner/carrier architecture decision (D125, R5 legacy-facts correction)'
 $it.dims = $coltan[0].dims
 $it.deferredBatch = 'T128-WORLDGEN-2'
 $it.decision = 'D125'
@@ -374,22 +375,47 @@ $it.decision = 'D117'
 $it.modernRef = 'LargeVeinMaterials.PYROLUSITE + Gt6DeepOceanPylonFeature'
 $items.Add($it)
 
-# --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
+# --- 17. stone-layer grouped remainder, with L107-L207 adjudicated ----------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
+Assert-Count 'vanilla L107-L207 layer adds' $vanillaStoneRemainder.summary.layerAdds 25
+Assert-Count 'vanilla L107-L207 inline sites' $vanillaStoneRemainder.summary.inlineSites 58
+Assert-Count 'vanilla L107-L207 directed interfaces' $vanillaStoneRemainder.summary.directedInterfaces 0
+Assert-Count 'vanilla L107-L207 clean-install inline sites' $vanillaStoneRemainder.summary.cleanInstallInlineSites 27
+Assert-Count 'vanilla L107-L207 foreign-conditional inline sites' $vanillaStoneRemainder.summary.foreignConditionalInlineSites 31
+Assert-Count 'vanilla L107-L207 runtime-ready layers' $vanillaStoneRemainder.summary.runtimeReadyLayerAdds 0
+Assert-Count 'vanilla L107-L207 runtime-ready inline sites' $vanillaStoneRemainder.summary.runtimeReadyInlineSites 0
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
+  @{ id='sl-group-site-remainder';      count=88; what='stone-layer grouped site remainder (123 adds - 35 migrated); the L270-L295 audit conserves the old 94 as 6 newly migrated fallback shares + 2 material-deferred Chalk entries + 86 other remaining entries' },
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
   @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
   $it.specialCase = ("grouped count lock: " + $g.count)
+  if ($g.id -eq 'sl-group-site-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=63; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; six L270-L295 chalky fallback shares migrated by T127G stone-rem-chalky (94 - 6 = 88)' }
+    )
+  } elseif ($g.id -eq 'sl-group-inline-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207-clean-install'; count=27; classification='DEFERRED-MATERIAL'; reason='parent layer is not runtime-ready' },
+      [ordered]@{ id='vanilla-l107-207-foreign-conditional'; count=31; classification='PHASE_13_COMPAT'; reason='pure foreign-mod-loaded gate; null in clean install' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=27; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
+    )
+  }
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+  $_.specialCase -eq 'grouped count lock: 88'
 }).Count 1
+Assert-Count 'L107-L207 grouped object count remains stable' @($items | Where-Object {
+  $_.id -in @('sl-group-site-remainder', 'sl-group-inline-remainder') -and
+  $_.auditRef -eq 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+}).Count 2
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -442,13 +468,14 @@ $machines = @(
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
-  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='custom worldgen slot config templates; count 0 by default in clean installs'; dep='config surface batch' }
+  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
 )
 foreach ($m in $machines) {
   $ruling = if ($null -eq $m.ruling) { 'DEFERRED-MACHINE' } else { $m.ruling }
   $it = New-Adj $m.id 'machine-domain' (New-Ref $m.file $m.line $m.sym) $ruling $m.what
   if ($null -ne $m.dep) { $it.deferredBatch = $m.dep }
   if ($null -ne $m.decision) { $it.decision = $m.decision }
+  if ($null -ne $m.modelStatus) { $it.modelStatus = $m.modelStatus }
   $items.Add($it)
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
@@ -530,7 +557,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split, D123 structure and T128-WORLDGEN-2 rulings' $items.Count 221
+Assert-Count 'adjudication total after D118 split, D123 structure, L107-L207 subgroup audit and T128-WORLDGEN-2 rulings' $items.Count 221
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -569,17 +596,28 @@ Assert-Count 'D118 deferred potassium nitrate row' @($items | Where-Object {
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice and D122 End reconciliation' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
-Assert-Count 'DEFERRED-MACHINE total after D118, completed-slice reconciliation and the D126 hive deferral' $byRuling['DEFERRED-MACHINE'] 8
-Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
+Assert-Count 'custom worldgen model ready while runtime adapter remains deferred' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and
+  $_.ruling -eq 'DEFERRED-MACHINE' -and $_.modelStatus -eq 'MODEL_READY' -and
+  $_.decision -eq 'D098'
+}).Count 1
+Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
+}).Count 0
+Assert-Count 'MIGRATED_NOW total after D099 trio flip, D118, completed-slice, D122 End reconciliation and custom runtime deferral' $byRuling['MIGRATED_NOW'] 30
+Assert-Count 'DEFERRED-MATERIAL total after D118 and L107-L207 subgroup audit' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'DEFERRED-MACHINE total after D118, completed-slice reconciliation, custom runtime deferral and the D126 hive deferral' $byRuling['DEFERRED-MACHINE'] 8
+Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End reclassification and L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT + D125 coltan)' $byRuling['DEFERRED-STRUCTURE'] 2
 
 $out = [ordered]@{
   schemaVersion = 1
   legacyCommit  = $commit
-  dependsOn     = @('migration/generated/worldgen-audit.json')
+  dependsOn     = @(
+    'migration/generated/worldgen-audit.json',
+    'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+  )
   method        = 'adjudication ledger: every ruled item derives from the machine-measured worldgen audit, the pinned legacy sources, and the modern OverworldSmallOres registration cross-check; category counts are asserted in the generator and abort on drift'
   items         = $items
   summary       = [ordered]@{ totalItems = $items.Count; byRuling = $sortedRuling; byCategory = $sortedCategory }

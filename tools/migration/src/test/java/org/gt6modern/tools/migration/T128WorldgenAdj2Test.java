@@ -55,6 +55,8 @@ class T128WorldgenAdj2Test {
                 seen.add(row.get("sourceEntryKey").getAsString());
                 assertEquals("PHASE_13_COMPAT", row.get("resolution").getAsString());
                 assertEquals("T128-WORLDGEN-2", row.get("decision").getAsString());
+                assertEquals("gt6modern:overworld_colored_clay_pits",
+                    row.get("target").getAsString(), "PFAA rows target the clay-pit catalog");
                 assertTrue(row.get("evidence").getAsString().contains("MD.PFAA.mLoaded"));
                 assertTrue(row.get("evidence").getAsString().contains("weakClay"));
             }

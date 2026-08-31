@@ -1,6 +1,7 @@
 {
   "dependsOn": [
-    "migration/generated/worldgen-audit.json"
+    "migration/generated/worldgen-audit.json",
+    "migration/generated/t127g-stone-layer-vanilla-l107-207.json"
   ],
   "items": [
     {
@@ -2775,7 +2776,7 @@
         "line": 779,
         "symbol": "ore.special.coltan"
       },
-      "rationale": "default-T special coltan generator (L779: minY 20, maxY 40, amount 32, range radius 480; WorldgenColtan.java L39-81 uses a per-dimension world-seed special point with bedrock-anchored vein placement and small/large ore writes through the MTE registry) - blocked on a special-point planner/carrier architecture decision (D125, R4 re-adjudication)",
+      "rationale": "default-T special coltan generator (L779: minY 20, maxY 40, amount 32, range radius 480; WorldgenColtan.java L39-81 uses a gaussian-offset world special point, delegates the bedrock vein to WorldgenOresBedrock.generateVein and scatters WD.setSmallOre/setOre Coltan/Columbite/Tantalite writes) - blocked on a special-point planner/carrier architecture decision (D125, R5 legacy-facts correction)",
       "ruling": "DEFERRED-STRUCTURE",
       "specialCase": "special-point planner + per-dimension carrier blocks (erebus umberstone etc.); the coltan MATERIAL itself is migrated (D089 large veins)"
     },
@@ -3469,6 +3470,7 @@
       "ruling": "MIGRATED_NOW"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-site-remainder",
       "legacyRef": {
@@ -3477,9 +3479,23 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 29 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 35 migrated); the L270-L295 audit conserves the old 94 as 6 newly migrated fallback shares + 2 material-deferred Chalk entries + 86 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 94"
+      "specialCase": "grouped count lock: 88",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 25,
+          "id": "vanilla-l107-207",
+          "reason": "clean-install-live, but current main lacks the required material/host model"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 63,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice; six L270-L295 chalky fallback shares migrated by T127G stone-rem-chalky (94 - 6 = 88)"
+        }
+      ]
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3495,6 +3511,7 @@
       "specialCase": "grouped count lock: 31"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-inline-remainder",
       "legacyRef": {
@@ -3505,7 +3522,27 @@
       },
       "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 85",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "vanilla-l107-207-clean-install",
+          "reason": "parent layer is not runtime-ready"
+        },
+        {
+          "classification": "PHASE_13_COMPAT",
+          "count": 31,
+          "id": "vanilla-l107-207-foreign-conditional",
+          "reason": "pure foreign-mod-loaded gate; null in clean install"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice"
+        }
+      ]
     },
     {
       "category": "deepslate-mod-slot",
@@ -3766,7 +3803,8 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "config surface batch",
+      "decision": "D098",
+      "deferredBatch": "runtime config adapter + registered carrier manifest",
       "id": "mc-custom-slot-templates",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3774,7 +3812,8 @@
         "line": 775,
         "symbol": "custom-slot config templates L775/L883/L928"
       },
-      "rationale": "custom worldgen slot config templates; count 0 by default in clean installs",
+      "modelStatus": "MODEL_READY",
+      "rationale": "T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent",
       "ruling": "DEFERRED-MACHINE"
     },
     {
