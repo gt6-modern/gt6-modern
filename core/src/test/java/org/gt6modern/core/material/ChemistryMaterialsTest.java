@@ -36,7 +36,7 @@ class ChemistryMaterialsTest {
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 4 W-END End materials (D122; renumbers the void predeclared D103)
         // + 3 warm Jasper random-small-gem materials.
-        assertEquals(163, registry.size());
+        assertEquals(166, registry.size());
     }
 
     @Test

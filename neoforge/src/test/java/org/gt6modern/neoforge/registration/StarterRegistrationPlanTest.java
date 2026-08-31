@@ -23,10 +23,10 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(976, entries.size()); // Aventurine-A: +18 ore/dust forms
-        assertEquals(976, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
-        assertEquals(976, entries.size()); // warm Jasper: +18
-        assertEquals(976, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
+        assertEquals(994, entries.size()); // both gem slices
+        assertEquals(994, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(994, entries.size()); // warm Jasper: +18
+        assertEquals(994, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()

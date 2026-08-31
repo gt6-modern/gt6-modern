@@ -25,7 +25,7 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(66, definitions.size());
+        assertEquals(69, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -79,10 +79,9 @@ class OverworldSmallOresTest {
             "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
             "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "brown_aventurine", "yellow_aventurine",
-            "green_aventurine", "almandine", "andradite", "grossular",
             "bixbite", "maxixe", "ocean_jasper", "rainforest_jasper",
-            "almandine", "andradite", "grossular",
+            "brown_aventurine", "yellow_aventurine",
+            "green_aventurine", "almandine", "andradite", "grossular",
             "pyrope", "spessartine", "uvarovite"
         };
         for (int index = 0; index < gems.length; index++) {
@@ -119,7 +118,7 @@ class OverworldSmallOresTest {
         // plus the 28 GEN_GEMS amount-1 entries = 179.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(179, planned.size());
+        assertEquals(182, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

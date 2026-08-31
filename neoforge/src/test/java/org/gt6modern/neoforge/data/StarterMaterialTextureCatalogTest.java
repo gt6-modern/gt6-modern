@@ -37,7 +37,7 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(WarmJasperMaterials.RAINFOREST, StaticMaterialTextureSet.METALLIC, "96817B37");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(166, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

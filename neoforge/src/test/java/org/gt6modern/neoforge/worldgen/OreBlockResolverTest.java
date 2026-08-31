@@ -41,7 +41,7 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(97, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(100, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));

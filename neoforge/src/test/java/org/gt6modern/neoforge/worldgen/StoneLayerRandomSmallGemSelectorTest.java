@@ -32,13 +32,12 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
-        // Aventurine-A expands the legacy-id-ordered candidate list 25 -> 28.
+        // Both gem slices expand the candidate list 25 -> 31; the seeded
+        // gate-hit trace follows the merged legacy-id order.
         assertEquals(List.of(
-            "blue_sapphire", "aquamarine", "green_sapphire", "spessartine",
-            "green_aventurine", "pyrope", "andradite", "bixbite", "maxixe",
-            "morganite", "yellow_sapphire", "green_sapphire", "spessartine",
-            "rainforest_jasper", "pyrope", "andradite", "goshenite", "bixbite",
-            "uvarovite"
+            "morganite", "yellow_aventurine", "pyrope", "aquamarine",
+            "uvarovite", "andradite", "peridot", "ocean_jasper",
+            "brown_aventurine", "heliodor"
         ), hits);
     }
 }

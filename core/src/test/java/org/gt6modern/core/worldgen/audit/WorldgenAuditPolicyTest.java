@@ -251,7 +251,9 @@ class WorldgenAuditPolicyTest {
         // The producer union is now 77 small-catalog + 20 bedrock-only = 97,
         // for 194 alternate-host carriers and 700 total tracked ore blocks.
         org.junit.jupiter.api.Assertions.assertEquals(
-            700,
+            // 700 + 18 (9 warm Jasper + 9 Aventurine carriers across
+            // stone/deepslate normal+small and gravel/sand alternates).
+            718,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
