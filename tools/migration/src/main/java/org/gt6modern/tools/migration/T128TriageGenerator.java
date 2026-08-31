@@ -77,7 +77,9 @@ public final class T128TriageGenerator {
 
     /** Foreign-dimension worldgen implementation packages (PHASE_13 scope). */
     private static final Set<String> FOREIGN_DIMENSION_PACKAGES = Set.of(
-        "aether", "alfheim", "mars", "moon", "planets", "asteroids", "center",
+        // R5: 'center' removed - GT6-owned Overworld (D123), handled by the
+        // explicit d123-center-structure rule above.
+        "aether", "alfheim", "mars", "moon", "planets", "asteroids",
         "erebus", "betweenlands", "twilight"
     );
 
@@ -360,6 +362,15 @@ public final class T128TriageGenerator {
         // R2: machine-domain art (e.g. the grindstone stone/overlay pair)
         // belongs to the machine visual surface even when the stem ('stone')
         // collides with a material symbol.
+        // R5: textures/model/ carries supporter player-model art
+        // (PlayerModelRenderer evidence), not material assets - never a
+        // MODERN_REPLACEMENT candidate.
+        if (legacyId.startsWith("textures/model/")) {
+            return Decision.human(
+                "supporter player-model texture (textures/model/); not a material"
+                    + " or fluid asset - owned by the player cosmetics surface"
+            );
+        }
         if (legacyId.startsWith("textures/blocks/machines/")
                 || legacyId.startsWith("textures/items/machines/")) {
             return Decision.human(

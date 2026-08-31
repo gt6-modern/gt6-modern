@@ -166,21 +166,31 @@ class T128TriageGeneratorTest {
     }
 
     /**
-     * R3 center alignment: the WorldgenCenter* classes must follow the
-     * D123 INTENTIONAL_DROP ruling (like their registration rows), never
-     * the foreign-dimension PHASE_13 rule.
+     * R5 fail-closed center alignment: ALL FIVE D123 center classes must
+     * appear as CANDIDATE_INTENTIONAL_DROP/d123-center-structure rows -
+     * exact key set, no zero-match escape.
      */
     @Test
-    void r3CenterClassesFollowD123NotForeignDimension() throws IOException {
+    void r5AllFiveCenterClassesFollowD123Exactly() throws IOException {
+        java.util.Set<String> expected = java.util.Set.of(
+            "WorldgenCenterBiomes", "WorldgenStreets", "WorldgenNexus",
+            "WorldgenBeacon", "WorldgenTesting"
+        );
+        java.util.Set<String> seen = new java.util.HashSet<>();
         JsonObject triage = load("migration/generated/t128-triage.json");
         for (var element : triage.getAsJsonArray("machineDecisions")) {
             JsonObject row = element.getAsJsonObject();
-            if (row.get("legacyId").getAsString().startsWith("WorldgenCenter")) {
+            String legacyId = row.get("legacyId").getAsString();
+            if (expected.contains(legacyId)) {
                 assertEquals("CANDIDATE_INTENTIONAL_DROP",
-                    row.get("suggestedTerminal").getAsString());
-                assertEquals("d123-center-structure", row.get("rule").getAsString());
+                    row.get("suggestedTerminal").getAsString(), legacyId);
+                assertEquals("d123-center-structure",
+                    row.get("rule").getAsString(), legacyId);
+                assertEquals("D123", row.get("evidence").getAsString(), legacyId);
+                seen.add(legacyId);
             }
         }
+        assertEquals(expected, seen, "all five center classes must be present - no zero-match escape");
     }
 
     /**

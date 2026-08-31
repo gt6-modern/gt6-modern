@@ -11,16 +11,16 @@
   },
   "summary": {
     "unreviewedTotal": 21940,
-    "machineDecided": 214,
-    "needsHuman": 21726,
+    "machineDecided": 212,
+    "needsHuman": 21728,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
-      "CANDIDATE_MODERN_REPLACEMENT": 75,
+      "CANDIDATE_MODERN_REPLACEMENT": 73,
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 20104,
+      "assets": 20106,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -323,24 +323,6 @@
       "suggestedTerminal": "CANDIDATE_MODERN_REPLACEMENT",
       "rule": "texture-symbol",
       "evidence": "tea"
-    },
-    {
-      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
-      "category": "assets",
-      "legacyId": "textures/model/Gold.png",
-      "kind": "asset-file",
-      "suggestedTerminal": "CANDIDATE_MODERN_REPLACEMENT",
-      "rule": "texture-symbol",
-      "evidence": "gold"
-    },
-    {
-      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
-      "category": "assets",
-      "legacyId": "textures/model/Silver.png",
-      "kind": "asset-file",
-      "suggestedTerminal": "CANDIDATE_MODERN_REPLACEMENT",
-      "rule": "texture-symbol",
-      "evidence": "silver"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.autoclave-99d469b3bc68b9aa",
@@ -142597,77 +142579,91 @@
       "category": "assets",
       "legacyId": "textures/model/BrainTech.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-crazy.png-07983e804482117e",
       "category": "assets",
       "legacyId": "textures/model/Crazy.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-dev.png-172e1fb5eb61df34",
       "category": "assets",
       "legacyId": "textures/model/Dev.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
+      "category": "assets",
+      "legacyId": "textures/model/Gold.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.colored.png-5572968479cce54c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.plain.png-b6e3ef917f54ad31",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.colored.png-baf0a08ecb19693c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.plain.png-d1019f7eb6b1f234",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.colored.png-3e1e4b4b57ef87d3",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.plain.png-947cb06099849e19",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-mrbrain.png-ba1c6eb4c50cd6da",
       "category": "assets",
       "legacyId": "textures/model/MrBrain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
+      "category": "assets",
+      "legacyId": "textures/model/Silver.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-sus.png-6384efb641429553",
       "category": "assets",
       "legacyId": "textures/model/Sus.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-random-rainbow.png-46447557d1549915",
