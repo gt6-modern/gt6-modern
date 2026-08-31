@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 18,
+  "resolutionBatchCount": 19,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -148231,7 +148231,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.lingering.png is replaced by the modern catalog target gt6modern:potion_poison_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.lingering.png.mcmeta-01937a43b415ae5b",
@@ -148240,7 +148249,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.lingering.png-986cc0feadb02562",
@@ -148249,7 +148267,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.lingering.png is replaced by the modern catalog target gt6modern:potion_poison_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.lingering.png.mcmeta-2bb11590d560c154",
@@ -148258,7 +148285,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.png-b0b50078f4ecd225",
@@ -148267,7 +148303,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.png is replaced by the modern catalog target gt6modern:potion_poison_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.png.mcmeta-0668eaf2d4e29bd1",
@@ -148276,7 +148321,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.splash.png-2e062d739fbd02ee",
@@ -148285,7 +148339,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.splash.png is replaced by the modern catalog target gt6modern:potion_poison_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.long.splash.png.mcmeta-f34d1f33c8a37958",
@@ -148294,7 +148357,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.long.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.png-fd03795df687409a",
@@ -148339,7 +148411,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.splash.png is replaced by the modern catalog target gt6modern:potion_poison_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.splash.png.mcmeta-364bcf6f7c6b19d3",
@@ -148348,7 +148429,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.lingering.png-a80b4e1a0c4c99b6",
@@ -148357,7 +148447,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.lingering.png is replaced by the modern catalog target gt6modern:potion_poison_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.lingering.png.mcmeta-5a262813ab4437ef",
@@ -148366,7 +148465,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.png-5382125e82541c45",
@@ -148375,7 +148483,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.png is replaced by the modern catalog target gt6modern:potion_poison_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.png.mcmeta-7efbb59c140cb0f8",
@@ -148384,7 +148501,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.splash.png-9fcc8184548d3715",
@@ -148393,7 +148519,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.splash.png is replaced by the modern catalog target gt6modern:potion_poison_strong_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.poison.strong.splash.png.mcmeta-fb740294999dfa87",
@@ -148402,7 +148537,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.poison.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_poison_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.poison.strong.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_poison_strong_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.lingering.png-47e47b367108a278",
@@ -148411,7 +148555,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.lingering.png is replaced by the modern catalog target gt6modern:potion_regen_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.lingering.png.mcmeta-5fd84d3c83cf28b5",
@@ -148420,7 +148573,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.lingering.png-4769ad76f4993f86",
@@ -148429,7 +148591,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.lingering.png is replaced by the modern catalog target gt6modern:potion_regen_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.lingering.png.mcmeta-1b079ca389ca1cea",
@@ -148438,7 +148609,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.png-3c16ecd504bd971f",
@@ -148447,7 +148627,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.png is replaced by the modern catalog target gt6modern:potion_regen_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.png.mcmeta-9f2d9601dc3f9543",
@@ -148456,7 +148645,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.splash.png-dd2d8782193d0cd0",
@@ -148465,7 +148663,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.splash.png is replaced by the modern catalog target gt6modern:potion_regen_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.long.splash.png.mcmeta-b5d2810101a70ff0",
@@ -148474,7 +148681,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.long.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.png-a651f9cc96a267cd",
@@ -148483,7 +148699,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.png is replaced by the modern catalog target gt6modern:potion_regen: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.png.mcmeta-da7a2a41591b693c",
@@ -148492,7 +148717,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.splash.png-0e016acff43735e7",
@@ -148501,7 +148735,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.splash.png is replaced by the modern catalog target gt6modern:potion_regen_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.splash.png.mcmeta-507aa0af9c7f0ef7",
@@ -148510,7 +148753,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.lingering.png-f6fa46d2714675db",
@@ -148519,7 +148771,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.lingering.png is replaced by the modern catalog target gt6modern:potion_regen_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.lingering.png.mcmeta-3fe3328694681018",
@@ -148528,7 +148789,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.png-915aa3a4c2381f92",
@@ -148537,7 +148807,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.png is replaced by the modern catalog target gt6modern:potion_regen_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.png.mcmeta-be2ce59dd7d9e9ee",
@@ -148546,7 +148825,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.splash.png-ec5ed5960aba61d5",
@@ -148555,7 +148843,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.splash.png is replaced by the modern catalog target gt6modern:potion_regen_strong_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.regen.strong.splash.png.mcmeta-404985fd302eabbe",
@@ -148564,7 +148861,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.regen.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_regen_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.regen.strong.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_regen_strong_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.sake.png-50b6ca870be132c2",
@@ -148573,7 +148879,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.sake.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_sake",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.sake.png is replaced by the modern catalog target gt6modern:potion_sake: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.sake.png.mcmeta-abbfc40d32fc1881",
@@ -148582,7 +148897,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.sake.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_sake",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.sake.png.mcmeta is replaced by the modern catalog target gt6modern:potion_sake: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.saltywater.png-07ed71088ac4dafc",
@@ -148609,7 +148933,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.lingering.png is replaced by the modern catalog target gt6modern:potion_slowness_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.lingering.png.mcmeta-36abde470250b542",
@@ -148618,7 +148951,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.lingering.png-7a396f9f011db123",
@@ -148627,7 +148969,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.lingering.png is replaced by the modern catalog target gt6modern:potion_slowness_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.lingering.png.mcmeta-a9cd1d1adec0fe50",
@@ -148636,7 +148987,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.png-d87263c0f219e258",
@@ -148645,7 +149005,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.png is replaced by the modern catalog target gt6modern:potion_slowness_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.png.mcmeta-f64a311eb562646b",
@@ -148654,7 +149023,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.splash.png-7e7060c84ddae81d",
@@ -148663,7 +149041,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.splash.png is replaced by the modern catalog target gt6modern:potion_slowness_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.long.splash.png.mcmeta-07dfec996133d0db",
@@ -148672,7 +149059,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.long.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.png-6a9fc83cb8e233ea",
@@ -148681,7 +149077,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.png is replaced by the modern catalog target gt6modern:potion_slowness: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.png.mcmeta-8eb1b6b91bbcbf32",
@@ -148690,7 +149095,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.splash.png-09870365f9c2a145",
@@ -148699,7 +149113,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.splash.png is replaced by the modern catalog target gt6modern:potion_slowness_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.slowness.splash.png.mcmeta-76aa5ff8f7821e98",
@@ -148708,7 +149131,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.slowness.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_slowness_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.slowness.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_slowness_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.lingering.png-cf6fc61b04a5d86f",
@@ -148717,7 +149149,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.lingering.png is replaced by the modern catalog target gt6modern:potion_speed_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.lingering.png.mcmeta-86b4deabfa395a58",
@@ -148726,7 +149167,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.lingering.png-beeee11c61bd3ce7",
@@ -148735,7 +149185,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.lingering.png is replaced by the modern catalog target gt6modern:potion_speed_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.lingering.png.mcmeta-4ee799e4bb5740eb",
@@ -148744,7 +149203,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_long_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.png-6e9bccd908a8f39c",
@@ -148753,7 +149221,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.png is replaced by the modern catalog target gt6modern:potion_speed_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.png.mcmeta-e2ad00da20b709aa",
@@ -148762,7 +149239,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_long: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.splash.png-dce2fd17700a2a0d",
@@ -148771,7 +149257,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.splash.png is replaced by the modern catalog target gt6modern:potion_speed_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.long.splash.png.mcmeta-9510988db41c5c4a",
@@ -148780,7 +149275,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.long.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_long_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.png-0bbdc0a92061083b",
@@ -148789,7 +149293,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.png is replaced by the modern catalog target gt6modern:potion_speed: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.png.mcmeta-f8936fbdc987da1b",
@@ -148798,7 +149311,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.splash.png-a82a2d38f4386848",
@@ -148807,7 +149329,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.splash.png is replaced by the modern catalog target gt6modern:potion_speed_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.splash.png.mcmeta-e3bd4fd951c8a1ec",
@@ -148816,7 +149347,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.splash.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_splash: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.lingering.png-f2aeb841ef13331c",
@@ -148825,7 +149365,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.lingering.png is replaced by the modern catalog target gt6modern:potion_speed_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.lingering.png.mcmeta-4a5f52ca58aa3b07",
@@ -148834,7 +149383,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.lingering.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_strong_lingering: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.png-1416292113fe3de6",
@@ -148843,7 +149401,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.png is replaced by the modern catalog target gt6modern:potion_speed_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.png.mcmeta-96058d8306b9681c",
@@ -148852,7 +149419,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.speed.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_speed_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-H/shared-sprite-catalog-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/potion.speed.strong.png.mcmeta is replaced by the modern catalog target gt6modern:potion_speed_strong: all 681 GT6-owned FluidTypes use the shared block-atlas still/flowing sprites and catalog-derived tint. This is a representation replacement only; it does not claim byte-identical texture or final visual acceptance.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetBatchHResolutionLedgerTest"
+      ],
+      "reviewSource": "054-t128-fluid-assets-h"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.speed.strong.splash.png-eb59bacdc5811769",
