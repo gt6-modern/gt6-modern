@@ -143,7 +143,7 @@ class AndesiteStoneLayerRemainderCatalogTest {
 
         Map<String, StoneLayerDefinition> runtime = OverworldStoneLayers.layers().stream()
             .collect(Collectors.toMap(StoneLayerDefinition::layerId, Function.identity()));
-        assertEquals(30, runtime.size());
+        assertEquals(42, runtime.size());
         assertEquals(
             Set.of("andesite", "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary"),
             AndesiteStoneLayerRemainderCatalog.layers().stream()
