@@ -2917,45 +2917,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-jasper",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1401,
-        "symbol": "MT.Jasper"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Red Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "red_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jasperocean",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1402,
-        "symbol": "MT.JasperOcean"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Ocean Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "ocean_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jasperrainforest",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1403,
-        "symbol": "MT.JasperRainforest"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Rainforest Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "rainforest_jasper"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-jasperblue",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3301,6 +3262,51 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "amethyst"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasper",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1401,
+        "symbol": "MT.Jasper"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "T127G-MAT-RANDOM-GEM-JASPER-WARM: RANDOM_SMALL_GEM_ORE flag carrier now has its reviewed WarmJasperMaterials identity and is registered into OverworldSmallOres in legacy MATERIAL_ARRAY id order",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "red_jasper"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasperocean",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1402,
+        "symbol": "MT.JasperOcean"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "T127G-MAT-RANDOM-GEM-JASPER-WARM: RANDOM_SMALL_GEM_ORE flag carrier now has its reviewed WarmJasperMaterials identity and is registered into OverworldSmallOres in legacy MATERIAL_ARRAY id order",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "ocean_jasper"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-jasperrainforest",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-WARM",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1403,
+        "symbol": "MT.JasperRainforest"
+      },
+      "modernRef": "WarmJasperMaterials + OverworldSmallOres",
+      "rationale": "T127G-MAT-RANDOM-GEM-JASPER-WARM: RANDOM_SMALL_GEM_ORE flag carrier now has its reviewed WarmJasperMaterials identity and is registered into OverworldSmallOres in legacy MATERIAL_ARRAY id order",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "rainforest_jasper"
     },
     {
       "category": "stone-layer-site-material",
@@ -3815,10 +3821,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 47,
+      "DEFERRED-MATERIAL": 44,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 30,
+      "MIGRATED_NOW": 33,
       "PHASE_13_COMPAT": 129
     },
     "totalItems": 219

@@ -33,8 +33,9 @@ class StoneLayerRandomSmallGemSelectorTest {
         }
 
         assertEquals(List.of(
-            "ruby", "amethyst", "heliodor", "andradite", "maxixe",
-            "almandine", "topaz", "pyrope", "peridot", "almandine"
+            "morganite", "yellow_sapphire", "green_sapphire", "spessartine",
+            "rainforest_jasper", "pyrope", "andradite", "goshenite", "bixbite",
+            "uvarovite"
         ), hits);
     }
 }

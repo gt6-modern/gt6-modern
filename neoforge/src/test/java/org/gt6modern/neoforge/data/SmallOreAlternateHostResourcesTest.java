@@ -83,6 +83,13 @@ class SmallOreAlternateHostResourcesTest {
             "gt6modern:sand_small_ferberite_ore",
             "gt6modern:netherrack_small_ferberite_ore"
         ), values("/data/c/tags/item/small_ores/ferberite.json"));
+
+        assertEquals(List.of(
+            "gt6modern:small_red_jasper_ore",
+            "gt6modern:deepslate_small_red_jasper_ore",
+            "gt6modern:gravel_small_red_jasper_ore",
+            "gt6modern:sand_small_red_jasper_ore"
+        ), values("/data/c/tags/item/small_ores/red_jasper.json"));
     }
 
     private static void assertTaggedOnly(

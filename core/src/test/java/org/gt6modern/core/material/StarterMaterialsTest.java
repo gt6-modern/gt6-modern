@@ -60,8 +60,9 @@ class StarterMaterialsTest {
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
-        // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(160, registry.size());
+        // + 4 W-END End materials (D122; renumbers the void predeclared D103)
+        // + 3 warm Jasper random-small-gem materials.
+        assertEquals(163, registry.size());
         assertEquals(
             Stream.concat(
                 Stream.concat(
@@ -95,7 +96,10 @@ class StarterMaterialsTest {
                                     StoneLayerOreMaterials.values().stream()
                                 )
                             ),
-                            org.gt6modern.core.material.EndMaterials.values().stream()
+                            Stream.concat(
+                                WarmJasperMaterials.values().stream(),
+                                org.gt6modern.core.material.EndMaterials.values().stream()
+                            )
                         )
                     )
                 )
