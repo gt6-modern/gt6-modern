@@ -772,6 +772,25 @@ fallback is the registered Granite host. KNO3 (L369) is cataloged as
 adjacent entry remains explicitly deferred.
 
 <<<<<<< HEAD
+The Schist remainder at pinned `Loader_Worldgen.java` L406-L434 is represented
+by the non-runtime `SchistStoneLayerAuditCatalog`: 12 ordered layer adds, zero
+interface directions and 8 inline sites (6 clean-install and 2 HBM-gated).
+Gneiss/Pinkschist/Grayschist have a vanilla-stone clean-install fallback but
+their materials are absent; Greenschist/Blueschist lack both their materials
+and the dedicated legacy `BlocksGT.SchistGreen`/`SchistBlue` hosts. Seven site
+materials already have modern ore carriers, but no site can execute without a
+ready parent layer. The catalog therefore adds no production definition and
+does not invent a Schist host. It classifies a subset of the existing grouped
+ledger remainders (94 layer adds / 31 interface directions / 85 inline sites)
+without changing the 219-row ruling summary.
+
+The vanilla-stone fallback is not modern model readiness: the current
+`StoneLayerDefinition` host-family invariant cannot express a distinct
+Schist/Gneiss semantic material on `minecraft:stone`. Those six entries carry
+an explicit `MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH` ruling even if their
+semantic materials are later registered; production is deliberately not
+relaxed by this audit.
+=======
 The later T127G-SL-REM-LIMESTONE slice appends exactly the four clean-install
 Limestone fallback shares at L303-L306 (`limestone_pfaa_medium_0`,
 `limestone_min`, `limestone_eb_3`, `limestone_bop_rocks`), bringing the live
@@ -780,7 +799,6 @@ host bindings. The live grouped ledger remainder is therefore
 `sl-group-site-remainder = 90 = 123 - 33`. This supersedes D096's historical
 blanket deferral for these four bare optional-host rows only; Dolomite L298 and
 other not-yet-ready optional-host entries remain deferred.
-=======
 T127G-SL-REM-BASALTIC-L209-253 appends five more Basalt definitions, bringing
 the current slice from 29 to 34. These are the five consecutive L232-L236
 optional-host registrations, preserved as five independent frequency shares
