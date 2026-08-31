@@ -216,6 +216,11 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:netherrack_small_efrine_ore")
             )
         );
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:gravel_small_red_jasper_ore")
+            )
+        );
         // T127G task 6 (D092 + final ruling): the 7 small-ore primaries (incl.
         // ORE_FORMS for pyrite/sulfur) plus zinc/bismuth extraTags and the 20
         // GEN_GEMS flag materials (incl. peridot) extend the derived set to
@@ -242,7 +247,7 @@ class WorldgenAuditPolicyTest {
         // resulting baseline (506 + 194 = 700). Unrelated ORE_FORMS materials
         // remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            700,
+            736,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

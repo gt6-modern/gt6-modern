@@ -2390,11 +2390,20 @@ public final class StarterTranslations {
             case "goshenite" -> "透绿柱石";
             case "heliodor" -> "金绿柱石";
             case "morganite" -> "摩根石";
+            // T127G-MAT-RANDOM-GEM-AVENTURINE-A, legacy ids 8446-8448.
+            case "brown_aventurine" -> "棕砂金石";
+            case "yellow_aventurine" -> "黄砂金石";
+            case "green_aventurine" -> "绿砂金石";
             // T127G task 8 stone-layer ore primaries (D094).
             case "amethyst" -> "紫水晶";
             case "topaz" -> "托帕石";
             case "tanzanite" -> "坦桑石";
             case "blue_topaz" -> "蓝托帕石";
+            // T127G warm Jasper slice; canonical terms match the complete
+            // catalog's reviewed zh_cn material-name table.
+            case "red_jasper" -> "红碧玉";
+            case "ocean_jasper" -> "海洋碧玉";
+            case "rainforest_jasper" -> "雨林碧玉";
             case "mithril" -> "秘银";
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";

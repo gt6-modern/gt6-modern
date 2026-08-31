@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "batchId": "049-t128-fluid-assets-c",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "taskId": "T128-ASSET-FLUID-RENDER-C",
+  "reviewedBy": "codex-b7",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "scopeEntryCount": 64,
+  "terminalEntryCount": 64,
+  "notes": "T128 shared-sprite replacement slice 049-t128-fluid-assets-c; representation parity only, with no byte-copy or visual-acceptance claim.",
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-enderair.png-20371067b8c88490",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:enderair",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/enderair.png with exact basename 'enderair' is represented by gt6modern:enderair using the shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-error.png-5f7e67323ac47bad",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:error",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/error.png with exact basename 'error' is represented by gt6modern:error using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-error.png.mcmeta-a64fdaddd6ef4eb1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:error",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/error.png.mcmeta with exact basename 'error' is represented by gt6modern:error using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ethanol.png.mcmeta-5d46d9f95f2a3cdf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ethanol",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/ethanol.png.mcmeta with exact basename 'ethanol' is represented by gt6modern:ethanol using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fieryblood.png-3a737dee9cd730dc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fieryblood",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fieryblood.png with exact basename 'fieryblood' is represented by gt6modern:fieryblood using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fieryblood.png.mcmeta-1c14622c1754c077",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fieryblood",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fieryblood.png.mcmeta with exact basename 'fieryblood' is represented by gt6modern:fieryblood using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fierytears.png-c7404366bf359086",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fierytears",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fierytears.png with exact basename 'fierytears' is represented by gt6modern:fierytears using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fierytears.png.mcmeta-3fceab39999321dc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fierytears",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fierytears.png.mcmeta with exact basename 'fierytears' is represented by gt6modern:fierytears using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-figjuice.png-e4b5d023a930b784",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:figjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/figjuice.png with exact basename 'figjuice' is represented by gt6modern:figjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-figjuice.png.mcmeta-61c7d70c9b1c1efc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:figjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/figjuice.png.mcmeta with exact basename 'figjuice' is represented by gt6modern:figjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-figsmoothie.png-5dd63b4966ed2033",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:figsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/figsmoothie.png with exact basename 'figsmoothie' is represented by gt6modern:figsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-figsmoothie.png.mcmeta-354f27a81d05181c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:figsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/figsmoothie.png.mcmeta with exact basename 'figsmoothie' is represented by gt6modern:figsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fishoil.png-1f3fc11730bf8e71",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fish_oil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fishoil.png with exact basename 'fishoil' is represented by gt6modern:fish_oil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fishoil.png.mcmeta-482c7f6ed5133c20",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fish_oil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fishoil.png.mcmeta with exact basename 'fishoil' is represented by gt6modern:fish_oil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-for.honey.png-9c21360c8257d006",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:for_honey",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/for.honey.png with exact basename 'for.honey' is represented by gt6modern:for_honey using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-for.honey.png.mcmeta-2f765bb9802b7ace",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:for_honey",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/for.honey.png.mcmeta with exact basename 'for.honey' is represented by gt6modern:for_honey using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-for.honeydew.png-6d69f48681a3b042",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:honeydew",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/for.honeydew.png with exact basename 'for.honeydew' is represented by gt6modern:honeydew using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-for.honeydew.png.mcmeta-00529a0da6d9929e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:honeydew",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/for.honeydew.png.mcmeta with exact basename 'for.honeydew' is represented by gt6modern:honeydew using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fruitsmoothie.png-74f7057b1d8f9abd",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fruitsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fruitsmoothie.png with exact basename 'fruitsmoothie' is represented by gt6modern:fruitsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fruitsmoothie.png.mcmeta-6b51af6200690d0d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fruitsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fruitsmoothie.png.mcmeta with exact basename 'fruitsmoothie' is represented by gt6modern:fruitsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-fuel.png.mcmeta-079b277bcb9a7b11",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fuel",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/fuel.png.mcmeta with exact basename 'fuel' is represented by gt6modern:fuel using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-gas_natural_gas.png-c1a1d1b444a1885f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:gas_natural_gas",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/gas_natural_gas.png with exact basename 'gas_natural_gas' is represented by gt6modern:gas_natural_gas using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glass.png.mcmeta-bd1a295b56f52c29",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:glass",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/glass.png.mcmeta with exact basename 'glass' is represented by gt6modern:glass using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glenmckenner.png-48304f35375bf47e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:glenmckenner",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/glenmckenner.png with exact basename 'glenmckenner' is represented by gt6modern:glenmckenner using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glenmckenner.png.mcmeta-a2de025075f12bec",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:glenmckenner",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/glenmckenner.png.mcmeta with exact basename 'glenmckenner' is represented by gt6modern:glenmckenner using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-glue.png.mcmeta-b1ce4ff16956dafa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:glue",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/glue.png.mcmeta with exact basename 'glue' is represented by gt6modern:glue using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-goldencarrotjuice.png-588716263b8e1ee8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:goldencarrotjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/goldencarrotjuice.png with exact basename 'goldencarrotjuice' is represented by gt6modern:goldencarrotjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-goldencarrotjuice.png.mcmeta-712a432135c55e63",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:goldencarrotjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/goldencarrotjuice.png.mcmeta with exact basename 'goldencarrotjuice' is represented by gt6modern:goldencarrotjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-gooseberryjuice.png-c999bb79c5349b9f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:gooseberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/gooseberryjuice.png with exact basename 'gooseberryjuice' is represented by gt6modern:gooseberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-gooseberryjuice.png.mcmeta-1ca718ea8c9d0518",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:gooseberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/gooseberryjuice.png.mcmeta with exact basename 'gooseberryjuice' is represented by gt6modern:gooseberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-gooseberrysmoothie.png-a0bb6d68b9b58ac4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:gooseberrysmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/gooseberrysmoothie.png with exact basename 'gooseberrysmoothie' is represented by gt6modern:gooseberrysmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-gooseberrysmoothie.png.mcmeta-50f711dee7689764",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:gooseberrysmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/gooseberrysmoothie.png.mcmeta with exact basename 'gooseberrysmoothie' is represented by gt6modern:gooseberrysmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapefruitsmoothie.png-60dc6a80bbd809bf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapefruitsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapefruitsmoothie.png with exact basename 'grapefruitsmoothie' is represented by gt6modern:grapefruitsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapefruitsmoothie.png.mcmeta-1fa2492001cbc63a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapefruitsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapefruitsmoothie.png.mcmeta with exact basename 'grapefruitsmoothie' is represented by gt6modern:grapefruitsmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapejuice.png-5d7ca43825334b6c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapejuice.png with exact basename 'grapejuice' is represented by gt6modern:grapejuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapejuice.png.mcmeta-d84d91512bdcf0aa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapejuice.png.mcmeta with exact basename 'grapejuice' is represented by gt6modern:grapejuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapesmoothie.png-3c0ea15d0b4dfd82",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapesmoothie.png with exact basename 'grapesmoothie' is represented by gt6modern:grapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grapesmoothie.png.mcmeta-9707bd0361cff0ea",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grapesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grapesmoothie.png.mcmeta with exact basename 'grapesmoothie' is represented by gt6modern:grapesmoothie using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.applecider0.png-56daa65e73196e0e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_applecider0",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.applecider0.png with exact basename 'grc.applecider0' is represented by gt6modern:grc_applecider0 using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.applecider0.png.mcmeta-08f118fbf6e8ff11",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_applecider0",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.applecider0.png.mcmeta with exact basename 'grc.applecider0' is represented by gt6modern:grc_applecider0 using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.grapewine0.png-20798468dbde078f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_grapewine0",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.grapewine0.png with exact basename 'grc.grapewine0' is represented by gt6modern:grc_grapewine0 using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.grapewine0.png.mcmeta-5dd57edb60050062",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_grapewine0",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.grapewine0.png.mcmeta with exact basename 'grc.grapewine0' is represented by gt6modern:grc_grapewine0 using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.honey.png-44f7cfcf0041d813",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_honey",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.honey.png with exact basename 'grc.honey' is represented by gt6modern:grc_honey using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grc.honey.png.mcmeta-037bdaf3db576463",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grc_honey",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grc.honey.png.mcmeta with exact basename 'grc.honey' is represented by gt6modern:grc_honey using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grcmilk.cream.png-5c3bdccdccc8a75e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grcmilk_cream",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grcmilk.cream.png with exact basename 'grcmilk.cream' is represented by gt6modern:grcmilk_cream using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grcmilk.milk.png-7e056dba6735ef0f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grcmilk_milk",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grcmilk.milk.png with exact basename 'grcmilk.milk' is represented by gt6modern:grcmilk_milk using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-grcmilk.milk.png.mcmeta-ad98f2ee31b8f2f8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:grcmilk_milk",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/grcmilk.milk.png.mcmeta with exact basename 'grcmilk.milk' is represented by gt6modern:grcmilk_milk using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-heliumplasma.png-ae78ed97d65564c8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:heliumplasma",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/heliumplasma.png with exact basename 'heliumplasma' is represented by gt6modern:heliumplasma using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-heliumplasma.png.mcmeta-e2cb7e139c3e15c7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:heliumplasma",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/heliumplasma.png.mcmeta with exact basename 'heliumplasma' is represented by gt6modern:heliumplasma using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hellderberryjuice.png-3abe8e2423658abb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hellderberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hellderberryjuice.png with exact basename 'hellderberryjuice' is represented by gt6modern:hellderberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hellderberryjuice.png.mcmeta-81d3f1a30e446304",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hellderberryjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hellderberryjuice.png.mcmeta with exact basename 'hellderberryjuice' is represented by gt6modern:hellderberryjuice using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hempoil.png-dcd3a562d1a6de70",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hemp_oil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hempoil.png with exact basename 'hempoil' is represented by gt6modern:hemp_oil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hempoil.png.mcmeta-7dc80aef8aeea21a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hemp_oil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hempoil.png.mcmeta with exact basename 'hempoil' is represented by gt6modern:hemp_oil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-holywater.png-17c08080cf8f5eb3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:holy_water",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/holywater.png with exact basename 'holywater' is represented by gt6modern:holy_water using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-holywater.png.mcmeta-953f859d96a46de9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:holy_water",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/holywater.png.mcmeta with exact basename 'holywater' is represented by gt6modern:holy_water using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-honey.png.mcmeta-6dbcffdeeea7581d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:honey",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/honey.png.mcmeta with exact basename 'honey' is represented by gt6modern:honey using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-honeydew.png.mcmeta-83dd35f06fa1c0c4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:honeydew",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/honeydew.png.mcmeta with exact basename 'honeydew' is represented by gt6modern:honeydew using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hopsmash.png-af1815dadab0365e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hopsmash",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hopsmash.png with exact basename 'hopsmash' is represented by gt6modern:hopsmash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hopsmash.png.mcmeta-77af7954547c7b1a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hopsmash",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hopsmash.png.mcmeta with exact basename 'hopsmash' is represented by gt6modern:hopsmash using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hotcarbondioxide.png-123ea5da222ad67f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotcarbondioxide",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hotcarbondioxide.png with exact basename 'hotcarbondioxide' is represented by gt6modern:hotcarbondioxide using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hotfryingoil.png-1ed8f11cb1fdce83",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotfryingoil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hotfryingoil.png with exact basename 'hotfryingoil' is represented by gt6modern:hotfryingoil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hotfryingoil.png.mcmeta-e0a98bd39abf9533",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotfryingoil",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hotfryingoil.png.mcmeta with exact basename 'hotfryingoil' is represented by gt6modern:hotfryingoil using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hotheavywater.png-cdbea945b75e0c82",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotheavywater",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hotheavywater.png with exact basename 'hotheavywater' is represented by gt6modern:hotheavywater using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-hotheavywater.png.mcmeta-ef8f372a813cdf71",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:hotheavywater",
+      "decision": "T128-ASSET-FLUID-RENDER-C/shared-sprite-tint",
+      "evidence": "Legacy per-fluid asset textures/blocks/fluids/hotheavywater.png.mcmeta with exact basename 'hotheavywater' is represented by gt6modern:hotheavywater using gt6modern:block/fluid/still and gt6modern:block/fluid/flowing with catalog-derived RGB tint; this is not a byte-migrated asset.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "T128FluidAssetResolutionCTest"
+      ]
+    }
+  ]
+}

@@ -32,11 +32,13 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
-        // Adding Jade/Onyx changes only the deterministic modulo mapping over
-        // the now-28-entry ordered candidate list; the ten gate hits stay fixed.
+        // All four gem slices expand the candidate list 25 -> 34; the seeded
+        // gate-hit trace follows the merged legacy-id order (re-recorded on
+        // the merged tree).
         assertEquals(List.of(
-            "morganite", "jade", "green_sapphire", "spessartine", "onyx_black",
-            "pyrope", "andradite", "goshenite", "bixbite", "uvarovite"
+            "aquamarine", "aquamarine", "pyrope", "onyx_black",
+            "green_aventurine", "heliodor", "pyrope", "blue_topaz",
+            "grossular", "onyx_red"
         ), hits);
     }
 }

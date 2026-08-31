@@ -1127,9 +1127,12 @@ public final class Gt6Blocks {
         // in the union of every active vanilla-dimension SMALL_ORE producer
         // (77 small-catalog primaries + 20 bedrock-only primaries):
         // 506 + 194 = 700.
-        if (ORE_BLOCKS.size() != 700) {
+        // Jade/Onyx, Aventurine-A and warm Jasper each add three host
+        // pairs (+12 each); the alt-host closure adds the gravel/sand
+        // alternates: measured 730 across all four gem slices.
+        if (ORE_BLOCKS.size() != 736) {
             throw new IllegalStateException(
-                "Expected 700 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 736 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

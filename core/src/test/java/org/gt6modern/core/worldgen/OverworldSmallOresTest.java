@@ -25,7 +25,8 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(66, definitions.size());
+        assertEquals(72, definitions.size());
+        assertEquals(72, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -76,17 +77,21 @@ class OverworldSmallOresTest {
         // MATERIAL_ARRAY) — emerald 8301 first, garnets 9101-9135 last.
         String[] gems = {
             "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "peridot", "amethyst",
+            "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
             "orange_sapphire", "yellow_sapphire", "jade", "aquamarine", "morganite",
-            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "onyx_red", "onyx_black", "almandine", "andradite", "grossular",
-            "pyrope", "spessartine", "uvarovite"
+            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
+            "maxixe", "onyx_red", "onyx_black", "ocean_jasper", "rainforest_jasper",
+            "brown_aventurine", "yellow_aventurine", "green_aventurine", "almandine", "andradite",
+            "grossular", "pyrope", "spessartine", "uvarovite"
         };
         for (int index = 0; index < gems.length; index++) {
             assertEntry(definitions.get(38 + index), gems[index], -59, 186, 1, gems[index]);
         }
         // The 33 not-yet-registered GEN_GEMS flag materials (of the
         // 61-material legacy flag census; jasper/tigereye/aventurine/
+        // 61-material legacy flag census; jasper/tigereye/fluorite/others)
+        // stay deferred, ruled per-material in
+        // 61-material legacy flag census; tigereye/aventurine/
         // fluorite/others) stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json (D098).
 
@@ -114,7 +119,8 @@ class OverworldSmallOresTest {
         // plus the 28 GEN_GEMS amount-1 entries = 179.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(179, planned.size());
+        assertEquals(185, planned.size());
+        assertEquals(185, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

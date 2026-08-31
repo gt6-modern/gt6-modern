@@ -3,6 +3,7 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.LargeVeinMaterials;
@@ -10,6 +11,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.material.BedrockOreMaterials;
 
@@ -36,6 +38,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
  * 61-material legacy flag census, 28 now registered;
  * jasper/tigereye/aventurine/fluorite/others) are ruled in
+ * jasper/tigereye/fluorite/others) are ruled in
+ * tigereye/aventurine/fluorite/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
  */
@@ -144,6 +148,11 @@ public final class OverworldSmallOres {
         // Onyx Black 8416 at their global legacy-id positions. The 33
         // not-yet-registered flag materials
         // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
+        // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
+        // 8448 after maxixe and before the garnets. The 33 not-yet-registered
+        // flag materials (jasper/tigereye/fluorite/others) stay deferred with
+        // the task-6 20; this batch adds Red/Ocean/Rainforest Jasper. The 33
+        // not-yet-registered flag materials (tigereye/aventurine/fluorite/others) stay deferred with
         // their own future material batches, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
@@ -153,6 +162,7 @@ public final class OverworldSmallOres {
         smallOre("topaz", -59, 186, 1, MaterialId.gt6Modern("topaz")),
         smallOre("blue_topaz", -59, 186, 1, MaterialId.gt6Modern("blue_topaz")),
         smallOre("tanzanite", -59, 186, 1, MaterialId.gt6Modern("tanzanite")),
+        smallOre("red_jasper", -59, 186, 1, WarmJasperMaterials.RED.id()),
         smallOre("peridot", -59, 186, 1, MaterialId.gt6Modern("peridot")),
         smallOre("amethyst", -59, 186, 1, MaterialId.gt6Modern("amethyst")),
         smallOre("orange_sapphire", -59, 186, 1, MaterialId.gt6Modern("orange_sapphire")),
@@ -168,6 +178,11 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
+        smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
+        smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),
+        smallOre("yellow_aventurine", -59, 186, 1, AventurineAMaterials.YELLOW.id()),
+        smallOre("green_aventurine", -59, 186, 1, AventurineAMaterials.GREEN.id()),
         smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
         smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
         smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),
