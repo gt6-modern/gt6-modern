@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 36,
+  "resolutionBatchCount": 37,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -33004,7 +33004,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 112,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cluster_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L112 declares ClusterMill as legacy gt.recipe.clustermill; modern StarterRecipeMaps.CLUSTER_MILL is the exact RecipeMapId.gt6Modern(\"cluster_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cncmachine-cbc4b25602b7fd62",
@@ -33065,7 +33072,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 128,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_alloying",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L128 declares CrucibleAlloying as legacy gt.recipe.cruciblealloying; modern StarterRecipeMaps.CRUCIBLE_ALLOYING is the exact RecipeMapId.gt6Modern(\"crucible_alloying\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
@@ -33074,7 +33088,14 @@
       "kind": "recipe-map:RecipeMapCrucible",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 129,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_smelting",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L129 declares CrucibleSmelting as legacy gt.recipe.cruciblesmelting; modern StarterRecipeMaps.CRUCIBLE_SMELTING is the exact RecipeMapId.gt6Modern(\"crucible_smelting\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
@@ -33297,7 +33318,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 116,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:laser_engraver",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L116 declares LaserEngraver as legacy gt.recipe.laserengraver; modern StarterRecipeMaps.LASER_ENGRAVER is the exact RecipeMapId.gt6Modern(\"laser_engraver\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.lathe-26dc5e78790c6947",
@@ -33482,7 +33510,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_bender",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L114 declares RollBender as legacy gt.recipe.rollbender; modern StarterRecipeMaps.ROLL_BENDER is the exact RecipeMapId.gt6Modern(\"roll_bender\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
@@ -33491,7 +33526,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_former",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L115 declares RollFormer as legacy gt.recipe.rollformer; modern StarterRecipeMaps.ROLL_FORMER is the exact RecipeMapId.gt6Modern(\"roll_former\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
@@ -33500,7 +33542,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 113,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rolling_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L113 declares RollingMill as legacy gt.recipe.rollingmill; modern StarterRecipeMaps.ROLLING_MILL is the exact RecipeMapId.gt6Modern(\"rolling_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
@@ -33527,7 +33576,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 126,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sharpening",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L126 declares Sharpening as legacy gt.recipe.sharpener; modern StarterRecipeMaps.SHARPENING is the exact RecipeMapId.gt6Modern(\"sharpening\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.shredder-d792859cc3119286",

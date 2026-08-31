@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 20987,
+    "unreviewedTotal": 20979,
     "machineDecided": 212,
-    "needsHuman": 20775,
+    "needsHuman": 20767,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1269,
+      "recipes": 1261,
       "worldgen": 198
     }
   },
@@ -137164,13 +137164,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.clustermill-90f3ed241597e208",
-      "category": "recipes",
-      "legacyId": "gt.recipe.clustermill",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.cncmachine-cbc4b25602b7fd62",
       "category": "recipes",
       "legacyId": "gt.recipe.cncmachine",
@@ -137185,20 +137178,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.cruciblealloying-19f57f505b3472f4",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cruciblealloying",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cruciblesmelting",
-      "kind": "recipe-map:RecipeMapCrucible",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.fusionreactor-8770b80b5bf986d7",
       "category": "recipes",
       "legacyId": "gt.recipe.fusionreactor",
@@ -137210,13 +137189,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.hammer",
       "kind": "recipe-map:RecipeMapHammer",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.laserengraver-6d01d0cfd07d8041",
-      "category": "recipes",
-      "legacyId": "gt.recipe.laserengraver",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -137241,27 +137213,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.rollbender-c9f8e7e44ecc2eff",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollbender",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollformer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollingmill",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
       "category": "recipes",
       "legacyId": "gt.recipe.scannermolecular",
@@ -137273,13 +137224,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.scannervisuals",
       "kind": "recipe-map:RecipeMapScannerVisuals",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.sharpener-0fbf104a7c8b770d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.sharpener",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
