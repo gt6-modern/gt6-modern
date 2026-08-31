@@ -54,12 +54,16 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
         );
         assertEquals(
-            "batch-007-food-fluids",
+            "batch-006-potions-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(1).getAsString()
+        );
+        assertEquals(
+            "batch-007-food-fluids",
+            manifest.getAsJsonArray("fluidRecipeBatchIds").get(2).getAsString()
         );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(24, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(123, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
         assertEquals(6, manifest.get("batchCount").getAsInt());

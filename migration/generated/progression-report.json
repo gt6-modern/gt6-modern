@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 56,
+  "migratedRecipeTotal": 155,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 52,
+  "unreachableRecipeCount": 151,
   "assumptions": {
     "initialItems": {
       "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
@@ -18,8 +18,8 @@
     "outOfScope": "machine availability, energy wiring and multi-block structure requirements are not modeled: this closure answers graph reachability of materials/fluids only"
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 85,
-    "unreachable-producers": 8
+    "no-producer": 175,
+    "unreachable-producers": 47
   },
   "deadEndCount": 4,
   "cycleCount": 0,
@@ -921,6 +921,1535 @@
           "input": "item:oil_shale/crushed_centrifuged_tiny",
           "status": "no-producer",
           "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L325",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_damage_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_health_splash_to_potion_damage_splash",
+            "fermenter/potion_poison_long_splash_to_potion_damage_splash",
+            "fermenter/potion_poison_splash_to_potion_damage_splash",
+            "fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash",
+            "fermenter/potion_waterbreathing_splash_to_potion_damage_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_health_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L326",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_health_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_jump_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L327",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_jump_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_speed_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L328",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_speed_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_strength_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L329",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_strength_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_regen_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L330",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_regen_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_poison_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L331",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_poison_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_splash_to_potion_poison_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_fireresistance_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L332",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_nightvision_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L333",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_nightvision_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_weakness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L334",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_weakness_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_strength_splash_to_potion_weakness_splash",
+            "fermenter/potion_strength_strong_splash_to_potion_weakness_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L335",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_slowness_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_fireresistance_splash_to_potion_slowness_splash",
+            "fermenter/potion_jump_splash_to_potion_slowness_splash",
+            "fermenter/potion_jump_strong_splash_to_potion_slowness_splash",
+            "fermenter/potion_speed_splash_to_potion_slowness_splash",
+            "fermenter/potion_speed_strong_splash_to_potion_slowness_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_waterbreathing_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L336",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_invisibility_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L337",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_invisibility_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_nightvision_splash_to_potion_invisibility_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_damage_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L338",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_damage_strong_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_health_strong_splash_to_potion_damage_strong_splash",
+            "fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_health_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L339",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_health_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_jump_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L340",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_jump_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_speed_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L341",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_speed_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_strength_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L342",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_strength_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_regen_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L343",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_regen_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_poison_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L344",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_poison_strong_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_speed_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L345",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_speed_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_strength_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L346",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_strength_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_regen_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L347",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_regen_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_poison_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L348",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_poison_long_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_long_splash_to_potion_poison_long_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_fireresistance_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L349",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_nightvision_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L350",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_nightvision_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_weakness_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L351",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_weakness_long_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_strength_long_splash_to_potion_weakness_long_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_slowness_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L352",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_slowness_long_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash",
+            "fermenter/potion_speed_long_splash_to_potion_slowness_long_splash"
+          ]
+        }
+      ]
+    },
+    "mixer/potion_waterbreathing_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L353",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "mixer/potion_invisibility_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "mixer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L354",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:dragonbreath",
+          "status": "no-producer",
+          "producerRecipes": []
+        },
+        {
+          "input": "fluid:gt6modern:potion_invisibility_long_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_awkward_to_potion_weakness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L357",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_awkward",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_mundane_to_potion_weakness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L358",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_mundane",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_thick_to_potion_weakness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L359",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_thick",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_health_to_potion_damage": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L360",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_health_splash_to_potion_damage_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L361",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_health_lingering_to_potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L362",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_health_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_health_strong_to_potion_damage_strong": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L363",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health_strong",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_health_strong_splash_to_potion_damage_strong_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L364",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_health_strong_lingering_to_potion_damage_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L365",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_health_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_health_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_jump_to_potion_slowness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L366",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_jump_splash_to_potion_slowness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L367",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_jump_lingering_to_potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L368",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_jump_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_jump_strong_to_potion_slowness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L369",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump_strong",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_jump_strong_splash_to_potion_slowness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L370",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_jump_strong_lingering_to_potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L371",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_jump_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_jump_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_speed_to_potion_slowness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L372",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_splash_to_potion_slowness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L373",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_lingering_to_potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L374",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_speed_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_speed_strong_to_potion_slowness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L375",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_strong",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_strong_splash_to_potion_slowness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L376",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_strong_lingering_to_potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L377",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_speed_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_speed_long_to_potion_slowness_long": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L378",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_long_splash_to_potion_slowness_long_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L379",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_speed_long_lingering_to_potion_slowness_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L380",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_speed_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_speed_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_strength_to_potion_weakness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L381",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_splash_to_potion_weakness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L382",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_lingering_to_potion_weakness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L383",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_strength_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_strength_strong_to_potion_weakness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L384",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_strong",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_strong_splash_to_potion_weakness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L385",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_strong_lingering_to_potion_weakness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L386",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_strength_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_strength_long_to_potion_weakness_long": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L387",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_long_splash_to_potion_weakness_long_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L388",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_strength_long_lingering_to_potion_weakness_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L389",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_strength_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_strength_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_regen_to_potion_poison": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L390",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_splash_to_potion_poison_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L391",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_lingering_to_potion_poison_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L392",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_regen_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_regen_strong_to_potion_poison_strong": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L393",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_strong",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L394",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_strong_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L395",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_regen_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_regen_long_to_potion_poison_long": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L396",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_long_splash_to_potion_poison_long_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L397",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L398",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_regen_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_regen_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_to_potion_damage": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L399",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_to_potion_poison"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_splash_to_potion_damage_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L400",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_splash_to_potion_poison_splash"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_lingering_to_potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L401",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_lingering_to_potion_poison_lingering",
+            "mixer/potion_poison_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_strong_to_potion_damage_strong": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L403",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_strong",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_strong_to_potion_poison_strong"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L404",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_strong_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_strong_lingering_to_potion_damage_strong_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L405",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_strong_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering",
+            "mixer/potion_poison_strong_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_long_to_potion_damage": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L406",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_long",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_long_to_potion_poison_long"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_long_splash_to_potion_damage_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L407",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_long_splash",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_long_splash_to_potion_poison_long_splash"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_poison_long_lingering_to_potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L408",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_poison_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering",
+            "mixer/potion_poison_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_to_potion_slowness": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L409",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_splash_to_potion_slowness_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L410",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_lingering_to_potion_slowness_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L411",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_fireresistance_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_long_to_potion_slowness_long": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L412",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L413",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_fireresistance_long_lingering_to_potion_slowness_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L414",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_fireresistance_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_fireresistance_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_to_potion_invisibility": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L415",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_splash_to_potion_invisibility_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L416",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_lingering_to_potion_invisibility_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L417",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_nightvision_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_long_to_potion_invisibility_long": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L418",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L419",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_nightvision_long_lingering_to_potion_invisibility_long_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L420",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_nightvision_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_nightvision_long_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_to_potion_damage": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L421",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_splash_to_potion_damage_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L422",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_lingering_to_potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L423",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_waterbreathing_lingering"
+          ]
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_long_to_potion_damage": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L424",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_long",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L425",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_long_splash",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering": {
+      "batch": "batch-006-potions-fluids",
+      "recipeMap": "fermenter",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java L426",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_waterbreathing_long_lingering",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "mixer/potion_waterbreathing_long_lingering"
+          ]
         }
       ]
     },

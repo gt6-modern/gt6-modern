@@ -1,28 +1,30 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-007-food-fluids",
-  "batchCount": 6,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids",
+  "batchCount": 7,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
     "batch-003-chem-fluids",
     "batch-004-autoclave-bauxite",
     "batch-005-coke-oven",
+    "batch-006-potions-fluids",
     "batch-007-food-fluids"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
   "formVariantCount": 100,
   "recipeCount": 4,
-  "fluidRecipeCount": 24,
+  "fluidRecipeCount": 123,
   "generalizedRecipeCount": 27,
   "translationKeyCount": 100,
-  "payloadDigest": "da5c9b49627b0132a52f732f73fec5ad6460dff1a53a5981cee6933df7d80613",
+  "payloadDigest": "3bbf77e1a1996957e1c9881689150fa32fbb7916be26353f2a07ecc1e61726b6",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
   "fluidRecipeBatchIds": [
     "batch-003-chem-fluids",
+    "batch-006-potions-fluids",
     "batch-007-food-fluids"
   ],
   "generalizedRecipeBatchIds": [

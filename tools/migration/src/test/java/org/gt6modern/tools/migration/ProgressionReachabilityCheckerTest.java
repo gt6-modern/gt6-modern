@@ -153,7 +153,7 @@ class ProgressionReachabilityCheckerTest {
     void currentMigratedSetHasExactShapeAndReachability() throws IOException {
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(Path.of(System.getProperty("gt6modern.repoRoot")));
-        assertEquals(56, set.recipes().size());
+        assertEquals(155, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
         assertEquals(23, set.recipes().stream()
@@ -238,9 +238,9 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(56, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(155, report.get("migratedRecipeTotal").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(52, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(151, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("migratedRecipeTotal").getAsInt(), report.getAsJsonObject("recipes").size());
         assertTrue(report.getAsJsonObject("assumptions").has("initialItems"));
     }
