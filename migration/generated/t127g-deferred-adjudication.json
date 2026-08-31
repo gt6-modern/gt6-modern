@@ -1,6 +1,7 @@
 {
   "dependsOn": [
-    "migration/generated/worldgen-audit.json"
+    "migration/generated/worldgen-audit.json",
+    "migration/generated/t127g-stone-layer-vanilla-l107-207.json"
   ],
   "items": [
     {
@@ -3421,6 +3422,7 @@
       "ruling": "MIGRATED_NOW"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-site-remainder",
       "legacyRef": {
@@ -3429,9 +3431,23 @@
         "line": 110,
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
-      "rationale": "stone-layer grouped site remainder (123 adds - 34 migrated; Basaltic audit conserves the prior 94 as 82 other remainder + 5 newly migrated + 7 still deferred); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "stone-layer grouped site remainder (123 adds - 41 migrated); conserves the old 94 as 12 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic) + 2 material-deferred Chalk entries + 80 other remaining entries; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 89"
+      "specialCase": "grouped count lock: 82",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 25,
+          "id": "vanilla-l107-207",
+          "reason": "clean-install-live, but current main lacks the required material/host model"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 57,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 migrated (94 - 12 = 82)"
+        }
+      ]
     },
     {
       "category": "stone-layer-grouped-remainder",
@@ -3447,6 +3463,7 @@
       "specialCase": "grouped count lock: 31"
     },
     {
+      "auditRef": "migration/generated/t127g-stone-layer-vanilla-l107-207.json",
       "category": "stone-layer-grouped-remainder",
       "id": "sl-group-inline-remainder",
       "legacyRef": {
@@ -3457,7 +3474,27 @@
       },
       "rationale": "inline stratum-table site remainder (156 inline sites - 71 migrated); sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 85"
+      "specialCase": "grouped count lock: 85",
+      "subgroups": [
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "vanilla-l107-207-clean-install",
+          "reason": "parent layer is not runtime-ready"
+        },
+        {
+          "classification": "PHASE_13_COMPAT",
+          "count": 31,
+          "id": "vanilla-l107-207-foreign-conditional",
+          "reason": "pure foreign-mod-loaded gate; null in clean install"
+        },
+        {
+          "classification": "DEFERRED-MATERIAL",
+          "count": 27,
+          "id": "other-loader-worldgen-ranges",
+          "reason": "not adjudicated by this slice"
+        }
+      ]
     },
     {
       "category": "deepslate-mod-slot",

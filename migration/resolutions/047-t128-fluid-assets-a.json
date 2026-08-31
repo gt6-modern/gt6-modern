@@ -1,0 +1,790 @@
+{
+  "schemaVersion": 1,
+  "batchId": "047-t128-fluid-assets-a",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "scopeEntryCount": 65,
+  "terminalEntryCount": 65,
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-aerotheum.png.mcmeta-586c7ba45904660a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:aerotheum",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/aerotheum.png.mcmeta joins by exact basename 'aerotheum' to the unique T127C catalog legacyNames owner gt6modern:aerotheum. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-applesmoothie.png-d02f51780fc19df1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:applesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/applesmoothie.png joins by exact basename 'applesmoothie' to the unique T127C catalog legacyNames owner gt6modern:applesmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-applesmoothie.png.mcmeta-464cb35b1639e854",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:applesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/applesmoothie.png.mcmeta joins by exact basename 'applesmoothie' to the unique T127C catalog legacyNames owner gt6modern:applesmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-applevinegar.png-cba6a4152cd82ce6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:applevinegar",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/applevinegar.png joins by exact basename 'applevinegar' to the unique T127C catalog legacyNames owner gt6modern:applevinegar. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-applevinegar.png.mcmeta-01754d80a0689f16",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:applevinegar",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/applevinegar.png.mcmeta joins by exact basename 'applevinegar' to the unique T127C catalog legacyNames owner gt6modern:applevinegar. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-apricotsmoothie.png-3c6a10487e6a2c71",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:apricotsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/apricotsmoothie.png joins by exact basename 'apricotsmoothie' to the unique T127C catalog legacyNames owner gt6modern:apricotsmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-apricotsmoothie.png.mcmeta-353ea826b2c6b2e9",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:apricotsmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/apricotsmoothie.png.mcmeta joins by exact basename 'apricotsmoothie' to the unique T127C catalog legacyNames owner gt6modern:apricotsmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bananasmoothie.png-9518deb06518c2c7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bananasmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bananasmoothie.png joins by exact basename 'bananasmoothie' to the unique T127C catalog legacyNames owner gt6modern:bananasmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bananasmoothie.png.mcmeta-7d909e46db13e1df",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bananasmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bananasmoothie.png.mcmeta joins by exact basename 'bananasmoothie' to the unique T127C catalog legacyNames owner gt6modern:bananasmoothie. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bawls.png-a48e8751721bd19b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bawls",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bawls.png joins by exact basename 'bawls' to the unique T127C catalog legacyNames owner gt6modern:bawls. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bawls.png.mcmeta-6f8854c3f84a494a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bawls",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bawls.png.mcmeta joins by exact basename 'bawls' to the unique T127C catalog legacyNames owner gt6modern:bawls. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bbqsauce.png-6b7ff69da43f9d7e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bbqsauce",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bbqsauce.png joins by exact basename 'bbqsauce' to the unique T127C catalog legacyNames owner gt6modern:bbqsauce. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-bbqsauce.png.mcmeta-d09f6874eecc6c45",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bbqsauce",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/bbqsauce.png.mcmeta joins by exact basename 'bbqsauce' to the unique T127C catalog legacyNames owner gt6modern:bbqsauce. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-beer.png-a6a084f7fc543f6c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:beer",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/beer.png joins by exact basename 'beer' to the unique T127C catalog legacyNames owner gt6modern:beer. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-beer.png.mcmeta-123cc602b84e9ab4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:beer",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/beer.png.mcmeta joins by exact basename 'beer' to the unique T127C catalog legacyNames owner gt6modern:beer. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-beetjuice.png-b470a22c9ff2e0ed",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:beetjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/beetjuice.png joins by exact basename 'beetjuice' to the unique T127C catalog legacyNames owner gt6modern:beetjuice. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-beetjuice.png.mcmeta-dab5dcd4bd6e6983",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:beetjuice",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/beetjuice.png.mcmeta joins by exact basename 'beetjuice' to the unique T127C catalog legacyNames owner gt6modern:beetjuice. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.ciderapple.png-a1d452d97fad1c67",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_ciderapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.ciderapple.png joins by exact basename 'binnie.ciderapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_ciderapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.ciderapple.png.mcmeta-3a2f4ea6be63266a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_ciderapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.ciderapple.png.mcmeta joins by exact basename 'binnie.ciderapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_ciderapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceapple.png-17355017125dc89d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceapple.png joins by exact basename 'binnie.juiceapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceapple.png.mcmeta-91d0fdb510b4e609",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceapple.png.mcmeta joins by exact basename 'binnie.juiceapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceapricot.png-bc3aa19563b3a3c5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceapricot",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceapricot.png joins by exact basename 'binnie.juiceapricot' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceapricot. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceapricot.png.mcmeta-f343c6d8b9e73c25",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceapricot",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceapricot.png.mcmeta joins by exact basename 'binnie.juiceapricot' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceapricot. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicebanana.png-3028228b08743982",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicebanana",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicebanana.png joins by exact basename 'binnie.juicebanana' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicebanana. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicebanana.png.mcmeta-1c0d311a881c8f82",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicebanana",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicebanana.png.mcmeta joins by exact basename 'binnie.juicebanana' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicebanana. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecarrot.png-6c52e3282714a580",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecarrot",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecarrot.png joins by exact basename 'binnie.juicecarrot' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecarrot. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecarrot.png.mcmeta-b53f3bc4eff3227b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecarrot",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecarrot.png.mcmeta joins by exact basename 'binnie.juicecarrot' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecarrot. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecherry.png-25830afb29b5be62",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecherry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecherry.png joins by exact basename 'binnie.juicecherry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecherry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecherry.png.mcmeta-8069bb60f92fbbb3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecherry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecherry.png.mcmeta joins by exact basename 'binnie.juicecherry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecherry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecranberry.png-89e1ffd4b63de4a4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecranberry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecranberry.png joins by exact basename 'binnie.juicecranberry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecranberry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicecranberry.png.mcmeta-3a58493d424dbdef",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicecranberry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicecranberry.png.mcmeta joins by exact basename 'binnie.juicecranberry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicecranberry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceelderberry.png-cb99fd539337f1ea",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceelderberry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceelderberry.png joins by exact basename 'binnie.juiceelderberry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceelderberry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceelderberry.png.mcmeta-7b703f38ce2d699c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceelderberry",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceelderberry.png.mcmeta joins by exact basename 'binnie.juiceelderberry' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceelderberry. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicegrapefruit.png-c5c501f6bdd322c5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicegrapefruit",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicegrapefruit.png joins by exact basename 'binnie.juicegrapefruit' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicegrapefruit. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicegrapefruit.png.mcmeta-c9a2ee045676a9c3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicegrapefruit",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicegrapefruit.png.mcmeta joins by exact basename 'binnie.juicegrapefruit' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicegrapefruit. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicelemon.png-7f934d2b4e19d731",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicelemon",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicelemon.png joins by exact basename 'binnie.juicelemon' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicelemon. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicelemon.png.mcmeta-21e91f1e8ca8bad6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicelemon",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicelemon.png.mcmeta joins by exact basename 'binnie.juicelemon' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicelemon. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicelime.png-c08ced6212bf9a0e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicelime",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicelime.png joins by exact basename 'binnie.juicelime' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicelime. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicelime.png.mcmeta-00c05038c292ee15",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicelime",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicelime.png.mcmeta joins by exact basename 'binnie.juicelime' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicelime. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceolive.png-8a3ccfa815163928",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceolive",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceolive.png joins by exact basename 'binnie.juiceolive' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceolive. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceolive.png.mcmeta-422560d5281e8cb7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceolive",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceolive.png.mcmeta joins by exact basename 'binnie.juiceolive' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceolive. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceorange.png-adec90916e12efcf",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceorange",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceorange.png joins by exact basename 'binnie.juiceorange' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceorange. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceorange.png.mcmeta-37ee1a1182c2b244",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceorange",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceorange.png.mcmeta joins by exact basename 'binnie.juiceorange' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceorange. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepeach.png-d6ab339866d69a96",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepeach",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepeach.png joins by exact basename 'binnie.juicepeach' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepeach. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepeach.png.mcmeta-dbcb2f8437e6860a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepeach",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepeach.png.mcmeta joins by exact basename 'binnie.juicepeach' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepeach. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepear.png-5916a8afbb2a4611",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepear",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepear.png joins by exact basename 'binnie.juicepear' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepear. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepear.png.mcmeta-7533f7a2f06cae18",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepear",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepear.png.mcmeta joins by exact basename 'binnie.juicepear' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepear. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepineapple.png-2e060f7a1bee1a6c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepineapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepineapple.png joins by exact basename 'binnie.juicepineapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepineapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicepineapple.png.mcmeta-92128aebe5a2b8f5",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicepineapple",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicepineapple.png.mcmeta joins by exact basename 'binnie.juicepineapple' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicepineapple. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceplum.png-403f0919fed4905e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceplum",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceplum.png joins by exact basename 'binnie.juiceplum' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceplum. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceplum.png.mcmeta-3d2d9afbb4c96644",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceplum",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceplum.png.mcmeta joins by exact basename 'binnie.juiceplum' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceplum. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceredgrape.png-7d534175496e8728",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceredgrape",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceredgrape.png joins by exact basename 'binnie.juiceredgrape' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceredgrape. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juiceredgrape.png.mcmeta-b206aa0199ef1d60",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juiceredgrape",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juiceredgrape.png.mcmeta joins by exact basename 'binnie.juiceredgrape' to the unique T127C catalog legacyNames owner gt6modern:binnie_juiceredgrape. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicetomato.png-7704d8622af58a95",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicetomato",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicetomato.png joins by exact basename 'binnie.juicetomato' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicetomato. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicetomato.png.mcmeta-b73e6300af5c6c70",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicetomato",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicetomato.png.mcmeta joins by exact basename 'binnie.juicetomato' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicetomato. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicewhitegrape.png-c7015598474c4b5f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicewhitegrape",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicewhitegrape.png joins by exact basename 'binnie.juicewhitegrape' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicewhitegrape. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.juicewhitegrape.png.mcmeta-beca02a5cee11e90",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_juicewhitegrape",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.juicewhitegrape.png.mcmeta joins by exact basename 'binnie.juicewhitegrape' to the unique T127C catalog legacyNames owner gt6modern:binnie_juicewhitegrape. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashcorn.png-50b4344ff1098edd",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashcorn",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashcorn.png joins by exact basename 'binnie.mashcorn' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashcorn. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashcorn.png.mcmeta-233529f8eb058c95",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashcorn",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashcorn.png.mcmeta joins by exact basename 'binnie.mashcorn' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashcorn. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashgrain.png-f131182f5a1beb92",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashgrain",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashgrain.png joins by exact basename 'binnie.mashgrain' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashgrain. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashgrain.png.mcmeta-f11853fba7fd1886",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashgrain",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashgrain.png.mcmeta joins by exact basename 'binnie.mashgrain' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashgrain. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashrye.png-3f11da88c55852d6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashrye",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashrye.png joins by exact basename 'binnie.mashrye' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashrye. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashrye.png.mcmeta-9ecfc63a4d5041b7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashrye",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashrye.png.mcmeta joins by exact basename 'binnie.mashrye' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashrye. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashwheat.png-941c9362bd5778fc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashwheat",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashwheat.png joins by exact basename 'binnie.mashwheat' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashwheat. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-binnie.mashwheat.png.mcmeta-90dafa3af89ef07c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:binnie_mashwheat",
+      "decision": "T128-ASSET-FLUID-RENDER-A/shared-sprite-tint",
+      "evidence": "Pinned legacy asset textures/blocks/fluids/binnie.mashwheat.png.mcmeta joins by exact basename 'binnie.mashwheat' to the unique T127C catalog legacyNames owner gt6modern:binnie_mashwheat. Modern rendering replaces the old per-fluid visual with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog-derived RGB tint for all 681 FluidTypes; this is MODERN_REPLACEMENT, not a byte-migrated asset, and makes no pixel-identical animation or client aesthetic acceptance claim.",
+      "testEvidence": [
+        "T128FluidAssetResolutionATest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ]
+    }
+  ]
+}

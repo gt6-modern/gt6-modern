@@ -699,8 +699,11 @@ the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
 layer-interface conversion ores are task 8; indicator rocks remain a later
-slice, while W-F4 activates random small gems. D118 subsequently activates the sulfur and lignite
-mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
+slice, while W-F4 activates random small gems. D118 subsequently activates the
+sulfur and lignite mNoDeep entries; the adjacent KNO3 entry remains
+material-deferred. The L270-L295 remainder audit then adds the runtime-ready
+Talc L273 and five bare Marble fallback shares L279-L283, bringing the current
+slice to 35 entries; Chalk L275-L276 remains runtime-material-deferred.
 
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
@@ -778,6 +781,15 @@ ProjectRed, BluePower, PFAA, MIN or Enhanced Biomes block is invented. The
 batch-local catalog also locks the surrounding natural section at 16 adds =
 4 previously migrated + 5 new + 7 deferred, and 17 inline sites = 9 previously
 migrated + 8 deferred. All eight deferred sites remain absent at runtime.
+The L270-L295 exact remainder audit adds six clean-install Marble-fallback
+shares after the prior slices: Talc L273 keeps its distinct semantic material,
+while L279-L283 remain Marble. This requires ordinary material/fallback-host
+separation without setting `mNoDeep`; validation still rejects cross-namespace
+material/host pairs and malformed deepslate fallback pairs. Talc therefore
+never enters the DEEPSLATE sentinel path. The optional 1.7.10 hosts remain
+Phase 13 compatibility scope. Chalk L275-L276 and Dioptase L286 stay
+runtime-material-deferred, so the current totals are 35 layer definitions and
+71 inline sites.
 
 ## Overworld surface rocks (W-F1, D094)
 
