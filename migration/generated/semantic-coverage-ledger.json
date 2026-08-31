@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 11,
+  "resolutionBatchCount": 12,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -143056,7 +143056,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pomegranatejuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pomegranatejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/pomegranatejuice.png is obsolete per-fluid texture for gt6modern:pomegranatejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pomegranatejuice.png.mcmeta-032a813694eff896",
@@ -143065,7 +143074,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pomegranatejuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pomegranatejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/pomegranatejuice.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:pomegranatejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pomegranatesmoothie.png-c262a5b369c560e1",
@@ -143074,7 +143092,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pomegranatesmoothie.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pomegranatesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/pomegranatesmoothie.png is obsolete per-fluid texture for gt6modern:pomegranatesmoothie; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-pomegranatesmoothie.png.mcmeta-de3c377e77161dcf",
@@ -143083,7 +143110,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/pomegranatesmoothie.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:pomegranatesmoothie",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/pomegranatesmoothie.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:pomegranatesmoothie; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potatojuice.png-a4d64cec67bed302",
@@ -143092,7 +143128,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potatojuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potatojuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potatojuice.png is obsolete per-fluid texture for gt6modern:potatojuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potatojuice.png.mcmeta-5d80a919e5d141d4",
@@ -143101,7 +143146,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potatojuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potatojuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potatojuice.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potatojuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.alcopops.png-482602e578fe5fbf",
@@ -143110,7 +143164,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.alcopops.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_alcopops",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.alcopops.png is obsolete per-fluid texture for gt6modern:potion_alcopops; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.alcopops.png.mcmeta-cf86841931acb4e0",
@@ -143119,7 +143182,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.alcopops.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_alcopops",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.alcopops.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_alcopops; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.ambrosia.png-091b914fb651b002",
@@ -143128,7 +143200,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.ambrosia.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_ambrosia",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.ambrosia.png is obsolete per-fluid texture for gt6modern:potion_ambrosia; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.ambrosia.png.mcmeta-9ae3217107dd79f6",
@@ -143137,7 +143218,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.ambrosia.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_ambrosia",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.ambrosia.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_ambrosia; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.awkward.png-a4fa701351ffa68c",
@@ -143146,7 +143236,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.awkward.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_awkward",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.awkward.png is obsolete per-fluid texture for gt6modern:potion_awkward; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.awkward.png.mcmeta-42524bab4b9baf3c",
@@ -143155,7 +143254,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.awkward.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_awkward",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.awkward.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_awkward; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.cafeaulait.png-2521ca4bcbf9bdb5",
@@ -143164,7 +143272,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.cafeaulait.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_cafeaulait",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.cafeaulait.png is obsolete per-fluid texture for gt6modern:potion_cafeaulait; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.cafeaulait.png.mcmeta-da2565449f3e4c8f",
@@ -143173,7 +143290,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.cafeaulait.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_cafeaulait",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.cafeaulait.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_cafeaulait; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.cavejohnsonsgrenadejuice.png-02be69ffd79626b1",
@@ -143182,7 +143308,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.cavejohnsonsgrenadejuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_cavejohnsonsgrenadejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.cavejohnsonsgrenadejuice.png is obsolete per-fluid texture for gt6modern:potion_cavejohnsonsgrenadejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.cavejohnsonsgrenadejuice.png.mcmeta-10c40d4aa7ba64ef",
@@ -143191,7 +143326,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.cavejohnsonsgrenadejuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_cavejohnsonsgrenadejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.cavejohnsonsgrenadejuice.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_cavejohnsonsgrenadejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.coffee.png-0d2f08271f629ea9",
@@ -143200,7 +143344,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.coffee.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_coffee",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.coffee.png is obsolete per-fluid texture for gt6modern:potion_coffee; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.coffee.png.mcmeta-e53a6c8c67f03280",
@@ -143209,7 +143362,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.coffee.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_coffee",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.coffee.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_coffee; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.lingering.png-af8ed8c24cd15148",
@@ -143218,7 +143380,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.lingering.png is obsolete per-fluid texture for gt6modern:potion_damage_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.lingering.png.mcmeta-46e9a4a4c2a8506a",
@@ -143227,7 +143398,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.lingering.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.png-7a8baa632e8cbdc3",
@@ -143236,7 +143416,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.png is obsolete per-fluid texture for gt6modern:potion_damage; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.png.mcmeta-1cd929482ab8f7c8",
@@ -143245,7 +143434,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.splash.png-2eeb6278b14e6749",
@@ -143254,7 +143452,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.splash.png is obsolete per-fluid texture for gt6modern:potion_damage_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.splash.png.mcmeta-4b1dbdc1d4220548",
@@ -143263,7 +143470,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.splash.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.lingering.png-9bd3e858be48b119",
@@ -143272,7 +143488,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.lingering.png is obsolete per-fluid texture for gt6modern:potion_damage_strong_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.lingering.png.mcmeta-6ed67132120a409d",
@@ -143281,7 +143506,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.lingering.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage_strong_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.png-fe7860bff3a793a7",
@@ -143290,7 +143524,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.png is obsolete per-fluid texture for gt6modern:potion_damage_strong; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.png.mcmeta-c71386a817689453",
@@ -143299,7 +143542,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage_strong; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.splash.png-c0d8d248b1bcc8d5",
@@ -143308,7 +143560,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.splash.png is obsolete per-fluid texture for gt6modern:potion_damage_strong_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.damage.strong.splash.png.mcmeta-6133ba58c46b2309",
@@ -143317,7 +143578,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.damage.strong.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_damage_strong_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.damage.strong.splash.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_damage_strong_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkcafeaulait.png-3a31296624b103cc",
@@ -143326,7 +143596,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkcafeaulait.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkcafeaulait",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkcafeaulait.png is obsolete per-fluid texture for gt6modern:potion_darkcafeaulait; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkcafeaulait.png.mcmeta-600fd6c31835ccca",
@@ -143335,7 +143614,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkcafeaulait.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkcafeaulait",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkcafeaulait.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_darkcafeaulait; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkchocolatemilk.png-d7216948e2d5c315",
@@ -143344,7 +143632,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkchocolatemilk.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkchocolatemilk",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkchocolatemilk.png is obsolete per-fluid texture for gt6modern:potion_darkchocolatemilk; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkchocolatemilk.png.mcmeta-0959e7d868afe849",
@@ -143353,7 +143650,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkchocolatemilk.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkchocolatemilk",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkchocolatemilk.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_darkchocolatemilk; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkcoffee.png-164d3e402ff5b601",
@@ -143362,7 +143668,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkcoffee.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkcoffee",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkcoffee.png is obsolete per-fluid texture for gt6modern:potion_darkcoffee; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.darkcoffee.png.mcmeta-21c0a851cc432b97",
@@ -143371,7 +143686,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.darkcoffee.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_darkcoffee",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.darkcoffee.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_darkcoffee; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diablosauce.png-85728874b4a76653",
@@ -143380,7 +143704,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diablosauce.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diablosauce",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diablosauce.png is obsolete per-fluid texture for gt6modern:potion_diablosauce; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diablosauce.png.mcmeta-6073a82d67962468",
@@ -143389,7 +143722,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diablosauce.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diablosauce",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diablosauce.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_diablosauce; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diablosauce.strong.png-fe96d6195e06e152",
@@ -143398,7 +143740,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diablosauce.strong.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diablosauce_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diablosauce.strong.png is obsolete per-fluid texture for gt6modern:potion_diablosauce_strong; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diablosauce.strong.png.mcmeta-a8c74e517c4b4faa",
@@ -143407,7 +143758,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diablosauce.strong.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diablosauce_strong",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diablosauce.strong.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_diablosauce_strong; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diabolosauce.png-785ed31685213484",
@@ -143416,7 +143776,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diabolosauce.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diabolosauce",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diabolosauce.png is obsolete per-fluid texture for gt6modern:potion_diabolosauce; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.diabolosauce.png.mcmeta-45e7ca282f489008",
@@ -143425,7 +143794,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.diabolosauce.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_diabolosauce",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.diabolosauce.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_diabolosauce; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.dragonblood.png-39faa29ddee61d26",
@@ -143434,7 +143812,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.dragonblood.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_dragonblood",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.dragonblood.png is obsolete per-fluid texture for gt6modern:potion_dragonblood; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.dragonblood.png.mcmeta-a1f31ff5ccabefbc",
@@ -143443,7 +143830,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.dragonblood.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_dragonblood",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.dragonblood.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_dragonblood; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.dressing.png-b4b739aa40cc1598",
@@ -143452,7 +143848,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.dressing.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_dressing",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.dressing.png is obsolete per-fluid texture for gt6modern:potion_dressing; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.dressing.png.mcmeta-25f7158b2cb5c478",
@@ -143461,7 +143866,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.dressing.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_dressing",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.dressing.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_dressing; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.lingering.png-f017ab97165a176c",
@@ -143470,7 +143884,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.lingering.png is obsolete per-fluid texture for gt6modern:potion_fireresistance_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.lingering.png.mcmeta-6135b51ca56a419e",
@@ -143479,7 +143902,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.lingering.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.lingering.png-506e1030643d2019",
@@ -143488,7 +143920,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.lingering.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.lingering.png is obsolete per-fluid texture for gt6modern:potion_fireresistance_long_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.lingering.png.mcmeta-6016d9093513708c",
@@ -143497,7 +143938,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.lingering.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long_lingering",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.lingering.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance_long_lingering; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.png-6a1db6e6cc5da0aa",
@@ -143506,7 +143956,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.png is obsolete per-fluid texture for gt6modern:potion_fireresistance_long; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.png.mcmeta-350a91ae5be5ff24",
@@ -143515,7 +143974,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance_long; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.splash.png-c067c3bad5e75d9d",
@@ -143524,7 +143992,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.splash.png is obsolete per-fluid texture for gt6modern:potion_fireresistance_long_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.long.splash.png.mcmeta-930d29b3cd0333fd",
@@ -143533,7 +144010,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.long.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_long_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.long.splash.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance_long_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.png-cf1c971685d877b5",
@@ -143542,7 +144028,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.png is obsolete per-fluid texture for gt6modern:potion_fireresistance; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.png.mcmeta-3f3ec6af0bb08347",
@@ -143551,7 +144046,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.splash.png-c7b63f295e8e3d1d",
@@ -143560,7 +144064,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.splash.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.splash.png is obsolete per-fluid texture for gt6modern:potion_fireresistance_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.fireresistance.splash.png.mcmeta-3bd83f26df126af2",
@@ -143569,7 +144082,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.fireresistance.splash.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_fireresistance_splash",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.fireresistance.splash.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_fireresistance_splash; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.goldenapplejuice.png-d9e4138cfecd2a7c",
@@ -143578,7 +144100,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.goldenapplejuice.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_goldenapplejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.goldenapplejuice.png is obsolete per-fluid texture for gt6modern:potion_goldenapplejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.goldenapplejuice.png.mcmeta-b8ea131fb333f0f8",
@@ -143587,7 +144118,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.goldenapplejuice.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_goldenapplejuice",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.goldenapplejuice.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_goldenapplejuice; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.goldencider.png-abbd3fb4fb6f8b5e",
@@ -143596,7 +144136,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.goldencider.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_goldencider",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.goldencider.png is obsolete per-fluid texture for gt6modern:potion_goldencider; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.goldencider.png.mcmeta-94356878881c567c",
@@ -143605,7 +144154,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.goldencider.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_goldencider",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.goldencider.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_goldencider; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.lingering.png-89a3cc9582d1c73e",
@@ -143632,7 +144190,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.health.png is obsolete per-fluid texture for gt6modern:potion_health; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.png.mcmeta-2aae6a1fd9143466",
@@ -143641,7 +144208,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/fluids/potion.health.png.mcmeta",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:potion_health",
+      "decision": "T128-ASSET-FLUID-RENDER-F/shared-sprite-and-catalog-tint",
+      "evidence": "Pinned textures/blocks/fluids/potion.health.png.mcmeta is obsolete per-fluid animation metadata for gt6modern:potion_health; the unique complete-fluid catalog join supplies its modern FluidType identity and RGB tint, while Gt6Fluids uses shared block-atlas still/flowing sprites. This closes the render representation only and does not claim byte-identical legacy texture or animation parity.",
+      "testEvidence": [
+        "T128FluidAssetResolutionFTest",
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest"
+      ],
+      "reviewSource": "052-t128-fluid-assets-f"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-fluids-potion.health.splash.png-2212e64c2c687a47",
