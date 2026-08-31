@@ -129,11 +129,20 @@ class T128TriageGeneratorTest {
             needsHumanIds.contains("textures/blocks/machines/tools/grindstone/colored/stone.png"),
             "grindstone stone texture must be needs-human (machine visual)"
         );
-        // Positive goldens: per-fluid texture and D122-migrated End rows.
-        assertTrue(
-            machineIds.contains("textures/blocks/fluids/steam.png"),
-            "fluid still texture must machine-decide (MODERN_REPLACEMENT)"
-        );
+        // Positive golden: per-fluid texture holds a terminal
+        // MODERN_REPLACEMENT row once converted (pre-conversion trees
+        // show it in machineDecisions instead).
+        boolean steamOk = machineIds.contains("textures/blocks/fluids/steam.png");
+        if (!steamOk) {
+            JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+            for (var element : ledger.getAsJsonArray("entries")) {
+                JsonObject row = element.getAsJsonObject();
+                if ("textures/blocks/fluids/steam.png".equals(row.get("legacyId").getAsString())) {
+                    steamOk = "MODERN_REPLACEMENT".equals(row.get("resolution").getAsString());
+                }
+            }
+        }
+        assertTrue(steamOk, "fluid still texture must be MODERN_REPLACEMENT (candidate or terminal)");
         boolean endiumMigrated = false;
         for (JsonElement element : triage.getAsJsonArray("machineDecisions")) {
             JsonObject row = element.getAsJsonObject();
