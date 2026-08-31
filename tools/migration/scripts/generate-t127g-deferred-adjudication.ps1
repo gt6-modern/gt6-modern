@@ -378,7 +378,7 @@ foreach ($g in $grouped) {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
     $it.subgroups = @(
       [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
-      [ordered]@{ id='other-loader-worldgen-ranges'; count=69; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=63; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; six L270-L295 chalky fallback shares migrated by T127G stone-rem-chalky (94 - 6 = 88)' }
     )
   } elseif ($g.id -eq 'sl-group-inline-remainder') {
     $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'

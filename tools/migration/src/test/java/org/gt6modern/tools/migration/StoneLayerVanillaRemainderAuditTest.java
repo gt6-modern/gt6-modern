@@ -132,11 +132,11 @@ class StoneLayerVanillaRemainderAuditTest {
         assertEquals(30, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(47, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(129, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt());
-        assertEquals("grouped count lock: 94", specialCase(ledger, "sl-group-site-remainder"));
+        assertEquals("grouped count lock: 88", specialCase(ledger, "sl-group-site-remainder")); // chalky: 94 - 6 migrated
         assertEquals("grouped count lock: 85", specialCase(ledger, "sl-group-inline-remainder"));
         assertEquals("grouped count lock: 31", specialCase(ledger, "sl-group-interface-remainder"));
         assertEquals(25, subgroupCount(ledger, "sl-group-site-remainder", "vanilla-l107-207"));
-        assertEquals(69, subgroupCount(ledger, "sl-group-site-remainder", "other-loader-worldgen-ranges"));
+        assertEquals(63, subgroupCount(ledger, "sl-group-site-remainder", "other-loader-worldgen-ranges")); // chalky: 69 - 6
         assertEquals(27, subgroupCount(ledger, "sl-group-inline-remainder", "vanilla-l107-207-clean-install"));
         assertEquals(31, subgroupCount(ledger, "sl-group-inline-remainder", "vanilla-l107-207-foreign-conditional"));
         assertEquals(27, subgroupCount(ledger, "sl-group-inline-remainder", "other-loader-worldgen-ranges"));
