@@ -771,6 +771,16 @@ fallback is the registered Granite host. KNO3 (L369) is cataloged as
 `potassium_nitrate` but is not in the runtime material registry, so its
 adjacent entry remains explicitly deferred.
 
+T127G-SL-REM-BASALTIC-L209-253 appends five more Basalt definitions, bringing
+the current slice from 29 to 34. These are the five consecutive L232-L236
+optional-host registrations, preserved as five independent frequency shares
+in source order. `StoneLayer.java` L65-L93 selects the valid GT6 fallback
+block whenever `ST.invalid(aStone)` is true, so the clean-install meaning of
+each row is the already-registered Basalt/deepslate-Basalt host pair; no
+ProjectRed, BluePower, PFAA, MIN or Enhanced Biomes block is invented. The
+batch-local catalog also locks the surrounding natural section at 16 adds =
+4 previously migrated + 5 new + 7 deferred, and 17 inline sites = 9 previously
+migrated + 8 deferred. All eight deferred sites remain absent at runtime.
 The L270-L295 exact remainder audit adds six clean-install Marble-fallback
 shares after the prior slices: Talc L273 keeps its distinct semantic material,
 while L279-L283 remain Marble. This requires ordinary material/fallback-host

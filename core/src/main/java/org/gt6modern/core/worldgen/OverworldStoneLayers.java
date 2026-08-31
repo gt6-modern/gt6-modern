@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -12,7 +13,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * legacy stone-layer list ({@code Loader_Worldgen.java} L110-L475,
  * {@code StoneLayer.LAYERS.add}).
  *
- * <p>Order = a two-slice concatenation with per-family legacy order kept
+ * <p>Order = a three-slice concatenation with per-family legacy order kept
  * inside each slice (the noise index mapping is order-semantic; absolute
  * list parity stays deferred to the complete list, D093/D096(a) - e.g.
  * basalt_hbm is legacy position 7 but sits after the 8 task-7 entries
@@ -33,13 +34,15 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (36
+ * modern slice's distribution toward legacy's within these families (41
  * entries now, legacy 123 - absolute parity stays deferred to the complete
  * list, D093). D118 adds the two runtime-ready mNoDeep entries after the
  * 27-entry D096 slice. The L270-L295 remainder then adds the six
  * current-main-ready clean-install Marble fallback shares: Talc L273 and the
  * five bare Marble optional-host entries L279-L283. Chalk L275-L276 and the
  * Dioptase L286 inline site remain material-deferred. The Diorite remainder restores the L385 Mineralogy-hosted entry as its own frequency share: when Mineralogy is absent, the legacy constructor falls back to the registered GT Diorite block. Other layer tails remain deferred.</p>
+ * clean-install Basalt fallback shares from L232-L236 in exact legacy order.
+ * Bare entries whose GT6 fallback host is unregistered are still deferred,
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -52,7 +55,7 @@ import org.gt6modern.core.registry.NamespacedId;
  * {@link StoneLayerNoDeepSubstitution}.</p>
  */
 public final class OverworldStoneLayers {
-    private static final List<StoneLayerDefinition> LAYERS = List.of(
+    private static final List<StoneLayerDefinition> LAYERS = appendBasalticRemainder(List.of(
         // --- task 7 (D093) first slice, legacy first-appearance order ---
         layer("basalt"),
         layer("andesite"),
@@ -292,7 +295,7 @@ public final class OverworldStoneLayers {
         entry("marble_bp", "marble"),
         entry("marble_eb", "marble"),
         entry("marble_pfaa", "marble")
-    );
+    ));
 
     private OverworldStoneLayers() {
     }
@@ -300,6 +303,14 @@ public final class OverworldStoneLayers {
     /** The ordered layer list; index positions are the noise-index targets. */
     public static List<StoneLayerDefinition> layers() {
         return LAYERS;
+    }
+
+    private static List<StoneLayerDefinition> appendBasalticRemainder(
+        List<StoneLayerDefinition> priorSlices
+    ) {
+        List<StoneLayerDefinition> layers = new ArrayList<>(priorSlices);
+        layers.addAll(BasalticStoneLayerRemainderCatalog.readyLayerDefinitions());
+        return List.copyOf(layers);
     }
 
     static StoneLayerDefinition layer(String materialPath) {
