@@ -1276,6 +1276,14 @@ change.
 
 This phase is essential for scale.
 
+As of the 2026-08-31 execution rebaseline, T127E–T129 are implemented only
+through the fixed 40 capability packages in
+`docs/PLANS/PHASE12-capability-packages.md`. T120–T127D retain their completed
+boundaries. Source files, ledger keys, audit slices and sub-agent roles are
+internal checkpoints, not new project tasks. At most three Phase 12 capability
+packages may be active repository-wide; adding or splitting packages must obey
+the fixed plan's 32–50 total and net-non-growth rule.
+
 ## T120 — Legacy content inventory generator
 
 Create tooling/scripts that inventory legacy:
@@ -1532,6 +1540,13 @@ after T127D is 2,520 terminal entries, 1,344 partial entries and 25,255
 `UNREVIEWED` entries. Material/form/fluid plus shared energy/transport/cover
 closure is visible but does not count as Phase 12 completion.
 
+The live `main` snapshot at the 2026-08-31 capability rebaseline is 4,180
+terminal, 2,999 partially migrated, 21,940 unreviewed and 24,939 pending out of
+29,119 entries. Assets (20,139) and recipes (3,169) account for 93.5% of the
+pending surface. These are evidence rows, not 24,939 tasks: they must be closed
+by the owning E/F/G/H runtime or presentation capability and consolidated by
+P12-R02/R03. A resolution-only micro-batch may not replace missing behavior.
+
 ## T129 — Phase 12 full-content exit gate
 
 Phase 12 is complete only when:
@@ -1678,12 +1693,32 @@ Release gates T140–T145 satisfied.
 
 A task should ideally change one coherent behavior and remain reviewable.
 
+For Phase 12 after 2026-08-31, the project-level task is a fixed `P12-*`
+capability package, not an arbitrary review slice. Internal commits and agent
+briefs may stay small, but they do not create new CLAIMS rows or one PR each.
+One capability package has one owner, one final branch, one Ready PR and one
+runtime/presentation acceptance boundary. Ten agents may support two or three
+active packages through implementation, legacy inspection, tests and review;
+they do not imply ten new project tasks.
+
 Split a task if:
 - it touches unrelated subsystems;
 - it requires more than one new architectural abstraction;
 - acceptance cannot be expressed precisely;
 - it combines logic + networking + rendering + bulk content;
 - Codex begins making broad speculative changes.
+
+Do not split a Phase 12 capability package solely because:
+- a ledger category contains many keys;
+- a source file or line range is convenient to audit separately;
+- a batch can be divided evenly among agents;
+- a partial audit would otherwise need to remain `UNREVIEWED`;
+- a separate PR would make local review easier.
+
+Any Phase 12 package split must first update the fixed capability plan, keep the
+total between 32 and 50, give both resulting packages independent runtime or
+presentation acceptance, and merge an equal or larger obsolete boundary so the
+project task count does not grow.
 
 Good:
 - “Implement T031 recipe matching.”

@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "batchId": "056-t128-fluid-assets-j",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-ASSET-FLUID-RENDER-J",
+  "domain": "T127C fluid catalog shared-sprite/tint replacement J",
+  "runtimeReadyCount": 64,
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-reedwater.png-f5f74ec29f161e11",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:reedwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/reedwater.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:reedwater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-reedwater.png.mcmeta-5eb684596a5dab6a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:reedwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/reedwater.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:reedwater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricardosanchez.png-ff5b407c8aeee404",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricardosanchez",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricardosanchez.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricardosanchez. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricardosanchez.png.mcmeta-f91735a970a7d864",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricardosanchez",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricardosanchez.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricardosanchez. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricevinegar.png-f5ad50c915619116",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricevinegar",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricevinegar.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricevinegar. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricevinegar.png.mcmeta-bcd9272ed2ff519d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricevinegar",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricevinegar.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricevinegar. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricewater.png-1ccedd1782299e4e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricewater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricewater.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricewater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-ricewater.png.mcmeta-59d436f0e3806a2e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:ricewater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/ricewater.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:ricewater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-riverwater.png-25eff7c7757843a3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:riverwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/riverwater.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:riverwater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-riverwater.png.mcmeta-bbf454b93a90b5bb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:riverwater",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/riverwater.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:riverwater. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-rottendrink.png-e83386d30f7b6e37",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rottendrink",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/rottendrink.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:rottendrink. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-rottendrink.png.mcmeta-c8103fbcccc5c0be",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rottendrink",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/rottendrink.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:rottendrink. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-royaljelly.png-3aff432af2a43a03",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:royaljelly",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/royaljelly.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:royaljelly. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-royaljelly.png.mcmeta-2f5e0d7d6d5074fc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:royaljelly",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/royaljelly.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:royaljelly. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-seedoil.png-28444285228a4f48",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:seed_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/seedoil.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:seed_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-seedoil.png.mcmeta-be7f94ebdd33ecc7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:seed_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/seedoil.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:seed_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-short.mead.png-897fac2e1e0e54cc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:short_mead",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/short.mead.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:short_mead. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-short.mead.png.mcmeta-e392aa85b3d4e618",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:short_mead",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/short.mead.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:short_mead. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-slime.png-cb523a963653a88d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:slime",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/slime.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:slime. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-slime.png.mcmeta-43306cb08f41b3c2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:slime",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/slime.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:slime. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sluicejuice.png-a8f876a425d709bc",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sluicejuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sluicejuice.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sluicejuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sluicejuice.png.mcmeta-1c93723efb06d430",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sluicejuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sluicejuice.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sluicejuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soda.png-08e866ebae45fb89",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soda",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soda.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soda. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soda.png.mcmeta-9b016ef484ab03f3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soda",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soda.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soda. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soulsandoil.png-6b835635758fe71c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soulsandoil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soulsandoil.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soulsandoil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soulsandoil.png.mcmeta-77627c285ed55405",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soulsandoil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soulsandoil.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soulsandoil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soymilk.png-19978dcb26fcfed3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soymilk",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soymilk.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soymilk. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-soymilk.png.mcmeta-b5cc1c707589b495",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:soymilk",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/soymilk.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:soymilk. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-spectral_dew.png-a46e34d599579e89",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:spectral_dew",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/spectral_dew.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:spectral_dew. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-spectral_dew.png.mcmeta-67ce1dbf32b77950",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:spectral_dew",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/spectral_dew.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:spectral_dew. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-spoiledmilk.png-922adfd2b7d09080",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:spoiledmilk",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/spoiledmilk.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:spoiledmilk. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-spoiledmilk.png.mcmeta-6271f3068501d7c3",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:spoiledmilk",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/spoiledmilk.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:spoiledmilk. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-squidink.png-a01cac02036e6d77",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:squidink",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/squidink.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:squidink. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-squidink.png.mcmeta-361af2b676d5643f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:squidink",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/squidink.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:squidink. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-starfruitjuice.png-8128cd5c177dd0d6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:starfruitjuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/starfruitjuice.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:starfruitjuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-starfruitjuice.png.mcmeta-1c5764ed45b91501",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:starfruitjuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/starfruitjuice.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:starfruitjuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-starfruitsmoothie.png-207a05c785f2ed1c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:starfruitsmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/starfruitsmoothie.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:starfruitsmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-starfruitsmoothie.png.mcmeta-48a5c9871b1306cb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:starfruitsmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/starfruitsmoothie.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:starfruitsmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-steam.png.mcmeta-c39dfbb253a2ca1c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/steam.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:steam. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-strawberryjuice.png-2799f7295578988d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:strawberryjuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/strawberryjuice.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:strawberryjuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-strawberryjuice.png.mcmeta-9a585f6e2c59a878",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:strawberryjuice",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/strawberryjuice.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:strawberryjuice. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-strawberrysmoothie.png-ae7e8773eca7d61d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:strawberrysmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/strawberrysmoothie.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:strawberrysmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-strawberrysmoothie.png.mcmeta-c9c2e5ab148ca824",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:strawberrysmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/strawberrysmoothie.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:strawberrysmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sunfloweroil.png-fcce95cc8f261cb8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sunflower_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sunfloweroil.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sunflower_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sunfloweroil.png.mcmeta-4e31260bcd5b3002",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sunflower_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sunfloweroil.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sunflower_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sweettea.png-3caa6c5f92dec9e2",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sweettea",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sweettea.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sweettea. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-sweettea.png.mcmeta-9f04b61b11541475",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sweettea",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/sweettea.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:sweettea. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-tea.png.mcmeta-d1d729b34ac006fa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:tea",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/tea.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:tea. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-thoriumsalt.png-8f176531cf46d577",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:thoriumsalt",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/thoriumsalt.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:thoriumsalt. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-thoriumsalt.png.mcmeta-c7088fd167e1daec",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:thoriumsalt",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/thoriumsalt.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:thoriumsalt. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-uuamplifier.png-021cbfedaea0cf3d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:uu_amplifier",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/uuamplifier.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:uu_amplifier. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-uuamplifier.png.mcmeta-4528ae2a2d87a1a6",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:uu_amplifier",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/uuamplifier.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:uu_amplifier. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-vinegar.png-175548a5e85a0eb4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:vinegar",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/vinegar.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:vinegar. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-vinegar.png.mcmeta-ff0a72eeecbc4a79",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:vinegar",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/vinegar.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:vinegar. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-watergeothermal.png-d6626bdf4ffffe8d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:watergeothermal",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/watergeothermal.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:watergeothermal. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-watergeothermal.png.mcmeta-7b9309b7983ba5a0",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:watergeothermal",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/watergeothermal.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:watergeothermal. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-whaleoil.png-7f8ecbfc078c317c",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:whale_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/whaleoil.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:whale_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-whaleoil.png.mcmeta-ac6b51324e5c9014",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:whale_oil",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/whaleoil.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:whale_oil. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-wheathopsmash.png-ad3aaa60ec852b87",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:wheathopsmash",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/wheathopsmash.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:wheathopsmash. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-wheathopsmash.png.mcmeta-20e94b062328245b",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:wheathopsmash",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/wheathopsmash.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:wheathopsmash. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-whitegrapesmoothie.png-4046a0f954d4e99a",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:whitegrapesmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/whitegrapesmoothie.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:whitegrapesmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-whitegrapesmoothie.png.mcmeta-e7852f3e4f1a29e4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:whitegrapesmoothie",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/whitegrapesmoothie.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:whitegrapesmoothie. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-wine.png-286f8df9e705b49d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:wine",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/wine.png is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:wine. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-blocks-fluids-wine.png.mcmeta-578142bf798225a1",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:wine",
+      "decision": "D072",
+      "evidence": "Pinned legacy textures/blocks/fluids/wine.png.mcmeta is an obsolete per-fluid sprite artifact; its basename joins uniquely to gt6modern:wine. Modern rendering replaces it with the shared still/flowing sprites plus the complete catalog tint, so this is not a byte-identical legacy texture migration.",
+      "testEvidence": [
+        "CompleteFluidCatalogTest",
+        "FluidTypeClientExtensionTest",
+        "FluidAssetResolutionJLedgerTest"
+      ]
+    }
+  ]
+}

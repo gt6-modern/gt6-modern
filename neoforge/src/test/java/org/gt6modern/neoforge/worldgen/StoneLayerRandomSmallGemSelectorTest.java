@@ -32,9 +32,13 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
+        // All four gem slices expand the candidate list 25 -> 34; the seeded
+        // gate-hit trace follows the merged legacy-id order (re-recorded on
+        // the merged tree).
         assertEquals(List.of(
-            "ruby", "amethyst", "heliodor", "andradite", "maxixe",
-            "almandine", "topaz", "pyrope", "peridot", "almandine"
+            "aquamarine", "aquamarine", "pyrope", "onyx_black",
+            "green_aventurine", "heliodor", "pyrope", "blue_topaz",
+            "grossular", "onyx_red"
         ), hits);
     }
 }
