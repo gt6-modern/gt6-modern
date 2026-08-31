@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 5035,
-  "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21085,
-  "pendingEntryCount": 24084,
+  "terminalEntryCount": 5199,
+  "partiallyMigratedEntryCount": 3008,
+  "unreviewedEntryCount": 20912,
+  "pendingEntryCount": 23920,
   "complete": false,
-  "coverageBasisPoints": 1729,
-  "reviewedBasisPoints": 2759,
+  "coverageBasisPoints": 1785,
+  "reviewedBasisPoints": 2818,
   "resolutionCounts": {
-    "UNREVIEWED": 21085,
-    "PARTIALLY_MIGRATED": 2999,
+    "UNREVIEWED": 20912,
+    "PARTIALLY_MIGRATED": 3008,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 5,
-    "MIGRATED": 3856,
-    "MODERN_REPLACEMENT": 750,
-    "PHASE_13_COMPAT": 424
+    "MIGRATED": 3993,
+    "MODERN_REPLACEMENT": 785,
+    "PHASE_13_COMPAT": 416
   },
   "categories": {
     "materials": {
@@ -111,17 +111,17 @@
     },
     "worldgen": {
       "inventory": 346,
-      "terminal": 146,
-      "partiallyMigrated": 0,
-      "unreviewed": 200,
+      "terminal": 312,
+      "partiallyMigrated": 9,
+      "unreviewed": 25,
       "resolutionCounts": {
-        "UNREVIEWED": 200,
-        "PARTIALLY_MIGRATED": 0,
+        "UNREVIEWED": 25,
+        "PARTIALLY_MIGRATED": 9,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 5,
-        "MIGRATED": 15,
-        "MODERN_REPLACEMENT": 0,
-        "PHASE_13_COMPAT": 126
+        "MIGRATED": 152,
+        "MODERN_REPLACEMENT": 37,
+        "PHASE_13_COMPAT": 118
       }
     },
     "items": {
@@ -201,16 +201,16 @@
     },
     "assets": {
       "inventory": 20139,
-      "terminal": 678,
+      "terminal": 676,
       "partiallyMigrated": 0,
-      "unreviewed": 19461,
+      "unreviewed": 19463,
       "resolutionCounts": {
-        "UNREVIEWED": 19461,
+        "UNREVIEWED": 19463,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 3,
-        "MODERN_REPLACEMENT": 675,
+        "MODERN_REPLACEMENT": 673,
         "PHASE_13_COMPAT": 0
       }
     }

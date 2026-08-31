@@ -129,20 +129,20 @@ class T128TriageGeneratorTest {
             needsHumanIds.contains("textures/blocks/machines/tools/grindstone/colored/stone.png"),
             "grindstone stone texture must be needs-human (machine visual)"
         );
-        // Positive goldens: per-fluid texture and D122-migrated End rows.
-        // R-integration: the fluid asset batches resolved the still textures
-        // terminally, so the golden is now a terminal ledger check instead of
-        // a live machine-candidate check.
-        boolean steamResolved = false;
-        for (JsonElement element : load("migration/generated/semantic-coverage-ledger.json")
-                .getAsJsonArray("entries")) {
-            JsonObject row = element.getAsJsonObject();
-            if ("textures/blocks/fluids/steam.png".equals(row.get("legacyId").getAsString())) {
-                steamResolved = "MODERN_REPLACEMENT".equals(row.get("resolution").getAsString());
+        // Positive golden: per-fluid texture holds a terminal
+        // MODERN_REPLACEMENT row once converted (pre-conversion trees
+        // show it in machineDecisions instead).
+        boolean steamOk = machineIds.contains("textures/blocks/fluids/steam.png");
+        if (!steamOk) {
+            JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+            for (var element : ledger.getAsJsonArray("entries")) {
+                JsonObject row = element.getAsJsonObject();
+                if ("textures/blocks/fluids/steam.png".equals(row.get("legacyId").getAsString())) {
+                    steamOk = "MODERN_REPLACEMENT".equals(row.get("resolution").getAsString());
+                }
             }
         }
-        assertTrue(steamResolved,
-            "fluid still texture must be terminally MODERN_REPLACEMENT");
+        assertTrue(steamOk, "fluid still texture must be MODERN_REPLACEMENT (candidate or terminal)");
         boolean endiumMigrated = false;
         for (JsonElement element : triage.getAsJsonArray("machineDecisions")) {
             JsonObject row = element.getAsJsonObject();

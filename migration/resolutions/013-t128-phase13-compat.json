@@ -125,16 +125,6 @@
       ]
     },
     {
-      "sourceEntryKey": "worldgen/end.bumblehives-3115a765fa01404a",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-end.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L637) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
       "sourceEntryKey": "worldgen/erebus.bumblehives-a485dc092e99f114",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
@@ -185,30 +175,10 @@
       ]
     },
     {
-      "sourceEntryKey": "worldgen/nether.bumblehives-c59a6c74a56c781c",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row bh-nether.bumblehives (bumble-hive-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L636) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
       "sourceEntryKey": "worldgen/ore.bedrock.adamantine-530b18fa9c8458b4",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
       "evidence": "T127G adjudication row boax-ore.bedrock.adamantine (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L768) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.ancientdebris-7bd97dda42832b23",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row boax-ore.bedrock.ancientdebris (bedrock-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L764) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -316,11 +286,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.large.naquadah-6431e588ce75e6cf",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.naquadah (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L918) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_large_veins",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_large_veins); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndLargeOreVeinsTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -346,11 +317,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.large.trinium-739641af1d4df999",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row lvax-ore.large.trinium (large-vein-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L919) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_large_veins",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_large_veins); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndLargeOreVeinsTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -369,16 +341,6 @@
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
       "evidence": "T127G adjudication row smallax-ore.small.ambrosium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L846) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.ancientdebris-efe94575b134ac7c",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row cond-ore.small.ancientdebris (conditional-gated-small-ore, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L852) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -436,21 +398,23 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.coltan-50ea6e7762e8a220",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.coltan (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L836) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
     {
       "sourceEntryKey": "worldgen/ore.small.cooperite-b334558e0360ee89",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.cooperite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L840) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -546,11 +510,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.iridium-a34b4fc55ab60588",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.iridium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L838) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -566,11 +531,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.naquadah-e01e240701844611",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.naquadah (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L841) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -596,11 +562,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.platinum-a422894855890b24",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.platinum (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L837) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -616,11 +583,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.sperrylite-b2e404b0f0593cb0",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.sperrylite (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L839) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -636,11 +604,12 @@
     },
     {
       "sourceEntryKey": "worldgen/ore.small.trinium-e2e31540e204b6bd",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row smallax-ore.small.trinium (small-ore-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L842) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "gt6modern:end_small_ores",
+      "decision": "D122",
+      "evidence": "The End (GEN_END/ORE_END) slice of this registration migrated in D122 (gt6modern:end_small_ores); the remaining foreign-dimension memberships (Mars/Planets/Asteroids/Alfheim/Aether etc.) stay pending per the T127G ledger - partial, not terminal PHASE_13 (R4 critical fix).",
       "testEvidence": [
-        "T128TriageGeneratorTest",
+        "EndSmallOresTest",
         "T128CandidateReview2Test"
       ]
     },
@@ -679,16 +648,6 @@
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
       "evidence": "T127G adjudication row sr-planet.rocks (surface-rocks-non-overworld, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L628) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/stonelayers-f9fb977b7a0b556e",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "T127G adjudication row ss-stonelayers (foreign-dim-membership-umbrella, legacy src/main/java/gregtech/loaders/b/Loader_Worldgen.java L59) already rules PHASE_13_COMPAT with recorded rationale; this row mirrors that human ruling into the T128 ledger terminal state. Audited T128-CANDIDATE-REVIEW-2 (20/20 sample, seed 20260832).",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1158,7 +1117,7 @@
       "sourceEntryKey": "worldgen/worldgenaetherrocks-21bf913efdc659d8",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAetherRocks lives in the foreign-dimension package aether (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenAetherRocks lives in the foreign-dimension package aether (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1168,27 +1127,7 @@
       "sourceEntryKey": "worldgen/worldgenalfheimrocks-5b2f8da8216d2af0",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenAlfheimRocks lives in the foreign-dimension package alfheim (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenbeacon-6f5941b11372737d",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenBeacon lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgencenterbiomes-2f361eb7651072e4",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenCenterBiomes lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenAlfheimRocks lives in the foreign-dimension package alfheim (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1198,7 +1137,7 @@
       "sourceEntryKey": "worldgen/worldgenerebusrocks-8eae8c68ffc19862",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenErebusRocks lives in the foreign-dimension package erebus (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenErebusRocks lives in the foreign-dimension package erebus (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1208,7 +1147,7 @@
       "sourceEntryKey": "worldgen/worldgenmarsrocks-49a83b9184f2b92d",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMarsRocks lives in the foreign-dimension package mars (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenMarsRocks lives in the foreign-dimension package mars (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1218,17 +1157,7 @@
       "sourceEntryKey": "worldgen/worldgenmoonrocks-628cc4c9868cfafb",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenMoonRocks lives in the foreign-dimension package moon (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgennexus-8cc43f399f3c0857",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenNexus lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenMoonRocks lives in the foreign-dimension package moon (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
@@ -1238,27 +1167,7 @@
       "sourceEntryKey": "worldgen/worldgenplanetrocks-3f682c1f5f73405f",
       "resolution": "PHASE_13_COMPAT",
       "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenPlanetRocks lives in the foreign-dimension package planets (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenstreets-ee5a40e8dedb14ca",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenStreets lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
-      "testEvidence": [
-        "T128TriageGeneratorTest",
-        "T128CandidateReview2Test"
-      ]
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentesting-e69ced2ba3e8566f",
-      "resolution": "PHASE_13_COMPAT",
-      "decision": "T128-TRIAGE-2",
-      "evidence": "Worldgen class WorldgenTesting lives in the foreign-dimension package center (pinned legacy tree, full-census verified 11/11 in T128-CANDIDATE-REVIEW-1); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
+      "evidence": "Worldgen class WorldgenPlanetRocks lives in the foreign-dimension package planets (pinned legacy tree, full-census verified 6/6 at the R5 head (the center package left the foreign set via the D123 rule; 11/11 was the pre-R5 census)); foreign-dimension implementations stay phase-13 scope per the recorded stance.",
       "testEvidence": [
         "T128TriageGeneratorTest",
         "T128CandidateReview2Test"
