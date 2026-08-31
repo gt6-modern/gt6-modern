@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-assets-material-crushed-tiny",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "entries": [
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny_overlay.png-76d6af2ef0f656da",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny.png-79b7b71f72959210",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny_overlay.png-7a4c83d142d8ed62",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny.png-3739405fd79da776",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny_overlay.png-8c9ebc1782da10af",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny.png-772bbfdfc5256b6c",
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ]
+    }
+  ]
+}

@@ -38,7 +38,9 @@ import java.util.TreeSet;
  * positive chance do, because progression-wise a repeatable machine makes any
  * positive chance a guaranteed long-run source. Machine availability and
  * energy wiring are deliberately NOT modeled: the closure answers graph
- * reachability of materials/fluids only.</p>
+ * reachability of materials/fluids only. Runtime rule carriers are counted
+ * explicitly but are not converted into fake static graph rows: their
+ * material-set expansion is dynamic and is reported separately.</p>
  */
 public final class ProgressionReachabilityChecker {
     private static final String OUTPUT_JSON = "migration/generated/progression-report.json";
@@ -115,7 +117,14 @@ public final class ProgressionReachabilityChecker {
     record ItemOutput(String node, long count, long chanceBp) {
     }
 
-    record RecipeSet(List<GraphRecipe> recipes, Map<String, String> initialItems) {
+    record RuntimeCarrier(String runtimeRecipe, String batchId, String kind, int ruleCount) {
+    }
+
+    record RecipeSet(
+        List<GraphRecipe> recipes,
+        List<RuntimeCarrier> runtimeCarriers,
+        Map<String, String> initialItems
+    ) {
     }
 
     /** Loads every reviewed recipe batch plus the core starter recipe. */
@@ -126,6 +135,7 @@ public final class ProgressionReachabilityChecker {
             batchFiles = stream.filter(path -> path.getFileName().toString().endsWith(".json")).sorted().toList();
         }
         List<GraphRecipe> recipes = new ArrayList<>();
+        List<RuntimeCarrier> runtimeCarriers = new ArrayList<>();
         for (Path batchFile : batchFiles) {
             JsonObject batch = JsonParser.parseString(
                 Files.readString(batchFile, StandardCharsets.UTF_8)).getAsJsonObject();
@@ -134,6 +144,32 @@ public final class ProgressionReachabilityChecker {
             boolean hasAny = !readArray(batch, "recipes").isEmpty()
                 || !readArray(batch, "fluidRecipes").isEmpty()
                 || !readArray(batch, "generalizedRecipes").isEmpty();
+            if ("handler-rules".equals(kind)) {
+                if (hasAny) {
+                    throw new IllegalStateException(
+                        "Handler-rule batch " + batchId + " must not carry static recipe arrays");
+                }
+                JsonArray handlerRules = readArray(batch, "handlerRules");
+                if (handlerRules.isEmpty() || !batch.has("runtimeRecipe")
+                        || batch.get("runtimeRecipe").getAsString().isBlank()) {
+                    throw new IllegalStateException(
+                        "Handler-rule batch " + batchId + " lacks runtime carrier metadata");
+                }
+                Set<String> sourceKeys = new TreeSet<>();
+                Set<Integer> sourceLines = new TreeSet<>();
+                for (var element : handlerRules) {
+                    JsonObject rule = element.getAsJsonObject();
+                    if (!sourceKeys.add(rule.get("sourceEntryKey").getAsString())
+                            || !sourceLines.add(rule.get("sourceLine").getAsInt())) {
+                        throw new IllegalStateException(
+                            "Handler-rule batch " + batchId + " has duplicate source identity");
+                    }
+                }
+                runtimeCarriers.add(new RuntimeCarrier(
+                    batch.get("runtimeRecipe").getAsString(), batchId, kind, handlerRules.size()
+                ));
+                continue;
+            }
             if (!hasAny) {
                 if (kind != null) {
                     throw new IllegalStateException(
@@ -159,7 +195,13 @@ public final class ProgressionReachabilityChecker {
             }
         }
         recipes.add(bronzeStarter());
-        return new RecipeSet(List.copyOf(recipes), INITIAL_ITEMS);
+        Set<String> carrierIds = new TreeSet<>();
+        runtimeCarriers.forEach(carrier -> {
+            if (!carrierIds.add(carrier.runtimeRecipe())) {
+                throw new IllegalStateException("Duplicate runtime recipe carrier: " + carrier.runtimeRecipe());
+            }
+        });
+        return new RecipeSet(List.copyOf(recipes), List.copyOf(runtimeCarriers), INITIAL_ITEMS);
     }
 
     private static JsonArray readArray(JsonObject batch, String member) {
@@ -544,9 +586,14 @@ public final class ProgressionReachabilityChecker {
         report.addProperty("schemaVersion", 1);
         report.addProperty("legacyCommit", legacyCommit);
         report.addProperty("generatedBy", "ProgressionReachabilityChecker");
-        report.addProperty("migratedRecipeTotal", set.recipes().size());
+        int runtimeRuleCount = set.runtimeCarriers().stream().mapToInt(RuntimeCarrier::ruleCount).sum();
+        report.addProperty("migratedRecipeTotal", set.recipes().size() + runtimeRuleCount);
+        report.addProperty("progressionModeledRecipeTotal", set.recipes().size());
+        report.addProperty("runtimeCarrierCount", set.runtimeCarriers().size());
+        report.addProperty("runtimeRuleCount", runtimeRuleCount);
         report.addProperty("reachableRecipeCount", reachableCount);
         report.addProperty("unreachableRecipeCount", set.recipes().size() - reachableCount);
+        report.addProperty("progressionUnmodeledRuntimeRuleCount", runtimeRuleCount);
 
         JsonObject assumptions = new JsonObject();
         JsonObject initial = new JsonObject();
@@ -562,8 +609,20 @@ public final class ProgressionReachabilityChecker {
             + " slots) are ignored; only count > 0 inputs are required");
         assumptions.addProperty("outOfScope", "machine availability, energy wiring and multi-block"
             + " structure requirements are not modeled: this closure answers graph reachability of"
-            + " materials/fluids only");
+            + " materials/fluids only; dynamic runtime rule carriers are counted separately and are"
+            + " not expanded into invented static graph recipes");
         report.add("assumptions", assumptions);
+
+        JsonObject runtimeCarriers = new JsonObject();
+        for (RuntimeCarrier carrier : set.runtimeCarriers()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("batch", carrier.batchId());
+            entry.addProperty("kind", carrier.kind());
+            entry.addProperty("ruleCount", carrier.ruleCount());
+            entry.addProperty("progressionMode", "UNMODELED_DYNAMIC_MATERIAL_SET");
+            runtimeCarriers.add(carrier.runtimeRecipe(), entry);
+        }
+        report.add("runtimeCarriers", runtimeCarriers);
 
         JsonObject counts = new JsonObject();
         unreachableByCause.forEach(counts::addProperty);
