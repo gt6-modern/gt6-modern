@@ -297,15 +297,15 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','TigerEyeBlue','TigerEyeBlack','TigerIron','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $modernPathOverrides = @{
   OnyxRed = 'onyx_red'
   OnyxBlack = 'onyx_black'
+  TigerEyeBlue = 'hawk_s_eye'
 }
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
-  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }
-  if ($registeredSyms -contains $m.sym) {
+  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }  if ($registeredSyms -contains $m.sym) {
     $regCount++
     if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
   } else {
@@ -314,7 +314,7 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials across all four gem slices' $regCount 34
+Assert-Count 'registered flag materials across all four gem slices + tiger-eye B' $regCount 37
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
 # --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
@@ -365,8 +365,21 @@ Assert-Count 'Aventurine-A migrated rows' $aventurineARows.Count 3
 Assert-Count 'Aventurine-A exact fm ids' @($aventurineARows | Where-Object {
   $_.id -in @('fm-aventurinebrown','fm-aventurineyellow','fm-aventurinegreen')
 }).Count 3
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 27
-
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 24
+foreach ($g in @('TigerEyeBlue','TigerEyeBlack','TigerIron')) {
+  $hit = @($census | Where-Object { $_.sym -eq $g })
+  Assert-Count ("census entry " + $g) $hit.Count 1
+  $modernPath = if ($modernPathOverrides.ContainsKey($g)) {
+    $modernPathOverrides[$g]
+  } else {
+    ($hit[0].name.ToLower() -replace ' ', '_')
+  }
+  $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B"
+  $it.unlockMaterial = $modernPath
+  $it.modernRef = 'TigerEyeBMaterials + OverworldSmallOres'
+  $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-TIGER-EYE-B'
+  $items.Add($it)
+}
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
   @{ sym='FluoriteWhite';       line=239; unlock='fluorite_white' },
@@ -684,6 +697,7 @@ Assert-Count 'MIGRATED_NOW total after gem slices, bush/small-ore/D091 floor rec
 Assert-Count 'DEFERRED-MATERIAL total after all four gem slices and D118' $byRuling['DEFERRED-MATERIAL'] 38
 Assert-Count 'DEFERRED-MACHINE total after bush, small-ore, D091 floor and stone-layer indicator reconciliation with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 3
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End reclassification and L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
+origin/main
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 

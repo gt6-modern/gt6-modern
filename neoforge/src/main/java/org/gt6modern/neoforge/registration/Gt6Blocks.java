@@ -1221,10 +1221,13 @@ public final class Gt6Blocks {
         // 506 + 194 = 700.
         // Jade/Onyx, Aventurine-A and warm Jasper each add three host
         // pairs (+12 each); the alt-host closure adds the gravel/sand
-        // alternates: measured 730 across all four gem slices.
-        if (ORE_BLOCKS.size() != 736) {
+        // alternates: measured 730 across all four gem slices; tiger-eye batch B adds three
+        // host pairs and three stone/deepslate small pairs (+12) plus three
+        // more producer primaries in the alt-host closure (+6 carriers):
+        // 736 + 18 = 754.
+        if (ORE_BLOCKS.size() != 754) {
             throw new IllegalStateException(
-                "Expected 736 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 754 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

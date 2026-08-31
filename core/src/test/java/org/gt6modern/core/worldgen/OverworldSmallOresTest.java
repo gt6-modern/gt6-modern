@@ -17,7 +17,8 @@ import org.junit.jupiter.api.Test;
  * T127G task 6 (D092) + task 11 (D098): the 66 Overworld unconditional
  * small-ore definitions (37 fixed registrations of Loader_Worldgen.java
  * L800-L835, L848 plus the L875 nikolite entry and the 28 registered
- * GEN_GEMS loop expansions of L878) locked verbatim with the D092
+ * GEN_GEMS loop expansions of L878, including tiger-eye batch B) locked
+ * verbatim with the D092
  * Y remap, plus the per-chunk planning semantics.
  */
 class OverworldSmallOresTest {
@@ -25,8 +26,8 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(72, definitions.size());
-        assertEquals(72, definitions.size());
+        assertEquals(75, definitions.size());
+        assertEquals(75, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -80,7 +81,8 @@ class OverworldSmallOresTest {
             "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
             "orange_sapphire", "yellow_sapphire", "jade", "aquamarine", "morganite",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
-            "maxixe", "onyx_red", "onyx_black", "ocean_jasper", "rainforest_jasper",
+            "maxixe", "onyx_red", "onyx_black", "hawk_s_eye", "black_eye", "tiger_iron",
+            "ocean_jasper", "rainforest_jasper",
             "brown_aventurine", "yellow_aventurine", "green_aventurine", "almandine", "andradite",
             "grossular", "pyrope", "spessartine", "uvarovite"
         };
@@ -119,8 +121,8 @@ class OverworldSmallOresTest {
         // plus the 28 GEN_GEMS amount-1 entries = 179.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(185, planned.size());
-        assertEquals(185, planned.size());
+        assertEquals(188, planned.size());
+        assertEquals(188, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;
