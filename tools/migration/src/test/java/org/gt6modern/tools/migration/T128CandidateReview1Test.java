@@ -2,6 +2,7 @@
 package org.gt6modern.tools.migration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -10,76 +11,102 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
- * T128-CANDIDATE-REVIEW-1 (R2) locks: after the #53 R2 path-ownership fix,
- * the audited MODERN_REPLACEMENT conversion batch
- * (012-t128-modern-replacement.json, decision T128-TRIAGE-1) carries
- * exactly 75 rows - the original 241 minus the 166 systematic misjudgments
- * (82+82 materialicons form-set overlay pairs misread as prefix+material,
- * and the 2 grindstone machine-art textures misread via the Stone symbol).
- * The removed rows return to needs-human under their path owners.
+ * T128-CANDIDATE-REVIEW-1 (R5) fail-closed oracles: the conversion batch
+ * (012-t128-modern-replacement.json, decision T128-TRIAGE-1) is locked as
+ * the EXACT 73-key set - 33 fluid-texture rows with real fluid-sprite
+ * evidence (FluidTypeClientExtensionTest) and 40 StarterRecipeMaps rows -
+ * plus the misjudgment-class exclusions.
  */
 class T128CandidateReview1Test {
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
 
+    private static final String BATCH = "t128-modern-replacement-1";
+
     @Test
-    void conversionBatchCarriesExactlyTheAudited75Rows() throws IOException {
-        JsonObject summary = load("migration/generated/semantic-coverage-summary.json");
-        assertTrue(summary.get("unreviewedEntryCount").getAsInt() <= 21_865);
-        assertEquals(110, summary.getAsJsonObject("resolutionCounts")
-            .get("MODERN_REPLACEMENT").getAsInt());
-        int triaged = 0;
+    void batchIsExactlySeventyThreeRowsInAFortyThirtyThreeSplit() throws IOException {
+        Set<String> keys = new HashSet<>();
+        int fluidRows = 0;
+        int mapRows = 0;
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
-            if ("T128-TRIAGE-1".equals(orEmpty(row, "decision"))
-                    && "MODERN_REPLACEMENT".equals(row.get("resolution").getAsString())) {
-                triaged++;
-                assertTrue(row.has("target") && row.has("evidence"));
+            if (row.has("reviewSource") && BATCH.equals(row.get("reviewSource").getAsString())) {
+                keys.add(row.get("sourceEntryKey").getAsString());
+                assertEquals("MODERN_REPLACEMENT", row.get("resolution").getAsString());
+                String target = row.get("target").getAsString();
+                if (target.startsWith("gt6modern:generated_asset_system/")) {
+                    fluidRows++;
+                    // Real fluid-sprite evidence (R5): D101 citations replaced.
+                    assertTrue(row.get("evidence").getAsString().contains("FluidTypeClientExtensionTest"),
+                        "fluid rows must cite the real sprite/tint test: " + target);
+                    assertTrue(row.getAsJsonArray("testEvidence").toString()
+                        .contains("FluidTypeClientExtensionTest"));
+                } else if (target.startsWith("gt6modern:recipe_map/")) {
+                    mapRows++;
+                } else {
+                    throw new IllegalStateException("unexpected target: " + target);
+                }
             }
         }
-        assertEquals(75, triaged, "the R2-audited conversion batch carries 75 rows");
+        assertEquals(73, keys.size(), "exact key count, no extra rows");
+        assertEquals(33, fluidRows, "33 fluid-texture rows");
+        assertEquals(40, mapRows, "40 StarterRecipeMaps rows");
     }
 
     @Test
-    void triageNoLongerListsModernReplacementCandidates() throws IOException {
-        JsonObject triage = load("migration/generated/t128-triage.json");
-        assertTrue(triage.getAsJsonObject("summary").getAsJsonObject("bySuggestedTerminal")
-            .get("CANDIDATE_MODERN_REPLACEMENT") == null,
-            "converted rows must leave the candidate lists entirely"
+    void r5FluidTargetsAreTheExactThirtyThreeSet() throws IOException {
+        Set<String> expected = Set.of(
+            "aerotheum","biomass","blaze","butane","concrete","creosote","cryotheum",
+            "diesel","ethanol","ethylene","fuel","glass","glue","helium_3","honey",
+            "honeydew","ice","indigo","kerosine","latex","lubricant","mercury","milk",
+            "oil","petrol","petrotheum","plastic","propane","propylene","pyrotheum",
+            "steam","tea","molten_lithium"
         );
+        Set<String> actual = new HashSet<>();
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            if (row.has("reviewSource") && BATCH.equals(row.get("reviewSource").getAsString())
+                    && row.get("target").getAsString().startsWith("gt6modern:generated_asset_system/")) {
+                actual.add(row.get("target").getAsString()
+                    .substring("gt6modern:generated_asset_system/".length()));
+            }
+        }
+        assertEquals(expected, actual, "exact fluid-target set (R4 corrections included)");
     }
 
-    /**
-     * R2 golden locks: none of the known systematic misjudgment classes
-     * (materialicons form-set files, machine-domain textures) may appear
-     * as a converted MODERN_REPLACEMENT row of this batch.
-     */
+    @Test
+    void r5MapTargetsCoverExactlyFortyStarterRecipeMaps() throws IOException {
+        Set<String> actual = new HashSet<>();
+        JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
+        for (var element : ledger.getAsJsonArray("entries")) {
+            JsonObject row = element.getAsJsonObject();
+            if (row.has("reviewSource") && BATCH.equals(row.get("reviewSource").getAsString())
+                    && row.get("target").getAsString().startsWith("gt6modern:recipe_map/")) {
+                actual.add(row.get("target").getAsString()
+                    .substring("gt6modern:recipe_map/".length()));
+            }
+        }
+        assertEquals(40, actual.size(), "40 distinct StarterRecipeMaps ids");
+    }
+
     @Test
     void r2GoldenNoSystematicMisjudgmentClassConverted() throws IOException {
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         for (var element : ledger.getAsJsonArray("entries")) {
             JsonObject row = element.getAsJsonObject();
-            if ("T128-TRIAGE-1".equals(orEmpty(row, "decision"))) {
+            if (row.has("decision") && "T128-TRIAGE-1".equals(row.get("decision").getAsString())) {
                 String legacyId = row.get("legacyId").getAsString();
-                assertTrue(
-                    !legacyId.contains("materialicons/"),
-                    () -> "form-set file must not be converted: " + legacyId
-                );
-                assertTrue(
-                    !legacyId.contains("/machines/"),
-                    () -> "machine-domain texture must not be converted: " + legacyId
-                );
+                assertFalse(legacyId.contains("materialicons/"), () -> legacyId);
+                assertFalse(legacyId.contains("/machines/"), () -> legacyId);
+                assertFalse(legacyId.contains("textures/model/"), () -> legacyId);
             }
         }
-    }
-
-    private static String orEmpty(JsonObject object, String member) {
-        return object.has(member) && object.get(member).isJsonPrimitive()
-            ? object.get(member).getAsString()
-            : "";
     }
 
     private static JsonObject load(String relative) throws IOException {

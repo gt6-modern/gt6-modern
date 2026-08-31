@@ -6,23 +6,62 @@
     "adjudication": "migration/generated/t127g-deferred-adjudication.json",
     "materialCatalog": "migration/generated/material-catalog.json",
     "machineCatalog": "migration/generated/machine-catalog.json",
-    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java"
+    "recipeMaps": "core/src/main/java/org/gt6modern/core/recipe/StarterRecipeMaps.java",
+    "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21728,
-    "machineDecided": 2,
-    "needsHuman": 21726,
+    "unreviewedTotal": 21555,
+    "machineDecided": 12,
+    "needsHuman": 21543,
     "bySuggestedTerminal": {
-      "CANDIDATE_MIGRATED": 2
+      "CANDIDATE_INTENTIONAL_DROP": 5,
+      "CANDIDATE_MIGRATED": 2,
+      "CANDIDATE_PHASE_13_COMPAT": 5
     },
     "needsHumanByCategory": {
-      "assets": 20104,
+      "assets": 20106,
       "entities": 4,
       "recipes": 1420,
-      "worldgen": 198
+      "worldgen": 13
     }
   },
   "machineDecisions": [
+    {
+      "sourceEntryKey": "worldgen/end.bumblehives-3115a765fa01404a",
+      "category": "worldgen",
+      "legacyId": "end.bumblehives",
+      "kind": "worldgen-registration:WorldgenHives",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "bh-end.bumblehives"
+    },
+    {
+      "sourceEntryKey": "worldgen/nether.bumblehives-c59a6c74a56c781c",
+      "category": "worldgen",
+      "legacyId": "nether.bumblehives",
+      "kind": "worldgen-registration:WorldgenHives",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "bh-nether.bumblehives"
+    },
+    {
+      "sourceEntryKey": "worldgen/ore.bedrock.ancientdebris-7bd97dda42832b23",
+      "category": "worldgen",
+      "legacyId": "ore.bedrock.ancientdebris",
+      "kind": "worldgen-registration:WorldgenOresBedrock",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "boax-ore.bedrock.ancientdebris"
+    },
+    {
+      "sourceEntryKey": "worldgen/ore.small.ancientdebris-efe94575b134ac7c",
+      "category": "worldgen",
+      "legacyId": "ore.small.ancientdebris",
+      "kind": "worldgen-registration:WorldgenOresSmall",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "cond-ore.small.ancientdebris"
+    },
     {
       "sourceEntryKey": "worldgen/ore.small.endium-61bb906072000a95",
       "category": "worldgen",
@@ -40,6 +79,60 @@
       "suggestedTerminal": "CANDIDATE_MIGRATED",
       "rule": "t127g-adjudication",
       "evidence": "smallax-ore.small.sugilite"
+    },
+    {
+      "sourceEntryKey": "worldgen/stonelayers-f9fb977b7a0b556e",
+      "category": "worldgen",
+      "legacyId": "stonelayers",
+      "kind": "worldgen-registration:WorldgenStoneLayers",
+      "suggestedTerminal": "CANDIDATE_PHASE_13_COMPAT",
+      "rule": "t127g-adjudication",
+      "evidence": "ss-stonelayers"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgenbeacon-6f5941b11372737d",
+      "category": "worldgen",
+      "legacyId": "WorldgenBeacon",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgencenterbiomes-2f361eb7651072e4",
+      "category": "worldgen",
+      "legacyId": "WorldgenCenterBiomes",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgennexus-8cc43f399f3c0857",
+      "category": "worldgen",
+      "legacyId": "WorldgenNexus",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgenstreets-ee5a40e8dedb14ca",
+      "category": "worldgen",
+      "legacyId": "WorldgenStreets",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
+    },
+    {
+      "sourceEntryKey": "worldgen/worldgentesting-e69ced2ba3e8566f",
+      "category": "worldgen",
+      "legacyId": "WorldgenTesting",
+      "kind": "worldgen-class",
+      "suggestedTerminal": "CANDIDATE_INTENTIONAL_DROP",
+      "rule": "d123-center-structure",
+      "evidence": "D123"
     }
   ],
   "needsHuman": [
@@ -140685,77 +140778,91 @@
       "category": "assets",
       "legacyId": "textures/model/BrainTech.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-crazy.png-07983e804482117e",
       "category": "assets",
       "legacyId": "textures/model/Crazy.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-dev.png-172e1fb5eb61df34",
       "category": "assets",
       "legacyId": "textures/model/Dev.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-gold.png-877f1a397a18ddee",
+      "category": "assets",
+      "legacyId": "textures/model/Gold.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.colored.png-5572968479cce54c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-lootchest.plain.png-b6e3ef917f54ad31",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/lootchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.colored.png-baf0a08ecb19693c",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-metalchest.plain.png-d1019f7eb6b1f234",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/metalchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.colored.png-3e1e4b4b57ef87d3",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.colored.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-gt.multitileentity-woodchest.plain.png-947cb06099849e19",
       "category": "assets",
       "legacyId": "textures/model/gt.multitileentity/woodchest.plain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-mrbrain.png-ba1c6eb4c50cd6da",
       "category": "assets",
       "legacyId": "textures/model/MrBrain.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
+    },
+    {
+      "sourceEntryKey": "assets/textures-model-silver.png-f9d1373561afe2eb",
+      "category": "assets",
+      "legacyId": "textures/model/Silver.png",
+      "kind": "asset-file",
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-model-sus.png-6384efb641429553",
       "category": "assets",
       "legacyId": "textures/model/Sus.png",
       "kind": "asset-file",
-      "reason": "texture stem does not match any migrated material/fluid/machine symbol (unmatched art surface: tool heads, machine art, decorations)"
+      "reason": "supporter player-model texture (textures/model/); not a material or fluid asset - owned by the player cosmetics surface"
     },
     {
       "sourceEntryKey": "assets/textures-random-rainbow.png-46447557d1549915",
@@ -150740,367 +150847,10 @@
       "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
     },
     {
-      "sourceEntryKey": "worldgen/atum.stone.-72329882e569a3a9",
-      "category": "worldgen",
-      "legacyId": "atum.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/erebus.stone.-b606f8aa981d52ee",
-      "category": "worldgen",
-      "legacyId": "erebus.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/log.dry-559ce3bdfa10dff4",
-      "category": "worldgen",
-      "legacyId": "log.dry",
-      "kind": "worldgen-registration:WorldgenLogDry",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/log.frozen-8cfa2dff0fe34920",
-      "category": "worldgen",
-      "legacyId": "log.frozen",
-      "kind": "worldgen-registration:WorldgenLogFrozen",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/log.mossy-bcf037236017ef32",
-      "category": "worldgen",
-      "legacyId": "log.mossy",
-      "kind": "worldgen-registration:WorldgenLogMossy",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/log.rotten-9f398937cb4b240e",
-      "category": "worldgen",
-      "legacyId": "log.rotten",
-      "kind": "worldgen-registration:WorldgenLogRotten",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/nether.stone.-b6dce7549fb4f5db",
-      "category": "worldgen",
-      "legacyId": "nether.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ocean.prismacorals-4c005fd48a21f020",
-      "category": "worldgen",
-      "legacyId": "ocean.prismacorals",
-      "kind": "worldgen-registration:WorldgenDeepOcean",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ocean.seawater-d9a817ace0aaa03c",
-      "category": "worldgen",
-      "legacyId": "ocean.seawater",
-      "kind": "worldgen-registration:WorldgenOcean",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.bastnasite-cef7a8b3e9dc7f2a",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.bastnasite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.bauxite-d357ac060378a21c",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.bauxite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.cassiterite-f83ec05c98475471",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.cassiterite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.chalcopyrite-05c7124921b944ca",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.chalcopyrite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.coal-683dd75d18fdba31",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.coal",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.cooperite-6151d5bf361d829d",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.cooperite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.copper-152fe3e634b0fe1d",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.copper",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
       "sourceEntryKey": "worldgen/ore.bedrock.custom-e1c1b57d1d8993b5",
       "category": "worldgen",
       "legacyId": "ore.bedrock.custom",
       "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.diamond-25dd089d076b6f42",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.diamond",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.ferberite-64adf7fddda53544",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.ferberite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.galena-fdb97eca7a73d815",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.galena",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.gold.a-8bf943a1aee328ad",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.gold.a",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.gold.b-d69263cd52b9835d",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.gold.b",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.graphite-295251a6723d9f65",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.graphite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.hematite-67ce0d121aead7e7",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.hematite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.hexorium-fcdfc1a70de265ef",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.hexorium",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.huebnerite-1cb9405d17c9a4c5",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.huebnerite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.monazite-baeb7c89a40339d7",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.monazite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.pentlandite-d25e6f194cf9553d",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.pentlandite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.pinalite-771bebdd82fc43fa",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.pinalite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.pitchblende-a7cf98e090228b2a",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.pitchblende",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.powellite-3243deed15787098",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.powellite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.redstone-e268f944603c413e",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.redstone",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.russelite-c5885824738df5ea",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.russelite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.saltpeter-6a8f353e57c76d04",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.saltpeter",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.scheelite-61fab8e83a7f2cc3",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.scheelite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.smithsonite-7fcdf4359ac83c34",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.smithsonite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.sphalerite-53ed20e0bf68a96e",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.sphalerite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.stibnite-3173f8c8a40b8855",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.stibnite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.stibnite-7f448c04c825b39a",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.stibnite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.stolzite-32dc612eda4695c2",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.stolzite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.tungstate-67038b322633184f",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.tungstate",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.uraninite-0533d750b25b14d9",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.uraninite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.vanadium-20a4d0df2d64767d",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.vanadium",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.bedrock.wolframite-6479cb7665b999bf",
-      "category": "worldgen",
-      "legacyId": "ore.bedrock.wolframite",
-      "kind": "worldgen-registration:WorldgenOresBedrock",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.apatite-5d4e6276c9a90b07",
-      "category": "worldgen",
-      "legacyId": "ore.large.apatite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.asbestos-5e7e3f34f8056f12",
-      "category": "worldgen",
-      "legacyId": "ore.large.asbestos",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.bauxite-5fb1d37b15e860cc",
-      "category": "worldgen",
-      "legacyId": "ore.large.bauxite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.beryllium-c5835f147fce7a3d",
-      "category": "worldgen",
-      "legacyId": "ore.large.beryllium",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.beryllium2-06c470bd20003449",
-      "category": "worldgen",
-      "legacyId": "ore.large.beryllium2",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.cassiterite-c2bd7f4128bfef8f",
-      "category": "worldgen",
-      "legacyId": "ore.large.cassiterite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.coal-c4daab4887593b11",
-      "category": "worldgen",
-      "legacyId": "ore.large.coal",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.copper-228e4fd13f637c99",
-      "category": "worldgen",
-      "legacyId": "ore.large.copper",
-      "kind": "worldgen-registration:WorldgenOresLarge",
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
@@ -151111,436 +150861,9 @@
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
-      "sourceEntryKey": "worldgen/ore.large.diamond-99b093a60d012de3",
-      "category": "worldgen",
-      "legacyId": "ore.large.diamond",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.galena-4eb96345013e366d",
-      "category": "worldgen",
-      "legacyId": "ore.large.galena",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.garnet-511d86df668ea010",
-      "category": "worldgen",
-      "legacyId": "ore.large.garnet",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.gold-572129bd37361f34",
-      "category": "worldgen",
-      "legacyId": "ore.large.gold",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.iodinesalt-a491253bf58d14db",
-      "category": "worldgen",
-      "legacyId": "ore.large.iodinesalt",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.iron-d9e741e9b643aa14",
-      "category": "worldgen",
-      "legacyId": "ore.large.iron",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.lapis-a35e988d2bae8e20",
-      "category": "worldgen",
-      "legacyId": "ore.large.lapis",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.lignite-ad4e892854b68b3a",
-      "category": "worldgen",
-      "legacyId": "ore.large.lignite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.manganese-70f03b48005887dc",
-      "category": "worldgen",
-      "legacyId": "ore.large.manganese",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.molybdenum-299903ae5af00e51",
-      "category": "worldgen",
-      "legacyId": "ore.large.molybdenum",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.monazite-c78530b2c8801f8c",
-      "category": "worldgen",
-      "legacyId": "ore.large.monazite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.nickel-3510e47732aba672",
-      "category": "worldgen",
-      "legacyId": "ore.large.nickel",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.peridot-4a5651117ad21ec1",
-      "category": "worldgen",
-      "legacyId": "ore.large.peridot",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.pitchblende-3f8705e78585acc9",
-      "category": "worldgen",
-      "legacyId": "ore.large.pitchblende",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.platinum-abbda4668c434941",
-      "category": "worldgen",
-      "legacyId": "ore.large.platinum",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.quartz-c77d112e4c1f778d",
-      "category": "worldgen",
-      "legacyId": "ore.large.quartz",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.redstone-89679cd7f7e0bdd9",
-      "category": "worldgen",
-      "legacyId": "ore.large.redstone",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.rocksalt-15fc17d95b901455",
-      "category": "worldgen",
-      "legacyId": "ore.large.rocksalt",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.sapphire-28498cf4efc83e53",
-      "category": "worldgen",
-      "legacyId": "ore.large.sapphire",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.sapphire2-251875051afa3968",
-      "category": "worldgen",
-      "legacyId": "ore.large.sapphire2",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.tetrahedrite-4d691025154f9eee",
-      "category": "worldgen",
-      "legacyId": "ore.large.tetrahedrite",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.titanium-bf2433ec4faa3d91",
-      "category": "worldgen",
-      "legacyId": "ore.large.titanium",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.large.tungstate-df7283736a140db9",
-      "category": "worldgen",
-      "legacyId": "ore.large.tungstate",
-      "kind": "worldgen-registration:WorldgenOresLarge",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.-f5842d266807ecae",
-      "category": "worldgen",
-      "legacyId": "ore.small.",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.amber-ba06a9f3ea85561c",
-      "category": "worldgen",
-      "legacyId": "ore.small.amber",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.asbestos-5df9008afee71061",
-      "category": "worldgen",
-      "legacyId": "ore.small.asbestos",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.azurite-b60fa3b29fec2f54",
-      "category": "worldgen",
-      "legacyId": "ore.small.azurite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.bismuth-7bed63e3103470e2",
-      "category": "worldgen",
-      "legacyId": "ore.small.bismuth",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.borax-b192e7fe26db1b10",
-      "category": "worldgen",
-      "legacyId": "ore.small.borax",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.cassiterite-f18f0959e638b730",
-      "category": "worldgen",
-      "legacyId": "ore.small.cassiterite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.chalcopyrite-f90034c757c2fcaa",
-      "category": "worldgen",
-      "legacyId": "ore.small.chalcopyrite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.coal-45d91ea9394d6301",
-      "category": "worldgen",
-      "legacyId": "ore.small.coal",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.copper-bd40a2c42c964469",
-      "category": "worldgen",
-      "legacyId": "ore.small.copper",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.craponite-ec24f21fb03831b8",
-      "category": "worldgen",
-      "legacyId": "ore.small.craponite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
       "sourceEntryKey": "worldgen/ore.small.custom-34b9dfe066682e85",
       "category": "worldgen",
       "legacyId": "ore.small.custom",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.diamond-d8d41e25711a6435",
-      "category": "worldgen",
-      "legacyId": "ore.small.diamond",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.eudialyte-10e57b691598a668",
-      "category": "worldgen",
-      "legacyId": "ore.small.eudialyte",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.galena-221a5322dd25359e",
-      "category": "worldgen",
-      "legacyId": "ore.small.galena",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.garnierite-21d0d1c4b0fe54b8",
-      "category": "worldgen",
-      "legacyId": "ore.small.garnierite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.gold-35ebd59d391ff216",
-      "category": "worldgen",
-      "legacyId": "ore.small.gold",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.graphite-3abbda53449e5416",
-      "category": "worldgen",
-      "legacyId": "ore.small.graphite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.hematite-d08a74041bcf696c",
-      "category": "worldgen",
-      "legacyId": "ore.small.hematite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.lapis-9310b1978708ba2f",
-      "category": "worldgen",
-      "legacyId": "ore.small.lapis",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.lead-35f6157f11fc87c7",
-      "category": "worldgen",
-      "legacyId": "ore.small.lead",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.malachite-24c85497e9980a18",
-      "category": "worldgen",
-      "legacyId": "ore.small.malachite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.pentlandite-dbd60accbb67bcb1",
-      "category": "worldgen",
-      "legacyId": "ore.small.pentlandite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.pollucite-c83315245967de50",
-      "category": "worldgen",
-      "legacyId": "ore.small.pollucite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.pyrite-9e23520c0941d658",
-      "category": "worldgen",
-      "legacyId": "ore.small.pyrite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.pyrolusite-081f5dce05f2e337",
-      "category": "worldgen",
-      "legacyId": "ore.small.pyrolusite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.redcinnabar-adee546700edbe87",
-      "category": "worldgen",
-      "legacyId": "ore.small.redcinnabar",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.redstone-880248e5066951db",
-      "category": "worldgen",
-      "legacyId": "ore.small.redstone",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.rocksalt-87acf5791266a6e6",
-      "category": "worldgen",
-      "legacyId": "ore.small.rocksalt",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.salt-49a15a785bba7a9f",
-      "category": "worldgen",
-      "legacyId": "ore.small.salt",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.scheelite-d427599c0ce9964a",
-      "category": "worldgen",
-      "legacyId": "ore.small.scheelite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.silver-3d06d2b36553b02e",
-      "category": "worldgen",
-      "legacyId": "ore.small.silver",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.smithsonite-6c16c954a8c89ecb",
-      "category": "worldgen",
-      "legacyId": "ore.small.smithsonite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.sphalerite-8f9588256c1702c0",
-      "category": "worldgen",
-      "legacyId": "ore.small.sphalerite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.stibnite-073d8e6bf1692ca5",
-      "category": "worldgen",
-      "legacyId": "ore.small.stibnite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.sulfur-687c89140ef99654",
-      "category": "worldgen",
-      "legacyId": "ore.small.sulfur",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.tin-b8faf8672d6d95fa",
-      "category": "worldgen",
-      "legacyId": "ore.small.tin",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.zeolite-c06eea160d532f6d",
-      "category": "worldgen",
-      "legacyId": "ore.small.zeolite",
-      "kind": "worldgen-registration:WorldgenOresSmall",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/ore.small.zinc-11f727668db84aa4",
-      "category": "worldgen",
-      "legacyId": "ore.small.zinc",
       "kind": "worldgen-registration:WorldgenOresSmall",
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
@@ -151559,88 +150882,11 @@
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
-      "sourceEntryKey": "worldgen/overworld.fluid.gas.natural-af693b84ff6be8d3",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.gas.natural",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.lava-551b40ef9df09231",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.lava",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.oil.extraheavy-2fe3c660d28a1267",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.oil.extraheavy",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.oil.heavy-f8a7e4a046d5ebd9",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.oil.heavy",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.oil.light-441510d481b8989f",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.oil.light",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.oil.medium-670ba40d62387122",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.oil.medium",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.fluid.water-ba60078760330c56",
-      "category": "worldgen",
-      "legacyId": "overworld.fluid.water",
-      "kind": "worldgen-registration:WorldgenFluidSpring",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.rocks-4aae583a087a3e1f",
-      "category": "worldgen",
-      "legacyId": "overworld.rocks",
-      "kind": "worldgen-registration:WorldgenRocks",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/overworld.stone.-7263ac2745d40d7a",
-      "category": "worldgen",
-      "legacyId": "overworld.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
       "sourceEntryKey": "worldgen/overworld.structure.dungeon.large-1a3f01959ce33617",
       "category": "worldgen",
       "legacyId": "overworld.structure.dungeon.large",
       "kind": "worldgen-registration:WorldgenDungeonGT",
       "reason": "T127G adjudication rules DEFERRED-STRUCTURE (deferral); terminal state waits for its unlock batch"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.blue-d433f3273fbc5d2a",
-      "category": "worldgen",
-      "legacyId": "pit.clay.blue",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.brown-33566bf2bef1dd72",
-      "category": "worldgen",
-      "legacyId": "pit.clay.brown",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
       "sourceEntryKey": "worldgen/pit.clay.pfaa.bentonite-d3396c6e73833900",
@@ -151671,191 +150917,9 @@
       "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
     },
     {
-      "sourceEntryKey": "worldgen/pit.clay.red-d7162d05b8201da3",
-      "category": "worldgen",
-      "legacyId": "pit.clay.red",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.vanilla-37baf00da32ec91c",
-      "category": "worldgen",
-      "legacyId": "pit.clay.vanilla",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.white-e108be96771c05bc",
-      "category": "worldgen",
-      "legacyId": "pit.clay.white",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/pit.clay.yellow-f427be9aab9d59ce",
-      "category": "worldgen",
-      "legacyId": "pit.clay.yellow",
-      "kind": "worldgen-registration:WorldgenPit",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/plant.bush-83b81ee565eb8111",
-      "category": "worldgen",
-      "legacyId": "plant.bush",
-      "kind": "worldgen-registration:WorldgenBushes",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/plant.glowtus-94fa18b41d08a795",
-      "category": "worldgen",
-      "legacyId": "plant.glowtus",
-      "kind": "worldgen-registration:WorldgenGlowtus",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/river.magnetite-22a114168402861f",
-      "category": "worldgen",
-      "legacyId": "river.magnetite",
-      "kind": "worldgen-registration:WorldgenBlackSand",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/river.riverwater-703b41e75ac7de82",
-      "category": "worldgen",
-      "legacyId": "river.riverwater",
-      "kind": "worldgen-registration:WorldgenRiver",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/sticks-ce499446b524db0d",
-      "category": "worldgen",
-      "legacyId": "sticks",
-      "kind": "worldgen-registration:WorldgenSticks",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/swamp.dirtywater-b94232e70799499d",
-      "category": "worldgen",
-      "legacyId": "swamp.dirtywater",
-      "kind": "worldgen-registration:WorldgenSwamp",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/swamp.turf-c813314ec457b493",
-      "category": "worldgen",
-      "legacyId": "swamp.turf",
-      "kind": "worldgen-registration:WorldgenTurf",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.bluemahoe-8b346529bd54d2da",
-      "category": "worldgen",
-      "legacyId": "tree.bluemahoe",
-      "kind": "worldgen-registration:WorldgenTreeBlueMahoe",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.bluespruce-f34ee2cc1f6a9a53",
-      "category": "worldgen",
-      "legacyId": "tree.bluespruce",
-      "kind": "worldgen-registration:WorldgenTreeBlueSpruce",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.cinnamon-32a212af96a99c49",
-      "category": "worldgen",
-      "legacyId": "tree.cinnamon",
-      "kind": "worldgen-registration:WorldgenTreeCinnamon",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.coconut-1cd19738058ca985",
-      "category": "worldgen",
-      "legacyId": "tree.coconut",
-      "kind": "worldgen-registration:WorldgenTreeCoconut",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.hazel-f0597f8354d9a6a5",
-      "category": "worldgen",
-      "legacyId": "tree.hazel",
-      "kind": "worldgen-registration:WorldgenTreeHazel",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.maple-3b352e6408630a8b",
-      "category": "worldgen",
-      "legacyId": "tree.maple",
-      "kind": "worldgen-registration:WorldgenTreeMaple",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.rainbowood-74ad72c4ea4a7fb9",
-      "category": "worldgen",
-      "legacyId": "tree.rainbowood",
-      "kind": "worldgen-registration:WorldgenTreeRainbowood",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.rubber-30730d26bc3983ce",
-      "category": "worldgen",
-      "legacyId": "tree.rubber",
-      "kind": "worldgen-registration:WorldgenTreeRubber",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tree.willow-e53ba1ad88602b6f",
-      "category": "worldgen",
-      "legacyId": "tree.willow",
-      "kind": "worldgen-registration:WorldgenTreeWillow",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/tropics.stone.-98429139aa69f0ce",
-      "category": "worldgen",
-      "legacyId": "tropics.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/twilight.stone.-cfa6611b2c8b0c36",
-      "category": "worldgen",
-      "legacyId": "twilight.stone.",
-      "kind": "worldgen-registration:WorldgenStone",
-      "reason": "worldgen registration has no T127G adjudication row (not in any audited slice)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenblacksand-68333448748616f3",
-      "category": "worldgen",
-      "legacyId": "WorldgenBlackSand",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenblob-15aeb4e80fdfad0e",
-      "category": "worldgen",
-      "legacyId": "WorldgenBlob",
-      "kind": "abstract-worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenbushes-b8a17df1f1a5869e",
-      "category": "worldgen",
-      "legacyId": "WorldgenBushes",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
       "sourceEntryKey": "worldgen/worldgencoltan-2c08ba2ea4e729e0",
       "category": "worldgen",
       "legacyId": "WorldgenColtan",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgendeepocean-7ded3b68f99dda14",
-      "category": "worldgen",
-      "legacyId": "WorldgenDeepOcean",
       "kind": "worldgen-class",
       "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
     },
@@ -151867,261 +150931,9 @@
       "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
     },
     {
-      "sourceEntryKey": "worldgen/worldgenflowers-2302f00ab38abbc0",
-      "category": "worldgen",
-      "legacyId": "WorldgenFlowers",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenfluid-5fe6076249bdcd90",
-      "category": "worldgen",
-      "legacyId": "WorldgenFluid",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenfluidspring-f37361e2fad4caa9",
-      "category": "worldgen",
-      "legacyId": "WorldgenFluidSpring",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenglowtus-a7f3209ca7526162",
-      "category": "worldgen",
-      "legacyId": "WorldgenGlowtus",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
       "sourceEntryKey": "worldgen/worldgenhives-ea3c2613d32048ce",
       "category": "worldgen",
       "legacyId": "WorldgenHives",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenlogdry-232d845fdc2d54d7",
-      "category": "worldgen",
-      "legacyId": "WorldgenLogDry",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenlogfrozen-612e23ef441d6b7e",
-      "category": "worldgen",
-      "legacyId": "WorldgenLogFrozen",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenlogmossy-ffb0a5c5f8cfb83c",
-      "category": "worldgen",
-      "legacyId": "WorldgenLogMossy",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenlogrotten-def35f37fc158d27",
-      "category": "worldgen",
-      "legacyId": "WorldgenLogRotten",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgennetherclay-aeba6830325c53d8",
-      "category": "worldgen",
-      "legacyId": "WorldgenNetherClay",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgennethercrystals-6c8253ce55f8c28b",
-      "category": "worldgen",
-      "legacyId": "WorldgenNetherCrystals",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgennetherquartz-f1f32fe10df031f7",
-      "category": "worldgen",
-      "legacyId": "WorldgenNetherQuartz",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenobject-edc75e92386ba2bc",
-      "category": "worldgen",
-      "legacyId": "WorldgenObject",
-      "kind": "abstract-worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenocean-6495e8483b50dd28",
-      "category": "worldgen",
-      "legacyId": "WorldgenOcean",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenonsurface-a468972727ffcb24",
-      "category": "worldgen",
-      "legacyId": "WorldgenOnSurface",
-      "kind": "abstract-worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenoresbedrock-a62f5aedf0cb59f6",
-      "category": "worldgen",
-      "legacyId": "WorldgenOresBedrock",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenoreslarge-0ddb7c4f43235ad6",
-      "category": "worldgen",
-      "legacyId": "WorldgenOresLarge",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenoressmall-d4cb7a511aef286a",
-      "category": "worldgen",
-      "legacyId": "WorldgenOresSmall",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenoresvanilla-b23e1dcd50116613",
-      "category": "worldgen",
-      "legacyId": "WorldgenOresVanilla",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenpit-6f00d8edd98d5a53",
-      "category": "worldgen",
-      "legacyId": "WorldgenPit",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenracks-ccbf00d55e78279d",
-      "category": "worldgen",
-      "legacyId": "WorldgenRacks",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenriver-2c76411e34e8b051",
-      "category": "worldgen",
-      "legacyId": "WorldgenRiver",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenrocks-8e433aef755862c4",
-      "category": "worldgen",
-      "legacyId": "WorldgenRocks",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgensticks-6a9c4c6339c8555b",
-      "category": "worldgen",
-      "legacyId": "WorldgenSticks",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenstone-ee8f88e249828756",
-      "category": "worldgen",
-      "legacyId": "WorldgenStone",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenstonelayers-09392f3cf0b9708f",
-      "category": "worldgen",
-      "legacyId": "WorldgenStoneLayers",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenswamp-ec1afca39c55c499",
-      "category": "worldgen",
-      "legacyId": "WorldgenSwamp",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreebluemahoe-9bdbbc609016f916",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeBlueMahoe",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreebluespruce-996fbe10cff3c554",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeBlueSpruce",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreecinnamon-08c9161041016589",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeCinnamon",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreecoconut-a42811bcfa6c50a3",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeCoconut",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreehazel-623e8745c97e57a9",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeHazel",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreemaple-4782b75e1cd777d5",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeMaple",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreerainbowood-44ddc67efb685651",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeRainbowood",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreerubber-f564b94013a16cf8",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeRubber",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgentreewillow-cb381ac10947ef2d",
-      "category": "worldgen",
-      "legacyId": "WorldgenTreeWillow",
-      "kind": "worldgen-class",
-      "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
-    },
-    {
-      "sourceEntryKey": "worldgen/worldgenturf-010dd0cf6fd9ab05",
-      "category": "worldgen",
-      "legacyId": "WorldgenTurf",
       "kind": "worldgen-class",
       "reason": "worldgen class without a machine-readable modern mapping (registration-level adjudication does not cover the class)"
     }
