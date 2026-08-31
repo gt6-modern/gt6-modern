@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 4245,
+  "terminalEntryCount": 4373,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 21875,
-  "pendingEntryCount": 24874,
+  "unreviewedEntryCount": 21747,
+  "pendingEntryCount": 24746,
   "complete": false,
-  "coverageBasisPoints": 1457,
-  "reviewedBasisPoints": 2487,
+  "coverageBasisPoints": 1501,
+  "reviewedBasisPoints": 2531,
   "resolutionCounts": {
-    "UNREVIEWED": 21875,
+    "UNREVIEWED": 21747,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
     "MIGRATED": 3847,
-    "MODERN_REPLACEMENT": 100,
+    "MODERN_REPLACEMENT": 228,
     "PHASE_13_COMPAT": 298
   },
   "categories": {
@@ -201,16 +201,16 @@
     },
     "assets": {
       "inventory": 20139,
-      "terminal": 65,
+      "terminal": 193,
       "partiallyMigrated": 0,
-      "unreviewed": 20074,
+      "unreviewed": 19946,
       "resolutionCounts": {
-        "UNREVIEWED": 20074,
+        "UNREVIEWED": 19946,
         "PARTIALLY_MIGRATED": 0,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 0,
-        "MODERN_REPLACEMENT": 65,
+        "MODERN_REPLACEMENT": 193,
         "PHASE_13_COMPAT": 0
       }
     }
