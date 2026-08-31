@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21300,
+    "unreviewedTotal": 21297,
     "machineDecided": 212,
-    "needsHuman": 21088,
+    "needsHuman": 21085,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19466,
+      "assets": 19463,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -41628,13 +41628,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-blocks-materialicons-copper-ore.png-8242aa47f1ca9487",
-      "category": "assets",
-      "legacyId": "textures/blocks/materialicons/COPPER/ore.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-blocks-materialicons-copper-ore_overlay.png-9f15e115421e1db2",
       "category": "assets",
       "legacyId": "textures/blocks/materialicons/COPPER/ore_OVERLAY.png",
@@ -52156,13 +52149,6 @@
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
     {
-      "sourceEntryKey": "assets/textures-blocks-materialicons-metallic-ore.png-2242fc3ac1e00fc4",
-      "category": "assets",
-      "legacyId": "textures/blocks/materialicons/METALLIC/ore.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
       "sourceEntryKey": "assets/textures-blocks-materialicons-metallic-ore_overlay.png-e4cd02e9eb434f92",
       "category": "assets",
       "legacyId": "textures/blocks/materialicons/METALLIC/ore_OVERLAY.png",
@@ -60615,13 +60601,6 @@
       "sourceEntryKey": "assets/textures-blocks-materialicons-shiny-molten_overlay.png-fb8139532df8b7a4",
       "category": "assets",
       "legacyId": "textures/blocks/materialicons/SHINY/molten_OVERLAY.png",
-      "kind": "asset-file",
-      "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-materialicons-shiny-ore.png-93715c9b713c1e20",
-      "category": "assets",
-      "legacyId": "textures/blocks/materialicons/SHINY/ore.png",
       "kind": "asset-file",
       "reason": "legacy form-set texture (materialicons/<set>/<form>); owned by the material form-asset batch - a form file, not a decomposable prefix+material identity"
     },
