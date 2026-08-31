@@ -178,10 +178,11 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        // Balas Ruby and Spinel add eleven generated registration keys each;
-        // their material.gt6modern.* names already existed in the complete
-        // T120 catalog and are therefore not new coverage keys.
-        int expected = 6_562 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        // Jade/Onyx add 33 bilingual keys: 18 ore-block carriers and 15
+        // standalone crushed/dust form items. All four gem slices
+        // (Jade/Onyx, Aventurine-A, warm Jasper) each add 18 form keys and
+        // 18 ore-block keys with shared normal-ore description ids.
+        int expected = 6_661 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // four gem slices
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

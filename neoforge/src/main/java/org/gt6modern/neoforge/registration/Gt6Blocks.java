@@ -1121,15 +1121,19 @@ public final class Gt6Blocks {
         // materials add their host pairs (+8), the nine End small-ore
         // primaries add endstone small carriers (+9) and platinum gains
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
-        // carriers = 494. The alt-host closure adds gravel + sand carriers
-        // for the 96 distinct primaries in the union of every active
-        // vanilla-dimension SMALL_ORE producer (76 small-catalog primaries +
-        // 20 bedrock-only primaries). The Balas Ruby/Spinel batch adds two
-        // normal pairs, two small pairs and four gravel/sand carriers to the
-        // prior 682-block baseline: 682 + 12 = 694.
-        if (ORE_BLOCKS.size() != 694) {
+        // carriers = 494. Jade/Onyx add three normal host pairs plus three
+        // stone/deepslate small-ore pairs (+12), reaching 506. The alt-host
+        // closure adds gravel + sand carriers for the 97 distinct primaries
+        // in the union of every active vanilla-dimension SMALL_ORE producer
+        // (77 small-catalog primaries + 20 bedrock-only primaries):
+        // 506 + 194 = 700.
+        // Jade/Onyx, Aventurine-A and warm Jasper each add three host
+        // pairs (+12 each); the alt-host closure adds the gravel/sand
+        // alternates: measured 730 across all four gem slices; Balas Ruby/Spinel add two normal
+        // pairs, two small pairs and four gravel/sand carriers: 736 + 12 = 748.
+        if (ORE_BLOCKS.size() != 748) {
             throw new IllegalStateException(
-                "Expected 694 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 748 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.

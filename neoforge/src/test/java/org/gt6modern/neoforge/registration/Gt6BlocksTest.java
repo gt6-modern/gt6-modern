@@ -58,14 +58,22 @@ class Gt6BlocksTest {
         // netherrack small carriers (Efrine/Niter already existed).
         // D122 (W-END): +10 family hosts (4 End materials + platinum),
         // +9 endstone small, +14 endstone normal carriers.
-        // Balas Ruby/Spinel add two normal pairs, two small pairs and four
-        // exact gravel/sand carriers: 682 + 12 = 694.
-        assertEquals(694, Gt6Blocks.oreBlocks().size());
+        // Jade/Onyx add twelve stone/deepslate normal/small carriers. The
+        // alternate-host closure adds 194 gravel/sand carriers for the
+        // 97-material SMALL_ORE producer union: 506 + 194 = 700.
+        assertEquals(748, Gt6Blocks.oreBlocks().size());
+        // Aventurine-A adds 12 stone/deepslate normal+small carriers and the
+        // alternate-host closure grows to 194 gravel/sand carriers:
+        // 494 + 12 + 194 = 700.
+        // Warm Jasper adds 12 stone/deepslate normal+small carriers; the
+        // 97-material producer union adds 194 gravel/sand carriers: 506 + 194 = 700.
+        assertEquals(748, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
         for (String anchor : new String[] {
             "copper_ore", "deepslate_tin_ore",
+            "jade_ore", "deepslate_onyx_red_ore", "small_onyx_black_ore",
             "coal_ore", "deepslate_oil_shale_ore",
             "bauxite_ore", "deepslate_ilmenite_ore",
             "diamond_ore", "deepslate_thorium_ore", "ruby_ore",
@@ -76,15 +84,14 @@ class Gt6BlocksTest {
             "stannite_ore", "deepslate_kesterite_ore", "tantalite_ore",
             "deepslate_columbite_ore", "sapphire_ore",
             "efrine_ore", "deepslate_efrine_ore",
+            "brown_aventurine_ore", "deepslate_small_green_aventurine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",
             "gravel_small_copper_ore", "sand_small_copper_ore",
             "gravel_small_efrine_ore", "sand_small_endium_ore",
             "gravel_small_ferberite_ore", "sand_small_ferberite_ore",
-            "balas_ruby_ore", "deepslate_small_balas_ruby_ore",
-            "gravel_small_balas_ruby_ore", "sand_small_balas_ruby_ore",
-            "spinel_ore", "deepslate_small_spinel_ore",
-            "gravel_small_spinel_ore", "sand_small_spinel_ore",
+            "red_jasper_ore", "deepslate_small_red_jasper_ore",
+            "gravel_small_ocean_jasper_ore", "sand_small_rainforest_jasper_ore",
             // T127G-W-I2 (D100): netherrack normal + duplicated bedrock slice.
             "netherrack_diamond_ore", "netherrack_chalcopyrite_ore",
             "netherrack_glowstone_ore", "netherrack_firestone_ore",
@@ -101,9 +108,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(96, families.stream()
+        assertEquals(105, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(96, families.stream()
+        assertEquals(105, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -241,10 +248,12 @@ class Gt6BlocksTest {
         assertEquals("surface_rock", Gt6Blocks.SURFACE_ROCK_ID.getPath());
         assertInstanceOf(SurfaceRockBlock.class, Gt6Blocks.SURFACE_ROCK.get());
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
-        // The base alt-host closure contributes 188 self-dropping carriers;
-        // Balas Ruby/Spinel contribute four more plus eight normal/small
-        // stone/deepslate carriers.
-        assertEquals(3_297, Gt6Blocks.selfDroppingBlockIds().size());
+        // The Jade/Onyx normal/small/alternate carriers are self-dropping.
+        assertEquals(3_351, Gt6Blocks.selfDroppingBlockIds().size());
+        // The 40 review-fix gravel/sand carriers are self-dropping, raising
+        // the alt-host total from 148 to 188.
+        // Warm Jasper contributes 18 self-dropping normal/small/alt-host blocks.
+        assertEquals(3_351, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         // T127G task 9 (D096): the fluid-spring body blocks are registered
         // without BlockItems and do not self-drop (LiquidBlock family).

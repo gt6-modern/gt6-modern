@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "qa/derive-visual-families.js",
+  "source": "neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)",
+  "policy": "one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png (the tracked manifest itself is NEVER mutated by a capture run - freshness is byte-exact against this generator, so a run flipping entries here would fail node qa/derive-visual-families.js --check). Entries conceptually stay pending until the PNG for their family exists in that directory; capture progress is recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). This Windows host cannot run the Xvfb lane (Docker unusable per t4 findings); a Linux host run publishes the PNGs directly.",
+  "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
+  "skipped": [],
+  "families": [
+    {
+      "family": "cross-plant",
+      "representative": "glowtus",
+      "blockstate": "assets/gt6modern/blockstates/glowtus.json",
+      "members": 1,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "custom-element-cutout",
+      "representative": "almandine_ore",
+      "blockstate": "assets/gt6modern/blockstates/almandine_ore.json",
+      "members": 766,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "liquid-fallback",
+      "representative": "gas_natural_gas",
+      "blockstate": "assets/gt6modern/blockstates/gas_natural_gas.json",
+      "members": 9,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "machine-oriented",
+      "representative": "bronze_steam_engine",
+      "blockstate": "assets/gt6modern/blockstates/bronze_steam_engine.json",
+      "members": 2,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "multipart-connection",
+      "representative": "brass_item_pipe",
+      "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
+      "members": 2,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "plain-cube",
+      "representative": "asphalt",
+      "blockstate": "assets/gt6modern/blockstates/asphalt.json",
+      "members": 2701,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "rotated-multi-variant",
+      "representative": "bluemahoe_log",
+      "blockstate": "assets/gt6modern/blockstates/bluemahoe_log.json",
+      "members": 13,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "single-variant",
+      "representative": "machine/fluid_tank/32077",
+      "blockstate": "assets/gt6modern/blockstates/machine/fluid_tank/32077.json",
+      "members": 4,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
+      "family": "top-bottom-side",
+      "representative": "fluid_spring_indicator_grass",
+      "blockstate": "assets/gt6modern/blockstates/fluid_spring_indicator_grass.json",
+      "members": 1,
+      "screenshot": null,
+      "status": "pending-real-client"
+    }
+  ]
+}

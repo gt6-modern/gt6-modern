@@ -15,6 +15,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.SpinelBalasMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
@@ -41,8 +42,10 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(96, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(105, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
+        assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {
             String path = material.value().path();
             assertEquals(
