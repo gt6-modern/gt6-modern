@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 29,
+  "resolutionBatchCount": 31,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -242485,7 +242485,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1021.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/redstone_emitter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1021.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/redstone_emitter.png at SHA-256 f29f37723c614aa3d5aa9a8e0820314ee82ca782684e1511d5d671ac4798f066. The registered redstone_emitter_cover item model consumes gt6modern:item/legacy/cover/redstone_emitter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10210.png-68858de921740ae7",
@@ -242683,7 +242692,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1023.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/item_filter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1023.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/item_filter.png at SHA-256 9cdba56ac64441e1da9bad03b98b1e12977ccf5952a1fca5648b718fc274dcb3. The registered item_filter_cover item model consumes gt6modern:item/legacy/cover/item_filter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10230.png-e097dff373d4a822",
@@ -242710,7 +242728,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1024.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/fluid_filter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1024.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/fluid_filter.png at SHA-256 46eaf8bbd7af97f44fec13c490425cf2b741dac7d11630d32ce7137147afdcde. The registered fluid_filter_cover item model consumes gt6modern:item/legacy/cover/fluid_filter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1025.png-dc2dc22467fd02eb",
@@ -242719,7 +242746,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1025.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/cover_controller.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1025.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/cover_controller.png at SHA-256 df3a646b093a73d21b71f6286b6255f4a01258a1534b6d2589a4c5e6ea1e9ba1. The registered cover_controller item model consumes gt6modern:item/legacy/cover/cover_controller; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1026.png-e7430290ad283333",
@@ -242728,7 +242764,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1026.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/shutter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1026.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/shutter.png at SHA-256 365daaef78dea93560bf8eec0b2d71fa05515c51a2b160509aee3b140a4c859b. The registered shutter_cover item model consumes gt6modern:item/legacy/cover/shutter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1027.png-b19495c0c8025873",
@@ -248686,7 +248731,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushed.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushed.png is byte-identical (SHA-256 8ac9a306d27947001fa4eaa004693b8720580e5eb7a038378eb0e5c0d94b7bd2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/crushed.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedcentrifuged.png-74c4a129812028e1",
@@ -248879,7 +248933,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushed_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushed_OVERLAY.png is byte-identical (SHA-256 42f6a19b09f828648ba417a155c36b41b5a1025c5cd75ba9aa035cce7c8203c2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/crushed_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dust.png-c7414aa7f51a79d3",
@@ -248888,7 +248951,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dust.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dust.png is byte-identical (SHA-256 48348804354d5eeab7046ef60b63d1a7481785a09792f37e92e09015bff414c2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dustdiv72.png-2067d527bc183535",
@@ -248915,7 +248987,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustSmall.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/small_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustSmall.png is byte-identical (SHA-256 dfa6ae381743bc43947869dd56325b315c08f38f2228b7dba5f848e74d8696e3) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/small_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dustsmall_overlay.png-857c03b888610330",
@@ -248924,7 +249005,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustSmall_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/small_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustSmall_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/small_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dusttiny.png-3faffb24085fcedb",
@@ -248933,7 +249023,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/tiny_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustTiny.png is byte-identical (SHA-256 8d4a526a3a2a64abd4b58dbc32501fe5827a5ab5175275f19469e7db0d24530e) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/tiny_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dusttiny_overlay.png-dfc3dc2078a8b51c",
@@ -248942,7 +249041,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/tiny_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dustTiny_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/tiny_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-dust_overlay.png-e769c2f64beb6ac6",
@@ -248951,7 +249059,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dust_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/dust_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-foil.png-0086ba54932c70aa",
@@ -249122,7 +249239,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/ingot.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/ingot.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/ingot.png is byte-identical (SHA-256 52d59351dad1ed9891fb5dfdb915f33dbb4002b58f7947c1716c5d65b9c12cc5) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/ingot.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-ingotdouble.png-07a1b83d626d34af",
@@ -249221,7 +249347,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/ingot_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/ingot_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/ingot_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/ingot_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-lens.png-194978e51780d679",
@@ -249266,7 +249401,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/nugget.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/nugget.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/nugget.png is byte-identical (SHA-256 35cb46c66b84758bc2dec56402f6e2456d518da54b2b8c63235d697c81c3f83a) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/nugget.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-nugget_overlay.png-f19432c9560dbd29",
@@ -249275,7 +249419,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/nugget_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/nugget_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/nugget_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/copper/nugget_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-oreraw.png-ad865740e4931cfc",
@@ -286580,7 +286733,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushed.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushed.png is byte-identical (SHA-256 8ac9a306d27947001fa4eaa004693b8720580e5eb7a038378eb0e5c0d94b7bd2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/crushed.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedcentrifuged.png-ef6bb393a94632a5",
@@ -286773,7 +286935,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushed_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushed_OVERLAY.png is byte-identical (SHA-256 42f6a19b09f828648ba417a155c36b41b5a1025c5cd75ba9aa035cce7c8203c2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/crushed_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dust.png-df4f5d6d575c001d",
@@ -286782,7 +286953,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dust.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dust.png is byte-identical (SHA-256 48348804354d5eeab7046ef60b63d1a7481785a09792f37e92e09015bff414c2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustdiv72.png-a54ebe967eb7698a",
@@ -286809,7 +286989,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustSmall.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/small_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustSmall.png is byte-identical (SHA-256 dfa6ae381743bc43947869dd56325b315c08f38f2228b7dba5f848e74d8696e3) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/small_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dustsmall_overlay.png-7b3137da91d57419",
@@ -286818,7 +287007,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustSmall_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/small_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustSmall_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/small_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dusttiny.png-321c20d246ed1bfb",
@@ -286827,7 +287025,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/tiny_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustTiny.png is byte-identical (SHA-256 8d4a526a3a2a64abd4b58dbc32501fe5827a5ab5175275f19469e7db0d24530e) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/tiny_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dusttiny_overlay.png-15a78e6cb50530b1",
@@ -286836,7 +287043,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/tiny_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dustTiny_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/tiny_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-dust_overlay.png-8dbedb248ffd6701",
@@ -286845,7 +287061,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dust_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/dust_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-foil.png-96956324ba33127d",
@@ -287016,7 +287241,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/ingot.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/ingot.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/ingot.png is byte-identical (SHA-256 67d090abbb60bae7215e6c42e3ff7e36f9f099842ee6ebaae476134bcd299ee8) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/ingot.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-ingotdouble.png-25854ff9bf9831ea",
@@ -287115,7 +287349,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/ingot_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/ingot_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/ingot_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/ingot_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-lens.png-9670b0ad16f0e3dd",
@@ -287160,7 +287403,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/nugget.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/nugget.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/nugget.png is byte-identical (SHA-256 35cb46c66b84758bc2dec56402f6e2456d518da54b2b8c63235d697c81c3f83a) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/nugget.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-nugget_overlay.png-9637af3f7f4089aa",
@@ -287169,7 +287421,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/nugget_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/nugget_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/nugget_OVERLAY.png is byte-identical (SHA-256 6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/metallic/nugget_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-oreraw.png-18a815d4f895ea05",
@@ -316914,7 +317175,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushed.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushed.png is byte-identical (SHA-256 8ac9a306d27947001fa4eaa004693b8720580e5eb7a038378eb0e5c0d94b7bd2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/crushed.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedcentrifuged.png-d01f3b9197b6226c",
@@ -317107,7 +317377,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushed_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushed_OVERLAY.png is byte-identical (SHA-256 42f6a19b09f828648ba417a155c36b41b5a1025c5cd75ba9aa035cce7c8203c2) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/crushed_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dust.png-fa2ec7ead54fc129",
@@ -317116,7 +317395,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dust.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dust.png is byte-identical (SHA-256 da34f75bb9994e5f008b42c4120edc4a2d0c0910c5d119be34cc23e400400751) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustdiv72.png-e34bed2b2ff47c02",
@@ -317143,7 +317431,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustSmall.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/small_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustSmall.png is byte-identical (SHA-256 d143eb60c51be9d34d323fd61e61f4b105cc2c6ceeb43a4b756ffb9618c5110b) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/small_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dustsmall_overlay.png-4c35f894a09e269d",
@@ -317152,7 +317449,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustSmall_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/small_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustSmall_OVERLAY.png is byte-identical (SHA-256 ccbf9304a619b43191f923c91b71f4ffe20ad52253ece8a38fb603241f32afd3) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/small_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dusttiny.png-d521a255e614037e",
@@ -317161,7 +317467,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/tiny_dust.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustTiny.png is byte-identical (SHA-256 ce93376df3327c62f934b9c4979f4236d28c4e9c402ca82621ecd32bfc247346) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/tiny_dust.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dusttiny_overlay.png-3d68edcef86e8d36",
@@ -317170,7 +317485,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/tiny_dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dustTiny_OVERLAY.png is byte-identical (SHA-256 a030139084aa64bb559ace5014d92800529d9795e94cbfc6d0f6d48d7976d95c) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/tiny_dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-dust_overlay.png-504037186986ee73",
@@ -317179,7 +317503,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dust_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/dust_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/dust_OVERLAY.png is byte-identical (SHA-256 90a0b61029bb55b04339a737980128cacbd655fc3a80d7d6a944a543fa7dba45) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/dust_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-foil.png-bed58f2a9f7c1e4a",
@@ -317350,7 +317683,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/ingot.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/ingot.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/ingot.png is byte-identical (SHA-256 48c6cd3ffb2570da277a798fc58977418a2737a124a69627cbbf88dcb135b74c) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/ingot.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-ingotdouble.png-bf3bf399795286eb",
@@ -317449,7 +317791,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/ingot_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/ingot_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/ingot_OVERLAY.png is byte-identical (SHA-256 8b3a73552fee59f3ad7f42e3dcc3577b4aa87ae9dc309265ea91d921ccc448e4) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/ingot_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-lens.png-4413f87523672d99",
@@ -317494,7 +317845,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/nugget.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/nugget.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/nugget.png is byte-identical (SHA-256 88912895ac085ce25f9024e58865d80d2106ce891a5389a4b238efe47aee7d41) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/nugget.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-nugget_overlay.png-952e96e6e50534b4",
@@ -317503,7 +317863,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/nugget_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/nugget_overlay.png",
+      "decision": "D058",
+      "evidence": "Pinned legacy src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/nugget_OVERLAY.png is byte-identical (SHA-256 519b6a07fe5d29c3590b92bd4d8b1b6bab862faff5c3654862dc212696fb89e1) to modern neoforge/src/main/resources/assets/gt6modern/textures/item/material/shiny/nugget_overlay.png. StarterMaterialTextureCatalog maps this exact target into StaticMaterialModelProvider output, and tracked generated item models reference it.",
+      "testEvidence": [
+        "MaterialBaseAssetResolutionLedgerTest",
+        "StarterMaterialTextureCatalogTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "039-t128-assets-material-base"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-oreraw.png-19a6bddb9e885892",
