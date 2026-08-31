@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids",
   "missingZhCn": [],
   "staleZhCn": [],
   "placeholderIssues": [],
@@ -8,20 +8,20 @@
   "missingBulkZhCn": [],
   "locales": {
     "en_us": {
-      "keyCount": 6559,
-      "canonicalKeyCount": 6559,
+      "keyCount": 6658,
+      "canonicalKeyCount": 6658,
       "complete": true,
       "utf8": true
     },
     "zh_cn": {
-      "keyCount": 6559,
-      "canonicalKeyCount": 6559,
+      "keyCount": 6658,
+      "canonicalKeyCount": 6658,
       "complete": true,
       "utf8": true
     },
     "en_ud": {
       "keyCount": 3,
-      "canonicalKeyCount": 6559,
+      "canonicalKeyCount": 6658,
       "complete": false,
       "utf8": true
     }

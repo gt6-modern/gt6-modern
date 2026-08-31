@@ -1,0 +1,232 @@
+{
+    "schemaVersion":  1,
+    "auditId":  "t128-hints-trees-audit",
+    "reservedResolutionBatch":  "028-t128-hints-trees",
+    "legacyCommit":  "3703e40308c8c030763fd6297dea8b210d2a77b1",
+    "sourceFileSha256":  "98166f3dc9247a9ad8fe38d558d8054eda61d6dc9a8c85d406dbc54a6827342e",
+    "auditStatus":  "BLOCKER_AUDIT_ONLY",
+    "resolutionEmitted":  false,
+    "taskId":  "T128-RCP-HINTS-TREES",
+    "domain":  "The twelve owned addFakeRecipe display calls in Loader_Recipes_Hints.java at lines 128, 144, 162, 171, 180, 189, 198, 207, 216, 225, 234 and 244.",
+    "inventory":  "migration/generated/legacy-inventory.json",
+    "generatedBy":  "tools/migration/scripts/generate-hints-tree-display-audit.ps1",
+    "runtimeBatch":  "",
+    "readyEntryCount":  0,
+    "scopeNote":  "Pinned Recipe.java states that addFakeRecipe is NEI-only and findRecipe will not return it. D086 forbids migrating fake rows into core and defers their display equivalent to JEI/EMI. The modern tree worldgen catalog does not preserve these display cards. All twelve keys therefore remain UNREVIEWED; no resolution028 or runtime recipe is emitted.",
+    "classificationSummary":  {
+                                  "T128-RCP-HINTS-TREES/dust-block-display-pending":  2,
+                                  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending":  9,
+                                  "T128-RCP-HINTS-TREES/dynamic-tree-dictionary-display-pending":  1
+                              },
+    "blockerSummary":  {
+                           "recipe-viewer-display-layer":  12,
+                           "dynamic-tree-dictionary-expansion":  1
+                       },
+    "entries":  [
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-128-c16-addfakerecipe-9b9553b65b7d171c",
+                        "sourceLine":  128,
+                        "callSha256":  "0c2142b7de162e2d59850939b01a5d466b6f897cc1ac64abd9bc8ed04727114e",
+                        "subject":  "black-sand dust blocks",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/dust-block-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:128 is a DidYouKnow addFakeRecipe display card for six mineral-sand blockDust stacks and their nine-dust crafting reminder. It is not an executable processing recipe; no modern JEI/EMI display equivalent is cited.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-144-c16-addfakerecipe-f1a1bfb2c7622f7f",
+                        "sourceLine":  144,
+                        "callSha256":  "9955906f836b1bc20fe45c363c14a6a11011683bfc1e8ce4ca70d5cec06ff1ad",
+                        "subject":  "sand-family dust blocks",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/dust-block-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:144 is a DidYouKnow addFakeRecipe display card for Sand, RedSand, SoulSand, Stone, Glass and QuartzSand blockDust stacks and their nine-dust reminder. It is not an executable processing recipe; no modern JEI/EMI display equivalent is cited.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-162-c16-addfakerecipe-bec66422b0cfa53d",
+                        "sourceLine":  162,
+                        "callSha256":  "a6431ce77fae470d56a79533c741933905cd15afcd1fddea622cfd8827cea5a3",
+                        "subject":  "rubber tree resin guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:162 displays the Rubber sapling/leaves/log/resin-bag sequence, Resin plus optional IC2 Resin, and 250 mB Rubber Resin fluid. The GT-owned guidance is not pure foreign compatibility, and no modern viewer card preserves the sequence.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-171-c16-addfakerecipe-fac078d5186070e3",
+                        "sourceLine":  171,
+                        "callSha256":  "643bd347fca7721029b52dc75e5c03122e6ffb6ec60daa4744d1c6360289a049",
+                        "subject":  "maple tree sap guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:171 displays the Maple sapling/leaves/log, hand/electric drill and sap-bag sequence with 250 mB Maple Sap. No modern viewer card preserves this non-executable guidance.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-180-c16-addfakerecipe-ccbf87f7d4a93428",
+                        "sourceLine":  180,
+                        "callSha256":  "85cfb56bab3abf4602e37cadaf6731022bd8ccbcb012daf06f87224ff70e3cb9",
+                        "subject":  "willow tree yield guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:180 displays Willow habitat, leaf-stick harvest and double-charcoal Coke Oven guidance. The worldgen tree identity alone does not replace this player-facing display sequence.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-189-c16-addfakerecipe-b4f1f5fe0db877d6",
+                        "sourceLine":  189,
+                        "callSha256":  "1e1f8c5bdbeeaa4ef7c02197961e1a96bbc500d5df4f62b9028bd273c08d90c8",
+                        "subject":  "blue mahoe tree yield guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:189 displays Blue Mahoe habitat, leaf-stick harvest and log guidance. The worldgen tree identity alone does not replace this player-facing display sequence.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-198-c16-addfakerecipe-7e42f3fe5c339839",
+                        "sourceLine":  198,
+                        "callSha256":  "5956a7ca9c77d679e6f6872ef1218ea8496e1950d8a4c64cba8176e4ba8d71a4",
+                        "subject":  "hazel tree yield guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:198 displays Hazel habitat and Hazelnut plus stick leaf yields. No modern viewer card preserves this non-executable guidance.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-207-c16-addfakerecipe-99c719dbf83b086b",
+                        "sourceLine":  207,
+                        "callSha256":  "ac7f625881f31fa96a1392fc80a6b02fca369af60ab4d47687c612548b6e92d6",
+                        "subject":  "cinnamon bark guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:207 displays Cinnamon habitat, non-regrowing bark, knife/axe/saw harvesting, GT Cinnamon outputs and one optional HarvestCraft output. Because the card contains GT-owned guidance, the optional output does not make the whole call PHASE_13_COMPAT; no modern viewer card preserves it.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-216-c16-addfakerecipe-9ed4aa02e1f2f406",
+                        "sourceLine":  216,
+                        "callSha256":  "639963652d3cace3410e738078e443a9db8c6a23e7b1d68adebf46743d4b8346",
+                        "subject":  "coconut tree yield guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:216 displays Coconut habitat and leaf Coconut yield. The worldgen tree identity alone does not replace this player-facing display sequence.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-225-c16-addfakerecipe-a02b0dbbd72eec55",
+                        "sourceLine":  225,
+                        "callSha256":  "d93f78b56ec2e8b19176933116c149df8a7b4d5fc6ec4954b12c970aaf18413b",
+                        "subject":  "rainbow tree sap guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:225 displays the Rainbow sapling/leaves/log, drills and sap-bag sequence with 250 mB Rainbow Sap. No modern viewer card preserves this non-executable guidance.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-234-c16-addfakerecipe-8211c473c997e4c7",
+                        "sourceLine":  234,
+                        "callSha256":  "3bd0b6e8c736d6f225ced6d71442db1ade4150ed005b778426689529bb932e8d",
+                        "subject":  "blue spruce tree identification guidance",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/fixed-tree-guidance-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:234 displays Blue Spruce habitat plus sapling/leaves/log identities with intentionally empty outputs. The worldgen tree identity alone does not replace this player-facing identification card.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-244-c11-addfakerecipe-dba52d173ae58265",
+                        "sourceLine":  244,
+                        "callSha256":  "299f32627ce77ae6ccd3866ab217d199b964d378bb9d1ef2a7741137fe6cdd2c",
+                        "subject":  "WoodDictionary sapling yield display loop",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "classification":  "T128-RCP-HINTS-TREES/dynamic-tree-dictionary-display-pending",
+                        "evidence":  "Pinned Loader_Recipes_Hints.java:243-257 expands one RM.Trees addFakeRecipe per WoodDictionary.LIST_SAPLINGS entry, including conditional leaf/log/beam/plank/slab/stair/stick/crate/dust/bark/charcoal outputs. The T120 row is one syntactic loop key, not a proven runtime expansion, and no modern tree-viewer display model exists.",
+                        "blockers":  [
+                                         "recipe-viewer-display-layer",
+                                         "dynamic-tree-dictionary-expansion"
+                                     ],
+                        "testEvidence":  [
+                                             "HintsTreeDisplayAuditTest",
+                                             "SemanticCoverageGeneratorTest"
+                                         ]
+                    }
+                ]
+}

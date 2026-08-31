@@ -138,6 +138,19 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G random-gem extension: values() is locked to the legacy
+        // numeric-id order Jade 8321 -> Onyx Red 8415 -> Onyx Black 8416.
+        for (Material material : OnyxJadeMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-A: legacy ids 8446-8448.
+        for (Material material : AventurineAMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G warm Jasper batch: the three SET_GLASS random-small-gem identities.
+        for (Material material : WarmJasperMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {

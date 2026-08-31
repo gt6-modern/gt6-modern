@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -73,16 +74,30 @@ class StoneLayerNoDeepSubstitutionTest {
     }
 
     @Test
-    void materialHostMismatchIsRestrictedToExplicitNoDeepLayers() {
-        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
-            "bad_mismatch",
-            MaterialId.gt6Modern("sulfur"),
-            NamespacedId.parse("gt6modern:granite"),
-            NamespacedId.parse("gt6modern:deepslate_granite"),
-            List.of(),
-            false,
-            true
-        ));
+    void sameNamespaceFallbackMismatchIsIndependentFromNoDeep() {
+        StoneLayerDefinition ordinaryFallback = assertDoesNotThrow(() ->
+            new StoneLayerDefinition(
+                "marble_talc_fixture",
+                MaterialId.gt6Modern("talc"),
+                NamespacedId.parse("gt6modern:marble"),
+                NamespacedId.parse("gt6modern:deepslate_marble"),
+                List.of(),
+                false,
+                true
+            )
+        );
+        assertFalse(ordinaryFallback.noDeep());
+        assertEquals(MaterialId.gt6Modern("talc"), ordinaryFallback.material());
+        assertEquals("gt6modern:marble", ordinaryFallback.stoneBlock().toString());
+        assertEquals(
+            MaterialId.gt6Modern("talc"),
+            StoneLayerNoDeepSubstitution.initialMaterial(ordinaryFallback)
+        );
+        assertEquals(
+            MaterialId.gt6Modern("talc"),
+            StoneLayerNoDeepSubstitution.rollingMaterial(ordinaryFallback, -60)
+        );
+
         assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
             "bad_namespace",
             MaterialId.gt6Modern("sulfur"),
@@ -90,6 +105,15 @@ class StoneLayerNoDeepSubstitutionTest {
             NamespacedId.parse("example:deepslate_granite"),
             List.of(),
             true,
+            true
+        ));
+        assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
+            "bad_deepslate_pair",
+            MaterialId.gt6Modern("talc"),
+            NamespacedId.parse("gt6modern:marble"),
+            NamespacedId.parse("gt6modern:deepslate_granite"),
+            List.of(),
+            false,
             true
         ));
         assertThrows(IllegalArgumentException.class, () -> new StoneLayerDefinition(
