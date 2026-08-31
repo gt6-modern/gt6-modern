@@ -1,6 +1,15 @@
 # GT6 Modern Handoff
 
-更新时间：2026-08-23
+更新时间：2026-08-31
+
+## 2026-08-31 会话：Phase 12 有限能力包重基线
+
+- 认领广播已在 `main@7bda550f`：`GOV-PHASE12-CAPABILITY-REBASELINE`；实际文档变更分支为 `agent/codex-sol/gov-phase12-capability-rebaseline`。
+- `docs/PLANS/PHASE12-capability-packages.md` 把 T127E–T129 冻结为 40 个能力包：当前 `COMPLETE_ON_MAIN` 6、`PARTIAL` 24、`OPEN` 4、`GATED` 6。另单列 T120–T127D 共 11 个已完成基线任务及其不可外推边界。
+- 新认领只能使用固定 `P12-*` ID；全仓同时最多 3 包 ACTIVE；每包一个写 owner、一个最终分支、一个 Ready PR。十个 agent 在 2–3 个包内承担实现、旧版核对、测试、验证、修复和集成角色，不再机械生成十个项目任务。
+- 历史 133 条 CLAIMS 保留为审计轨迹。语义账本 29,119 条是覆盖证据，不是项目任务；当前 24,939 pending 不得按几十 key 一个任务继续切分。
+- 工期重基线：旧微切片方式按近期约 64 key/任务外推还会生成约 390 个任务、39 轮十任务批次，只做账本切片的理论下限也约 8 个工作周，实际 Phase 12 可能继续拖 4–8 个月且无固定分母。新能力包方式预计 T129 为 8–12 周，T145/1.0 总计 12–20 周，前提与统计口径见能力包计划。
+- 第一波只允许 P12-E03（basic processing）、P12-F02（矿石处理链）、P12-H02（资产视觉族整合）；P12-R02 不得抢在运行时能力前强制关闭账本。
 
 ## 2026-08-23 会话：T127F 全六批完成（子 agent 驱动，批 F 收口）
 

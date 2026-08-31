@@ -71,7 +71,18 @@
 
 ## 多 agent 并行（异地/异构）
 
-当多个独立 agent 并行开发本仓库时，适用 `docs/COORDINATION/CLAIMS.md` 的最小协议：开工前认领广播（commit + push 先到先得）、完成后状态更新 + PR、其余自主。本文件的循环角色适用于各 agent 内部；跨 agent 的唯一协调面是 CLAIMS.md 与 PR 审查。
+当多个独立 agent 并行开发本仓库时，适用 `docs/COORDINATION/CLAIMS.md`：开工前认领广播（commit + push 先到先得）、完成后状态更新 + PR，并遵守当前阶段的有限任务清单与并行上限。本文件的循环角色适用于各 agent 内部；跨 agent 的协调面是能力包计划、CLAIMS.md 与 PR 审查。
+
+### Phase 12 有限能力包（2026-08-31 起）
+
+T127E–T129 的项目任务单位固定为 `docs/PLANS/PHASE12-capability-packages.md` 的 40 个 `P12-*` 能力包。历史文件/key/账本分片仍可作为包内检查点，但不再生成新的项目任务、CLAIMS 行或最终 PR。
+
+- 全仓同时最多 3 个 Phase 12 能力包 `ACTIVE`；每包一个写入 owner、一个最终分支、一个 Ready PR。
+- 10 个 agent 应围绕这 2–3 个包承担实现、旧版核对、测试设计、独立验证、修复和集成角色，而不是形成 10 个项目任务。
+- 同一能力包仍遵守「同一时刻最多一个 implementer/fixer 写代码」；只读核对和独立 verifier 可以并行。
+- semantic ledger/summary/triage 等聚合产物由包 owner 或 P12-R02/R03 集成者统一重生成；禁止并行分片各自提交整份聚合文件。
+- 纯审计、纯计数、保持 `UNREVIEWED` 或少量 key 裁定不能宣告能力包完成；必须回到对应运行时/资源能力包，满足整包验收。
+- 能力包未进入 `main` 前，开放 PR 只记为 `DELIVERED_PR`/`PARTIAL` 证据，不能记 `COMPLETE_ON_MAIN`。
 
 ### 跨 agent PR 审批
 
