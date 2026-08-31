@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.tools.migration;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+/** Locks the Basaltic count update without changing ledger object cardinality. */
+class BasalticStoneLayerAdjudicationTest {
+
+    @Test
+    void generatedLedgerUpdatesOnlyTheExistingLayerAggregate() throws IOException {
+        JsonObject ledger = loadLedger();
+        JsonObject summary = ledger.getAsJsonObject("summary");
+        assertEquals(219, summary.get("totalItems").getAsInt());
+        // bush-berry integration (#78): mc-bush-berry and mc-small-ore-alt-hosts flip to MIGRATED_NOW (+2).
+        assertEquals(41, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(
+            38,
+            summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()
+        );
+
+        List<JsonObject> items = ledger.getAsJsonArray("items").asList().stream()
+            .map(element -> element.getAsJsonObject())
+            .toList();
+        assertEquals("grouped count lock: 76", specialCase(items, "sl-group-site-remainder"));
+        assertEquals("grouped count lock: 31",
+            specialCase(items, "sl-group-interface-remainder"));
+        assertEquals("grouped count lock: 85", specialCase(items, "sl-group-inline-remainder"));
+        assertEquals(0, items.stream()
+            .filter(item -> item.get("id").getAsString().startsWith("sl-basaltic-"))
+            .count());
+    }
+
+    private static String specialCase(List<JsonObject> items, String id) {
+        return items.stream()
+            .filter(item -> id.equals(item.get("id").getAsString()))
+            .findFirst()
+            .orElseThrow()
+            .get("specialCase")
+            .getAsString();
+    }
+
+    private static JsonObject loadLedger() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        return JsonParser.parseString(Files.readString(
+            root.resolve("migration/generated/t127g-deferred-adjudication.json"),
+            StandardCharsets.UTF_8
+        )).getAsJsonObject();
+    }
+}
