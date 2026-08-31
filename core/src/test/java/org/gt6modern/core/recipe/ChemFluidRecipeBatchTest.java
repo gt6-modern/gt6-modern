@@ -54,7 +54,12 @@ class ChemFluidRecipeBatchTest {
     @Test
     void energyIsElectricityAtTheLockedLegacyRates() {
         for (FluidProcessingRecipe recipe : GeneratedReviewedFluidProcessingRecipes.all()) {
-            assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
+            // D128 admits heat for the Fermenter sub-slice; everything else stays electricity.
+            if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)) {
+                assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
+            } else {
+                assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
+            }
             assertTrue(recipe.requiredEnergy().unitsPerTick() == 16
                 || recipe.requiredEnergy().unitsPerTick() == 64
                 || recipe.requiredEnergy().unitsPerTick() == 512, recipe.id().toString());

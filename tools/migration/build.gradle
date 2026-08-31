@@ -11,6 +11,7 @@ application {
 }
 
 dependencies {
+    implementation project(':core')
     implementation 'com.google.code.gson:gson:2.11.0'
 
     testImplementation platform("org.junit:junit-bom:${junit_version}")
@@ -18,7 +19,8 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-def legacyRoot = rootProject.layout.projectDirectory.dir('legacy-reference')
+def legacyRootPath = providers.gradleProperty('legacy_reference_root')
+    .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath)
 def inventoryOutput = rootProject.layout.projectDirectory.dir('migration/generated')
 
 tasks.register('generateLegacyInventory', JavaExec) {
@@ -28,7 +30,7 @@ tasks.register('generateLegacyInventory', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'generate',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyRootPath.get(),
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -40,7 +42,7 @@ def verifyLegacyInventory = tasks.register('verifyLegacyInventory', JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
     mainClass = application.mainClass
     args 'verify',
-        '--legacy-root', legacyRoot.asFile.absolutePath,
+        '--legacy-root', legacyRootPath.get(),
         '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get(),
         '--output', inventoryOutput.asFile.absolutePath
 }
@@ -257,6 +259,33 @@ def verifySemanticCoverage = tasks.register('verifySemanticCoverage', JavaExec) 
         '--resolutions', semanticResolutions.asFile.absolutePath
 }
 
+def handlerRecipeLegacyRoot = providers.gradleProperty('handler_recipe_legacy_root')
+    .orElse(legacyRootPath)
+
+tasks.register('generateHandlerRecipeRuleAudit', JavaExec) {
+    group = 'migration'
+    description = 'Generates the T128 Loader_Recipes_Handlers rule/parity audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.HandlerRecipeRuleAuditGenerator'
+    args 'generate',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', handlerRecipeLegacyRoot.get(),
+        '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get()
+}
+
+def verifyHandlerRecipeRuleAudit = tasks.register('verifyHandlerRecipeRuleAudit', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the T128 Loader_Recipes_Handlers rule/parity audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.HandlerRecipeRuleAuditGenerator'
+    args 'verify',
+        '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath,
+        '--legacy-root', handlerRecipeLegacyRoot.get(),
+        '--legacy-commit', providers.gradleProperty('legacy_reference_commit').get()
+}
+
 tasks.register('verifyPhase12Coverage', JavaExec) {
     group = 'verification'
     description = 'T129 gate: fails until every T120 entry has a terminal reviewed resolution.'
@@ -271,6 +300,7 @@ tasks.register('verifyPhase12Coverage', JavaExec) {
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
+    systemProperty 'gt6modern.handlerLegacyRoot', handlerRecipeLegacyRoot.get()
 }
 
 tasks.named('check') {
@@ -278,6 +308,7 @@ tasks.named('check') {
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
+        verifyHandlerRecipeRuleAudit,
         verifySemanticCoverage,
         verifyT128Triage
 }

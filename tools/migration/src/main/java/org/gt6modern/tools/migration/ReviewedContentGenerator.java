@@ -210,11 +210,14 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("recipeCount", batch.recipes().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());
         manifest.addProperty("generalizedRecipeCount", batch.generalizedRecipes().size());
+        manifest.addProperty("handlerRuleCount", batch.handlerRuleCount());
         manifest.addProperty("translationKeyCount", content.entries().size());
         manifest.addProperty("payloadDigest", payloadDigest);
         manifest.add("recipeBatchIds", stringArray(batch.recipeBatchIds()));
         manifest.add("fluidRecipeBatchIds", stringArray(batch.fluidRecipeBatchIds()));
         manifest.add("generalizedRecipeBatchIds", stringArray(batch.generalizedRecipeBatchIds()));
+        manifest.add("handlerRuleBatchIds", stringArray(batch.handlerRuleBatchIds()));
+        manifest.add("runtimeRecipeCarriers", stringArray(batch.runtimeRecipeCarriers()));
         manifest.addProperty("reviewBoundary", "Only APPROVED_FOR_GENERATION mappings are emitted");
         files.put("migration/generated/reviewed-content-manifest.json", json(manifest));
         return new GeneratedFiles(files);
@@ -302,6 +305,27 @@ public final class ReviewedContentGenerator {
                 }
                 for (GeneralizedRecipeDef recipe : reviewed.generalizedRecipes()) {
                     validateGeneralizedRecipe(recipe, generalizedMaterials);
+                }
+                continue;
+            }
+            if (reviewed.kind().equals("handler-rules")) {
+                if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()
+                        || !reviewed.recipes().isEmpty()
+                        || !reviewed.fluidRecipes().isEmpty()
+                        || !reviewed.generalizedRecipes().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A handler-rule batch must not emit static reviewed content: "
+                            + reviewed.batchId()
+                    );
+                }
+                if (reviewed.handlerRuleCount() <= 0
+                        || reviewed.runtimeRecipeCarriers().size() != 1
+                        || !reviewed.runtimeRecipeCarriers().getFirst()
+                            .matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) {
+                    throw new IllegalArgumentException(
+                        "A handler-rule batch needs non-empty rules and one runtime carrier: "
+                            + reviewed.batchId()
+                    );
                 }
                 continue;
             }
@@ -1340,10 +1364,13 @@ public final class ReviewedContentGenerator {
         List<RecipeDef> recipes,
         List<FluidRecipeDef> fluidRecipes,
         List<GeneralizedRecipeDef> generalizedRecipes,
+        int handlerRuleCount,
+        List<String> runtimeRecipeCarriers,
         List<String> sourceBatchIds,
         List<String> recipeBatchIds,
         List<String> fluidRecipeBatchIds,
-        List<String> generalizedRecipeBatchIds
+        List<String> generalizedRecipeBatchIds,
+        List<String> handlerRuleBatchIds
     ) {
         private static List<Batch> loadAll(Path input) throws IOException {
             if (Files.isRegularFile(input)) {
@@ -1390,6 +1417,15 @@ public final class ReviewedContentGenerator {
             List<String> generalizedRecipeBatchIds = batches.stream()
                 .filter(batch -> !batch.generalizedRecipes().isEmpty())
                 .map(Batch::batchId).sorted().toList();
+            int handlerRuleCount = batches.stream().mapToInt(Batch::handlerRuleCount).sum();
+            List<String> runtimeRecipeCarriers = batches.stream()
+                .flatMap(batch -> batch.runtimeRecipeCarriers().stream()).sorted().toList();
+            if (new LinkedHashSet<>(runtimeRecipeCarriers).size() != runtimeRecipeCarriers.size()) {
+                throw new IllegalArgumentException("Duplicate reviewed runtime recipe carrier");
+            }
+            List<String> handlerRuleBatchIds = batches.stream()
+                .filter(batch -> batch.handlerRuleCount() > 0)
+                .map(Batch::batchId).sorted().toList();
             List<String> forms = batches.stream()
                 .filter(batch -> !batch.forms().isEmpty())
                 .map(Batch::forms)
@@ -1405,10 +1441,13 @@ public final class ReviewedContentGenerator {
                 recipes,
                 fluidRecipes,
                 generalizedRecipes,
+                handlerRuleCount,
+                runtimeRecipeCarriers,
                 batchIds,
                 recipeBatchIds,
                 fluidRecipeBatchIds,
-                generalizedRecipeBatchIds
+                generalizedRecipeBatchIds,
+                handlerRuleBatchIds
             );
         }
 
@@ -1525,10 +1564,15 @@ public final class ReviewedContentGenerator {
                 List.copyOf(recipes),
                 List.copyOf(fluidRecipes),
                 List.copyOf(generalizedRecipes),
+                root.has("handlerRules") ? root.getAsJsonArray("handlerRules").size() : 0,
+                root.has("runtimeRecipe")
+                    ? List.of(string(root, "runtimeRecipe")) : List.of(),
                 List.of(string(root, "batchId")),
                 recipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 fluidRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
-                generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId"))
+                generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
+                root.has("handlerRules") && !root.getAsJsonArray("handlerRules").isEmpty()
+                    ? List.of(string(root, "batchId")) : List.of()
             );
         }
 

@@ -48,7 +48,7 @@ class ReviewedContentGeneratorTest {
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
-        assertEquals(2, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(3, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
@@ -66,7 +66,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(123, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
-        assertEquals(6, manifest.get("batchCount").getAsInt());
+        assertEquals(8, manifest.get("batchCount").getAsInt());
         assertEquals(27, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(2, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
@@ -86,9 +86,24 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("batchIds").get(4).getAsString()
         );
         assertEquals(
-            "batch-007-food-fluids",
+            "batch-006-potions-fluids",
             manifest.getAsJsonArray("batchIds").get(5).getAsString()
         );
+        assertEquals(
+            "batch-007-food-fluids",
+            manifest.getAsJsonArray("batchIds").get(6).getAsString()
+        );
+        assertEquals(
+            "batch-014-handler-rules",
+            manifest.getAsJsonArray("batchIds").get(7).getAsString()
+        );
+        assertEquals(38, manifest.get("handlerRuleCount").getAsInt());
+        assertEquals(1, manifest.getAsJsonArray("handlerRuleBatchIds").size());
+        assertEquals("batch-014-handler-rules",
+            manifest.getAsJsonArray("handlerRuleBatchIds").get(0).getAsString());
+        assertEquals(List.of("gt6modern:handler_material_conversion"),
+            manifest.getAsJsonArray("runtimeRecipeCarriers").asList().stream()
+                .map(element -> element.getAsString()).toList());
         assertEquals(100, manifest.get("translationKeyCount").getAsInt());
         JsonObject translationDiff = JsonParser.parseString(
             first.files().get("migration/generated/bulk-translation-diff.json")
