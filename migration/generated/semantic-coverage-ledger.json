@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 29,
+  "resolutionBatchCount": 30,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -242251,7 +242251,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1021.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/redstone_emitter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1021.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/redstone_emitter.png at SHA-256 f29f37723c614aa3d5aa9a8e0820314ee82ca782684e1511d5d671ac4798f066. The registered redstone_emitter_cover item model consumes gt6modern:item/legacy/cover/redstone_emitter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10210.png-68858de921740ae7",
@@ -242449,7 +242458,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1023.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/item_filter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1023.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/item_filter.png at SHA-256 9cdba56ac64441e1da9bad03b98b1e12977ccf5952a1fca5648b718fc274dcb3. The registered item_filter_cover item model consumes gt6modern:item/legacy/cover/item_filter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-10230.png-e097dff373d4a822",
@@ -242476,7 +242494,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1024.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/fluid_filter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1024.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/fluid_filter.png at SHA-256 46eaf8bbd7af97f44fec13c490425cf2b741dac7d11630d32ce7137147afdcde. The registered fluid_filter_cover item model consumes gt6modern:item/legacy/cover/fluid_filter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1025.png-dc2dc22467fd02eb",
@@ -242485,7 +242512,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1025.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/cover_controller.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1025.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/cover_controller.png at SHA-256 df3a646b093a73d21b71f6286b6255f4a01258a1534b6d2589a4c5e6ea1e9ba1. The registered cover_controller item model consumes gt6modern:item/legacy/cover/cover_controller; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1026.png-e7430290ad283333",
@@ -242494,7 +242530,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/gt.multiitem.technological/1026.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/legacy/cover/shutter.png",
+      "decision": "D047",
+      "evidence": "Pinned textures/items/gt.multiitem.technological/1026.png is copied byte-for-byte to neoforge/src/main/resources/assets/gt6modern/textures/item/legacy/cover/shutter.png at SHA-256 365daaef78dea93560bf8eec0b2d71fa05515c51a2b160509aee3b140a4c859b. The registered shutter_cover item model consumes gt6modern:item/legacy/cover/shutter; D047 and the existing specialized-cover resource locks establish the modern usage boundary.",
+      "testEvidence": [
+        "T128CoverItemAssetResolutionTest",
+        "SpecializedCoverAssetLockTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "037-t128-assets-cover-items"
     },
     {
       "sourceEntryKey": "assets/textures-items-gt.multiitem.technological-1027.png-b19495c0c8025873",
