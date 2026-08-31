@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21747,
+    "unreviewedTotal": 21721,
     "machineDecided": 212,
-    "needsHuman": 21535,
+    "needsHuman": 21509,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -20,7 +20,7 @@
       "CANDIDATE_PHASE_13_COMPAT": 121
     },
     "needsHumanByCategory": {
-      "assets": 19913,
+      "assets": 19887,
       "entities": 4,
       "recipes": 1420,
       "worldgen": 198
@@ -13232,188 +13232,6 @@
       "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-compressor-overlay_running-top.png-24b547f0953c6cdd",
       "category": "assets",
       "legacyId": "textures/blocks/machines/basicmachines/compressor/overlay_running/top.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-back.png-80e49b3346c9c8a2",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-bottom.png-f3ac0dabb76bf206",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/bottom.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-front.png-779329e2cc4538af",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-left.png-bc445e87282d2289",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/left.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-right.png-2843a6d42839ed63",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/right.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-colored-top.png-b1980292570398a9",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/colored/top.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-back.png-88bf7eba2929b9e5",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-bottom.png-36ec9fee867ca854",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/bottom.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-front.png-eb8117ee5a6dac56",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-left.png-b7b500784dd4d6bd",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/left.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-right.png-61d083bbfebaba7a",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/right.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay-top.png-000d1c50373a04a9",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay/top.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-back.png-3f71e46231b68da1",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-bottom.png-35e05dab3a64c9e3",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/bottom.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-front.png-b5dcbcdbc03cffbc",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-front.png.mcmeta-982e8aeadd867255",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/front.png.mcmeta",
-      "kind": "asset-file",
-      "reason": "non-texture asset; no triage rule"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-left.png-2dbd1cc1dfe5512d",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/left.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-right.png-f6c56a89dfc10b4e",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/right.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_active-top.png-2bc75332aa0703f4",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_active/top.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-back.png-58b0d6cf7161ea9f",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/back.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-bottom.png-277d2de280569273",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/bottom.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-front.png-1f62309c697f62f1",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/front.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-front.png.mcmeta-eec65cac3d06b7e8",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/front.png.mcmeta",
-      "kind": "asset-file",
-      "reason": "non-texture asset; no triage rule"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-left.png-8eebce4efe52b139",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/left.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-right.png-2fb80648dd7c9aba",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/right.png",
-      "kind": "asset-file",
-      "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
-    },
-    {
-      "sourceEntryKey": "assets/textures-blocks-machines-basicmachines-crusher-overlay_running-top.png-19dc5a35c86d72dc",
-      "category": "assets",
-      "legacyId": "textures/blocks/machines/basicmachines/crusher/overlay_running/top.png",
       "kind": "asset-file",
       "reason": "machine-domain texture; deferred to the machine visual batch (path ownership beats stem/symbol matching)"
     },
