@@ -699,8 +699,11 @@ the next layer batches; `StoneLayerOres` (244 sites = 42 in the DEEPSLATE
 special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
 layer-interface conversion ores are task 8; indicator rocks remain a later
-slice, while W-F4 activates random small gems. D118 subsequently activates the sulfur and lignite
-mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
+slice, while W-F4 activates random small gems. D118 subsequently activates the
+sulfur and lignite mNoDeep entries; the adjacent KNO3 entry remains
+material-deferred. The L270-L295 remainder audit then adds the runtime-ready
+Talc L273 and five bare Marble fallback shares L279-L283, bringing the current
+slice to 35 entries; Chalk L275-L276 remains runtime-material-deferred.
 
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
@@ -767,6 +770,37 @@ vanilla Deepslate while the sentinel is active; otherwise the clean-install
 fallback is the registered Granite host. KNO3 (L369) is cataloged as
 `potassium_nitrate` but is not in the runtime material registry, so its
 adjacent entry remains explicitly deferred.
+
+<<<<<<< HEAD
+The later T127G-SL-REM-LIMESTONE slice appends exactly the four clean-install
+Limestone fallback shares at L303-L306 (`limestone_pfaa_medium_0`,
+`limestone_min`, `limestone_eb_3`, `limestone_bop_rocks`), bringing the live
+runtime list from 29 to 33 definitions without adding inline sites or foreign
+host bindings. The live grouped ledger remainder is therefore
+`sl-group-site-remainder = 90 = 123 - 33`. This supersedes D096's historical
+blanket deferral for these four bare optional-host rows only; Dolomite L298 and
+other not-yet-ready optional-host entries remain deferred.
+=======
+T127G-SL-REM-BASALTIC-L209-253 appends five more Basalt definitions, bringing
+the current slice from 29 to 34. These are the five consecutive L232-L236
+optional-host registrations, preserved as five independent frequency shares
+in source order. `StoneLayer.java` L65-L93 selects the valid GT6 fallback
+block whenever `ST.invalid(aStone)` is true, so the clean-install meaning of
+each row is the already-registered Basalt/deepslate-Basalt host pair; no
+ProjectRed, BluePower, PFAA, MIN or Enhanced Biomes block is invented. The
+batch-local catalog also locks the surrounding natural section at 16 adds =
+4 previously migrated + 5 new + 7 deferred, and 17 inline sites = 9 previously
+migrated + 8 deferred. All eight deferred sites remain absent at runtime.
+The L270-L295 exact remainder audit adds six clean-install Marble-fallback
+shares after the prior slices: Talc L273 keeps its distinct semantic material,
+while L279-L283 remain Marble. This requires ordinary material/fallback-host
+separation without setting `mNoDeep`; validation still rejects cross-namespace
+material/host pairs and malformed deepslate fallback pairs. Talc therefore
+never enters the DEEPSLATE sentinel path. The optional 1.7.10 hosts remain
+Phase 13 compatibility scope. Chalk L275-L276 and Dioptase L286 stay
+runtime-material-deferred, so the current totals are 35 layer definitions and
+71 inline sites.
+>>>>>>> origin/main
 
 ## Overworld surface rocks (W-F1, D094)
 
