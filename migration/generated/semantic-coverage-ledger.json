@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 23,
+  "resolutionBatchCount": 26,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -152929,7 +152929,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_BLACK.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/black.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BLACK.png and the modern black texture are byte-identical at SHA-256 862ccd951d8521a36a449035457343cd57a616bb0361be5bdca7fc2b346c18ba; generated Glowtus state 0 uses its dedicated black cross model and the BlockItem default is black.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_blue.png-0a12fed7128328b4",
@@ -152938,7 +152946,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_BLUE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/blue.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BLUE.png and the modern blue texture are byte-identical at SHA-256 a2490641e78642e21e6934395ca6d2e07d7bf4be736a05d1c5d787d19bf931c9; generated Glowtus state 4 uses its dedicated blue cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_brown.png-2134e900dadaf357",
@@ -152947,7 +152963,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_BROWN.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/brown.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_BROWN.png and the modern brown texture are byte-identical at SHA-256 f36b9d1dd7740bc1b84e78be3d4388ddaa4b33a8449014a1b9b618f3e5e2fd3f; generated Glowtus state 3 uses its dedicated brown cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_cyan.png-2a409d4e7faedcdf",
@@ -152956,7 +152980,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_CYAN.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/cyan.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_CYAN.png and the modern cyan texture are byte-identical at SHA-256 09dd946b27258f0718a6db15f30c7c387c4dcf3fc3105087ca5a310caba9b894; generated Glowtus state 6 uses its dedicated cyan cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_gray.png-eeb2fef3000a81e4",
@@ -152965,7 +152997,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_GRAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/gray.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_GRAY.png and the modern gray texture are byte-identical at SHA-256 93cd63048436a25c3a096cce38d7df54485a93e8af6a3aecbceff3e9a44c08f4; generated Glowtus state 8 uses its dedicated gray cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_green.png-c7b49d06cdc7d101",
@@ -152974,7 +153014,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_GREEN.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/green.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_GREEN.png and the modern green texture are byte-identical at SHA-256 52986651284823b3f253cbd6a7165c3ed8fb2ecee8567cb4b38e043ee32e48f7; generated Glowtus state 2 uses its dedicated green cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_blue.png-74d23c7b47e83f06",
@@ -152983,7 +153031,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_LIGHT_BLUE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/light_blue.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIGHT_BLUE.png and the modern light_blue texture are byte-identical at SHA-256 a719b4209aab347aad33eb1c4a1837c96dd3e0417927085a3a4b818c1d925eff; generated Glowtus state 12 uses its dedicated light_blue cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_light_gray.png-96cefcc2b3a77a9c",
@@ -152992,7 +153048,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_LIGHT_GRAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/light_gray.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIGHT_GRAY.png and the modern light_gray texture are byte-identical at SHA-256 f543df2d480bec55486f70f6aa09f5659787272c6f6e65a713643ed557f5c470; generated Glowtus state 7 uses its dedicated light_gray cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_lime.png-7ce35e5ddaccbc03",
@@ -153001,7 +153065,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_LIME.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/lime.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_LIME.png and the modern lime texture are byte-identical at SHA-256 70ded381419441ee4dee76b2381f501528b3a82e87b34c7adc914ea54692ddd6; generated Glowtus state 10 uses its dedicated lime cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_magenta.png-bad9a64224a8480a",
@@ -153010,7 +153082,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_MAGENTA.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/magenta.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_MAGENTA.png and the modern magenta texture are byte-identical at SHA-256 195e2827790fcddff190b4bd0ba28290773b5272f5413614cd83ac86396070b7; generated Glowtus state 13 uses its dedicated magenta cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_orange.png-e28351508e67199b",
@@ -153019,7 +153099,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_ORANGE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/orange.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_ORANGE.png and the modern orange texture are byte-identical at SHA-256 b4ce4f7761ca4f22270d8a1131f5706be7096d6cd273f0e3f1795e47137fc284; generated Glowtus state 14 uses its dedicated orange cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_pink.png-edf78c8790ddd7f0",
@@ -153028,7 +153116,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_PINK.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/pink.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_PINK.png and the modern pink texture are byte-identical at SHA-256 27699752c7a59bbc5702564129f58a471896116e9d6493176a73fa46d84b4745; generated Glowtus state 9 uses its dedicated pink cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_purple.png-162050cc0f07d7ed",
@@ -153037,7 +153133,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_PURPLE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/purple.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_PURPLE.png and the modern purple texture are byte-identical at SHA-256 5f9e2f8df7dcc8b3713c4df31682b8340b9928707c5813c5ceda5ad97c74ac37; generated Glowtus state 5 uses its dedicated purple cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_red.png-9c28df708aa99bd1",
@@ -153046,7 +153150,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_RED.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/red.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_RED.png and the modern red texture are byte-identical at SHA-256 905791fa84f360b0c34e5baddfcc43455a6206cf20864d84b154a05cb3fc6b4d; generated Glowtus state 1 uses its dedicated red cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_white.png-f65942197da99f15",
@@ -153055,7 +153167,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_WHITE.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/white.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_WHITE.png and the modern white texture are byte-identical at SHA-256 4fd8e422eba637edacfee6259056dda4cf653262df70644e87eaa4ca2b5e9540; generated Glowtus state 15 uses its dedicated white cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-glowtus_yellow.png-98b90471864da347",
@@ -153064,7 +153184,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/iconsets/GLOWTUS_YELLOW.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/glowtus/yellow.png",
+      "decision": "D109",
+      "evidence": "Pinned GLOWTUS_YELLOW.png and the modern yellow texture are byte-identical at SHA-256 724da7d31c0c1795a8cb815950a69c4f9bb0c97176ff9b824a43866547bd557a; generated Glowtus state 11 uses its dedicated yellow cross model.",
+      "testEvidence": [
+        "GlowtusResourcesTest",
+        "GlowtusAssetResolutionLedgerTest"
+      ],
+      "reviewSource": "046-t128-assets-glowtus"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-iconsets-grassblock_side_brown.png-1a3ea250a75e1f5c",
@@ -178174,7 +178302,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/back.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/back.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/back.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the south face.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-cage.png-ed57f45738540480",
@@ -178183,7 +178319,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/cage.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/cage.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/cage.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately leaves cage motion unrendered because the pinned active legacy renderer does not consume piston phase; this resolution claims the imported asset, not unsupported moving geometry.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine.png-f0ecfaaffeaa979b",
@@ -178192,7 +178336,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/engine.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/engine.png",
+      "decision": "D060",
+      "evidence": "T112 copies the pinned non-logo CC0 colored/engine.png byte-for-byte and BronzeSteamEngineDynamicRenderer binds it to the server-synchronized 32-band stored-KU color core.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "SteamEngineVisualBandsTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-engine_hull.png-73209fca62ee100f",
@@ -178201,7 +178354,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/engine_hull.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/engine_hull.png",
+      "decision": "D059-D060",
+      "evidence": "T111-T112 copy the pinned non-logo CC0 colored/engine_hull.png byte-for-byte; all three generated visual-state models bind it as the static front status base around the dynamic energy core.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-front.png-ca855ebdda46b338",
@@ -178210,7 +178371,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/front.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/front.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/front.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the north face.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe.png-7db2d9e301ea9058",
@@ -178219,7 +178388,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/pipe.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/pipe.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/pipe.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-pipe_side.png-54f6a975910452ed",
@@ -178228,7 +178405,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/pipe_side.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/pipe_side.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/pipe_side.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-colored-side.png-1dec11777a587611",
@@ -178237,7 +178422,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/colored/side.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/colored/side.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 colored/side.png byte-for-byte; every generated stopped/ready/running model binds it to down, up, west and east faces and as the particle texture.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-back.png-77dcd843b3abb229",
@@ -178246,7 +178439,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/back.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/back.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/back.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the south overlay face.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-cage.png-1eeaacbcc246cbe9",
@@ -178255,7 +178456,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/cage.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/cage.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/cage.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately leaves cage motion unrendered because the pinned active legacy renderer does not consume piston phase; this resolution claims the imported asset, not unsupported moving geometry.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine.png-2723ad907de2a0f6",
@@ -178264,7 +178473,16 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/engine.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/engine.png",
+      "decision": "D060",
+      "evidence": "T112 copies the pinned non-logo CC0 overlay/engine.png byte-for-byte and BronzeSteamEngineDynamicRenderer binds it over the server-synchronized 32-band stored-KU color core.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest",
+        "SteamEngineVisualBandsTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-engine_hull.png-c54255567b88eb88",
@@ -178273,7 +178491,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/engine_hull.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/engine_hull.png",
+      "decision": "D059-D060",
+      "evidence": "T111-T112 copy the pinned non-logo CC0 overlay/engine_hull.png byte-for-byte; all three generated visual-state models bind it as the static front status overlay around the dynamic energy core.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-front.png-90cd577e15f31ce2",
@@ -178282,7 +178508,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/front.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/front.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/front.png byte-for-byte to the modern target; every generated stopped/ready/running model binds it to the north overlay face.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe.png-1291d837691b2141",
@@ -178291,7 +178525,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/pipe.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/pipe.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/pipe.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-pipe_side.png-c323e2c049a0d047",
@@ -178300,7 +178542,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/pipe_side.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/pipe_side.png",
+      "decision": "D059-D060",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/pipe_side.png byte-for-byte into the complete modern Steam Engine texture inventory. T112 deliberately adds no unsupported pipe geometry; this resolution claims the imported asset without claiming current visible use.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-engines-kinetic_steam-overlay-side.png-edda147d5d25ccbd",
@@ -178309,7 +178559,15 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/blocks/machines/engines/kinetic_steam/overlay/side.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/block/machine/bronze_steam_engine/overlay/side.png",
+      "decision": "D059",
+      "evidence": "T111 copies the pinned non-logo CC0 overlay/side.png byte-for-byte; every generated stopped/ready/running model binds it to down, up, west and east overlay faces.",
+      "testEvidence": [
+        "T128SteamEngineAssetResolutionTest",
+        "GeneratedStarterResourcesTest"
+      ],
+      "reviewSource": "t128-assets-machine-steam-engine"
     },
     {
       "sourceEntryKey": "assets/textures-blocks-machines-extenders-bridge_inv-colored-side.png-b3b427199006bb8f",
@@ -248041,7 +248299,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushedtiny_overlay.png-76d6af2ef0f656da",
@@ -248050,7 +248315,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/COPPER/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/copper/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned COPPER/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-copper-crushed_overlay.png-787e708df51224f0",
@@ -285841,7 +286113,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushedtiny_overlay.png-7a4c83d142d8ed62",
@@ -285850,7 +286129,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/METALLIC/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/metallic/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned METALLIC/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-metallic-crushed_overlay.png-b2e32acf4c3dab80",
@@ -316081,7 +316367,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedTiny.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 d223429ccf19af6bd7264a3273b6e886c96ad8d8ed2c8e20796ae6ad22230828); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer0 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushedtiny_overlay.png-8c9ebc1782da10af",
@@ -316090,7 +316383,14 @@
       "kind": "asset-file",
       "sourcePath": "src/main/resources/assets/gregtech/textures/items/materialicons/SHINY/crushedTiny_OVERLAY.png",
       "sourceLine": 1,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "assets/gt6modern/textures/item/material/shiny/crushed_tiny_overlay.png",
+      "decision": "D087",
+      "evidence": "The pinned SHINY/crushedTiny_OVERLAY.png line-1 asset is an exact byte-for-byte copy at the normalized modern target (SHA-256 e1fcc7603d828a6f91d383001aa64e006c66f633c9d4eb7b5dfbfae3b9dbc5f0); StarterMaterialTextureCatalog and StaticMaterialModelProvider select it as the CRUSHED_TINY layer1 texture.",
+      "testEvidence": [
+        "T128AssetMaterialCrushedTinyTest"
+      ],
+      "reviewSource": "t128-assets-material-crushed-tiny"
     },
     {
       "sourceEntryKey": "assets/textures-items-materialicons-shiny-crushed_overlay.png-19b9c33cca27115d",
