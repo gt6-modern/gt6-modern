@@ -622,9 +622,11 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the ~41 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the ~61-material legacy census; the 20 registered ones
-migrated in legacy-id order).
+End/Aether-only entries and the 33 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the 61-material legacy census; 28 registered entries migrate
+in legacy-id order). T127G-MAT-RANDOM-GEM-AVENTURINE-A adds Brown 8446,
+Yellow 8447, then Green 8448 at `[-59,186)`, amount 1; this order follows
+numeric legacy id rather than display name or colour.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 

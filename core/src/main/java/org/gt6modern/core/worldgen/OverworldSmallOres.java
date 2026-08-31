@@ -3,6 +3,7 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.LargeVeinMaterials;
@@ -35,6 +36,7 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * — parity by absence), the pure other-dimension entries, the custom-slot
  * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
  * 61-material legacy flag census, 28 now registered;
+ * jasper/tigereye/fluorite/others) are ruled in
  * tigereye/aventurine/fluorite/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
@@ -140,6 +142,9 @@ public final class OverworldSmallOres {
         // of the 7 flag factories plus 13 direct-put carriers); task 11
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
+        // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
+        // 8448 after maxixe and before the garnets. The 33 not-yet-registered
+        // flag materials (jasper/tigereye/fluorite/others) stay deferred with
         // the task-6 20; this batch adds Red/Ocean/Rainforest Jasper. The 33
         // not-yet-registered flag materials (tigereye/aventurine/fluorite/others) stay deferred with
         // their own future material batches, ruled per-material in
@@ -166,6 +171,9 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
+        smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),
+        smallOre("yellow_aventurine", -59, 186, 1, AventurineAMaterials.YELLOW.id()),
+        smallOre("green_aventurine", -59, 186, 1, AventurineAMaterials.GREEN.id()),
         smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
         smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
         smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),

@@ -144,10 +144,12 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
+        // Aventurine-A adds 18 form + 18 ore-block keys minus the three
+        // normal-stone ore/form registry-id overlaps = 33 canonical keys.
         // Warm Jasper adds 18 form keys + 18 block keys, with the three
         // normal-ore description ids shared by form/block views. Material
         // names already belong to the complete T120 catalog language surface.
-        int expected = 6_573 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
+        int expected = 6_606 + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size(); // both gem slices +33
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

@@ -129,8 +129,8 @@ class StoneLayerVanillaRemainderAuditTest {
         )).getAsJsonObject();
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(219, summary.get("totalItems").getAsInt());
-        assertEquals(30, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(47, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(36, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(41, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(129, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt());
         assertEquals("grouped count lock: 76", specialCase(ledger, "sl-group-site-remainder")); // + granite 1: 94 - 18 migrated
         assertEquals("grouped count lock: 85", specialCase(ledger, "sl-group-inline-remainder"));

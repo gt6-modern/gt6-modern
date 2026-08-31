@@ -15,9 +15,10 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(976, StarterMaterialFormTags.entries().size()); // warm Jasper: +18
+        assertEquals(994, StarterMaterialFormTags.entries().size()); // Aventurine-A: +18
+        assertEquals(994, StarterMaterialFormTags.entries().size()); // warm Jasper: +18
         assertEquals(
-            976,
+            994,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()

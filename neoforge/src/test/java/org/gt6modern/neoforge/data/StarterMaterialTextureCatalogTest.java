@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
@@ -29,12 +30,14 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        assertProfile(AventurineAMaterials.BROWN, StaticMaterialTextureSet.METALLIC, "C8B96E23");
+        assertProfile(AventurineAMaterials.GREEN, StaticMaterialTextureSet.METALLIC, "C842BD85");
         assertProfile(WarmJasperMaterials.RED, StaticMaterialTextureSet.METALLIC, "96C85050");
         assertProfile(WarmJasperMaterials.OCEAN, StaticMaterialTextureSet.METALLIC, "968B7356");
         assertProfile(WarmJasperMaterials.RAINFOREST, StaticMaterialTextureSet.METALLIC, "96817B37");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(163, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(166, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

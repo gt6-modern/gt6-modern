@@ -23,8 +23,10 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(976, entries.size()); // warm Jasper: +18
-        assertEquals(976, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
+        assertEquals(994, entries.size()); // both gem slices
+        assertEquals(994, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(994, entries.size()); // warm Jasper: +18
+        assertEquals(994, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -37,6 +39,10 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
+        assertTrue(hasId(entries, "gt6modern:brown_aventurine_ore"));
+        assertTrue(hasId(entries, "gt6modern:green_aventurine_tiny_dust"));
+        assertFalse(hasId(entries, "gt6modern:yellow_aventurine_ingot"));
+        assertFalse(hasId(entries, "gt6modern:yellow_aventurine_crushed_purified"));
         assertTrue(hasId(entries, "gt6modern:red_jasper_ore"));
         assertTrue(hasId(entries, "gt6modern:ocean_jasper_dust"));
         assertTrue(hasId(entries, "gt6modern:rainforest_jasper_tiny_dust"));

@@ -32,10 +32,12 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
+        // Both gem slices expand the candidate list 25 -> 31; the seeded
+        // gate-hit trace follows the merged legacy-id order.
         assertEquals(List.of(
-            "morganite", "yellow_sapphire", "green_sapphire", "spessartine",
-            "rainforest_jasper", "pyrope", "andradite", "goshenite", "bixbite",
-            "uvarovite"
+            "morganite", "yellow_aventurine", "pyrope", "aquamarine",
+            "uvarovite", "andradite", "peridot", "ocean_jasper",
+            "brown_aventurine", "heliodor"
         ), hits);
     }
 }

@@ -191,6 +191,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // Aventurine-A preserves SET_GLASS in its core legacy metadata. The
+        // GLASS shape family is not ported, so use the same D081 METALLIC
+        // placeholder policy until the presentation batch owns that asset.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-A material texture set: " + material.id()
+                );
+            }
+        }
         // T127G warm Jasper slice. SET_GLASS is not a ported static shape
         // family, so these materials use the reviewed METALLIC placeholder.
         for (org.gt6modern.core.material.Material material

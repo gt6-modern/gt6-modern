@@ -297,7 +297,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
   $modernPath = ($m.name.ToLower() -replace ' ', '_')
@@ -310,20 +310,36 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 25
+Assert-Count 'registered flag materials' $regCount 31
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
-# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
-foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
+# --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
+$task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
+$aventurineAGems = @('AventurineBrown','AventurineYellow','AventurineGreen')
+$warmJasperGems = @('Jasper','JasperOcean','JasperRainforest')
+foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
   $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
-  $it.modernRef = 'OverworldSmallOres (task 11)'
-  $it.implementedInTask = 'T127G task 11'
+  if ($aventurineAGems -contains $g) {
+    $it.modernRef = 'AventurineAMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-AVENTURINE-A'
+  } elseif ($warmJasperGems -contains $g) {
+    $it.modernRef = 'WarmJasperMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-JASPER-WARM'
+  } else {
+    $it.modernRef = 'OverworldSmallOres (task 11)'
+    $it.implementedInTask = 'T127G task 11'
+  }
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
+$aventurineARows = @($items | Where-Object { $_.implementedInTask -eq 'T127G-MAT-RANDOM-GEM-AVENTURINE-A' })
+Assert-Count 'Aventurine-A migrated rows' $aventurineARows.Count 3
+Assert-Count 'Aventurine-A exact fm ids' @($aventurineARows | Where-Object {
+  $_.id -in @('fm-aventurinebrown','fm-aventurineyellow','fm-aventurinegreen')
+}).Count 3
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 30
 
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
@@ -562,7 +578,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total remains stable after L107-L207 subgroup audit' $items.Count 219
+Assert-Count 'adjudication total stable across Jasper and Aventurine-A slices' $items.Count 219
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -609,8 +625,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after L107-L207 subgroup audit' $byRuling['DEFERRED-MATERIAL'] 47
+Assert-Count 'MIGRATED_NOW total with warm Jasper and Aventurine-A flips' $byRuling['MIGRATED_NOW'] 36
+Assert-Count 'DEFERRED-MATERIAL total after warm Jasper and Aventurine-A flips' $byRuling['DEFERRED-MATERIAL'] 41
 Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
 Assert-Count 'PHASE_13_COMPAT total after L107-L207 subgroup audit' $byRuling['PHASE_13_COMPAT'] 129
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

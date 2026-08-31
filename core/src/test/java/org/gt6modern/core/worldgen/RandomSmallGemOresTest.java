@@ -62,6 +62,7 @@ class RandomSmallGemOresTest {
             "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
             "bixbite", "maxixe", "ocean_jasper", "rainforest_jasper",
+            "brown_aventurine", "yellow_aventurine", "green_aventurine",
             "almandine", "andradite", "grossular",
             "pyrope", "spessartine", "uvarovite"
         );
