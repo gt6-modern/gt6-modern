@@ -41,6 +41,9 @@
 
 ## 6. Git 与产物卫生
 
+- **本机项目存储根**：GT6 的主仓库、任务 worktree、构建缓存、测试输出、diff/bundle 与临时文件一律放在 `Z:\AI项目\gt6-modern\` 下。固定布局为主仓库 `repo/`、任务工作树 `.worktrees/<task>/`、共享缓存 `.cache/`、临时产物 `.tmp/<task>/`；不得再在 `C:\Users\...\Documents\Codex\` 或其他 C 盘路径创建 GT6 工作树、构建缓存或临时目录。
+- **构建缓存定位**：本机运行 Gradle 前，将进程级 `GRADLE_USER_HOME` 指向 `Z:\AI项目\gt6-modern\.cache\gradle-user-home`，并将项目缓存/临时输出显式指向当前工作树或 `Z:\AI项目\gt6-modern\.tmp\<task>`。不得依赖用户目录下的默认 `.gradle` 或系统临时目录保存 GT6 产物。
+- **中文路径兼容回退**：只有工具实际因中文路径失败时，才把现有 `Z:\AI项目\gt6-modern` 映射到一个未占用的盘符，并继续操作同一批文件；禁止为绕过中文路径而复制仓库或缓存到 C 盘。
 - 提交身份：`git -c user.name=Codex -c user.email=codex@local.invalid commit`。
 - 远端：`origin = git@github.com:gt6-modern/gt6-modern.git`（SSH，规范全名；历史 Purrunion/* 路径为 GitHub 重定向）。DSH 沙箱下 git 经 `sh.exe` 包装 ssh 会触发命名管道 EPERM——推送/拉取前设置 `$env:GIT_SSH="C:\Windows\System32\OpenSSH\ssh.exe"` 直连 Windows OpenSSH。
 - **每次 commit 后立即 push**（多 agent 协作下远端是唯一协调面；本地积压 = 协调盲区）。push 被拒（他人先推）时 fetch + 融合后重推，不得 force。

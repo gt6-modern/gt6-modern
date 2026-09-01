@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "gt6modern:block/bluespruce_sapling"
+    },
+    "stage=1": {
+      "model": "gt6modern:block/bluespruce_sapling"
+    }
+  }
+}
