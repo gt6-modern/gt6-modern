@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-rm-maps-thermal",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-RM-MAPS-THERMAL",
+  "sourcePath": "src/main/java/gregapi/data/RM.java",
+  "decisionSummary": {
+    "MODERN_REPLACEMENT": 8,
+    "UNREVIEWED_BLOCKED": 1
+  },
+  "coverageBoundary": "Recipe-map identity only. This batch does not claim legacy recipe registrations, map slot or GUI behavior, machine execution, energy binding, progression, or runtime parity.",
+  "blockerSummary": {
+    "unreviewedSourceEntryCount": 1,
+    "legacyLine": 85,
+    "legacyMapSymbol": "RM.Calciner",
+    "reason": "StarterRecipeMaps has no CALCINER identity and the complete T127E machine catalog has no recipeMap=Calciner consumer. A legacy label alone is insufficient evidence for a modern replacement, so this key remains UNREVIEWED."
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crystallisation_crucible",
+      "decision": "D075",
+      "evidence": "RM.java L73 constructs the mutable CrystallisationCrucible map under gt.recipe.crystallisationcrucible. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE RecipeMapId; four T127E machine-catalog rows retain the CrystallisationCrucible consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 73,
+      "legacyMapSymbol": "RM.CrystallisationCrucible",
+      "legacyRegistryId": "gt.recipe.crystallisationcrucible",
+      "modernConstant": "StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE",
+      "machineCatalogConsumerCount": 4
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.burnmixer-6413772f79d56cfa",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:burn_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L76 constructs the mutable BurnMixer map under gt.recipe.burnmixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.BURN_MIXER RecipeMapId; four T127E machine-catalog rows retain the BurnMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 76,
+      "legacyMapSymbol": "RM.BurnMixer",
+      "legacyRegistryId": "gt.recipe.burnmixer",
+      "modernConstant": "StarterRecipeMaps.BURN_MIXER",
+      "machineCatalogConsumerCount": 4
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L77 constructs the mutable CryoMixer map under gt.recipe.cryomixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYO_MIXER RecipeMapId; five T127E machine-catalog rows retain the CryoMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 77,
+      "legacyMapSymbol": "RM.CryoMixer",
+      "legacyRegistryId": "gt.recipe.cryomixer",
+      "modernConstant": "StarterRecipeMaps.CRYO_MIXER",
+      "machineCatalogConsumerCount": 5
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.cokeoven-1ade08e7b9927de8",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:coke_oven",
+      "decision": "D075",
+      "evidence": "RM.java L78 constructs the mutable CokeOven map under gt.recipe.cokeoven. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.COKE_OVEN RecipeMapId; one T127E machine-catalog row retains the CokeOven consumer symbol. This is identity coverage only and does not widen the separately reviewed Coke Oven recipe slice.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 78,
+      "legacyMapSymbol": "RM.CokeOven",
+      "legacyRegistryId": "gt.recipe.cokeoven",
+      "modernConstant": "StarterRecipeMaps.COKE_OVEN",
+      "machineCatalogConsumerCount": 1
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.roaster-536d3e8e9211b6de",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roasting",
+      "decision": "D075",
+      "evidence": "RM.java L79 constructs the mutable Roasting map under the legacy registry id gt.recipe.roaster. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.ROASTING RecipeMapId; four T127E machine-catalog rows retain the Roasting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 79,
+      "legacyMapSymbol": "RM.Roasting",
+      "legacyRegistryId": "gt.recipe.roaster",
+      "modernConstant": "StarterRecipeMaps.ROASTING",
+      "machineCatalogConsumerCount": 4
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.magneticseparator-882c66bbd22ddf65",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:magnetic_separator",
+      "decision": "D075",
+      "evidence": "RM.java L82 constructs the mutable MagneticSeparator map under gt.recipe.magneticseparator. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.MAGNETIC_SEPARATOR RecipeMapId; five T127E machine-catalog rows retain the MagneticSeparator consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 82,
+      "legacyMapSymbol": "RM.MagneticSeparator",
+      "legacyRegistryId": "gt.recipe.magneticseparator",
+      "modernConstant": "StarterRecipeMaps.MAGNETIC_SEPARATOR",
+      "machineCatalogConsumerCount": 5
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.sifter-1537dc203989d28f",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sifting",
+      "decision": "D075",
+      "evidence": "RM.java L83 constructs the mutable Sifting map under the legacy registry id gt.recipe.sifter. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.SIFTING RecipeMapId; ten T127E machine-catalog rows retain the Sifting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 83,
+      "legacyMapSymbol": "RM.Sifting",
+      "legacyRegistryId": "gt.recipe.sifter",
+      "modernConstant": "StarterRecipeMaps.SIFTING",
+      "machineCatalogConsumerCount": 10
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.implosioncompressor-7de568c257156b7d",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:implosion_compressor",
+      "decision": "D075",
+      "evidence": "RM.java L86 constructs the mutable ImplosionCompressor map under gt.recipe.implosioncompressor. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.IMPLOSION_COMPRESSOR RecipeMapId; one T127E machine-catalog row retains the ImplosionCompressor consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": ["ThermalRecipeMapIdentityResolutionTest"],
+      "legacyLine": 86,
+      "legacyMapSymbol": "RM.ImplosionCompressor",
+      "legacyRegistryId": "gt.recipe.implosioncompressor",
+      "modernConstant": "StarterRecipeMaps.IMPLOSION_COMPRESSOR",
+      "machineCatalogConsumerCount": 1
+    }
+  ]
+}

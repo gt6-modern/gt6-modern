@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "gt6modern:block/bedrock_indicator/altered_andesite_buckwheat"
+  }
+}

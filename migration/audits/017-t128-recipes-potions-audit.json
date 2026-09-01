@@ -1,0 +1,4187 @@
+{
+  "schemaVersion": 1,
+  "auditId": "017-t128-recipes-potions",
+  "taskId": "T128-RCP-SRC-POTIONS",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "sourcePath": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+  "sourceSha256": "8bcd3dae8d14a70a91b64760ef813b967db05cdc64fee7faca6c3fe1960c2df9",
+  "coverageLedger": "migration/generated/semantic-coverage-ledger.json",
+  "recipeCatalog": "migration/generated/recipe-catalog.json",
+  "reviewedBatch": "migration/reviewed/batch-006-potions-fluids.json",
+  "resolutionBatch": "migration/resolutions/017-t128-recipes-potions.json",
+  "summary": {
+    "audited": 352,
+    "migrated": 99,
+    "mixerMigrated": 30,
+    "fermenterMigrated": 69,
+    "unreviewed": 253,
+    "optionalExternalFluidUnreviewed": 1,
+    "distilleryStaticItemToFluidUnreviewed": 16,
+    "distilleryDynamicItemToFluidUnreviewed": 236
+  },
+  "ownershipBoundary": "This is a T127H dedicated Potions sub-batch executed under T128 source-audit coordination. D085 establishes the T127H Food/Potions ownership boundary; it does not authorize a generic T128 runtime conversion. Accepted D128 narrowly permits selector metadata only for the 69 Fermenter rows whose sole item-like input is non-consuming ST.tag(0), binds their legacy rate to the Fermenter catalog's HU family, and keeps all real item-input rows deferred. This sub-batch resolves only its proven 99-entry fluid-only slice, leaves all 253 blocked entries UNREVIEWED, and does not audit or change the 304 deferred Food entries.",
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-35-c16-addrecipe1-494a1f6234da0769",
+      "sourceLine": 35,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-37-c16-addrecipe1-ae5709926c6c993b",
+      "sourceLine": 37,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-38-c16-addrecipe1-a7cd966a056805d4",
+      "sourceLine": 38,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-39-c16-addrecipe1-89cd3982d3c52179",
+      "sourceLine": 39,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-41-c16-addrecipe1-68f3d2954a93dde3",
+      "sourceLine": 41,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-42-c16-addrecipe1-b84da9747a838148",
+      "sourceLine": 42,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-43-c16-addrecipe1-06c6d1c653645a74",
+      "sourceLine": 43,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-44-c16-addrecipe1-90b030df1e69f6a2",
+      "sourceLine": 44,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-46-c16-addrecipe1-4a7ad1bfa60cd751",
+      "sourceLine": 46,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-48-c16-addrecipe1-50125158444a06b1",
+      "sourceLine": 48,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-50-c16-addrecipe1-2965544492c1ed49",
+      "sourceLine": 50,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-52-c16-addrecipe1-4297ab3091690b66",
+      "sourceLine": 52,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-54-c16-addrecipe1-172d6178c2f54292",
+      "sourceLine": 54,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-55-c16-addrecipe1-ec809ab8b6d1dcf1",
+      "sourceLine": 55,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-57-c16-addrecipe1-4c813a083993a8fe",
+      "sourceLine": 57,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-58-c16-addrecipe1-461fbb4873d84a3d",
+      "sourceLine": 58,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_STATIC",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DISTILLERY_ITEM_INPUT_BINDING_NOT_REVIEWED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-61-c16-addrecipe1-d3d21b66ec4635cc",
+      "sourceLine": 61,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-62-c16-addrecipe1-7b1d3d254e588c08",
+      "sourceLine": 62,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-63-c16-addrecipe1-452874cdade4e5cb",
+      "sourceLine": 63,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-64-c16-addrecipe1-658f780d1a3b79e4",
+      "sourceLine": 64,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-67-c16-addrecipe1-32a28ed000a8664e",
+      "sourceLine": 67,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-70-c16-addrecipe1-a77ed0abafa7c015",
+      "sourceLine": 70,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-71-c16-addrecipe1-01c074bccfd68020",
+      "sourceLine": 71,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-72-c16-addrecipe1-f95774e143ce25b9",
+      "sourceLine": 72,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-75-c16-addrecipe1-8a1955c2c69992e3",
+      "sourceLine": 75,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-76-c16-addrecipe1-07402a1924de76fb",
+      "sourceLine": 76,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-77-c16-addrecipe1-33f9b3d990b78e81",
+      "sourceLine": 77,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-80-c16-addrecipe1-1616a00460f705fd",
+      "sourceLine": 80,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-81-c16-addrecipe1-1081e1d80027a0c8",
+      "sourceLine": 81,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-82-c16-addrecipe1-00f7a8dc9b8a5958",
+      "sourceLine": 82,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-85-c16-addrecipe1-4261aa85ec1c0b09",
+      "sourceLine": 85,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-86-c16-addrecipe1-71be05c1ff983dd8",
+      "sourceLine": 86,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-87-c16-addrecipe1-2ed1699699550583",
+      "sourceLine": 87,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-90-c16-addrecipe1-2f2e9245ccbbb21e",
+      "sourceLine": 90,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-91-c16-addrecipe1-85b8505506519d38",
+      "sourceLine": 91,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-92-c16-addrecipe1-0b54e5e9095d158d",
+      "sourceLine": 92,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-95-c16-addrecipe1-d55525b4f635611e",
+      "sourceLine": 95,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-96-c16-addrecipe1-e504e1c890c875dc",
+      "sourceLine": 96,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-97-c16-addrecipe1-8b95f83dff53b7a3",
+      "sourceLine": 97,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-100-c16-addrecipe1-91e4fdc19825debe",
+      "sourceLine": 100,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-101-c16-addrecipe1-5dea40986fd80040",
+      "sourceLine": 101,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-102-c16-addrecipe1-bdb80db00a70004f",
+      "sourceLine": 102,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-105-c16-addrecipe1-e92dcc7f2b1bb909",
+      "sourceLine": 105,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-106-c16-addrecipe1-25a723d37e6d3baa",
+      "sourceLine": 106,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-107-c16-addrecipe1-61a3a71e5344c857",
+      "sourceLine": 107,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-110-c16-addrecipe1-86b1d94ab8a3ead0",
+      "sourceLine": 110,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-111-c16-addrecipe1-a07081a21fb4c2a7",
+      "sourceLine": 111,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-112-c16-addrecipe1-9b85aaaad38285f0",
+      "sourceLine": 112,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-113-c16-addrecipe1-59f091ff9a666fae",
+      "sourceLine": 113,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-114-c16-addrecipe1-167e2af0c0b774a0",
+      "sourceLine": 114,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-115-c16-addrecipe1-d5e5c87731a63c34",
+      "sourceLine": 115,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-116-c16-addrecipe1-512d8a03e327eb33",
+      "sourceLine": 116,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-117-c16-addrecipe1-0d81b2b89edd8412",
+      "sourceLine": 117,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-118-c16-addrecipe1-947c067333836302",
+      "sourceLine": 118,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-119-c16-addrecipe1-ca7268314a670b96",
+      "sourceLine": 119,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-120-c16-addrecipe1-4e9a0e6b7b64dd48",
+      "sourceLine": 120,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-121-c16-addrecipe1-72f465c0d603d83f",
+      "sourceLine": 121,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-122-c16-addrecipe1-aae91733aa34275f",
+      "sourceLine": 122,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-123-c16-addrecipe1-e2ef5412fa302036",
+      "sourceLine": 123,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-124-c16-addrecipe1-1c45cb309386f04c",
+      "sourceLine": 124,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-125-c16-addrecipe1-f55d930095ad90c5",
+      "sourceLine": 125,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-126-c16-addrecipe1-1027c2eaed57a63e",
+      "sourceLine": 126,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-127-c16-addrecipe1-3d5d6292161d68ac",
+      "sourceLine": 127,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-128-c16-addrecipe1-1e533c5cf5c632ac",
+      "sourceLine": 128,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-129-c16-addrecipe1-819b33a7b7ab179d",
+      "sourceLine": 129,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-130-c16-addrecipe1-0f5a041d68b74bfd",
+      "sourceLine": 130,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-131-c16-addrecipe1-932ce20c5fe930d7",
+      "sourceLine": 131,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-132-c16-addrecipe1-c4192fb3cafe3ff6",
+      "sourceLine": 132,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-133-c16-addrecipe1-ca9592c7c53f396a",
+      "sourceLine": 133,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-134-c16-addrecipe1-b5544ae2af0d221b",
+      "sourceLine": 134,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-135-c16-addrecipe1-c30197ceb5d2917c",
+      "sourceLine": 135,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-136-c16-addrecipe1-3f71a3ffd3b7e510",
+      "sourceLine": 136,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-137-c16-addrecipe1-f31306f9e6ab888d",
+      "sourceLine": 137,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-138-c16-addrecipe1-64ade3c0c79817b1",
+      "sourceLine": 138,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-139-c16-addrecipe1-3885f72a8d64d052",
+      "sourceLine": 139,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-140-c16-addrecipe1-7fdf616938060c75",
+      "sourceLine": 140,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-141-c16-addrecipe1-c57b9eece8475322",
+      "sourceLine": 141,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-142-c16-addrecipe1-0226c8753c6a6750",
+      "sourceLine": 142,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-143-c16-addrecipe1-d6a1a00ea34d8598",
+      "sourceLine": 143,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-144-c16-addrecipe1-e6d209f7a1277451",
+      "sourceLine": 144,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-145-c16-addrecipe1-e5c310e32259e1c1",
+      "sourceLine": 145,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-146-c16-addrecipe1-daca34f14ce24346",
+      "sourceLine": 146,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-147-c16-addrecipe1-4be46544d4de00c4",
+      "sourceLine": 147,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-148-c16-addrecipe1-ada2210c88b26bf9",
+      "sourceLine": 148,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-149-c16-addrecipe1-4da3eea5c418b83c",
+      "sourceLine": 149,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-150-c16-addrecipe1-c71c07f4dfe26953",
+      "sourceLine": 150,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-151-c16-addrecipe1-3ffc9334c52e38ce",
+      "sourceLine": 151,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-152-c16-addrecipe1-faf863ef8cc855c5",
+      "sourceLine": 152,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-153-c16-addrecipe1-e2487fc1dd7db6ae",
+      "sourceLine": 153,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-154-c16-addrecipe1-fb177887d06e529d",
+      "sourceLine": 154,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-155-c16-addrecipe1-ee4d53aa5a0d526f",
+      "sourceLine": 155,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-156-c16-addrecipe1-270fa105a7ff5964",
+      "sourceLine": 156,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-157-c16-addrecipe1-5f0ff275dfbba9d6",
+      "sourceLine": 157,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-158-c16-addrecipe1-14e1813e3615debc",
+      "sourceLine": 158,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-159-c16-addrecipe1-8a43597eef1ef6dd",
+      "sourceLine": 159,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-160-c16-addrecipe1-08463a217165f30d",
+      "sourceLine": 160,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-161-c16-addrecipe1-9a0a59b3f54581e5",
+      "sourceLine": 161,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-162-c16-addrecipe1-0eb508cf5135c66e",
+      "sourceLine": 162,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-163-c16-addrecipe1-787fa336b81dda3a",
+      "sourceLine": 163,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-164-c16-addrecipe1-8b2fc3c8f3e75337",
+      "sourceLine": 164,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-165-c16-addrecipe1-5a9a4e48725612f8",
+      "sourceLine": 165,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-166-c16-addrecipe1-1cdb9212cd3dda39",
+      "sourceLine": 166,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-167-c16-addrecipe1-33276444279d6409",
+      "sourceLine": 167,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-168-c16-addrecipe1-3ed00344690bb267",
+      "sourceLine": 168,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-169-c16-addrecipe1-a3cfcaa3db60f30d",
+      "sourceLine": 169,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-170-c16-addrecipe1-771f23d44989f501",
+      "sourceLine": 170,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-171-c16-addrecipe1-e53ccc0376c2daa8",
+      "sourceLine": 171,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-172-c16-addrecipe1-a486e91ec04bb25d",
+      "sourceLine": 172,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-173-c16-addrecipe1-c70a20f046a4cc63",
+      "sourceLine": 173,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-174-c16-addrecipe1-43f758c8cb667385",
+      "sourceLine": 174,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-175-c16-addrecipe1-526e159ab73da9f4",
+      "sourceLine": 175,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-176-c16-addrecipe1-d260370b4fb6af3e",
+      "sourceLine": 176,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-177-c16-addrecipe1-4b845ac57e1563e4",
+      "sourceLine": 177,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-178-c16-addrecipe1-bd2180137f22c86d",
+      "sourceLine": 178,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-179-c16-addrecipe1-eecd03b5992c993a",
+      "sourceLine": 179,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-180-c16-addrecipe1-ec92cf56ca38d7c9",
+      "sourceLine": 180,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-183-c16-addrecipe1-785e317447d54934",
+      "sourceLine": 183,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-184-c16-addrecipe1-5736bf3539ea7a80",
+      "sourceLine": 184,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-185-c16-addrecipe1-a848ff33fdb7aa6c",
+      "sourceLine": 185,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-186-c16-addrecipe1-677354b9fc37ff24",
+      "sourceLine": 186,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-187-c16-addrecipe1-429deadfebfc71c5",
+      "sourceLine": 187,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-188-c16-addrecipe1-2bab6c85ac427c16",
+      "sourceLine": 188,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-189-c16-addrecipe1-a303480232782a35",
+      "sourceLine": 189,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-190-c16-addrecipe1-ae3ee4fab0974261",
+      "sourceLine": 190,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-191-c16-addrecipe1-8cac9abf1342bce5",
+      "sourceLine": 191,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-192-c16-addrecipe1-16d6813d33de492e",
+      "sourceLine": 192,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-193-c16-addrecipe1-2a49391a37bf10e3",
+      "sourceLine": 193,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-194-c16-addrecipe1-ecc20bca0ca1e210",
+      "sourceLine": 194,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-195-c16-addrecipe1-6f1a706046046dc9",
+      "sourceLine": 195,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-196-c16-addrecipe1-f24f5bb301d47453",
+      "sourceLine": 196,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-197-c16-addrecipe1-b76bca316a3dba34",
+      "sourceLine": 197,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-198-c16-addrecipe1-961539fd9f5f6078",
+      "sourceLine": 198,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-199-c16-addrecipe1-91c6c45d7d1966f4",
+      "sourceLine": 199,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-200-c16-addrecipe1-025bdf3f29b0b935",
+      "sourceLine": 200,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-201-c16-addrecipe1-3950488e856ac164",
+      "sourceLine": 201,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-202-c16-addrecipe1-19a07103638cd2f5",
+      "sourceLine": 202,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-203-c16-addrecipe1-a40ad5562d96ef7a",
+      "sourceLine": 203,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-204-c16-addrecipe1-e755db4bc2464004",
+      "sourceLine": 204,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-205-c16-addrecipe1-a155435253d665d3",
+      "sourceLine": 205,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-206-c16-addrecipe1-241130b7d57cf8cc",
+      "sourceLine": 206,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-207-c16-addrecipe1-5eb5638b262b1ede",
+      "sourceLine": 207,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-208-c16-addrecipe1-16debdba12d81450",
+      "sourceLine": 208,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-209-c16-addrecipe1-c49cca455d1d2e6b",
+      "sourceLine": 209,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-210-c16-addrecipe1-901cb6128c2130dd",
+      "sourceLine": 210,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-211-c16-addrecipe1-b276d1fe1fed0f49",
+      "sourceLine": 211,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-212-c16-addrecipe1-2268cfac3d96bbbb",
+      "sourceLine": 212,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-213-c16-addrecipe1-b5b9f2db4b891099",
+      "sourceLine": 213,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-214-c16-addrecipe1-e3bf6048d4dde6ea",
+      "sourceLine": 214,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-215-c16-addrecipe1-9e2bf42eaa5c1387",
+      "sourceLine": 215,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-216-c16-addrecipe1-7b11f6277eabfb91",
+      "sourceLine": 216,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-217-c16-addrecipe1-8e82bd68b780332e",
+      "sourceLine": 217,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-218-c16-addrecipe1-497d2be9f5fda42b",
+      "sourceLine": 218,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-219-c16-addrecipe1-fbe8f7d9a0db9990",
+      "sourceLine": 219,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-220-c16-addrecipe1-4c5abf1db0d82eac",
+      "sourceLine": 220,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-221-c16-addrecipe1-16677caed8cf2f23",
+      "sourceLine": 221,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-222-c16-addrecipe1-b8c1546ba405a6d4",
+      "sourceLine": 222,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-223-c16-addrecipe1-7996c6bf162d9f0c",
+      "sourceLine": 223,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-224-c16-addrecipe1-f9defd98958bf0d3",
+      "sourceLine": 224,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-225-c16-addrecipe1-8c8ecfe766da4179",
+      "sourceLine": 225,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-226-c16-addrecipe1-843258276afba8af",
+      "sourceLine": 226,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-227-c16-addrecipe1-e685800c45c850e7",
+      "sourceLine": 227,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-228-c16-addrecipe1-0f599b18662d6c10",
+      "sourceLine": 228,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-229-c16-addrecipe1-79a0c68222a2c1b8",
+      "sourceLine": 229,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-230-c16-addrecipe1-3cbc0766ee4d0b27",
+      "sourceLine": 230,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-231-c16-addrecipe1-74667593749a7c6a",
+      "sourceLine": 231,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-232-c16-addrecipe1-e7ce9590fa53a6b4",
+      "sourceLine": 232,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-233-c16-addrecipe1-639e31040566f1e1",
+      "sourceLine": 233,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-234-c16-addrecipe1-4460f5af59f911d9",
+      "sourceLine": 234,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-237-c16-addrecipe1-032aebdab7509ecd",
+      "sourceLine": 237,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-238-c16-addrecipe1-b8592b43abe0a50d",
+      "sourceLine": 238,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-239-c16-addrecipe1-0df5e776f02059b2",
+      "sourceLine": 239,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-240-c16-addrecipe1-1c10c546407b6369",
+      "sourceLine": 240,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-241-c16-addrecipe1-9507280cadae9faa",
+      "sourceLine": 241,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-242-c16-addrecipe1-44c2540b0f05497b",
+      "sourceLine": 242,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-243-c16-addrecipe1-1fba2a6fecd3d7c6",
+      "sourceLine": 243,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-244-c16-addrecipe1-fbc2837b11b2a12e",
+      "sourceLine": 244,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-245-c16-addrecipe1-74c03a70eda8b7d6",
+      "sourceLine": 245,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-246-c16-addrecipe1-c53613a3d58e35df",
+      "sourceLine": 246,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-247-c16-addrecipe1-32d49807fbc0f9ae",
+      "sourceLine": 247,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-248-c16-addrecipe1-9c471bdf989272d3",
+      "sourceLine": 248,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-249-c16-addrecipe1-4753f170e7171558",
+      "sourceLine": 249,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-250-c16-addrecipe1-d42934220b1b164f",
+      "sourceLine": 250,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-251-c16-addrecipe1-080ac5c9f50b545f",
+      "sourceLine": 251,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-252-c16-addrecipe1-9574e3b40710227f",
+      "sourceLine": 252,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-253-c16-addrecipe1-d1186cb741fe3152",
+      "sourceLine": 253,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-254-c16-addrecipe1-0332c6ea2e2c32fd",
+      "sourceLine": 254,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-255-c16-addrecipe1-e5b7fe5ada2871ad",
+      "sourceLine": 255,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-256-c16-addrecipe1-ce81a9e7e5d070f1",
+      "sourceLine": 256,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-257-c16-addrecipe1-21b03a7fa7176b9a",
+      "sourceLine": 257,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-258-c16-addrecipe1-c9029ff3c112fd00",
+      "sourceLine": 258,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-259-c16-addrecipe1-650501172397fbbe",
+      "sourceLine": 259,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-260-c16-addrecipe1-af12dfa3441db823",
+      "sourceLine": 260,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-261-c16-addrecipe1-97f1fa5d3b6c002d",
+      "sourceLine": 261,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-262-c16-addrecipe1-590dfcab75e72c23",
+      "sourceLine": 262,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-263-c16-addrecipe1-37fdb91b1028cfd6",
+      "sourceLine": 263,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-264-c16-addrecipe1-3812aa0e6cd63775",
+      "sourceLine": 264,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-265-c16-addrecipe1-b750c4b07fde5609",
+      "sourceLine": 265,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-266-c16-addrecipe1-404c848db836659c",
+      "sourceLine": 266,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-267-c16-addrecipe1-35749e45556785b1",
+      "sourceLine": 267,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-268-c16-addrecipe1-393ca688d96645d9",
+      "sourceLine": 268,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-269-c16-addrecipe1-d43a18842d669762",
+      "sourceLine": 269,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-270-c16-addrecipe1-9452055531ff2795",
+      "sourceLine": 270,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-271-c16-addrecipe1-a60e689191aa658d",
+      "sourceLine": 271,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-272-c16-addrecipe1-9e2d051dea7d49dd",
+      "sourceLine": 272,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-273-c16-addrecipe1-caeecda6fd6a57ad",
+      "sourceLine": 273,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-274-c16-addrecipe1-51de899c0d232a4d",
+      "sourceLine": 274,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-275-c16-addrecipe1-8e7d73a3c77dd196",
+      "sourceLine": 275,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-276-c16-addrecipe1-cff4e66eef5ceea3",
+      "sourceLine": 276,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-277-c16-addrecipe1-176effcde4477f07",
+      "sourceLine": 277,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-278-c16-addrecipe1-72f90a219c7562b8",
+      "sourceLine": 278,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-279-c16-addrecipe1-c6a53ee5b9637dba",
+      "sourceLine": 279,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-280-c16-addrecipe1-900de4df41b35f59",
+      "sourceLine": 280,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-281-c16-addrecipe1-66b1b87d0950f9fe",
+      "sourceLine": 281,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-282-c16-addrecipe1-cff9d7d4bc2a3049",
+      "sourceLine": 282,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-283-c16-addrecipe1-215512b8f1d3982a",
+      "sourceLine": 283,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-284-c16-addrecipe1-a80ca7737c5a7b69",
+      "sourceLine": 284,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-285-c16-addrecipe1-1a997dd9633f7100",
+      "sourceLine": 285,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-286-c16-addrecipe1-a30643770ea1bae6",
+      "sourceLine": 286,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-287-c16-addrecipe1-26ca51bb1d151ec8",
+      "sourceLine": 287,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-288-c16-addrecipe1-b90a9209a55344da",
+      "sourceLine": 288,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-289-c16-addrecipe1-719721cff4f1630a",
+      "sourceLine": 289,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-292-c16-addrecipe1-a5b036ced7296f53",
+      "sourceLine": 292,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "loop-context",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-293-c16-addrecipe1-0f225086099f476f",
+      "sourceLine": 293,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-294-c16-addrecipe1-b33bfd28c933ebe4",
+      "sourceLine": 294,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-295-c16-addrecipe1-33b337cd628db146",
+      "sourceLine": 295,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-296-c16-addrecipe1-516002e57bb68bee",
+      "sourceLine": 296,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-297-c16-addrecipe1-7daca31ccafd1efe",
+      "sourceLine": 297,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-298-c16-addrecipe1-04d51e8709b5f065",
+      "sourceLine": 298,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-299-c16-addrecipe1-0611018fab398c34",
+      "sourceLine": 299,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-300-c16-addrecipe1-78d850945cef60f1",
+      "sourceLine": 300,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-301-c16-addrecipe1-9b9a80e1d8ef8369",
+      "sourceLine": 301,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-302-c16-addrecipe1-1c971b37c4fd18d2",
+      "sourceLine": 302,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-303-c16-addrecipe1-8a57899aa9f45f0d",
+      "sourceLine": 303,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-304-c16-addrecipe1-4796b031dae02434",
+      "sourceLine": 304,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-305-c16-addrecipe1-d99f6decdf31bf2b",
+      "sourceLine": 305,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-306-c16-addrecipe1-b949fc1f824a6942",
+      "sourceLine": 306,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-307-c16-addrecipe1-72e1b8fc277eeb1f",
+      "sourceLine": 307,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-308-c16-addrecipe1-12140b7a65a3a8a6",
+      "sourceLine": 308,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-309-c16-addrecipe1-4289ada42cc28ef6",
+      "sourceLine": 309,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-310-c16-addrecipe1-3c1f5d9b936a9c9c",
+      "sourceLine": 310,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-311-c16-addrecipe1-537cb76b9cf5176e",
+      "sourceLine": 311,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-312-c16-addrecipe1-69c905a7b1ce73e7",
+      "sourceLine": 312,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-313-c16-addrecipe1-9816d23692466f72",
+      "sourceLine": 313,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-314-c16-addrecipe1-c1c4876dc161e53c",
+      "sourceLine": 314,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-315-c16-addrecipe1-2b019be874557ae0",
+      "sourceLine": 315,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-316-c16-addrecipe1-495e417a046784b2",
+      "sourceLine": 316,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-317-c16-addrecipe1-65081ff9739cfa16",
+      "sourceLine": 317,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-318-c16-addrecipe1-3754c40afdcb58c3",
+      "sourceLine": 318,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-319-c16-addrecipe1-fd5bf2ae4367a04d",
+      "sourceLine": 319,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-320-c16-addrecipe1-3a1f028faa05f8c4",
+      "sourceLine": 320,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-321-c16-addrecipe1-6f1de2ca178cd219",
+      "sourceLine": 321,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-322-c16-addrecipe1-62438726afefc94d",
+      "sourceLine": 322,
+      "receiver": "RM.Distillery",
+      "disposition": "UNREVIEWED_ITEM_TO_FLUID_DYNAMIC",
+      "catalogStatus": "unresolved",
+      "unresolvedReason": "dynamic-argument",
+      "blockers": [
+        "CURRENT_FLUID_PROCESSING_RECIPE_HAS_NO_ITEM_INPUTS",
+        "CURRENT_GENERALIZED_RECIPE_REQUIRES_AN_ITEM_OUTPUT",
+        "DYNAMIC_LOOP_TSTACK_ITEM_INPUT_NOT_EXPANDED"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-325-c11-addrecipe0-f56454d525e6b215",
+      "sourceLine": 325,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_damage_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-326-c11-addrecipe0-43467457d6b1ecac",
+      "sourceLine": 326,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_health_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-327-c11-addrecipe0-c75f53f8a73fb71e",
+      "sourceLine": 327,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_jump_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-328-c11-addrecipe0-adf0ca20c2c02070",
+      "sourceLine": 328,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_speed_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-329-c11-addrecipe0-ad5218a9c08a437e",
+      "sourceLine": 329,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_strength_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-330-c11-addrecipe0-434a3aa875b562fc",
+      "sourceLine": 330,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_regen_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-331-c11-addrecipe0-f7b666d90a5516ea",
+      "sourceLine": 331,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_poison_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-332-c11-addrecipe0-4cfff8365fd7e305",
+      "sourceLine": 332,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_fireresistance_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-333-c11-addrecipe0-2d7ff9333e97bba7",
+      "sourceLine": 333,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_nightvision_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-334-c11-addrecipe0-4da2c7dc3ee16ccd",
+      "sourceLine": 334,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_weakness_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-335-c11-addrecipe0-5683564cc3d59285",
+      "sourceLine": 335,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_slowness_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-336-c11-addrecipe0-0e7c03e6dbc6be14",
+      "sourceLine": 336,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_waterbreathing_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-337-c11-addrecipe0-db44c25fc815a193",
+      "sourceLine": 337,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_invisibility_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-338-c11-addrecipe0-81ac2a5a825d4546",
+      "sourceLine": 338,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_damage_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-339-c11-addrecipe0-b1cbfe7b4cd5d8a5",
+      "sourceLine": 339,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_health_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-340-c11-addrecipe0-ac5ad8629d933379",
+      "sourceLine": 340,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_jump_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-341-c11-addrecipe0-569c10c2a6e57429",
+      "sourceLine": 341,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_speed_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-342-c11-addrecipe0-189581ab439740d0",
+      "sourceLine": 342,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_strength_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-343-c11-addrecipe0-eb1dd1fa329c106a",
+      "sourceLine": 343,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_regen_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-344-c11-addrecipe0-aac98e8e004c9584",
+      "sourceLine": 344,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_poison_strong_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-345-c11-addrecipe0-df2b3449ff6d9a1a",
+      "sourceLine": 345,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_speed_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-346-c11-addrecipe0-a7d07ff9e00d4ec2",
+      "sourceLine": 346,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_strength_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-347-c11-addrecipe0-c791cf1f795cab89",
+      "sourceLine": 347,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_regen_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-348-c11-addrecipe0-d1ba04dded27eaee",
+      "sourceLine": 348,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_poison_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-349-c11-addrecipe0-5529ff7c799db8ac",
+      "sourceLine": 349,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_fireresistance_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-350-c11-addrecipe0-3ac817a1bb7f6d6f",
+      "sourceLine": 350,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_nightvision_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-351-c11-addrecipe0-8aff41029f146d1f",
+      "sourceLine": 351,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_weakness_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-352-c11-addrecipe0-941901f099d5103f",
+      "sourceLine": 352,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_slowness_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-353-c11-addrecipe0-fde727a2bf7e0108",
+      "sourceLine": 353,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_waterbreathing_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-354-c11-addrecipe0-4f078022981eb0e0",
+      "sourceLine": 354,
+      "receiver": "RM.Mixer",
+      "disposition": "MIGRATED",
+      "modernId": "mixer/potion_invisibility_long_lingering",
+      "recipeMap": "mixer",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-357-c15-addrecipe1-bcab6c901b8c7830",
+      "sourceLine": 357,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_awkward_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-358-c15-addrecipe1-7fa8b83ef4ce421c",
+      "sourceLine": 358,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_mundane_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-359-c15-addrecipe1-f84f8663f553cb55",
+      "sourceLine": 359,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_thick_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-360-c15-addrecipe1-d3a0454a88870d46",
+      "sourceLine": 360,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_to_potion_damage",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-361-c15-addrecipe1-2a5b2e7d842e5376",
+      "sourceLine": 361,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-362-c15-addrecipe1-357cb6463a2e5811",
+      "sourceLine": 362,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-363-c15-addrecipe1-063669454e859a42",
+      "sourceLine": 363,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_strong_to_potion_damage_strong",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-364-c15-addrecipe1-7b934a74f11ca5d7",
+      "sourceLine": 364,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_strong_splash_to_potion_damage_strong_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-365-c15-addrecipe1-0bad4b43883b60b0",
+      "sourceLine": 365,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_health_strong_lingering_to_potion_damage_strong_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-366-c15-addrecipe1-d7c53bded9d8288c",
+      "sourceLine": 366,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-367-c15-addrecipe1-0c89b4a568ab97e1",
+      "sourceLine": 367,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-368-c15-addrecipe1-9f76a707135d8d58",
+      "sourceLine": 368,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-369-c15-addrecipe1-64e49d808f511fd0",
+      "sourceLine": 369,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_strong_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-370-c15-addrecipe1-be841828761df219",
+      "sourceLine": 370,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_strong_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-371-c15-addrecipe1-28df4e729ea56854",
+      "sourceLine": 371,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_jump_strong_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-372-c15-addrecipe1-0379fa256c7c284e",
+      "sourceLine": 372,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-373-c15-addrecipe1-16a883a57f22face",
+      "sourceLine": 373,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-374-c15-addrecipe1-ef5c59c9cff41aaa",
+      "sourceLine": 374,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-375-c15-addrecipe1-7f4ad7e27c669e4b",
+      "sourceLine": 375,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_strong_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-376-c15-addrecipe1-1262cc0b532ce217",
+      "sourceLine": 376,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_strong_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-377-c15-addrecipe1-13e745b5b8727e04",
+      "sourceLine": 377,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_strong_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-378-c15-addrecipe1-7d695c17f22ac8be",
+      "sourceLine": 378,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_long_to_potion_slowness_long",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-379-c15-addrecipe1-dced193665d12453",
+      "sourceLine": 379,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_long_splash_to_potion_slowness_long_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-380-c15-addrecipe1-adc3e935dc644777",
+      "sourceLine": 380,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_speed_long_lingering_to_potion_slowness_long_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-381-c15-addrecipe1-5ea2c02ed87f1597",
+      "sourceLine": 381,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-382-c15-addrecipe1-df83c409f92b7bd4",
+      "sourceLine": 382,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_splash_to_potion_weakness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-383-c15-addrecipe1-8416f6800fb5947a",
+      "sourceLine": 383,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_lingering_to_potion_weakness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-384-c15-addrecipe1-e2d2c90f04311eaa",
+      "sourceLine": 384,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_strong_to_potion_weakness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-385-c15-addrecipe1-b6cd8746cd0d9191",
+      "sourceLine": 385,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_strong_splash_to_potion_weakness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-386-c15-addrecipe1-0e502a30e11c6107",
+      "sourceLine": 386,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_strong_lingering_to_potion_weakness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-387-c15-addrecipe1-354ec0198294a90b",
+      "sourceLine": 387,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_long_to_potion_weakness_long",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-388-c15-addrecipe1-f1180ffa43a64b3d",
+      "sourceLine": 388,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_long_splash_to_potion_weakness_long_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-389-c15-addrecipe1-960dff3df93bab5b",
+      "sourceLine": 389,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_strength_long_lingering_to_potion_weakness_long_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-390-c15-addrecipe1-c16e7a6cda61e413",
+      "sourceLine": 390,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_to_potion_poison",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-391-c15-addrecipe1-86d67041a977418e",
+      "sourceLine": 391,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_splash_to_potion_poison_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-392-c15-addrecipe1-5389f69c2de9bf89",
+      "sourceLine": 392,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_lingering_to_potion_poison_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-393-c15-addrecipe1-71a2b434e8834708",
+      "sourceLine": 393,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_strong_to_potion_poison_strong",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-394-c15-addrecipe1-405cd53a91f251ce",
+      "sourceLine": 394,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_strong_splash_to_potion_poison_strong_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-395-c15-addrecipe1-c7e6944f14ae3b75",
+      "sourceLine": 395,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_strong_lingering_to_potion_poison_strong_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-396-c15-addrecipe1-b14e976652e8192c",
+      "sourceLine": 396,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_long_to_potion_poison_long",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-397-c15-addrecipe1-cd7a5dd9f220696e",
+      "sourceLine": 397,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_long_splash_to_potion_poison_long_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-398-c15-addrecipe1-804c06a9b8fd1093",
+      "sourceLine": 398,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_regen_long_lingering_to_potion_poison_long_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-399-c15-addrecipe1-6b47631bbfd01597",
+      "sourceLine": 399,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_to_potion_damage",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-400-c15-addrecipe1-b82466c54ec7c388",
+      "sourceLine": 400,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-401-c15-addrecipe1-4581630a4173d9ca",
+      "sourceLine": 401,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-402-c15-addrecipe1-57c1ce39440b1668",
+      "sourceLine": 402,
+      "receiver": "RM.Fermenter",
+      "disposition": "UNREVIEWED_OPTIONAL_EXTERNAL_FLUID",
+      "catalogStatus": "resolved",
+      "blockers": [
+        "OPTIONAL_RUNTIME_GUARD_FL_POISON_EXISTS",
+        "FL_POISON_ABSENT_FROM_T127C_OWNED_FLUID_CATALOG"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-403-c15-addrecipe1-e2d477c3ece09915",
+      "sourceLine": 403,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_strong_to_potion_damage_strong",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-404-c15-addrecipe1-260bfc8fbc4e6b9f",
+      "sourceLine": 404,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_strong_splash_to_potion_damage_strong_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-405-c15-addrecipe1-5e58c2c2e52be95a",
+      "sourceLine": 405,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_strong_lingering_to_potion_damage_strong_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-406-c15-addrecipe1-a4401ff48a494987",
+      "sourceLine": 406,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_long_to_potion_damage",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-407-c15-addrecipe1-dfa133a41c5b465d",
+      "sourceLine": 407,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_long_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-408-c15-addrecipe1-bc89834276b303b0",
+      "sourceLine": 408,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_poison_long_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-409-c15-addrecipe1-62acf87470fb8abd",
+      "sourceLine": 409,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_to_potion_slowness",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-410-c15-addrecipe1-cd869371ef7cdf0a",
+      "sourceLine": 410,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_splash_to_potion_slowness_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-411-c15-addrecipe1-23539e0ff79ed4fe",
+      "sourceLine": 411,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_lingering_to_potion_slowness_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-412-c15-addrecipe1-b12fab0aecd70bef",
+      "sourceLine": 412,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_long_to_potion_slowness_long",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-413-c15-addrecipe1-c4b4bec9ec9f9a37",
+      "sourceLine": 413,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_long_splash_to_potion_slowness_long_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-414-c15-addrecipe1-d0a73dc0581cbfee",
+      "sourceLine": 414,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_fireresistance_long_lingering_to_potion_slowness_long_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-415-c15-addrecipe1-3d2e4b4c7aed153e",
+      "sourceLine": 415,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_to_potion_invisibility",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-416-c15-addrecipe1-ca53f9acbd845579",
+      "sourceLine": 416,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_splash_to_potion_invisibility_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-417-c15-addrecipe1-46916eca627f8f10",
+      "sourceLine": 417,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_lingering_to_potion_invisibility_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-418-c15-addrecipe1-4b5b5115d9477b9b",
+      "sourceLine": 418,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_long_to_potion_invisibility_long",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-419-c15-addrecipe1-e63774e1a06e11cc",
+      "sourceLine": 419,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_long_splash_to_potion_invisibility_long_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-420-c15-addrecipe1-a03649c75284a8c8",
+      "sourceLine": 420,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_nightvision_long_lingering_to_potion_invisibility_long_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-421-c15-addrecipe1-c7c6e0b0e4e3c7b1",
+      "sourceLine": 421,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_to_potion_damage",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-422-c15-addrecipe1-eeba36a017947782",
+      "sourceLine": 422,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-423-c15-addrecipe1-2823df8e2a2fc369",
+      "sourceLine": 423,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-424-c15-addrecipe1-452306b161cc266c",
+      "sourceLine": 424,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_long_to_potion_damage",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-425-c15-addrecipe1-617b3e24bd9342b8",
+      "sourceLine": 425,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_long_splash_to_potion_damage_splash",
+      "recipeMap": "fermenter",
+      "blockers": []
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-426-c15-addrecipe1-4ee614ed4d2e68cf",
+      "sourceLine": 426,
+      "receiver": "RM.Fermenter",
+      "disposition": "MIGRATED",
+      "modernId": "fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering",
+      "recipeMap": "fermenter",
+      "blockers": []
+    }
+  ]
+}

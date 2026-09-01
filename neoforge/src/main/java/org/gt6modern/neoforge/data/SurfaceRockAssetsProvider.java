@@ -16,6 +16,8 @@ import org.gt6modern.core.worldgen.SurfaceRockPayload;
 /** Generates the blockstate and low-profile models for the four reviewed rock payloads. */
 public final class SurfaceRockAssetsProvider implements DataProvider {
     private static final String BLOCK_PATH = "surface_rock";
+    private static final String STONE_LAYER_INDICATOR_PATH =
+        "stone_layer_indicator_rock";
 
     private final PackOutput output;
 
@@ -27,6 +29,11 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         writes.add(DataProvider.saveStable(cache, blockstateJson(), blockstatePath()));
+        writes.add(DataProvider.saveStable(
+            cache,
+            stoneLayerIndicatorBlockstateJson(),
+            stoneLayerIndicatorBlockstatePath()
+        ));
         for (SurfaceRockPayload payload : SurfaceRockPayload.values()) {
             writes.add(DataProvider.saveStable(
                 cache,
@@ -83,6 +90,21 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
         return root;
     }
 
+    static JsonObject stoneLayerIndicatorBlockstateJson() {
+        JsonObject variant = new JsonObject();
+        // Reuse the existing generic rock geometry. Exact material identity
+        // belongs to the persisted rock_gt payload rather than a closed model enum.
+        variant.addProperty(
+            "model",
+            Gt6ModernCore.MOD_ID + ":block/surface_rock_stone_rock"
+        );
+        JsonObject variants = new JsonObject();
+        variants.add("", variant);
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
     private static JsonArray vector(int x, int y, int z) {
         JsonArray vector = new JsonArray();
         vector.add(x);
@@ -116,5 +138,12 @@ public final class SurfaceRockAssetsProvider implements DataProvider {
             .resolve(Gt6ModernCore.MOD_ID)
             .resolve("models/block")
             .resolve(modelName(payload) + ".json");
+    }
+
+    private Path stoneLayerIndicatorBlockstatePath() {
+        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+            .resolve(Gt6ModernCore.MOD_ID)
+            .resolve("blockstates")
+            .resolve(STONE_LAYER_INDICATOR_PATH + ".json");
     }
 }
