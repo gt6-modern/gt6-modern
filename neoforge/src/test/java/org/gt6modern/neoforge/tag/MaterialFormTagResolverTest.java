@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(994, StarterMaterialFormTags.entries().size());
+        assertEquals(1066, StarterMaterialFormTags.entries().size());
         assertEquals(
-            994,
+            1066,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
-        ); // One deterministic common tag per generated form item.
+        );
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
         assertTrue(hasTag("c:small_dusts/copper"));
@@ -35,6 +35,15 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:tiny_crushed_ores/iron"));
         assertTrue(hasTag("c:crushed_ores/coal"));
         assertTrue(hasTag("c:tiny_dusts/asphalt"));
+        assertTrue(hasTag("c:ores/red_jasper"));
+        assertTrue(hasTag("c:dusts/ocean_jasper"));
+        assertTrue(hasTag("c:tiny_dusts/rainforest_jasper"));
+        assertTrue(hasTag("c:ores/hawk_s_eye"));
+        assertTrue(hasTag("c:dusts/black_eye"));
+        assertTrue(hasTag("c:tiny_crushed_ores/tiger_iron"));
+        assertTrue(hasTag("c:ores/bromargyrite"));
+        assertTrue(hasTag("c:dusts/dioptase"));
+        assertTrue(hasTag("c:tiny_dusts/alexandrite"));
     }
 
     @Test

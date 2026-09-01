@@ -181,12 +181,9 @@ class GeneratedStarterResourcesTest {
         // T127G-W-E2 adds the dedicated fluid-spring indicator-grass key.
         // T127E-BAROMETER-GAS-CYLINDERS adds one bilingual adjustable-limit key.
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
-        // T127G-MAT-STONE-SITES: six materials x seven generated language
-        // keys (two host blocks plus five standalone form items) = +42; the
-        // review fix adds two stone/deepslate small-host keys per material
-        // (+12). The alternate-host closure retains 188 keys and Dioptase's
-        // newly active producer adds its gravel/sand pair (+2).
-        int expected = 6_596
+        // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
+        // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
+        int expected = 6_757
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

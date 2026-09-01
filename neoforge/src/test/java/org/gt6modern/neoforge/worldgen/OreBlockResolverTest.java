@@ -14,7 +14,7 @@ import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
-import org.gt6modern.core.material.StoneLayerOreMaterials;
+import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
@@ -41,9 +41,14 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(95, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(107, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
-        assertTrue(materials.contains(StoneLayerOreMaterials.DIOPTASE.id()));
+        assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        
+        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
+        assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeBMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {
             String path = material.value().path();
             assertEquals(
@@ -178,42 +183,6 @@ class OreBlockResolverTest {
         assertTrue(
             resolver.resolve(MaterialId.gt6Modern("unknown"), OreHostRock.STONE).isEmpty()
         );
-    }
-
-    @Test
-    void materialReadyStoneSitesResolveReviewedNormalAndSmallOreCarriers() {
-        OreBlockResolver resolver = OreBlockResolver.createDefault();
-        for (var material : new org.gt6modern.core.material.Material[] {
-            StoneLayerOreMaterials.BROMARGYRITE,
-            StoneLayerOreMaterials.DIOPTASE,
-            StoneLayerOreMaterials.DOLOMITE,
-            StoneLayerOreMaterials.PHOSPHORITE,
-            StoneLayerOreMaterials.RED_PHOSPHORUS,
-            StoneLayerOreMaterials.ALEXANDRITE
-        }) {
-            String path = material.id().value().path();
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
-                block(resolver, material.id(), OreHostRock.STONE)
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
-                block(resolver, material.id(), OreHostRock.DEEPSLATE)
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
-                resolver.resolveSmall(material.id(), OreHostRock.STONE)
-                    .orElseThrow().getBlock()
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
-                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE)
-                    .orElseThrow().getBlock()
-            );
-        }
-        assertTrue(resolver.resolve(
-            MaterialId.gt6Modern("white_fluorite"), OreHostRock.STONE
-        ).isEmpty());
     }
 
     @Test

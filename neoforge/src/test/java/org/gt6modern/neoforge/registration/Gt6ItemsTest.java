@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.registration;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -18,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(994, Gt6Items.materialFormItems().size());
+        assertEquals(1066, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -26,17 +27,20 @@ class Gt6ItemsTest {
         // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
-        // Six site-material normal pairs, six required stone/deepslate small
-        // pairs, #67's 188 alternate carriers, and Dioptase's derived
-        // gravel/sand pair extend the D122 baseline: 494 + 24 + 188 + 2 = 708.
-        assertEquals(708, Gt6Items.oreBlockItems().size());
+        // Jade/Onyx add 12 normal/small stone-host carriers, then the
+        // alternate-host closure adds 194 gravel/sand carriers for the
+        // 97-material SMALL_ORE producer union: 506 + 194 = 700.
+        assertEquals(780, Gt6Items.oreBlockItems().size());
+        // Aventurine-A adds 18 host-aware ore block items in total.
+        // Warm Jasper raises the active producer union to 97 and contributes
+        // 18 total host-aware ore blocks/items: 682 + 18 = 700.
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;
         // prismarine 2,
         // sands 3, peat 1, red clay 1, ground logs 4, tree logs+leaves 18,
         // plants 3); the surface-water fluid blocks have no BlockItems.
-        assertEquals(32, Gt6Items.decorBlockItems().size());
+        assertEquals(41, Gt6Items.decorBlockItems().size());
         assertEquals(4, Gt6Items.coloredClayPitBlockItems().size());
         assertEquals(
             Gt6Blocks.coloredClayPitBlocks().keySet(),
@@ -62,6 +66,9 @@ class Gt6ItemsTest {
         );
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
+        assertTrue(Gt6Items.materialFormItems().containsKey(id("red_jasper_dust")));
+        assertTrue(Gt6Items.materialFormItems().containsKey(id("ocean_jasper_ore")));
+        assertTrue(Gt6Items.oreBlockItems().containsKey(id("sand_small_rainforest_jasper_ore")));
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
         assertEquals("distilled_water_bucket", Gt6Items.DISTILLED_WATER_BUCKET_ID.getPath());
         assertEquals("molten_copper_bucket", Gt6Items.MOLTEN_COPPER_BUCKET_ID.getPath());

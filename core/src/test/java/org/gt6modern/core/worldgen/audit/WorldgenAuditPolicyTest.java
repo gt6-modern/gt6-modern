@@ -216,6 +216,11 @@ class WorldgenAuditPolicyTest {
                 NamespacedId.parse("gt6modern:netherrack_small_efrine_ore")
             )
         );
+        assertTrue(
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                NamespacedId.parse("gt6modern:gravel_small_red_jasper_ore")
+            )
+        );
         // T127G task 6 (D092 + final ruling): the 7 small-ore primaries (incl.
         // ORE_FORMS for pyrite/sulfur) plus zinc/bismuth extraTags and the 20
         // GEN_GEMS flag materials (incl. peridot) extend the derived set to
@@ -235,17 +240,23 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // T127G-MAT-STONE-SITES adds six normal host pairs and the six
-        // stone/deepslate small-carrier pairs required by the inline selector.
-        // The alternate-host closure retains its complete 94-primary producer
-        // union (+188 gravel/sand carriers); Dioptase's newly active L878
-        // definition extends that derived union by one more pair:
-        // 494 + 12 + 12 + 188 + 2 = 708. The five site-only primaries do not
-        // gain alternate hosts.
+        // Jade/Onyx, Aventurine-A, warm Jasper and tiger-eye B add ORE_FORMS
+        // host pairs plus small-ore pairs. Tiger-eye B adds 3 normal pairs +
+        // 3 small pairs (+12) and grows the producer union by 3 (+6 carriers).
+        // small-ore pairs (+12). The alternate-host closure derives from the
+        // complete active SMALL_ORE producer union: 77 small-catalog primaries
+        // plus 20 bedrock-only primaries add 194 gravel/sand carriers to the
+        // resulting baseline with tiger-eye B included. Unrelated ORE_FORMS materials
+        // remain absent.
+        // Six reviewed normal host pairs, six stone/deepslate small pairs,
+        // and Dioptase's gravel/sand alternate pair add 26 replacements.
         org.junit.jupiter.api.Assertions.assertEquals(
-            708,
+            780,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
+        ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_copper_ore")
         ));
@@ -254,6 +265,9 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_ferberite_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_hawk_s_eye_ore")
         ));
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
         // alongside the ores so the audit digest covers spring generation.

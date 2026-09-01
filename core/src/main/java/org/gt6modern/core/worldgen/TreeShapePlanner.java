@@ -175,6 +175,9 @@ public final class TreeShapePlanner {
                 // AB L192-L205 (dy is the legacy aY+k directly: 1..4).
                 square(placements, 4, 1);
                 ringConditional(placements, 2, 2, Integer.MAX_VALUE, true);
+                // Legacy attempts the |i*j|<4 cells at dy 3, but the center
+                // is excluded from the planned leaves shape: tree output is
+                // expressed as a square ring around the trunk axis.
                 squareRing(placements, 3, 2, 4);
                 ringConditional(placements, 1, 3, 9, true);
             }
@@ -203,8 +206,11 @@ public final class TreeShapePlanner {
                 ringConditional(placements, height - 1, 3, 9, true);
                 ringConditional(placements, height - 2, 3, 9, true);
                 ringConditional(placements, height - 3, 3, 9, true);
-                square(placements, height, 3);
-                square(placements, height + 1, 3);
+                // The same |i*j|<9 guard wraps all five 7x7 legacy layers.
+                // The three lower layers exclude the trunk axis; H/H+1 keep
+                // the center and omit only the four (3,3) corners.
+                ringConditional(placements, height, 3, 9, false);
+                ringConditional(placements, height + 1, 3, 9, false);
             }
             case COCONUT -> {
                 if (availableHeight < 8) {

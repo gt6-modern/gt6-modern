@@ -19,12 +19,11 @@ class Gt6ItemStateAuditTest {
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
         // shared by both sets = 6,268. D105 adds four colored clay blocks;
         // D101 (W-I3a) adds red clay.
-        // T127G-MAT-STONE-SITES: six material families add six form items
-        // plus one deepslate carrier each (+42 declarations); the review fix
-        // adds the six stone/deepslate small-carrier pairs (+12). The #67
-        // producer set contributes 188 alternate carriers and Dioptase adds
-        // its newly derived gravel/sand pair (+2).
-        assertEquals(6_578 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // Jade/Onyx add 18 form-owned items plus 15 non-overlapping alternate
+        // ore BlockItems, all stateless material identities.
+        // Tiger-eye-B raises the gem-slice lock to 6_654; T127G-MC-TREE-GROWTH
+        // adds nine dedicated sapling items (+9).
+        assertEquals(6_719 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -36,7 +35,7 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(1578, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        assertEquals(1_710, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
@@ -46,7 +45,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(137 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(146 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
     }
 
     @Test

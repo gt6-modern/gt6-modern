@@ -23,9 +23,9 @@ import org.gt6modern.core.material.MaterialId;
  * <li>an empty biome-group set is biome-agnostic
  *     ({@code mTargetBiomes.isEmpty() || contains(biome)},
  *     StoneLayerOres.java L87);</li>
- * <li>{@code generateIndicators} only feeds the deferred surface
- *     indicator-rock feature (WorldgenStoneLayers.java L92); it is carried
- *     as data for that future batch and has no placement effect yet.</li>
+ * <li>{@code generateIndicators} feeds the surface indicator-rock feature
+ *     (WorldgenStoneLayers.java L92/L101/L107/L154/L160); only a successfully
+ *     placed site updates the column's remembered ore payload.</li>
  * </ul>
  *
  * <p>Y bands follow the established D092 remap {@code y' = y - 64} with the

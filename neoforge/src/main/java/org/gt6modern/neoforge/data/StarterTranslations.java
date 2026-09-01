@@ -34,11 +34,28 @@ public final class StarterTranslations {
             );
         }
         addDeepslateOreTranslations(translations, locale);
+        addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
+        addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addBedrockOreFloorTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "bedrock_ore", "Bedrock Ore", "基岩矿");
+        put(
+            translations,
+            chinese,
+            "bedrock_small_ore",
+            "Small Bedrock Ore",
+            "小型基岩矿"
+        );
     }
 
     /**
@@ -161,22 +178,31 @@ public final class StarterTranslations {
         // Tree logs and leaves.
         put(translations, chinese, "rubber_log", "Rubber Log", "橡胶木原木");
         put(translations, chinese, "rubber_leaves", "Rubber Leaves", "橡胶树叶");
+        put(translations, chinese, "rubber_sapling", "Rubber Sapling", "橡胶树苗");
         put(translations, chinese, "maple_log", "Maple Log", "枫木原木");
         put(translations, chinese, "maple_leaves", "Maple Leaves", "枫树叶");
+        put(translations, chinese, "maple_sapling", "Maple Sapling", "枫树苗");
         put(translations, chinese, "willow_log", "Willow Log", "柳木原木");
         put(translations, chinese, "willow_leaves", "Willow Leaves", "柳树叶");
+        put(translations, chinese, "willow_sapling", "Willow Sapling", "柳树苗");
         put(translations, chinese, "bluemahoe_log", "Blue Mahoe Log", "蓝槿原木");
         put(translations, chinese, "bluemahoe_leaves", "Blue Mahoe Leaves", "蓝槿树叶");
+        put(translations, chinese, "bluemahoe_sapling", "Blue Mahoe Sapling", "蓝槿树苗");
         put(translations, chinese, "hazel_log", "Hazel Log", "榛木原木");
         put(translations, chinese, "hazel_leaves", "Hazel Leaves", "榛树叶");
+        put(translations, chinese, "hazel_sapling", "Hazel Sapling", "榛树苗");
         put(translations, chinese, "cinnamon_log", "Cinnamon Log", "桂皮原木");
         put(translations, chinese, "cinnamon_leaves", "Cinnamon Leaves", "桂皮树叶");
+        put(translations, chinese, "cinnamon_sapling", "Cinnamon Sapling", "桂皮树苗");
         put(translations, chinese, "coconut_log", "Coconut Log", "椰木原木");
         put(translations, chinese, "coconut_leaves", "Coconut Leaves", "椰树叶");
+        put(translations, chinese, "coconut_sapling", "Coconut Sapling", "椰树苗");
         put(translations, chinese, "rainbowood_log", "Rainbowood Log", "虹木原木");
         put(translations, chinese, "rainbowood_leaves", "Rainbowood Leaves", "虹木树叶");
+        put(translations, chinese, "rainbowood_sapling", "Rainbowood Sapling", "虹木树苗");
         put(translations, chinese, "bluespruce_log", "Blue Spruce Log", "蓝云杉原木");
         put(translations, chinese, "bluespruce_leaves", "Blue Spruce Leaves", "蓝云杉树叶");
+        put(translations, chinese, "bluespruce_sapling", "Blue Spruce Sapling", "蓝云杉树苗");
         // Plants.
         put(translations, chinese, "sticks", "Sticks", "树枝");
         put(translations, chinese, "glowtus", "Glowtus", "发光莲花");
@@ -192,6 +218,48 @@ public final class StarterTranslations {
             "block.gt6modern." + path,
             chinese ? chineseName : english
         );
+    }
+
+    /** Legacy BlockFlowersA/B display names, keyed by stable modern blocks. */
+    private static void addBedrockIndicatorFlowerTranslations(
+        Map<String, String> translations,
+        String locale
+    ) {
+        boolean chinese = locale.equals(ZH_CN);
+        put(translations, chinese, "bedrock_indicator_altered_andesite_buckwheat",
+            "Altered Andesite Buckwheat", "蚀变安山岩荞麦");
+        put(translations, chinese, "bedrock_indicator_crosby_buckwheat",
+            "Crosby Buckwheat", "克罗斯比荞麦");
+        put(translations, chinese, "bedrock_indicator_alpine_catchfly",
+            "Alpine Catchfly", "高山蝇子草");
+        put(translations, chinese, "bedrock_indicator_viola_calaminaria",
+            "Viola Calaminaria", "锌堇菜");
+        put(translations, chinese, "bedrock_indicator_thlaspi_lereschianum",
+            "Thlaspi Lereschianum", "莱雷希亚菥蓂");
+        put(translations, chinese, "bedrock_indicator_tufted_evening_primrose",
+            "Tufted Evening Primrose", "丛生月见草");
+        put(translations, chinese, "bedrock_indicator_narcissus_sheldonia",
+            "Narcissus Sheldonia", "雪多尼亚水仙");
+        put(translations, chinese, "bedrock_indicator_orechid",
+            "Orechid", "矿兰");
+        put(translations, chinese, "bedrock_indicator_vindicator_flower",
+            "Vindicator Flower", "稀土指示花");
+        put(translations, chinese, "bedrock_indicator_artemisia_tridentata",
+            "Artemisia Tridentata", "三齿蒿");
+        put(translations, chinese, "bedrock_indicator_atriplex_canescens",
+            "Atriplex Canescens", "灰白滨藜");
+        put(translations, chinese, "bedrock_indicator_desert_trumpet",
+            "Desert Trumpet", "沙漠号角花");
+        put(translations, chinese, "bedrock_indicator_becium_homblei",
+            "Becium Homblei", "霍姆布莱贝西姆草");
+        put(translations, chinese, "bedrock_indicator_princes_plume",
+            "Prince's Plume", "王子羽花");
+        put(translations, chinese, "bedrock_indicator_thompsons_locoweed",
+            "Thompsons Locoweed", "汤普森疯草");
+        put(translations, chinese, "bedrock_indicator_pandanus_candelabrum",
+            "Pandanus Candelabrum", "烛台露兜树");
+        put(translations, chinese, "bedrock_indicator_tungstus",
+            "Tungstus", "钨花");
     }
 
     /** T127G-W-F2b (D105): legacy BlockDiggable L52/L55-L57 names. */
@@ -1877,6 +1945,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
+                translations.put(
+                    "block.gt6modern.stone_layer_indicator_rock",
+                    "Stone Layer Indicator Rock"
+                );
                 // W-I3b (D102): the Nether rack (zh placeholder pending T127H).
                 translations.put("block.gt6modern.nether_rock_indicator", "Nether Surface Rack");
                 for (String material : org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS) {
@@ -2079,6 +2151,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "黄铜物品管道");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "青铜流体管道");
                 translations.put("block.gt6modern.surface_rock", "地表岩石");
+                translations.put(
+                    "block.gt6modern.stone_layer_indicator_rock",
+                    "岩层指示石"
+                );
                 translations.put("block.gt6modern.nether_rock_indicator", "下界地表岩架");
                 for (String material : org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS) {
                     translations.put("block.gt6modern.nether_crystal_" + material,
@@ -2390,11 +2466,20 @@ public final class StarterTranslations {
             case "goshenite" -> "透绿柱石";
             case "heliodor" -> "金绿柱石";
             case "morganite" -> "摩根石";
+            // T127G-MAT-RANDOM-GEM-AVENTURINE-A, legacy ids 8446-8448.
+            case "brown_aventurine" -> "棕砂金石";
+            case "yellow_aventurine" -> "黄砂金石";
+            case "green_aventurine" -> "绿砂金石";
             // T127G task 8 stone-layer ore primaries (D094).
             case "amethyst" -> "紫水晶";
             case "topaz" -> "托帕石";
             case "tanzanite" -> "坦桑石";
             case "blue_topaz" -> "蓝托帕石";
+            // T127G warm Jasper slice; canonical terms match the complete
+            // catalog's reviewed zh_cn material-name table.
+            case "red_jasper" -> "红碧玉";
+            case "ocean_jasper" -> "海洋碧玉";
+            case "rainforest_jasper" -> "雨林碧玉";
             case "mithril" -> "秘银";
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";
@@ -2479,6 +2564,10 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            // T127G random-small-gem tiger-eye batch B.
+            case "black_eye" -> "黑龙之眼";
+            case "hawk_s_eye" -> "鹰眼石";
+            case "tiger_iron" -> "虎铁石";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
@@ -2486,6 +2575,12 @@ public final class StarterTranslations {
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
+            // T127G random-gem Jade/Onyx extension. The canonical ids keep
+            // the two legacy Onyx colours distinct; alias "Onyx" remains
+            // evidence rather than a third material identity.
+            case "jade" -> "翡翠";
+            case "onyx_red" -> "红玛瑙";
+            case "onyx_black" -> "黑玛瑙";
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
             // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
             // chineseMaterialName so both paths render the same name.
