@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-rm-maps-towers",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-RM-MAPS-TOWERS",
+  "domain": "Six T120 recipe-map declarations at pinned gregapi/data/RM.java lines 62, 63, 65, 66, 67 and 68",
+  "audit": {
+    "sourcePath": "src/main/java/gregapi/data/RM.java",
+    "scopeLines": [62, 63, 65, 66, 67, 68],
+    "scopeCount": 6,
+    "resolvedCount": 5,
+    "unreviewedCount": 1,
+    "buckets": {
+      "EXISTING_STARTER_RECIPE_MAP_IDENTITY": [
+        "recipes/gt.recipe.autocrafting-7699d875c04b411e",
+        "recipes/gt.recipe.distillationtower-1a50548a11152e66",
+        "recipes/gt.recipe.cryodistillationtower-0ea744d78228a9c4",
+        "recipes/gt.recipe.steamcracking-c183b6fb8d833d19",
+        "recipes/gt.recipe.catalyticcracking-4a836d9181613abb"
+      ],
+      "NO_EXISTING_MODERN_DISPLAY_IDENTITY": [
+        "recipes/gt.recipe.other-f50d5ad67801b1c6"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/gt.recipe.autocrafting-7699d875c04b411e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:autocrafter",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L63 declares Autocrafter as gt.recipe.autocrafting; the existing T127E-owned StarterRecipeMaps.AUTOCRAFTER is the stable modern RecipeMapId gt6modern:autocrafter. This resolves only the map-declaration identity, not autocrafting recipe behavior or runtime execution.",
+      "testEvidence": ["RmTowersRecipeMapResolutionTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.distillationtower-1a50548a11152e66",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L65 declares DistillationTower as gt.recipe.distillationtower; the existing T127E-owned StarterRecipeMaps.DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:distillation_tower. This resolves only the map-declaration identity, not tower recipes or runtime execution.",
+      "testEvidence": ["RmTowersRecipeMapResolutionTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.cryodistillationtower-0ea744d78228a9c4",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L66 declares CryoDistillationTower as gt.recipe.cryodistillationtower; the existing T127E-owned StarterRecipeMaps.CRYO_DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:cryo_distillation_tower. This resolves only the map-declaration identity, not cryogenic tower recipes or runtime execution.",
+      "testEvidence": ["RmTowersRecipeMapResolutionTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.steamcracking-c183b6fb8d833d19",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L67 declares SteamCracking as gt.recipe.steamcracking; the existing T127E-owned StarterRecipeMaps.STEAM_CRACKING is the stable modern RecipeMapId gt6modern:steam_cracking. This resolves only the map-declaration identity, not the complete cracking recipe set or machine runtime.",
+      "testEvidence": ["RmTowersRecipeMapResolutionTest"]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.catalyticcracking-4a836d9181613abb",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:catalytic_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L68 declares CatalyticCracking as gt.recipe.catalyticcracking; the existing T127E-owned StarterRecipeMaps.CATALYTIC_CRACKING is the stable modern RecipeMapId gt6modern:catalytic_cracking. This resolves only the map-declaration identity, not catalytic-cracking recipes or machine runtime.",
+      "testEvidence": ["RmTowersRecipeMapResolutionTest"]
+    }
+  ]
+}

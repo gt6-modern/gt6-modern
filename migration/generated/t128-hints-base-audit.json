@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "auditId": "T128-RCP-HINTS-BASE",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Hints.java",
+  "reservedResolutionBatch": "033-t128-hints-base",
+  "auditStatus": "DISPLAY_AUDIT_ONLY",
+  "resolutionEmitted": false,
+  "readyRecipeCount": 0,
+  "summary": {
+    "auditedEntryCount": 8,
+    "unreviewedEntryCount": 8,
+    "pureForeignOnlyCount": 0,
+    "mixedOptionalForeignAlternativeCount": 1,
+    "gt6BaseDisplayCount": 7
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-49-c16-addfakerecipe-800e932c18d0a876",
+      "sourceLine": 49,
+      "topic": "cinnabar-to-mercury help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_WITH_OPTIONAL_FOREIGN_ALTERNATIVE",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "MT.OREMATS.Cinnabar",
+        "IL.Ceramic_Crucible",
+        "IL.Bottle_Mercury",
+        "IL.TC_Shimmerleaf"
+      ],
+      "rationale": "The Thaumcraft Shimmerleaf is only an alternative hint inside a GT6/vanilla cinnabar, crucible and mercury flow, so the whole call site is not foreign-only."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-58-c16-addfakerecipe-1d4cba68d16e68ea",
+      "sourceLine": 58,
+      "topic": "sense-tool mob-head help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "ToolsGT.SENSE",
+        "Items.skull"
+      ],
+      "rationale": "This is a GT6 tool hint illustrated with vanilla mob heads, not an executable processing recipe or optional-mod-only integration."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-67-c16-addfakerecipe-28495c7a4ce1e08c",
+      "sourceLine": 67,
+      "topic": "crucible steelmaking help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "IL.Ceramic_Crucible",
+        "MT.WroughtIron",
+        "MT.Steel"
+      ],
+      "rationale": "The entry explains a GT6 crucible and engine interaction; no modern player-help or recipe-viewer equivalent is implemented."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-76-c16-addfakerecipe-7b5a5d2d16d061d4",
+      "sourceLine": 76,
+      "topic": "zinc galvanization help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "MT.Zn",
+        "IL.Ceramic_Faucet",
+        "MT.SteelGalvanized"
+      ],
+      "rationale": "The entry is a GT6 bathing-pot and faucet walkthrough, with no executable fake-recipe semantics to migrate into core."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-85-c16-addfakerecipe-7d9b184d0fefbfa3",
+      "sourceLine": 85,
+      "topic": "printer manual help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "aRegistry     .getItem(20271)",
+        "ItemsGT.BOTTLES",
+        "Manual_Printer"
+      ],
+      "rationale": "The entry explains the GT6 printer UI flow and does not prove a modern player-help or recipe-viewer replacement."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-94-c16-addfakerecipe-f3f760210945a1d5",
+      "sourceLine": 94,
+      "topic": "bookshelf enchantment help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "aRegistry     .getItem( 7000)",
+        "Blocks.enchanting_table",
+        "Items.enchanted_book"
+      ],
+      "rationale": "The entry documents GT6 bookshelf behavior around a vanilla enchanting table; it is base gameplay guidance, not foreign-only content."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-103-c16-addfakerecipe-1827d29810f1f325",
+      "sourceLine": 103,
+      "topic": "tap and open-container help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "aRegistry     .getItem(32728)",
+        "Items.cauldron",
+        "aRegistry     .getItem(32740)"
+      ],
+      "rationale": "The entry is a GT6 tap interaction tutorial using GT6 and vanilla containers; runtime container slices do not supply an equivalent display entry."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_hints.java-112-c16-addfakerecipe-601b3c51db378811",
+      "sourceLine": 112,
+      "topic": "noble-gas sourcing and boule help",
+      "legacyMap": "RM.DidYouKnow",
+      "legacyMethod": "addFakeRecipe",
+      "ownership": "GT6_BASE_DISPLAY",
+      "auditConclusion": "DISPLAY_LAYER_PENDING",
+      "ledgerResolution": "UNREVIEWED",
+      "terminalCandidate": false,
+      "sourceEvidence": [
+        "MT.Endstone",
+        "MT.Monazite",
+        "Cryo Distillation Towers",
+        "MT.RedstoneAlloy"
+      ],
+      "rationale": "The entry aggregates several GT6 base-progression hints; material or machine identities alone do not implement the display composition."
+    }
+  ]
+}

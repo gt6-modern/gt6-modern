@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "batchId": "t128-rm-maps-utility",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-RM-MAPS-UTILITY",
+  "domain": "The six T120 recipe-map declarations pinned to gregapi/data/RM.java lines 98, 103, 104, 105, 106, and 108",
+  "audit": {
+    "sourcePath": "src/main/java/gregapi/data/RM.java",
+    "inventoryCount": 6,
+    "resolvedCount": 1,
+    "unreviewedCount": 5,
+    "modernMapIdentity": [
+      "recipes/mc.recipe.furnace-beba8a09466e167e"
+    ],
+    "noCurrentJoinCompatibleMapIdentity": [
+      "recipes/gt.recipe.bumblequeen-34c7648424d93e52",
+      "recipes/gt.recipe.cooker-b0c5cb9f7df4337d",
+      "recipes/gt.recipe.microwave-33127cdfb7eb6fbe",
+      "recipes/gt.recipe.pressurewasher-13965a8da8290741",
+      "recipes/gt.recipe.trees-e530130d7d2ad64a"
+    ]
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/mc.recipe.furnace-beba8a09466e167e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
+        "FurnaceMirrorCandidateTest"
+      ]
+    }
+  ]
+}
