@@ -128,10 +128,16 @@ class StoneLayerVanillaRemainderAuditTest {
             StandardCharsets.UTF_8
         )).getAsJsonObject();
         JsonObject summary = ledger.getAsJsonObject("summary");
-        assertEquals(219, summary.get("totalItems").getAsInt());
-        assertEquals(42, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(35, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
-        assertEquals(129, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt());
+        assertEquals(221, summary.get("totalItems").getAsInt()); // +1 mc-tree-products, +1 compat-bedrock-flower-wastelands
+        // bush-berry integration (#78): mc-bush-berry and mc-small-ore-alt-hosts flip to MIGRATED_NOW (+2).
+        // bedrock-ore-floor integration (#80): mc-bedrock-floor flips to MIGRATED_NOW (+1).
+        // stone-layer indicator-rocks integration (#79): mc-sl-indicator-rocks flips to MIGRATED_NOW (+1).
+        // tree-growth integration (#76): mc-tree-growth flips to MIGRATED_NOW and the split adds the mc-tree-products row (total 220).
+        // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
+        // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
+        assertEquals(51, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(32, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(130, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt()); // +1 Wastelands compat row
         assertEquals("grouped count lock: 76", specialCase(ledger, "sl-group-site-remainder")); // + granite 1: 94 - 18 migrated
         assertEquals("grouped count lock: 85", specialCase(ledger, "sl-group-inline-remainder"));
         assertEquals("grouped count lock: 31", specialCase(ledger, "sl-group-interface-remainder"));

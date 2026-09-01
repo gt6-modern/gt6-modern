@@ -38,10 +38,11 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * — parity by absence), the pure other-dimension entries, the custom-slot
  * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
  * 61-material legacy flag census, 28 now registered;
- * jasper/tigereye/remaining aventurine/fluorite/others) are ruled in
+ * jasper/tigereye/aventurine/fluorite/others) are ruled in
+ * jasper/tigereye/fluorite/others) are ruled in
+ * tigereye/aventurine/fluorite/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
- * D098) and are not part of this catalog. The three Aventurine-B entries are
- * the only members of that formerly deferred family migrated by this slice.</p>
+ * D098) and are not part of this catalog.</p>
  */
 public final class OverworldSmallOres {
     public static final NamespacedId CATALOG_ID = NamespacedId.parse(
@@ -145,13 +146,17 @@ public final class OverworldSmallOres {
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
         // the task-6 20, and this batch inserts Jade 8321 / Onyx Red 8415 /
-        // Onyx Black 8416, Red/Ocean/Rainforest Jasper, Aventurine-A brown/
-        // yellow/green 8446-8448 and Aventurine-B black/blue/red 8449-8451
-        // in place. The 30 not-yet-registered flag materials
-        // (jasper/tigereye/remaining aventurine/fluorite/others) stay deferred with
+        // Onyx Black 8416 at their global legacy-id positions; tiger-eye
+        // batch B adds ids 8433..8435 at their positions. The 33
+        // not-yet-registered flag materials
+        // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
+        // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
+        // 8448 after maxixe and before the garnets. The 33 not-yet-registered
+        // flag materials (jasper/tigereye/fluorite/others) stay deferred with
+        // the task-6 20; this batch adds Red/Ocean/Rainforest Jasper. The 33
+        // not-yet-registered flag materials (tigereye/aventurine/fluorite/others) stay deferred with
         // their own future material batches, ruled per-material in
-        // migration/generated/t127g-deferred-adjudication.json. The three
-        // Aventurine-B rows immediately below are the only batch-07 additions.
+        // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
         smallOre("sapphire", -59, 186, 1, MaterialId.gt6Modern("sapphire")),
@@ -175,6 +180,9 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("hawk_s_eye", -59, 186, 1, MaterialId.gt6Modern("hawk_s_eye")),
+        smallOre("black_eye", -59, 186, 1, MaterialId.gt6Modern("black_eye")),
+        smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
         smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),

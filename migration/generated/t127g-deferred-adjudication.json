@@ -2995,45 +2995,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-tigereyeblue",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1412,
-        "symbol": "MT.TigerEyeBlue"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Hawk's Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "hawk's_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigereyeblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1413,
-        "symbol": "MT.TigerEyeBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Black Eye') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "black_eye"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-tigeriron",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1414,
-        "symbol": "MT.TigerIron"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Tiger Iron') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "tiger_iron"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-amazonite",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3292,7 +3253,7 @@
         "symbol": "MT.AventurineBlack"
       },
       "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the merged small-ore and random-gem catalogs",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "black_aventurine"
     },
@@ -3307,7 +3268,7 @@
         "symbol": "MT.AventurineBlue"
       },
       "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the merged small-ore and random-gem catalogs",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "blue_aventurine"
     },
@@ -3322,9 +3283,54 @@
         "symbol": "MT.AventurineRed"
       },
       "modernRef": "AventurineBMaterials + OverworldSmallOres + RandomSmallGemOres",
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the legacy-id-ordered Overworld small-ore and random-gem catalogs",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier registered by the isolated Aventurine-B material slice and inserted into the merged small-ore and random-gem catalogs",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "red_aventurine"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyeblue",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1412,
+        "symbol": "MT.TigerEyeBlue"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "hawk_s_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigereyeblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1413,
+        "symbol": "MT.TigerEyeBlack"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "black_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-tigeriron",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1414,
+        "symbol": "MT.TigerIron"
+      },
+      "modernRef": "TigerEyeBMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "tiger_iron"
     },
     {
       "category": "stone-layer-site-material",
@@ -3664,6 +3670,20 @@
       "unlockMaterial": "potassium_nitrate"
     },
     {
+      "category": "optional-biome-compat",
+      "decision": "T127G-MC-BEDROCK-FLOWERS",
+      "deferredBatch": "Phase 13 optional-biome compatibility tag/mapping",
+      "id": "compat-bedrock-flower-wastelands",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
+        "line": 150,
+        "symbol": "BIOMES_WASTELANDS flower suppression"
+      },
+      "rationale": "Legacy suppresses bedrock indicator flowers when the center biome name is in BIOMES_WASTELANDS; those names belong to optional 1.7.10 mod biomes and no reviewed 1.21.1 successor tag exists in the clean-install slice",
+      "ruling": "PHASE_13_COMPAT"
+    },
+    {
       "category": "machine-domain",
       "decision": "T127G-W-E2",
       "id": "mc-spring-grass",
@@ -3678,20 +3698,20 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "machine block family batch",
+      "decision": "D091",
       "id": "mc-bedrock-floor",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregapi/worldgen/WorldgenOresBedrock.java",
-        "line": 141,
-        "symbol": "WorldgenOresBedrock L141-142"
+        "line": 181,
+        "symbol": "WorldgenOresBedrock floor L181-194 + Loader_Ores L44-54 carriers"
       },
-      "rationale": "unminable bedrock-ore floor blocks (D091(b))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BEDROCK-FLOOR: the generated-only large/small floor pair is unminable, no-drop, material-persistent and placed from every active Overworld/Nether catalog winner",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "plant surface batch",
+      "decision": "T127G-MC-BEDROCK-FLOWERS",
       "id": "mc-bedrock-flowers",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3699,12 +3719,12 @@
         "line": 147,
         "symbol": "WorldgenOresBedrock L147-177"
       },
-      "rationale": "bedrock-ore indicator flowers (D091(b))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, clean-install host gates including WD.easyRep leaves, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "decoration indicator batch",
+      "decision": "T127G-MC-STONE-INDICATOR-ROCKS",
       "id": "mc-sl-indicator-rocks",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3712,8 +3732,8 @@
         "line": 130,
         "symbol": "stone-layer indicator rocks 1/128"
       },
-      "rationale": "stone-layer indicator rocks 1/128 (D095(d)/D096)",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3730,20 +3750,33 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "machine/interaction domain batch",
+      "decision": "T127G-MC-TREE-GROWTH",
       "id": "mc-tree-growth",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
-        "line": 615,
-        "symbol": "tree growth/saplings/tree tap/resin/maple syrup"
+        "file": "src/main/java/gregapi/block/tree/BlockBaseSapling.java",
+        "line": 100,
+        "symbol": "random tick/two-stage/bonemeal sapling growth L100-L151"
       },
-      "rationale": "tree growth interactions (D097(d))",
+      "rationale": "T127G-MC-TREE-GROWTH: nine dedicated saplings preserve the light >= 9, one-in-seven random tick, two-stage and 45 percent bonemeal gates; mature growth uses the registered log/leaves outputs and retains the sapling on an obstructed full-shape preflight",
+      "ruling": "MIGRATED_NOW"
+    },
+    {
+      "category": "machine-domain",
+      "deferredBatch": "tree product interaction batch",
+      "id": "mc-tree-products",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java",
+        "line": 42,
+        "symbol": "tree holes/tree tap/resin/maple sap products"
+      },
+      "rationale": "Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots",
       "ruling": "DEFERRED-MACHINE"
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "interaction domain batch",
+      "decision": "T127G-MC-BUSH-BERRY",
       "id": "mc-bush-berry",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3751,8 +3784,8 @@
         "line": 633,
         "symbol": "bush berry"
       },
-      "rationale": "bush berry picking/maturity (D097(d))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3769,7 +3802,7 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "host-variant block batch",
+      "decision": "T127G-MC-SMALL-ORE-ALT-HOSTS",
       "id": "mc-small-ore-alt-hosts",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3777,8 +3810,8 @@
         "line": 800,
         "symbol": "WD.setSmallOre alt hosts"
       },
-      "rationale": "small-ore gravel/sand/netherrack/endstone host variants (D092(c))",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
@@ -3825,8 +3858,9 @@
       "gen-floor-nether-membership": 1,
       "gt-owned-structure": 1,
       "large-vein-non-overworld": 9,
-      "machine-domain": 11,
+      "machine-domain": 12,
       "nether-decor": 3,
+      "optional-biome-compat": 1,
       "plant-conditional": 5,
       "pylon-embedding": 2,
       "small-ore-non-overworld": 15,
@@ -3838,13 +3872,13 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 7,
-      "DEFERRED-MATERIAL": 35,
+      "DEFERRED-MACHINE": 2,
+      "DEFERRED-MATERIAL": 32,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 42,
-      "PHASE_13_COMPAT": 129
+      "MIGRATED_NOW": 51,
+      "PHASE_13_COMPAT": 130
     },
-    "totalItems": 219
+    "totalItems": 221
   }
 }

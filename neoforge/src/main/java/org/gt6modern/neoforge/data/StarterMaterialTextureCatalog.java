@@ -212,6 +212,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-B. SET_GLASS is not ported yet;
+        // retain the established D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G warm Jasper slice. SET_GLASS is not a ported static shape
         // family, so these materials use the reviewed METALLIC placeholder.
         for (org.gt6modern.core.material.Material material
@@ -222,14 +232,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G-MAT-RANDOM-GEM-AVENTURINE-B. The pinned materials use
-        // SET_GLASS, which is not ported yet; retain the established
-        // presentation-only METALLIC placeholder without widening forms.
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
         for (org.gt6modern.core.material.Material material
-                : org.gt6modern.core.material.AventurineBMaterials.values()) {
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
-                    "Duplicate Aventurine-B material texture set: " + material.id()
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
                 );
             }
         }
