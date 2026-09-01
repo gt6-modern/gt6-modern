@@ -12,9 +12,9 @@
     "gt6modern:deepslate_granite_black",
     "gt6modern:granite_red",
     "gt6modern:deepslate_granite_red",
-    "gt6modern:granite",
-    "gt6modern:deepslate_granite",
     "gt6modern:diorite",
-    "gt6modern:deepslate_diorite"
+    "gt6modern:deepslate_diorite",
+    "gt6modern:granite",
+    "gt6modern:deepslate_granite"
   ]
 }

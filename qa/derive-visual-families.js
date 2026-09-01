@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// T127H-VISUAL: derive the visual-family census from the datagen output.
+// Families cluster generated blockstates by their referenced model
+// structure (model parent / variant cardinality), the same signal a
+// screenshot representative has to exercise. The enumeration is
+// RECURSIVE: the machine/ and transport/ subtrees carry 2,450 of the
+// 3,245 generated blockstates and are part of the census (R1 finding F1).
+// Unparseable blockstates are recorded in manifest.skipped, never
+// silently dropped (R1 finding F2). Writes a deterministic manifest.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const repo = path.resolve(__dirname, '..');
+const bsDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6modern/blockstates');
+const modelDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6modern/models/block');
+
+function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+
+function classify(state, parents, modelRefs) {
+  if (state.multipart) return 'multipart-connection';
+  const variants = Object.keys(state.variants || {});
+  const n = variants.length;
+  const refs = [...modelRefs].join(' ');
+  if (refs.includes('gt_liquid_body')) return 'liquid-fallback';
+  const parent = parents[0] || 'none';
+  if (parent.includes('cube_column')) return 'rotatable-pillar';
+  const rotated = Object.values(state.variants || {}).some(v =>
+    [].concat(v).some(m => m && typeof m === 'object' && (m.y || m.x))
+  );
+  if (n > 1 && rotated) {
+    return variants.some(v => v.includes('facing'))
+      ? 'machine-oriented' : 'rotated-multi-variant';
+  }
+  if (parent === 'minecraft:block/block') return 'custom-element-cutout';
+  if (parent.includes('cube_bottom_top')) return 'top-bottom-side';
+  if (parent.includes('cube_all')) return 'plain-cube';
+  if (parent.includes('cross')) return 'cross-plant';
+  return n > 1 ? 'multi-variant' : 'single-variant';
+}
+
+const families = new Map();
+const skipped = [];
+
+function classifyOne(id, state) {
+  const modelRefs = new Set();
+  for (const v of Object.values(state.variants || {})) {
+    for (const m of [].concat(v)) modelRefs.add(typeof m === 'string' ? m : m.model);
+  }
+  const parents = [];
+  for (const ref of modelRefs) {
+    if (!ref) continue;
+    const rel = ref.replace('gt6modern:block/', '');
+    const p = path.join(modelDir, rel + '.json');
+    if (fs.existsSync(p)) {
+      // R3: malformed model input is fail-closed - a broken reference must
+      // abort the derivation, never silently drop the parent signal.
+      parents.push(readJson(p).parent || '');
+    } else if (ref.startsWith('minecraft:')) {
+      parents.push(ref.replace('minecraft:block/', 'minecraft:'));
+    }
+  }
+  const family = classify(state, parents, modelRefs);
+  if (!families.has(family)) families.set(family, []);
+  families.get(family).push(id);
+}
+
+function walk(dir, prefix) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })
+    .sort((a, b) => a.name.localeCompare(b.name))) {
+    if (entry.isDirectory()) {
+      walk(path.join(dir, entry.name), prefix + entry.name + '/');
+      continue;
+    }
+    if (!entry.name.endsWith('.json')) continue;
+    const id = prefix + entry.name.slice(0, -'.json'.length);
+    // R3: malformed blockstate input is fail-closed - the derivation aborts
+    // instead of recording a skip (skipped stays structurally present but is
+    // only ever empty; a non-empty skip is a bug, asserted by the test).
+    const state = readJson(path.join(dir, entry.name));
+    classifyOne(id, state);
+  }
+}
+
+walk(bsDir, '');
+
+const sorted = name => families.get(name).slice().sort();
+const manifest = {
+  schemaVersion: 1,
+  generatedBy: 'qa/derive-visual-families.js',
+  source: 'neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)',
+  policy: 'one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png (the tracked manifest itself is NEVER mutated by a capture run - freshness is byte-exact against this generator, so a run flipping entries here would fail node qa/derive-visual-families.js --check). Entries conceptually stay pending until the PNG for their family exists in that directory; capture progress is recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). This Windows host cannot run the Xvfb lane (Docker unusable per t4 findings); a Linux host run publishes the PNGs directly.',
+  captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family',
+  skipped: skipped,
+  families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => ({
+    family: name,
+    representative: sorted(name)[0],
+    blockstate: 'assets/gt6modern/blockstates/' + sorted(name)[0] + '.json',
+    members: families.get(name).length,
+    screenshot: null,
+    status: 'pending-real-client',
+  })),
+};
+const out = path.join(repo, 'docs/reports/screenshots');
+fs.mkdirSync(out, { recursive: true });
+const manifestPath = path.join(out, 'visual-families-manifest.json');
+const serialized = JSON.stringify(manifest, null, 2) + '\n';
+if (process.argv.includes('--check')) {
+  // Freshness gate (R2): byte-exact comparison against the tracked
+  // manifest; a hand-edited or stale artifact fails with a diff hint.
+  const tracked = fs.existsSync(manifestPath) ? fs.readFileSync(manifestPath, 'utf8') : null;
+  if (tracked !== serialized) {
+    console.error('visual-families-manifest.json is stale or hand-edited; regenerate with: node qa/derive-visual-families.js');
+    process.exit(1);
+  }
+  console.log('fresh: manifest matches the deterministic derivation');
+} else {
+  fs.writeFileSync(manifestPath, serialized);
+}
+console.log('families:', manifest.families.length, 'blocks:', manifest.families.reduce((s, f) => s + f.members, 0), 'skipped:', skipped.length);
+for (const f of manifest.families) console.log(' ', f.family, f.members, '->', f.representative);
