@@ -8,9 +8,9 @@
   "families": [
     {
       "family": "cross-plant",
-      "representative": "glowtus",
-      "blockstate": "assets/gt6modern/blockstates/glowtus.json",
-      "members": 1,
+      "representative": "bedrock_indicator_alpine_catchfly",
+      "blockstate": "assets/gt6modern/blockstates/bedrock_indicator_alpine_catchfly.json",
+      "members": 27,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "almandine_ore",
       "blockstate": "assets/gt6modern/blockstates/almandine_ore.json",
-      "members": 772,
+      "members": 791,
       "screenshot": null,
       "status": "pending-real-client"
     },

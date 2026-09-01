@@ -191,6 +191,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.JasperColorMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Jasper-colour material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material
@@ -222,14 +230,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G-MAT-RANDOM-GEM-JASPER-COLORS. Legacy SET_GLASS is not yet a
-        // modern shape family, so the three Jaspers use the established D081
-        // METALLIC placeholder while preserving their exact alpha-150 tints.
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
         for (org.gt6modern.core.material.Material material
-                : org.gt6modern.core.material.JasperColorMaterials.values()) {
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
-                    "Duplicate Jasper-colour material texture set: " + material.id()
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
                 );
             }
         }

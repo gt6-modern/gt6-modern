@@ -43,6 +43,7 @@ import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlock;
 import org.gt6modern.neoforge.block.BushBlock;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
@@ -122,9 +123,9 @@ public final class Gt6Blocks {
     // per GT-owned spring fluid; the lava spring uses the vanilla block).
     private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
         registerFluidBodyBlocks();
-    // T127G task 10 (D097): the W-G/H decoration blocks (31 blocks:
+    // T127G task 10 (D097) plus T127G-MC-TREE-GROWTH: decoration blocks:
     // prismarine pair, 3 GT sands, peat, 4 ground logs, 9 tree log/leaves
-    // pairs, sticks, glowtus, bush).
+    // pairs, 9 dedicated saplings, sticks, glowtus, bush and red clay).
     private static final Map<ResourceLocation, Supplier<Block>> DECOR_BLOCKS =
         registerDecorBlocks();
     // T127G task 10 (D097): the three surface-water fluid blocks (sea
@@ -149,6 +150,24 @@ public final class Gt6Blocks {
                     .sound(SoundType.STONE)
                     .noCollission()
                     .noOcclusion()
+            )
+        );
+    // T127G-MC-STONE-INDICATOR-ROCKS: generic MTE-32757 successor whose
+    // BlockEntity stores the exact layer/ore material payload.
+    public static final ResourceLocation STONE_LAYER_INDICATOR_ROCK_ID =
+        ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, "stone_layer_indicator_rock"
+        );
+    public static final Supplier<StoneLayerIndicatorRockBlock> STONE_LAYER_INDICATOR_ROCK =
+        Gt6Registries.BLOCKS.register(
+            STONE_LAYER_INDICATOR_ROCK_ID.getPath(),
+            () -> new StoneLayerIndicatorRockBlock(
+                BlockBehaviour.Properties.of()
+                    .strength(0.25F, 0.0F)
+                    .sound(SoundType.STONE)
+                    .noCollission()
+                    .noOcclusion()
+                    .noLootTable()
             )
         );
     // T127G-W-I3b (D102): the Nether surface rack (legacy MTE 32757 lane).
@@ -909,6 +928,23 @@ public final class Gt6Blocks {
                         (state, level, pos, entity) -> false
                     ).isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false));
+            Supplier<Block> sapling = Gt6Registries.BLOCKS.register(
+                species.saplingBlock().path(),
+                () -> new org.gt6modern.neoforge.block.Gt6SaplingBlock(
+                    species,
+                    BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
+                        .sound(SoundType.GRASS).noCollission().noOcclusion()
+                        .randomTicks()
+                )
+            );
+            ResourceLocation saplingId = ResourceLocation.fromNamespaceAndPath(
+                species.saplingBlock().namespace(), species.saplingBlock().path()
+            );
+            if (blocks.put(saplingId, sapling) != null) {
+                throw new IllegalStateException(
+                    "Duplicate decor sapling Block: " + species.saplingBlock()
+                );
+            }
         }
         // Sticks (MTE 32756 equivalent; drops the vanilla stick).
         registerSimpleDecor(blocks, "sticks",
@@ -1202,11 +1238,13 @@ public final class Gt6Blocks {
         // 506 + 194 = 700.
         // Jade/Onyx, Aventurine-A and warm Jasper each add three host
         // pairs (+12 each); the alt-host closure adds the gravel/sand
-        // alternates: measured 730 across all four gem slices; Jasper-Colors blue/green/yellow add
-        // three host pairs, three small pairs and six carriers: 736 + 18 = 754.
-        if (ORE_BLOCKS.size() != 754) {
+        // alternates: measured 730 across all four gem slices; tiger-eye batch B adds three
+        // host pairs and three stone/deepslate small pairs (+12) plus three
+        // more producer primaries in the alt-host closure (+6 carriers):
+        // 736 + 18 = 754.
+        if (ORE_BLOCKS.size() != 772) {
             throw new IllegalStateException(
-                "Expected 754 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 772 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {
@@ -1244,13 +1282,13 @@ public final class Gt6Blocks {
                 FLUID_SPRING_INDICATOR_GRASS.get()))) {
             throw new IllegalStateException("Fluid spring indicator grass registry mismatch");
         }
-        // T127G task 10 (D097) + W-I3a (D101): 32 decoration blocks
+        // T127G task 10 (D097) + W-I3a (D101) + tree growth: 41 decoration blocks
         // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree
-        // logs+leaves 18, plants 3) + 3 surface-water fluid blocks (no
+        // logs+leaves 18, saplings 9, plants 3) + 3 surface-water fluid blocks (no
         // BlockItems).
-        if (DECOR_BLOCKS.size() != 32) {
+        if (DECOR_BLOCKS.size() != 41) {
             throw new IllegalStateException(
-                "Expected 32 decoration Blocks, found " + DECOR_BLOCKS.size()
+                "Expected 41 decoration Blocks, found " + DECOR_BLOCKS.size()
             );
         }
         if (SURFACE_WATER_BLOCKS.size() != 3) {
@@ -1374,6 +1412,17 @@ public final class Gt6Blocks {
         }
         if (SURFACE_ROCK.get().asItem() != net.minecraft.world.item.Items.AIR) {
             throw new IllegalStateException("Surface Rock must not have a BlockItem");
+        }
+        if (!STONE_LAYER_INDICATOR_ROCK_ID.equals(
+            BuiltInRegistries.BLOCK.getKey(STONE_LAYER_INDICATOR_ROCK.get())
+        )) {
+            throw new IllegalStateException("Stone-layer indicator Rock registry mismatch");
+        }
+        if (STONE_LAYER_INDICATOR_ROCK.get().asItem()
+            != net.minecraft.world.item.Items.AIR) {
+            throw new IllegalStateException(
+                "Stone-layer indicator Rock must not have a BlockItem"
+            );
         }
     }
 
