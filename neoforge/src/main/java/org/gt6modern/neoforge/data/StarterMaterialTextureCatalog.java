@@ -191,6 +191,48 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
+        // family is not ported yet, so the reviewed placeholder stays METALLIC.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.OnyxJadeMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Onyx/Jade material texture set: " + material.id()
+                );
+            }
+        }
+        // Aventurine-A preserves SET_GLASS in its core legacy metadata. The
+        // GLASS shape family is not ported, so use the same D081 METALLIC
+        // placeholder policy until the presentation batch owns that asset.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-A material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G warm Jasper slice. SET_GLASS is not a ported static shape
+        // family, so these materials use the reviewed METALLIC placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.WarmJasperMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate warm Jasper material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

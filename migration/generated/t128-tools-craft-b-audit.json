@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "auditId": "t128-tools-craft-b-audit",
+  "reservedResolutionBatch": "030-t128-tools-craft-b",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "auditStatus": "BLOCKER_AUDIT_ONLY",
+  "resolutionEmitted": false,
+  "taskId": "T128-RCP-TOOLS-CRAFT-B",
+  "domain": "The ten AdvancedCraftingTool registrations at Loader_Tools.java lines 341-350; lines 332-340 and every other source path are excluded.",
+  "catalog": "migration/generated/recipe-catalog.json",
+  "runtimeBatch": "",
+  "readyRecipeCount": 0,
+  "scopeNote": "Modern standalone tool and component-backed tool-head/stick identities exist, but identity registration is not recipe parity. AdvancedCraftingTool dynamically matches head and handle materials, applies handle-material compatibility, and writes both materials into the crafted tool. The current standalone tool state is VANILLA_DURABILITY only and no component-aware crafting implementation produces these outputs. All ten source keys therefore remain UNREVIEWED and no resolution030 is emitted.",
+  "blockerSummary": {
+    "component-aware-dynamic-crafting": 10,
+    "handle-material-compatibility": 10,
+    "materialized-tool-output-state": 10
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-341-c15-addrecipe-aa79ddd52d2c91a4",
+      "sourceLine": 341,
+      "toolSymbol": "SPADE",
+      "toolHeadLegacyId": "toolHeadSpade",
+      "toolHeadModernPath": "tool_head_spade",
+      "suggestedHeadMaterial": "MT.Steel",
+      "modernToolId": "gt6modern:standalone_tool_spade",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-342-c15-addrecipe-08a7b673b5a1ee65",
+      "sourceLine": 342,
+      "toolSymbol": "AXE",
+      "toolHeadLegacyId": "toolHeadAxe",
+      "toolHeadModernPath": "tool_head_axe",
+      "suggestedHeadMaterial": "MT.Bronze",
+      "modernToolId": "gt6modern:standalone_tool_axe",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-343-c15-addrecipe-6746327b1b498aeb",
+      "sourceLine": 343,
+      "toolSymbol": "DOUBLE_AXE",
+      "toolHeadLegacyId": "toolHeadAxeDouble",
+      "toolHeadModernPath": "tool_head_axe_double",
+      "suggestedHeadMaterial": "MT.Steel",
+      "modernToolId": "gt6modern:standalone_tool_double_axe",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-344-c15-addrecipe-33826d131a7848ab",
+      "sourceLine": 344,
+      "toolSymbol": "HOE",
+      "toolHeadLegacyId": "toolHeadHoe",
+      "toolHeadModernPath": "tool_head_hoe",
+      "suggestedHeadMaterial": "MT.WOODS.Birch",
+      "modernToolId": "gt6modern:standalone_tool_hoe",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-345-c15-addrecipe-c4f6df645c006496",
+      "sourceLine": 345,
+      "toolSymbol": "SENSE",
+      "toolHeadLegacyId": "toolHeadSense",
+      "toolHeadModernPath": "tool_head_sense",
+      "suggestedHeadMaterial": "MT.Steel",
+      "modernToolId": "gt6modern:standalone_tool_sense",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-346-c15-addrecipe-75c89416af1956a5",
+      "sourceLine": 346,
+      "toolSymbol": "PLOW",
+      "toolHeadLegacyId": "toolHeadPlow",
+      "toolHeadModernPath": "tool_head_plow",
+      "suggestedHeadMaterial": "MT.WOODS.Spruce",
+      "modernToolId": "gt6modern:standalone_tool_plow",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-347-c15-addrecipe-4441af11b310ef0c",
+      "sourceLine": 347,
+      "toolSymbol": "FILE",
+      "toolHeadLegacyId": "toolHeadFile",
+      "toolHeadModernPath": "tool_head_file",
+      "suggestedHeadMaterial": "MT.Pb",
+      "modernToolId": "gt6modern:standalone_tool_file",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-348-c15-addrecipe-15fb85479469e41f",
+      "sourceLine": 348,
+      "toolSymbol": "CHISEL",
+      "toolHeadLegacyId": "toolHeadChisel",
+      "toolHeadModernPath": "tool_head_chisel",
+      "suggestedHeadMaterial": "MT.Pb",
+      "modernToolId": "gt6modern:standalone_tool_chisel",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-349-c15-addrecipe-59df970a604603c2",
+      "sourceLine": 349,
+      "toolSymbol": "SCREWDRIVER",
+      "toolHeadLegacyId": "toolHeadScrewdriver",
+      "toolHeadModernPath": "tool_head_screwdriver",
+      "suggestedHeadMaterial": "MT.Steel",
+      "modernToolId": "gt6modern:standalone_tool_screwdriver",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-350-c15-addrecipe-ea80375807f6cf39",
+      "sourceLine": 350,
+      "toolSymbol": "SAW",
+      "toolHeadLegacyId": "toolHeadSaw",
+      "toolHeadModernPath": "tool_head_saw",
+      "suggestedHeadMaterial": "MT.Steel",
+      "modernToolId": "gt6modern:standalone_tool_saw",
+      "readiness": "BLOCKED",
+      "ledgerResolution": "UNREVIEWED",
+      "blockers": [
+        "component-aware-dynamic-crafting",
+        "handle-material-compatibility",
+        "materialized-tool-output-state"
+      ]
+    }
+  ]
+}
