@@ -32,9 +32,12 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
  * by the core planner. The two unminable floor-block kinds preserve their
  * winning material in a generated-only BlockEntity; extraction machines remain
- * outside this adapter. Indicator flowers/rocks remain deferred. Since D092
- * the small-ore positions (muffin scatter + upward trails) place through the
- * host-aware small-ore family; the
+ * outside this adapter. The indicator rocks (no modern multi-tile surface
+ * decoration yet) remain deferred. The bedrock-indicator flower batch resolves
+ * each legacy FlowersA/B metadata pair to a stable generated-only plant and
+ * continues the winner's placement RNG into the three legacy surface rings.
+ * Since D092 the small-ore positions (muffin scatter + upward trails) place
+ * through the host-aware small-ore family; the
  * extractable muffin ORE positions resolve through the dimension-specific
  * host at the target (deepslate in the Overworld, Netherrack in the Nether).</p>
  */
@@ -156,6 +159,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     }
                 });
             });
+            if (placeIndicatorFlowers(winner, (flower, indicatorRocks) ->
+                BedrockIndicatorFlowerPlacement.place(
+                    level, chunk, serverLevel.dimension(), flower,
+                    indicatorRocks, random
+                )
+            )) {
+                placed[0] = true;
+            }
         }
         return placed[0];
     }
@@ -168,6 +179,23 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         return Level.NETHER.equals(dimension)
             ? NetherWorldgenSemantics.WATER_LEVEL
             : seaLevel;
+    }
+
+    static boolean placeIndicatorFlowers(
+        BedrockOreDefinition winner,
+        IndicatorFlowerPlacer placer
+    ) {
+        return placer.place(
+            winner.indicatorFlower(), winner.indicatorRocks()
+        ) > 0;
+    }
+
+    @FunctionalInterface
+    interface IndicatorFlowerPlacer {
+        int place(
+            BedrockOreDefinition.IndicatorFlower flower,
+            boolean indicatorRocks
+        );
     }
 
     /** Legacy L185 accepts vanilla bedrock and either already-placed floor kind. */

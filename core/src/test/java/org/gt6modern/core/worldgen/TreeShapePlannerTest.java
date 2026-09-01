@@ -7,8 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.function.BiPredicate;
+import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -37,24 +40,29 @@ class TreeShapePlannerTest {
 
     @Test
     void hazelShapeIsFixedAtHeightFour() {
-        // AB case 4: no height roll; 3 trunk logs (dy 0..2); leaves
-        // 3x3 at dy4, 5x5 ring at dy2, |i*j|<4 cells at dy3 (center
-        // included: |0|<4), |i*j|<9 ring at dy1.
+        // AB case 4: no height roll; 3 trunk logs (dy 0..2). The exact
+        // effective leaf layers exclude the trunk axis from each ring.
         var plan = TreeShapePlanner.plan(
             OverworldTrees.Species.HAZEL, 4, new Random(1)
         );
         assertNotNull(plan);
         assertEquals(3, count(plan, TreeShapePlanner.Kind.LOG));
-        // dy4: 9; dy2 ring: 24; dy3: 1 center + 12 filtered = 13;
-        // dy1: |i*j|<9 ring of 7x7 = products 0..8: 24 edge + 20 = 44
-        // wait - computed below by set semantics instead.
-        Set<String> cells = cellSet(plan, TreeShapePlanner.Kind.LEAVES);
-        assertTrue(cells.contains("0,4,0"));
-        assertTrue(cells.contains("2,2,2"));
-        // dy3 carries the |i*j|<4 filter: the corner (3,3) stays empty.
-        assertTrue(!cells.contains("3,3,3"));
+        assertEquals(97, count(plan, TreeShapePlanner.Kind.LEAVES));
+        assertEquals(Set.of(1, 2, 3, 4), leafLayers(plan).keySet());
+        assertEquals(square(1, (i, j) -> true), leafLayer(plan, 4));
+        assertEquals(square(2, (i, j) -> i != 0 || j != 0), leafLayer(plan, 2));
+        assertEquals(square(2, (i, j) -> (i != 0 || j != 0)
+            && Math.abs(i * j) < 4), leafLayer(plan, 3));
+        assertEquals(square(3, (i, j) -> (i != 0 || j != 0)
+            && Math.abs(i * j) < 9), leafLayer(plan, 1));
         // The precondition sweep is the 5x5 ring at dy2 (24 cells, L190).
         assertEquals(24, plan.preconditions().size());
+    }
+
+    @Test
+    void cinnamonAndRainbowoodLockEveryProductFilteredCanopyCoordinate() {
+        assertCinnamonLikeShape(OverworldTrees.Species.CINNAMON, 6);
+        assertCinnamonLikeShape(OverworldTrees.Species.RAINBOWOOD, 7);
     }
 
     @Test
@@ -140,5 +148,58 @@ class TreeShapePlannerTest {
             .filter(p -> p.kind() == kind)
             .forEach(p -> cells.add(p.dx() + "," + p.dy() + "," + p.dz()));
         return cells;
+    }
+
+    private static void assertCinnamonLikeShape(
+        OverworldTrees.Species species, int height
+    ) {
+        var plan = TreeShapePlanner.plan(species, height, new Random(1));
+        assertNotNull(plan);
+        assertEquals(height, count(plan, TreeShapePlanner.Kind.LOG));
+        assertEquals(271, count(plan, TreeShapePlanner.Kind.LEAVES));
+        assertEquals(
+            Set.of(height - 4, height - 3, height - 2, height - 1,
+                height, height + 1, height + 2),
+            leafLayers(plan).keySet()
+        );
+        assertEquals(square(2, (i, j) -> i != 0 || j != 0),
+            leafLayer(plan, height - 4));
+        for (int dy = height - 3; dy <= height - 1; dy++) {
+            assertEquals(square(3, (i, j) -> (i != 0 || j != 0)
+                && Math.abs(i * j) < 9), leafLayer(plan, dy), species + " dy=" + dy);
+        }
+        assertEquals(square(3, (i, j) -> Math.abs(i * j) < 9),
+            leafLayer(plan, height));
+        assertEquals(square(3, (i, j) -> Math.abs(i * j) < 9),
+            leafLayer(plan, height + 1));
+        assertEquals(square(2, (i, j) -> true), leafLayer(plan, height + 2));
+    }
+
+    private static Map<Integer, Set<String>> leafLayers(TreeShapePlanner.TreePlan plan) {
+        return plan.placements().stream()
+            .filter(placement -> placement.kind() == TreeShapePlanner.Kind.LEAVES)
+            .collect(Collectors.groupingBy(
+                TreeShapePlanner.Placement::dy,
+                Collectors.mapping(
+                    placement -> placement.dx() + "," + placement.dz(),
+                    Collectors.toSet()
+                )
+            ));
+    }
+
+    private static Set<String> leafLayer(TreeShapePlanner.TreePlan plan, int dy) {
+        return leafLayers(plan).getOrDefault(dy, Set.of());
+    }
+
+    private static Set<String> square(int radius, BiPredicate<Integer, Integer> included) {
+        Set<String> coordinates = new HashSet<>();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (included.test(dx, dz)) {
+                    coordinates.add(dx + "," + dz);
+                }
+            }
+        }
+        return Set.copyOf(coordinates);
     }
 }

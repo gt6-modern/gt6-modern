@@ -304,14 +304,32 @@ muffin positions through the existing host-aware `OreBlockResolver`
 (deepslate-hosted at those depths). No vanilla feature is removed: nothing in
 vanilla 1.21.1 occupies the bedrock-floor niche.
 
-Deferrals (recorded in D091): the unminable bedrock-ore floor blocks
-(machine-domain block + extractor interaction), the small-ore block family
-(no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
-surface). The HEX-conditional `ore.bedrock.hexorium` (L772) and the seven
-non-vanilla-dimension pure entries stay deferred. The L775 custom-slot
-registration point has a zero-default pure config model described below, while
-its runtime adapter remains deferred. D100 (W-I2) migrates the six pure-Nether
-registrations
+T127G-MC-BEDROCK-FLOWERS closes the clean-install flower half of D091(b). The 17 used
+`FlowersA`/`FlowersB` metadata pairs are stable generated-only block identities
+with exact legacy CC0 textures and bilingual names; the six pure-Nether NONE
+sentinels resolve to no block. After a deposit wins and its muffin plan runs,
+the same RNG continues through the legacy 4/8/16 attempt rings and surface
+scan. Plains flowers accept only Grass Block/Mycelium and desert flowers only
+Sand/Red Sand. Target space keeps the full relevant `WD.easyRep` translation:
+ordinary replaceable blocks plus `#minecraft:leaves`. The legacy 1/4
+indicator-rock result remains reserved (and
+empty) so flowers retain their 3/4 arbitration while rock placement is still
+deferred. There are no BlockItems, loot tables, recipes or general growth
+mechanics. Modern placement clips samples to the generating chunk to avoid
+cross-chunk worldgen access; legacy outer-ring samples could cross that edge.
+The legacy center-biome `BIOMES_WASTELANDS` suppression names optional 1.7.10
+mod biomes with no reviewed modern successor tag; it is recorded separately as
+`compat-bedrock-flower-wastelands` / `PHASE_13_COMPAT` rather than being claimed
+by this clean-install slice.
+
+Remaining deferrals (recorded in D091 and follow-ups): the unminable
+bedrock-ore floor blocks (machine-domain block + extractor interaction) and
+indicator rocks. The small-ore handoff has been active since D092 and the
+indicator-flower handoff is active through T127G-MC-BEDROCK-FLOWERS. The
+HEX-conditional `ore.bedrock.hexorium` (L772) and the seven
+non-vanilla-dimension pure entries stay deferred. The L775 custom-slot config
+model is `MODEL_READY`, but its NeoForge runtime adapter remains deferred. D100
+(W-I2) migrates the six pure-Nether registrations
 (L758–L763, ancientdebris excluded as D098 parity-by-absence) and the
 GEN_FLOOR Nether membership into the `gt6modern:nether_bedrock_ores`
 catalog with the explicit Nether water level 31 as the trail bound; the
@@ -1076,6 +1094,18 @@ deferred, D091/D097(d)); the coconut exclusion ladder and the
 rainbowood 1/8192 fallback roll are chunk-gated; rainbowood's biome tag
 is empty (the Thaumcraft "Enchanted Forest" has no vanilla member), so
 only the fallback roll can fire.
+
+`T127G-MC-TREE-GROWTH` exposes those same nine catalog identities as
+dedicated `<species>_sapling` blocks. `TreeGrowthCycle` keeps the legacy
+`BlockBaseSapling` gates: light 9, a zero-of-seven random-tick roll, stage 0
+to stage 1 before any growth attempt, and a 45% bonemeal success roll.
+`Gt6SaplingBlock` is server-authoritative and reuses `TreeShapePlanner`; it
+preflights every registered log/leaves output cell before replacing the
+mature sapling, so an obstruction cannot consume the sapling or leave a
+partial tree. Coconut saplings additionally accept sand as in
+`BlockTreeSaplingAB` L71-L76. The rubber resin-hole slot remains a plain log;
+tree-hole BlockEntities and tap/resin/maple-sap production are tracked by the
+separate deferred `mc-tree-products` ledger row.
 
 **Plants (3).** `gt6modern:surface_plant`: sticks (the sticky x3/x2/x1
 biome multiplier ladder; grass/dirt contact; the block drops the

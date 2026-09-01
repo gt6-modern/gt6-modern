@@ -265,9 +265,9 @@ class Gt6BlocksTest {
         assertSame(Items.AIR, Gt6Blocks.SURFACE_ROCK.get().asItem());
         assertSame(Items.AIR, Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get().asItem());
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
-        // the alt-host total from 148 to 188.
-        // Warm Jasper contributes 18 self-dropping normal/small/alt-host blocks.
-        assertEquals(3_369, Gt6Blocks.selfDroppingBlockIds().size());
+        // Current main includes the tree saplings; Amazonite/Opal add thirty
+        // self-dropping carrier blocks over their merge-base.
+        assertEquals(3_378, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID
