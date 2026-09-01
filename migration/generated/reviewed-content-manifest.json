@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids",
-  "batchCount": 7,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules",
+  "batchCount": 8,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -9,7 +9,8 @@
     "batch-004-autoclave-bauxite",
     "batch-005-coke-oven",
     "batch-006-potions-fluids",
-    "batch-007-food-fluids"
+    "batch-007-food-fluids",
+    "batch-014-handler-rules"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
@@ -17,8 +18,9 @@
   "recipeCount": 4,
   "fluidRecipeCount": 123,
   "generalizedRecipeCount": 27,
+  "handlerRuleCount": 38,
   "translationKeyCount": 100,
-  "payloadDigest": "0e2c0fe946a8118fba8541d3f08fd7b502e49a52bbd86e6148082b1fe89beedd",
+  "payloadDigest": "98a28acea9ee73dbca65381fe0f19214328486e50a7c00a4666af0a2d0e779f6",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
@@ -30,6 +32,12 @@
   "generalizedRecipeBatchIds": [
     "batch-004-autoclave-bauxite",
     "batch-005-coke-oven"
+  ],
+  "handlerRuleBatchIds": [
+    "batch-014-handler-rules"
+  ],
+  "runtimeRecipeCarriers": [
+    "gt6modern:handler_material_conversion"
   ],
   "reviewBoundary": "Only APPROVED_FOR_GENERATION mappings are emitted"
 }

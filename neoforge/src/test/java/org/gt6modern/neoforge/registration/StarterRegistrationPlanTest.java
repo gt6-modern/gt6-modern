@@ -23,12 +23,14 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(1018, entries.size()); // Jade/Onyx: +18 ore/dust forms
-        assertEquals(1018, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
-        assertEquals(1018, entries.size()); // both gem slices
-        assertEquals(1018, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
-        assertEquals(1018, entries.size()); // warm Jasper: +18
-        assertEquals(1018, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper: +18
+        assertEquals(1036, entries.size()); // gem slices incl. tiger-eye B, +6 KNO3 forms
+        assertEquals(1036, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1036, entries.size());
+        assertEquals(1036, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1036, entries.size());
+        assertEquals(1036, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size()); // warm Jasper + KNO3
+        
+        
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -53,6 +55,10 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:rainforest_jasper_tiny_dust"));
         assertFalse(hasId(entries, "gt6modern:red_jasper_ingot"));
         assertFalse(hasId(entries, "gt6modern:red_jasper_crushed_purified"));
+        assertTrue(hasId(entries, "gt6modern:hawk_s_eye_ore"));
+        assertTrue(hasId(entries, "gt6modern:black_eye_crushed_tiny"));
+        assertTrue(hasId(entries, "gt6modern:tiger_iron_dust"));
+        assertFalse(hasId(entries, "gt6modern:hawk_s_eye_ingot"));
         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
         assertFalse(hasId(entries, "gt6modern:bronze_crushed"));
         assertThrows(UnsupportedOperationException.class, entries::clear);

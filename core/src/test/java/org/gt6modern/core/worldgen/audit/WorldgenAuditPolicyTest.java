@@ -240,14 +240,17 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // Jade/Onyx add three ORE_FORMS host pairs plus three stone/deepslate
+        // Jade/Onyx, Aventurine-A, warm Jasper and tiger-eye B add ORE_FORMS
+        // host pairs plus small-ore pairs. Tiger-eye B adds 3 normal pairs +
+        // 3 small pairs (+12) and grows the producer union by 3 (+6 carriers).
         // small-ore pairs (+12). The alternate-host closure derives from the
         // complete active SMALL_ORE producer union: 77 small-catalog primaries
         // plus 20 bedrock-only primaries add 194 gravel/sand carriers to the
-        // resulting baseline (506 + 194 = 700) plus the KNO3 runtime pair (+2). Unrelated ORE_FORMS materials
+        // resulting baseline with tiger-eye B included. Unrelated ORE_FORMS materials
         // remain absent.
         org.junit.jupiter.api.Assertions.assertEquals(
-            738,            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+            756,
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
@@ -260,6 +263,9 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_ferberite_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_hawk_s_eye_ore")
         ));
         // T127G task 9 (D096): the six spring fluid-body blocks are tracked
         // alongside the ores so the audit digest covers spring generation.

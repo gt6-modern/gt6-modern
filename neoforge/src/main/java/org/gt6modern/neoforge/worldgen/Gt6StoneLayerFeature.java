@@ -23,10 +23,12 @@ import org.gt6modern.core.worldgen.OverworldStoneLayers;
 import org.gt6modern.core.worldgen.RandomSmallGemOres;
 import org.gt6modern.core.worldgen.StoneLayerBiomeGroup;
 import org.gt6modern.core.worldgen.StoneLayerDefinition;
+import org.gt6modern.core.worldgen.StoneLayerIndicatorRocks;
 import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
 import org.gt6modern.core.worldgen.StoneLayerOreSelector;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
 
 /**
  * T127G task 7 (D093) + task 8 (D094): NeoForge adapter for the legacy
@@ -71,8 +73,11 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * intervening potassium-nitrate entry with the same clean-install Granite host
  * and substitution path. Still deferred: the remaining layer entries
  * (komatiite/kimberlite/schist tails, the null-host Stone-family and
- * mod-hosted entries without migrated rock materials), and the surface
- * indicator rocks (1/128).</p>
+ * mod-hosted entries without migrated rock materials), the remaining layer
+ * tails, and config gating. The 1/128 surface indicator-rock
+ * lane is active: one per-column state tracks the latest fallback rock and
+ * indicator-enabled ore, then writes a material-backed low marker at the
+ * first dry replaceable surface.</p>
  */
 public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
     private static final Map<StoneLayerBiomeGroup, TagKey<Biome>> BIOME_GROUP_TAGS =
@@ -111,6 +116,8 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
             for (int localZ = 0; localZ < 16; localZ++) {
                 int x = chunk.getMinBlockX() + localX;
                 int z = chunk.getMinBlockZ() + localZ;
+                StoneLayerIndicatorRocks.ColumnState indicatorRocks =
+                    new StoneLayerIndicatorRocks.ColumnState();
                 // The legacy tScan window invariant at processing time of
                 // block Y is tScan[k] = L(Y+k-3) (WorldgenStoneLayers.java:
                 // L75-78 initialize tScan[k] = L(k-2) before the loop, the
@@ -131,19 +138,58 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                 for (int y = minY; y < level.getMaxBuildHeight(); y++) {
                     target.set(x, y, z);
                     BlockState host = level.getBlockState(target);
-                    Boolean deepslateHost = hostFamily(host);
-                    if (deepslateHost == null) {
+                    if (host.is(net.minecraft.world.level.block.Blocks.BEDROCK)) {
+                        indicatorRocks.markEligibleHost();
                         rollWindow(layers, noise, window, x, y, z);
                         continue;
                     }
-                    Holder<Biome> biome = level.getBiome(target);
-                    // The stratum at the block's own Y (legacy tScan[3] =
-                    // L(Y) at processing time) owns both the inline ore
-                    // table and the replacement block.
+                    if (StoneLayerIndicatorRockPlacement.isSurfaceCandidate(host)) {
+                        if (indicatorRocks.trySurface(
+                            host.getFluidState().isEmpty(),
+                            featureRandom,
+                            material -> placeIndicatorRock(
+                                level, target, host, material
+                            )
+                        )) {
+                            replaced = true;
+                        }
+                        rollWindow(layers, noise, window, x, y, z);
+                        continue;
+                    }
+                    // The current legacy tScan[3] owns both fallback stone
+                    // replacement and cobble/mossy surface-rock identity.
                     StoneLayerDefinition layer = layers.get(
                         noise.index(x, y, z, layers.size())
                     );
                     MaterialId currentWindowMaterial = window[3];
+                    Boolean deepslateHost = hostFamily(host);
+                    if (deepslateHost == null) {
+                        if (host.is(net.minecraft.world.level.block.Blocks.COBBLESTONE)
+                            || host.is(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE)) {
+                            // The cobble-family replacement itself remains D093-deferred,
+                            // but every migrated entry has the corresponding legacy
+                            // cobble/mossy carrier, so L125-L143 also updated tLastRock.
+                            indicatorRocks.markEligibleHost();
+                            indicatorRocks.recordLayerRock(
+                                StoneLayerIndicatorRockPlacement.surfaceMaterial(
+                                    layer, currentWindowMaterial
+                                )
+                            );
+                        } else if (host.isSolidRender(level, target)) {
+                            indicatorRocks.markOpaqueGround(
+                                StoneLayerIndicatorRockPlacement.isEligibleOpaqueGround(host)
+                            );
+                        } else {
+                            indicatorRocks.markNonOpaqueBarrier();
+                        }
+                        rollWindow(layers, noise, window, x, y, z);
+                        continue;
+                    }
+                    indicatorRocks.markEligibleHost();
+                    Holder<Biome> biome = level.getBiome(target);
+                    // The stratum at the block's own Y (legacy tScan[3] =
+                    // L(Y) at processing time) owns both the inline ore
+                    // table and the replacement block.
                     boolean deepslateOreSites = usesDeepslateOreSites(
                         deepslateHost, currentWindowMaterial
                     );
@@ -165,13 +211,29 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
                                 (material, small) -> placeOre(
                                     resolver, level, target, host, material, small
                                 )
-                            ).isPresent(),
+                            ).map(choice -> {
+                                if (choice.generateIndicators()) {
+                                    // Modern material ids are already canonical; they
+                                    // are the mTargetCrushing identity carried by this
+                                    // migration slice.
+                                    indicatorRocks.recordIndicatorOre(choice.material());
+                                }
+                                return true;
+                            }).orElse(false),
                             material -> placeOre(
                                 resolver, level, target, host, material, true
                             ),
-                            () -> replaceLayerStone(
-                                level, target, host, layer, deepslateHost, currentWindowMaterial
-                            )
+                            () -> {
+                                indicatorRocks.recordLayerRock(
+                                    StoneLayerIndicatorRockPlacement.surfaceMaterial(
+                                        layer, currentWindowMaterial
+                                    )
+                                );
+                                return replaceLayerStone(
+                                    level, target, host, layer, deepslateHost,
+                                    currentWindowMaterial
+                                );
+                            }
                         );
                     if (outcome == StoneLayerBlockOrchestrator.Outcome.STONE_REPLACED) {
                         replaced = true;
@@ -181,6 +243,45 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
             }
         }
         return replaced;
+    }
+
+    private static boolean placeIndicatorRock(
+        WorldGenLevel level,
+        BlockPos target,
+        BlockState expectedSurface,
+        MaterialId material
+    ) {
+        BlockState indicator = Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get()
+            .defaultBlockState();
+        if (!level.ensureCanWrite(target)
+            || !level.getBlockState(target).equals(expectedSurface)
+            || !expectedSurface.getFluidState().isEmpty()
+            || !indicator.canSurvive(level, target)) {
+            return false;
+        }
+        return StoneLayerIndicatorRockPlacement.placeInitialized(
+            new StoneLayerIndicatorRockPlacement.WorldAccess() {
+                @Override
+                public BlockState blockState() {
+                    return level.getBlockState(target);
+                }
+
+                @Override
+                public boolean setBlock(BlockState state) {
+                    return level.setBlock(target, state, Block.UPDATE_CLIENTS);
+                }
+
+                @Override
+                public StoneLayerIndicatorRockBlockEntity blockEntity() {
+                    return level.getBlockEntity(target)
+                        instanceof StoneLayerIndicatorRockBlockEntity indicatorRock
+                        ? indicatorRock
+                        : null;
+                }
+            },
+            indicator,
+            material
+        );
     }
 
     /**

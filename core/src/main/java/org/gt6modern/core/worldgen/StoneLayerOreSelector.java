@@ -63,7 +63,11 @@ public final class StoneLayerOreSelector {
     }
 
     /** The outcome of a successful selection. */
-    public record OreChoice(MaterialId material, boolean small) {
+    public record OreChoice(
+        MaterialId material,
+        boolean small,
+        boolean generateIndicators
+    ) {
     }
 
     /**
@@ -167,7 +171,9 @@ public final class StoneLayerOreSelector {
                 ? (site.isBandEdge(y) || random.nextBoolean())
                 : !layerAtPlus3.equals(layerAtMinus3);
             if (placement.place(site.material(), small)) {
-                return Optional.of(new OreChoice(site.material(), small));
+                return Optional.of(new OreChoice(
+                    site.material(), small, site.generateIndicators()
+                ));
             }
         }
         return Optional.empty();

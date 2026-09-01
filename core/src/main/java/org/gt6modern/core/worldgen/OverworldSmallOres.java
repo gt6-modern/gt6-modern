@@ -145,7 +145,8 @@ public final class OverworldSmallOres {
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
         // the task-6 20, and this batch inserts Jade 8321 / Onyx Red 8415 /
-        // Onyx Black 8416 at their global legacy-id positions. The 33
+        // Onyx Black 8416 at their global legacy-id positions; tiger-eye
+        // batch B adds ids 8433..8435 at their positions. The 33
         // not-yet-registered flag materials
         // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
         // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
@@ -178,6 +179,9 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("hawk_s_eye", -59, 186, 1, MaterialId.gt6Modern("hawk_s_eye")),
+        smallOre("black_eye", -59, 186, 1, MaterialId.gt6Modern("black_eye")),
+        smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
         smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),

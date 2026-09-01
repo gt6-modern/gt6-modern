@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 33,
+  "resolutionBatchCount": 38,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32857,7 +32857,14 @@
       "kind": "recipe-map:RecipeMapAutocrafting",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:autocrafter",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L63 declares Autocrafter as gt.recipe.autocrafting; the existing T127E-owned StarterRecipeMaps.AUTOCRAFTER is the stable modern RecipeMapId gt6modern:autocrafter. This resolves only the map-declaration identity, not autocrafting recipe behavior or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bath-49108a4f7339c373",
@@ -32920,7 +32927,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 76,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:burn_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L76 constructs the mutable BurnMixer map under gt.recipe.burnmixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.BURN_MIXER RecipeMapId; four T127E machine-catalog rows retain the BurnMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.byproductlist-88712eaf86033e8a",
@@ -32956,7 +32970,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 68,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:catalytic_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L68 declares CatalyticCracking as gt.recipe.catalyticcracking; the existing T127E-owned StarterRecipeMaps.CATALYTIC_CRACKING is the stable modern RecipeMapId gt6modern:catalytic_cracking. This resolves only the map-declaration identity, not catalytic-cracking recipes or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.centrifuge-628e719b394ad11e",
@@ -32983,7 +33004,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 112,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cluster_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L112 declares ClusterMill as legacy gt.recipe.clustermill; modern StarterRecipeMaps.CLUSTER_MILL is the exact RecipeMapId.gt6Modern(\"cluster_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cncmachine-cbc4b25602b7fd62",
@@ -33010,7 +33038,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 78,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:coke_oven",
+      "decision": "D075",
+      "evidence": "RM.java L78 constructs the mutable CokeOven map under gt.recipe.cokeoven. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.COKE_OVEN RecipeMapId; one T127E machine-catalog row retains the CokeOven consumer symbol. This is identity coverage only and does not widen the separately reviewed Coke Oven recipe slice.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.compressor-2db9d192969f6f2a",
@@ -33037,7 +33072,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 128,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_alloying",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L128 declares CrucibleAlloying as legacy gt.recipe.cruciblealloying; modern StarterRecipeMaps.CRUCIBLE_ALLOYING is the exact RecipeMapId.gt6Modern(\"crucible_alloying\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
@@ -33046,7 +33088,14 @@
       "kind": "recipe-map:RecipeMapCrucible",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 129,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_smelting",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L129 declares CrucibleSmelting as legacy gt.recipe.cruciblesmelting; modern StarterRecipeMaps.CRUCIBLE_SMELTING is the exact RecipeMapId.gt6Modern(\"crucible_smelting\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
@@ -33072,7 +33121,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 66,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L66 declares CryoDistillationTower as gt.recipe.cryodistillationtower; the existing T127E-owned StarterRecipeMaps.CRYO_DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:cryo_distillation_tower. This resolves only the map-declaration identity, not cryogenic tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
@@ -33081,7 +33137,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 77,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L77 constructs the mutable CryoMixer map under gt.recipe.cryomixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYO_MIXER RecipeMapId; five T127E machine-catalog rows retain the CryoMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
@@ -33090,7 +33153,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 73,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crystallisation_crucible",
+      "decision": "D075",
+      "evidence": "RM.java L73 constructs the mutable CrystallisationCrucible map under gt.recipe.crystallisationcrucible. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE RecipeMapId; four T127E machine-catalog rows retain the CrystallisationCrucible consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cutter-2c57979b4ae580cc",
@@ -33108,7 +33178,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L65 declares DistillationTower as gt.recipe.distillationtower; the existing T127E-owned StarterRecipeMaps.DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:distillation_tower. This resolves only the map-declaration identity, not tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.distillery-f259c9afbf2f997f",
@@ -33198,7 +33275,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 86,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:implosion_compressor",
+      "decision": "D075",
+      "evidence": "RM.java L86 constructs the mutable ImplosionCompressor map under gt.recipe.implosioncompressor. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.IMPLOSION_COMPRESSOR RecipeMapId; one T127E machine-catalog row retains the ImplosionCompressor consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.injector-f1357342b103380c",
@@ -33234,7 +33318,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 116,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:laser_engraver",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L116 declares LaserEngraver as legacy gt.recipe.laserengraver; modern StarterRecipeMaps.LASER_ENGRAVER is the exact RecipeMapId.gt6Modern(\"laser_engraver\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.lathe-26dc5e78790c6947",
@@ -33270,7 +33361,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 82,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:magnetic_separator",
+      "decision": "D075",
+      "evidence": "RM.java L82 constructs the mutable MagneticSeparator map under gt.recipe.magneticseparator. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.MAGNETIC_SEPARATOR RecipeMapId; five T127E machine-catalog rows retain the MagneticSeparator consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.massfab-d0275505dc65c9a5",
@@ -33396,7 +33494,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 79,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roasting",
+      "decision": "D075",
+      "evidence": "RM.java L79 constructs the mutable Roasting map under the legacy registry id gt.recipe.roaster. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.ROASTING RecipeMapId; four T127E machine-catalog rows retain the Roasting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollbender-c9f8e7e44ecc2eff",
@@ -33405,7 +33510,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_bender",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L114 declares RollBender as legacy gt.recipe.rollbender; modern StarterRecipeMaps.ROLL_BENDER is the exact RecipeMapId.gt6Modern(\"roll_bender\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
@@ -33414,7 +33526,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_former",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L115 declares RollFormer as legacy gt.recipe.rollformer; modern StarterRecipeMaps.ROLL_FORMER is the exact RecipeMapId.gt6Modern(\"roll_former\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
@@ -33423,7 +33542,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 113,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rolling_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L113 declares RollingMill as legacy gt.recipe.rollingmill; modern StarterRecipeMaps.ROLLING_MILL is the exact RecipeMapId.gt6Modern(\"rolling_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
@@ -33450,7 +33576,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 126,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sharpening",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L126 declares Sharpening as legacy gt.recipe.sharpener; modern StarterRecipeMaps.SHARPENING is the exact RecipeMapId.gt6Modern(\"sharpening\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.shredder-d792859cc3119286",
@@ -33468,7 +33601,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 83,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sifting",
+      "decision": "D075",
+      "evidence": "RM.java L83 constructs the mutable Sifting map under the legacy registry id gt.recipe.sifter. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.SIFTING RecipeMapId; ten T127E machine-catalog rows retain the Sifting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.slicer-823242eb3fb133f0",
@@ -33513,7 +33653,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L67 declares SteamCracking as gt.recipe.steamcracking; the existing T127E-owned StarterRecipeMaps.STEAM_CRACKING is the stable modern RecipeMapId gt6modern:steam_cracking. This resolves only the map-declaration identity, not the complete cracking recipe set or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.toolhead-ccfc0521d2030065",
@@ -33576,7 +33723,16 @@
       "kind": "recipe-map:RecipeMapFurnace",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 103,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
+        "FurnaceMirrorCandidateTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-332-c15-addrecipe-31eeee6cc837b3e3",
@@ -50123,7 +50279,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 576,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L576 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-577-c15-addrecipe-42714bf079de3b57",
@@ -50132,7 +50297,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 577,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L577 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-578-c15-addrecipe-5c45bac4537c979c",
@@ -50141,7 +50315,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 578,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L578 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-579-c15-addrecipe-2291f24585ac30fe",
@@ -50150,7 +50333,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 579,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L579 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-580-c15-addrecipe-8b4ed17973a33b64",
@@ -50159,7 +50351,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 580,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L580 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-581-c15-addrecipe-54b51ed619df8bae",
@@ -50168,7 +50369,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 581,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L581 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-582-c15-addrecipe-7cd7b742c6fe56a9",
@@ -50177,7 +50387,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 582,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L582 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-583-c15-addrecipe-300e92d396fc2ea8",
@@ -50186,7 +50405,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 583,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L583 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-584-c15-addrecipe-bfc2bad0f400de42",
@@ -50195,7 +50423,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 584,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L584 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-585-c15-addrecipe-1058195e49ff514a",
@@ -50204,7 +50441,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 585,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L585 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-586-c15-addrecipe-7fd8defd0d74067e",
@@ -50213,7 +50459,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 586,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L586 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-587-c15-addrecipe-f92e4ca949a79c84",
@@ -50222,7 +50477,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 587,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L587 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-588-c15-addrecipe-0b733b08dac33e4e",
@@ -50231,7 +50495,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 588,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L588 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-589-c15-addrecipe-fe0b7789e51385f1",
@@ -50240,7 +50513,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 589,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L589 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-590-c15-addrecipe-46552f4aa7f9da3f",
@@ -50249,7 +50531,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 590,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L590 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-591-c15-addrecipe-b0c48a00f4bb7c7c",
@@ -50258,7 +50549,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 591,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L591 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-592-c15-addrecipe-4734812f84728da8",
@@ -50267,7 +50567,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 592,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L592 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-593-c15-addrecipe-d9ad36ae55583e09",
@@ -50276,7 +50585,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 593,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L593 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-594-c15-addrecipe-1ed31eb59b2ecf8d",
@@ -50285,7 +50603,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 594,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L594 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-595-c15-addrecipe-abc0f0e02d1c268e",
@@ -50294,7 +50621,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 595,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L595 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-596-c15-addrecipe-6e153c18195ec74d",
@@ -50303,7 +50639,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 596,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L596 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-597-c15-addrecipe-5c4bdc5d30fe8d14",
@@ -50312,7 +50657,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 597,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L597 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-598-c15-addrecipe-adaeccbd2be905c7",
@@ -50321,7 +50675,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 598,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L598 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-599-c15-addrecipe-7e8b6723969210e6",
@@ -50330,7 +50693,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 599,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L599 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-600-c15-addrecipe-9ef4b8aed2048f1f",
@@ -50339,7 +50711,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 600,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L600 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-601-c15-addrecipe-a5e2e2badee24618",
@@ -50348,7 +50729,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 601,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L601 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-602-c15-addrecipe-640e46962c996434",
@@ -50357,7 +50747,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 602,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L602 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-603-c15-addrecipe-0672891228b9efd8",
@@ -50366,7 +50765,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 603,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L603 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-604-c15-addrecipe-3a5a6da51d99bafd",
@@ -50375,7 +50783,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 604,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L604 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-605-c15-addrecipe-6bc92197aea4e1dd",
@@ -50384,7 +50801,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 605,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L605 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-606-c15-addrecipe-0ba395251efdd32e",
@@ -50393,7 +50819,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 606,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L606 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-607-c15-addrecipe-413195b1b6091a15",
@@ -50402,7 +50837,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 607,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L607 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-608-c15-addrecipe-93458081ed1439db",
@@ -50411,7 +50855,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 608,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L608 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-609-c15-addrecipe-a1b80613835036b8",
@@ -50420,7 +50873,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 609,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L609 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-610-c15-addrecipe-c840bb74f5f00c4a",
@@ -50429,7 +50891,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 610,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L610 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-611-c15-addrecipe-7917808b2a302907",
@@ -50438,7 +50909,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 611,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L611 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-612-c15-addrecipe-d398d675de196d13",
@@ -50447,7 +50927,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 612,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L612 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-615-c52-addrecipe-4e3ede56dd91103c",
@@ -50474,7 +50963,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 624,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L624 AdvancedCraftingXToY is runtime-registered through the prefix x registered-material-set rule catalog; the independent legacy-source audit proves exact prefix/count expansion and focused runtime tests prove same-form/same-material matching with material-component preservation.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-625-c15-addrecipe-1b9e405bac12de72",

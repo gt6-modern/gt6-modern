@@ -222,6 +222,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 21038,
+    "unreviewedTotal": 20978,
     "machineDecided": 212,
-    "needsHuman": 20826,
+    "needsHuman": 20766,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1320,
+      "recipes": 1260,
       "worldgen": 198
     }
   },
@@ -137122,13 +137122,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.autocrafting-7699d875c04b411e",
-      "category": "recipes",
-      "legacyId": "gt.recipe.autocrafting",
-      "kind": "recipe-map:RecipeMapAutocrafting",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.bedrockorelist-b91fba033decbd2e",
       "category": "recipes",
       "legacyId": "gt.recipe.bedrockorelist",
@@ -137150,13 +137143,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.burnmixer-6413772f79d56cfa",
-      "category": "recipes",
-      "legacyId": "gt.recipe.burnmixer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.byproductlist-88712eaf86033e8a",
       "category": "recipes",
       "legacyId": "gt.recipe.byproductlist",
@@ -137171,24 +137157,10 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.catalyticcracking-4a836d9181613abb",
-      "category": "recipes",
-      "legacyId": "gt.recipe.catalyticcracking",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.chisel-0c2e80d5f31294ad",
       "category": "recipes",
       "legacyId": "gt.recipe.chisel",
       "kind": "recipe-map:RecipeMapChisel",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.clustermill-90f3ed241597e208",
-      "category": "recipes",
-      "legacyId": "gt.recipe.clustermill",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -137199,58 +137171,9 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.cokeoven-1ade08e7b9927de8",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cokeoven",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.cooker-b0c5cb9f7df4337d",
       "category": "recipes",
       "legacyId": "gt.recipe.cooker",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cruciblealloying-19f57f505b3472f4",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cruciblealloying",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cruciblesmelting",
-      "kind": "recipe-map:RecipeMapCrucible",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cryodistillationtower-0ea744d78228a9c4",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cryodistillationtower",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
-      "category": "recipes",
-      "legacyId": "gt.recipe.cryomixer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
-      "category": "recipes",
-      "legacyId": "gt.recipe.crystallisationcrucible",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.distillationtower-1a50548a11152e66",
-      "category": "recipes",
-      "legacyId": "gt.recipe.distillationtower",
       "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
@@ -137266,27 +137189,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.hammer",
       "kind": "recipe-map:RecipeMapHammer",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.implosioncompressor-7de568c257156b7d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.implosioncompressor",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.laserengraver-6d01d0cfd07d8041",
-      "category": "recipes",
-      "legacyId": "gt.recipe.laserengraver",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.magneticseparator-882c66bbd22ddf65",
-      "category": "recipes",
-      "legacyId": "gt.recipe.magneticseparator",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -137311,34 +137213,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.roaster-536d3e8e9211b6de",
-      "category": "recipes",
-      "legacyId": "gt.recipe.roaster",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.rollbender-c9f8e7e44ecc2eff",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollbender",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollformer",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
-      "category": "recipes",
-      "legacyId": "gt.recipe.rollingmill",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
       "category": "recipes",
       "legacyId": "gt.recipe.scannermolecular",
@@ -137350,27 +137224,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.scannervisuals",
       "kind": "recipe-map:RecipeMapScannerVisuals",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.sharpener-0fbf104a7c8b770d",
-      "category": "recipes",
-      "legacyId": "gt.recipe.sharpener",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.sifter-1537dc203989d28f",
-      "category": "recipes",
-      "legacyId": "gt.recipe.sifter",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.steamcracking-c183b6fb8d833d19",
-      "category": "recipes",
-      "legacyId": "gt.recipe.steamcracking",
-      "kind": "recipe-map:RecipeMap",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -137392,13 +137245,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.vacuumfreezer",
       "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/mc.recipe.furnace-beba8a09466e167e",
-      "category": "recipes",
-      "legacyId": "mc.recipe.furnace",
-      "kind": "recipe-map:RecipeMapFurnace",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
@@ -142491,265 +142337,6 @@
       "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
     },
     {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-576-c15-addrecipe-23fe365e2e9ef9f7",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:576:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-577-c15-addrecipe-42714bf079de3b57",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:577:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-578-c15-addrecipe-5c45bac4537c979c",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:578:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-579-c15-addrecipe-2291f24585ac30fe",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:579:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-580-c15-addrecipe-8b4ed17973a33b64",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:580:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-581-c15-addrecipe-54b51ed619df8bae",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:581:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-582-c15-addrecipe-7cd7b742c6fe56a9",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:582:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-583-c15-addrecipe-300e92d396fc2ea8",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:583:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-584-c15-addrecipe-bfc2bad0f400de42",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:584:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-585-c15-addrecipe-1058195e49ff514a",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:585:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-586-c15-addrecipe-7fd8defd0d74067e",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:586:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-587-c15-addrecipe-f92e4ca949a79c84",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:587:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-588-c15-addrecipe-0b733b08dac33e4e",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:588:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-589-c15-addrecipe-fe0b7789e51385f1",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:589:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-590-c15-addrecipe-46552f4aa7f9da3f",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:590:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-591-c15-addrecipe-b0c48a00f4bb7c7c",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:591:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-592-c15-addrecipe-4734812f84728da8",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:592:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-593-c15-addrecipe-d9ad36ae55583e09",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:593:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-594-c15-addrecipe-1ed31eb59b2ecf8d",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:594:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-595-c15-addrecipe-abc0f0e02d1c268e",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:595:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-596-c15-addrecipe-6e153c18195ec74d",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:596:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-597-c15-addrecipe-5c4bdc5d30fe8d14",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:597:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-598-c15-addrecipe-adaeccbd2be905c7",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:598:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-599-c15-addrecipe-7e8b6723969210e6",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:599:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-600-c15-addrecipe-9ef4b8aed2048f1f",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:600:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-601-c15-addrecipe-a5e2e2badee24618",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:601:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-602-c15-addrecipe-640e46962c996434",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:602:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-603-c15-addrecipe-0672891228b9efd8",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:603:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-604-c15-addrecipe-3a5a6da51d99bafd",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:604:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-605-c15-addrecipe-6bc92197aea4e1dd",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:605:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-606-c15-addrecipe-0ba395251efdd32e",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:606:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-607-c15-addrecipe-413195b1b6091a15",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:607:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-608-c15-addrecipe-93458081ed1439db",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:608:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-609-c15-addrecipe-a1b80613835036b8",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:609:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-610-c15-addrecipe-c840bb74f5f00c4a",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:610:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-611-c15-addrecipe-7917808b2a302907",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:611:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-612-c15-addrecipe-d398d675de196d13",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:612:c15:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-615-c52-addrecipe-4e3ede56dd91103c",
       "category": "recipes",
       "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:615:c52:addRecipe",
@@ -142760,13 +142347,6 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-616-c52-addrecipe-93cbef6385e6024b",
       "category": "recipes",
       "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:616:c52:addRecipe",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-624-c15-addrecipe-a9cb0bcda2b803c9",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:624:c15:addRecipe",
       "kind": "recipe-registration-call",
       "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
     },

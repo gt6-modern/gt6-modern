@@ -29,19 +29,20 @@ class ChemistryMaterialsTest {
         // + 7 task 6 small-ore primaries (D092) + 8 task 7 stone-layer
         // rocks (D093) + 8 task 8 stone-layer ore primaries (D094)
         // + 5 task 9 inline-site primaries (D096)
-        // + 1 KNO3 no-deep runtime material
         // + 1 task 11 small-ore primary nikolite (D098)
         // + 1 W-I1 Nether small-ore primary Efrine (D099)
         // + 3 random-gem primaries Jade/Onyx Red/Onyx Black
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(170, registry.size());
+        assertEquals(173, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 4 W-END End materials (D122; renumbers the void predeclared D103)
-        // + 3 warm Jasper random-small-gem materials.
-        assertEquals(170, registry.size());    }
+        // + 3 warm Jasper random-small-gem materials
+        // + 3 tiger-eye batch B random-small-gem primaries.
+        assertEquals(173, registry.size());
+    }
 
     @Test
     void bauxiteCompositionAndThermalAreLockedToT120() {
