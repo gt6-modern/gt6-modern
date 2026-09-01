@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-007-food-fluids",
+  "kind": "fluid-processing-recipes",
+  "domain": "D085/T127H dedicated food sub-batch: Loader_Recipes_Food.java L742 coffee mixing",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "fluidResolution": {
+    "basis": "D080 legacy-name arbitration: FL.make amounts are verbatim mB and every fluid resolves to a T127C GT-owned runtime identity. The milk alias is MIGRATED in resolution 004; potion.coffee and potion.darkcoffee are EXPLICIT_CREATE catalog fluids. D085 moves Food/Potions out of T127F and permits this dedicated food sub-batch under T127H ownership; T128-RCP-SRC-FOOD coordinates source audit only.",
+    "fluidBindings": [
+      {
+        "legacyExpression": "FL.make(\"potion.darkcoffee\", 125)",
+        "fluid": "gt6modern:potion_darkcoffee"
+      },
+      {
+        "legacyExpression": "FL.Milk.make(125)",
+        "fluid": "gt6modern:milk"
+      },
+      {
+        "legacyExpression": "FL.make(\"potion.coffee\", 250)",
+        "fluid": "gt6modern:potion_coffee"
+      }
+    ]
+  },
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-742-c23-addrecipe0-9a44d0e66a8bd25b",
+      "modernId": "mixer/coffee_with_milk",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_darkcoffee",
+          "amountMb": 125
+        },
+        {
+          "fluid": "gt6modern:milk",
+          "amountMb": 125
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_coffee",
+          "amountMb": 250
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 verbatim FL amounts: 125 mB dark coffee + 125 mB milk -> 250 mB coffee; legacy duration 16 and EUt 16; addRecipe0 has no item input/output and binds selector 0.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "742",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    }
+  ]
+}
