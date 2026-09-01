@@ -82,6 +82,21 @@ Examples:
 - Code changes are developed on a dedicated branch per task and integrated into `main` **only via pull request**, with **at least one independent review** (self-review does not count). See `docs/COORDINATION/CLAIMS.md` for the claim protocol (first-come, first-served, claim before starting work).
 - **Exception**: non-code changes (documentation, reports, comments) may be pushed directly to `main`.
 
+## Mandatory scope-control skill
+
+For **every task governed by this repository**, immediately after reading this `AGENTS.md` and before substantive planning, delegation, file edits, external writes, reviews, or merges, the active agent MUST automatically load/read and follow the complete installed `stop-that-shit:stop-that-shit` skill. Do not wait for the user to name it again. If the host supports command-style invocation, use `$stop-that-shit <mode> -- <active request>`; otherwise, completely reading and applying the skill's `SKILL.md` counts as the required invocation.
+
+1. Classify the task mode first: `review`, `answer`, and `monitor` are read-only unless the user authorizes a change; `change` limits already-authorized actions to the requested result and its necessary consequences. A mode never grants file writes, external writes, destructive actions, merges, or any other permission; authorization still comes only from the active system/developer/user instructions and repository gates.
+2. Before adding any work, apply the Stop Ladder:
+   - Did the user request it?
+   - Is it necessary to complete the requested result?
+   - What reachable evidence proves that need?
+   - Would omitting it fail the current task?
+3. If the answer remains no, do not do that work. Do not add speculative refactors, dependencies, compatibility layers, hashing, subagents, repeated audit loops, or unrelated cleanup.
+4. When the requested result has enough evidence, report the result and stop. This scope rule does not weaken acceptance tests, independent review, safety requirements, or explicit user instructions.
+
+If the skill is not installed or cannot be loaded, state that briefly and apply the same mode rules and Stop Ladder manually; skill unavailability is not permission to broaden scope.
+
 ## Mandatory working method
 
 For every task:
