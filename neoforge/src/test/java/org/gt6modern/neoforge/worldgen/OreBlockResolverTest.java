@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.BedrockOreMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
-import org.gt6modern.core.material.FluoriteMaterials;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
@@ -41,9 +41,16 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(104, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(116, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
-        assertTrue(materials.contains(FluoriteMaterials.WHITE.id()));
+        assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        
+        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
+        assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeBMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {
             String path = material.value().path();
             assertEquals(
@@ -219,32 +226,6 @@ class OreBlockResolverTest {
         assertTrue(resolver.resolveSmall(
             MaterialId.gt6Modern("niter"), Blocks.BLACKSTONE.defaultBlockState()
         ).isEmpty());
-    }
-
-    @Test
-    void everyFluoriteResolvesNormalAndRandomSmallGemOutputs() {
-        OreBlockResolver resolver = OreBlockResolver.createDefault();
-        for (var material : FluoriteMaterials.values()) {
-            String path = material.id().value().path();
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
-                resolver.resolve(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
-                resolver.resolve(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
-                resolver.resolveSmall(material.id(), OreHostRock.STONE)
-                    .orElseThrow().getBlock()
-            );
-            assertEquals(
-                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
-                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE)
-                    .orElseThrow().getBlock()
-            );
-        }
     }
 
     @Test

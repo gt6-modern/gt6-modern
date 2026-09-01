@@ -31,9 +31,10 @@ class ChemFluidRecipeBatchTest {
     private static final CompleteFluidCatalog FLUIDS = CompleteFluidCatalog.loadDefault();
 
     @Test
-    void batchContainsExactlyTheReviewedChemFluidSlice() {
-        assertEquals(23, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(24, StarterFluidProcessingRecipes.all().size());
+    void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
+        // 23 chemistry/fluid + 99 T128 Potions + 1 T128 Food L742 reviewed fluid recipes.
+        assertEquals(123, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(124, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -53,7 +54,12 @@ class ChemFluidRecipeBatchTest {
     @Test
     void energyIsElectricityAtTheLockedLegacyRates() {
         for (FluidProcessingRecipe recipe : GeneratedReviewedFluidProcessingRecipes.all()) {
-            assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
+            // D128 admits heat for the Fermenter sub-slice; everything else stays electricity.
+            if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)) {
+                assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
+            } else {
+                assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
+            }
             assertTrue(recipe.requiredEnergy().unitsPerTick() == 16
                 || recipe.requiredEnergy().unitsPerTick() == 64
                 || recipe.requiredEnergy().unitsPerTick() == 512, recipe.id().toString());
@@ -310,7 +316,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(24, index.size());
+        assertEquals(124, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));

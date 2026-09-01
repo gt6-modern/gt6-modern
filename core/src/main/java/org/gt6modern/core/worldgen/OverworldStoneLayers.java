@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -13,13 +14,15 @@ import org.gt6modern.core.registry.NamespacedId;
  * legacy stone-layer list ({@code Loader_Worldgen.java} L110-L475,
  * {@code StoneLayer.LAYERS.add}).
  *
- * <p>Order = a two-slice concatenation with per-family legacy order kept
+ * <p>Order = a three-slice concatenation with per-family legacy order kept
  * inside each slice (the noise index mapping is order-semantic; absolute
  * list parity stays deferred to the complete list, D093/D096(a) - e.g.
  * basalt_hbm is legacy position 7 but sits after the 8 task-7 entries
- * here). Task 7 contributed the first 8 own-identity bare entries (L231
- * Basalt, L259 Andesite, L278 Marble, L297 Limestone, L342 GraniteBlack,
- * L357 GraniteRed, L367 Granite, L384 Diorite). Task 9 (D096) appends the
+ * here). Task 7 contributed the initial 8-family body slice (L231 Basalt,
+ * L259 Andesite, L278 Marble, L297 Limestone, L342 GraniteBlack, L357
+ * GraniteRed, L367's Granite fallback, L384 Diorite). The Granite remainder
+ * audit corrects L367 to its actual sulfur semantic entry rather than
+ * retaining a second plain-Granite row. Task 9 (D096) appends the
  * next auditable slice: 19 further entries of the same 8 already-registered
  * rock families - every legacy entry whose fallback host is a registered
  * family AND whose inline {@code StoneLayerOres} table survives in a clean
@@ -34,11 +37,21 @@ import org.gt6modern.core.registry.NamespacedId;
  * extension.</p>
  *
  * <p>Because legacy frequency is entry share, appending entries changes the
- * modern slice's distribution toward legacy's within these families (29
+ * modern slice's distribution toward legacy's within these families (41
  * entries now, legacy 123 - absolute parity stays deferred to the complete
- * list, D093; D118 adds the two runtime-ready mNoDeep entries after the
- * 27-entry D096 slice, while the bare mod-host entries without ore tables
- * are NOT added, so family shares are still partially compressed).</p>
+ * list, D093). D118 adds the two runtime-ready mNoDeep entries after the
+ * 27-entry D096 slice. The L270-L295 remainder then adds the six
+ * current-main-ready clean-install Marble fallback shares: Talc L273 and the
+ * five bare Marble optional-host entries L279-L283. Chalk L275-L276 and the
+ * Dioptase L286 inline site remain material-deferred. The Diorite remainder restores the L385 Mineralogy-hosted entry as its own frequency share: when Mineralogy is absent, the legacy constructor falls back to the registered GT Diorite block. Other layer tails remain deferred.</p>
+ * clean-install Basalt fallback shares from L232-L236 in exact legacy order.
+ * Bare entries whose GT6 fallback host is unregistered are still deferred,
+ * 27-entry D096 slice. The T127G Andesite remainder audit restores L260 as
+ * its own clean-install fallback share; its optional PFAA host adapter stays
+ * 27-entry D096 slice. The L297-L336 Limestone remainder then restores the
+ * four material-ready clean-install fallback shares at L303-L306; the
+ * deferred to the complete list, D093). The Granite remainder audit corrects
+ * clean-install-ready fallback shares at L343 and L358. Other bare mod-host
  *
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
@@ -51,16 +64,28 @@ import org.gt6modern.core.registry.NamespacedId;
  * {@link StoneLayerNoDeepSubstitution}.</p>
  */
 public final class OverworldStoneLayers {
-    private static final List<StoneLayerDefinition> LAYERS = List.of(
+    private static final List<StoneLayerDefinition> LAYERS = appendBasalticRemainder(List.of(
         // --- task 7 (D093) first slice, legacy first-appearance order ---
         layer("basalt"),
         layer("andesite"),
         layer("marble"),
         layer("limestone"),
+        // L342 PFAA strongStone host -> GraniteBlack fallback.
         layer("granite_black"),
+        // L343 UB igneousStone 9 host -> GraniteBlack fallback. The optional
+        // host binding stays Phase 13; its clean-install list share is live.
+        entry("granite_black_igneous_9", "granite_black"),
+        // L357 UB igneousStone 8 host -> GraniteRed fallback.
         layer("granite_red"),
-        layer("granite"),
+        // L358 MIN granite host -> GraniteRed fallback. The optional host
+        // binding stays Phase 13; its clean-install list share is live.
+        entry("granite_red_min_granite", "granite_red"),
+        // There is no plain Granite registration in the pinned source. The
+        // old task-7 placeholder duplicated L367; granite_sulfur below is its
+        // sole semantic/noDeep representation.
         layer("diorite"),
+        // L385 Mineralogy diorite host -> Diorite fallback in a clean install.
+        entry("diorite_mineralogy", "diorite"),
         // --- task 9 (D096) inline-ore slice, legacy list order ---
         // L237 Basalt (HBM tile.basalt_smooth host -> Basalt fallback):
         entry("basalt_hbm", "basalt",
@@ -90,6 +115,14 @@ public final class OverworldStoneLayers {
             site("grossular", 32, 16, 48),
             // L251 Chromite U8 32-64
             site("chromite", 8, 32, 64)),
+        // L260 Andesite (PFAA strongStone 0 host -> Andesite fallback).
+        // The optional PFAA host/cobble adapter remains deferred, but legacy
+        // StoneLayer L85-L93 gives this registration its own clean-install
+        // Andesite frequency share.
+        entry(
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().modernLayerId(),
+            AndesiteStoneLayerRemainderCatalog.migratedThisBatch().semanticMaterial()
+        ),
         // L261 Andesite (UB igneousStone 3+8 host -> Andesite fallback):
         // L262 Bromargyrite U8 0-32: material not registered -> the only
         // site is deferred (D096); the entry still migrates for its
@@ -130,7 +163,15 @@ public final class OverworldStoneLayers {
         // material batch. L300 Bone U8 30-60: material not registered ->
         // the only site is deferred (D096; andesite_igeous_3 precedent).
         entry("limestone_sedimentary_5", "limestone"),
-        // L303-L306 Limestone mod hosts (PFAA/EB/BoP/CHSL): deferred.
+        // L303-L306 Limestone optional-mod hosts. In a clean install each
+        // invalid foreign block falls back to BlocksGT.Limestone; Limestone
+        // and both modern host variants are already registered. Preserve the
+        // four frequency shares in exact legacy order without inventing any
+        // foreign-mod block identity.
+        entry("limestone_pfaa_medium_0", "limestone"),
+        entry("limestone_min", "limestone"),
+        entry("limestone_eb_3", "limestone"),
+        entry("limestone_bop_rocks", "limestone"),
         // L307 Limestone (CHSL limestone host -> Limestone fallback):
         entry("limestone_chsl", "limestone",
             // L308 NaCl U8 40-80 (dual-block target; clean install ->
@@ -272,11 +313,25 @@ public final class OverworldStoneLayers {
             // L400 Craponite U64 24-48 JUNGLE
             site("craponite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
             // L401 Amethyst U64 24-48 TAIGA
-            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA))
+            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA)),
             // L402 Alexandrite U64 24-48 JUNGLE (inverted HBM gate ->
             // clean-install present): material not registered -> site
             // deferred (D096).
-    );
+        // --- T127G-SL-REM-CHALKY L270-L295 ready remainder ---
+        // L273 Talc on the clean-install BlocksGT.Marble fallback. The
+        // distinct semantic material is required by interface lookup; UB's
+        // metamorphicStone/cobble host stays optional-compat scope.
+        entry("marble_talc", "talc", "marble"),
+        // L275-L276 Chalk entries: runtime material absent -> deferred.
+        // L278 CHSL Marble is the first-slice "marble" entry above.
+        // L279-L283 bare optional hosts collapse to BlocksGT.Marble in a
+        // clean install and each retains one ordered-list frequency share.
+        entry("marble_rc", "marble"),
+        entry("marble_pr_exploration", "marble"),
+        entry("marble_bp", "marble"),
+        entry("marble_eb", "marble"),
+        entry("marble_pfaa", "marble")
+    ));
 
     private OverworldStoneLayers() {
     }
@@ -284,6 +339,14 @@ public final class OverworldStoneLayers {
     /** The ordered layer list; index positions are the noise-index targets. */
     public static List<StoneLayerDefinition> layers() {
         return LAYERS;
+    }
+
+    private static List<StoneLayerDefinition> appendBasalticRemainder(
+        List<StoneLayerDefinition> priorSlices
+    ) {
+        List<StoneLayerDefinition> layers = new ArrayList<>(priorSlices);
+        layers.addAll(BasalticStoneLayerRemainderCatalog.readyLayerDefinitions());
+        return List.copyOf(layers);
     }
 
     static StoneLayerDefinition layer(String materialPath) {
@@ -301,6 +364,15 @@ public final class OverworldStoneLayers {
         StoneLayerOreSite... inlineSites
     ) {
         return entry(layerId, materialPath, materialPath, false, inlineSites);
+    }
+
+    static StoneLayerDefinition entry(
+        String layerId,
+        String materialPath,
+        String hostMaterialPath,
+        StoneLayerOreSite... inlineSites
+    ) {
+        return entry(layerId, materialPath, hostMaterialPath, false, inlineSites);
     }
 
     static StoneLayerDefinition noDeepEntry(

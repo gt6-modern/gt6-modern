@@ -54,18 +54,56 @@ class RandomSmallGemOresTest {
     @Test
     void candidateOrderMatchesTheRegisteredLegacyMaterialArraySlice() {
         // Independent literal oracle: Loader_Worldgen L877-L879 appends
-        // MATERIAL_ARRAY flag entries in id order; these are the 35 that the
+        // MATERIAL_ARRAY flag entries in id order; these are the 28 that the
         // current small-ore registrations can resolve.
         List<String> expected = List.of(
-            "emerald", "ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "peridot", "amethyst",
-            "orange_sapphire", "yellow_sapphire", "aquamarine", "morganite",
-            "blue_sapphire", "purple_sapphire", "heliodor", "goshenite",
-            "bixbite", "maxixe", "red_fluorite", "pink_fluorite",
-            "blue_fluorite", "green_fluorite", "black_fluorite",
-            "white_fluorite", "yellow_fluorite", "orange_fluorite",
-            "magenta_fluorite", "almandine", "andradite", "grossular",
-            "pyrope", "spessartine", "uvarovite", "fluorite"
+            "emerald",
+            "ruby",
+            "sapphire",
+            "green_sapphire",
+            "topaz",
+            "blue_topaz",
+            "tanzanite",
+            "red_jasper",
+            "peridot",
+            "amethyst",
+            "orange_sapphire",
+            "yellow_sapphire",
+            "jade",
+            "aquamarine",
+            "morganite",
+            "blue_sapphire",
+            "purple_sapphire",
+            "heliodor",
+            "goshenite",
+            "bixbite",
+            "maxixe",
+            "onyx_red",
+            "onyx_black",
+            "hawk_s_eye",
+            "black_eye",
+            "tiger_iron",
+            "red_fluorite",
+            "pink_fluorite",
+            "blue_fluorite",
+            "green_fluorite",
+            "black_fluorite",
+            "white_fluorite",
+            "yellow_fluorite",
+            "orange_fluorite",
+            "magenta_fluorite",
+            "fluorite",
+            "ocean_jasper",
+            "rainforest_jasper",
+            "brown_aventurine",
+            "yellow_aventurine",
+            "green_aventurine",
+            "almandine",
+            "andradite",
+            "grossular",
+            "pyrope",
+            "spessartine",
+            "uvarovite"
         );
         assertEquals(expected, RandomSmallGemOres.MATERIALS.stream()
             .map(material -> material.value().path()).toList());

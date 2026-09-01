@@ -138,8 +138,25 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
-        // T127G deferred fluorite-family random-small-gem extension. The
-        // legacy factory carries RANDOM_SMALL_GEM_ORE for all ten identities.
+        // T127G random-gem extension: values() is locked to the legacy
+        // numeric-id order Jade 8321 -> Onyx Red 8415 -> Onyx Black 8416.
+        for (Material material : OnyxJadeMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-A: legacy ids 8446-8448.
+        for (Material material : AventurineAMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G warm Jasper batch: the three SET_GLASS random-small-gem identities.
+        for (Material material : WarmJasperMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G deferred tiger-eye batch B: the legacy ids 8433..8435
+        // RANDOM_SMALL_GEM_ORE carriers.
+        for (Material material : TigerEyeBMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G fluorite random-small-gem family: legacy ids 8436..8444 and 9215.
         for (Material material : FluoriteMaterials.values()) {
             registry.register(material);
         }
