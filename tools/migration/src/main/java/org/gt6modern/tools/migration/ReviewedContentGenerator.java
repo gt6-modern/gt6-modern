@@ -65,6 +65,10 @@ public final class ReviewedContentGenerator {
         "steam_cracking", "catalytic_cracking", "electrolyzer", "roasting",
         "autoclave", "injector", "fermenter", "lightning"
     );
+    /** D128: fluid-only batches may use only the reviewed EU or HU families. */
+    private static final Set<String> ALLOWED_FLUID_RECIPE_ENERGY_TYPES = Set.of(
+        "electricity", "heat"
+    );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
         "autoclave", "coke_oven"
@@ -206,11 +210,14 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("recipeCount", batch.recipes().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());
         manifest.addProperty("generalizedRecipeCount", batch.generalizedRecipes().size());
+        manifest.addProperty("handlerRuleCount", batch.handlerRuleCount());
         manifest.addProperty("translationKeyCount", content.entries().size());
         manifest.addProperty("payloadDigest", payloadDigest);
         manifest.add("recipeBatchIds", stringArray(batch.recipeBatchIds()));
         manifest.add("fluidRecipeBatchIds", stringArray(batch.fluidRecipeBatchIds()));
         manifest.add("generalizedRecipeBatchIds", stringArray(batch.generalizedRecipeBatchIds()));
+        manifest.add("handlerRuleBatchIds", stringArray(batch.handlerRuleBatchIds()));
+        manifest.add("runtimeRecipeCarriers", stringArray(batch.runtimeRecipeCarriers()));
         manifest.addProperty("reviewBoundary", "Only APPROVED_FOR_GENERATION mappings are emitted");
         files.put("migration/generated/reviewed-content-manifest.json", json(manifest));
         return new GeneratedFiles(files);
@@ -298,6 +305,27 @@ public final class ReviewedContentGenerator {
                 }
                 for (GeneralizedRecipeDef recipe : reviewed.generalizedRecipes()) {
                     validateGeneralizedRecipe(recipe, generalizedMaterials);
+                }
+                continue;
+            }
+            if (reviewed.kind().equals("handler-rules")) {
+                if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()
+                        || !reviewed.recipes().isEmpty()
+                        || !reviewed.fluidRecipes().isEmpty()
+                        || !reviewed.generalizedRecipes().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A handler-rule batch must not emit static reviewed content: "
+                            + reviewed.batchId()
+                    );
+                }
+                if (reviewed.handlerRuleCount() <= 0
+                        || reviewed.runtimeRecipeCarriers().size() != 1
+                        || !reviewed.runtimeRecipeCarriers().getFirst()
+                            .matches("[a-z0-9_.-]+:[a-z0-9_./-]+")) {
+                    throw new IllegalArgumentException(
+                        "A handler-rule batch needs non-empty rules and one runtime carrier: "
+                            + reviewed.batchId()
+                    );
                 }
                 continue;
             }
@@ -502,7 +530,7 @@ public final class ReviewedContentGenerator {
                 "Unsupported fluid recipe map: " + recipe.recipeMap()
             );
         }
-        if (!recipe.energyType().equals("electricity")) {
+        if (!ALLOWED_FLUID_RECIPE_ENERGY_TYPES.contains(recipe.energyType())) {
             throw new IllegalArgumentException(
                 "Unsupported fluid recipe energy type: " + recipe.energyType()
             );
@@ -718,7 +746,8 @@ public final class ReviewedContentGenerator {
                 .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
                 .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
-                .append("                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, ")
+                .append("                new EnergyRequirement(StarterEnergyTypes.")
+                .append(fluidEnergyTypeConstant(recipe.energyType())).append(", ")
                 .append(recipe.energyUnitsPerTick()).append(")\n")
                 .append("            )")
                 .append(index + 1 == batch.fluidRecipes().size() ? "\n" : ",\n");
@@ -867,6 +896,16 @@ public final class ReviewedContentGenerator {
             throw new IllegalArgumentException("Malformed recipe map id: " + recipeMap);
         }
         return constant;
+    }
+
+    private static String fluidEnergyTypeConstant(String energyType) {
+        return switch (energyType) {
+            case "electricity" -> "ELECTRICITY";
+            case "heat" -> "HEAT";
+            default -> throw new IllegalArgumentException(
+                "Unsupported fluid recipe energy type: " + energyType
+            );
+        };
     }
 
     private static String fluidVolumesJava(List<FluidVolumeDef> volumes) {
@@ -1325,10 +1364,13 @@ public final class ReviewedContentGenerator {
         List<RecipeDef> recipes,
         List<FluidRecipeDef> fluidRecipes,
         List<GeneralizedRecipeDef> generalizedRecipes,
+        int handlerRuleCount,
+        List<String> runtimeRecipeCarriers,
         List<String> sourceBatchIds,
         List<String> recipeBatchIds,
         List<String> fluidRecipeBatchIds,
-        List<String> generalizedRecipeBatchIds
+        List<String> generalizedRecipeBatchIds,
+        List<String> handlerRuleBatchIds
     ) {
         private static List<Batch> loadAll(Path input) throws IOException {
             if (Files.isRegularFile(input)) {
@@ -1375,6 +1417,15 @@ public final class ReviewedContentGenerator {
             List<String> generalizedRecipeBatchIds = batches.stream()
                 .filter(batch -> !batch.generalizedRecipes().isEmpty())
                 .map(Batch::batchId).sorted().toList();
+            int handlerRuleCount = batches.stream().mapToInt(Batch::handlerRuleCount).sum();
+            List<String> runtimeRecipeCarriers = batches.stream()
+                .flatMap(batch -> batch.runtimeRecipeCarriers().stream()).sorted().toList();
+            if (new LinkedHashSet<>(runtimeRecipeCarriers).size() != runtimeRecipeCarriers.size()) {
+                throw new IllegalArgumentException("Duplicate reviewed runtime recipe carrier");
+            }
+            List<String> handlerRuleBatchIds = batches.stream()
+                .filter(batch -> batch.handlerRuleCount() > 0)
+                .map(Batch::batchId).sorted().toList();
             List<String> forms = batches.stream()
                 .filter(batch -> !batch.forms().isEmpty())
                 .map(Batch::forms)
@@ -1390,10 +1441,13 @@ public final class ReviewedContentGenerator {
                 recipes,
                 fluidRecipes,
                 generalizedRecipes,
+                handlerRuleCount,
+                runtimeRecipeCarriers,
                 batchIds,
                 recipeBatchIds,
                 fluidRecipeBatchIds,
-                generalizedRecipeBatchIds
+                generalizedRecipeBatchIds,
+                handlerRuleBatchIds
             );
         }
 
@@ -1510,10 +1564,15 @@ public final class ReviewedContentGenerator {
                 List.copyOf(recipes),
                 List.copyOf(fluidRecipes),
                 List.copyOf(generalizedRecipes),
+                root.has("handlerRules") ? root.getAsJsonArray("handlerRules").size() : 0,
+                root.has("runtimeRecipe")
+                    ? List.of(string(root, "runtimeRecipe")) : List.of(),
                 List.of(string(root, "batchId")),
                 recipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 fluidRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
-                generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId"))
+                generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
+                root.has("handlerRules") && !root.getAsJsonArray("handlerRules").isEmpty()
+                    ? List.of(string(root, "batchId")) : List.of()
             );
         }
 

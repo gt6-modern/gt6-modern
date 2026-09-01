@@ -11,6 +11,7 @@ import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.data.Gt6DataGenerators;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.Gt6MachineCapabilities;
+import org.gt6modern.neoforge.recipe.Gt6RecipeSerializers;
 import org.gt6modern.neoforge.transport.Gt6TransportCapabilities;
 import org.gt6modern.neoforge.tag.Gt6ItemTags;
 import org.gt6modern.neoforge.worldgen.Gt6Worldgen;
@@ -33,10 +34,12 @@ public final class Gt6Registries {
 
     public static void register(IEventBus modEventBus) {
         Gt6DataComponents.bootstrap();
+        Gt6RecipeSerializers.register(modEventBus);
         Gt6Fluids.register(modEventBus);
         Gt6Worldgen.bootstrap(modEventBus);
         // Block suppliers must exist before their corresponding BlockItems are created.
         Gt6Blocks.bootstrap(modEventBus);
+        BedrockIndicatorFlowerBlocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);
         Gt6Menus.bootstrap();
         Gt6Items.bootstrap(modEventBus);

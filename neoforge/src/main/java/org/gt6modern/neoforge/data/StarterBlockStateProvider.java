@@ -24,6 +24,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // deliberately has no item model because the block has no BlockItem.
         simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
             models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
+        // D091 floor carriers are generated-only, so they deliberately have
+        // blockstates/models but no inventory model.
+        Gt6Blocks.bedrockOreFloorBlocks().forEach((id, block) -> simpleBlock(
+            block.get(), models().cubeAll(id.getPath(), mcLoc("block/bedrock"))
+        ));
         // Issue #39: every GT-owned liquid block (the 6 spring bodies + the
         // 3 surface waters) needs a resolvable blockstate, otherwise the
         // model manager logs a missing-blockstate exception per block. The
@@ -40,6 +45,22 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         var yellow = models().cubeBottomTop("fluid_spring_indicator_grass_yellow", mcLoc("block/sandstone"), mcLoc("block/dirt"), mcLoc("block/sand"));
         var brown = models().cubeBottomTop("fluid_spring_indicator_grass_brown", mcLoc("block/dirt"), mcLoc("block/dirt"), mcLoc("block/coarse_dirt"));
         getVariantBuilder(indicator).forAllStates(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder().modelFile(switch (state.getValue(org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock.KIND)) { case GREEN -> green; case YELLOW -> yellow; case BROWN -> brown; }).build());
+        // T127G-MC-BEDROCK-FLOWERS: one generated-only modern identity per
+        // active FlowersA/B metadata value. This slice intentionally has no
+        // item models; it owns the world indicator surface only.
+        org.gt6modern.neoforge.registration.BedrockIndicatorFlowerBlocks.blocks()
+            .forEach((id, block) -> {
+                String texture = id.getPath().substring(
+                    "bedrock_indicator_".length()
+                );
+                simpleBlock(
+                    block.get(),
+                    models().cross(
+                        id.getPath(),
+                        modLoc("block/bedrock_indicator/" + texture)
+                    )
+                );
+            });
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
         ));
@@ -132,6 +153,15 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     side, end
                 );
                 simpleBlockItem(block.get(), side);
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.Gt6SaplingBlock sapling) {
+                ModelFile saplingModel = models().cross(
+                    path, mcLoc("block/oak_sapling")
+                );
+                getVariantBuilder(sapling).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(saplingModel).build()
+                );
+                simpleBlockItem(block.get(), saplingModel);
             } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock glowtus) {
                 // Textures.BlockIcons.GLOWTUS / CS.java DYE_INDEX order, D109.
                 String[] colors = {
@@ -154,6 +184,13 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
                 // BlockItems have no blockstate: keep the legacy default meta 0/black explicit.
                 simpleBlockItem(block.get(), flowers[0]);
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
+                ModelFile model = models().cubeAll(path, mcLoc("block/stone"));
+                getVariantBuilder(bush).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(model).build()
+                );
+                simpleBlockItem(block.get(), model);
             } else {
                 simpleBlockWithItem(
                     block.get(), models().cubeAll(path, mcLoc("block/stone"))

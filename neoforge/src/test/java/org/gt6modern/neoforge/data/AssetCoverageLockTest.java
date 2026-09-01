@@ -49,6 +49,7 @@ class AssetCoverageLockTest {
     @Test
     void everyRegisteredBlockHasABlockstateAndATranslation() {
         Map<String, String> blocks = new LinkedHashMap<>();
+        putAll(blocks, "bedrockOreFloorBlocks", Gt6Blocks.bedrockOreFloorBlocks());
         putAll(blocks, "oreBlocks", Gt6Blocks.oreBlocks());
         putAll(blocks, "stoneLayerBlocks", Gt6Blocks.stoneLayerBlocks());
         putAll(blocks, "decorBlocks", Gt6Blocks.decorBlocks());
