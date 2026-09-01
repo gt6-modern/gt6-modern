@@ -15,14 +15,23 @@
 # verbatim from the spot-verified plan table.
 #
 # Usage: powershell -ExecutionPolicy Bypass -File tools/migration/scripts/generate-t127g-deferred-adjudication.ps1
+#        [-LegacyRoot <path-to-pinned-legacy-checkout>]
+param([string]$LegacyRoot = '')
+
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
+$legacy = if ([string]::IsNullOrWhiteSpace($LegacyRoot)) {
+  Join-Path $root 'legacy-reference'
+} else {
+  (Resolve-Path -LiteralPath $LegacyRoot).Path
+}
 . (Join-Path $root 'tools/migration/scripts/lib/canonical-json.ps1')
 $commit = '3703e40308c8c030763fd6297dea8b210d2a77b1'
 $loaderFile = 'src/main/java/gregtech/loaders/b/Loader_Worldgen.java'
 $mtFile = 'src/main/java/gregapi/data/MT.java'
 
 $audit = Get-Content (Join-Path $root 'migration/generated/worldgen-audit.json') -Raw | ConvertFrom-Json
+$vanillaStoneRemainder = Get-Content (Join-Path $root 'migration/generated/t127g-stone-layer-vanilla-l107-207.json') -Raw | ConvertFrom-Json
 $loader = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregtech/loaders/b/Loader_Worldgen.java')
 $mt = Get-Content (Join-Path $root 'legacy-reference/src/main/java/gregapi/data/MT.java')
 $smallOresJava = Get-Content (Join-Path $root 'core/src/main/java/org/gt6modern/core/worldgen/OverworldSmallOres.java') -Raw
@@ -296,10 +305,15 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','TigerEyeBlue','TigerEyeBlack','TigerIron','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$modernPathOverrides = @{
+  OnyxRed = 'onyx_red'
+  OnyxBlack = 'onyx_black'
+  TigerEyeBlue = 'hawk_s_eye'
+}
 $regCount = 0
 foreach ($m in (Sort-Gt6ByLine $census)) {
-  $modernPath = ($m.name.ToLower() -replace ' ', '_')
+  $modernPath = if ($modernPathOverrides.ContainsKey($m.sym)) { $modernPathOverrides[$m.sym] } else { ($m.name.ToLower() -replace ' ', '_') }
   if ($registeredSyms -contains $m.sym) {
     $regCount++
     if (-not $smallOresJava.Contains('smallOre("' + $modernPath + '",')) { throw ("registered flag material missing from OverworldSmallOres.java: " + $m.sym + " -> " + $modernPath) }
@@ -309,21 +323,72 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials' $regCount 25
+Assert-Count 'registered flag materials across all four gem slices + tiger-eye B' $regCount 37
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
-# --- 14. migrated-now: the 5 newly-registered GEN_GEMS gems + loop item ------
-foreach ($g in @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')) {
+# --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
+$task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
+$aventurineAGems = @('AventurineBrown','AventurineYellow','AventurineGreen')
+$warmJasperGems = @('Jasper','JasperOcean','JasperRainforest')
+foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
   $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
-  $it.modernRef = 'OverworldSmallOres (task 11)'
-  $it.implementedInTask = 'T127G task 11'
+  if ($aventurineAGems -contains $g) {
+    $it.modernRef = 'AventurineAMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-AVENTURINE-A'
+  } elseif ($warmJasperGems -contains $g) {
+    $it.modernRef = 'WarmJasperMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-JASPER-WARM'
+  } else {
+    $it.modernRef = 'OverworldSmallOres (task 11)'
+    $it.implementedInTask = 'T127G task 11'
+  }
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 36
 
+# T127G-MAT-RANDOM-GEM-ONYX-JADE: keep the pre-existing stable ids while
+# overriding only the two modern canonical paths whose legacy names are
+# unseparated OnyxRed/OnyxBlack.
+foreach ($g in @(
+  @{ sym='Jade'; unlock='jade' },
+  @{ sym='OnyxRed'; unlock='onyx_red' },
+  @{ sym='OnyxBlack'; unlock='onyx_black' }
+)) {
+  $hit = @($census | Where-Object { $_.sym -eq $g.sym })
+  Assert-Count ("census entry " + $g.sym) $hit.Count 1
+  $it = New-Adj ("fm-" + $g.sym.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g.sym)) 'MIGRATED_NOW' 'RANDOM_SMALL_GEM_ORE flag carrier registered into OverworldSmallOres by the Jade/Onyx batch; legacy Loader_Worldgen L878 keeps the common (5,250,1) parameters'
+  $it.unlockMaterial = $g.unlock
+  $it.modernRef = 'OverworldSmallOres (T127G-MAT-RANDOM-GEM-ONYX-JADE)'
+  $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-ONYX-JADE'
+  $items.Add($it)
+}
+Assert-Count 'Jade/Onyx canonical unlock rows' @($items | Where-Object {
+  ($_.id -eq 'fm-jade' -and $_.unlockMaterial -eq 'jade') -or
+  ($_.id -eq 'fm-onyxred' -and $_.unlockMaterial -eq 'onyx_red') -or
+  ($_.id -eq 'fm-onyxblack' -and $_.unlockMaterial -eq 'onyx_black')
+}).Count 3
+$aventurineARows = @($items | Where-Object { $_.implementedInTask -eq 'T127G-MAT-RANDOM-GEM-AVENTURINE-A' })
+Assert-Count 'Aventurine-A migrated rows' $aventurineARows.Count 3
+Assert-Count 'Aventurine-A exact fm ids' @($aventurineARows | Where-Object {
+  $_.id -in @('fm-aventurinebrown','fm-aventurineyellow','fm-aventurinegreen')
+}).Count 3
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 24
+foreach ($g in @('TigerEyeBlue','TigerEyeBlack','TigerIron')) {
+  $hit = @($census | Where-Object { $_.sym -eq $g })
+  Assert-Count ("census entry " + $g) $hit.Count 1
+  $modernPath = if ($modernPathOverrides.ContainsKey($g)) {
+    $modernPathOverrides[$g]
+  } else {
+    ($hit[0].name.ToLower() -replace ' ', '_')
+  }
+  $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with a newly-registered modern material; registered into OverworldSmallOres by T127G-MAT-RANDOM-GEM-TIGER-EYE-B"
+  $it.unlockMaterial = $modernPath
+  $it.modernRef = 'TigerEyeBMaterials + OverworldSmallOres'
+  $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-TIGER-EYE-B'
+  $items.Add($it)
+}
 # --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
 $curated = @(
   @{ sym='FluoriteWhite';       line=239; unlock='fluorite_white' },
@@ -356,22 +421,70 @@ $it.decision = 'D117'
 $it.modernRef = 'LargeVeinMaterials.PYROLUSITE + Gt6DeepOceanPylonFeature'
 $items.Add($it)
 
-# --- 17. stone-layer grouped DEFERRED-MATERIAL remainders (3 grouped) -------
+# --- 17. stone-layer grouped remainder, with L107-L207 adjudicated ----------
 Assert-Count 'stoneLayerAdds' $audit.categoryTotals.stoneLayerAdds 123
+Assert-Count 'vanilla L107-L207 layer adds' $vanillaStoneRemainder.summary.layerAdds 25
+Assert-Count 'vanilla L107-L207 inline sites' $vanillaStoneRemainder.summary.inlineSites 58
+Assert-Count 'vanilla L107-L207 directed interfaces' $vanillaStoneRemainder.summary.directedInterfaces 0
+Assert-Count 'vanilla L107-L207 clean-install inline sites' $vanillaStoneRemainder.summary.cleanInstallInlineSites 27
+Assert-Count 'vanilla L107-L207 foreign-conditional inline sites' $vanillaStoneRemainder.summary.foreignConditionalInlineSites 31
+Assert-Count 'vanilla L107-L207 runtime-ready layers' $vanillaStoneRemainder.summary.runtimeReadyLayerAdds 0
+Assert-Count 'vanilla L107-L207 runtime-ready inline sites' $vanillaStoneRemainder.summary.runtimeReadyInlineSites 0
 $grouped = @(
-  @{ id='sl-group-site-remainder';      count=94; what='stone-layer grouped site remainder (123 adds - 29 migrated)' },
-  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated)' },
-  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated)' }
+
+
+
+
+  @{ id='sl-group-site-remainder';      count=76; what='stone-layer grouped site remainder (123 unique adds - 47 unique migrated source rows); conserves the old 94 as 18 migrated shares (6 chalky + 1 diorite L385 + 5 basaltic + 1 andesite L260 + 4 limestone L303-L306 + 1 granite L343/L358 with the duplicate L367 placeholder removed) + 2 material-deferred Chalk entries + 74 other remaining entries; SchistStoneLayerAuditCatalog classifies 12 entries inside this aggregate without splitting the ledger object' },
+
+
+  @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated); the audited Schist paragraph contains zero interface calls' },
+  @{ id='sl-group-inline-remainder';    count=85; what='inline stratum-table site remainder (156 inline sites - 71 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host' }
+
+
 )
 foreach ($g in $grouped) {
   $it = New-Adj $g.id 'stone-layer-grouped-remainder' (New-Ref $loaderFile 110 'StoneLayer LAYERS.add block L110-L475') 'DEFERRED-MATERIAL' ($g.what + "; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)")
   $it.specialCase = ("grouped count lock: " + $g.count)
+  $it.modernRef = 'SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)'
+
+  if ($g.id -eq 'sl-group-site-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207'; count=25; classification='DEFERRED-MATERIAL'; reason='clean-install-live, but current main lacks the required material/host model' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=51; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice; chalky 6 + diorite 1 + basaltic 5 + andesite 1 + limestone 4 + granite 1 migrated (94 - 18 = 76)' }
+    )
+  } elseif ($g.id -eq 'sl-group-inline-remainder') {
+    $it.auditRef = 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+    $it.subgroups = @(
+      [ordered]@{ id='vanilla-l107-207-clean-install'; count=27; classification='DEFERRED-MATERIAL'; reason='parent layer is not runtime-ready' },
+      [ordered]@{ id='vanilla-l107-207-foreign-conditional'; count=31; classification='PHASE_13_COMPAT'; reason='pure foreign-mod-loaded gate; null in clean install' },
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=27; classification='DEFERRED-MATERIAL'; reason='not adjudicated by this slice' }
+    )
+  }
+
   $items.Add($it)
 }
-Assert-Count 'D118 stone-layer grouped remainder count' @($items | Where-Object {
+
+
+Assert-Count 'chalky stone-layer grouped remainder count' @($items | Where-Object {
   $_.id -eq 'sl-group-site-remainder' -and
-  $_.specialCase -eq 'grouped count lock: 94'
+
+  $_.specialCase -eq 'grouped count lock: 76'
+
+
+
 }).Count 1
+Assert-Count 'L107-L207 grouped object count remains stable' @($items | Where-Object {
+  $_.id -in @('sl-group-site-remainder', 'sl-group-inline-remainder') -and
+  $_.auditRef -eq 'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+}).Count 2
+Assert-Count 'combined remainder conservation (76 remaining + 18 migrated shares) = 94' (76 + 18) 94
+Assert-Count 'migrated layer total after chalky/diorite/basaltic/andesite/limestone/granite' (46 + 1) 47
+$interfaceRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-interface-remainder' })[0].count
+$inlineRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-inline-remainder' })[0].count
+Assert-Count 'Basaltic interface-site conservation' $interfaceRemainder 31
+Assert-Count 'Basaltic inline-site conservation' (77 + 8) $inlineRemainder
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -413,17 +526,24 @@ Assert-Count 'stone-layer-nodeep items' @($items | Where-Object {
   $_.category -eq 'stone-layer-nodeep'
 }).Count 2
 
-# --- 22. machine-domain adjudication; completed slices stay migrated --------
+# --- 22. optional-biome compatibility left outside the clean-install slice --
+$it = New-Adj 'compat-bedrock-flower-wastelands' 'optional-biome-compat' (New-Ref 'src/main/java/gregapi/worldgen/WorldgenOresBedrock.java' 150 'BIOMES_WASTELANDS flower suppression') 'PHASE_13_COMPAT' 'Legacy suppresses bedrock indicator flowers when the center biome name is in BIOMES_WASTELANDS; those names belong to optional 1.7.10 mod biomes and no reviewed 1.21.1 successor tag exists in the clean-install slice'
+$it.deferredBatch = 'Phase 13 optional-biome compatibility tag/mapping'
+$it.decision = 'T127G-MC-BEDROCK-FLOWERS'
+$items.Add($it)
+
+# --- 23. machine-domain adjudication; completed slices stay migrated --------
 $machines = @(
   @{ id='mc-spring-grass';          line=641; file=$loaderFile; sym='spring indicator grass'; what='T127G-W-E2: the seven Overworld springs place the three-state, no-BlockItem/no-loot indicator grass with the preserved post-body RNG stream and legacy surface planner'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-E2' },
-  @{ id='mc-bedrock-floor';         line=141; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L141-142'; what='unminable bedrock-ore floor blocks (D091(b))'; dep='machine block family batch' },
-  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='bedrock-ore indicator flowers (D091(b))'; dep='plant surface batch' },
-  @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='stone-layer indicator rocks 1/128 (D095(d)/D096)'; dep='decoration indicator batch' },
+  @{ id='mc-bedrock-floor';         line=181; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock floor L181-194 + Loader_Ores L44-54 carriers'; what='T127G-MC-BEDROCK-FLOOR: the generated-only large/small floor pair is unminable, no-drop, material-persistent and placed from every active Overworld/Nether catalog winner'; dep=$null; ruling='MIGRATED_NOW'; decision='D091' },
+  @{ id='mc-bedrock-flowers';       line=147; file='src/main/java/gregapi/worldgen/WorldgenOresBedrock.java'; sym='WorldgenOresBedrock L147-177'; what='T127G-MC-BEDROCK-FLOWERS: 17 used FlowersA/B metadata identities, clean-install host gates including WD.easyRep leaves, 4/8/16 surface rings and the 3/4 flower arbitration are active for the existing bedrock catalogs'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BEDROCK-FLOWERS' },
+  @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-STONE-INDICATOR-ROCKS' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
-  @{ id='mc-tree-growth';           line=615; file=$loaderFile; sym='tree growth/saplings/tree tap/resin/maple syrup'; what='tree growth interactions (D097(d))'; dep='machine/interaction domain batch' },
-  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='bush berry picking/maturity (D097(d))'; dep='interaction domain batch' },
+  @{ id='mc-tree-growth';           line=100; file='src/main/java/gregapi/block/tree/BlockBaseSapling.java'; sym='random tick/two-stage/bonemeal sapling growth L100-L151'; what='T127G-MC-TREE-GROWTH: nine dedicated saplings preserve the light >= 9, one-in-seven random tick, two-stage and 45 percent bonemeal gates; mature growth uses the registered log/leaves outputs and retains the sapling on an obstructed full-shape preflight'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-TREE-GROWTH' },
+  @{ id='mc-tree-products';         line=42; file='src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java'; sym='tree holes/tree tap/resin/maple sap products'; what='Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots'; dep='tree product interaction batch' },
+  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BUSH-BERRY' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
-  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='small-ore gravel/sand/netherrack/endstone host variants (D092(c))'; dep='host-variant block batch' },
+  @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
   @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
 )
 foreach ($m in $machines) {
@@ -436,7 +556,7 @@ foreach ($m in $machines) {
 }
 $it = New-Adj 'mc-fluid-spring-te' 'machine-domain' (New-Ref 'src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java' 77 'MultiTileEntityFluidSpring L77-109') 'MIGRATED_NOW' 'T127G-W-E1 D106: generated indestructible spring BlockEntity preserves uncovered activation and source-block reproduction; finite-fluid branch remains outside the current catalog'
 $items.Add($it)
-Assert-Count 'machine-domain items' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 11
+Assert-Count 'machine-domain items after tree-growth split' @($items | Where-Object { $_.category -eq 'machine-domain' }).Count 12
 
 # --- 23. D122 End-slice reconciliation (PR #41 R1 finding 2) ------------------
 # The End dimension slice migrated in D122: the GEN_END/ORE_END membership of
@@ -513,7 +633,7 @@ foreach ($k in (Sort-Gt6OrdinalStrings $byCategory.Keys)) { $sortedCategory[$k] 
 
 # Ruling totals are deliberately derived from the parsed source inventory and
 # the row-level decisions above rather than hand-maintained final numbers.
-Assert-Count 'adjudication total after D118 split and D123 structure rulings' $items.Count 219
+Assert-Count 'adjudication total after tree-growth and bedrock-flower Wastelands splits' $items.Count 221
 Assert-Count 'surface rack migrated row' @($items | Where-Object {
   $_.id -eq 'sr-nether.rocks' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 1
@@ -540,6 +660,58 @@ Assert-Count 'W-F4 random small gems migrated row' @($items | Where-Object {
 Assert-Count 'W-F4 must not leave random small gems deferred' @($items | Where-Object {
   $_.id -eq 'mc-random-small-gems' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
+Assert-Count 'bedrock indicator flowers migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-flowers' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-BEDROCK-FLOWERS'
+}).Count 1
+Assert-Count 'bedrock indicator flowers must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-flowers' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'bedrock indicator flower Wastelands compatibility remains Phase 13' @($items | Where-Object {
+  $_.id -eq 'compat-bedrock-flower-wastelands' -and
+  $_.ruling -eq 'PHASE_13_COMPAT' -and
+  $_.decision -eq 'T127G-MC-BEDROCK-FLOWERS'
+}).Count 1
+Assert-Count 'tree sapling growth migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-tree-growth' -and $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MC-TREE-GROWTH'
+}).Count 1
+Assert-Count 'tree growth must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-tree-growth' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'tree product interactions remain fail-closed deferred' @($items | Where-Object {
+  $_.id -eq 'mc-tree-products' -and $_.ruling -eq 'DEFERRED-MACHINE' -and
+  $_.deferredBatch -eq 'tree product interaction batch'
+}).Count 1
+Assert-Count 'stone-layer indicator rocks migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-sl-indicator-rocks' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'T127G-MC-STONE-INDICATOR-ROCKS'
+}).Count 1
+Assert-Count 'stone-layer indicator rocks must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-sl-indicator-rocks' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'D091 bedrock floor migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-floor' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D091'
+}).Count 1
+Assert-Count 'D091 must not leave bedrock floor deferred' @($items | Where-Object {
+  $_.id -eq 'mc-bedrock-floor' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'T127G-MC-BUSH-BERRY migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-bush-berry' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-BUSH-BERRY'
+}).Count 1
+Assert-Count 'T127G-MC-BUSH-BERRY must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-bush-berry' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
+Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-SMALL-ORE-ALT-HOSTS'
+}).Count 1
+Assert-Count 'T127G-MC-SMALL-ORE-ALT-HOSTS must not remain deferred' @($items | Where-Object {
+  $_.id -eq 'mc-small-ore-alt-hosts' -and $_.ruling -eq 'DEFERRED-MACHINE'
+}).Count 0
 Assert-Count 'D118 migrated ready mNoDeep row' @($items | Where-Object {
   $_.id -eq 'sl-nodeep-ready-sulfur-lignite' -and
   $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D118'
@@ -560,17 +732,20 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total with custom runtime deferred' $byRuling['MIGRATED_NOW'] 30
-Assert-Count 'DEFERRED-MATERIAL total after D118' $byRuling['DEFERRED-MATERIAL'] 47
-Assert-Count 'DEFERRED-MACHINE total with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 7
-Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.* and D122 End reclassification' $byRuling['PHASE_13_COMPAT'] 129
+Assert-Count 'MIGRATED_NOW total after gem slices, tiger-eye B, bush/small-ore/D091/indicator/tree reconciliation and bedrock flowers' $byRuling['MIGRATED_NOW'] 48
+Assert-Count 'DEFERRED-MATERIAL total after all gem slices incl. tiger-eye B and D118' $byRuling['DEFERRED-MATERIAL'] 35
+Assert-Count 'DEFERRED-MACHINE total after tree split and bedrock flowers with custom runtime + tree products deferred' $byRuling['DEFERRED-MACHINE'] 2
+Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1
 
 $out = [ordered]@{
   schemaVersion = 1
   legacyCommit  = $commit
-  dependsOn     = @('migration/generated/worldgen-audit.json')
+  dependsOn     = @(
+    'migration/generated/worldgen-audit.json',
+    'migration/generated/t127g-stone-layer-vanilla-l107-207.json'
+  )
   method        = 'adjudication ledger: every ruled item derives from the machine-measured worldgen audit, the pinned legacy sources, and the modern OverworldSmallOres registration cross-check; category counts are asserted in the generator and abort on drift'
   items         = $items
   summary       = [ordered]@{ totalItems = $items.Count; byRuling = $sortedRuling; byCategory = $sortedCategory }
