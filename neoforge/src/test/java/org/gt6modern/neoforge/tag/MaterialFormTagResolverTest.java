@@ -15,9 +15,11 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1030, StarterMaterialFormTags.entries().size()); // all four gem slices: +18 x2 x... combined
+        assertEquals(1048, StarterMaterialFormTags.entries().size()); // +18 Tiger-Eye-A tags
         assertEquals(
-            1030,
+            1048,
+        
+
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
@@ -38,6 +40,9 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:ores/red_jasper"));
         assertTrue(hasTag("c:dusts/ocean_jasper"));
         assertTrue(hasTag("c:tiny_dusts/rainforest_jasper"));
+        assertTrue(hasTag("c:ores/hawk_s_eye"));
+        assertTrue(hasTag("c:dusts/black_eye"));
+        assertTrue(hasTag("c:tiny_crushed_ores/tiger_iron"));
     }
 
     @Test

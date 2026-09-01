@@ -138,6 +138,12 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G Tiger-Eye-A random-small-gem material-ready slice. Legacy
+        // MATERIAL_ARRAY ids 8430..8432 stay in legacy order at consumers;
+        // DomainRegistry continues to own registry sorting.
+        for (Material material : TigerEyeAMaterials.values()) {
+            registry.register(material);
+        }
         // T127G random-gem extension: values() is locked to the legacy
         // numeric-id order Jade 8321 -> Onyx Red 8415 -> Onyx Black 8416.
         for (Material material : OnyxJadeMaterials.values()) {
@@ -151,10 +157,9 @@ public final class StarterMaterials {
         for (Material material : WarmJasperMaterials.values()) {
             registry.register(material);
         }
-        // T127G Tiger-Eye-A random-small-gem material-ready slice. Legacy
-        // MATERIAL_ARRAY ids 8430..8432 must stay in that order at the
-        // worldgen consumers; DomainRegistry still owns registry sorting.
-        for (Material material : TigerEyeAMaterials.values()) {
+        // T127G deferred tiger-eye batch B: the legacy ids 8433..8435
+        // RANDOM_SMALL_GEM_ORE carriers.
+        for (Material material : TigerEyeBMaterials.values()) {
             registry.register(material);
         }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five

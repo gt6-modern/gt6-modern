@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Tiger-Eye-A extension. Legacy SET_GLASS has no modern static
+        // shape family yet, so retain the reviewed D081 METALLIC placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Tiger-Eye-A material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material
@@ -222,14 +232,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G Tiger-Eye-A extension. Legacy uses SET_GLASS; that shape
-        // family is not ported, so this reviewed presentation boundary
-        // follows the existing D081 METALLIC placeholder policy.
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
         for (org.gt6modern.core.material.Material material
-                : org.gt6modern.core.material.TigerEyeAMaterials.values()) {
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
-                    "Duplicate Tiger-Eye-A material texture set: " + material.id()
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
                 );
             }
         }
