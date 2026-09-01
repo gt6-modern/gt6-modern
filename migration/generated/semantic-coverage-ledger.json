@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 34,
+  "resolutionBatchCount": 38,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -32857,7 +32857,14 @@
       "kind": "recipe-map:RecipeMapAutocrafting",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:autocrafter",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L63 declares Autocrafter as gt.recipe.autocrafting; the existing T127E-owned StarterRecipeMaps.AUTOCRAFTER is the stable modern RecipeMapId gt6modern:autocrafter. This resolves only the map-declaration identity, not autocrafting recipe behavior or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.bath-49108a4f7339c373",
@@ -32920,7 +32927,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 76,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:burn_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L76 constructs the mutable BurnMixer map under gt.recipe.burnmixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.BURN_MIXER RecipeMapId; four T127E machine-catalog rows retain the BurnMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.byproductlist-88712eaf86033e8a",
@@ -32956,7 +32970,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 68,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:catalytic_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L68 declares CatalyticCracking as gt.recipe.catalyticcracking; the existing T127E-owned StarterRecipeMaps.CATALYTIC_CRACKING is the stable modern RecipeMapId gt6modern:catalytic_cracking. This resolves only the map-declaration identity, not catalytic-cracking recipes or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.centrifuge-628e719b394ad11e",
@@ -32983,7 +33004,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 112,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cluster_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L112 declares ClusterMill as legacy gt.recipe.clustermill; modern StarterRecipeMaps.CLUSTER_MILL is the exact RecipeMapId.gt6Modern(\"cluster_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cncmachine-cbc4b25602b7fd62",
@@ -33010,7 +33038,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 78,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:coke_oven",
+      "decision": "D075",
+      "evidence": "RM.java L78 constructs the mutable CokeOven map under gt.recipe.cokeoven. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.COKE_OVEN RecipeMapId; one T127E machine-catalog row retains the CokeOven consumer symbol. This is identity coverage only and does not widen the separately reviewed Coke Oven recipe slice.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.compressor-2db9d192969f6f2a",
@@ -33037,7 +33072,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 128,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_alloying",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L128 declares CrucibleAlloying as legacy gt.recipe.cruciblealloying; modern StarterRecipeMaps.CRUCIBLE_ALLOYING is the exact RecipeMapId.gt6Modern(\"crucible_alloying\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cruciblesmelting-d88260474c794d1d",
@@ -33046,7 +33088,14 @@
       "kind": "recipe-map:RecipeMapCrucible",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 129,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crucible_smelting",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L129 declares CrucibleSmelting as legacy gt.recipe.cruciblesmelting; modern StarterRecipeMaps.CRUCIBLE_SMELTING is the exact RecipeMapId.gt6Modern(\"crucible_smelting\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
@@ -33072,7 +33121,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 66,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L66 declares CryoDistillationTower as gt.recipe.cryodistillationtower; the existing T127E-owned StarterRecipeMaps.CRYO_DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:cryo_distillation_tower. This resolves only the map-declaration identity, not cryogenic tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cryomixer-30f698b8d23c21df",
@@ -33081,7 +33137,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 77,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:cryo_mixer",
+      "decision": "D075",
+      "evidence": "RM.java L77 constructs the mutable CryoMixer map under gt.recipe.cryomixer. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYO_MIXER RecipeMapId; five T127E machine-catalog rows retain the CryoMixer consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.crystallisationcrucible-66c57cf017c9b898",
@@ -33090,7 +33153,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 73,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:crystallisation_crucible",
+      "decision": "D075",
+      "evidence": "RM.java L73 constructs the mutable CrystallisationCrucible map under gt.recipe.crystallisationcrucible. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.CRYSTALLISATION_CRUCIBLE RecipeMapId; four T127E machine-catalog rows retain the CrystallisationCrucible consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.cutter-2c57979b4ae580cc",
@@ -33108,7 +33178,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 65,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:distillation_tower",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L65 declares DistillationTower as gt.recipe.distillationtower; the existing T127E-owned StarterRecipeMaps.DISTILLATION_TOWER is the stable modern RecipeMapId gt6modern:distillation_tower. This resolves only the map-declaration identity, not tower recipes or runtime execution.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.distillery-f259c9afbf2f997f",
@@ -33198,7 +33275,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 86,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:implosion_compressor",
+      "decision": "D075",
+      "evidence": "RM.java L86 constructs the mutable ImplosionCompressor map under gt.recipe.implosioncompressor. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.IMPLOSION_COMPRESSOR RecipeMapId; one T127E machine-catalog row retains the ImplosionCompressor consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.injector-f1357342b103380c",
@@ -33234,7 +33318,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 116,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:laser_engraver",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L116 declares LaserEngraver as legacy gt.recipe.laserengraver; modern StarterRecipeMaps.LASER_ENGRAVER is the exact RecipeMapId.gt6Modern(\"laser_engraver\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.lathe-26dc5e78790c6947",
@@ -33270,7 +33361,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 82,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:magnetic_separator",
+      "decision": "D075",
+      "evidence": "RM.java L82 constructs the mutable MagneticSeparator map under gt.recipe.magneticseparator. D075 replaces legacy map-object registration with the stable StarterRecipeMaps.MAGNETIC_SEPARATOR RecipeMapId; five T127E machine-catalog rows retain the MagneticSeparator consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.massfab-d0275505dc65c9a5",
@@ -33396,7 +33494,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 79,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roasting",
+      "decision": "D075",
+      "evidence": "RM.java L79 constructs the mutable Roasting map under the legacy registry id gt.recipe.roaster. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.ROASTING RecipeMapId; four T127E machine-catalog rows retain the Roasting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollbender-c9f8e7e44ecc2eff",
@@ -33405,7 +33510,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_bender",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L114 declares RollBender as legacy gt.recipe.rollbender; modern StarterRecipeMaps.ROLL_BENDER is the exact RecipeMapId.gt6Modern(\"roll_bender\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollformer-6ca0d25b79f7b865",
@@ -33414,7 +33526,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:roll_former",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L115 declares RollFormer as legacy gt.recipe.rollformer; modern StarterRecipeMaps.ROLL_FORMER is the exact RecipeMapId.gt6Modern(\"roll_former\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.rollingmill-617f95976c69ba8f",
@@ -33423,7 +33542,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 113,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:rolling_mill",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L113 declares RollingMill as legacy gt.recipe.rollingmill; modern StarterRecipeMaps.ROLLING_MILL is the exact RecipeMapId.gt6Modern(\"rolling_mill\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
@@ -33450,7 +33576,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 126,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sharpening",
+      "decision": "T128-RM-MAPS-FORMING/identity-only",
+      "evidence": "Pinned RM.java L126 declares Sharpening as legacy gt.recipe.sharpener; modern StarterRecipeMaps.SHARPENING is the exact RecipeMapId.gt6Modern(\"sharpening\") identity. This closes map identity only and makes no runtime recipe or parity claim.",
+      "testEvidence": [
+        "FormingRecipeMapResolutionLedgerTest"
+      ],
+      "reviewSource": "027-t128-rm-maps-forming"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.shredder-d792859cc3119286",
@@ -33468,7 +33601,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 83,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:sifting",
+      "decision": "D075",
+      "evidence": "RM.java L83 constructs the mutable Sifting map under the legacy registry id gt.recipe.sifter. D075 replaces legacy map-object registration with the stable semantic StarterRecipeMaps.SIFTING RecipeMapId; ten T127E machine-catalog rows retain the Sifting consumer symbol. This is identity coverage only, not recipe or runtime parity.",
+      "testEvidence": [
+        "ThermalRecipeMapIdentityResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-thermal"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.slicer-823242eb3fb133f0",
@@ -33513,7 +33653,14 @@
       "kind": "recipe-map:RecipeMap",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:steam_cracking",
+      "decision": "T128-RCP-RM-MAPS-TOWERS/MAP_IDENTITY_ONLY",
+      "evidence": "Pinned RM.java L67 declares SteamCracking as gt.recipe.steamcracking; the existing T127E-owned StarterRecipeMaps.STEAM_CRACKING is the stable modern RecipeMapId gt6modern:steam_cracking. This resolves only the map-declaration identity, not the complete cracking recipe set or machine runtime.",
+      "testEvidence": [
+        "RmTowersRecipeMapResolutionTest"
+      ],
+      "reviewSource": "t128-rm-maps-towers"
     },
     {
       "sourceEntryKey": "recipes/gt.recipe.toolhead-ccfc0521d2030065",
@@ -33576,7 +33723,16 @@
       "kind": "recipe-map:RecipeMapFurnace",
       "sourcePath": "src/main/java/gregapi/data/RM.java",
       "sourceLine": 103,
-      "resolution": "UNREVIEWED"
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:furnace",
+      "decision": "T128-RCP-RM-MAPS-UTILITY/MAP_IDENTITY",
+      "evidence": "Pinned gregapi/data/RM.java L103 declares the RecipeMapFurnace identity mc.recipe.furnace. The current pure-core StarterRecipeMaps.FURNACE constant supplies the exact modern RecipeMapId gt6modern:furnace. This closes identity only: it does not establish the vanilla smelting-table mirror, GT furnace additions/listeners, datapack recipes, or runtime parity; the D083 input-side component-matching blocker remains in force.",
+      "testEvidence": [
+        "RecipeMapUtilityResolutionLedgerTest",
+        "RecipeMapUtilityIdentityBridgeTest",
+        "FurnaceMirrorCandidateTest"
+      ],
+      "reviewSource": "t128-rm-maps-utility"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-a-loader_tools.java-332-c15-addrecipe-31eeee6cc837b3e3",

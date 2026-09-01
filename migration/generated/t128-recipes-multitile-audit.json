@@ -1,0 +1,1368 @@
+{
+    "schemaVersion":  1,
+    "auditId":  "t128-recipes-multitile-audit",
+    "reservedResolutionBatch":  "022-t128-recipes-multitile",
+    "legacyCommit":  "3703e40308c8c030763fd6297dea8b210d2a77b1",
+    "auditStatus":  "BLOCKER_AUDIT_ONLY",
+    "resolutionEmitted":  false,
+    "taskId":  "T128-RCP-SRC-MULTITILE",
+    "domain":  "The 77 recipe-registration calls embedded in Loader_MultiTileEntities.java; machine catalog and machine-resolution ownership are explicitly excluded.",
+    "catalog":  "migration/generated/recipe-catalog.json",
+    "generatedBy":  "tools/migration/scripts/generate-multitile-inline-recipe-audit.ps1",
+    "runtimeBatch":  "",
+    "readyRecipeCount":  0,
+    "scopeNote":  "All 77 calls have a minimum sufficient item-reference blocker. The additional form, selector, energy-stack-state and dynamic-expansion blockers are locked independently. Blocker-only review leaves all 77 source keys UNREVIEWED; no resolution022 file, terminal resolution or runtime recipe is claimed.",
+    "classificationSummary":  {
+                                  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending":  24,
+                                  "T128-RCP-SRC-MULTITILE/reactor-canner-item-pending":  1,
+                                  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending":  20,
+                                  "T128-RCP-SRC-MULTITILE/power-cell-energy-item-pending":  4,
+                                  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending":  22,
+                                  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending":  6
+                              },
+    "blockerSummary":  {
+                           "item-reference-model":  77,
+                           "form-runtime-model":  72,
+                           "circuit-selector":  22,
+                           "energy-bearing-stack-state":  4,
+                           "dynamic-material-expansion":  6
+                       },
+    "entries":  [
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-742-c294-addrecipe2-cf7ca44397002428",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:742 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  742,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-743-c294-addrecipe2-bf1424b01d025bae",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:743 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  743,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-744-c294-addrecipe2-53787cc41ff90a09",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:744 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  744,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-746-c439-addrecipe2-376e29c36213870f",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:746 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  746,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-747-c439-addrecipe2-1e0469b7e85e58b9",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:747 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  747,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-748-c439-addrecipe2-3b7a9526af5c4fbd",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:748 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  748,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-749-c439-addrecipe2-d5d4c1b943100bfd",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:749 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  749,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-750-c439-addrecipe2-8702655f4cbdac5e",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:750 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  750,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-751-c439-addrecipe2-394d7e8992d39c7c",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:751 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  751,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-752-c439-addrecipe2-98f9ead367020833",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:752 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  752,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-753-c439-addrecipe2-db5dc9fcab75b709",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:753 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  753,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-754-c439-addrecipe2-71eae3ae24c6fad0",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:754 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  754,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-755-c439-addrecipe2-49ebea766abfa1bc",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:755 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  755,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-756-c439-addrecipe2-e7c951f9a42e11b6",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:756 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  756,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-757-c439-addrecipe2-8271a360897c1763",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:757 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  757,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-758-c439-addrecipe2-5c7c9efd86caef8e",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:758 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  758,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-759-c439-addrecipe2-c0a3d5b6936b7a3a",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:759 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  759,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-760-c439-addrecipe2-8ab593f9d59319c3",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:760 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  760,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-761-c439-addrecipe2-d75b5c0939832572",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:761 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  761,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-762-c439-addrecipe2-387f6899d404f3b8",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:762 registers a Canner recipe from OP.stick.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no stick form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  762,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-764-c298-addrecipe1-8ce92f7476a6c098",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:764 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  764,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-765-c298-addrecipe1-24fb997095ae0252",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:765 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  765,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-766-c298-addrecipe1-93c3bf180266e358",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:766 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  766,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-767-c298-addrecipe1-6c23c3ee56683a5d",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:767 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  767,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-768-c298-addrecipe1-6911deded62567c9",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:768 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  768,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-769-c298-addrecipe1-758180f2e48c7bc6",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:769 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  769,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-770-c298-addrecipe1-cc1ba3b2e27185de",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:770 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  770,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-771-c298-addrecipe1-c1c0d5b1e0887a1c",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:771 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  771,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-772-c298-addrecipe1-97c18e8eafe361e0",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:772 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  772,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-773-c298-addrecipe1-a994c01a2ad96454",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:773 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  773,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-774-c298-addrecipe1-1fb0cb839e4b0db0",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:774 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  774,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-775-c298-addrecipe1-7828d24f26575749",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:775 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  775,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-776-c298-addrecipe1-f635f0dbd3a52ffb",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:776 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  776,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-777-c298-addrecipe1-cee77786b55a051f",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:777 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  777,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-778-c298-addrecipe1-88545a2a8843830b",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:778 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  778,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-779-c298-addrecipe1-c741eef5f10112c8",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:779 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  779,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-780-c298-addrecipe1-9102df61258c347d",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:780 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  780,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-782-c368-addrecipe2-dfc5829e625f234a",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:782 registers a Canner recipe from OP.bolt.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no bolt form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  782,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-783-c368-addrecipe2-c18e0ee53abeb4ca",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:783 registers a Canner recipe from OP.bolt.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no bolt form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  783,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-784-c368-addrecipe2-77978a8e3ec9ab05",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:784 registers a Canner recipe from OP.bolt.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no bolt form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  784,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-785-c368-addrecipe2-ff6f96eba15f613a",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:785 registers a Canner recipe from OP.bolt.mat(aMat, ...) plus IL.Reactor_Rod_Empty to the just-registered reactor-rod item. The modern ProcessingRecipe item input/output surface accepts only MaterialFormVariant stacks, so it cannot name IL.Reactor_Rod_Empty or the machine BlockItem, and StarterMaterialForms has no bolt form. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  785,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-787-c315-addrecipe1-9fcad10dfa6215c5",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:787 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  787,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-788-c315-addrecipe1-34c0b9afd7d97b87",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:788 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  788,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-789-c311-addrecipe1-204b4af485e62450",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-canner-item-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:789 drains 500 mB of Tritium gas from the just-registered enriched rod and returns IL.Reactor_Rod_Empty. Tritium already has a T127C fluid identity, but ProcessingRecipe cannot name either arbitrary reactor-rod item stack, so the item-reference boundary alone blocks a faithful runtime recipe.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  789,
+                        "blockers":  [
+                                         "item-reference-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-790-c315-addrecipe1-dda7cd73fe3cd3d0",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/reactor-centrifuge-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:790 centrifuges the just-registered depleted/enriched reactor-rod item into OP.scrapGt, OP.dustTiny and OP.dustDiv72 outputs. The modern ProcessingRecipe cannot name the arbitrary machine-item input, and StarterMaterialForms lacks scrapGt and dustDiv72. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  790,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1096-c458-addrecipe1-3f4a298ecf23d660",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/power-cell-energy-item-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1096 registers the fill/drain Canner pair for a Hydrogen or Helium-3 power cell. The filled output carries NBT_ACTIVE_ENERGY and the inverse call returns the distinct empty IL item. The current recipe item model cannot encode arbitrary item identities or state-bearing charged/empty stacks, so neither half of the pair is ready despite the catalogued gas and Canner map.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1096,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "energy-bearing-stack-state"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1096-c608-addrecipe1-25ae9f0335e95f36",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/power-cell-energy-item-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1096 registers the fill/drain Canner pair for a Hydrogen or Helium-3 power cell. The filled output carries NBT_ACTIVE_ENERGY and the inverse call returns the distinct empty IL item. The current recipe item model cannot encode arbitrary item identities or state-bearing charged/empty stacks, so neither half of the pair is ready despite the catalogued gas and Canner map.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1096,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "energy-bearing-stack-state"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1100-c458-addrecipe1-bfebeed18442b7cb",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/power-cell-energy-item-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1100 registers the fill/drain Canner pair for a Hydrogen or Helium-3 power cell. The filled output carries NBT_ACTIVE_ENERGY and the inverse call returns the distinct empty IL item. The current recipe item model cannot encode arbitrary item identities or state-bearing charged/empty stacks, so neither half of the pair is ready despite the catalogued gas and Canner map.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1100,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "energy-bearing-stack-state"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1100-c608-addrecipe1-2612e6c01eb230ff",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/power-cell-energy-item-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1100 registers the fill/drain Canner pair for a Hydrogen or Helium-3 power cell. The filled output carries NBT_ACTIVE_ENERGY and the inverse call returns the distinct empty IL item. The current recipe item model cannot encode arbitrary item identities or state-bearing charged/empty stacks, so neither half of the pair is ready despite the catalogued gas and Canner map.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1100,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "energy-bearing-stack-state"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1143-c413-addrecipe2-4c737cc44f1c66dc",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1143 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1143,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1144-c413-addrecipe2-588b3d0a63a10062",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1144 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1144,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1145-c413-addrecipe2-a976e4981686b6c0",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1145 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1145,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1146-c413-addrecipe2-c4a9bb370c7a18be",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1146 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1146,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1147-c413-addrecipe2-3adb6ddd6acfc123",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1147 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1147,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1148-c413-addrecipe2-ba319e001040adbf",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1148 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1148,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1149-c413-addrecipe2-6a659ac9c10f8df7",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1149 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1149,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1150-c413-addrecipe2-e7473aa26fe17bdb",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1150 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1150,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1151-c413-addrecipe2-43d250b989d8ff80",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1151 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1151,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1152-c413-addrecipe2-3a23e633cb6f5cf4",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1152 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1152,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1153-c413-addrecipe2-1497b6ef4d27b381",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1153 welds four OP.plate material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plate form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1153,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1155-c409-addrecipe2-8da753e9d8ffb97e",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1155 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1155,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1156-c409-addrecipe2-4a61bc03fc906baa",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1156 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1156,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1157-c409-addrecipe2-0c2b9db54fb2116b",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1157 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1157,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1158-c409-addrecipe2-cdb0afd64f2420f4",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1158 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1158,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1159-c409-addrecipe2-b87ad83444d19a7d",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1159 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1159,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1160-c409-addrecipe2-dff9b78782e6ff35",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1160 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1160,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1161-c409-addrecipe2-0218546792f89930",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1161 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1161,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1162-c409-addrecipe2-ddbffed25f325243",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1162 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1162,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1163-c409-addrecipe2-29e279cadd685516",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1163 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1163,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1164-c409-addrecipe2-356c1a8179bf9735",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1164 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1164,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1165-c409-addrecipe2-35a29f42b5df6e3a",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/wall-welder-selector-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1165 welds four OP.plateDense material items with ST.tag(10) into the just-registered wall BlockItem. StarterMaterialForms has no plateDense form, ProcessingRecipe cannot name the arbitrary wall item, and the programmable-circuit selector has no modern recipe-item representation. No runtime recipe is ready.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1165,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "circuit-selector"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1905-c15-addrecipe2-c8ff453ad3c74624",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1905 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1905,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1906-c15-addrecipe2-c14c0b7422a538f8",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1906 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1906,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1907-c15-addrecipe2-1d5fc07e757502d6",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1907 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1907,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1908-c15-addrecipe2-4036f4fb679dc384",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1908 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1908,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1909-c15-addrecipe2-af523d4c677e72d1",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1909 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1909,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    },
+                    {
+                        "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1910-c15-addrecipe2-5e0dfad2005cab8b",
+                        "readiness":  "BLOCKED",
+                        "ledgerResolution":  "UNREVIEWED",
+                        "catalogTarget":  "migration/generated/recipe-catalog.json",
+                        "classification":  "T128-RCP-SRC-MULTITILE/redstone-laminator-loop-item-form-pending",
+                        "evidence":  "Pinned Loader_MultiTileEntities.java:1910 is inside ANY.Rubber.mToThis and laminates an OP.plate/OP.foil rubber-family input with a registered redstone wire into its cable variant. The six source calls require runtime material expansion, missing plate/foil forms, and arbitrary transport BlockItem input/output identities; static hand-expansion would not be parity evidence.",
+                        "testEvidence":  [
+                                             "LegacyRecipeCatalogGeneratorTest",
+                                             "MultiTileInlineRecipeAuditTest"
+                                         ],
+                        "sourceLine":  1910,
+                        "blockers":  [
+                                         "item-reference-model",
+                                         "form-runtime-model",
+                                         "dynamic-material-expansion"
+                                     ]
+                    }
+                ]
+}

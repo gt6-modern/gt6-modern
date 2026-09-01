@@ -13,8 +13,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.BedrockOreCatalog;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
@@ -28,11 +30,14 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * <p>Legacy semantics carried over: per-chunk independent 1-in-N rolls in
  * catalog order, the "requires existing bedrock" gate at the chunk center of
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
- * by the core planner. Intentional deferrals (recorded in D091): the unminable
- * bedrock-ore floor blocks (machine-domain block + extractor interaction)
- * and the indicator flowers/rocks (no modern plant/multi-tile surface
- * decoration yet). Since D092 the small-ore positions (muffin scatter +
- * upward trails) place through the host-aware small-ore family; the
+ * by the core planner. The two unminable floor-block kinds preserve their
+ * winning material in a generated-only BlockEntity; extraction machines remain
+ * outside this adapter. The indicator rocks (no modern multi-tile surface
+ * decoration yet) remain deferred. The bedrock-indicator flower batch resolves
+ * each legacy FlowersA/B metadata pair to a stable generated-only plant and
+ * continues the winner's placement RNG into the three legacy surface rings.
+ * Since D092 the small-ore positions (muffin scatter + upward trails) place
+ * through the host-aware small-ore family; the
  * extractable muffin ORE positions resolve through the dimension-specific
  * host at the target (deepslate in the Overworld, Netherrack in the Nether).</p>
  */
@@ -85,7 +90,7 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         BlockPos floorCenter = new BlockPos(
             chunk.getMinBlockX() + 8, floorY, chunk.getMinBlockZ() + 8
         );
-        if (!level.getBlockState(floorCenter).is(Blocks.BEDROCK)) {
+        if (!isFloorHost(level.getBlockState(floorCenter))) {
             return false;
         }
 
@@ -114,11 +119,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             BedrockOrePlacementPlanner.plan(
                 winner, floorY, trailWaterLevel, random::nextInt
             ).blocks().forEach(block -> {
-                // FLOOR kinds stay deferred (D091); ORE and SMALL_ORE resolve
-                // against the actual target host (deepslate in the Overworld,
-                // exact Netherrack in the Nether).
+                // Floor blocks replace only bedrock or a sibling floor block;
+                // ORE and SMALL_ORE resolve against their dimension host.
+                boolean floor = block.kind()
+                    == BedrockOrePlacementPlanner.BlockKind.FLOOR_LARGE
+                    || block.kind() == BedrockOrePlacementPlanner.BlockKind.FLOOR_SMALL;
                 boolean small = block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE;
-                if (!small && block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
+                if (!floor && !small
+                        && block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
                     return;
                 }
                 target.set(
@@ -127,6 +135,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     chunk.getMinBlockZ() + block.localZ()
                 );
                 if (!level.ensureCanWrite(target)) {
+                    return;
+                }
+                if (floor) {
+                    boolean floorSmall = block.kind()
+                        == BedrockOrePlacementPlanner.BlockKind.FLOOR_SMALL;
+                    if (placeFloorBlock(level, target, floorSmall, winner)) {
+                        placed[0] = true;
+                    }
                     return;
                 }
                 java.util.Optional<net.minecraft.world.level.block.state.BlockState> state =
@@ -143,6 +159,14 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     }
                 });
             });
+            if (placeIndicatorFlowers(winner, (flower, indicatorRocks) ->
+                BedrockIndicatorFlowerPlacement.place(
+                    level, chunk, serverLevel.dimension(), flower,
+                    indicatorRocks, random
+                )
+            )) {
+                placed[0] = true;
+            }
         }
         return placed[0];
     }
@@ -155,6 +179,100 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         return Level.NETHER.equals(dimension)
             ? NetherWorldgenSemantics.WATER_LEVEL
             : seaLevel;
+    }
+
+    static boolean placeIndicatorFlowers(
+        BedrockOreDefinition winner,
+        IndicatorFlowerPlacer placer
+    ) {
+        return placer.place(
+            winner.indicatorFlower(), winner.indicatorRocks()
+        ) > 0;
+    }
+
+    @FunctionalInterface
+    interface IndicatorFlowerPlacer {
+        int place(
+            BedrockOreDefinition.IndicatorFlower flower,
+            boolean indicatorRocks
+        );
+    }
+
+    /** Legacy L185 accepts vanilla bedrock and either already-placed floor kind. */
+    static boolean isFloorHost(BlockState state) {
+        return state.is(Blocks.BEDROCK)
+            || org.gt6modern.neoforge.registration.Gt6Blocks.isBedrockOreFloor(
+                state.getBlock()
+            );
+    }
+
+    private static boolean placeFloorBlock(
+        WorldGenLevel level,
+        BlockPos pos,
+        boolean small,
+        BedrockOreDefinition definition
+    ) {
+        BlockState floorState = org.gt6modern.neoforge.registration.Gt6Blocks
+            .bedrockOreFloorBlock(small).defaultBlockState();
+        return placeFloorBlock(new FloorWorldAccess() {
+            @Override
+            public BlockState blockState() {
+                return level.getBlockState(pos);
+            }
+
+            @Override
+            public boolean setBlock(BlockState state) {
+                return level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+            }
+
+            @Override
+            public BedrockOreFloorBlockEntity blockEntity() {
+                return level.getBlockEntity(pos) instanceof BedrockOreFloorBlockEntity floor
+                    ? floor
+                    : null;
+            }
+        }, floorState, definition);
+    }
+
+    /** Atomic host replacement: unavailable floor state restores the prior host. */
+    static boolean placeFloorBlock(
+        FloorWorldAccess access,
+        BlockState floorState,
+        BedrockOreDefinition definition
+    ) {
+        BlockState original = access.blockState();
+        if (!isFloorHost(original)) {
+            return false;
+        }
+        BedrockOreFloorBlockEntity originalEntity = access.blockEntity();
+        MaterialId originalMaterial = originalEntity == null
+            || originalEntity.state() == null
+            ? null
+            : originalEntity.state().material();
+        boolean changesBlockKind = !original.is(floorState.getBlock());
+        if (changesBlockKind && !access.setBlock(floorState)) {
+            return false;
+        }
+        BedrockOreFloorBlockEntity floor = access.blockEntity();
+        if (floor != null) {
+            floor.initialize(definition);
+            return true;
+        }
+        if (changesBlockKind && access.setBlock(original) && originalMaterial != null) {
+            BedrockOreFloorBlockEntity restored = access.blockEntity();
+            if (restored != null) {
+                restored.initialize(originalMaterial);
+            }
+        }
+        return false;
+    }
+
+    interface FloorWorldAccess {
+        BlockState blockState();
+
+        boolean setBlock(BlockState state);
+
+        BedrockOreFloorBlockEntity blockEntity();
     }
 
     private static long chunkSeed(

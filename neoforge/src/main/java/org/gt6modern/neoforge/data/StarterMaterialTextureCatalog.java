@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Balas Ruby/Spinel extension. SET_GEM_VERTICAL is not ported;
+        // retain the reviewed D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material
@@ -222,15 +232,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
-        // T127G Balas Ruby/Spinel extension. Both legacy identities use
-        // SET_GEM_VERTICAL; that shape family is not ported yet, so the
-        // existing D081 presentation policy uses METALLIC without changing
-        // their authoritative core RGBA colors.
+        // T127G random-small-gem tiger-eye batch B. Legacy uses SET_GLASS;
+        // that shape family has no modern static asset set yet, so keep the
+        // established D081 METALLIC placeholder boundary.
         for (org.gt6modern.core.material.Material material
-                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+                : org.gt6modern.core.material.TigerEyeBMaterials.values()) {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
-                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                    "Duplicate tiger-eye-B material texture set: " + material.id()
                 );
             }
         }

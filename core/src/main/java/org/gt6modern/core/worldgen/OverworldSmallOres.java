@@ -20,8 +20,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
  * L800-L835 plus L848, the L875 nikolite entry (T127G task 11, D098: the
  * legacy gate '!MT.Nikolite.mHidden' is live in clean installs), and
- * (controller final ruling) the 30 registered GEN_GEMS loop expansions of
- * L878 in legacy-id-ascending order — 68 definitions in total, migrated for
+ * (controller final ruling) the 28 registered GEN_GEMS loop expansions of
+ * L878 in legacy-id-ascending order — 66 definitions in total, migrated for
  * the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
@@ -35,8 +35,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template and the 31 not-yet-registered GEN_GEMS flag materials (of the
- * 61-material legacy flag census, 30 now registered;
+ * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
+ * 61-material legacy flag census, 28 now registered;
  * jasper/tigereye/aventurine/fluorite/others) are ruled in
  * jasper/tigereye/fluorite/others) are ruled in
  * tigereye/aventurine/fluorite/others) are ruled in
@@ -135,7 +135,7 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — the 30
+        // ascending order, appended after every fixed registration — the 28
         // registered flag materials migrate in that order (emerald 8301
         // first, garnets 9101-9135 last with almandine/andradite/grossular/
         // pyrope/spessartine/uvarovite in id order), so the appended order
@@ -145,8 +145,9 @@ public final class OverworldSmallOres {
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
         // the task-6 20, and this batch inserts Jade 8321 / Onyx Red 8415 /
-        // Onyx Black 8416 at their global legacy-id positions, plus Balas
-        // Ruby 8303 / Spinel 8326. The 31 not-yet-registered flag materials
+        // Onyx Black 8416 at their global legacy-id positions; tiger-eye
+        // batch B adds ids 8433..8435 at their positions. The 33
+        // not-yet-registered flag materials
         // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
         // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
         // 8448 after maxixe and before the garnets. The 33 not-yet-registered
@@ -180,6 +181,9 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("hawk_s_eye", -59, 186, 1, MaterialId.gt6Modern("hawk_s_eye")),
+        smallOre("black_eye", -59, 186, 1, MaterialId.gt6Modern("black_eye")),
+        smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
         smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),

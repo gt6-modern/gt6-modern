@@ -62,14 +62,14 @@ class StarterMaterialsTest {
         // + 3 random-gem primaries Jade/Onyx Red/Onyx Black
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(171, registry.size());
+        assertEquals(174, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 4 W-END End materials (D122; renumbers the void predeclared D103)
         // + 3 warm Jasper random-small-gem materials
-        // + 2 Balas Ruby/Spinel random-small-gem materials.
-        assertEquals(171, registry.size());
+        // + 3 tiger-eye batch B random-small-gem primaries.
+        assertEquals(174, registry.size());
         assertEquals(
             Stream.concat(
             Stream.of(StarterMaterials.BRONZE, StarterMaterials.COPPER, StarterMaterials.GOLD, StarterMaterials.IRON, StarterMaterials.TIN),
@@ -99,7 +99,9 @@ class StarterMaterialsTest {
             WarmJasperMaterials.values().stream(),
             Stream.concat(
             SpinelBalasMaterials.values().stream(),
-            org.gt6modern.core.material.EndMaterials.values().stream())))))))))))))).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
+            Stream.concat(
+            TigerEyeBMaterials.values().stream(),
+            org.gt6modern.core.material.EndMaterials.values().stream()))))))))))))))).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
             registry.values()
         );
         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));
