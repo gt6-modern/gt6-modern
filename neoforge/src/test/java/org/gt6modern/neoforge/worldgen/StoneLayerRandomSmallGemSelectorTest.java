@@ -37,7 +37,7 @@ class StoneLayerRandomSmallGemSelectorTest {
         // the merged tree).
         assertEquals(List.of(
             "onyx_red", "hawk_s_eye", "andradite", "orange_sapphire",
-            "dragon_eye", "yellow_aventurine", "bixbite", "heliodor",
+            "green_aventurine", "cat_s_eye", "bixbite", "heliodor",
             "sapphire", "uvarovite"
         ), hits);
     }

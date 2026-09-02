@@ -83,8 +83,9 @@ class OverworldSmallOresTest {
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
             "maxixe", "onyx_red", "onyx_black", "hawk_s_eye", "black_eye", "tiger_iron",
             "ocean_jasper", "rainforest_jasper",
+            "tiger_eye", "cat_s_eye", "dragon_eye",
             "brown_aventurine", "yellow_aventurine", "green_aventurine",
-            "tiger_eye", "cat_s_eye", "dragon_eye", "almandine", "andradite",
+            "almandine", "andradite",
             "grossular", "pyrope", "spessartine", "uvarovite"
         };
         for (int index = 0; index < gems.length; index++) {

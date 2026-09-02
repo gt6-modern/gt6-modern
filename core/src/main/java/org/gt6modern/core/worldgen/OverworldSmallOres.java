@@ -146,16 +146,9 @@ public final class OverworldSmallOres {
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
         // the task-6 20, and this batch inserts Jade 8321 / Onyx Red 8415 /
-        // Onyx Black 8416 at their global legacy-id positions; tiger-eye
-        // batch B adds ids 8433..8435 at their positions. The 33
-        // not-yet-registered flag materials
-        // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
-        // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
-        // 8448 after maxixe and before the garnets. The 33 not-yet-registered
-        // flag materials (jasper/tigereye/fluorite/others) stay deferred with
-        // the task-6 20; this batch adds Red/Ocean/Rainforest Jasper. The 33
-        // not-yet-registered flag materials (tigereye/aventurine/fluorite/others) stay deferred with
-        // their own future material batches, ruled per-material in
+        // Onyx Black 8416 at their global legacy-id positions. Registered
+        // material batches remain in global legacy-id order; unregistered
+        // flag materials stay deferred and are ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
@@ -185,14 +178,14 @@ public final class OverworldSmallOres {
         smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
-        smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),
-        smallOre("yellow_aventurine", -59, 186, 1, AventurineAMaterials.YELLOW.id()),
-        smallOre("green_aventurine", -59, 186, 1, AventurineAMaterials.GREEN.id()),
-        // MT.java L1409-L1411. Keep the batch's merged consumer order aligned
-        // with RandomSmallGemOres; Cat's Eye uses the canonical cat_s_eye path.
+        // MT.java L1409-L1411: ids 8430..8432 precede Aventurine-A ids
+        // 8446..8448. Cat's Eye uses the canonical cat_s_eye path.
         smallOre("tiger_eye", -59, 186, 1, TigerEyeAMaterials.TIGER_EYE.id()),
         smallOre("cat_s_eye", -59, 186, 1, TigerEyeAMaterials.CAT_S_EYE.id()),
         smallOre("dragon_eye", -59, 186, 1, TigerEyeAMaterials.DRAGON_EYE.id()),
+        smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),
+        smallOre("yellow_aventurine", -59, 186, 1, AventurineAMaterials.YELLOW.id()),
+        smallOre("green_aventurine", -59, 186, 1, AventurineAMaterials.GREEN.id()),
         smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
         smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
         smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),
