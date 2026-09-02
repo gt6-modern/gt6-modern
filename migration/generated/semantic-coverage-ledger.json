@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 41,
+  "resolutionBatchCount": 42,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -49994,7 +49994,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L49: registration is inside MD.FR.mLoaded and requires IL.FR_TinCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": [
+        "ForeignRecipesResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-foreign"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-50-c72-addrecipe1-d779698dc5622c20",
@@ -50003,7 +50010,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
       "sourceLine": 50,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L50: registration is inside MD.FR.mLoaded and requires IL.FR_WaxCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": [
+        "ForeignRecipesResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-foreign"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-51-c72-addrecipe1-573d321444497ec8",
@@ -50012,7 +50026,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
       "sourceLine": 51,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L48-L51: registration is inside MD.FR.mLoaded and requires IL.FR_RefractoryCapsule; it contributes no clean-install recipe and carries no independent GT6 base recipe facet.",
+      "testEvidence": [
+        "ForeignRecipesResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-foreign"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-67-c20-addrecipe-c4d43843fa737e80",
@@ -50021,7 +50042,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
       "sourceLine": 67,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L54-L67: the entire loop is inside MD.FR.mLoaded and copies Forestry RecipeManagers.centrifugeManager recipes; no Forestry-free registration exists at this call.",
+      "testEvidence": [
+        "ForeignRecipesResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-foreign"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-76-c18-addrecipe-034b40f2b51e5a9d",
@@ -50030,7 +50058,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Foreign.java",
       "sourceLine": 76,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-FOREIGN/FORESTRY_ONLY_COMPAT",
+      "evidence": "Pinned Loader_Recipes_Foreign.java L54-L76: the entire loop is inside MD.FR.mLoaded and copies Forestry RecipeManagers.squeezerManager recipes; no Forestry-free registration exists at this call.",
+      "testEvidence": [
+        "ForeignRecipesResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-foreign"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_foreign.java-86-c21-addrecipe-1abb26d19aa1c2af",
