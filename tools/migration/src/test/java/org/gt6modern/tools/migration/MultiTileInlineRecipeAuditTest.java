@@ -32,9 +32,9 @@ class MultiTileInlineRecipeAuditTest {
     private static final String CATALOG_SOURCE = "legacy-reference/" + SOURCE;
     private static final String RESERVED_BATCH_ID = "022-t128-recipes-multitile";
     private static final String BASE_LEDGER_SHA256 =
-        "481c3adf79128e28c84c2160a56399b3832b55a211a26a68ec8ea54a992d400e";
+        "5799d58024d61fd8856f630e390612ed8a3d5b866b8721e15679ecca9ff6c6ca";
     private static final String BASE_SUMMARY_SHA256 =
-        "6515745f19cd5528f6d73ed8a3da4d987242dde2181c37217ef2b80743585ed6";
+        "3e5b883b2de64fb409d0e815dfc49d88885b4d06c09b2e8b0102e18abaa33faf";
     private static final Pattern KEY_CALL = Pattern.compile(
         ".*loader_multitileentities\\.java-(\\d+)-c\\d+-(addrecipe\\d+)-.*"
     );

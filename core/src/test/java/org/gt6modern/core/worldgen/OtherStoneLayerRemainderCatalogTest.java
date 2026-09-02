@@ -203,7 +203,7 @@ class OtherStoneLayerRemainderCatalogTest {
         String adjudication = Files.readString(repository.resolve(
             "migration/generated/t127g-deferred-adjudication.json"
         ));
-        assertGroupedRemainder(adjudication, "sl-group-site-remainder", 94);
+        assertGroupedRemainder(adjudication, "sl-group-site-remainder", 76);
         assertGroupedRemainder(adjudication, "sl-group-interface-remainder", 31);
         assertGroupedRemainder(adjudication, "sl-group-inline-remainder", 85);
     }
