@@ -28,16 +28,16 @@ class GraniteStoneLayerRemainderCatalogTest {
             layers.stream().map(GraniteStoneLayerRemainderCatalog.LayerAudit::legacyLine).toList()
         );
         assertEquals(8, countLayers(MigrationStatus.MIGRATED_PREEXISTING));
-        assertEquals(2, countLayers(MigrationStatus.MIGRATED_THIS_BATCH));
-        assertEquals(1, countLayers(MigrationStatus.DEFERRED_MATERIAL));
+        assertEquals(3, countLayers(MigrationStatus.MIGRATED_THIS_BATCH));
+        assertEquals(0, countLayers(MigrationStatus.DEFERRED_MATERIAL));
 
         assertLayer(343, "granite_black_igneous_9", "granite_black",
             "UB:igneousStone@9/UB:igneousCobblestone@1", false,
             MigrationStatus.MIGRATED_THIS_BATCH);
         assertLayer(358, "granite_red_min_granite", "granite_red",
             "MIN:granite@0", false, MigrationStatus.MIGRATED_THIS_BATCH);
-        assertLayer(369, "", "potassium_nitrate", "MIN:nitrate_ore@0", true,
-            MigrationStatus.DEFERRED_MATERIAL);
+        assertLayer(369, "granite_kno3", "potassium_nitrate", "MIN:nitrate_ore@0", true,
+            MigrationStatus.MIGRATED_THIS_BATCH);
 
         assertEquals(7, layers.stream()
             .filter(layer -> layer.hostStatus() == HostStatus.OPTIONAL_MOD_FALLBACK_MIGRATED)
@@ -72,8 +72,11 @@ class GraniteStoneLayerRemainderCatalogTest {
         assertEquals(19, sites.stream()
             .filter(site -> site.migrationStatus() == MigrationStatus.MIGRATED_PREEXISTING)
             .count());
+        assertEquals(2, sites.stream()
+            .filter(site -> site.migrationStatus() == MigrationStatus.MIGRATED_THIS_BATCH)
+            .count());
         assertEquals(
-            List.of(380, 381),
+            List.of(),
             sites.stream()
                 .filter(site -> site.migrationStatus() == MigrationStatus.DEFERRED_MATERIAL)
                 .map(GraniteStoneLayerRemainderCatalog.InlineSiteAudit::legacyLine)
@@ -126,11 +129,11 @@ class GraniteStoneLayerRemainderCatalogTest {
     }
 
     @Test
-    void deferredRowsAreAbsentFromTheCurrentMainMaterialRegistry() {
+    void migratedRowsArePresentInTheCurrentMainMaterialRegistry() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
-        for (String path : List.of("potassium_nitrate", "phosphorite", "phosphorus_red")) {
-            assertTrue(registry.get(MaterialId.gt6Modern(path)).isEmpty(),
-                () -> "audit must be revisited when material registers: " + path);
+        for (String path : List.of("potassium_nitrate", "phosphorite", "red_phosphorus")) {
+            assertTrue(registry.get(MaterialId.gt6Modern(path)).isPresent(),
+                () -> "migrated granite material is missing: " + path);
         }
     }
 
@@ -141,9 +144,12 @@ class GraniteStoneLayerRemainderCatalogTest {
         int migratedInlineSites = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(123, migratedLayers + 76);
+        assertEquals(
+            AndesiteStoneLayerRemainderCatalog.LEGACY_GLOBAL_LAYER_ADDS,
+            migratedLayers + AndesiteStoneLayerRemainderCatalog.DEFERRED_GLOBAL_LAYER_ADDS
+        );
         assertEquals(40, migratedInterfaces + 31);
-        assertEquals(156, migratedInlineSites + 85);
+        assertEquals(156, migratedInlineSites + 79);
     }
 
     private static long countLayers(MigrationStatus status) {

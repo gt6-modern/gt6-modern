@@ -94,7 +94,7 @@ public final class DioriteStoneLayerRemainderCatalog {
             "site-alexandrite",
             402,
             SourceKind.INLINE_SITE,
-            Disposition.DEFERRED_MATERIAL,
+            Disposition.MIGRATED_THIS_BATCH,
             LegacyGate.HBM_ABSENT,
             HostMode.INHERITS_LAYER,
             "MT.Alexandrite",

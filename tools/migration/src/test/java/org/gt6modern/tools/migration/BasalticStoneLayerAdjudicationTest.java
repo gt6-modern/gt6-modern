@@ -26,9 +26,10 @@ class BasalticStoneLayerAdjudicationTest {
         // tree-growth integration (#76): mc-tree-growth flips to MIGRATED_NOW and the split adds the mc-tree-products row (total 220).
         // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
         // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
-        assertEquals(51, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        // The merged stone-site slice migrates Balas Ruby and Spinel (+2/-2).
+        assertEquals(80, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(
-            32,
+            3,
             summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()
         );
 
@@ -38,7 +39,7 @@ class BasalticStoneLayerAdjudicationTest {
         assertEquals("grouped count lock: 76", specialCase(items, "sl-group-site-remainder"));
         assertEquals("grouped count lock: 31",
             specialCase(items, "sl-group-interface-remainder"));
-        assertEquals("grouped count lock: 85", specialCase(items, "sl-group-inline-remainder"));
+        assertEquals("grouped count lock: 79", specialCase(items, "sl-group-inline-remainder"));
         assertEquals(0, items.stream()
             .filter(item -> item.get("id").getAsString().startsWith("sl-basaltic-"))
             .count());

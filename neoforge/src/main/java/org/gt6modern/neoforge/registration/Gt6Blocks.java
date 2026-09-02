@@ -1230,21 +1230,13 @@ public final class Gt6Blocks {
         // materials add their host pairs (+8), the nine End small-ore
         // primaries add endstone small carriers (+9) and platinum gains
         // ORE_FORMS (+2): 461 + 8 + 9 + 2 + the 14 endstone normal
-        // carriers = 494. Jade/Onyx add three normal host pairs plus three
-        // stone/deepslate small-ore pairs (+12), reaching 506. The alt-host
-        // closure adds gravel + sand carriers for the 97 distinct primaries
-        // in the union of every active vanilla-dimension SMALL_ORE producer
-        // (77 small-catalog primaries + 20 bedrock-only primaries):
-        // 506 + 194 = 700.
-        // Jade/Onyx, Aventurine-A and warm Jasper each add three host
-        // pairs (+12 each); the alt-host closure adds the gravel/sand
-        // alternates: measured 730 across all four gem slices; tiger-eye batch B adds three
-        // host pairs and three stone/deepslate small pairs (+12) plus three
-        // more producer primaries in the alt-host closure (+6 carriers):
-        // 736 + 18 = 754.
-        if (ORE_BLOCKS.size() != 772) {
+        // carriers = 494. The reviewed gem, stone-site, fluorite, KNO3,
+        // Balas Ruby/Spinel and Aventurine-B slices bring the active SMALL_ORE
+        // producer union to 127 materials (254 gravel/sand carriers) and the
+        // complete host-aware ore registry to 920 blocks.
+        if (ORE_BLOCKS.size() != 920) {
             throw new IllegalStateException(
-                "Expected 772 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 920 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

@@ -38,7 +38,42 @@ class GeneratedStarterResourcesTest {
         assertEquals("Deepslate Granite", english.get("block.gt6modern.deepslate_granite"));
         assertEquals("花岗岩", chinese.get("block.gt6modern.granite"));
         assertFalse(english.containsKey("block.gt6modern.sulfur"));
+        assertFalse(english.containsKey("block.gt6modern.potassium_nitrate"));
         assertFalse(english.containsKey("block.gt6modern.lignite"));
+    }
+
+    @Test
+    void spinelBalasBatchHasAllReviewedCarriersAndBilingualNames() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Balas Ruby Ore", enUs.get("block.gt6modern.balas_ruby_ore").getAsString());
+        assertEquals("巴拉斯红宝石矿石", zhCn.get("block.gt6modern.balas_ruby_ore").getAsString());
+        assertEquals("Small Spinel Ore", enUs.get("block.gt6modern.small_spinel_ore").getAsString());
+        assertEquals("小尖晶石矿石", zhCn.get("block.gt6modern.small_spinel_ore").getAsString());
+
+        for (String material : new String[] {"balas_ruby", "spinel"}) {
+            for (String carrier : new String[] {
+                material + "_ore",
+                "deepslate_" + material + "_ore",
+                "small_" + material + "_ore",
+                "deepslate_small_" + material + "_ore",
+                "gravel_small_" + material + "_ore",
+                "sand_small_" + material + "_ore"
+            }) {
+                assertNotNull(loadJson("/assets/gt6modern/blockstates/" + carrier + ".json"));
+                assertNotNull(loadJson("/assets/gt6modern/models/block/" + carrier + ".json"));
+                assertNotNull(loadJson("/assets/gt6modern/models/item/" + carrier + ".json"));
+                JsonObject loot = loadJson(
+                    "/data/gt6modern/loot_table/blocks/" + carrier + ".json"
+                );
+                assertEquals(
+                    "gt6modern:" + carrier,
+                    loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                        .getAsJsonArray("entries").get(0).getAsJsonObject()
+                        .get("name").getAsString()
+                );
+            }
+        }
     }
 
     @Test
@@ -92,6 +127,43 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void stoneSiteMaterialsHaveExactBilingualKeysAndNormalAndSmallOreResources() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        String[][] names = {
+            {"bromargyrite", "Bromargyrite", "溴银矿"},
+            {"dioptase", "Dioptase", "透视石"},
+            {"dolomite", "Dolomite", "白云石"},
+            {"phosphorite", "Phosphorite", "磷块岩"},
+            {"red_phosphorus", "Red Phosphorus", "红磷"},
+            {"alexandrite", "Alexandrite", "变石"}
+        };
+        for (String[] name : names) {
+            String path = name[0];
+            assertEquals(name[1] + " Ore", enUs.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals("Deepslate " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertEquals(name[2] + "矿石", zhCn.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals("深层" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_" + path + "_ore").getAsString());
+            assertEquals("Small " + name[1] + " Ore", enUs.get("block.gt6modern.small_" + path + "_ore").getAsString());
+            assertEquals("Deepslate Small " + name[1] + " Ore", enUs.get("block.gt6modern.deepslate_small_" + path + "_ore").getAsString());
+            assertEquals("小" + name[2] + "矿石", zhCn.get("block.gt6modern.small_" + path + "_ore").getAsString());
+            assertEquals("深层小" + name[2] + "矿石", zhCn.get("block.gt6modern.deepslate_small_" + path + "_ore").getAsString());
+            assertTrue(enUs.has("item.gt6modern." + path + "_dust"));
+            assertTrue(zhCn.has("item.gt6modern." + path + "_dust"));
+            loadJson("/assets/gt6modern/blockstates/" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/deepslate_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/deepslate_" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/small_" + path + "_ore.json");
+            loadJson("/assets/gt6modern/blockstates/deepslate_small_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/small_" + path + "_ore.json");
+            loadJson("/data/gt6modern/loot_table/blocks/deepslate_small_" + path + "_ore.json");
+        }
+        assertTrue(enUs.has("block.gt6modern.white_fluorite_ore"));
+        assertTrue(zhCn.has("block.gt6modern.white_fluorite_ore"));
+    }
+
+    @Test
     void everyNonOreMaterialFormUsesStaticTintedLegacyLayers() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             if (registration.variant().form().equals(StarterMaterialForms.ORE)) {
@@ -131,6 +203,25 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void opalAndAmazoniteResourcesAndBilingualNamesAreStable() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Opal Ore", enUs.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("蛋白石矿石", zhCn.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("Amazonite Dust", enUs.get("item.gt6modern.amazonite_dust").getAsString());
+        assertEquals("天河石粉", zhCn.get("item.gt6modern.amazonite_dust").getAsString());
+        assertTrue(loadJson("/assets/gt6modern/blockstates/deepslate_small_opal_ore.json").has("variants"));
+        assertTrue(loadJson("/assets/gt6modern/models/item/amazonite_crushed_tiny.json").has("loader"));
+        assertEquals(
+            "gt6modern:sand_small_amazonite_ore",
+            loadJson("/data/gt6modern/loot_table/blocks/sand_small_amazonite_ore.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
     void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
@@ -146,12 +237,48 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
-        int expected = 6_734
+        // Tiger-Eye-A adds 33 bilingual material, form and carrier keys.
+        // Amazonite/Opal add 22 bilingual material, form and carrier keys.
+        int expected = 7_019
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+    }
+
+    @Test
+    void tigerEyeAMaterialsHaveExactBilingualResourcesAndSixCarrierFamilies()
+            throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        for (String[] expected : new String[][] {
+            {"tiger_eye", "Tiger Eye", "虎眼石"},
+            {"cat_s_eye", "Cat's Eye", "猫眼石"},
+            {"dragon_eye", "Dragon Eye", "龙之眼"}
+        }) {
+            String path = expected[0];
+            assertEquals(expected[1] + " Dust",
+                enUs.get("item.gt6modern." + path + "_dust").getAsString());
+            assertEquals(expected[2] + "粉",
+                zhCn.get("item.gt6modern." + path + "_dust").getAsString());
+            assertEquals(expected[1] + " Ore",
+                enUs.get("block.gt6modern." + path + "_ore").getAsString());
+            assertEquals(expected[2] + "矿石",
+                zhCn.get("block.gt6modern." + path + "_ore").getAsString());
+
+            StarterOreBlockFamilies.Family family = StarterOreBlockFamilies.entries().stream()
+                .filter(candidate -> candidate.material().id().value().path().equals(path))
+                .findFirst().orElseThrow();
+            assertStarterOreResources(family, family.stoneId(), "minecraft:block/stone");
+            assertStarterOreResources(family, family.deepslateId(), "minecraft:block/deepslate");
+            assertStarterOreResources(family, family.smallStoneId(), "minecraft:block/stone");
+            assertStarterOreResources(
+                family, family.smallDeepslateId(), "minecraft:block/deepslate"
+            );
+            assertStarterOreResources(family, family.gravelSmallId(), "minecraft:block/gravel");
+            assertStarterOreResources(family, family.sandSmallId(), "minecraft:block/sand");
+        }
     }
 
     @Test
