@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 20951,
+    "unreviewedTotal": 20950,
     "machineDecided": 212,
-    "needsHuman": 20739,
+    "needsHuman": 20738,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1233,
+      "recipes": 1232,
       "worldgen": 198
     }
   },
@@ -139176,13 +139176,6 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-716-c13-addrecipe1-6f41aa6fd01fed3b",
       "category": "recipes",
       "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Crops.java:716:c13:addRecipe1",
-      "kind": "recipe-registration-call",
-      "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
-    },
-    {
-      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-742-c32-addrecipe1-4124a7aed8c50674",
-      "category": "recipes",
-      "legacyId": "src/main/java/gregtech/loaders/c/Loader_Recipes_Crops.java:742:c32:addRecipe1",
       "kind": "recipe-registration-call",
       "reason": "individual recipe registration call; terminal state requires the per-recipe batch mapping (inputs/outputs), not symbol matching"
     },

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 39,
+  "resolutionBatchCount": 40,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -43444,7 +43444,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Crops.java",
       "sourceLine": 742,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "migration/generated/t128-recipes-crops-adjudication.json",
+      "decision": "T128-CROPS/optional-harvestcraft-phase13",
+      "evidence": "Loader_Recipes_Crops.java L742 is guarded by MD.HaC.mLoaded and both item identities are owned by HarvestCraft (grapeItem -> raisinsItem). With HarvestCraft absent the row registers nothing; its only GT6-owned dependencies, the Drying recipe map and distilled-water fluid, are already cataloged, so this is isolated optional-mod integration with no missing GT6 base content.",
+      "testEvidence": [
+        "CropsRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "019-t128-recipes-crops"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-746-c13-addrecipe1-718bb338dd0b30e4",
