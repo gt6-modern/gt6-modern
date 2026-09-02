@@ -305,7 +305,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Dioptase','TigerEyeBlue','TigerEyeBlack','TigerIron','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','Dioptase','TigerEyeBlue','TigerEyeBlack','TigerIron','FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','CaF2','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $modernPathOverrides = @{
   OnyxRed = 'onyx_red'
   OnyxBlack = 'onyx_black'
@@ -323,19 +323,23 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials including the stone-site Dioptase slice' $regCount 38
+Assert-Count 'registered flag materials including Dioptase and the fluorite slice' $regCount 48
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
 # --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
 $task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
 $aventurineAGems = @('AventurineBrown','AventurineYellow','AventurineGreen')
 $warmJasperGems = @('Jasper','JasperOcean','JasperRainforest')
-foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems)) {
+$fluoriteGems = @('FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','CaF2')
+foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems + $fluoriteGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
   $it.unlockMaterial = ($hit[0].name.ToLower() -replace ' ', '_')
-  if ($aventurineAGems -contains $g) {
+  if ($fluoriteGems -contains $g) {
+    $it.modernRef = 'FluoriteMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-FLUORITES'
+  } elseif ($aventurineAGems -contains $g) {
     $it.modernRef = 'AventurineAMaterials + OverworldSmallOres'
     $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-AVENTURINE-A'
   } elseif ($warmJasperGems -contains $g) {
@@ -374,7 +378,7 @@ Assert-Count 'Aventurine-A migrated rows' $aventurineARows.Count 3
 Assert-Count 'Aventurine-A exact fm ids' @($aventurineARows | Where-Object {
   $_.id -in @('fm-aventurinebrown','fm-aventurineyellow','fm-aventurinegreen')
 }).Count 3
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 23
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 13
 foreach ($g in @('TigerEyeBlue','TigerEyeBlack','TigerIron')) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
@@ -396,9 +400,16 @@ $it.unlockMaterial = 'dioptase'
 $it.modernRef = 'StoneLayerOreMaterials.DIOPTASE + OverworldSmallOres'
 $it.implementedInTask = 'T127G-MAT-STONE-SITES'
 $items.Add($it)
-# --- 15. stone-layer-site-material curated DEFERRED-MATERIAL (7) ------------
+# --- 15. stone-layer-site-material (white fluorite + six site materials) -----
+$whiteFluoriteLine = 239
+$whiteFluoriteActual = $loader[$whiteFluoriteLine - 1]
+if ($whiteFluoriteActual -notmatch 'FluoriteWhite') { throw ("curated line drift at Loader_Worldgen L239: " + $whiteFluoriteActual) }
+$it = New-Adj 'sls-white_fluorite' 'stone-layer-site-material' (New-Ref $loaderFile $whiteFluoriteLine 'MT.FluoriteWhite') 'MIGRATED_NOW' 'legacy L239 white-fluorite inline site is active in basalt_hbm with canonical modern material id white_fluorite, verbatim U16/0-48 values and original table order'
+$it.unlockMaterial = 'white_fluorite'
+$it.modernRef = 'FluoriteMaterials.WHITE + OverworldStoneLayers basalt_hbm'
+$it.implementedInTask = 'T127G-MAT-RANDOM-GEM-FLUORITES'
+$items.Add($it)
 $curated = @(
-  @{ match='FluoriteWhite'; symbol='MT.FluoriteWhite';        line=239; unlock='fluorite_white' },
   @{ match='Bromargyrite';  symbol='MT.OREMATS.Bromargyrite'; line=262; unlock='bromargyrite' },
   @{ match='Dioptase';      symbol='MT.Dioptase';             line=286; unlock='dioptase' },
   @{ match='Dolomite';      symbol='MT.Dolomite';             line=299; unlock='dolomite' },
@@ -435,8 +446,10 @@ Assert-Count 'non-fluorite material-ready stone-site migrations' @($items | Wher
   $_.ruling -eq 'MIGRATED_NOW' -and
   $_.implementedInTask -eq 'T127G-MAT-STONE-SITES'
 }).Count 6
-Assert-Count 'white fluorite row remains deferred' @($items | Where-Object {
-  $_.id -eq 'sls-fluorite_white' -and $_.ruling -eq 'DEFERRED-MATERIAL'
+Assert-Count 'white fluorite row migrated by the fluorite slice' @($items | Where-Object {
+  $_.id -eq 'sls-white_fluorite' -and
+  $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.implementedInTask -eq 'T127G-MAT-RANDOM-GEM-FLUORITES'
 }).Count 1
 
 # --- 16. pylon-embedding (MnO2 / Pyrolusite, D097(b) + D117) ----------------
@@ -471,7 +484,7 @@ $grouped = @(
 
 
   @{ id='sl-group-interface-remainder'; count=31; what='interface-directed site remainder (40 directed - 9 migrated); the audited Schist paragraph contains zero interface calls' },
-  @{ id='sl-group-inline-remainder';    count=80; what='inline stratum-table site remainder (156 inline sites - 76 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host' }
+  @{ id='sl-group-inline-remainder';    count=79; what='inline stratum-table site remainder (156 inline sites - 77 migrated after the white-fluorite and stone-site slices); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host' }
 
 
 )
@@ -491,7 +504,7 @@ foreach ($g in $grouped) {
     $it.subgroups = @(
       [ordered]@{ id='vanilla-l107-207-clean-install'; count=27; classification='DEFERRED-MATERIAL'; reason='parent layer is not runtime-ready' },
       [ordered]@{ id='vanilla-l107-207-foreign-conditional'; count=31; classification='PHASE_13_COMPAT'; reason='pure foreign-mod-loaded gate; null in clean install' },
-      [ordered]@{ id='other-loader-worldgen-ranges'; count=22; classification='DEFERRED-MATERIAL'; reason='five T127G-MAT-STONE-SITES inline rows migrated from this bucket' }
+      [ordered]@{ id='other-loader-worldgen-ranges'; count=21; classification='DEFERRED-MATERIAL'; reason='five T127G-MAT-STONE-SITES inline rows and white fluorite L239 migrated from this bucket' }
     )
   }
 
@@ -516,7 +529,7 @@ Assert-Count 'migrated layer total after chalky/diorite/basaltic/andesite/limest
 $interfaceRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-interface-remainder' })[0].count
 $inlineRemainder = @($grouped | Where-Object { $_.id -eq 'sl-group-inline-remainder' })[0].count
 Assert-Count 'Basaltic interface-site conservation' $interfaceRemainder 31
-Assert-Count 'Basaltic inline-site conservation' (72 + 8) $inlineRemainder
+Assert-Count 'Basaltic inline-site conservation' (71 + 8) $inlineRemainder
 
 # --- 18. deepslate-mod-slots (6, Loader_Worldgen L98-L103) ------------------
 $deepSlots = @(
@@ -764,8 +777,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after stone-site material reconciliation' $byRuling['MIGRATED_NOW'] 55
-Assert-Count 'DEFERRED-MATERIAL total after stone-site material reconciliation' $byRuling['DEFERRED-MATERIAL'] 28
+Assert-Count 'MIGRATED_NOW total after the fluorite and stone-site material slices' $byRuling['MIGRATED_NOW'] 66
+Assert-Count 'DEFERRED-MATERIAL total after the fluorite and stone-site material slices' $byRuling['DEFERRED-MATERIAL'] 17
 Assert-Count 'DEFERRED-MACHINE total after tree split and bedrock flowers with custom runtime + tree products deferred' $byRuling['DEFERRED-MACHINE'] 2
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

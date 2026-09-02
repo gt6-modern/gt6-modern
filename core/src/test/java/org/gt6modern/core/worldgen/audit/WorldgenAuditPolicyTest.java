@@ -251,7 +251,7 @@ class WorldgenAuditPolicyTest {
         // Six reviewed normal host pairs, six stone/deepslate small pairs,
         // and Dioptase's gravel/sand alternate pair add 26 replacements.
         org.junit.jupiter.api.Assertions.assertEquals(
-            780,
+            840,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

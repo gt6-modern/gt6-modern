@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1066, StarterMaterialFormTags.entries().size());
+        assertEquals(1128, StarterMaterialFormTags.entries().size()); // stone-site materials + fluorites
         assertEquals(
-            1066,
+            1128,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()

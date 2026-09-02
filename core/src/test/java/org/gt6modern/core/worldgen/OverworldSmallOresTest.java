@@ -27,7 +27,7 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(76, definitions.size());
+        assertEquals(86, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -72,7 +72,7 @@ class OverworldSmallOresTest {
         // the legacy gate '!MT.Nikolite.mHidden' is live in clean installs.
         assertEntry(definitions.get(37), "nikolite", -54, -24, 4, "nikolite");
         // L836-L847 hold condition-gated/other-dimension rows. L878 GEN_GEMS
-        // loop (controller final ruling + task 11 D098): 38 registered flag
+        // loop (controller final ruling + task 11 D098): 48 registered flag
         // materials at the loop's (5, 250, 1) parameters, appended after the
         // fixed entries in legacy-id-ascending order (the loop iterates
         // MATERIAL_ARRAY) — emerald 8301 first, garnets 9101-9135 last.
@@ -83,6 +83,8 @@ class OverworldSmallOresTest {
             "dioptase",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
             "maxixe", "onyx_red", "onyx_black", "hawk_s_eye", "black_eye", "tiger_iron",
+            "red_fluorite", "pink_fluorite", "blue_fluorite", "green_fluorite", "black_fluorite",
+            "white_fluorite", "yellow_fluorite", "orange_fluorite", "magenta_fluorite", "fluorite",
             "ocean_jasper", "rainforest_jasper",
             "brown_aventurine", "yellow_aventurine", "green_aventurine", "almandine", "andradite",
             "grossular", "pyrope", "spessartine", "uvarovite"
@@ -90,8 +92,8 @@ class OverworldSmallOresTest {
         for (int index = 0; index < gems.length; index++) {
             assertEntry(definitions.get(38 + index), gems[index], -59, 186, 1, gems[index]);
         }
-        // The remaining 23 materials in the 61-material legacy flag census
-        // stay deferred, ruled per-material in
+        // The 13 not-yet-registered GEN_GEMS flag materials (of the
+        // 61-material legacy flag census) stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json (D098).
 
         for (SmallOreDefinition definition : definitions) {
@@ -118,7 +120,7 @@ class OverworldSmallOresTest {
         // plus the 38 GEN_GEMS amount-1 entries = 189.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(189, planned.size());
+        assertEquals(199, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

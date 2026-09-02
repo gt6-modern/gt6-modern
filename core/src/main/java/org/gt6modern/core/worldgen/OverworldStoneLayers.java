@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.FluoriteMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -91,8 +92,9 @@ public final class OverworldStoneLayers {
             // L238 Asbestos U16 16-48 (explicit block target, clean
             // install -> material path, D095(a) precedent)
             site("asbestos", 16, 16, 48),
-            // L239 FluoriteWhite U16 0-48: material not registered ->
-            // site deferred (D096).
+            // L239 FluoriteWhite U16 0-48 (canonical modern identity is
+            // white_fluorite; material/runtime carriers are now registered)
+            site(FluoriteMaterials.WHITE.id(), 16, 0, 48),
             // L240 S U8 0-32 (explicit block target -> material path)
             site("sulfur", 8, 0, 32)),
         // L242 Basalt (UB igneousStone 5+8 host -> Basalt fallback):
@@ -403,8 +405,24 @@ public final class OverworldStoneLayers {
         int legacyMaxY,
         StoneLayerBiomeGroup... biomes
     ) {
-        return new StoneLayerOreSite(
+        return site(
             MaterialId.gt6Modern(materialPath),
+            chanceDivisor,
+            legacyMinY,
+            legacyMaxY,
+            biomes
+        );
+    }
+
+    private static StoneLayerOreSite site(
+        MaterialId material,
+        int chanceDivisor,
+        int legacyMinY,
+        int legacyMaxY,
+        StoneLayerBiomeGroup... biomes
+    ) {
+        return new StoneLayerOreSite(
+            material,
             chanceDivisor,
             StoneLayerOreTables.remapMin(legacyMinY),
             StoneLayerOreTables.remapMax(legacyMaxY),

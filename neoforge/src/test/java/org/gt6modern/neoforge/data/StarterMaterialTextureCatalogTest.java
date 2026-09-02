@@ -63,7 +63,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(178, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(188, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(
+            org.gt6modern.core.material.FluoriteMaterials.WHITE,
+            StaticMaterialTextureSet.METALLIC,
+            "FFB4B4B4"
+        );
         assertProfile(AventurineAMaterials.BROWN, StaticMaterialTextureSet.METALLIC, "C8B96E23");
         assertProfile(AventurineAMaterials.GREEN, StaticMaterialTextureSet.METALLIC, "C842BD85");
         assertProfile(WarmJasperMaterials.RED, StaticMaterialTextureSet.METALLIC, "96C85050");

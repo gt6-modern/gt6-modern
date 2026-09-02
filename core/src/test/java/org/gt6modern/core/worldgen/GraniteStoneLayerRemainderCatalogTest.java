@@ -148,7 +148,7 @@ class GraniteStoneLayerRemainderCatalogTest {
             .sum();
         assertEquals(123, migratedLayers + 76);
         assertEquals(40, migratedInterfaces + 31);
-        assertEquals(156, migratedInlineSites + 80);
+        assertEquals(156, migratedInlineSites + 79);
     }
 
     private static long countLayers(MigrationStatus status) {

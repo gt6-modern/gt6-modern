@@ -156,6 +156,10 @@ public final class StarterMaterials {
         for (Material material : TigerEyeBMaterials.values()) {
             registry.register(material);
         }
+        // T127G fluorite random-small-gem family: legacy ids 8436..8444 and 9215.
+        for (Material material : FluoriteMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {

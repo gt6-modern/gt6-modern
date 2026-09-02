@@ -19,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1066, Gt6Items.materialFormItems().size());
+        assertEquals(1128, Gt6Items.materialFormItems().size()); // stone-site materials + fluorite forms
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -30,7 +30,7 @@ class Gt6ItemsTest {
         // Jade/Onyx add 12 normal/small stone-host carriers, then the
         // alternate-host closure adds 194 gravel/sand carriers for the
         // 97-material SMALL_ORE producer union: 506 + 194 = 700.
-        assertEquals(780, Gt6Items.oreBlockItems().size());
+        assertEquals(840, Gt6Items.oreBlockItems().size());
         // Aventurine-A adds 18 host-aware ore block items in total.
         // Warm Jasper raises the active producer union to 97 and contributes
         // 18 total host-aware ore blocks/items: 682 + 18 = 700.

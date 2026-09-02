@@ -2568,6 +2568,17 @@ public final class StarterTranslations {
             case "black_eye" -> "黑龙之眼";
             case "hawk_s_eye" -> "鹰眼石";
             case "tiger_iron" -> "虎铁石";
+            // T127G fluorite random-small-gem family.
+            case "fluorite" -> "萤石";
+            case "red_fluorite" -> "红萤石";
+            case "pink_fluorite" -> "粉红萤石";
+            case "blue_fluorite" -> "蓝萤石";
+            case "green_fluorite" -> "绿萤石";
+            case "black_fluorite" -> "黑萤石";
+            case "white_fluorite" -> "白萤石";
+            case "yellow_fluorite" -> "黄萤石";
+            case "orange_fluorite" -> "橙萤石";
+            case "magenta_fluorite" -> "品红萤石";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").

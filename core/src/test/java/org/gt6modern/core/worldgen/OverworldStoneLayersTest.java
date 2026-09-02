@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.FluoriteMaterials;
+import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -111,6 +113,17 @@ class OverworldStoneLayersTest {
         StoneLayerDefinition basaltHbm = byId("basalt_hbm");
         // L238 Asbestos U16 16-48 -> [-48, -16]
         assertSite(basaltHbm.inlineSites().get(0), "asbestos", 16, -48, -16, 0);
+        // L239 FluoriteWhite U16 0-48 -> [-60, -16]. Keep the material
+        // identity canonical: legacy's name maps to modern white_fluorite.
+        StoneLayerOreSite whiteFluorite = basaltHbm.inlineSites().get(1);
+        assertSite(whiteFluorite, "white_fluorite", 16, -60, -16, 0);
+        assertEquals(FluoriteMaterials.WHITE.id(), whiteFluorite.material());
+        assertEquals(
+            FluoriteMaterials.WHITE,
+            StarterMaterials.createRegistry().require(whiteFluorite.material())
+        );
+        // L240 S U8 0-32 -> [-60, -32]; the insertion preserves legacy order.
+        assertSite(basaltHbm.inlineSites().get(2), "sulfur", 8, -60, -32, 0);
 
         assertSite(byId("andesite_igneous_3").inlineSites().get(0),
             "bromargyrite", 8, -60, -32, 0);
@@ -141,8 +154,8 @@ class OverworldStoneLayersTest {
     @Test
     void migratedInlineSiteCountMatchesTheLegacySlice() {
         // Sites per migrated entry, counted from Loader_Worldgen.java:
-        // basalt_hbm 2 (white fluorite remains a separate slice),
-        // basalt_igneous_5 3, basalt_primary 4, andesite_igneous_3 1,
+        // basalt_hbm 3 (L239 white_fluorite activated), basalt_igneous_5 3,
+        // basalt_primary 4, andesite_igneous_3 1,
         // andesite_primary 2, marble_ub 2,
         // marble_primary 6, limestone_sedimentary_5 0 (bone deferred,
         // fix-round I-2), limestone_chsl 1, limestone_sedimentary_0 3,
@@ -150,7 +163,7 @@ class OverworldStoneLayersTest {
         // granite_black_primary 10, granite_red_primary 5,
         // granite_topaz 2, granite_apatite 4, diorite_primary 0,
         // diorite_sapphire 7, diorite_nickel 6.
-        assertEquals(2, byId("basalt_hbm").inlineSites().size());
+        assertEquals(3, byId("basalt_hbm").inlineSites().size());
         assertEquals(3, byId("basalt_igneous_5").inlineSites().size());
         assertEquals(4, byId("basalt_primary").inlineSites().size());
         assertEquals(0, byId("andesite_pfaa_0").inlineSites().size());
@@ -173,7 +186,7 @@ class OverworldStoneLayersTest {
         int total = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(76, total);
+        assertEquals(77, total);
     }
 
     @Test

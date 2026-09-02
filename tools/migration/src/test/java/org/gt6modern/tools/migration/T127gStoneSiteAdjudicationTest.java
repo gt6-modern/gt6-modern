@@ -62,7 +62,7 @@ class T127gStoneSiteAdjudicationTest {
 
         JsonObject inlineRemainder = require(items, "sl-group-inline-remainder");
         assertEquals("DEFERRED-MATERIAL", inlineRemainder.get("ruling").getAsString());
-        assertEquals("grouped count lock: 80", inlineRemainder.get("specialCase").getAsString());
+        assertEquals("grouped count lock: 79", inlineRemainder.get("specialCase").getAsString());
         assertEquals("DEFERRED-MATERIAL", require(items, "sl-group-site-remainder")
             .get("ruling").getAsString());
         assertEquals("DEFERRED-MATERIAL", require(items, "sl-group-interface-remainder")
@@ -83,8 +83,8 @@ class T127gStoneSiteAdjudicationTest {
         assertTrue(customSlots.has("deferredBatch"));
 
         JsonObject summary = ledger.getAsJsonObject("summary").getAsJsonObject("byRuling");
-        assertEquals(55, summary.get("MIGRATED_NOW").getAsInt());
-        assertEquals(28, summary.get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(66, summary.get("MIGRATED_NOW").getAsInt());
+        assertEquals(17, summary.get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(2, summary.get("DEFERRED-MACHINE").getAsInt());
     }
 

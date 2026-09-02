@@ -2761,136 +2761,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-caf2",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1109,
-        "symbol": "MT.CaF2"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoritered",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1110,
-        "symbol": "MT.FluoriteRed"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Red Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "red_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoritepink",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1111,
-        "symbol": "MT.FluoritePink"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Pink Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "pink_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoriteblue",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1112,
-        "symbol": "MT.FluoriteBlue"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Blue Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "blue_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoritegreen",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1113,
-        "symbol": "MT.FluoriteGreen"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Green Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "green_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoriteblack",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1114,
-        "symbol": "MT.FluoriteBlack"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Black Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "black_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoritewhite",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1115,
-        "symbol": "MT.FluoriteWhite"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'White Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "white_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoriteyellow",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1116,
-        "symbol": "MT.FluoriteYellow"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Yellow Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "yellow_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoriteorange",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1117,
-        "symbol": "MT.FluoriteOrange"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Orange Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "orange_fluorite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-fluoritemagenta",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1118,
-        "symbol": "MT.FluoriteMagenta"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Magenta Fluorite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "magenta_fluorite"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-spinel",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3225,6 +3095,156 @@
     },
     {
       "category": "flag-material",
+      "id": "fm-fluoritered",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1110,
+        "symbol": "MT.FluoriteRed"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "red_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoritepink",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1111,
+        "symbol": "MT.FluoritePink"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "pink_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoriteblue",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1112,
+        "symbol": "MT.FluoriteBlue"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "blue_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoritegreen",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1113,
+        "symbol": "MT.FluoriteGreen"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "green_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoriteblack",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1114,
+        "symbol": "MT.FluoriteBlack"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "black_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoritewhite",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1115,
+        "symbol": "MT.FluoriteWhite"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "white_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoriteyellow",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1116,
+        "symbol": "MT.FluoriteYellow"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "yellow_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoriteorange",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1117,
+        "symbol": "MT.FluoriteOrange"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "orange_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-fluoritemagenta",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1118,
+        "symbol": "MT.FluoriteMagenta"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "magenta_fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-caf2",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1109,
+        "symbol": "MT.CaF2"
+      },
+      "modernRef": "FluoriteMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "fluorite"
+    },
+    {
+      "category": "flag-material",
       "id": "fm-jade",
       "implementedInTask": "T127G-MAT-RANDOM-GEM-ONYX-JADE",
       "legacyRef": {
@@ -3330,16 +3350,18 @@
     },
     {
       "category": "stone-layer-site-material",
-      "id": "sls-fluorite_white",
+      "id": "sls-white_fluorite",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-FLUORITES",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregtech/loaders/b/Loader_Worldgen.java",
         "line": 239,
         "symbol": "MT.FluoriteWhite"
       },
-      "rationale": "stone-layer ore site primary not yet a registered modern material; site registration unlocks with the material (D094/D096 material-ready-first slicing)",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "fluorite_white"
+      "modernRef": "FluoriteMaterials.WHITE + OverworldStoneLayers basalt_hbm",
+      "rationale": "legacy L239 white-fluorite inline site is active in basalt_hbm with canonical modern material id white_fluorite, verbatim U16/0-48 values and original table order",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "white_fluorite"
     },
     {
       "category": "stone-layer-site-material",
@@ -3513,9 +3535,9 @@
         "symbol": "StoneLayer LAYERS.add block L110-L475"
       },
       "modernRef": "SchistStoneLayerAuditCatalog (Schist subset audit; grouped row retained)",
-      "rationale": "inline stratum-table site remainder (156 inline sites - 76 migrated); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
+      "rationale": "inline stratum-table site remainder (156 inline sites - 77 migrated after the white-fluorite and stone-site slices); SchistStoneLayerAuditCatalog classifies 8 entries inside this aggregate without splitting the ledger object, and none can execute through a parent with an unsupported material/host identity or missing dedicated host; sites whose primaries/host blocks have no modern counterpart stay deferred with the stone-layer completion batches (D093/D094/D096 remainders)",
       "ruling": "DEFERRED-MATERIAL",
-      "specialCase": "grouped count lock: 80",
+      "specialCase": "grouped count lock: 79",
       "subgroups": [
         {
           "classification": "DEFERRED-MATERIAL",
@@ -3531,9 +3553,9 @@
         },
         {
           "classification": "DEFERRED-MATERIAL",
-          "count": 22,
+          "count": 21,
           "id": "other-loader-worldgen-ranges",
-          "reason": "five T127G-MAT-STONE-SITES inline rows migrated from this bucket"
+          "reason": "five T127G-MAT-STONE-SITES inline rows and white fluorite L239 migrated from this bucket"
         }
       ]
     },
@@ -3881,10 +3903,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 2,
-      "DEFERRED-MATERIAL": 28,
+      "DEFERRED-MATERIAL": 17,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 55,
+      "MIGRATED_NOW": 66,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221

@@ -1243,10 +1243,11 @@ public final class Gt6Blocks {
         // more producer primaries in the alt-host closure (+6 carriers):
         // 736 + 18 = 754. The stone-site material slice adds six normal
         // stone/deepslate pairs, six small pairs, and Dioptase's gravel/sand
-        // alternate pair: 754 + 26 = 780.
-        if (ORE_BLOCKS.size() != 780) {
+        // alternate pair (+26), while the fluorite slice adds 60 more:
+        // 754 + 26 + 60 = 840.
+        if (ORE_BLOCKS.size() != 840) {
             throw new IllegalStateException(
-                "Expected 780 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 840 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

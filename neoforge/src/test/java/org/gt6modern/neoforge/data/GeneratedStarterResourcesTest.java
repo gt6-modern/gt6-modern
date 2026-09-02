@@ -124,8 +124,8 @@ class GeneratedStarterResourcesTest {
             loadJson("/data/gt6modern/loot_table/blocks/small_" + path + "_ore.json");
             loadJson("/data/gt6modern/loot_table/blocks/deepslate_small_" + path + "_ore.json");
         }
-        assertFalse(enUs.has("block.gt6modern.white_fluorite_ore"));
-        assertFalse(zhCn.has("block.gt6modern.white_fluorite_ore"));
+        assertTrue(enUs.has("block.gt6modern.white_fluorite_ore"));
+        assertTrue(zhCn.has("block.gt6modern.white_fluorite_ore"));
     }
 
     @Test
@@ -183,7 +183,8 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
-        int expected = 6_757
+        // Fluorites add 112 bilingual material-form and host-carrier keys.
+        int expected = 6_869
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
