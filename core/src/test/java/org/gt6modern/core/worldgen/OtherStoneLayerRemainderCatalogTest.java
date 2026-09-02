@@ -205,7 +205,7 @@ class OtherStoneLayerRemainderCatalogTest {
         ));
         assertGroupedRemainder(adjudication, "sl-group-site-remainder", 76);
         assertGroupedRemainder(adjudication, "sl-group-interface-remainder", 31);
-        assertGroupedRemainder(adjudication, "sl-group-inline-remainder", 85);
+        assertGroupedRemainder(adjudication, "sl-group-inline-remainder", 80);
     }
 
     private static String entryLock(LayerEntry entry) {

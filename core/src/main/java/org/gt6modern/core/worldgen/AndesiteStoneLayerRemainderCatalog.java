@@ -23,8 +23,8 @@ public final class AndesiteStoneLayerRemainderCatalog {
     public static final int MODERN_GLOBAL_LAYER_ADDS = 47;
     public static final int DEFERRED_GLOBAL_LAYER_ADDS = 76;
     public static final int LEGACY_GLOBAL_INLINE_SITES = 156;
-    public static final int MODERN_GLOBAL_INLINE_SITES = 71;
-    public static final int DEFERRED_GLOBAL_INLINE_SITES = 85;
+    public static final int MODERN_GLOBAL_INLINE_SITES = 76;
+    public static final int DEFERRED_GLOBAL_INLINE_SITES = 80;
     public static final int LEGACY_GLOBAL_DIRECTED_SITES = 40;
     public static final int MODERN_GLOBAL_DIRECTED_SITES = 9;
     public static final int DEFERRED_GLOBAL_DIRECTED_SITES = 31;
@@ -80,8 +80,8 @@ public final class AndesiteStoneLayerRemainderCatalog {
         new InlineSiteEntry(
             "sls-andesite-bromargyrite", 262, 261, "MT.OREMATS.Bromargyrite",
             "bromargyrite", 8, 0, 32, "",
-            "andesite_igneous_3", SiteResolution.DEFERRED_MATERIAL,
-            "bromargyrite is cataloged but not runtime-registered"
+            "andesite_igneous_3", SiteResolution.MIGRATED_THIS_BATCH,
+            ""
         ),
         new InlineSiteEntry(
             "sls-andesite-gold-low", 265, 264, "MT.Au", "gold", 12, 0, 32, "",
@@ -163,6 +163,7 @@ public final class AndesiteStoneLayerRemainderCatalog {
 
     public enum SiteResolution {
         MIGRATED_PREEXISTING,
+        MIGRATED_THIS_BATCH,
         DEFERRED_MATERIAL
     }
 

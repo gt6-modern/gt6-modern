@@ -976,19 +976,28 @@ entry share with no weight field, and many of the 123 legacy entries share one
 rock material — so duplicate materials became legal in the modern
 `StoneLayerDefinition`, each entry distinguished by a suffixed layer id
 (`basalt_primary`, `limestone_tungsten`, …) that serves as the audit identity.
-Nineteen new entries migrate every legacy registration whose fallback host is
-one of the 8 registered families AND whose inline `StoneLayerOres` table
-survives a clean install, carrying 71 sites verbatim (U/n divisor, legacy Y
-band under the y−64 remap, biome groups, `generateIndicators = T`). The
-selector's interior branch now runs the current layer's inline table exactly
-like legacy `tScan[3].mOres` (wide-window normal/small, no band-edge 50/50).
-Seven sites stay deferred with their unregistered materials (fluorite_white,
-bromargyrite, dioptase, phosphorite, red phosphorus, alexandrite — the last
-is clean-install-live in legacy through an inverted HBM gate — and Bone on
-the L299 entry migrated in fix-round I-2, whose legacy material Dolomite is
-unregistered so the entry carries the limestone family identity). Five primaries
-register T120-verbatim (stannite, kesterite, tantalite, columbite, sapphire),
-extending the ore-block surface 348 → 358.
+Nineteen of the initial duplicate-family entries migrate every legacy
+registration whose fallback host is one of the 8 registered families AND whose
+inline `StoneLayerOres` table survives a clean install, initially carrying 71
+sites verbatim (U/n divisor, legacy Y band under the y−64 remap, biome groups,
+`generateIndicators = T`). Later reviewed remainder slices bring the current
+runtime list to 47 definitions. The selector's interior branch runs the current
+layer's inline table exactly like legacy `tScan[3].mOres` (wide-window
+normal/small, no band-edge 50/50).
+
+T127G-MAT-STONE-SITES registers six T120-verbatim identities (bromargyrite,
+dioptase, dolomite, phosphorite, red_phosphorus, alexandrite) through the same
+reviewed form pipeline. Five exact inline sites become active, bringing the
+current table to 76 sites: L262 Bromargyrite, L286 Dioptase, L380 Phosphorite,
+L381 PhosphorusRed and the clean-install-live inverted-HBM L402 Alexandrite.
+The existing L299 entry now carries Dolomite as its semantic material while
+retaining Limestone as the absent-UB host fallback; its Bone site and the other
+Dolomite entries/interfaces remain deferred. White Fluorite remains outside
+this batch under the separate fluorite-family dependency. Dioptase's independent
+RANDOM_SMALL_GEM_ORE flag proves its L878 catalog membership at legacy
+`(5,250,1)` / modern `[-59,186)`. All six site materials have the
+stone/deepslate normal and small carriers required by production placement; the
+complete current host-aware ore-block surface is 780.
 
 The seven Overworld `WorldgenFluidSpring` registrations are active as
 `gt6modern:fluid_spring`: verbatim probabilities and payloads (four oils

@@ -248,8 +248,10 @@ class WorldgenAuditPolicyTest {
         // plus 20 bedrock-only primaries add 194 gravel/sand carriers to the
         // resulting baseline with tiger-eye B included. Unrelated ORE_FORMS materials
         // remain absent.
+        // Six reviewed normal host pairs, six stone/deepslate small pairs,
+        // and Dioptase's gravel/sand alternate pair add 26 replacements.
         org.junit.jupiter.api.Assertions.assertEquals(
-            754,
+            780,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

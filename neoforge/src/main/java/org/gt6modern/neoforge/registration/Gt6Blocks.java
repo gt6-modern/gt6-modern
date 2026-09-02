@@ -1241,10 +1241,12 @@ public final class Gt6Blocks {
         // alternates: measured 730 across all four gem slices; tiger-eye batch B adds three
         // host pairs and three stone/deepslate small pairs (+12) plus three
         // more producer primaries in the alt-host closure (+6 carriers):
-        // 736 + 18 = 754.
-        if (ORE_BLOCKS.size() != 754) {
+        // 736 + 18 = 754. The stone-site material slice adds six normal
+        // stone/deepslate pairs, six small pairs, and Dioptase's gravel/sand
+        // alternate pair: 754 + 26 = 780.
+        if (ORE_BLOCKS.size() != 780) {
             throw new IllegalStateException(
-                "Expected 754 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 780 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

@@ -2484,6 +2484,14 @@ public final class StarterTranslations {
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";
             case "yellow_limonite" -> "沼铁矿"; // legacy "BogIron" alias, MT.java L3741
+            // T127G-MAT-STONE-SITES reviewed material/form families. These
+            // terms match the existing ore-block translation catalog above.
+            case "bromargyrite" -> "溴银矿";
+            case "dioptase" -> "透视石";
+            case "dolomite" -> "白云石";
+            case "phosphorite" -> "磷块岩";
+            case "red_phosphorus" -> "红磷";
+            case "alexandrite" -> "变石";
             // T127G task 9 inline-site primaries (D096). Plain Sapphire and
             // BlueSapphire are distinct legacy materials that both render as
             // 蓝宝石; 纯蓝宝石 disambiguates the plain one in the modern ids.
