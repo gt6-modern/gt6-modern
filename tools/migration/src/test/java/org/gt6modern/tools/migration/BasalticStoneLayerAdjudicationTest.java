@@ -26,9 +26,9 @@ class BasalticStoneLayerAdjudicationTest {
         // tree-growth integration (#76): mc-tree-growth flips to MIGRATED_NOW and the split adds the mc-tree-products row (total 220).
         // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
         // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
-        assertEquals(66, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(67, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(
-            17,
+            16,
             summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()
         );
 

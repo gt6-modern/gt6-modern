@@ -38,6 +38,7 @@ class GeneratedStarterResourcesTest {
         assertEquals("Deepslate Granite", english.get("block.gt6modern.deepslate_granite"));
         assertEquals("花岗岩", chinese.get("block.gt6modern.granite"));
         assertFalse(english.containsKey("block.gt6modern.sulfur"));
+        assertFalse(english.containsKey("block.gt6modern.potassium_nitrate"));
         assertFalse(english.containsKey("block.gt6modern.lignite"));
     }
 
@@ -183,8 +184,8 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
-        // Fluorites add 112 bilingual material-form and host-carrier keys.
-        int expected = 6_869
+        // Potassium nitrate adds seven bilingual ore/material-form keys on the current baseline.
+        int expected = 6_876
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

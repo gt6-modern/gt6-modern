@@ -174,6 +174,11 @@ public final class StarterMaterials {
         for (Material material : StoneLayerOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G-MAT-KNO3-NODEEP: unlocks the clean-install Granite-hosted
+        // potassium-nitrate mNoDeep layer without adding a nitrate rock family.
+        for (Material material : PotassiumNitrateMaterial.values()) {
+            registry.register(material);
+        }
         // T127G-W-END End-dimension extension (D122; renumbers the void
         // predeclared D103): the End small-ore / large-vein primaries
         // (naquadah, trinium, endium, sugilite).

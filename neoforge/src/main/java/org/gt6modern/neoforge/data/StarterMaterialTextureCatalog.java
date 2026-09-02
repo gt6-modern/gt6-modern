@@ -277,6 +277,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-KNO3-NODEEP. SET_FINE is not yet a modern static shape
+        // family, so this batch follows the existing material-extension
+        // placeholder policy and uses METALLIC without changing core color.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.PotassiumNitrateMaterial.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate potassium-nitrate material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-END End-dimension extension (D122; renumbers the void
         // predeclared D103). Placeholder shape family: the legacy
         // SET_INGOT_MACHINE_ORES/SET_SHINY/SET_LAPIS shape sets are not

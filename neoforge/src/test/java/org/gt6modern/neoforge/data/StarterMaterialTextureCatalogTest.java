@@ -11,6 +11,7 @@ import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.PotassiumNitrateMaterial;
 import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
@@ -63,7 +64,12 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(188, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(189, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(
+            PotassiumNitrateMaterial.POTASSIUM_NITRATE,
+            StaticMaterialTextureSet.METALLIC,
+            "FFE6E6E6"
+        );
         assertProfile(
             org.gt6modern.core.material.FluoriteMaterials.WHITE,
             StaticMaterialTextureSet.METALLIC,

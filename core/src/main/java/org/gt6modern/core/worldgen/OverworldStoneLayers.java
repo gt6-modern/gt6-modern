@@ -52,14 +52,14 @@ import org.gt6modern.core.registry.NamespacedId;
  * four material-ready clean-install fallback shares at L303-L306; the
  * deferred to the complete list, D093). The Granite remainder audit corrects
  * clean-install-ready fallback shares at L343 and L358. Other bare mod-host
- *
+ * entries remain deferred.
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
  * applied at construction exactly like the task 8 tables. The granite
  * sulfur/nitrate/lignite {@code setNoDeep()} entries (L367/L369/L371) place
  * their Granite host as the stratum while carrying a distinct material
- * identity. This slice activates only the runtime-material-ready sulfur and
- * lignite entries; KNO3 remains deferred because it is not registered. Their
+ * identity. The potassium-nitrate runtime-material batch completes the
+ * clean-install three-entry run in exact L367/L369/L371 order. Their
  * legacy mNoDeep window substitution is owned by
  * {@link StoneLayerNoDeepSubstitution}.</p>
  */
@@ -260,7 +260,9 @@ public final class OverworldStoneLayers {
         // L367 Granite host, sulfur identity, explicit MIN sulfur_ore target;
         // setNoDeep. The target is intentionally not a stone-layer block.
         noDeepEntry("granite_sulfur", "sulfur", "granite"),
-        // L369 KNO3 nitrate setNoDeep remains deferred: material not registered.
+        // L369 Granite host, potassium-nitrate identity, setNoDeep. The legacy
+        // optional-MIN nitrate_ore target is not invented for a clean install.
+        noDeepEntry("granite_kno3", "potassium_nitrate", "granite"),
         // L371 Granite fallback host, Lignite identity, UB sedimentaryStone
         // host variant 4+8; setNoDeep. The fallback is Granite in a clean install.
         noDeepEntry("granite_lignite", "lignite", "granite"),

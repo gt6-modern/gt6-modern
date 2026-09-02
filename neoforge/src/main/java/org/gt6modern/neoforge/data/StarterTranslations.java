@@ -2604,6 +2604,9 @@ public final class StarterTranslations {
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";
             case "bismuth" -> "铋";
+            // T127G-MAT-KNO3-NODEEP: the T127H catalog already owns the
+            // reviewed term; this form-rendering switch must agree with it.
+            case "potassium_nitrate" -> "硝酸钾";
             // T127G-W-END (D122; renumbers the void predeclared D103): the
             // End-dimension material identities.
             case "naquadah" -> "钠克达";

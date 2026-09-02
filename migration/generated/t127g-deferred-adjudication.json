@@ -3687,7 +3687,7 @@
     },
     {
       "category": "stone-layer-nodeep",
-      "deferredBatch": "potassium-nitrate runtime material batch",
+      "decision": "T127G-MAT-KNO3-NODEEP",
       "id": "sl-nodeep-potassium-nitrate",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3695,9 +3695,8 @@
         "line": 369,
         "symbol": "StoneLayer setNoDeep MT.KNO3"
       },
-      "rationale": "The third adjacent mNoDeep layer remains deferred because MT.KNO3 / potassium_nitrate is cataloged but not registered in the modern runtime material set; D118 deliberately migrates only sulfur and lignite",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "potassium_nitrate"
+      "rationale": "T127G-MAT-KNO3-NODEEP: the runtime potassium_nitrate material completes the clean-install Granite-hosted sulfur/KNO3/lignite sequence and preserves the D118 initial/rolling DEEPSLATE sentinel semantics without inventing a nitrate stone-layer block",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "optional-biome-compat",
@@ -3903,10 +3902,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 2,
-      "DEFERRED-MATERIAL": 17,
+      "DEFERRED-MATERIAL": 16,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 66,
+      "MIGRATED_NOW": 67,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221

@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(1128, entries.size()); // stone-site materials + fluorite forms
-        assertEquals(1128, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1134, entries.size()); // current baseline +6 KNO3 forms
+        assertEquals(1134, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -36,6 +36,9 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:aluminium_tiny_dust"));
         assertTrue(hasId(entries, "gt6modern:efrine_ore"));
         assertTrue(hasId(entries, "gt6modern:efrine_dust"));
+        assertTrue(hasId(entries, "gt6modern:potassium_nitrate_ore"));
+        assertTrue(hasId(entries, "gt6modern:potassium_nitrate_dust"));
+        assertFalse(hasId(entries, "gt6modern:potassium_nitrate_ingot"));
         assertFalse(hasId(entries, "gt6modern:efrine_ingot"));
         assertTrue(hasId(entries, "gt6modern:brown_aventurine_ore"));
         assertTrue(hasId(entries, "gt6modern:green_aventurine_tiny_dust"));
