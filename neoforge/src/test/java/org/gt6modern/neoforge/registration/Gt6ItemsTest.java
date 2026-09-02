@@ -19,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1164, Gt6Items.materialFormItems().size());
+        assertEquals(1182, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -29,7 +29,7 @@ class Gt6ItemsTest {
         // + 14 endstone normal carriers (461 + 33 = 494).
         // The merged reviewed slices produce 122 alternate-host families and
         // 872 total host-aware ore BlockItems.
-        assertEquals(872, Gt6Items.oreBlockItems().size());
+        assertEquals(890, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;

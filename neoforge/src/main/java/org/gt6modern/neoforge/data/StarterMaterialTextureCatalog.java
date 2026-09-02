@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Tiger-Eye-A extension. Legacy SET_GLASS has no modern static
+        // shape family yet, so retain the reviewed D081 METALLIC placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Tiger-Eye-A material texture set: " + material.id()
+                );
+            }
+        }
         // T127G Balas Ruby/Spinel extension. SET_GEM_VERTICAL is not ported;
         // retain the reviewed D081 METALLIC presentation placeholder.
         for (org.gt6modern.core.material.Material material

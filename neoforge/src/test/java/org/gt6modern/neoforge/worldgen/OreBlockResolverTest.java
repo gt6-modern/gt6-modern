@@ -43,7 +43,7 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(122, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(125, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(AventurineBMaterials.values().stream()
@@ -52,6 +52,8 @@ class OreBlockResolverTest {
         assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeBMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeAMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {
             String path = material.value().path();

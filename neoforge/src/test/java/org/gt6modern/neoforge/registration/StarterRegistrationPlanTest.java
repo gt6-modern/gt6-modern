@@ -23,8 +23,8 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(1164, entries.size());
-        assertEquals(1164, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1182, entries.size());
+        assertEquals(1182, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
@@ -54,6 +54,9 @@ class StarterRegistrationPlanTest {
         assertTrue(hasId(entries, "gt6modern:hawk_s_eye_ore"));
         assertTrue(hasId(entries, "gt6modern:black_eye_crushed_tiny"));
         assertTrue(hasId(entries, "gt6modern:tiger_iron_dust"));
+        assertTrue(hasId(entries, "gt6modern:tiger_eye_ore"));
+        assertTrue(hasId(entries, "gt6modern:cat_s_eye_dust"));
+        assertTrue(hasId(entries, "gt6modern:dragon_eye_crushed_tiny"));
         assertFalse(hasId(entries, "gt6modern:hawk_s_eye_ingot"));
         assertTrue(hasId(entries, "gt6modern:bromargyrite_ore"));
         assertTrue(hasId(entries, "gt6modern:dioptase_crushed_tiny"));

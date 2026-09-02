@@ -748,8 +748,8 @@ along with the remaining Nether large-vein/floor/decor work, stay deferred.
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
 named by `WD.setSmallOre` without changing any catalog definition, Y band,
 amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 122 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union, for 244 alternate
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 125 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union, for 250 alternate
 carriers. Netherrack
 eligibility remains the reviewed 39-material D099/D100
 set, and End Stone eligibility remains the nine-material D122 set. Suspicious

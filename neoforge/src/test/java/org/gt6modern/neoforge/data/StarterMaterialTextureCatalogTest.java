@@ -20,6 +20,7 @@ import org.gt6modern.core.material.SpinelBalasMaterials;
 import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.core.material.ThermalProperties;
+import org.gt6modern.core.material.TigerEyeAMaterials;
 import org.gt6modern.core.material.TigerEyeBMaterials;
 import org.junit.jupiter.api.Test;
 
@@ -66,7 +67,10 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(194, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(197, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(TigerEyeAMaterials.TIGER_EYE, StaticMaterialTextureSet.METALLIC, "C88E743D");
+        assertProfile(TigerEyeAMaterials.CAT_S_EYE, StaticMaterialTextureSet.METALLIC, "C84D7451");
+        assertProfile(TigerEyeAMaterials.DRAGON_EYE, StaticMaterialTextureSet.METALLIC, "C8A45F53");
         assertProfile(AventurineBMaterials.BLACK, StaticMaterialTextureSet.METALLIC, "C8323232");
         assertProfile(AventurineBMaterials.BLUE, StaticMaterialTextureSet.METALLIC, "C843678A");
         assertProfile(AventurineBMaterials.RED, StaticMaterialTextureSet.METALLIC, "C8742E21");

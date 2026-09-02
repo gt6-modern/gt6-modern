@@ -138,6 +138,12 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G Tiger-Eye-A random-small-gem material-ready slice. Legacy
+        // MATERIAL_ARRAY ids 8430..8432 stay in legacy order at consumers;
+        // DomainRegistry continues to own registry sorting.
+        for (Material material : TigerEyeAMaterials.values()) {
+            registry.register(material);
+        }
         // T127G random-small-gem extension: Balas Ruby 8303 and Spinel 8326.
         for (Material material : SpinelBalasMaterials.values()) {
             registry.register(material);

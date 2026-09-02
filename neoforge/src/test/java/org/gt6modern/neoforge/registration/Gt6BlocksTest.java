@@ -61,7 +61,7 @@ class Gt6BlocksTest {
         // +9 endstone small, +14 endstone normal carriers.
         // The merged reviewed slices produce 122 alternate-host families and
         // 872 total host-aware ore blocks.
-        assertEquals(872, Gt6Blocks.oreBlocks().size());
+        assertEquals(890, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -103,9 +103,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(122, families.stream()
+        assertEquals(125, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(122, families.stream()
+        assertEquals(125, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -258,7 +258,7 @@ class Gt6BlocksTest {
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188; T127G-MC-TREE-GROWTH adds nine
         // dedicated tree saplings on top (3_339 + 9).
-        assertEquals(3_484, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(3_502, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID
