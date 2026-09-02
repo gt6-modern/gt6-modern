@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -66,11 +67,12 @@ import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
  * legacy {@code placeBlock} failure. Biome groups match through the
  * {@code gt6modern:stone_layer_biomes/<group>} tags.</p>
  *
- * <p>T127G-W-D3 activates the runtime-material-ready sulfur and lignite
+ * <p>T127G-W-D3 first activated the runtime-material-ready sulfur and lignite
  * {@code mNoDeep} entries. The initial seven stratum-window slots substitute
  * them with vanilla Deepslate unconditionally; rolling slots substitute only
- * when their candidate Y is below 24. KNO3 remains deferred because it is not
- * registered. Still deferred: the remaining layer entries
+ * when their candidate Y is below 24. The KNO3 runtime-material batch adds the
+ * intervening potassium-nitrate entry with the same clean-install Granite host
+ * and substitution path. Still deferred: the remaining layer entries
  * (komatiite/kimberlite/schist tails, the null-host Stone-family and
  * mod-hosted entries without migrated rock materials), the remaining layer
  * tails, and config gating. The 1/128 surface indicator-rock
@@ -315,20 +317,31 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         MaterialId material,
         boolean small
     ) {
-        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
-        if (hostRock == null) {
-            return false;
-        }
-        var state = small
-            ? resolver.resolveSmall(material, hostRock)
-            : resolver.resolve(material, hostRock);
-        if (state.isEmpty() || state.get().getBlock() == host.getBlock()) {
+        Optional<BlockState> state = resolveOreTarget(resolver, host, material, small);
+        if (state.isEmpty()) {
             // Legacy placeBlock failure (missing (stone, material) ore
             // family): fall through to the next site.
             return false;
         }
         return level.ensureCanWrite(target)
             && level.setBlock(target, state.get(), Block.UPDATE_CLIENTS);
+    }
+
+    /** Production-used host/small-lane resolver, exposed package-locally for exact tests. */
+    static Optional<BlockState> resolveOreTarget(
+        OreBlockResolver resolver,
+        BlockState host,
+        MaterialId material,
+        boolean small
+    ) {
+        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
+        if (hostRock == null) {
+            return Optional.empty();
+        }
+        Optional<BlockState> state = small
+            ? resolver.resolveSmall(material, hostRock)
+            : resolver.resolve(material, hostRock);
+        return state.filter(candidate -> candidate.getBlock() != host.getBlock());
     }
 
     private static boolean replaceLayerStone(

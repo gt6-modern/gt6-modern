@@ -127,7 +127,7 @@ class LimestoneStoneLayerRemainderCatalogTest {
     @Test
     void runtimeMaterialReadinessMatchesTheTwoDeferredRows() {
         var registry = StarterMaterials.createRegistry();
-        assertTrue(registry.get(MaterialId.gt6Modern("dolomite")).isEmpty());
+        assertTrue(registry.get(MaterialId.gt6Modern("dolomite")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("bone")).isEmpty());
 
         Set<String> migratedInlineMaterials = LimestoneStoneLayerRemainderCatalog.inlineOres()
