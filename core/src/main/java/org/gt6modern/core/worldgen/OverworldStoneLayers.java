@@ -50,7 +50,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * 27-entry D096 slice. The L297-L336 Limestone remainder then restores the
  * four material-ready clean-install fallback shares at L303-L306; the
  * deferred to the complete list, D093). The Granite remainder audit corrects
- * clean-install-ready fallback shares at L343 and L358. Other bare mod-host *
+ * clean-install-ready fallback shares at L343 and L358. Other bare mod-host
+ * entries remain deferred.
  * <p>Inline ore tables are verbatim: chance divisor (U/n), legacy Y band,
  * biome groups; the D092 remap {@code y' = y - 64} (bottom clamp -60) is
  * applied at construction exactly like the task 8 tables. The granite

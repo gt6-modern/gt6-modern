@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 7 (D093) + task 9 (D096) + W-D3 plus the chalky remainder: the
- * 48-entry Overworld stone-layer * slice locked as a two-slice concatenation with per-family legacy order
+ * 48-entry Overworld stone-layer slice locked as a two-slice concatenation with per-family legacy order
  * kept inside each slice, plus regression locks for the verbatim legacy
  * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
  */
@@ -28,7 +28,8 @@ class OverworldStoneLayersTest {
         // I-2 adds limestone_sedimentary_5/L299). The composite is a
         // two-slice concatenation, not the absolute legacy list order
         // (review M-1).
-        assertEquals(48, layers.size());        assertEquals(
+        assertEquals(48, layers.size());
+        assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
                 "granite_black", "granite_black_igneous_9", "granite_red", "granite_red_min_granite", "diorite",
@@ -167,12 +168,14 @@ class OverworldStoneLayersTest {
             for (int z = 0; z < 256; z += 3) {
                 for (int y = -60; y < 128; y += 5) {
                     int index = noise.index(x, y, z, layerCount);
-                    assertTrue(index >= 0 && index < layerCount, () -> "index out of bounds: " + index);                    reached.add(index);
+                    assertTrue(index >= 0 && index < layerCount, () -> "index out of bounds: " + index);
+                    reached.add(index);
                 }
             }
         }
         assertEquals(
-            java.util.stream.IntStream.range(0, layerCount)                .boxed()
+            java.util.stream.IntStream.range(0, layerCount)
+                .boxed()
                 .collect(java.util.stream.Collectors.toSet()),
             reached
         );
@@ -218,7 +221,8 @@ class OverworldStoneLayersTest {
         StoneLayerNoise noise = new StoneLayerNoise(602214076000L, 0);
         Set<Integer> bands = new HashSet<>();
         for (int y = -60; y < 128; y++) {
-            bands.add(noise.index(1024, y, 1024, 36));        }
+            bands.add(noise.index(1024, y, 1024, 36));
+        }
         Set<Integer> columnBands = Set.copyOf(bands);
         assertTrue(columnBands.size() >= 2, () -> "column shows no strata: " + columnBands);
     }
