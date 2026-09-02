@@ -2484,6 +2484,14 @@ public final class StarterTranslations {
             case "pink_diamond" -> "粉红钻石";
             case "brown_limonite" -> "褐铁矿";
             case "yellow_limonite" -> "沼铁矿"; // legacy "BogIron" alias, MT.java L3741
+            // T127G-MAT-STONE-SITES reviewed material/form families. These
+            // terms match the existing ore-block translation catalog above.
+            case "bromargyrite" -> "溴银矿";
+            case "dioptase" -> "透视石";
+            case "dolomite" -> "白云石";
+            case "phosphorite" -> "磷块岩";
+            case "red_phosphorus" -> "红磷";
+            case "alexandrite" -> "变石";
             // T127G task 9 inline-site primaries (D096). Plain Sapphire and
             // BlueSapphire are distinct legacy materials that both render as
             // 蓝宝石; 纯蓝宝石 disambiguates the plain one in the modern ids.
@@ -2560,6 +2568,17 @@ public final class StarterTranslations {
             case "black_eye" -> "黑龙之眼";
             case "hawk_s_eye" -> "鹰眼石";
             case "tiger_iron" -> "虎铁石";
+            // T127G fluorite random-small-gem family.
+            case "fluorite" -> "萤石";
+            case "red_fluorite" -> "红萤石";
+            case "pink_fluorite" -> "粉红萤石";
+            case "blue_fluorite" -> "蓝萤石";
+            case "green_fluorite" -> "绿萤石";
+            case "black_fluorite" -> "黑萤石";
+            case "white_fluorite" -> "白萤石";
+            case "yellow_fluorite" -> "黄萤石";
+            case "orange_fluorite" -> "橙萤石";
+            case "magenta_fluorite" -> "品红萤石";
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
@@ -2568,6 +2587,10 @@ public final class StarterTranslations {
             case "black_aventurine" -> "黑砂金石";
             case "blue_aventurine" -> "蓝砂金石";
             case "red_aventurine" -> "红砂金石";
+            // T127G-MAT-RANDOM-GEM-SPINEL-BALAS: reviewed T127H terms
+            // already present in the complete-catalog translation path.
+            case "balas_ruby" -> "巴拉斯红宝石";
+            case "spinel" -> "尖晶石";
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
@@ -2589,6 +2612,9 @@ public final class StarterTranslations {
             // so their ore-family item names now resolve through this switch.
             case "zinc" -> "锌";
             case "bismuth" -> "铋";
+            // T127G-MAT-KNO3-NODEEP: the T127H catalog already owns the
+            // reviewed term; this form-rendering switch must agree with it.
+            case "potassium_nitrate" -> "硝酸钾";
             // T127G-W-END (D122; renumbers the void predeclared D103): the
             // End-dimension material identities.
             case "naquadah" -> "钠克达";

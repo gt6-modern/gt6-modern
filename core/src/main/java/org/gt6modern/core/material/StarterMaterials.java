@@ -138,6 +138,10 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        // T127G random-small-gem extension: Balas Ruby 8303 and Spinel 8326.
+        for (Material material : SpinelBalasMaterials.values()) {
+            registry.register(material);
+        }
         // T127G random-gem extension: values() is locked to the legacy
         // numeric-id order Jade 8321 -> Onyx Red 8415 -> Onyx Black 8416.
         for (Material material : OnyxJadeMaterials.values()) {
@@ -160,6 +164,10 @@ public final class StarterMaterials {
         for (Material material : TigerEyeBMaterials.values()) {
             registry.register(material);
         }
+        // T127G fluorite random-small-gem family: legacy ids 8436..8444 and 9215.
+        for (Material material : FluoriteMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
         // still-missing pure-Nether primaries (Efrine is in SmallOreMaterials).
         for (Material material : NetherBedrockOreMaterials.values()) {
@@ -172,6 +180,11 @@ public final class StarterMaterials {
         // T127G task 8 stone-layer ore extension (D094): W-F2 deepslate
         // special-table and interface conversion-ore primaries.
         for (Material material : StoneLayerOreMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G-MAT-KNO3-NODEEP: unlocks the clean-install Granite-hosted
+        // potassium-nitrate mNoDeep layer without adding a nitrate rock family.
+        for (Material material : PotassiumNitrateMaterial.values()) {
             registry.register(material);
         }
         // T127G-W-END End-dimension extension (D122; renumbers the void

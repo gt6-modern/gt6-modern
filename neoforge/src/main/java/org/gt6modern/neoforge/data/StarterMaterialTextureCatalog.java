@@ -191,6 +191,26 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Balas Ruby/Spinel extension. SET_GEM_VERTICAL is not ported;
+        // retain the reviewed D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G fluorite family uses the established METALLIC placeholder for
+        // the unported legacy ruby-shape texture set.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.FluoriteMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate fluorite material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material
@@ -274,6 +294,17 @@ public final class StarterMaterialTextureCatalog {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
                     "Duplicate stone-layer-ore material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G-MAT-KNO3-NODEEP. SET_FINE is not yet a modern static shape
+        // family, so this batch follows the existing material-extension
+        // placeholder policy and uses METALLIC without changing core color.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.PotassiumNitrateMaterial.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate potassium-nitrate material texture set: " + material.id()
                 );
             }
         }
