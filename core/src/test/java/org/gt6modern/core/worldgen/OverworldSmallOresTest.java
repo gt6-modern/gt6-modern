@@ -91,9 +91,6 @@ class OverworldSmallOresTest {
         }
         // The 33 not-yet-registered GEN_GEMS flag materials (of the
         // 61-material legacy flag census; jasper/tigereye/aventurine/
-        // 61-material legacy flag census; jasper/tigereye/fluorite/others)
-        // stay deferred, ruled per-material in
-        // 61-material legacy flag census; tigereye/aventurine/
         // fluorite/others) stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json (D098).
 

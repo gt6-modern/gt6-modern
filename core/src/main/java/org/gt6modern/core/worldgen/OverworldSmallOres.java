@@ -38,8 +38,6 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
  * 61-material legacy flag census, 28 now registered;
  * jasper/tigereye/aventurine/fluorite/others) are ruled in
- * jasper/tigereye/fluorite/others) are ruled in
- * tigereye/aventurine/fluorite/others) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
  */
