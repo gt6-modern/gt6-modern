@@ -19,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1048, Gt6Items.materialFormItems().size()); // +18 Tiger-Eye-A forms
+        assertEquals(1182, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -27,14 +27,9 @@ class Gt6ItemsTest {
         // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
         // D122 (W-END) adds 10 family hosts + 9 endstone small
         // + 14 endstone normal carriers (461 + 33 = 494).
-        // Jade/Onyx add 12 normal/small stone-host carriers, then the
-        // alternate-host closure adds 194 gravel/sand carriers for the
-        // 97-material SMALL_ORE producer union: 506 + 194 = 700.
-        assertEquals(772, Gt6Items.oreBlockItems().size());
-        // Aventurine-A adds 18 host-aware ore block items in total.
-        // Warm Jasper raises the active producer union to 97 and contributes
-        // 18 total host-aware ore blocks/items: 682 + 18 = 700.
-        assertEquals(772, Gt6Items.oreBlockItems().size());
+        // The merged reviewed slices produce 122 alternate-host families and
+        // 872 total host-aware ore BlockItems.
+        assertEquals(890, Gt6Items.oreBlockItems().size());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;

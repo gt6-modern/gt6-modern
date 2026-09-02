@@ -144,6 +144,10 @@ public final class StarterMaterials {
         for (Material material : TigerEyeAMaterials.values()) {
             registry.register(material);
         }
+        // T127G random-small-gem extension: Balas Ruby 8303 and Spinel 8326.
+        for (Material material : SpinelBalasMaterials.values()) {
+            registry.register(material);
+        }
         // T127G random-gem extension: values() is locked to the legacy
         // numeric-id order Jade 8321 -> Onyx Red 8415 -> Onyx Black 8416.
         for (Material material : OnyxJadeMaterials.values()) {
@@ -153,6 +157,10 @@ public final class StarterMaterials {
         for (Material material : AventurineAMaterials.values()) {
             registry.register(material);
         }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-B: legacy ids 8449-8451.
+        for (Material material : AventurineBMaterials.values()) {
+            registry.register(material);
+        }
         // T127G warm Jasper batch: the three SET_GLASS random-small-gem identities.
         for (Material material : WarmJasperMaterials.values()) {
             registry.register(material);
@@ -160,6 +168,10 @@ public final class StarterMaterials {
         // T127G deferred tiger-eye batch B: the legacy ids 8433..8435
         // RANDOM_SMALL_GEM_ORE carriers.
         for (Material material : TigerEyeBMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G fluorite random-small-gem family: legacy ids 8436..8444 and 9215.
+        for (Material material : FluoriteMaterials.values()) {
             registry.register(material);
         }
         // T127G-W-I2 Nether bedrock-ore extension (D100): the five
@@ -174,6 +186,11 @@ public final class StarterMaterials {
         // T127G task 8 stone-layer ore extension (D094): W-F2 deepslate
         // special-table and interface conversion-ore primaries.
         for (Material material : StoneLayerOreMaterials.values()) {
+            registry.register(material);
+        }
+        // T127G-MAT-KNO3-NODEEP: unlocks the clean-install Granite-hosted
+        // potassium-nitrate mNoDeep layer without adding a nitrate rock family.
+        for (Material material : PotassiumNitrateMaterial.values()) {
             registry.register(material);
         }
         // T127G-W-END End-dimension extension (D122; renumbers the void

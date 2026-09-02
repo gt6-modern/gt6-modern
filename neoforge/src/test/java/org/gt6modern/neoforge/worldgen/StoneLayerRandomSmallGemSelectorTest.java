@@ -32,13 +32,11 @@ class StoneLayerRandomSmallGemSelectorTest {
             );
         }
 
-        // The five gem slices expand the candidate list; the seeded
-        // gate-hit trace follows the merged legacy-id order (re-recorded on
-        // the merged tree).
+        // The merged gem slices, including fluorite, expand the candidate
+        // list; the seeded gate-hit trace follows the merged legacy-id order.
         assertEquals(List.of(
-            "onyx_red", "hawk_s_eye", "andradite", "orange_sapphire",
-            "green_aventurine", "cat_s_eye", "bixbite", "heliodor",
-            "sapphire", "uvarovite"
+            "cat_s_eye", "red_fluorite", "emerald", "amethyst", "red_jasper",
+            "yellow_aventurine", "green_sapphire", "fluorite", "tanzanite", "green_sapphire"
         ), hits);
     }
 }

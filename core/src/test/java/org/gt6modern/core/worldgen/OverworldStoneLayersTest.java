@@ -8,12 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.FluoriteMaterials;
+import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 7 (D093) + task 9 (D096) + W-D3 plus the chalky remainder: the
- * 47-entry Overworld stone-layer
- * slice locked as a two-slice concatenation with per-family legacy order
+ * 48-entry Overworld stone-layer slice locked as a two-slice concatenation with per-family legacy order
  * kept inside each slice, plus regression locks for the verbatim legacy
  * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
  */
@@ -29,7 +30,7 @@ class OverworldStoneLayersTest {
         // I-2 adds limestone_sedimentary_5/L299). The composite is a
         // two-slice concatenation, not the absolute legacy list order
         // (review M-1).
-        assertEquals(47, layers.size());
+        assertEquals(48, layers.size());
         assertEquals(
             List.of(
                 "basalt", "andesite", "marble", "limestone",
@@ -44,7 +45,7 @@ class OverworldStoneLayersTest {
                 "limestone_chsl", "limestone_sedimentary_0",
                 "limestone_primary", "limestone_tungsten",
                 "granite_black_primary", "granite_red_primary",
-                "granite_sulfur", "granite_lignite",
+                "granite_sulfur", "granite_kno3", "granite_lignite",
                 "granite_topaz", "granite_apatite",
                 "diorite_primary", "diorite_sapphire", "diorite_nickel",
                 "marble_talc", "marble_rc", "marble_pr_exploration",
@@ -111,6 +112,34 @@ class OverworldStoneLayersTest {
         StoneLayerDefinition basaltHbm = byId("basalt_hbm");
         // L238 Asbestos U16 16-48 -> [-48, -16]
         assertSite(basaltHbm.inlineSites().get(0), "asbestos", 16, -48, -16, 0);
+        // L239 FluoriteWhite U16 0-48 -> [-60, -16]. Keep the material
+        // identity canonical: legacy's name maps to modern white_fluorite.
+        StoneLayerOreSite whiteFluorite = basaltHbm.inlineSites().get(1);
+        assertSite(whiteFluorite, "white_fluorite", 16, -60, -16, 0);
+        assertEquals(FluoriteMaterials.WHITE.id(), whiteFluorite.material());
+        assertEquals(
+            FluoriteMaterials.WHITE,
+            StarterMaterials.createRegistry().require(whiteFluorite.material())
+        );
+        // L240 S U8 0-32 -> [-60, -32]; the insertion preserves legacy order.
+        assertSite(basaltHbm.inlineSites().get(2), "sulfur", 8, -60, -32, 0);
+
+        assertSite(byId("andesite_igneous_3").inlineSites().get(0),
+            "bromargyrite", 8, -60, -32, 0);
+        assertSite(byId("marble_ub").inlineSites().get(1),
+            "dioptase", 64, -40, -16, 1, StoneLayerBiomeGroup.MOUNTAINS);
+        assertSite(byId("granite_apatite").inlineSites().get(2),
+            "phosphorite", 24, -24, -8, 0);
+        assertSite(byId("granite_apatite").inlineSites().get(3),
+            "red_phosphorus", 24, -20, -12, 0);
+        assertSite(byId("diorite_nickel").inlineSites().get(5),
+            "alexandrite", 64, -40, -16, 1, StoneLayerBiomeGroup.JUNGLE);
+
+        StoneLayerDefinition dolomite = byId("limestone_sedimentary_5");
+        assertEquals("gt6modern:dolomite", dolomite.material().toString());
+        assertEquals("gt6modern:limestone", dolomite.stoneBlock().toString());
+        assertEquals("gt6modern:deepslate_limestone", dolomite.deepslateBlock().toString());
+        assertFalse(dolomite.noDeep());
 
         // Every task-9 site carries generateIndicators = T (the legacy
         // 4-arg inline constructor, StoneLayerOres.java L50-52).
@@ -124,23 +153,22 @@ class OverworldStoneLayersTest {
     @Test
     void migratedInlineSiteCountMatchesTheLegacySlice() {
         // Sites per migrated entry, counted from Loader_Worldgen.java:
-        // basalt_hbm 2 (fluorite_white deferred), basalt_igneous_5 3,
-        // basalt_primary 4, andesite_igneous_3 0 (bromargyrite deferred),
-        // andesite_primary 2, marble_ub 1 (dioptase deferred),
+        // basalt_hbm 3 (L239 white_fluorite activated), basalt_igneous_5 3,
+        // basalt_primary 4, andesite_igneous_3 1,
+        // andesite_primary 2, marble_ub 2,
         // marble_primary 6, limestone_sedimentary_5 0 (bone deferred,
         // fix-round I-2), limestone_chsl 1, limestone_sedimentary_0 3,
         // limestone_primary 9, limestone_tungsten 9,
         // granite_black_primary 10, granite_red_primary 5,
-        // granite_topaz 2, granite_apatite 2 (phosphorite/red phosphorus
-        // deferred), diorite_primary 0, diorite_sapphire 7,
-        // diorite_nickel 5 (alexandrite deferred).
-        assertEquals(2, byId("basalt_hbm").inlineSites().size());
+        // granite_topaz 2, granite_apatite 4, diorite_primary 0,
+        // diorite_sapphire 7, diorite_nickel 6.
+        assertEquals(3, byId("basalt_hbm").inlineSites().size());
         assertEquals(3, byId("basalt_igneous_5").inlineSites().size());
         assertEquals(4, byId("basalt_primary").inlineSites().size());
         assertEquals(0, byId("andesite_pfaa_0").inlineSites().size());
-        assertEquals(0, byId("andesite_igneous_3").inlineSites().size());
+        assertEquals(1, byId("andesite_igneous_3").inlineSites().size());
         assertEquals(2, byId("andesite_primary").inlineSites().size());
-        assertEquals(1, byId("marble_ub").inlineSites().size());
+        assertEquals(2, byId("marble_ub").inlineSites().size());
         assertEquals(6, byId("marble_primary").inlineSites().size());
         assertEquals(0, byId("limestone_sedimentary_5").inlineSites().size());
         assertEquals(1, byId("limestone_chsl").inlineSites().size());
@@ -150,14 +178,14 @@ class OverworldStoneLayersTest {
         assertEquals(10, byId("granite_black_primary").inlineSites().size());
         assertEquals(5, byId("granite_red_primary").inlineSites().size());
         assertEquals(2, byId("granite_topaz").inlineSites().size());
-        assertEquals(2, byId("granite_apatite").inlineSites().size());
+        assertEquals(4, byId("granite_apatite").inlineSites().size());
         assertEquals(0, byId("diorite_primary").inlineSites().size());
         assertEquals(7, byId("diorite_sapphire").inlineSites().size());
-        assertEquals(5, byId("diorite_nickel").inlineSites().size());
+        assertEquals(6, byId("diorite_nickel").inlineSites().size());
         int total = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(71, total);
+        assertEquals(77, total);
     }
 
     @Test

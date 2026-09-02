@@ -10,9 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.BedrockOreMaterials;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
+import org.gt6modern.core.material.SpinelBalasMaterials;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -41,13 +43,17 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(109, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(125, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        assertTrue(materials.containsAll(AventurineBMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
-        
-        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeBMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeAMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {
             String path = material.value().path();
@@ -62,6 +68,38 @@ class OreBlockResolverTest {
                 resolver.resolveSmall(material, Blocks.SAND.defaultBlockState())
                     .orElseThrow().getBlock(),
                 material.toString()
+            );
+        }
+    }
+
+    @Test
+    void balasRubyAndSpinelResolveAllFourVanillaSmallOreCarriers() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (var material : SpinelBalasMaterials.values()) {
+            String path = material.id().value().path();
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("gravel_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.GRAVEL).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("sand_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.SAND).orElseThrow().getBlock()
             );
         }
     }
