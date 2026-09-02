@@ -140,7 +140,7 @@ public final class BasalticStoneLayerRemainderCatalog {
         site(238, "asbestos", 16, 16, 48, "", "MD.HBM:tile.basalt_asbestos",
             SiteDisposition.ALREADY_MIGRATED),
         site(239, "white_fluorite", 16, 0, 48, "", "MD.HBM:tile.basalt_fluorite",
-            SiteDisposition.DEFERRED_MATERIAL),
+            SiteDisposition.ALREADY_MIGRATED),
         site(240, "sulfur", 8, 0, 32, "", "MD.HBM:tile.basalt_sulfur",
             SiteDisposition.ALREADY_MIGRATED),
         site(243, "bastnasite", 24, 24, 32, "", "",
