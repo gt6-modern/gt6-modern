@@ -240,18 +240,12 @@ class WorldgenAuditPolicyTest {
         // materials and platinum (ORE_FORMS extraTags) grow the family set
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
-        // Jade/Onyx, Aventurine-A, warm Jasper and tiger-eye B add ORE_FORMS
-        // host pairs plus small-ore pairs. Tiger-eye B adds 3 normal pairs +
-        // 3 small pairs (+12) and grows the producer union by 3 (+6 carriers).
-        // small-ore pairs (+12). The alternate-host closure derives from the
-        // complete active SMALL_ORE producer union: 77 small-catalog primaries
-        // plus 20 bedrock-only primaries add 194 gravel/sand carriers to the
-        // resulting baseline with tiger-eye B included. Unrelated ORE_FORMS materials
-        // remain absent.
-        // Six reviewed normal host pairs, six stone/deepslate small pairs,
-        // and Dioptase's gravel/sand alternate pair add 26 replacements.
+        // The merged gem, fluorite and stone-site slices bring the active
+        // SMALL_ORE producer union to 119 materials, hence 238 gravel/sand
+        // carriers. Together with their reviewed normal and small host pairs,
+        // the complete replacement set contains 854 block identities.
         org.junit.jupiter.api.Assertions.assertEquals(
-            842,
+            854,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

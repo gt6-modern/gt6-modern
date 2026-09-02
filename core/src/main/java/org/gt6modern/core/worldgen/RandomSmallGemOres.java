@@ -25,6 +25,7 @@ public final class RandomSmallGemOres {
     public static final List<MaterialId> MATERIALS = List.of(
         EMERALD,
         MaterialId.gt6Modern("ruby"),
+        MaterialId.gt6Modern("balas_ruby"),
         MaterialId.gt6Modern("sapphire"),
         MaterialId.gt6Modern("green_sapphire"),
         MaterialId.gt6Modern("topaz"),
@@ -38,6 +39,7 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("jade"),
         MaterialId.gt6Modern("aquamarine"),
         MaterialId.gt6Modern("morganite"),
+        MaterialId.gt6Modern("spinel"),
         MaterialId.gt6Modern("blue_sapphire"),
         MaterialId.gt6Modern("purple_sapphire"),
         MaterialId.gt6Modern("heliodor"),

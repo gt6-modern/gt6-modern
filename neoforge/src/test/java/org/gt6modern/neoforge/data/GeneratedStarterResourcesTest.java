@@ -43,6 +43,40 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void spinelBalasBatchHasAllReviewedCarriersAndBilingualNames() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Balas Ruby Ore", enUs.get("block.gt6modern.balas_ruby_ore").getAsString());
+        assertEquals("巴拉斯红宝石矿石", zhCn.get("block.gt6modern.balas_ruby_ore").getAsString());
+        assertEquals("Small Spinel Ore", enUs.get("block.gt6modern.small_spinel_ore").getAsString());
+        assertEquals("小尖晶石矿石", zhCn.get("block.gt6modern.small_spinel_ore").getAsString());
+
+        for (String material : new String[] {"balas_ruby", "spinel"}) {
+            for (String carrier : new String[] {
+                material + "_ore",
+                "deepslate_" + material + "_ore",
+                "small_" + material + "_ore",
+                "deepslate_small_" + material + "_ore",
+                "gravel_small_" + material + "_ore",
+                "sand_small_" + material + "_ore"
+            }) {
+                assertNotNull(loadJson("/assets/gt6modern/blockstates/" + carrier + ".json"));
+                assertNotNull(loadJson("/assets/gt6modern/models/block/" + carrier + ".json"));
+                assertNotNull(loadJson("/assets/gt6modern/models/item/" + carrier + ".json"));
+                JsonObject loot = loadJson(
+                    "/data/gt6modern/loot_table/blocks/" + carrier + ".json"
+                );
+                assertEquals(
+                    "gt6modern:" + carrier,
+                    loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                        .getAsJsonArray("entries").get(0).getAsJsonObject()
+                        .get("name").getAsString()
+                );
+            }
+        }
+    }
+
+    @Test
     void everyStarterRegistrationHasAnInventoryModel() throws IOException {
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             JsonObject model = loadJson(
@@ -184,8 +218,7 @@ class GeneratedStarterResourcesTest {
         // PR #48 R1: +3 per-id surface-water block keys (sea/river/dirty water).
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
-        // Potassium nitrate adds seven bilingual ore/material-form keys on the current baseline.
-        int expected = 6_876
+        int expected = 6_898
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

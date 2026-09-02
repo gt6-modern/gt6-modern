@@ -2761,32 +2761,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-spinel",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1389,
-        "symbol": "MT.Spinel"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Spinel') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "spinel"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-balasruby",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1390,
-        "symbol": "MT.BalasRuby"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Balas Ruby') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "balas_ruby"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-jasperblue",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3242,6 +3216,36 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "fluorite"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-balasruby",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-SPINEL-BALAS",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1390,
+        "symbol": "MT.BalasRuby"
+      },
+      "modernRef": "SpinelBalasMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "balas_ruby"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-spinel",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-SPINEL-BALAS",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1389,
+        "symbol": "MT.Spinel"
+      },
+      "modernRef": "SpinelBalasMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "spinel"
     },
     {
       "category": "flag-material",
@@ -3902,10 +3906,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 2,
-      "DEFERRED-MATERIAL": 16,
+      "DEFERRED-MATERIAL": 14,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 67,
+      "MIGRATED_NOW": 69,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221

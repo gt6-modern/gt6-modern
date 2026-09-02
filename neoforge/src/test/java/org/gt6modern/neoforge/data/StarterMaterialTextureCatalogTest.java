@@ -15,6 +15,7 @@ import org.gt6modern.core.material.PotassiumNitrateMaterial;
 import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.SpinelBalasMaterials;
 import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.core.material.ThermalProperties;
@@ -64,7 +65,9 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(189, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(191, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(SpinelBalasMaterials.BALAS_RUBY, StaticMaterialTextureSet.METALLIC, "7FFF6464");
+        assertProfile(SpinelBalasMaterials.SPINEL, StaticMaterialTextureSet.METALLIC, "7F006400");
         assertProfile(
             PotassiumNitrateMaterial.POTASSIUM_NITRATE,
             StaticMaterialTextureSet.METALLIC,

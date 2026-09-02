@@ -81,7 +81,7 @@ class BasalticStoneLayerRemainderCatalogTest {
         MaterialRegistry materials = StarterMaterials.createRegistry();
         assertTrue(has(materials, "basalt"));
         for (String missing : List.of(
-            "gabbro", "komatiite", "kimberlite", "spinel", "balas_ruby"
+            "gabbro", "komatiite", "kimberlite"
         )) {
             assertFalse(has(materials, missing), () -> "unexpected ready material: " + missing);
         }

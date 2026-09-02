@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1134, StarterMaterialFormTags.entries().size()); // current baseline + KNO3
+        assertEquals(1146, StarterMaterialFormTags.entries().size());
         assertEquals(
-            1134,
+            1146,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()

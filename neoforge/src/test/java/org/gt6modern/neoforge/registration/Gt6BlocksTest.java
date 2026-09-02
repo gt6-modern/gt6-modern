@@ -62,7 +62,7 @@ class Gt6BlocksTest {
         // Jade/Onyx add twelve stone/deepslate normal/small carriers. The
         // alternate-host closure adds 194 gravel/sand carriers for the
         // 97-material SMALL_ORE producer union: 506 + 194 = 700.
-        assertEquals(842, Gt6Blocks.oreBlocks().size()); // current baseline +2 KNO3
+        assertEquals(854, Gt6Blocks.oreBlocks().size());
         // Aventurine-A adds 12 stone/deepslate normal+small carriers and the
         // alternate-host closure grows to 194 gravel/sand carriers:
         // 494 + 12 + 194 = 700.
@@ -109,9 +109,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(117, families.stream()
+        assertEquals(119, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(117, families.stream()
+        assertEquals(119, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -264,7 +264,7 @@ class Gt6BlocksTest {
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188; T127G-MC-TREE-GROWTH adds nine
         // dedicated tree saplings on top (3_339 + 9).
-        assertEquals(3_454, Gt6Blocks.selfDroppingBlockIds().size()); // current baseline +2 KNO3
+        assertEquals(3_466, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID

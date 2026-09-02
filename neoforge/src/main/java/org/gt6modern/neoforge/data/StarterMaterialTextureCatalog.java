@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Balas Ruby/Spinel extension. SET_GEM_VERTICAL is not ported;
+        // retain the reviewed D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                );
+            }
+        }
         // T127G fluorite family uses the established METALLIC placeholder for
         // the unported legacy ruby-shape texture set.
         for (org.gt6modern.core.material.Material material

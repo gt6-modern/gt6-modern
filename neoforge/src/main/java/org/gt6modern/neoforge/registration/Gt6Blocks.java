@@ -1244,10 +1244,11 @@ public final class Gt6Blocks {
         // 736 + 18 = 754. The stone-site material slice adds six normal
         // stone/deepslate pairs, six small pairs, and Dioptase's gravel/sand
         // alternate pair (+26), while the fluorite slice adds 60 more:
-        // 754 + 26 + 60 = 840. Potassium nitrate adds one normal pair: 842.
-        if (ORE_BLOCKS.size() != 842) {
+        // 754 + 26 + 60 = 840. Potassium nitrate adds one normal pair (+2),
+        // and Balas Ruby/Spinel add two six-carrier families (+12): 854.
+        if (ORE_BLOCKS.size() != 854) {
             throw new IllegalStateException(
-                "Expected 842 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 854 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

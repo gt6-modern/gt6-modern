@@ -37,7 +37,7 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template and the 23 not-yet-registered GEN_GEMS flag materials (of the
+ * template and the 11 not-yet-registered GEN_GEMS flag materials (of the
  * 61-material legacy flag census) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
@@ -134,7 +134,7 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — the 38
+        // ascending order, appended after every fixed registration — the 50
         // registered flag materials migrate in that order (emerald 8301
         // first, garnets 9101-9135 last with almandine/andradite/grossular/
         // pyrope/spessartine/uvarovite in id order), so the appended order
@@ -147,10 +147,11 @@ public final class OverworldSmallOres {
         // Onyx Black 8416 at their global legacy-id positions; the merged
         // material slices add the jasper, tiger-eye, and aventurine families.
         // T127G-MAT-STONE-SITES adds Dioptase 8325 at its legacy-id position.
-        // The remaining 23 flag materials stay deferred, ruled per-material in
+        // The remaining 11 flag materials stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
+        smallOre("balas_ruby", -59, 186, 1, MaterialId.gt6Modern("balas_ruby")),
         smallOre("sapphire", -59, 186, 1, MaterialId.gt6Modern("sapphire")),
         smallOre("green_sapphire", -59, 186, 1, MaterialId.gt6Modern("green_sapphire")),
         smallOre("topaz", -59, 186, 1, MaterialId.gt6Modern("topaz")),
@@ -165,6 +166,7 @@ public final class OverworldSmallOres {
         smallOre("aquamarine", -59, 186, 1, MaterialId.gt6Modern("aquamarine")),
         smallOre("morganite", -59, 186, 1, MaterialId.gt6Modern("morganite")),
         smallOre("dioptase", -59, 186, 1, StoneLayerOreMaterials.DIOPTASE.id()),
+        smallOre("spinel", -59, 186, 1, MaterialId.gt6Modern("spinel")),
         smallOre("blue_sapphire", -59, 186, 1, MaterialId.gt6Modern("blue_sapphire")),
         smallOre("purple_sapphire", -59, 186, 1, MaterialId.gt6Modern("purple_sapphire")),
         smallOre("heliodor", -59, 186, 1, MaterialId.gt6Modern("heliodor")),

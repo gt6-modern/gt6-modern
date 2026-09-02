@@ -83,8 +83,8 @@ class T127gStoneSiteAdjudicationTest {
         assertTrue(customSlots.has("deferredBatch"));
 
         JsonObject summary = ledger.getAsJsonObject("summary").getAsJsonObject("byRuling");
-        assertEquals(67, summary.get("MIGRATED_NOW").getAsInt());
-        assertEquals(16, summary.get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(69, summary.get("MIGRATED_NOW").getAsInt());
+        assertEquals(14, summary.get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(2, summary.get("DEFERRED-MACHINE").getAsInt());
     }
 

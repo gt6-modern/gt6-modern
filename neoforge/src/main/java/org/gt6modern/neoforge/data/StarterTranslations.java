@@ -2583,6 +2583,10 @@ public final class StarterTranslations {
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
             case "nikolite" -> "尼古拉石";
+            // T127G-MAT-RANDOM-GEM-SPINEL-BALAS: reviewed T127H terms
+            // already present in the complete-catalog translation path.
+            case "balas_ruby" -> "巴拉斯红宝石";
+            case "spinel" -> "尖晶石";
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
             case "efrine" -> "艾弗林";
