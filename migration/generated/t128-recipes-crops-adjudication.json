@@ -1,0 +1,1222 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "t128-recipes-crops-adjudication",
+  "taskId": "T128-RCP-SRC-CROPS",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Crops.java",
+  "sourceFileSha256": "0b8cc4c0eaee0c58458486fe350693306141a8969ad54e7a2aa3296a7161b527",
+  "inventory": "migration/generated/legacy-inventory.json",
+  "recipeCatalog": "migration/generated/recipe-catalog.json",
+  "generatedBy": "tools/migration/scripts/generate-crops-adjudication.ps1",
+  "entryCount": 133,
+  "runtimeReadyCount": 0,
+  "terminalCount": 1,
+  "unchangedUnreviewedCount": 132,
+  "terminalSourceEntryKeys": [
+    "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-742-c32-addrecipe1-4124a7aed8c50674"
+  ],
+  "classificationCounts": {
+    "T128-CROPS/runtime-oredict-listener": 120,
+    "T128-CROPS/runtime-loop-context": 11,
+    "T128-CROPS/extractor-addreciplex-gap": 1,
+    "T128-CROPS/optional-harvestcraft-phase13": 1
+  },
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-49-c16-addrecipex-a7927b48fcdc6c55",
+      "sourceLine": 49,
+      "classification": "T128-CROPS/extractor-addreciplex-gap",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "missing",
+      "blockerEvidence": "The T120 inventory sees the addRecipeX call, but recipe-catalog.json has no L49 row. The callback fires only after both cropVinteum and dustVinteum register and consumes the two first-registration stacks; no current rule DSL models that two-name listener or its registration-order identity, so this key remains UNREVIEWED.",
+      "unresolvedReason": "extractor-gap"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-52-c16-addrecipe1-9630cdf35a8399e7",
+      "sourceLine": 52,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-53-c16-addrecipe1-e8e5d8a1aaf00288",
+      "sourceLine": 53,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-57-c16-addrecipe1-ffc5936d4083f6c4",
+      "sourceLine": 57,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-58-c16-addrecipe1-bc348727eabc175e",
+      "sourceLine": 58,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-62-c16-addrecipe1-6c64d52e63dabdc2",
+      "sourceLine": 62,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-63-c16-addrecipe1-73c56e018a4d9b38",
+      "sourceLine": 63,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-64-c16-addrecipe1-a7bae5ad3b1711c5",
+      "sourceLine": 64,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-65-c16-addrecipe1-61176971cfb69534",
+      "sourceLine": 65,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-69-c16-addrecipe1-af592fe72260ac80",
+      "sourceLine": 69,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-70-c16-addrecipe1-115609c2ed2b6701",
+      "sourceLine": 70,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-76-c15-addrecipe1-888bba4a4bb6568c",
+      "sourceLine": 76,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-83-c20-addrecipe1-cdb4f30c59c31cc4",
+      "sourceLine": 83,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-86-c20-addrecipe1-01665af5116c9706",
+      "sourceLine": 86,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-94-c20-addrecipe1-8e1cd42f8517e2c5",
+      "sourceLine": 94,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-97-c20-addrecipe1-15499cf0f61b0615",
+      "sourceLine": 97,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-105-c20-addrecipe1-d8b3ea470974298c",
+      "sourceLine": 105,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-108-c20-addrecipe1-79772206ce30c6d1",
+      "sourceLine": 108,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-116-c20-addrecipe1-5efa5aa91166bae3",
+      "sourceLine": 116,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-119-c20-addrecipe1-b3f8524cf3b13a89",
+      "sourceLine": 119,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-121-c13-addrecipe1-16356127aecda9a3",
+      "sourceLine": 121,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-138-c13-addrecipe1-4151b94900a27abd",
+      "sourceLine": 138,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-145-c20-addrecipe1-fba03c46e20d7ac6",
+      "sourceLine": 145,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-148-c20-addrecipe1-d09b29db993d88cc",
+      "sourceLine": 148,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-158-c20-addrecipe1-328b7e0ca91c6bc3",
+      "sourceLine": 158,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-160-c20-addrecipe1-774f208a1fcbc37a",
+      "sourceLine": 160,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-166-c15-addrecipe1-b0c6b11d86a9414e",
+      "sourceLine": 166,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-167-c13-addrecipe1-462f382641f2b508",
+      "sourceLine": 167,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-174-c20-addrecipe1-45db97c1a122da5a",
+      "sourceLine": 174,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-176-c20-addrecipe1-11cdb5e89bca2075",
+      "sourceLine": 176,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-182-c15-addrecipe1-7d33867da0b31f50",
+      "sourceLine": 182,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-183-c13-addrecipe1-7565dc7bffa90304",
+      "sourceLine": 183,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-191-c20-addrecipe1-879b5deb4c076656",
+      "sourceLine": 191,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-193-c20-addrecipe1-a03e00a02ab57da7",
+      "sourceLine": 193,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-200-c15-addrecipe1-447034879fb864b5",
+      "sourceLine": 200,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-201-c13-addrecipe1-852a5da47299b13a",
+      "sourceLine": 201,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-208-c20-addrecipe1-386da058f5139761",
+      "sourceLine": 208,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-210-c20-addrecipe1-6c695988991ebe4a",
+      "sourceLine": 210,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-216-c15-addrecipe1-f5fbd3718e03dd83",
+      "sourceLine": 216,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-217-c13-addrecipe1-1e04cdd17a7e19e9",
+      "sourceLine": 217,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-224-c20-addrecipe1-551836f6ab03620a",
+      "sourceLine": 224,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-226-c20-addrecipe1-a9d4dc7b80354b59",
+      "sourceLine": 226,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-232-c15-addrecipe1-bf82b3b4a2fa7636",
+      "sourceLine": 232,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-233-c13-addrecipe1-3452673dd66a8dd0",
+      "sourceLine": 233,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-240-c20-addrecipe1-1512cd52c56bf28f",
+      "sourceLine": 240,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-242-c20-addrecipe1-1cb18192110e8bb9",
+      "sourceLine": 242,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-248-c15-addrecipe1-bf96b1c3e00ccd00",
+      "sourceLine": 248,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-249-c13-addrecipe1-baa30604ddb8347a",
+      "sourceLine": 249,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-258-c16-addrecipe1-98a48f583c62e2e0",
+      "sourceLine": 258,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-259-c16-addrecipe1-6411e4b2d7811b14",
+      "sourceLine": 259,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-263-c16-addrecipe1-ab12d3f5bf245110",
+      "sourceLine": 263,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-264-c16-addrecipe1-c419bd391d6b8471",
+      "sourceLine": 264,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-268-c16-addrecipe1-b486af991a574813",
+      "sourceLine": 268,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-269-c16-addrecipe1-cdb4c00d893cd365",
+      "sourceLine": 269,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-273-c16-addrecipe1-1408107bbe2bb4b9",
+      "sourceLine": 273,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-274-c16-addrecipe1-a823cc2da4a4f175",
+      "sourceLine": 274,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-278-c16-addrecipe1-f9870e92cacbc91d",
+      "sourceLine": 278,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-279-c16-addrecipe1-71536ad69f0a1efb",
+      "sourceLine": 279,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-283-c16-addrecipe1-a4ed92619926e97b",
+      "sourceLine": 283,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-284-c16-addrecipe1-5971003039c55420",
+      "sourceLine": 284,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-288-c16-addrecipe1-e589b26c8d868cae",
+      "sourceLine": 288,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-289-c16-addrecipe1-c219f716c0b91172",
+      "sourceLine": 289,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-294-c20-addrecipe1-267d94bdf257bb26",
+      "sourceLine": 294,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-295-c20-addrecipe1-0e31eb4676a0e3c8",
+      "sourceLine": 295,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-297-c20-addrecipe1-1c938bae7cf6c1ad",
+      "sourceLine": 297,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-298-c20-addrecipe1-33e323187b792f83",
+      "sourceLine": 298,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-303-c16-addrecipe1-f6bfb0a194677eec",
+      "sourceLine": 303,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-304-c16-addrecipe1-a258445057adeeab",
+      "sourceLine": 304,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-310-c20-addrecipe2-b6b7b849201d216e",
+      "sourceLine": 310,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-311-c20-addrecipe2-f84a3df8386e2e8d",
+      "sourceLine": 311,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-312-c20-addrecipe2-e72714ab8d7484ad",
+      "sourceLine": 312,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-316-c20-addrecipe2-0d1695efac9617aa",
+      "sourceLine": 316,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-317-c20-addrecipe2-316ca9f3c40d5a2e",
+      "sourceLine": 317,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-318-c20-addrecipe1-a4f5562a66e85c93",
+      "sourceLine": 318,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-319-c20-addrecipe1-c2dbd35f01acb83f",
+      "sourceLine": 319,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-323-c20-addrecipe1-7d2e43177783d836",
+      "sourceLine": 323,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-324-c20-addrecipe1-e5e69a8f3f9ac07c",
+      "sourceLine": 324,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-326-c20-addrecipe1-bf6d88d8c5c2da03",
+      "sourceLine": 326,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-327-c20-addrecipe1-23ef6eebd3fe7dfb",
+      "sourceLine": 327,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-336-c20-addrecipe1-7b429b5a7be38667",
+      "sourceLine": 336,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-337-c20-addrecipe1-3dc0193e064e39a1",
+      "sourceLine": 337,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-338-c20-addrecipe1-4ac17f2275a1fc8b",
+      "sourceLine": 338,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-341-c20-addrecipe1-f2e0b64e10ec8eee",
+      "sourceLine": 341,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-342-c20-addrecipe1-f75addd9c0546ba6",
+      "sourceLine": 342,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-377-c12-addrecipe1-47574bee41614ca0",
+      "sourceLine": 377,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-381-c13-addrecipe1-bc961963136d2f23",
+      "sourceLine": 381,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-385-c13-addrecipe1-185cac7608668264",
+      "sourceLine": 385,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-389-c13-addrecipe1-88a798068d0dbd61",
+      "sourceLine": 389,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-393-c13-addrecipe1-cedec0334d65a944",
+      "sourceLine": 393,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-456-c20-addrecipe1-aca9aae41d90bac6",
+      "sourceLine": 456,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-463-c20-addrecipe1-ee1a1146af72dee5",
+      "sourceLine": 463,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-477-c13-addrecipe2-ad2e21ff8d8a6e9b",
+      "sourceLine": 477,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-481-c13-addrecipe2-c723b5035d9f184b",
+      "sourceLine": 481,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-485-c13-addrecipe2-cdecf933c03f2677",
+      "sourceLine": 485,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-489-c13-addrecipe2-7fcb75bed63cc310",
+      "sourceLine": 489,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-493-c11-addrecipe1-bb736155e34e47fb",
+      "sourceLine": 493,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-637-c13-addrecipe2-0d563619dc23a03c",
+      "sourceLine": 637,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-716-c13-addrecipe1-6f41aa6fd01fed3b",
+      "sourceLine": 716,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-742-c32-addrecipe1-4124a7aed8c50674",
+      "sourceLine": 742,
+      "classification": "T128-CROPS/optional-harvestcraft-phase13",
+      "outcome": "PHASE_13_COMPAT",
+      "catalogStatus": "resolved",
+      "blockerEvidence": "The pinned row is guarded by MD.HaC.mLoaded, and both item input and item output are MD.HaC-owned identities. With HarvestCraft absent it registers nothing; the only GT6-owned dependencies are the already cataloged Drying map and distilled-water fluid. It is therefore isolated optional-mod integration, not missing base progression."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-746-c13-addrecipe1-718bb338dd0b30e4",
+      "sourceLine": 746,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-751-c13-addrecipe1-42df4f8d504dbb7d",
+      "sourceLine": 751,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-756-c13-addrecipe1-a32bef565e9affe5",
+      "sourceLine": 756,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-761-c13-addrecipe1-b55e1bcb1c9b9e85",
+      "sourceLine": 761,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-779-c13-addrecipe2-924d011b9f981562",
+      "sourceLine": 779,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-788-c13-addrecipe2-0962a82216418ff2",
+      "sourceLine": 788,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-797-c13-addrecipe2-1f735c2b2dffac24",
+      "sourceLine": 797,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-798-c16-addrecipe2-396b03c2666e4a57",
+      "sourceLine": 798,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-807-c13-addrecipe2-ad04353b9500401a",
+      "sourceLine": 807,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-808-c13-addrecipe2-fa7765f1479060fa",
+      "sourceLine": 808,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-810-c16-addrecipe2-5685632d8b264f4f",
+      "sourceLine": 810,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-817-c13-addrecipe2-019e5ace9b68b147",
+      "sourceLine": 817,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-819-c11-addrecipe1-006753b39dc09b79",
+      "sourceLine": 819,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-825-c13-addrecipe2-c0e925f08794a8a2",
+      "sourceLine": 825,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-827-c11-addrecipe1-916af426cc62aed5",
+      "sourceLine": 827,
+      "classification": "T128-CROPS/runtime-loop-context",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack and expands a runtime loop value (tWater, tMat or tFluid). Freezing one iteration would change listener expansion and registration order; current-main has no reviewed rule DSL with legacy-expansion parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "loop-context"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-831-c13-addrecipe2-8e8a94926290eefa",
+      "sourceLine": 831,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-837-c13-addrecipe2-bb5684320ca0fadf",
+      "sourceLine": 837,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-866-c16-addrecipe2-8aa8c529142ba6eb",
+      "sourceLine": 866,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-881-c20-addrecipe1-e376d8bdb57e94f2",
+      "sourceLine": 881,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-884-c20-addrecipe1-7d9e1989ac9b9f6a",
+      "sourceLine": 884,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-886-c20-addrecipe1-fe19879c405e116f",
+      "sourceLine": 886,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-887-c20-addrecipe1-b6104be68cd24249",
+      "sourceLine": 887,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-895-c20-addrecipe1-be250437ccabe5af",
+      "sourceLine": 895,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-898-c20-addrecipe1-101efcdf8f4de6cf",
+      "sourceLine": 898,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-900-c20-addrecipe1-f5320272ede7a499",
+      "sourceLine": 900,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-901-c20-addrecipe1-031ab0f47982cc46",
+      "sourceLine": 901,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-907-c20-addrecipe1-1be43db14ecc2526",
+      "sourceLine": 907,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-910-c20-addrecipe1-5ff7b4b6323b31e7",
+      "sourceLine": 910,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-912-c20-addrecipe1-48a77a7ae8a323cc",
+      "sourceLine": 912,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-913-c20-addrecipe1-323229a92d0f4bbb",
+      "sourceLine": 913,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-918-c20-addrecipe1-05e4ac711b13cea2",
+      "sourceLine": 918,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-921-c20-addrecipe1-9d7f2a68144cdeed",
+      "sourceLine": 921,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-923-c20-addrecipe1-96899498898beee3",
+      "sourceLine": 923,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-924-c20-addrecipe1-a5be6bb31f6b7502",
+      "sourceLine": 924,
+      "classification": "T128-CROPS/runtime-oredict-listener",
+      "outcome": "UNREVIEWED_BLOCKED",
+      "catalogStatus": "unresolved",
+      "blockerEvidence": "The call consumes aEvent.mStack inside an IOreDictListenerEvent callback. The concrete accepted stack and first-registration order exist only at runtime; current-main has no OreDict listener/tag rule DSL with expansion-parity proof, so the complete source entry remains UNREVIEWED.",
+      "unresolvedReason": "dynamic-argument"
+    }
+  ]
+}
