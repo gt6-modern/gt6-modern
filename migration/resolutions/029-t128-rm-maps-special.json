@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "batchId": "029-t128-rm-maps-special",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_COVERAGE",
+  "taskId": "T128-RCP-RM-MAPS-SPECIAL",
+  "domain": "RM.java special recipe-map identity replacement",
+  "runtimeReadyCount": 0,
+  "entries": [
+    {
+      "sourceEntryKey": "recipes/gt.recipe.scannervisuals-0989ac153ae34029",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:scanner_visuals",
+      "decision": "D075",
+      "evidence": "RM.java L142 defines ScannerVisuals as gt.recipe.scannervisuals. The T127E pure-core map vocabulary replaces the mutable legacy RecipeMapScannerVisuals object with the distinct stable StarterRecipeMaps.SCANNER_VISUALS identity gt6modern:scanner_visuals; this resolves identity only and does not claim any scanner recipe or runtime behavior.",
+      "testEvidence": [
+        "RmSpecialMapIdentityResolutionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:scanner_molecular",
+      "decision": "D075",
+      "evidence": "RM.java L143 defines ScannerMolecular as gt.recipe.scannermolecular. The T127E pure-core map vocabulary replaces the mutable legacy RecipeMapScannerMolecular object with the separate StarterRecipeMaps.SCANNER_MOLECULAR identity gt6modern:scanner_molecular; no molecular-scanner recipes or execution semantics are claimed.",
+      "testEvidence": [
+        "RmSpecialMapIdentityResolutionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.fusionreactor-8770b80b5bf986d7",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:fusion",
+      "decision": "D075",
+      "evidence": "RM.java L146 defines the Fusion Reactor map as gt.recipe.fusionreactor. The T127E map vocabulary preserves that machine binding through the stable semantic StarterRecipeMaps.FUSION identity gt6modern:fusion; this is only the map identity replacement and does not assert migrated fusion recipes, startup LU, or reactor runtime.",
+      "testEvidence": [
+        "RmSpecialMapIdentityResolutionTest"
+      ]
+    },
+    {
+      "sourceEntryKey": "recipes/gt.recipe.bedrockorelist-b91fba033decbd2e",
+      "resolution": "MODERN_REPLACEMENT",
+      "target": "gt6modern:bedrock_ore_list",
+      "decision": "D075",
+      "evidence": "RM.java L153 defines BedrockOreList as gt.recipe.bedrockorelist. The T127E pure-core map vocabulary replaces that mutable display-map object with the stable StarterRecipeMaps.BEDROCK_ORE_LIST identity gt6modern:bedrock_ore_list; this does not claim bedrock-drill recipes, listing contents, or executable processing.",
+      "testEvidence": [
+        "RmSpecialMapIdentityResolutionTest"
+      ]
+    }
+  ]
+}

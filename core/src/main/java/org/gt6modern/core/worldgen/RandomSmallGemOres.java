@@ -3,7 +3,9 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Objects;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.TigerEyeAMaterials;
 
 /**
  * T127G-W-F4: the random-small-gem fallback in the legacy stone-layer pass
@@ -25,6 +27,7 @@ public final class RandomSmallGemOres {
     public static final List<MaterialId> MATERIALS = List.of(
         EMERALD,
         MaterialId.gt6Modern("ruby"),
+        MaterialId.gt6Modern("balas_ruby"),
         MaterialId.gt6Modern("sapphire"),
         MaterialId.gt6Modern("green_sapphire"),
         MaterialId.gt6Modern("topaz"),
@@ -32,12 +35,14 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("tanzanite"),
         MaterialId.gt6Modern("red_jasper"),
         MaterialId.gt6Modern("peridot"),
+        MaterialId.gt6Modern("opal"),
         MaterialId.gt6Modern("amethyst"),
         MaterialId.gt6Modern("orange_sapphire"),
         MaterialId.gt6Modern("yellow_sapphire"),
         MaterialId.gt6Modern("jade"),
         MaterialId.gt6Modern("aquamarine"),
         MaterialId.gt6Modern("morganite"),
+        MaterialId.gt6Modern("spinel"),
         MaterialId.gt6Modern("blue_sapphire"),
         MaterialId.gt6Modern("purple_sapphire"),
         MaterialId.gt6Modern("heliodor"),
@@ -46,14 +51,31 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("maxixe"),
         MaterialId.gt6Modern("onyx_red"),
         MaterialId.gt6Modern("onyx_black"),
+        MaterialId.gt6Modern("amazonite"),
         MaterialId.gt6Modern("hawk_s_eye"),
         MaterialId.gt6Modern("black_eye"),
         MaterialId.gt6Modern("tiger_iron"),
+        MaterialId.gt6Modern("red_fluorite"),
+        MaterialId.gt6Modern("pink_fluorite"),
+        MaterialId.gt6Modern("blue_fluorite"),
+        MaterialId.gt6Modern("green_fluorite"),
+        MaterialId.gt6Modern("black_fluorite"),
+        MaterialId.gt6Modern("white_fluorite"),
+        MaterialId.gt6Modern("yellow_fluorite"),
+        MaterialId.gt6Modern("orange_fluorite"),
+        MaterialId.gt6Modern("magenta_fluorite"),
+        MaterialId.gt6Modern("fluorite"),
         MaterialId.gt6Modern("ocean_jasper"),
         MaterialId.gt6Modern("rainforest_jasper"),
+        TigerEyeAMaterials.TIGER_EYE.id(),
+        TigerEyeAMaterials.CAT_S_EYE.id(),
+        TigerEyeAMaterials.DRAGON_EYE.id(),
         MaterialId.gt6Modern("brown_aventurine"),
         MaterialId.gt6Modern("yellow_aventurine"),
         MaterialId.gt6Modern("green_aventurine"),
+        AventurineBMaterials.BLACK.id(),
+        AventurineBMaterials.BLUE.id(),
+        AventurineBMaterials.RED.id(),
         MaterialId.gt6Modern("almandine"),
         MaterialId.gt6Modern("andradite"),
         MaterialId.gt6Modern("grossular"),

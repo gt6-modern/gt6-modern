@@ -191,6 +191,36 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G Tiger-Eye-A extension. Legacy SET_GLASS has no modern static
+        // shape family yet, so retain the reviewed D081 METALLIC placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.TigerEyeAMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Tiger-Eye-A material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G Balas Ruby/Spinel extension. SET_GEM_VERTICAL is not ported;
+        // retain the reviewed D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.SpinelBalasMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Balas Ruby/Spinel material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G fluorite family uses the established METALLIC placeholder for
+        // the unported legacy ruby-shape texture set.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.FluoriteMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate fluorite material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material
@@ -212,6 +242,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-B. SET_GLASS is not ported yet;
+        // retain the established D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G warm Jasper slice. SET_GLASS is not a ported static shape
         // family, so these materials use the reviewed METALLIC placeholder.
         for (org.gt6modern.core.material.Material material
@@ -230,6 +270,17 @@ public final class StarterMaterialTextureCatalog {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
                     "Duplicate tiger-eye-B material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G deferred Opal/Amazonite random-gem slice. Exact legacy
+        // SET_OPAL/SET_LAPIS shapes are not yet ported, so presentation uses
+        // the existing D081 METALLIC placeholder while preserving core RGBA.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AmazoniteOpalMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Opal/Amazonite material texture set: " + material.id()
                 );
             }
         }
@@ -264,6 +315,17 @@ public final class StarterMaterialTextureCatalog {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
                     "Duplicate stone-layer-ore material texture set: " + material.id()
+                );
+            }
+        }
+        // T127G-MAT-KNO3-NODEEP. SET_FINE is not yet a modern static shape
+        // family, so this batch follows the existing material-extension
+        // placeholder policy and uses METALLIC without changing core color.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.PotassiumNitrateMaterial.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate potassium-nitrate material texture set: " + material.id()
                 );
             }
         }
