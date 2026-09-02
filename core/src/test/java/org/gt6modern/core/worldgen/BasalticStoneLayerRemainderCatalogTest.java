@@ -81,12 +81,12 @@ class BasalticStoneLayerRemainderCatalogTest {
         MaterialRegistry materials = StarterMaterials.createRegistry();
         assertTrue(has(materials, "basalt"));
         for (String missing : List.of(
-            "gabbro", "komatiite", "kimberlite", "spinel", "balas_ruby", "white_fluorite"
+            "gabbro", "komatiite", "kimberlite"
         )) {
             assertFalse(has(materials, missing), () -> "unexpected ready material: " + missing);
         }
         for (String readySite : List.of(
-            "magnesium_carbonate", "cinnabar", "redstone", "pyrite", "diamond"
+            "magnesium_carbonate", "cinnabar", "redstone", "pyrite", "diamond", "white_fluorite"
         )) {
             assertTrue(has(materials, readySite), () -> "missing ready material: " + readySite);
         }
@@ -104,13 +104,13 @@ class BasalticStoneLayerRemainderCatalogTest {
                 .map(BasalticStoneLayerRemainderCatalog.InlineSiteAudit::legacyLine)
                 .toList()
         );
-        assertEquals(9, countSites(
+        assertEquals(10, countSites(
             BasalticStoneLayerRemainderCatalog.SiteDisposition.ALREADY_MIGRATED
         ));
         assertEquals(5, countSites(
             BasalticStoneLayerRemainderCatalog.SiteDisposition.DEFERRED_WITH_HOST_LAYER
         ));
-        assertEquals(3, countSites(
+        assertEquals(2, countSites(
             BasalticStoneLayerRemainderCatalog.SiteDisposition.DEFERRED_MATERIAL
         ));
 

@@ -3,7 +3,9 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.AventurineAMaterials;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.LargeVeinMaterials;
@@ -11,6 +13,8 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
+import org.gt6modern.core.material.TigerEyeAMaterials;
 import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.material.BedrockOreMaterials;
@@ -20,8 +24,9 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
  * L800-L835 plus L848, the L875 nikolite entry (T127G task 11, D098: the
  * legacy gate '!MT.Nikolite.mHidden' is live in clean installs), and
- * (controller final ruling) the 28 registered GEN_GEMS loop expansions of
- * L878 in legacy-id-ascending order — 66 definitions in total, migrated for
+ * (controller final ruling plus the reviewed material slices) the 53
+ * registered GEN_GEMS loop expansions of L878 in legacy-id-ascending order —
+ * 91 definitions in total, migrated for
  * the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
@@ -35,11 +40,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template and the 33 not-yet-registered GEN_GEMS flag materials (of the
- * 61-material legacy flag census, 28 now registered;
- * jasper/tigereye/aventurine/fluorite/others) are ruled in
- * jasper/tigereye/fluorite/others) are ruled in
- * tigereye/aventurine/fluorite/others) are ruled in
+ * template and the 8 not-yet-registered GEN_GEMS flag materials (of the
+ * 61-material legacy flag census) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
  */
@@ -135,7 +137,7 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — the 28
+        // ascending order, appended after every fixed registration — the 53
         // registered flag materials migrate in that order (emerald 8301
         // first, garnets 9101-9135 last with almandine/andradite/grossular/
         // pyrope/spessartine/uvarovite in id order), so the appended order
@@ -145,19 +147,14 @@ public final class OverworldSmallOres {
         // (D098) adds the 5 already-registered materials sapphire 8304 /
         // topaz 8306 / blue_topaz 8307 / tanzanite 8308 / amethyst 8313 to
         // the task-6 20, and this batch inserts Jade 8321 / Onyx Red 8415 /
-        // Onyx Black 8416 at their global legacy-id positions; tiger-eye
-        // batch B adds ids 8433..8435 at their positions. The 33
-        // not-yet-registered flag materials
-        // (jasper/tigereye/aventurine/fluorite/others) stay deferred with
-        // the task-6 20; Aventurine-A adds brown 8446 / yellow 8447 / green
-        // 8448 after maxixe and before the garnets. The 33 not-yet-registered
-        // flag materials (jasper/tigereye/fluorite/others) stay deferred with
-        // the task-6 20; this batch adds Red/Ocean/Rainforest Jasper. The 33
-        // not-yet-registered flag materials (tigereye/aventurine/fluorite/others) stay deferred with
-        // their own future material batches, ruled per-material in
+        // Onyx Black 8416 at their global legacy-id positions; the merged
+        // material slices add the jasper, tiger-eye, and aventurine families.
+        // T127G-MAT-STONE-SITES adds Dioptase 8325 at its legacy-id position.
+        // The remaining 8 flag materials stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
+        smallOre("balas_ruby", -59, 186, 1, MaterialId.gt6Modern("balas_ruby")),
         smallOre("sapphire", -59, 186, 1, MaterialId.gt6Modern("sapphire")),
         smallOre("green_sapphire", -59, 186, 1, MaterialId.gt6Modern("green_sapphire")),
         smallOre("topaz", -59, 186, 1, MaterialId.gt6Modern("topaz")),
@@ -165,12 +162,15 @@ public final class OverworldSmallOres {
         smallOre("tanzanite", -59, 186, 1, MaterialId.gt6Modern("tanzanite")),
         smallOre("red_jasper", -59, 186, 1, WarmJasperMaterials.RED.id()),
         smallOre("peridot", -59, 186, 1, MaterialId.gt6Modern("peridot")),
+        smallOre("opal", -59, 186, 1, AmazoniteOpalMaterials.OPAL.id()),
         smallOre("amethyst", -59, 186, 1, MaterialId.gt6Modern("amethyst")),
         smallOre("orange_sapphire", -59, 186, 1, MaterialId.gt6Modern("orange_sapphire")),
         smallOre("yellow_sapphire", -59, 186, 1, MaterialId.gt6Modern("yellow_sapphire")),
         smallOre("jade", -59, 186, 1, OnyxJadeMaterials.JADE.id()),
         smallOre("aquamarine", -59, 186, 1, MaterialId.gt6Modern("aquamarine")),
         smallOre("morganite", -59, 186, 1, MaterialId.gt6Modern("morganite")),
+        smallOre("dioptase", -59, 186, 1, StoneLayerOreMaterials.DIOPTASE.id()),
+        smallOre("spinel", -59, 186, 1, MaterialId.gt6Modern("spinel")),
         smallOre("blue_sapphire", -59, 186, 1, MaterialId.gt6Modern("blue_sapphire")),
         smallOre("purple_sapphire", -59, 186, 1, MaterialId.gt6Modern("purple_sapphire")),
         smallOre("heliodor", -59, 186, 1, MaterialId.gt6Modern("heliodor")),
@@ -179,14 +179,33 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("amazonite", -59, 186, 1, AmazoniteOpalMaterials.AMAZONITE.id()),
         smallOre("hawk_s_eye", -59, 186, 1, MaterialId.gt6Modern("hawk_s_eye")),
         smallOre("black_eye", -59, 186, 1, MaterialId.gt6Modern("black_eye")),
         smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),
+        smallOre("red_fluorite", -59, 186, 1, MaterialId.gt6Modern("red_fluorite")),
+        smallOre("pink_fluorite", -59, 186, 1, MaterialId.gt6Modern("pink_fluorite")),
+        smallOre("blue_fluorite", -59, 186, 1, MaterialId.gt6Modern("blue_fluorite")),
+        smallOre("green_fluorite", -59, 186, 1, MaterialId.gt6Modern("green_fluorite")),
+        smallOre("black_fluorite", -59, 186, 1, MaterialId.gt6Modern("black_fluorite")),
+        smallOre("white_fluorite", -59, 186, 1, MaterialId.gt6Modern("white_fluorite")),
+        smallOre("yellow_fluorite", -59, 186, 1, MaterialId.gt6Modern("yellow_fluorite")),
+        smallOre("orange_fluorite", -59, 186, 1, MaterialId.gt6Modern("orange_fluorite")),
+        smallOre("magenta_fluorite", -59, 186, 1, MaterialId.gt6Modern("magenta_fluorite")),
+        smallOre("fluorite", -59, 186, 1, MaterialId.gt6Modern("fluorite")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
+        // MT.java L1409-L1411: ids 8430..8432 precede Aventurine-A ids
+        // 8446..8448. Cat's Eye uses the canonical cat_s_eye path.
+        smallOre("tiger_eye", -59, 186, 1, TigerEyeAMaterials.TIGER_EYE.id()),
+        smallOre("cat_s_eye", -59, 186, 1, TigerEyeAMaterials.CAT_S_EYE.id()),
+        smallOre("dragon_eye", -59, 186, 1, TigerEyeAMaterials.DRAGON_EYE.id()),
         smallOre("brown_aventurine", -59, 186, 1, AventurineAMaterials.BROWN.id()),
         smallOre("yellow_aventurine", -59, 186, 1, AventurineAMaterials.YELLOW.id()),
         smallOre("green_aventurine", -59, 186, 1, AventurineAMaterials.GREEN.id()),
+        smallOre("black_aventurine", -59, 186, 1, AventurineBMaterials.BLACK.id()),
+        smallOre("blue_aventurine", -59, 186, 1, AventurineBMaterials.BLUE.id()),
+        smallOre("red_aventurine", -59, 186, 1, AventurineBMaterials.RED.id()),
         smallOre("almandine", -59, 186, 1, MaterialId.gt6Modern("almandine")),
         smallOre("andradite", -59, 186, 1, MaterialId.gt6Modern("andradite")),
         smallOre("grossular", -59, 186, 1, MaterialId.gt6Modern("grossular")),
