@@ -10,9 +10,9 @@
     "fluidCatalog": "core/src/main/resources/org/gt6modern/core/fluid/generated/fluid-catalog.tsv"
   },
   "summary": {
-    "unreviewedTotal": 20854,
+    "unreviewedTotal": 20850,
     "machineDecided": 212,
-    "needsHuman": 20642,
+    "needsHuman": 20638,
     "bySuggestedTerminal": {
       "CANDIDATE_INTENTIONAL_DROP": 10,
       "CANDIDATE_MIGRATED": 8,
@@ -22,7 +22,7 @@
     "needsHumanByCategory": {
       "assets": 19304,
       "entities": 4,
-      "recipes": 1136,
+      "recipes": 1132,
       "worldgen": 198
     }
   },
@@ -137122,13 +137122,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.bedrockorelist-b91fba033decbd2e",
-      "category": "recipes",
-      "legacyId": "gt.recipe.bedrockorelist",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.blastfurnace-1579d4b3d2e20b29",
       "category": "recipes",
       "legacyId": "gt.recipe.blastfurnace",
@@ -137178,13 +137171,6 @@
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
-      "sourceEntryKey": "recipes/gt.recipe.fusionreactor-8770b80b5bf986d7",
-      "category": "recipes",
-      "legacyId": "gt.recipe.fusionreactor",
-      "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
       "sourceEntryKey": "recipes/gt.recipe.hammer-7753f0cac13f16f6",
       "category": "recipes",
       "legacyId": "gt.recipe.hammer",
@@ -137210,20 +137196,6 @@
       "category": "recipes",
       "legacyId": "gt.recipe.pressurewasher",
       "kind": "recipe-map:RecipeMap",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.scannermolecular-024b26443350d7df",
-      "category": "recipes",
-      "legacyId": "gt.recipe.scannermolecular",
-      "kind": "recipe-map:RecipeMapScannerMolecular",
-      "reason": "recipe map has no modern StarterRecipeMaps symbol match"
-    },
-    {
-      "sourceEntryKey": "recipes/gt.recipe.scannervisuals-0989ac153ae34029",
-      "category": "recipes",
-      "legacyId": "gt.recipe.scannervisuals",
-      "kind": "recipe-map:RecipeMapScannerVisuals",
       "reason": "recipe map has no modern StarterRecipeMaps symbol match"
     },
     {
