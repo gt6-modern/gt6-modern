@@ -62,13 +62,12 @@ class Gt6BlocksTest {
         // Jade/Onyx add twelve stone/deepslate normal/small carriers. The
         // alternate-host closure adds 194 gravel/sand carriers for the
         // 97-material SMALL_ORE producer union: 506 + 194 = 700.
-        assertEquals(766, Gt6Blocks.oreBlocks().size()); // +12 Balas Ruby/Spinel
+        assertEquals(854, Gt6Blocks.oreBlocks().size());
         // Aventurine-A adds 12 stone/deepslate normal+small carriers and the
         // alternate-host closure grows to 194 gravel/sand carriers:
         // 494 + 12 + 194 = 700.
         // Warm Jasper adds 12 stone/deepslate normal+small carriers; the
         // 97-material producer union adds 194 gravel/sand carriers: 506 + 194 = 700.
-        assertEquals(766, Gt6Blocks.oreBlocks().size()); // +12 Balas Ruby/Spinel
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -85,6 +84,7 @@ class Gt6BlocksTest {
             "stannite_ore", "deepslate_kesterite_ore", "tantalite_ore",
             "deepslate_columbite_ore", "sapphire_ore",
             "efrine_ore", "deepslate_efrine_ore",
+            "potassium_nitrate_ore", "deepslate_potassium_nitrate_ore",
             "brown_aventurine_ore", "deepslate_small_green_aventurine_ore",
             "netherrack_small_niter_ore", "netherrack_small_efrine_ore",
             "netherrack_small_cinnabar_ore",
@@ -109,9 +109,9 @@ class Gt6BlocksTest {
     @Test
     void alternateSmallOreFamiliesHaveExactCountsOrderAndPhysicalProperties() {
         var families = StarterOreBlockFamilies.entries();
-        assertEquals(108, families.stream()
+        assertEquals(119, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasGravelSmallOre).count());
-        assertEquals(108, families.stream()
+        assertEquals(119, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasSandSmallOre).count());
         assertEquals(39, families.stream()
             .filter(StarterOreBlockFamilies.Family::hasNetherrackSmallOre).count());
@@ -200,6 +200,9 @@ class Gt6BlocksTest {
         assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "lignite")
         ));
+        assertFalse(Gt6Blocks.stoneLayerBlocks().containsKey(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "potassium_nitrate")
+        ));
         for (String path : new String[] {
             "copper_ore", "deepslate_copper_ore"
         }) {
@@ -261,7 +264,7 @@ class Gt6BlocksTest {
         // The 40 review-fix gravel/sand carriers are self-dropping, raising
         // the alt-host total from 148 to 188; T127G-MC-TREE-GROWTH adds nine
         // dedicated tree saplings on top (3_339 + 9).
-        assertEquals(3_378, Gt6Blocks.selfDroppingBlockIds().size()); // +12 Balas Ruby/Spinel
+        assertEquals(3_466, Gt6Blocks.selfDroppingBlockIds().size());
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID
