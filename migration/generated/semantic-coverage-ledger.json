@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "resolutionBatchCount": 40,
+  "resolutionBatchCount": 41,
   "entries": [
     {
       "sourceEntryKey": "materials/1-af336e1ce856b5d9",
@@ -70090,7 +70090,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 164,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L164 is reachable only inside the explicit optional-mod gate MD.HEX.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-168-c13-addrecipe2-65d6eb11252c78d7",
@@ -70099,7 +70106,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 168,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L168 is reachable only inside the explicit optional-mod gate MD.HEX.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-183-c15-addrecipe1-fd92a33c6e8c71a7",
@@ -70108,7 +70122,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 183,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L183 is reachable only inside the explicit optional-mod gate MD.HOWL.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-184-c15-addrecipe1-cee392acbf786ebe",
@@ -70117,7 +70138,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 184,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L184 is reachable only inside the explicit optional-mod gate MD.HOWL.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-193-c15-addrecipe1-6181bdc025f2d715",
@@ -70126,7 +70154,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 193,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L193 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-194-c15-addrecipe1-1e360a14fcb3691e",
@@ -70135,7 +70170,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 194,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L194 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-197-c15-addrecipe1-06c4fb0ba1b0e1a4",
@@ -70144,7 +70186,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 197,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L197 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-198-c15-addrecipe1-202caeb8ff8d1f37",
@@ -70153,7 +70202,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 198,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L198 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-201-c15-addrecipe1-dd6053886d3fd5be",
@@ -70162,7 +70218,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 201,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L201 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-202-c15-addrecipe1-e67ac85846d9c089",
@@ -70171,7 +70234,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 202,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L202 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-205-c15-addrecipe1-9249c7ceb8e4f54c",
@@ -70180,7 +70250,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 205,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L205 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-206-c15-addrecipe1-b77c0a5dc5cd0a3e",
@@ -70189,7 +70266,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 206,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L206 is reachable only inside the explicit optional-mod gate MD.HEE.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-211-c13-addrecipe1-78ced639f6254377",
@@ -70198,7 +70282,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 211,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L211 is reachable only inside the explicit optional-mod gate MD.TE_DRILLS.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-212-c13-addrecipe1-6183a83a6582e8d4",
@@ -70207,7 +70298,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 212,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L212 is reachable only inside the explicit optional-mod gate MD.TE_DRILLS.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-213-c13-addrecipe1-e4145f3546c14809",
@@ -70216,7 +70314,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 213,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L213 is reachable only inside the explicit optional-mod gate MD.TE_DRILLS.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-217-c20-addrecipe2-00399e6414076e67",
@@ -70225,7 +70330,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 217,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L217 is reachable only inside the explicit optional-mod gate MD.MO.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-219-c20-addrecipe2-67a131c478d56a36",
@@ -70234,7 +70346,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 219,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L219 is reachable only inside the explicit optional-mod gate MD.MO.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-221-c20-addrecipe2-c2fedbb54db35a03",
@@ -70243,7 +70362,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 221,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L221 is reachable only inside the explicit optional-mod gate MD.MO.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-340-c15-addrecipe1-99b29c542ae5c092",
@@ -70252,7 +70378,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 340,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L340 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-341-c15-addrecipe2-f870aa27a50246f2",
@@ -70261,7 +70394,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 341,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L341 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-342-c15-addrecipe1-357360f098aee036",
@@ -70270,7 +70410,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 342,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L342 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-343-c15-addrecipe1-d0698d172f70751a",
@@ -70279,7 +70426,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 343,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L343 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-344-c15-addrecipe1-398e77005a5417dc",
@@ -70288,7 +70442,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 344,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L344 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-347-c12-addrecipe2-8826b6122244c0f8",
@@ -70297,7 +70458,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 347,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L347 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-348-c12-addrecipe2-b2062b327b36be78",
@@ -70306,7 +70474,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 348,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L348 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-350-c17-addrecipe1-dbb25155d837d71f",
@@ -70315,7 +70490,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 350,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L350 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-351-c17-addrecipe1-d2b56f1f9651a0c1",
@@ -70324,7 +70506,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 351,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L351 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-352-c17-addrecipe1-58670ef85e8fb687",
@@ -70333,7 +70522,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 352,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L352 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-353-c17-addrecipe1-8c781db2f851e1e0",
@@ -70342,7 +70538,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 353,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L353 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-354-c17-addrecipe1-5383ad9a0a7e0c53",
@@ -70351,7 +70554,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 354,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L354 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-355-c17-addrecipe1-f795bcbd076a2420",
@@ -70360,7 +70570,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 355,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L355 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-356-c17-addrecipe1-e9fa60bd85255388",
@@ -70369,7 +70586,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 356,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L356 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-357-c17-addrecipe1-13b3017aad8517aa",
@@ -70378,7 +70602,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 357,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L357 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-358-c17-addrecipe1-e32d0e751343274f",
@@ -70387,7 +70618,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 358,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L358 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-360-c15-addrecipe1-cdc5e88684c46a84",
@@ -70396,7 +70634,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 360,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L360 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-361-c15-addrecipe1-9c8c97b5dbe8eae4",
@@ -70405,7 +70650,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 361,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L361 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-364-c15-addrecipe1-f2d574f1a40f77c8",
@@ -70414,7 +70666,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 364,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L364 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-365-c15-addrecipe1-14c8e3f9a275818e",
@@ -70423,7 +70682,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 365,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L365 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-368-c15-addrecipe1-022e4429ec61a7c0",
@@ -70432,7 +70698,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 368,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L368 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-369-c15-addrecipe1-5216a46ad292a1bc",
@@ -70441,7 +70714,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 369,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L369 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-372-c15-addrecipe1-a5c4e6d393fd7f41",
@@ -70450,7 +70730,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 372,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L372 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-373-c15-addrecipe1-378a1ea78574730e",
@@ -70459,7 +70746,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 373,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L373 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-376-c15-addrecipe1-dc36f98aec4eac93",
@@ -70468,7 +70762,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 376,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L376 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-377-c15-addrecipe1-28adf9c1a0168f78",
@@ -70477,7 +70778,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 377,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L377 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-475-c16-addrecipe2-024336f1de360d51",
@@ -70486,7 +70794,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 475,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L475 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-476-c16-addrecipe2-46053f25f86e858a",
@@ -70495,7 +70810,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 476,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L476 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-477-c16-addrecipe2-90f6dbb21a9547e0",
@@ -70504,7 +70826,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 477,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L477 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-478-c16-addrecipe2-d91fb65aa3f2e4da",
@@ -70513,7 +70842,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 478,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L478 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-479-c16-addrecipe2-a80bd626be1a50c2",
@@ -70522,7 +70858,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 479,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L479 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-480-c16-addrecipe2-855e4dab4b12ada9",
@@ -70531,7 +70874,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 480,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L480 is reachable only inside the explicit optional-mod gate MD.NeLi.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-493-c12-addrecipe1-d272772fd966f5da",
@@ -70540,7 +70890,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 493,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L493 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-494-c12-addrecipe1-b6b2f4f8a0b4ef38",
@@ -70549,7 +70906,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 494,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L494 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-495-c12-addrecipe1-1e3d4aa5445b7e11",
@@ -70558,7 +70922,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 495,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L495 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-496-c12-addrecipe1-ef5658acf329a3be",
@@ -70567,7 +70938,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 496,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L496 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-497-c12-addrecipe1-9a77071364636919",
@@ -70576,7 +70954,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 497,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L497 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-498-c12-addrecipe1-2bbf0862d483b807",
@@ -70585,7 +70970,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 498,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L498 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-499-c12-addrecipe1-580baf2991ba75ef",
@@ -70594,7 +70986,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 499,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L499 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-500-c12-addrecipe1-2980f2df74010eef",
@@ -70603,7 +71002,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 500,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L500 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-501-c12-addrecipe1-37aaa2a66ac887da",
@@ -70612,7 +71018,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 501,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L501 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-541-c17-addrecipe2-b2a40e491f71d306",
@@ -70621,7 +71034,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 541,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L541 is reachable only inside the explicit optional-mod gate MD.NePl.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-54-c14-addrecipe2-2764615124e253b1",
@@ -70648,7 +71068,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 568,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L568 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-569-c18-addrecipe1-c4bf677cd7d8b8be",
@@ -70657,7 +71084,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 569,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L569 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-570-c18-addrecipe1-b746832bd7b26969",
@@ -70666,7 +71100,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 570,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L570 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-571-c18-addrecipe1-e12758e4a99b6061",
@@ -70675,7 +71116,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 571,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L571 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-588-c24-addrecipe1-986f416d63c113cd",
@@ -70684,7 +71132,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 588,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L588 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-589-c24-addrecipe1-1b8e1cdecb680176",
@@ -70693,7 +71148,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 589,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L589 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-590-c24-addrecipe1-c048430d46507906",
@@ -70702,7 +71164,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 590,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L590 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-591-c24-addrecipe1-3420638f116f22d1",
@@ -70711,7 +71180,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 591,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L591 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-592-c24-addrecipe1-3a84dfccb121fa31",
@@ -70720,7 +71196,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 592,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L592 is reachable only inside the explicit optional-mod gate MD.PFAA.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-597-c24-addrecipe1-c5c06e9469e162d8",
@@ -70729,7 +71212,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 597,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L597 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-598-c24-addrecipe1-3546f1015f9fe9ec",
@@ -70738,7 +71228,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 598,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L598 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-600-c24-addrecipe1-effe0f27b669b3fa",
@@ -70747,7 +71244,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 600,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L600 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-601-c24-addrecipe1-a569dd63001dc851",
@@ -70756,7 +71260,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 601,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L601 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-602-c24-addrecipe1-58043b96ab399221",
@@ -70765,7 +71276,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 602,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L602 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-605-c21-addrecipe1-8863ec047fbf4776",
@@ -70774,7 +71292,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 605,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L605 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded and nested MD.TROPIC.mLoaded and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-607-c21-addrecipe1-d52c2b242274ed8e",
@@ -70783,7 +71308,14 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Temporary.java",
       "sourceLine": 607,
-      "resolution": "UNREVIEWED"
+      "resolution": "PHASE_13_COMPAT",
+      "target": "",
+      "decision": "T128-RCP-SRC-TEMPORARY/optional-mod-gate",
+      "evidence": "Pinned Loader_Recipes_Temporary.java L607 is reachable only inside the explicit optional-mod gate MD.RH.mLoaded (MD.TROPIC absent branch) and consumes or produces that foreign mod's item identity. It has no independent GT6-owned clean-install recipe semantics, so it is isolated for Phase 13 compatibility rather than used to hide base content.",
+      "testEvidence": [
+        "TemporaryRecipeResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-temporary"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_temporary.java-64-c14-addrecipe1-976b316fba76062c",
