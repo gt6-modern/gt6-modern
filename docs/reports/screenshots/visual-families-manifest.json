@@ -16,9 +16,9 @@
     },
     {
       "family": "custom-element-cutout",
-      "representative": "almandine_ore",
-      "blockstate": "assets/gt6modern/blockstates/almandine_ore.json",
-      "members": 775,
+      "representative": "alexandrite_ore",
+      "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
+      "members": 861,
       "screenshot": null,
       "status": "pending-real-client"
     },

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.FluoriteMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -91,8 +92,9 @@ public final class OverworldStoneLayers {
             // L238 Asbestos U16 16-48 (explicit block target, clean
             // install -> material path, D095(a) precedent)
             site("asbestos", 16, 16, 48),
-            // L239 FluoriteWhite U16 0-48: material not registered ->
-            // site deferred (D096).
+            // L239 FluoriteWhite U16 0-48 (canonical modern identity is
+            // white_fluorite; material/runtime carriers are now registered)
+            site(FluoriteMaterials.WHITE.id(), 16, 0, 48),
             // L240 S U8 0-32 (explicit block target -> material path)
             site("sulfur", 8, 0, 32)),
         // L242 Basalt (UB igneousStone 5+8 host -> Basalt fallback):
@@ -122,10 +124,9 @@ public final class OverworldStoneLayers {
             AndesiteStoneLayerRemainderCatalog.migratedThisBatch().semanticMaterial()
         ),
         // L261 Andesite (UB igneousStone 3+8 host -> Andesite fallback):
-        // L262 Bromargyrite U8 0-32: material not registered -> the only
-        // site is deferred (D096); the entry still migrates for its
-        // frequency share.
-        entry("andesite_igneous_3", "andesite"),
+        entry("andesite_igneous_3", "andesite",
+            // L262 Bromargyrite U8 0-32
+            site("bromargyrite", 8, 0, 32)),
         // L264 Andesite own bare entry with ores:
         entry("andesite_primary", "andesite",
             // L265 Au U12 0-32
@@ -135,9 +136,9 @@ public final class OverworldStoneLayers {
         // L284 Marble (UB metamorphicStone 2+8 host -> Marble fallback):
         entry("marble_ub", "marble",
             // L285 Cassiterite U16 20-80
-            site("cassiterite", 16, 20, 80)),
-            // L286 Dioptase U64 24-48 MOUNTAINS: material not registered
-            // -> site deferred (D096).
+            site("cassiterite", 16, 20, 80),
+            // L286 Dioptase U64 24-48 MOUNTAINS
+            site("dioptase", 64, 24, 48, StoneLayerBiomeGroup.MOUNTAINS)),
         // L288 Marble own bare entry with ores:
         entry("marble_primary", "marble",
             // L289 Cassiterite U16 20-80
@@ -155,12 +156,9 @@ public final class OverworldStoneLayers {
         // L299 Limestone (UB sedimentaryStone 5+8 host -> Limestone
         // fallback) [fix-round I-2: initially missed by the task-9 slice;
         // controller ruling (a) migrates it for its frequency share].
-        // Legacy material is MT.Dolomite (not registered) - the entry
-        // carries the limestone family identity of its fallback block;
-        // interface pairs keyed on Dolomite stay deferred with the
-        // material batch. L300 Bone U8 30-60: material not registered ->
-        // the only site is deferred (D096; andesite_igeous_3 precedent).
-        entry("limestone_sedimentary_5", "limestone"),
+        // The semantic layer material is MT.Dolomite while the absent UB host
+        // still falls back to Limestone. L300 Bone remains deferred.
+        entry("limestone_sedimentary_5", "dolomite", "limestone", false),
         // L303-L306 Limestone optional-mod hosts. In a clean install each
         // invalid foreign block falls back to BlocksGT.Limestone; Limestone
         // and both modern host variants are already registered. Preserve the
@@ -279,11 +277,11 @@ public final class OverworldStoneLayers {
             // L378 Apatite U8 32-64
             site("apatite", 8, 32, 64),
             // L379 PO4 U24 36-60
-            site("phosphate", 24, 36, 60)),
-            // L380 Phosphorite U24 40-56: material not registered ->
-            // site deferred (D096).
-            // L381 PhosphorusRed U24 44-52: material not registered ->
-            // site deferred (D096).
+            site("phosphate", 24, 36, 60),
+            // L380 Phosphorite U24 40-56
+            site("phosphorite", 24, 40, 56),
+            // L381 PhosphorusRed U24 44-52
+            site("red_phosphorus", 24, 44, 52)),
         // L386 Diorite own bare entry (no ores):
         entry("diorite_primary", "diorite"),
         // L387 Diorite own bare entry with ores:
@@ -313,10 +311,10 @@ public final class OverworldStoneLayers {
             // L400 Craponite U64 24-48 JUNGLE
             site("craponite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE),
             // L401 Amethyst U64 24-48 TAIGA
-            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA)),
+            site("amethyst", 64, 24, 48, StoneLayerBiomeGroup.TAIGA),
             // L402 Alexandrite U64 24-48 JUNGLE (inverted HBM gate ->
-            // clean-install present): material not registered -> site
-            // deferred (D096).
+            // clean-install present)
+            site("alexandrite", 64, 24, 48, StoneLayerBiomeGroup.JUNGLE)),
         // --- T127G-SL-REM-CHALKY L270-L295 ready remainder ---
         // L273 Talc on the clean-install BlocksGT.Marble fallback. The
         // distinct semantic material is required by interface lookup; UB's
@@ -409,8 +407,24 @@ public final class OverworldStoneLayers {
         int legacyMaxY,
         StoneLayerBiomeGroup... biomes
     ) {
-        return new StoneLayerOreSite(
+        return site(
             MaterialId.gt6Modern(materialPath),
+            chanceDivisor,
+            legacyMinY,
+            legacyMaxY,
+            biomes
+        );
+    }
+
+    private static StoneLayerOreSite site(
+        MaterialId material,
+        int chanceDivisor,
+        int legacyMinY,
+        int legacyMaxY,
+        StoneLayerBiomeGroup... biomes
+    ) {
+        return new StoneLayerOreSite(
+            material,
             chanceDivisor,
             StoneLayerOreTables.remapMin(legacyMinY),
             StoneLayerOreTables.remapMax(legacyMaxY),

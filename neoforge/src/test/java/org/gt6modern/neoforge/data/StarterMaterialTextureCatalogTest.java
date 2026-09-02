@@ -15,6 +15,7 @@ import org.gt6modern.core.material.PotassiumNitrateMaterial;
 import org.gt6modern.core.material.OnyxJadeMaterials;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.material.WarmJasperMaterials;
 import org.gt6modern.core.material.ThermalProperties;
 import org.gt6modern.core.material.TigerEyeBMaterials;
@@ -33,6 +34,15 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+        // The source SET_DULL/SET_EMERALD/SET_FLINT/SET_DIAMOND/SET_OPAL
+        // shapes remain normalized to the reviewed METALLIC template until
+        // those legacy shape families receive their own asset batch.
+        assertProfile(StoneLayerOreMaterials.BROMARGYRITE, StaticMaterialTextureSet.METALLIC, "FF5A2D0A");
+        assertProfile(StoneLayerOreMaterials.DIOPTASE, StaticMaterialTextureSet.METALLIC, "7F00B4B4");
+        assertProfile(StoneLayerOreMaterials.DOLOMITE, StaticMaterialTextureSet.METALLIC, "FFE1CDCD");
+        assertProfile(StoneLayerOreMaterials.PHOSPHORITE, StaticMaterialTextureSet.METALLIC, "FF323241");
+        assertProfile(StoneLayerOreMaterials.RED_PHOSPHORUS, StaticMaterialTextureSet.METALLIC, "FF77040E");
+        assertProfile(StoneLayerOreMaterials.ALEXANDRITE, StaticMaterialTextureSet.METALLIC, "7FC8FFAA");
         // Tiger-eye batch B: legacy SET_GLASS placeholder family.
         assertProfile(
             TigerEyeBMaterials.HAWKS_EYE,
@@ -54,11 +64,16 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(173, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(189, StarterMaterialTextureCatalog.profiles().size());
         assertProfile(
             PotassiumNitrateMaterial.POTASSIUM_NITRATE,
             StaticMaterialTextureSet.METALLIC,
             "FFE6E6E6"
+        );
+        assertProfile(
+            org.gt6modern.core.material.FluoriteMaterials.WHITE,
+            StaticMaterialTextureSet.METALLIC,
+            "FFB4B4B4"
         );
         assertProfile(AventurineAMaterials.BROWN, StaticMaterialTextureSet.METALLIC, "C8B96E23");
         assertProfile(AventurineAMaterials.GREEN, StaticMaterialTextureSet.METALLIC, "C842BD85");
@@ -67,7 +82,6 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(WarmJasperMaterials.RAINFOREST, StaticMaterialTextureSet.METALLIC, "96817B37");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(173, StarterMaterialTextureCatalog.profiles().size());
     }
 
     @Test

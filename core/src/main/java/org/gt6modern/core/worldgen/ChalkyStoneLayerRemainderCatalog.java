@@ -121,7 +121,7 @@ public final class ChalkyStoneLayerRemainderCatalog {
             24,
             48,
             Set.of(StoneLayerBiomeGroup.MOUNTAINS),
-            Ruling.DEFERRED_MATERIAL
+            Ruling.MIGRATED_NOW
         ),
         site(289, "marble_primary", "cassiterite", 16, 20, 80,
             Ruling.MIGRATED_BEFORE_BATCH),

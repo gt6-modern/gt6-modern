@@ -163,9 +163,9 @@ class SchistStoneLayerAuditCatalogTest {
             40,
             9 + SchistStoneLayerAuditCatalog.GROUPED_INTERFACE_DIRECTION_REMAINDER
         );
-        assertEquals(156, 71 + SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER);
+        assertEquals(156, 72 + SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER);
         assertEquals(63, SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER - 12);
-        assertEquals(77, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
+        assertEquals(76, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
         assertEquals(6, assessments.stream().filter(assessment ->
             assessment.ruling()
                 == SchistStoneLayerAuditCatalog.LayerRuling

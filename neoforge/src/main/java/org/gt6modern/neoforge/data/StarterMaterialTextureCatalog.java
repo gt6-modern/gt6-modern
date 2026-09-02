@@ -191,6 +191,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G fluorite family uses the established METALLIC placeholder for
+        // the unported legacy ruby-shape texture set.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.FluoriteMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate fluorite material texture set: " + material.id()
+                );
+            }
+        }
         // T127G random-gem Jade/Onyx extension. The legacy SET_LAPIS shape
         // family is not ported yet, so the reviewed placeholder stays METALLIC.
         for (org.gt6modern.core.material.Material material

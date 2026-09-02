@@ -33,7 +33,7 @@ public final class SchistStoneLayerAuditCatalog {
     /** Existing grouped-ledger totals; this audit is a classified subset, not a split. */
     public static final int GROUPED_LAYER_ADD_REMAINDER = 75;
     public static final int GROUPED_INTERFACE_DIRECTION_REMAINDER = 31;
-    public static final int GROUPED_INLINE_SITE_REMAINDER = 85;
+    public static final int GROUPED_INLINE_SITE_REMAINDER = 84;
 
     private static final Pattern ID_PATTERN = Pattern.compile("[a-z0-9]+(?:_[a-z0-9]+)*");
 
@@ -228,7 +228,7 @@ public final class SchistStoneLayerAuditCatalog {
         validateCatalog(ENTRIES);
         if (48 + GROUPED_LAYER_ADD_REMAINDER != 123
             || 9 + GROUPED_INTERFACE_DIRECTION_REMAINDER != 40
-            || 71 + GROUPED_INLINE_SITE_REMAINDER != 156) {
+            || 72 + GROUPED_INLINE_SITE_REMAINDER != 156) {
             throw new IllegalStateException("Stone-layer aggregate remainder conservation failed");
         }
     }

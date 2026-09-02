@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import org.gt6modern.core.material.MaterialId;
 import org.junit.jupiter.api.Test;
 
 /** Locks the pinned Loader_Worldgen.java L254-L267 Andesite audit. */
@@ -166,7 +167,7 @@ class AndesiteStoneLayerRemainderCatalogTest {
     }
 
     @Test
-    void bromargyriteStaysDeferredWhileBothGoldSitesStayExact() {
+    void bromargyriteAndBothGoldSitesStayExact() {
         List<AndesiteStoneLayerRemainderCatalog.InlineSiteEntry> sites =
             AndesiteStoneLayerRemainderCatalog.inlineSites();
         assertEquals(
@@ -186,13 +187,14 @@ class AndesiteStoneLayerRemainderCatalogTest {
             sites.stream().map(AndesiteStoneLayerRemainderCatalogTest::siteSignature).toList()
         );
         assertEquals(
-            AndesiteStoneLayerRemainderCatalog.SiteResolution.DEFERRED_MATERIAL,
+            AndesiteStoneLayerRemainderCatalog.SiteResolution.MIGRATED_THIS_BATCH,
             sites.getFirst().resolution()
         );
-        assertTrue(sites.getFirst().blocker().contains("bromargyrite"));
+        assertTrue(sites.getFirst().blocker().isEmpty());
 
         StoneLayerDefinition igneous = byId("andesite_igneous_3");
-        assertTrue(igneous.inlineSites().isEmpty());
+        assertEquals(1, igneous.inlineSites().size());
+        assertEquals(MaterialId.gt6Modern("bromargyrite"), igneous.inlineSites().getFirst().material());
         StoneLayerDefinition primary = byId("andesite_primary");
         assertEquals(2, primary.inlineSites().size());
         assertSite(primary.inlineSites().get(0), 12, -60, -32, Set.of());

@@ -308,6 +308,8 @@ public final class WorldgenAuditPolicy {
                 : org.gt6modern.core.worldgen.NetherBedrockOres.catalog().definitions()) {
             activeSmallOrePaths.add(definition.primaryMaterial().value().path());
         }
+        org.gt6modern.core.material.StoneLayerOreMaterials.siteOnlySmallCarrierIds()
+            .forEach(id -> smallOrePaths.add(id.value().path()));
         for (org.gt6modern.core.material.Material material
                 : org.gt6modern.core.material.StarterMaterials.createRegistry().values()) {
             if (!material.hasTag(org.gt6modern.core.material.MaterialTags.ORE_FORMS)) {
