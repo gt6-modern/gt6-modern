@@ -15,7 +15,9 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.worldgen.OverworldStoneLayers;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -171,6 +173,61 @@ class Gt6StoneLayerFeatureTest {
                 )
             ).toString()
         );
+    }
+
+    @Test
+    void dolomiteSemanticLayerUsesTheRegisteredLimestoneFallbackBlocks() {
+        var layers = OverworldStoneLayers.layers();
+        var dolomite = layers.get(indexOf(layers, "limestone_sedimentary_5"));
+
+        assertEquals(MaterialId.gt6Modern("dolomite"), dolomite.material());
+        assertEquals(
+            "gt6modern:limestone",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    dolomite, false, dolomite.material()
+                )
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:deepslate_limestone",
+            BuiltInRegistries.BLOCK.getKey(
+                Gt6StoneLayerFeature.resolveLayerTargetBlock(
+                    dolomite, true, dolomite.material()
+                )
+            ).toString()
+        );
+    }
+
+    @Test
+    void productionOreTargetSeamUsesSmallCarriersForAllMaterialReadySites() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (var material : new org.gt6modern.core.material.Material[] {
+            StoneLayerOreMaterials.BROMARGYRITE,
+            StoneLayerOreMaterials.DIOPTASE,
+            StoneLayerOreMaterials.DOLOMITE,
+            StoneLayerOreMaterials.PHOSPHORITE,
+            StoneLayerOreMaterials.RED_PHOSPHORUS,
+            StoneLayerOreMaterials.ALEXANDRITE
+        }) {
+            String path = material.id().value().path();
+            assertSame(
+                Gt6Blocks.oreBlocks().get(net.minecraft.resources.ResourceLocation
+                    .fromNamespaceAndPath("gt6modern", "small_" + path + "_ore")).get(),
+                Gt6StoneLayerFeature.resolveOreTarget(
+                    resolver, Blocks.STONE.defaultBlockState(), material.id(), true
+                ).orElseThrow().getBlock()
+            );
+            assertSame(
+                Gt6Blocks.oreBlocks().get(net.minecraft.resources.ResourceLocation
+                    .fromNamespaceAndPath(
+                        "gt6modern", "deepslate_small_" + path + "_ore"
+                    )).get(),
+                Gt6StoneLayerFeature.resolveOreTarget(
+                    resolver, Blocks.DEEPSLATE.defaultBlockState(), material.id(), true
+                ).orElseThrow().getBlock()
+            );
+        }
     }
 
     private static int indexOf(

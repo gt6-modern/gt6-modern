@@ -168,20 +168,20 @@ class StoneLayerInterfaceAuditCatalogTest {
     }
 
     @Test
-    void currentMainConservesNineMigratedPlusThirtyOneDeferredWithNoNewRuntimePair() {
+    void currentMainConservesNineMigratedOneReadyAndThirtyDeferredPairs() {
         List<AuditEntry> audit = StoneLayerInterfaceAuditCatalog.currentMainAudit();
         assertEquals(40, audit.size());
         assertEquals(9, count(audit, Disposition.ALREADY_MIGRATED));
-        assertEquals(0, count(audit, Disposition.RUNTIME_READY_NEW));
-        assertEquals(31, count(audit, Disposition.DEFERRED_ENDPOINT_NOT_READY));
-        assertEquals(40, 9 + 31);
+        assertEquals(1, count(audit, Disposition.RUNTIME_READY_NEW));
+        assertEquals(30, count(audit, Disposition.DEFERRED_ENDPOINT_NOT_READY));
+        assertEquals(40, 9 + 1 + 30);
         assertEquals(83, audit.stream().map(AuditEntry::pair)
             .mapToInt(pair -> pair.sites().size()).sum());
         assertEquals(19, audit.stream()
             .filter(entry -> entry.disposition() == Disposition.ALREADY_MIGRATED)
             .map(AuditEntry::pair)
             .mapToInt(pair -> pair.sites().size()).sum());
-        assertEquals(64, audit.stream()
+        assertEquals(62, audit.stream()
             .filter(entry -> entry.disposition() == Disposition.DEFERRED_ENDPOINT_NOT_READY)
             .map(AuditEntry::pair)
             .mapToInt(pair -> pair.sites().size()).sum());
