@@ -33,6 +33,9 @@ class DioriteStoneLayerRemainderCatalogTest {
             DioriteStoneLayerRemainderCatalog.Disposition.REPRESENTED_PREEXISTING));
         assertEquals(1, DioriteStoneLayerRemainderCatalog.count(
             DioriteStoneLayerRemainderCatalog.SourceKind.INLINE_SITE,
+            DioriteStoneLayerRemainderCatalog.Disposition.MIGRATED_THIS_BATCH));
+        assertEquals(0, DioriteStoneLayerRemainderCatalog.count(
+            DioriteStoneLayerRemainderCatalog.SourceKind.INLINE_SITE,
             DioriteStoneLayerRemainderCatalog.Disposition.DEFERRED_MATERIAL));
     }
 
@@ -78,7 +81,7 @@ class DioriteStoneLayerRemainderCatalogTest {
     }
 
     @Test
-    void representedInlineGroupsStayExactAndAlexandriteFailsClosed() {
+    void representedInlineGroupsIncludeReviewedAlexandrite() {
         assertEquals(
             List.of("sapphire", "green_sapphire", "yellow_sapphire", "orange_sapphire",
                 "blue_sapphire", "purple_sapphire", "ruby"),
@@ -87,24 +90,24 @@ class DioriteStoneLayerRemainderCatalogTest {
                 .toList()
         );
         assertEquals(
-            List.of("garnierite", "pentlandite", "cobaltite", "craponite", "amethyst"),
+            List.of("garnierite", "pentlandite", "cobaltite", "craponite", "amethyst", "alexandrite"),
             byId("diorite_nickel").inlineSites().stream()
                 .map(site -> site.material().value().path())
                 .toList()
         );
-        assertFalse(StarterMaterials.createRegistry()
+        assertTrue(StarterMaterials.createRegistry()
             .get(MaterialId.gt6Modern("alexandrite"))
             .isPresent());
-        assertFalse(byId("diorite_nickel").inlineSites().stream()
+        assertTrue(byId("diorite_nickel").inlineSites().stream()
             .anyMatch(site -> site.material().equals(MaterialId.gt6Modern("alexandrite"))));
 
         DioriteStoneLayerRemainderCatalog.Item alexandrite =
             DioriteStoneLayerRemainderCatalog.items().get(17);
         assertEquals("site-alexandrite", alexandrite.id());
+        assertEquals(DioriteStoneLayerRemainderCatalog.Disposition.MIGRATED_THIS_BATCH,
+            alexandrite.disposition());
         assertEquals(DioriteStoneLayerRemainderCatalog.LegacyGate.HBM_ABSENT,
             alexandrite.gate());
-        assertEquals(DioriteStoneLayerRemainderCatalog.Disposition.DEFERRED_MATERIAL,
-            alexandrite.disposition());
     }
 
     private static int indexOf(List<StoneLayerDefinition> layers, String layerId) {

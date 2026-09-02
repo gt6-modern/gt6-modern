@@ -675,8 +675,9 @@ metals, down to amount-1 singles (scheelite/amber/pollucite/zeolite).
 
 Core model: SmallOreDefinition (modern Y band, verbatim amount, primary,
 scope), SmallOreCatalog (order-preserving per-chunk planning),
-OverworldSmallOres (the 37 Overworld unconditional entries of
-Loader_Worldgen.java L800–L835 + L848). Heights follow one uniform rule
+OverworldSmallOres (37 fixed unconditional entries from Loader_Worldgen.java
+L800–L835 + L848, L875 Nikolite and 53 registered GEN_GEMS expansions: 91
+definitions total). Heights follow one uniform rule
 `y' = y − 64` (relative depth preserved across the 1.7.10 0..255 → 1.21.1
 signed bands) with the bottom clamped at −60; e.g. copper [60,120) →
 [−4,56), diamond [5,10) → [−59,−54), craponite [5,250) → [−59,186).
@@ -702,11 +703,12 @@ handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
 flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the 33 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the 61-material legacy census; 28 registered entries migrate
+End/Aether-only entries and the 8 unregistered RANDOM_SMALL_GEM_ORE flag
+materials (of the 61-material legacy census; 53 registered entries migrate
 in legacy-id order). T127G-MAT-RANDOM-GEM-AVENTURINE-A adds Brown 8446,
-Yellow 8447, then Green 8448 at `[-59,186)`, amount 1; this order follows
-numeric legacy id rather than display name or colour.
+Yellow 8447, then Green 8448 at `[-59,186)`, amount 1. Aventurine-B follows
+with Black 8449, Blue 8450 and Red 8451 at the same band and amount; both
+batches follow numeric legacy id rather than display name or colour.
 
 ## T127G-W-I1 Nether small-ore host lane (D099)
 
@@ -746,10 +748,9 @@ along with the remaining Nether large-vein/floor/decor work, stay deferred.
 T127G-MC-SMALL-ORE-ALT-HOSTS closes the four vanilla alternate-host lanes
 named by `WD.setSmallOre` without changing any catalog definition, Y band,
 amount or dimension membership. Exact vanilla Gravel and Sand resolve
-`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 97 distinct primaries
-in the active vanilla-dimension `SMALL_ORE` producer union: 77 from the
-current Overworld, Nether and End small-ore catalogs plus 20 bedrock-only
-primaries emitted by the Overworld/Nether muffin and trail plans. Netherrack
+`gravel_small_<m>_ore` / `sand_small_<m>_ore` for the 127 distinct primaries
+in the active vanilla-dimension `SMALL_ORE` producer union, for 254 alternate
+carriers. Netherrack
 eligibility remains the reviewed 39-material D099/D100
 set, and End Stone eligibility remains the nine-material D122 set. Suspicious
 Gravel, Red Sand, Sandstone, Basalt, Blackstone, tags and unknown materials
@@ -761,8 +762,7 @@ with the loot batch.
 
 T127G-MAT-RANDOM-GEM-JASPER-WARM adds only the three registered flag carriers
 Red Jasper 8309, Ocean Jasper 8425 and Rainforest Jasper 8426. They retain the
-legacy MATERIAL_ARRAY order, use `[-59,186)` with amount 1, and raise the
-Overworld catalog to 66 definitions (28 random-gem entries). Their separate
+legacy MATERIAL_ARRAY order and use `[-59,186)` with amount 1. Their separate
 Mountain/Jungle/Ocean-Beach stone-layer sites remain outside this slice.
 
 ## Stone layers (W-F first slice, D093)
@@ -791,14 +791,15 @@ special layer + 46 in the bothsides/topbottom interface map + 156 inline
 in-layer, counted at Loader_Worldgen.java pinned commit) and the
 layer-interface conversion ores are task 8; W-F4 activates random small gems,
 and T127G-MC-STONE-INDICATOR-ROCKS activates the distinct 1/128 surface marker
-lane. D118 subsequently activates the sulfur and lignite
-mNoDeep entries; the adjacent KNO3 entry remains material-deferred.
+lane. D118 activates the sulfur and lignite mNoDeep entries;
+T127G-MAT-KNO3-NODEEP completes the adjacent KNO3 entry through the same
+clean-install path.
 layer-interface conversion ores are task 8; indicator rocks remain a later
 slice, while W-F4 activates random small gems. D118 subsequently activates the
-sulfur and lignite mNoDeep entries; the adjacent KNO3 entry remains
-material-deferred. The L270-L295 remainder audit then adds the runtime-ready
+sulfur and lignite mNoDeep entries; T127G-MAT-KNO3-NODEEP completes the
+adjacent KNO3 entry. The L270-L295 remainder audit then adds the runtime-ready
 Talc L273 and five bare Marble fallback shares L279-L283, bringing the current
-slice to 35 entries; Chalk L275-L276 remains runtime-material-deferred.
+slice to 36 entries; Chalk L275-L276 remains runtime-material-deferred.
 Vanilla-stone relation (D093): the modern feature replaces exactly the
 `minecraft:stone_ore_replaceables` (stone/granite/diorite/andesite) and
 `deepslate_ore_replaceables` (deepslate/tuff) hosts — legacy replaced
@@ -847,7 +848,7 @@ clean-install parity). 8 primaries register T120-verbatim
 yellow limonite; Mithril's fictional Magic component follows the D081
 precedent), extending the ore-block surface 332 → 348. Still deferred
 with the next layer batches: the 156 inline sites, the interface pairs of
-unmigrated rocks, the KNO3 mNoDeep entry and the per-layer config gating.
+unmigrated rocks and the per-layer config gating.
 W-F4/PR #21 already activates the 1/100 random-small-
 gem fallback through the production selector/orchestrator path.
 
@@ -865,22 +866,24 @@ initialized. Random-small-gem placements do not update the indicator payload,
 matching the separate legacy branch.
 
 D118 appends the clean-install-live Granite-hosted sulfur (L367) and lignite
-(L371) entries without inventing sulfur/lignite stone blocks. The Granite
+(L371) entries. T127G-MAT-KNO3-NODEEP inserts the adjacent KNO3 L369 identity
+between them without inventing sulfur/nitrate/lignite stone-layer blocks or
+the optional-MIN nitrate target. The Granite
 remainder audit subsequently removes the obsolete plain-Granite placeholder
 that had double-counted L367 and restores the two clean-install-ready fallback
 shares at L343/L358. The result is 30 definitions over 30 unique legacy source
 rows (the pre-audit state was 29 definitions over only 28 unique rows). The
-raw layer identity remains sulfur
-or lignite above the noDeep boundary, but initial seven-window slots replace
-either entry with the DEEPSLATE sentinel unconditionally and rolling slots do
+raw layer identity remains sulfur, potassium nitrate or lignite above the
+noDeep boundary, but initial seven-window slots replace any of these entries
+with the DEEPSLATE sentinel unconditionally and rolling slots do
 so only when their candidate Y is strictly below 24 (WorldgenStoneLayers
 L75-L78/L193-L196). A sentinel current slot consults the DEEPSLATE special
 ore table even on an ordinary stone-family host, then falls through
 the established selector/random-gem/replacement order. Final replacement is
 vanilla Deepslate while the sentinel is active; otherwise the clean-install
-fallback is the registered Granite host. KNO3 (L369) is cataloged as
-`potassium_nitrate` but is not in the runtime material registry, so its
-adjacent entry remains explicitly deferred.
+fallback is the registered Granite host. Runtime `potassium_nitrate` keeps the
+expressible MT.KNO3 semantics and unlocks stable ledger id
+`sl-nodeep-potassium-nitrate`.
 
 The Schist remainder at pinned `Loader_Worldgen.java` L406-L434 is represented
 by the non-runtime `SchistStoneLayerAuditCatalog`: 12 ordered layer adds, zero
@@ -976,19 +979,29 @@ entry share with no weight field, and many of the 123 legacy entries share one
 rock material — so duplicate materials became legal in the modern
 `StoneLayerDefinition`, each entry distinguished by a suffixed layer id
 (`basalt_primary`, `limestone_tungsten`, …) that serves as the audit identity.
-Nineteen new entries migrate every legacy registration whose fallback host is
-one of the 8 registered families AND whose inline `StoneLayerOres` table
-survives a clean install, carrying 71 sites verbatim (U/n divisor, legacy Y
-band under the y−64 remap, biome groups, `generateIndicators = T`). The
-selector's interior branch now runs the current layer's inline table exactly
-like legacy `tScan[3].mOres` (wide-window normal/small, no band-edge 50/50).
-Seven sites stay deferred with their unregistered materials (fluorite_white,
-bromargyrite, dioptase, phosphorite, red phosphorus, alexandrite — the last
-is clean-install-live in legacy through an inverted HBM gate — and Bone on
-the L299 entry migrated in fix-round I-2, whose legacy material Dolomite is
-unregistered so the entry carries the limestone family identity). Five primaries
-register T120-verbatim (stannite, kesterite, tantalite, columbite, sapphire),
-extending the ore-block surface 348 → 358.
+Nineteen of the initial duplicate-family entries migrate every legacy
+registration whose fallback host is one of the 8 registered families AND whose
+inline `StoneLayerOres` table survives a clean install, initially carrying 71
+sites verbatim (U/n divisor, legacy Y band under the y−64 remap, biome groups,
+`generateIndicators = T`). Later reviewed remainder slices bring the current
+runtime list to 47 definitions. The selector's interior branch runs the current
+layer's inline table exactly like legacy `tScan[3].mOres` (wide-window
+normal/small, no band-edge 50/50).
+
+T127G-MAT-RANDOM-GEM-FLUORITES activates the L239 `FluoriteWhite` site under
+the canonical modern id `white_fluorite`. T127G-MAT-STONE-SITES registers six T120-verbatim identities (bromargyrite,
+dioptase, dolomite, phosphorite, red_phosphorus, alexandrite) through the same
+reviewed form pipeline. Five further exact inline sites become active, bringing
+the current table to 77 sites: L262 Bromargyrite, L286 Dioptase, L380 Phosphorite,
+L381 PhosphorusRed and the clean-install-live inverted-HBM L402 Alexandrite.
+The existing L299 entry now carries Dolomite as its semantic material while
+retaining Limestone as the absent-UB host fallback; its Bone site and the other
+Dolomite entries/interfaces remain deferred. Dioptase's independent
+RANDOM_SMALL_GEM_ORE flag proves its L878 catalog membership at legacy
+`(5,250,1)` / modern `[-59,186)`. All six site materials have the
+stone/deepslate normal and small carriers required by production placement; the
+complete current host-aware ore-block surface is 840 after combining the
+stone-site and fluorite carrier slices.
 
 The seven Overworld `WorldgenFluidSpring` registrations are active as
 `gt6modern:fluid_spring`: verbatim probabilities and payloads (four oils
