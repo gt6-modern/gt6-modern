@@ -273,6 +273,17 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G deferred Opal/Amazonite random-gem slice. Exact legacy
+        // SET_OPAL/SET_LAPIS shapes are not yet ported, so presentation uses
+        // the existing D081 METALLIC placeholder while preserving core RGBA.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AmazoniteOpalMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Opal/Amazonite material texture set: " + material.id()
+                );
+            }
+        }
         // T127G-W-I2 Nether bedrock-ore extension (D100). Placeholder shape
         // family: the legacy SET_QUARTZ/SET_REDSTONE/glowstone shape sets
         // are not ported yet (same D081 placeholder policy).

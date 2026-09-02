@@ -3,6 +3,7 @@ package org.gt6modern.core.worldgen;
 
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
@@ -161,6 +162,7 @@ public final class OverworldSmallOres {
         smallOre("tanzanite", -59, 186, 1, MaterialId.gt6Modern("tanzanite")),
         smallOre("red_jasper", -59, 186, 1, WarmJasperMaterials.RED.id()),
         smallOre("peridot", -59, 186, 1, MaterialId.gt6Modern("peridot")),
+        smallOre("opal", -59, 186, 1, AmazoniteOpalMaterials.OPAL.id()),
         smallOre("amethyst", -59, 186, 1, MaterialId.gt6Modern("amethyst")),
         smallOre("orange_sapphire", -59, 186, 1, MaterialId.gt6Modern("orange_sapphire")),
         smallOre("yellow_sapphire", -59, 186, 1, MaterialId.gt6Modern("yellow_sapphire")),
@@ -177,6 +179,7 @@ public final class OverworldSmallOres {
         smallOre("maxixe", -59, 186, 1, MaterialId.gt6Modern("maxixe")),
         smallOre("onyx_red", -59, 186, 1, OnyxJadeMaterials.ONYX_RED.id()),
         smallOre("onyx_black", -59, 186, 1, OnyxJadeMaterials.ONYX_BLACK.id()),
+        smallOre("amazonite", -59, 186, 1, AmazoniteOpalMaterials.AMAZONITE.id()),
         smallOre("hawk_s_eye", -59, 186, 1, MaterialId.gt6Modern("hawk_s_eye")),
         smallOre("black_eye", -59, 186, 1, MaterialId.gt6Modern("black_eye")),
         smallOre("tiger_iron", -59, 186, 1, MaterialId.gt6Modern("tiger_iron")),

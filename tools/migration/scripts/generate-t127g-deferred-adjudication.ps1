@@ -305,7 +305,7 @@ for ($i = 0; $i -lt $mt.Count; $i++) {
   if ($sym) { $census.Add(@{ sym = $sym; name = $name; line = $i + 1 }) }
 }
 Assert-Count 'flag census total materials' $census.Count 61
-$registeredSyms = @('Emerald','Ruby','BalasRuby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Aquamarine','Morganite','Dioptase','Spinel','Heliodor','Goshenite','Bixbite','Maxixe','Topaz','BlueTopaz','Tanzanite','Amethyst','TigerEyeYellow','TigerEyeGreen','TigerEyeRed','TigerEyeBlue','TigerEyeBlack','TigerIron','FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','CaF2','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','AventurineBlack','AventurineBlue','AventurineRed','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
+$registeredSyms = @('Emerald','Ruby','BalasRuby','Sapphire','GreenSapphire','BlueSapphire','OrangeSapphire','YellowSapphire','PurpleSapphire','Peridot','Opal','Aquamarine','Morganite','Dioptase','Spinel','Heliodor','Goshenite','Bixbite','Maxixe','Amazonite','Topaz','BlueTopaz','Tanzanite','Amethyst','TigerEyeYellow','TigerEyeGreen','TigerEyeRed','TigerEyeBlue','TigerEyeBlack','TigerIron','FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','CaF2','Jade','OnyxRed','OnyxBlack','AventurineBrown','AventurineYellow','AventurineGreen','AventurineBlack','AventurineBlue','AventurineRed','Jasper','JasperOcean','JasperRainforest','Almandine','Andradite','Grossular','Pyrope','Spessartine','Uvarovite')
 $modernPathOverrides = @{
   OnyxRed = 'onyx_red'
   OnyxBlack = 'onyx_black'
@@ -326,7 +326,7 @@ foreach ($m in (Sort-Gt6ByLine $census)) {
     $items.Add($it)
   }
 }
-Assert-Count 'registered flag materials including Tiger-Eye-A, Dioptase, fluorites, Balas Ruby/Spinel and Aventurine-B' $regCount 56
+Assert-Count 'registered flag materials including Amazonite/Opal, Tiger-Eye-A, Dioptase, fluorites, Balas Ruby/Spinel and Aventurine-B' $regCount 58
 if ($census.sym -contains 'Sugilite') { throw 'Sugilite must NOT carry the flag (plan spot-check)' }
 
 # --- 14. migrated-now: registered GEN_GEMS additions + loop item ------------
@@ -334,9 +334,10 @@ $task11Gems = @('Sapphire','Topaz','BlueTopaz','Tanzanite','Amethyst')
 $aventurineAGems = @('AventurineBrown','AventurineYellow','AventurineGreen')
 $warmJasperGems = @('Jasper','JasperOcean','JasperRainforest')
 $tigerEyeAGems = @('TigerEyeYellow','TigerEyeGreen','TigerEyeRed')
+$amazoniteOpalGems = @('Opal','Amazonite')
 $spinelBalasGems = @('BalasRuby','Spinel')
 $fluoriteGems = @('FluoriteRed','FluoritePink','FluoriteBlue','FluoriteGreen','FluoriteBlack','FluoriteWhite','FluoriteYellow','FluoriteOrange','FluoriteMagenta','CaF2')
-foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems + $tigerEyeAGems + $fluoriteGems + $spinelBalasGems)) {
+foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems + $tigerEyeAGems + $amazoniteOpalGems + $fluoriteGems + $spinelBalasGems)) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
   $it = New-Adj ("fm-" + $g.ToLower()) 'flag-material' (New-Ref $mtFile $hit[0].line ("MT." + $g)) 'MIGRATED_NOW' "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch"
@@ -344,6 +345,9 @@ foreach ($g in @($task11Gems + $warmJasperGems + $aventurineAGems + $tigerEyeAGe
   if ($tigerEyeAGems -contains $g) {
     $it.modernRef = 'TigerEyeAMaterials + OverworldSmallOres'
     $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-TIGER-EYE-A'
+  } elseif ($amazoniteOpalGems -contains $g) {
+    $it.modernRef = 'AmazoniteOpalMaterials + OverworldSmallOres'
+    $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-AMAZONITE-OPAL'
   } elseif ($spinelBalasGems -contains $g) {
     $it.modernRef = 'SpinelBalasMaterials + OverworldSmallOres'
     $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-SPINEL-BALAS'
@@ -398,7 +402,7 @@ foreach ($g in @('AventurineBlack','AventurineBlue','AventurineRed')) {
   $it.implementedInTask = 'T127G-MAT-RANDOM-GEM-AVENTURINE-B'
   $items.Add($it)
 }
-Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 5
+Assert-Count 'flag DEFERRED-MATERIAL items' @($items | Where-Object { $_.category -eq 'flag-material' -and $_.ruling -eq 'DEFERRED-MATERIAL' }).Count 3
 foreach ($g in @('TigerEyeBlue','TigerEyeBlack','TigerIron')) {
   $hit = @($census | Where-Object { $_.sym -eq $g })
   Assert-Count ("census entry " + $g) $hit.Count 1
@@ -796,8 +800,8 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after all reviewed material slices including Tiger-Eye-A' $byRuling['MIGRATED_NOW'] 75
-Assert-Count 'DEFERRED-MATERIAL total after all reviewed material slices including Tiger-Eye-A' $byRuling['DEFERRED-MATERIAL'] 8
+Assert-Count 'MIGRATED_NOW total after all reviewed material slices including Amazonite/Opal' $byRuling['MIGRATED_NOW'] 77
+Assert-Count 'DEFERRED-MATERIAL total after all reviewed material slices including Amazonite/Opal' $byRuling['DEFERRED-MATERIAL'] 6
 Assert-Count 'DEFERRED-MACHINE total after tree split and bedrock flowers with custom runtime + tree products deferred' $byRuling['DEFERRED-MACHINE'] 2
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5

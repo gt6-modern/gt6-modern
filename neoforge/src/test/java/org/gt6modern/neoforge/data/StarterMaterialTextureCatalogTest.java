@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
 import org.gt6modern.core.material.AventurineBMaterials;
@@ -67,7 +68,9 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(197, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(199, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(AmazoniteOpalMaterials.OPAL, StaticMaterialTextureSet.METALLIC, "7F0000FF");
+        assertProfile(AmazoniteOpalMaterials.AMAZONITE, StaticMaterialTextureSet.METALLIC, "FF47F1AA");
         assertProfile(TigerEyeAMaterials.TIGER_EYE, StaticMaterialTextureSet.METALLIC, "C88E743D");
         assertProfile(TigerEyeAMaterials.CAT_S_EYE, StaticMaterialTextureSet.METALLIC, "C84D7451");
         assertProfile(TigerEyeAMaterials.DRAGON_EYE, StaticMaterialTextureSet.METALLIC, "C8A45F53");

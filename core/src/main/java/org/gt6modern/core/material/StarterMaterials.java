@@ -144,6 +144,10 @@ public final class StarterMaterials {
         for (Material material : TigerEyeAMaterials.values()) {
             registry.register(material);
         }
+        // T127G RANDOM_SMALL_GEM_ORE slice: Opal 8312 and Amazonite 8417.
+        for (Material material : AmazoniteOpalMaterials.values()) {
+            registry.register(material);
+        }
         // T127G random-small-gem extension: Balas Ruby 8303 and Spinel 8326.
         for (Material material : SpinelBalasMaterials.values()) {
             registry.register(material);

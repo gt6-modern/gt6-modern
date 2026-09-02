@@ -27,7 +27,7 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(94, definitions.size());
+        assertEquals(96, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -72,17 +72,17 @@ class OverworldSmallOresTest {
         // the legacy gate '!MT.Nikolite.mHidden' is live in clean installs.
         assertEntry(definitions.get(37), "nikolite", -54, -24, 4, "nikolite");
         // L836-L847 hold condition-gated/other-dimension rows. L878 GEN_GEMS
-        // loop (controller final ruling + task 11 D098): 56 registered flag
+        // loop (controller final ruling + task 11 D098): 58 registered flag
         // materials at the loop's (5, 250, 1) parameters, appended after the
         // fixed entries in legacy-id-ascending order (the loop iterates
         // MATERIAL_ARRAY) — emerald 8301 first, garnets 9101-9135 last.
         String[] gems = {
             "emerald", "ruby", "balas_ruby", "sapphire", "green_sapphire", "topaz",
-            "blue_topaz", "tanzanite", "red_jasper", "peridot", "amethyst",
+            "blue_topaz", "tanzanite", "red_jasper", "peridot", "opal", "amethyst",
             "orange_sapphire", "yellow_sapphire", "jade", "aquamarine", "morganite",
             "dioptase", "spinel",
             "blue_sapphire", "purple_sapphire", "heliodor", "goshenite", "bixbite",
-            "maxixe", "onyx_red", "onyx_black", "hawk_s_eye", "black_eye", "tiger_iron",
+            "maxixe", "onyx_red", "onyx_black", "amazonite", "hawk_s_eye", "black_eye", "tiger_iron",
             "red_fluorite", "pink_fluorite", "blue_fluorite", "green_fluorite", "black_fluorite",
             "white_fluorite", "yellow_fluorite", "orange_fluorite", "magenta_fluorite", "fluorite",
             "ocean_jasper", "rainforest_jasper",
@@ -95,7 +95,7 @@ class OverworldSmallOresTest {
         for (int index = 0; index < gems.length; index++) {
             assertEntry(definitions.get(38 + index), gems[index], -59, 186, 1, gems[index]);
         }
-        // The 5 not-yet-registered GEN_GEMS flag materials (of the
+        // The 3 not-yet-registered GEN_GEMS flag materials (of the
         // 61-material legacy flag census; jasper/tigereye/aventurine/
         // fluorite/others) stay deferred, ruled per-material in
         // migration/generated/t127g-deferred-adjudication.json (D098).
@@ -121,10 +121,10 @@ class OverworldSmallOresTest {
         // All draws zero: count = max(1, amount/2 + 0/2) = max(1, amount/2)
         // with integer division. Per-entry: 8,8,4,8,8,2,6,1,1,4,8,8,2,2,2,12,
         // 2,2,2,1,3,3,2,4,1,1,1,8,2,4,2,2,18,1,1,1,4,2 (nikolite) = 151,
-        // plus the 56 GEN_GEMS amount-1 entries = 207.
+        // plus the 58 GEN_GEMS amount-1 entries = 209.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(207, planned.size());
+        assertEquals(209, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

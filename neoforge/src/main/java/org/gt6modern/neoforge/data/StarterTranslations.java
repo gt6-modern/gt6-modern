@@ -2588,6 +2588,9 @@ public final class StarterTranslations {
             case "tiger_eye" -> "虎眼石";
             case "cat_s_eye" -> "猫眼石";
             case "dragon_eye" -> "龙之眼";
+            // T127G RANDOM_SMALL_GEM_ORE Amazonite/Opal slice.
+            case "opal" -> "蛋白石";
+            case "amazonite" -> "天河石";
             // T127G-MAT-RANDOM-GEM-AVENTURINE-B (legacy ids 8449-8451).
             case "black_aventurine" -> "黑砂金石";
             case "blue_aventurine" -> "蓝砂金石";

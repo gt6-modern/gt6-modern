@@ -2800,32 +2800,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-amazonite",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1429,
-        "symbol": "MT.Amazonite"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Amazonite') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "amazonite"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-opal",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1431,
-        "symbol": "MT.Opal"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Opal') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "opal"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-sapphire",
       "implementedInTask": "T127G task 11",
       "legacyRef": {
@@ -3033,6 +3007,36 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "dragon_eye"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-opal",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AMAZONITE-OPAL",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1431,
+        "symbol": "MT.Opal"
+      },
+      "modernRef": "AmazoniteOpalMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "opal"
+    },
+    {
+      "category": "flag-material",
+      "id": "fm-amazonite",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-AMAZONITE-OPAL",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1429,
+        "symbol": "MT.Amazonite"
+      },
+      "modernRef": "AmazoniteOpalMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "amazonite"
     },
     {
       "category": "flag-material",
@@ -3918,10 +3922,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 2,
-      "DEFERRED-MATERIAL": 8,
+      "DEFERRED-MATERIAL": 6,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 75,
+      "MIGRATED_NOW": 77,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221

@@ -245,11 +245,14 @@ class WorldgenAuditPolicyTest {
         // carriers. Together with their reviewed normal and small host pairs,
         // the complete replacement set contains 890 block identities.
         org.junit.jupiter.api.Assertions.assertEquals(
-            890,
+            902,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_amazonite_ore")
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_copper_ore")

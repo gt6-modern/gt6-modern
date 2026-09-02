@@ -9,6 +9,7 @@ import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.BedrockOreMaterials;
 import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
@@ -43,7 +44,9 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(125, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(127, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.containsAll(AmazoniteOpalMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(AventurineBMaterials.values().stream()
@@ -68,6 +71,30 @@ class OreBlockResolverTest {
                 resolver.resolveSmall(material, Blocks.SAND.defaultBlockState())
                     .orElseThrow().getBlock(),
                 material.toString()
+            );
+        }
+    }
+
+    @Test
+    void opalAndAmazoniteResolveNormalAndRandomSmallGemOutputs() {
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
+        for (var material : AmazoniteOpalMaterials.values()) {
+            String path = material.id().value().path();
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id(path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_" + path + "_ore")).get(),
+                resolver.resolve(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.STONE).orElseThrow().getBlock()
+            );
+            assertEquals(
+                Gt6Blocks.oreBlocks().get(id("deepslate_small_" + path + "_ore")).get(),
+                resolver.resolveSmall(material.id(), OreHostRock.DEEPSLATE).orElseThrow().getBlock()
             );
         }
     }

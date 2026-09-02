@@ -71,8 +71,8 @@ class T127gAventurineBAdjudicationTest {
 
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(221, summary.get("totalItems").getAsInt());
-        assertEquals(75, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(8, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(77, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(6, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
     }
 
     private static JsonObject loadLedger() throws IOException {

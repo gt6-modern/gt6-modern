@@ -203,6 +203,25 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void opalAndAmazoniteResourcesAndBilingualNamesAreStable() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals("Opal Ore", enUs.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("蛋白石矿石", zhCn.get("block.gt6modern.opal_ore").getAsString());
+        assertEquals("Amazonite Dust", enUs.get("item.gt6modern.amazonite_dust").getAsString());
+        assertEquals("天河石粉", zhCn.get("item.gt6modern.amazonite_dust").getAsString());
+        assertTrue(loadJson("/assets/gt6modern/blockstates/deepslate_small_opal_ore.json").has("variants"));
+        assertTrue(loadJson("/assets/gt6modern/models/item/amazonite_crushed_tiny.json").has("loader"));
+        assertEquals(
+            "gt6modern:sand_small_amazonite_ore",
+            loadJson("/data/gt6modern/loot_table/blocks/sand_small_amazonite_ore.json")
+                .getAsJsonArray("pools").get(0).getAsJsonObject()
+                .getAsJsonArray("entries").get(0).getAsJsonObject()
+                .get("name").getAsString()
+        );
+    }
+
+    @Test
     void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
         JsonObject coverage = loadJson(
             "/assets/gt6modern/lang/coverage/zh_cn.json"
@@ -219,7 +238,8 @@ class GeneratedStarterResourcesTest {
         // T127G-MC-TREE-GROWTH adds nine dedicated bilingual sapling keys.
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
         // Tiger-Eye-A adds 33 bilingual material, form and carrier keys.
-        int expected = 6_964
+        // Amazonite/Opal add 22 bilingual material, form and carrier keys.
+        int expected = 6_986
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
