@@ -15,15 +15,13 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1092, StarterMaterialFormTags.entries().size()); // all four gem slices + tiger-eye B + fluorites
+        assertEquals(1128, StarterMaterialFormTags.entries().size()); // stone-site materials + fluorites
         assertEquals(
-            1092,
-        
-
+            1128,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
-        ); // Jade/Onyx: +18 distinct tags (one per form item)
+        );
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
         assertTrue(hasTag("c:small_dusts/copper"));
@@ -43,6 +41,9 @@ class MaterialFormTagResolverTest {
         assertTrue(hasTag("c:ores/hawk_s_eye"));
         assertTrue(hasTag("c:dusts/black_eye"));
         assertTrue(hasTag("c:tiny_crushed_ores/tiger_iron"));
+        assertTrue(hasTag("c:ores/bromargyrite"));
+        assertTrue(hasTag("c:dusts/dioptase"));
+        assertTrue(hasTag("c:tiny_dusts/alexandrite"));
     }
 
     @Test

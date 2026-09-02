@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -315,20 +316,31 @@ public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration
         MaterialId material,
         boolean small
     ) {
-        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
-        if (hostRock == null) {
-            return false;
-        }
-        var state = small
-            ? resolver.resolveSmall(material, hostRock)
-            : resolver.resolve(material, hostRock);
-        if (state.isEmpty() || state.get().getBlock() == host.getBlock()) {
+        Optional<BlockState> state = resolveOreTarget(resolver, host, material, small);
+        if (state.isEmpty()) {
             // Legacy placeBlock failure (missing (stone, material) ore
             // family): fall through to the next site.
             return false;
         }
         return level.ensureCanWrite(target)
             && level.setBlock(target, state.get(), Block.UPDATE_CLIENTS);
+    }
+
+    /** Production-used host/small-lane resolver, exposed package-locally for exact tests. */
+    static Optional<BlockState> resolveOreTarget(
+        OreBlockResolver resolver,
+        BlockState host,
+        MaterialId material,
+        boolean small
+    ) {
+        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
+        if (hostRock == null) {
+            return Optional.empty();
+        }
+        Optional<BlockState> state = small
+            ? resolver.resolveSmall(material, hostRock)
+            : resolver.resolve(material, hostRock);
+        return state.filter(candidate -> candidate.getBlock() != host.getBlock());
     }
 
     private static boolean replaceLayerStone(

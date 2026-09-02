@@ -135,17 +135,17 @@ class StoneLayerVanillaRemainderAuditTest {
         // tree-growth integration (#76): mc-tree-growth flips to MIGRATED_NOW and the split adds the mc-tree-products row (total 220).
         // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
         // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
-        assertEquals(59, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
-        assertEquals(24, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
+        assertEquals(66, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(17, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(130, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt()); // +1 Wastelands compat row
         assertEquals("grouped count lock: 76", specialCase(ledger, "sl-group-site-remainder")); // + granite 1: 94 - 18 migrated
-        assertEquals("grouped count lock: 84", specialCase(ledger, "sl-group-inline-remainder"));
+        assertEquals("grouped count lock: 79", specialCase(ledger, "sl-group-inline-remainder"));
         assertEquals("grouped count lock: 31", specialCase(ledger, "sl-group-interface-remainder"));
         assertEquals(25, subgroupCount(ledger, "sl-group-site-remainder", "vanilla-l107-207"));
         assertEquals(51, subgroupCount(ledger, "sl-group-site-remainder", "other-loader-worldgen-ranges")); // + granite 1: 69 - 18
         assertEquals(27, subgroupCount(ledger, "sl-group-inline-remainder", "vanilla-l107-207-clean-install"));
         assertEquals(31, subgroupCount(ledger, "sl-group-inline-remainder", "vanilla-l107-207-foreign-conditional"));
-        assertEquals(26, subgroupCount(ledger, "sl-group-inline-remainder", "other-loader-worldgen-ranges"));
+        assertEquals(21, subgroupCount(ledger, "sl-group-inline-remainder", "other-loader-worldgen-ranges"));
         assertEquals("PHASE_13_COMPAT", subgroupClassification(
             ledger, "sl-group-inline-remainder", "vanilla-l107-207-foreign-conditional"
         ));

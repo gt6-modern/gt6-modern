@@ -10,6 +10,7 @@ import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.worldgen.NetherBedrockOres;
 import org.gt6modern.core.worldgen.NetherSmallOres;
 import org.gt6modern.core.worldgen.OverworldBedrockOres;
@@ -137,6 +138,14 @@ public final class StarterOreBlockFamilies {
         for (var definition : OverworldSmallOres.catalog().definitions()) {
             paths.add(definition.primaryMaterial().value().path());
         }
+        // T127G-MAT-STONE-SITES: legacy StoneLayerOres selects the small lane
+        // at a wide-window boundary. These five reviewed inline-site materials
+        // therefore need the same stone/deepslate small carriers even though
+        // they do not carry RANDOM_SMALL_GEM_ORE. Dioptase joins through the
+        // OverworldSmallOres catalog above and is deliberately not duplicated.
+        StoneLayerOreMaterials.siteOnlySmallCarrierIds().forEach(
+            id -> paths.add(id.value().path())
+        );
         return Set.copyOf(paths);
     }
 

@@ -167,8 +167,8 @@ public final class GraniteStoneLayerRemainderCatalog {
             StoneLayerBiomeGroup.FROZEN),
         site(378, "granite_apatite", "apatite", 8, 32, 64),
         site(379, "granite_apatite", "phosphate", 24, 36, 60),
-        deferredSite(380, "granite_apatite", "phosphorite", 24, 40, 56),
-        deferredSite(381, "granite_apatite", "phosphorus_red", 24, 44, 52)
+        migratedSite(380, "granite_apatite", "phosphorite", 24, 40, 56),
+        migratedSite(381, "granite_apatite", "red_phosphorus", 24, 44, 52)
     );
 
     private GraniteStoneLayerRemainderCatalog() {
@@ -267,6 +267,27 @@ public final class GraniteStoneLayerRemainderCatalog {
             Set.of(),
             SiteGate.ALWAYS,
             MigrationStatus.DEFERRED_MATERIAL
+        );
+    }
+
+    private static InlineSiteAudit migratedSite(
+        int line,
+        String owner,
+        String material,
+        int divisor,
+        int minimumY,
+        int maximumY
+    ) {
+        return new InlineSiteAudit(
+            line,
+            owner,
+            MaterialId.gt6Modern(material),
+            divisor,
+            minimumY,
+            maximumY,
+            Set.of(),
+            SiteGate.ALWAYS,
+            MigrationStatus.MIGRATED_THIS_BATCH
         );
     }
 }
