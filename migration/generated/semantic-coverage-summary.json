@@ -2,21 +2,21 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "inventoryEntryCount": 29119,
-  "terminalEntryCount": 5251,
+  "terminalEntryCount": 5266,
   "partiallyMigratedEntryCount": 2999,
-  "unreviewedEntryCount": 20869,
-  "pendingEntryCount": 23868,
+  "unreviewedEntryCount": 20854,
+  "pendingEntryCount": 23853,
   "complete": false,
-  "coverageBasisPoints": 1803,
-  "reviewedBasisPoints": 2833,
+  "coverageBasisPoints": 1808,
+  "reviewedBasisPoints": 2838,
   "resolutionCounts": {
-    "UNREVIEWED": 20869,
+    "UNREVIEWED": 20854,
     "PARTIALLY_MIGRATED": 2999,
     "CANONICAL_ALIAS": 0,
     "INTENTIONAL_DROP": 0,
     "MIGRATED": 4147,
     "MODERN_REPLACEMENT": 697,
-    "PHASE_13_COMPAT": 407
+    "PHASE_13_COMPAT": 422
   },
   "categories": {
     "materials": {
@@ -51,17 +51,17 @@
     },
     "recipes": {
       "inventory": 3169,
-      "terminal": 269,
+      "terminal": 284,
       "partiallyMigrated": 1709,
-      "unreviewed": 1191,
+      "unreviewed": 1176,
       "resolutionCounts": {
-        "UNREVIEWED": 1191,
+        "UNREVIEWED": 1176,
         "PARTIALLY_MIGRATED": 1709,
         "CANONICAL_ALIAS": 0,
         "INTENTIONAL_DROP": 0,
         "MIGRATED": 138,
         "MODERN_REPLACEMENT": 22,
-        "PHASE_13_COMPAT": 109
+        "PHASE_13_COMPAT": 124
       }
     },
     "machines": {
