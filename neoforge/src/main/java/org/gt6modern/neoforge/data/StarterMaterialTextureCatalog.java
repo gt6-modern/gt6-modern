@@ -232,6 +232,16 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        // T127G-MAT-RANDOM-GEM-AVENTURINE-B. SET_GLASS is not ported yet;
+        // retain the established D081 METALLIC presentation placeholder.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.AventurineBMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Aventurine-B material texture set: " + material.id()
+                );
+            }
+        }
         // T127G warm Jasper slice. SET_GLASS is not a ported static shape
         // family, so these materials use the reviewed METALLIC placeholder.
         for (org.gt6modern.core.material.Material material

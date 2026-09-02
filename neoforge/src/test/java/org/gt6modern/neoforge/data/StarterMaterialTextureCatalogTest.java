@@ -8,6 +8,7 @@ import java.util.Set;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialId;
@@ -65,7 +66,10 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(OnyxJadeMaterials.ONYX_BLACK, StaticMaterialTextureSet.METALLIC, "FF323232");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(191, StarterMaterialTextureCatalog.profiles().size());
+        assertEquals(194, StarterMaterialTextureCatalog.profiles().size());
+        assertProfile(AventurineBMaterials.BLACK, StaticMaterialTextureSet.METALLIC, "C8323232");
+        assertProfile(AventurineBMaterials.BLUE, StaticMaterialTextureSet.METALLIC, "C843678A");
+        assertProfile(AventurineBMaterials.RED, StaticMaterialTextureSet.METALLIC, "C8742E21");
         assertProfile(SpinelBalasMaterials.BALAS_RUBY, StaticMaterialTextureSet.METALLIC, "7FFF6464");
         assertProfile(SpinelBalasMaterials.SPINEL, StaticMaterialTextureSet.METALLIC, "7F006400");
         assertProfile(

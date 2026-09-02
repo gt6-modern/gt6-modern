@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.material.BedrockOreMaterials;
+import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
@@ -42,14 +43,14 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(119, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(122, materials.size(), "current SMALL_ORE producer-union lock");
         assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
+        assertTrue(materials.containsAll(AventurineBMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         assertTrue(materials.containsAll(WarmJasperMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
-        
-        assertTrue(materials.contains(BedrockOreMaterials.FERBERITE.id()));
         assertTrue(materials.containsAll(org.gt6modern.core.material.TigerEyeBMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         for (MaterialId material : materials) {

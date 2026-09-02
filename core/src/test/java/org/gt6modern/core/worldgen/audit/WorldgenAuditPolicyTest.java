@@ -241,11 +241,11 @@ class WorldgenAuditPolicyTest {
         // to 133 (133 x 2 = 266) and add 9 endstone small carriers plus
         // 14 endstone normal carriers: 461 + 10 + 9 + 14 = 494.
         // The merged gem, fluorite and stone-site slices bring the active
-        // SMALL_ORE producer union to 119 materials, hence 238 gravel/sand
+        // SMALL_ORE producer union to 122 materials, hence 244 gravel/sand
         // carriers. Together with their reviewed normal and small host pairs,
-        // the complete replacement set contains 854 block identities.
+        // the complete replacement set contains 872 block identities.
         org.junit.jupiter.api.Assertions.assertEquals(
-            854,
+            872,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
