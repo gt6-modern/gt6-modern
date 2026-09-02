@@ -158,14 +158,14 @@ class SchistStoneLayerAuditCatalogTest {
         assertEquals(7, summary.currentOreCarriers());
         assertEquals(0, summary.runtimeReadyLayers());
         assertEquals(0, summary.runtimeExecutableInlineSites());
-        assertEquals(123, 47 + SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER);
+        assertEquals(123, 48 + SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER);
         assertEquals(
             40,
             9 + SchistStoneLayerAuditCatalog.GROUPED_INTERFACE_DIRECTION_REMAINDER
         );
-        assertEquals(156, 71 + SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER);
-        assertEquals(64, SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER - 12);
-        assertEquals(77, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
+        assertEquals(156, 72 + SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER);
+        assertEquals(63, SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER - 12);
+        assertEquals(76, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
         assertEquals(6, assessments.stream().filter(assessment ->
             assessment.ruling()
                 == SchistStoneLayerAuditCatalog.LayerRuling
@@ -183,7 +183,7 @@ class SchistStoneLayerAuditCatalogTest {
         ));
 
         var runtimeLayers = OverworldStoneLayers.layers();
-        assertEquals(47, runtimeLayers.size());
+        assertEquals(48, runtimeLayers.size());
         assertTrue(runtimeLayers.stream().noneMatch(layer ->
             List.of("gneiss", "pinkschist", "grayschist", "greenschist", "blueschist")
                 .contains(layer.material().value().path())

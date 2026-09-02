@@ -41,7 +41,7 @@ class ChalkyStoneLayerRemainderCatalogTest {
     }
 
     @Test
-    void inlineCatalogLocksAllEightSitesAndLeavesOnlyDioptaseDeferred() {
+    void inlineCatalogLocksAllEightSitesAndMigratesDioptase() {
         var sites = ChalkyStoneLayerRemainderCatalog.inlineSites();
         assertEquals(
             List.of(285, 286, 289, 290, 291, 292, 293, 294),
@@ -51,6 +51,9 @@ class ChalkyStoneLayerRemainderCatalogTest {
             site.ruling() == Ruling.MIGRATED_BEFORE_BATCH
         ).count());
         assertEquals(1, sites.stream().filter(site ->
+            site.ruling() == Ruling.MIGRATED_NOW
+        ).count());
+        assertEquals(0, sites.stream().filter(site ->
             site.ruling() == Ruling.DEFERRED_MATERIAL
         ).count());
 
@@ -74,7 +77,7 @@ class ChalkyStoneLayerRemainderCatalogTest {
             assertEquals(site.ruling() != Ruling.DEFERRED_MATERIAL, registered, site.material().toString());
         }
         assertFalse(registry.get(MaterialId.gt6Modern("chalk")).isPresent());
-        assertFalse(registry.get(MaterialId.gt6Modern("dioptase")).isPresent());
+        assertTrue(registry.get(MaterialId.gt6Modern("dioptase")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("talc")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("marble")).isPresent());
     }
@@ -97,9 +100,9 @@ class ChalkyStoneLayerRemainderCatalogTest {
         assertTrue(talc.inlineSites().isEmpty());
 
         StoneLayerDefinition ub = byId("marble_ub");
-        assertEquals(1, ub.inlineSites().size());
+        assertEquals(2, ub.inlineSites().size());
         assertEquals(MaterialId.gt6Modern("cassiterite"), ub.inlineSites().get(0).material());
-        assertFalse(ub.inlineSites().stream().anyMatch(site ->
+        assertTrue(ub.inlineSites().stream().anyMatch(site ->
             site.material().equals(MaterialId.gt6Modern("dioptase"))
         ));
     }
