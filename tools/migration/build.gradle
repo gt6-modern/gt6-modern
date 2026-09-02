@@ -217,6 +217,24 @@ def verifyProgressionReport = tasks.register('verifyProgressionReport', JavaExec
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateOreDictRecipeRuleAudit', JavaExec) {
+    group = 'migration'
+    description = 'Generates the T128 Loader_Recipes_OreDict listener-rule audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.OreDictRecipeRuleAuditGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyOreDictRecipeRuleAudit = tasks.register('verifyOreDictRecipeRuleAudit', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked T128 Loader_Recipes_OreDict listener-rule audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.OreDictRecipeRuleAuditGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateT128Triage', JavaExec) {
     group = 'migration'
     description = 'Generates the deterministic T128 UNREVIEWED triage (machine decisions + needs-human).'
@@ -308,6 +326,7 @@ tasks.named('check') {
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
+        verifyOreDictRecipeRuleAudit,
         verifyHandlerRecipeRuleAudit,
         verifySemanticCoverage,
         verifyT128Triage
