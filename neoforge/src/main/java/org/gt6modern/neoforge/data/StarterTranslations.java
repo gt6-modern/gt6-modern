@@ -2564,6 +2564,9 @@ public final class StarterTranslations {
             case "pollucite" -> "铯榴石";
             case "pyrite" -> "黄铁矿";
             case "sulfur" -> "硫";
+            case "blue_jasper" -> "蓝碧玉";
+            case "green_jasper" -> "绿碧玉";
+            case "yellow_jasper" -> "黄碧玉";
             // T127G random-small-gem tiger-eye batch B.
             case "black_eye" -> "黑龙之眼";
             case "hawk_s_eye" -> "鹰眼石";

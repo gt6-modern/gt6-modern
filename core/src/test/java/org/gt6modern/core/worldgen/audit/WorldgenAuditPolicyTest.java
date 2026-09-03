@@ -243,9 +243,9 @@ class WorldgenAuditPolicyTest {
         // The merged gem, fluorite and stone-site slices bring the active
         // SMALL_ORE producer union to 125 materials, hence 250 gravel/sand
         // carriers. Together with their reviewed normal and small host pairs,
-        // the complete replacement set contains 890 block identities.
+        // the complete replacement set contains 920 block identities.
         org.junit.jupiter.api.Assertions.assertEquals(
-            902,
+            920,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
@@ -259,6 +259,9 @@ class WorldgenAuditPolicyTest {
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_endium_ore")
+        ));
+        assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+            NamespacedId.parse("gt6modern:sand_small_yellow_jasper_ore")
         ));
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:gravel_small_ferberite_ore")

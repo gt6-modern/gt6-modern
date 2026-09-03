@@ -191,6 +191,14 @@ public final class StarterMaterialTextureCatalog {
                 );
             }
         }
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.JasperColorMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate Jasper-colour material texture set: " + material.id()
+                );
+            }
+        }
         // T127G Tiger-Eye-A extension. Legacy SET_GLASS has no modern static
         // shape family yet, so retain the reviewed D081 METALLIC placeholder.
         for (org.gt6modern.core.material.Material material

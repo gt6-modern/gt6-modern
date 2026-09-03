@@ -13,6 +13,7 @@ import org.gt6modern.core.material.AmazoniteOpalMaterials;
 import org.gt6modern.core.material.BedrockOreMaterials;
 import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.SmallOreMaterials;
 import org.gt6modern.core.material.SpinelBalasMaterials;
@@ -44,7 +45,9 @@ class OreBlockResolverTest {
             .sorted(java.util.Comparator.comparing(MaterialId::toString))
             .toList();
 
-        assertEquals(127, materials.size(), "current SMALL_ORE producer-union lock");
+        assertEquals(130, materials.size(), "current SMALL_ORE producer-union lock");
+        assertTrue(materials.containsAll(JasperColorMaterials.values().stream()
+            .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(AmazoniteOpalMaterials.values().stream()
             .map(org.gt6modern.core.material.Material::id).toList()));
         assertTrue(materials.containsAll(org.gt6modern.core.material.FluoriteMaterials.values().stream()

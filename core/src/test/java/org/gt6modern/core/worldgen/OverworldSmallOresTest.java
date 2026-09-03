@@ -27,7 +27,7 @@ class OverworldSmallOresTest {
     void catalogKeepsLegacyRegistrationOrderAndValues() {
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
-        assertEquals(96, definitions.size());
+        assertEquals(99, definitions.size());
 
         // Loader_Worldgen.java L800-L835 + L848 in order: path, modern Y band
         // (D092 remap y-64, bottom clamp -60), amount (verbatim), primary.
@@ -86,6 +86,7 @@ class OverworldSmallOresTest {
             "red_fluorite", "pink_fluorite", "blue_fluorite", "green_fluorite", "black_fluorite",
             "white_fluorite", "yellow_fluorite", "orange_fluorite", "magenta_fluorite", "fluorite",
             "ocean_jasper", "rainforest_jasper",
+            "blue_jasper", "green_jasper", "yellow_jasper",
             "tiger_eye", "cat_s_eye", "dragon_eye",
             "brown_aventurine", "yellow_aventurine", "green_aventurine",
             "black_aventurine", "blue_aventurine", "red_aventurine",
@@ -121,10 +122,10 @@ class OverworldSmallOresTest {
         // All draws zero: count = max(1, amount/2 + 0/2) = max(1, amount/2)
         // with integer division. Per-entry: 8,8,4,8,8,2,6,1,1,4,8,8,2,2,2,12,
         // 2,2,2,1,3,3,2,4,1,1,1,8,2,4,2,2,18,1,1,1,4,2 (nikolite) = 151,
-        // plus the 58 GEN_GEMS amount-1 entries = 209.
+        // plus the 61 GEN_GEMS amount-1 entries = 212.
         List<SmallOreCatalog.PlannedSmallOre> planned = OverworldSmallOres.catalog()
             .plan(location("minecraft:overworld"), alwaysZero());
-        assertEquals(209, planned.size());
+        assertEquals(212, planned.size());
         List<SmallOreDefinition> definitions = OverworldSmallOres.catalog()
             .definitions();
         int index = 0;

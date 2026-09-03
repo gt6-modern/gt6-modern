@@ -4,6 +4,7 @@ package org.gt6modern.core.worldgen;
 import java.util.List;
 import java.util.Objects;
 import org.gt6modern.core.material.AventurineBMaterials;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.TigerEyeAMaterials;
 
@@ -67,6 +68,9 @@ public final class RandomSmallGemOres {
         MaterialId.gt6Modern("fluorite"),
         MaterialId.gt6Modern("ocean_jasper"),
         MaterialId.gt6Modern("rainforest_jasper"),
+        JasperColorMaterials.BLUE_JASPER.id(),
+        JasperColorMaterials.GREEN_JASPER.id(),
+        JasperColorMaterials.YELLOW_JASPER.id(),
         TigerEyeAMaterials.TIGER_EYE.id(),
         TigerEyeAMaterials.CAT_S_EYE.id(),
         TigerEyeAMaterials.DRAGON_EYE.id(),

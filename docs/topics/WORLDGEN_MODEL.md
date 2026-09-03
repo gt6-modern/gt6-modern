@@ -702,10 +702,11 @@ produce no fallback carrier; the exact Gravel/Sand closure is recorded below. D0
 handoff: the bedrock-ore deposits' SMALL_ORE positions (muffin scatter +
 trails) are the same legacy family and now place through it — part of the
 D091(b) deferral closes; the unminable floor blocks and indicator
-flowers/rocks remain deferred, as do the 23 condition-gated entries, the
-End/Aether-only entries and the 8 unregistered RANDOM_SMALL_GEM_ORE flag
-materials (of the 61-material legacy census; 53 registered entries migrate
-in legacy-id order). T127G-MAT-RANDOM-GEM-AVENTURINE-A adds Brown 8446,
+flowers/rocks remain deferred, as do the 23 condition-gated entries and the
+End/Aether-only entries. All 61 materials in the legacy RANDOM_SMALL_GEM_ORE
+flag census now migrate in legacy-id order. Blue/Green/Yellow Jasper ids
+8427-8429 follow Rainforest Jasper 8426 and precede Tiger Eye 8430.
+T127G-MAT-RANDOM-GEM-AVENTURINE-A adds Brown 8446,
 Yellow 8447, then Green 8448 at `[-59,186)`, amount 1. Aventurine-B follows
 with Black 8449, Blue 8450 and Red 8451 at the same band and amount; both
 batches follow numeric legacy id rather than display name or colour.

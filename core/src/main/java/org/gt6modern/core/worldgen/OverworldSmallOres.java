@@ -8,6 +8,7 @@ import org.gt6modern.core.material.AventurineAMaterials;
 import org.gt6modern.core.material.AventurineBMaterials;
 import org.gt6modern.core.material.ChemistryMaterials;
 import org.gt6modern.core.material.CoalFamilyMaterials;
+import org.gt6modern.core.material.JasperColorMaterials;
 import org.gt6modern.core.material.LargeVeinMaterials;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.OnyxJadeMaterials;
@@ -195,6 +196,9 @@ public final class OverworldSmallOres {
         smallOre("fluorite", -59, 186, 1, MaterialId.gt6Modern("fluorite")),
         smallOre("ocean_jasper", -59, 186, 1, WarmJasperMaterials.OCEAN.id()),
         smallOre("rainforest_jasper", -59, 186, 1, WarmJasperMaterials.RAINFOREST.id()),
+        smallOre("blue_jasper", -59, 186, 1, JasperColorMaterials.BLUE_JASPER.id()),
+        smallOre("green_jasper", -59, 186, 1, JasperColorMaterials.GREEN_JASPER.id()),
+        smallOre("yellow_jasper", -59, 186, 1, JasperColorMaterials.YELLOW_JASPER.id()),
         // MT.java L1409-L1411: ids 8430..8432 precede Aventurine-A ids
         // 8446..8448. Cat's Eye uses the canonical cat_s_eye path.
         smallOre("tiger_eye", -59, 186, 1, TigerEyeAMaterials.TIGER_EYE.id()),

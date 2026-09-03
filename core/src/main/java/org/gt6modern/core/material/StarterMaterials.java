@@ -138,6 +138,9 @@ public final class StarterMaterials {
         for (Material material : SmallOreMaterials.values()) {
             registry.register(material);
         }
+        for (Material material : JasperColorMaterials.values()) {
+            registry.register(material);
+        }
         // T127G Tiger-Eye-A random-small-gem material-ready slice. Legacy
         // MATERIAL_ARRAY ids 8430..8432 stay in legacy order at consumers;
         // DomainRegistry continues to own registry sorting.

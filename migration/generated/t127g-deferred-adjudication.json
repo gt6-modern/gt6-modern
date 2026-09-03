@@ -2761,45 +2761,6 @@
     },
     {
       "category": "flag-material",
-      "id": "fm-jasperblue",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1404,
-        "symbol": "MT.JasperBlue"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Blue Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "blue_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jaspergreen",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1405,
-        "symbol": "MT.JasperGreen"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Green Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "green_jasper"
-    },
-    {
-      "category": "flag-material",
-      "id": "fm-jasperyellow",
-      "legacyRef": {
-        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-        "file": "src/main/java/gregapi/data/MT.java",
-        "line": 1406,
-        "symbol": "MT.JasperYellow"
-      },
-      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier (legacy name 'Yellow Jasper') not yet a registered modern material; small-ore registration unlocks with the material",
-      "ruling": "DEFERRED-MATERIAL",
-      "unlockMaterial": "yellow_jasper"
-    },
-    {
-      "category": "flag-material",
       "id": "fm-sapphire",
       "implementedInTask": "T127G task 11",
       "legacyRef": {
@@ -3217,6 +3178,54 @@
       "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
       "ruling": "MIGRATED_NOW",
       "unlockMaterial": "spinel"
+    },
+    {
+      "category": "flag-material",
+      "decision": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "id": "fm-jasperblue",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1404,
+        "symbol": "MT.JasperBlue"
+      },
+      "modernRef": "JasperColorMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "blue_jasper"
+    },
+    {
+      "category": "flag-material",
+      "decision": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "id": "fm-jaspergreen",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1405,
+        "symbol": "MT.JasperGreen"
+      },
+      "modernRef": "JasperColorMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "green_jasper"
+    },
+    {
+      "category": "flag-material",
+      "decision": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "id": "fm-jasperyellow",
+      "implementedInTask": "T127G-MAT-RANDOM-GEM-JASPER-COLORS",
+      "legacyRef": {
+        "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "file": "src/main/java/gregapi/data/MT.java",
+        "line": 1406,
+        "symbol": "MT.JasperYellow"
+      },
+      "modernRef": "JasperColorMaterials + OverworldSmallOres",
+      "rationale": "RANDOM_SMALL_GEM_ORE flag carrier with an already-registered modern material (GEN_GEMS loop, Loader_Worldgen L878); registered into OverworldSmallOres this batch",
+      "ruling": "MIGRATED_NOW",
+      "unlockMaterial": "yellow_jasper"
     },
     {
       "category": "flag-material",
@@ -3922,10 +3931,10 @@
     },
     "byRuling": {
       "DEFERRED-MACHINE": 2,
-      "DEFERRED-MATERIAL": 6,
+      "DEFERRED-MATERIAL": 3,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 77,
+      "MIGRATED_NOW": 80,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221
