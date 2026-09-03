@@ -243,18 +243,31 @@ public final class BasicProcessingMachineRuntime {
         BasicProcessingConfig config
     ) {
         return CompleteEnergyCatalog.loadDefault().get(config.acceptedEnergyType()).orElseGet(
-            () -> new EnergyFamilyDefinition(
-                config.acceptedEnergyType(),
-                entry.energyAccepted(),
-                EnergySizeMeaning.VOLTAGE,
-                EnergyAmountMeaning.AMPERAGE,
-                false,
-                false,
-                false,
-                false,
-                false,
-                Math.max(1, entry.sourceLine())
-            )
+            () -> supplementalEnergyFamily(entry, config)
+        );
+    }
+
+    private static EnergyFamilyDefinition supplementalEnergyFamily(
+        MachineCatalogEntry entry,
+        BasicProcessingConfig config
+    ) {
+        String symbol = entry.energyAccepted().toUpperCase(java.util.Locale.ROOT);
+        boolean sizeIrrelevant = symbol.equals("CU") || symbol.equals("TU");
+        boolean signedSize = symbol.equals("MU");
+        EnergyAmountMeaning amountMeaning = symbol.equals("CU")
+            ? EnergyAmountMeaning.HEAT : symbol.equals("MU")
+                ? EnergyAmountMeaning.POWER : EnergyAmountMeaning.AMPERAGE;
+        return new EnergyFamilyDefinition(
+            config.acceptedEnergyType(),
+            entry.energyAccepted(),
+            sizeIrrelevant ? EnergySizeMeaning.IRRELEVANT : EnergySizeMeaning.VOLTAGE,
+            amountMeaning,
+            signedSize,
+            sizeIrrelevant,
+            false,
+            false,
+            false,
+            Math.max(1, entry.sourceLine())
         );
     }
 }

@@ -136,6 +136,32 @@ class BasicProcessingPlannerTest {
         ));
     }
 
+    @Test
+    void rejectsANonzeroRecipeFromTheWrongEnergyFamily() {
+        ProcessingRecipe kineticRecipe = generalizedRecipe(8, 1);
+        ProcessingRecipe electricRecipe = ProcessingRecipe.generalized(
+            kineticRecipe.id(),
+            kineticRecipe.recipeMapId(),
+            kineticRecipe.itemInputs(),
+            kineticRecipe.outputs(),
+            kineticRecipe.outputChances(),
+            kineticRecipe.fluidInputs(),
+            kineticRecipe.fluidOutputs(),
+            kineticRecipe.durationTicks(),
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 1),
+            kineticRecipe.specialValue(),
+            kineticRecipe.flags()
+        );
+        List<MaterialFormStack> items = List.of(
+            stack(COPPER, 2), stack(IRON, 1), stack(TIN, 1)
+        );
+
+        assertEquals(0, BasicProcessingPlanner.maximumBatch(
+            config(1, false, 10_000, 4, 8), electricRecipe, items,
+            List.of(new FluidVolume(StarterFluids.STEAM, 500))
+        ));
+    }
+
     private static BasicProcessingConfig config(
         int parallel,
         boolean parallelDuration,
