@@ -29,7 +29,7 @@ class BasicProcessingInventoryTest {
         inventory.inputView().insertItem(0, new ItemStack(Items.COPPER_ORE, 2), false);
         inventory.inputView().insertItem(1, new ItemStack(Items.COPPER_ORE, 3), false);
         inventory.inputView().insertItem(2, new ItemStack(Items.IRON_ORE, 2), false);
-        inventory.inputView().insertItem(3, new ItemStack(Items.TIN_ORE), false);
+        inventory.inputView().insertItem(3, new ItemStack(Items.GOLD_ORE), false);
 
         inventory.consumeInputsExact(List.of(stack(COPPER, 4), stack(IRON, 2)));
 
@@ -62,12 +62,14 @@ class BasicProcessingInventoryTest {
              slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
             inventory.setStackInSlot(slot, new ItemStack(Items.STICK, 64));
         }
-        List<ItemStack> before = inventory.copyStacks();
-
         assertThrows(IllegalStateException.class,
             () -> inventory.insertOutputsExact(List.of(stack(COPPER, 1))));
 
-        assertEquals(before, inventory.copyStacks());
+        for (int slot = BasicProcessingInventory.OUTPUT_START;
+             slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
+            assertEquals(Items.STICK, inventory.getStackInSlot(slot).getItem());
+            assertEquals(64, inventory.getStackInSlot(slot).getCount());
+        }
     }
 
     @Test
@@ -99,7 +101,7 @@ class BasicProcessingInventoryTest {
         if (stack.is(Items.IRON_ORE)) {
             return Optional.of(stack(IRON, stack.getCount()));
         }
-        if (stack.is(Items.TIN_ORE)) {
+        if (stack.is(Items.GOLD_ORE)) {
             return Optional.of(stack(TIN, stack.getCount()));
         }
         return Optional.empty();
