@@ -28,17 +28,17 @@
 
 ### 任务 1：目录配置与批次计划器
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 在 `BasicProcessingConfigTest` 用 legacy ID 20021/22004 的真实目录行断言 map ID、KU/TU、32→16/32/64、parallel 4/1 和 parallel-duration；在 `BasicProcessingPlannerTest` 构造多 item/fluid recipe，断言资源限制、普通并行功率、并行时长、600 tick cap 和逐单位 chance 字面量结果。
 
-- [ ] **步骤 2：运行测试验证失败**
+- [x] **步骤 2：运行测试验证失败**
 
 运行：`./gradlew --no-daemon --console=plain :core:test --tests '*BasicProcessingConfigTest' --tests '*BasicProcessingPlannerTest'`
 
 预期：编译失败，缺少 `BasicProcessingConfig` / `BasicProcessingPlanner`。
 
-- [ ] **步骤 3：最小实现**
+- [x] **步骤 3：最小实现**
 
 实现不可变配置、checked arithmetic、最大批次和计划输出。chance roller 必须拒绝 `<0` 或 `>=10000`：
 
@@ -48,99 +48,99 @@ for (long unit = 0; unit < output.itemCount() * batchCount; unit++) {
 }
 ```
 
-- [ ] **步骤 4：重跑 focused tests 验证通过**
+- [x] **步骤 4：重跑 focused tests 验证通过**
 
 运行任务 1 focused 命令，预期全部 PASS。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：`feat(P12-E03): model basic processing batches`
 
 ### 任务 2：可保存的处理生命周期
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 `BasicProcessingRuntimeTest` 断言普通运行能量不足不前进、最终 tick 输出不合适进入 `OUTPUT_BLOCKED`、恢复容量后物品与流体仅完成一次，以及 snapshot restore 不重新消费输入。
 
-- [ ] **步骤 2：运行测试验证失败**
+- [x] **步骤 2：运行测试验证失败**
 
 运行：`./gradlew --no-daemon --console=plain :core:test --tests '*BasicProcessingRuntimeTest'`
 
 预期：编译失败，缺少 runtime/snapshot/result。
 
-- [ ] **步骤 3：最小实现**
+- [x] **步骤 3：最小实现**
 
 实现 `IDLE → PROCESSING → OUTPUT_BLOCKED/IDLE`，零功率运行由调用方传入可推进状态，active snapshot 固化全部输出和批次。
 
-- [ ] **步骤 4：重跑 focused tests 验证通过**
+- [x] **步骤 4：重跑 focused tests 验证通过**
 
 运行任务 2 focused 命令，预期全部 PASS。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：`feat(P12-E03): add shared processing lifecycle`
 
 ### 任务 3：真实物品与流体事务
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 `BasicProcessingInventoryTest` 用两个输入槽和预置输出验证跨槽精确消费、template 不消费、输出分堆、容量失败零变更、外部视图不能抽输入/塞输出。`BasicProcessingFluidStorageTest` 用两个输入 tank 验证聚合消费、多输出填充、堵塞零变更、fill-only/drain-only 和 NBT round trip。
 
-- [ ] **步骤 2：运行测试验证失败**
+- [x] **步骤 2：运行测试验证失败**
 
 运行：`./gradlew --no-daemon --console=plain :neoforge:test --tests '*BasicProcessingInventoryTest' --tests '*BasicProcessingFluidStorageTest'`
 
 预期：编译失败，缺少两个 storage 类。
 
-- [ ] **步骤 3：最小实现**
+- [x] **步骤 3：最小实现**
 
 实现 12+12 槽和 6+9 tank；所有 commit 方法先完整 simulate，再改变真实状态；ItemStack 大输出按 max stack size 切分。
 
-- [ ] **步骤 4：重跑 focused tests 验证通过**
+- [x] **步骤 4：重跑 focused tests 验证通过**
 
 运行任务 3 focused 命令，预期全部 PASS。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：`feat(P12-E03): add basic processing storage transactions`
 
 ### 任务 4：BlockEntity、capability 与保存接线
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 `BasicProcessingMachineRuntimeTest` 证明一个 Crusher catalog entry 选择正确 map、按 parallel-duration 开 4 批、逐 tick 消耗 KU、输出堵塞后完成；零功率 Autoclave fixture 消耗两个 item+steam 并产生持久化 fluid/chance output。扩展 `MachineBlockEntityTest` 断言所有 basic rows 构造 shared runtime、item/fluid/native capability 非空、schema 2 往返和 schema 1 能量迁移。
 
-- [ ] **步骤 2：运行测试验证失败**
+- [x] **步骤 2：运行测试验证失败**
 
 运行：`./gradlew --no-daemon --console=plain :neoforge:test --tests '*BasicProcessingMachineRuntimeTest' --tests '*MachineBlockEntityTest'`
 
 预期：缺少平台 runtime 或 basic capabilities/schema 断言失败。
 
-- [ ] **步骤 3：最小实现**
+- [x] **步骤 3：最小实现**
 
 实现 `BasicProcessingMachineRuntime`；`MachineBlockEntity.tickServer` 在 basic family 委托它并跳过发电占位逻辑；注册 family BlockEntityType 的三种 capability；外层 schema 2 读取 schema 1，nested basic 状态使用 schema 1。
 
-- [ ] **步骤 4：重跑全部 P12-E03 focused tests**
+- [x] **步骤 4：重跑全部 P12-E03 focused tests**
 
 运行：`./gradlew --no-daemon --console=plain :core:test --tests '*BasicProcessing*' :neoforge:test --tests '*BasicProcessing*' --tests '*MachineBlockEntityTest'`
 
 预期：全部 PASS。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：`feat(P12-E03): wire catalog processing consumers`
 
 ### 任务 5：文档、完整验证与审查
 
-- [ ] **步骤 1：更新行为文档**
+- [x] **步骤 1：更新行为文档**
 
 添加一个新 Decision，更新 legacy mapping、parity matrix 与 architecture；明确 fixed global slot/tank envelope、exact-rate modern energy、未扩充配方内容、GUI/侧面与最终多人门仍待 E02/E10。
 
-- [ ] **步骤 2：运行格式与差异检查**
+- [x] **步骤 2：运行格式与差异检查**
 
 运行：`git diff --check`；检查只修改计划列出的文件，没有生成物漂移。
 
-- [ ] **步骤 3：远端 Docker 完整验证**
+- [x] **步骤 3：远端 Docker 完整验证**
 
 分别运行：
 
@@ -151,7 +151,7 @@ for (long unit = 0; unit < output.itemCount() * batchCount; unit++) {
 
 预期：两条命令分别 `BUILD SUCCESSFUL`。
 
-- [ ] **步骤 4：提交并立即推送**
+- [x] **步骤 4：提交并立即推送**
 
 提交信息：`docs(P12-E03): document shared processing runtime`
 
