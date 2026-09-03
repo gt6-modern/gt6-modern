@@ -79,6 +79,7 @@ class ItemIteratorIc2CanResolutionLedgerTest {
 
     @Test
     void pinnedControlFlowMakesEveryCallAnIc2OnlyBridge() throws IOException {
+        LegacyReferenceAvailability.assumePresent();
         Path root = repoRoot();
         List<String> loader = Files.readAllLines(
             root.resolve("legacy-reference").resolve(SOURCE_PATH), StandardCharsets.UTF_8

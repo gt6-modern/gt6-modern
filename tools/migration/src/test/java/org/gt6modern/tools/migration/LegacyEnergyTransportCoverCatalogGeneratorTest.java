@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -14,6 +15,11 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LegacyEnergyTransportCoverCatalogGeneratorTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     @Test
     void completeCatalogIsDeterministicAndHasExactExpandedCounts() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));

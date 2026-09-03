@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -37,6 +39,12 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 import org.junit.jupiter.api.Test;
 
 class ColoredClayPitResourcesTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        Assumptions.assumeTrue(Files.isDirectory(repositoryRoot().resolve("legacy-reference/src")),
+            "legacy-reference sources not present; skipping legacy re-derivation test");
+    }
     private static final Set<String> REVIEWED_NETHER_CLAY_RESOURCES = Set.of(
         "neoforge/biome_modifier/add_nether_clay_red.json",
         "worldgen/configured_feature/nether_clay_red.json",

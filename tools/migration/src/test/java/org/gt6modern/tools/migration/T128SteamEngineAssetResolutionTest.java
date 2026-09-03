@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,6 +22,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution044 to the exact T111-T112 kinetic Steam Engine asset family. */
 class T128SteamEngineAssetResolutionTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final String LEGACY_COMMIT =
         "3703e40308c8c030763fd6297dea8b210d2a77b1";
     private static final String LEGACY_PREFIX =

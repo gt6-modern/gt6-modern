@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -35,6 +36,11 @@ import org.junit.jupiter.api.Test;
  * D085 supplies the ownership boundary, not generic T128 runtime authorization.
  */
 class PotionsResolutionLedgerTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final String SOURCE_PATH =
         "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java";
     private static final String LEGACY_SOURCE =

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -31,6 +33,12 @@ import org.junit.jupiter.api.Test;
 
 /** Resource and runtime lock for the D109 16-meta Glowtus rendering contract. */
 class GlowtusResourcesTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        Assumptions.assumeTrue(Files.isDirectory(repositoryRoot().resolve("legacy-reference/src")),
+            "legacy-reference sources not present; skipping legacy re-derivation test");
+    }
     private static final List<String> COLORS = List.of(
         "black", "red", "green", "brown", "blue", "purple", "cyan",
         "light_gray", "gray", "pink", "lime", "yellow", "light_blue",

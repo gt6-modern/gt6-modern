@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -26,6 +27,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution 042 to three byte-identical, production-used ore masks. */
 class T128OreMaskAssetResolutionTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
     private static final String KEYSET_SHA256 =
         "e896b1d6e7b8840cfe0d0815f353502f215e89f6daa73bb11e3ee21ca067a648";

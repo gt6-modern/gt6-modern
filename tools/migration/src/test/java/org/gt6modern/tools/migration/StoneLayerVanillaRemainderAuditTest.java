@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -17,6 +18,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks the complete T127G vanilla-stone remainder slice at Loader_Worldgen L107-L207. */
 class StoneLayerVanillaRemainderAuditTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final List<Integer> LAYER_LINES = List.of(
         110, 111, 112, 113, 114, 115, 116, 117, 118, 119,
         121, 122, 123, 125, 127, 129, 131, 133, 137, 138,

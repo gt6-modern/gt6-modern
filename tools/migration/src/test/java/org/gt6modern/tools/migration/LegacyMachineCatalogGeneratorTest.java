@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,6 +15,11 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class LegacyMachineCatalogGeneratorTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     @Test
     void completeCatalogIsDeterministicWithExactVariantCount() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
