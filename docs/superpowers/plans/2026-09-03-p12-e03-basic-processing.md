@@ -155,9 +155,11 @@ for (long unit = 0; unit < output.itemCount() * batchCount; unit++) {
 
 提交信息：`docs(P12-E03): document shared processing runtime`
 
-- [ ] **步骤 5：独立审查并处理发现**
+- [x] **步骤 5：独立审查并处理发现**
 
 向独立 reviewer 提供 capability package、设计、base SHA、head SHA、测试证据和 diff。Critical/Important 发现必须修复并重新验证；最终记录结论。
+
+首轮审查发现 1 Critical、2 Important 和 1 Warning；候选提交逐项修复后，第二轮独立复审结论为 0 Critical / 0 Important / 0 Minor / 1 Warning。剩余 Warning 是完整玩家侧 recipe selector 入口按冻结范围延至 P12-E10，不阻塞 Ready PR，且 PR 不得宣称 selector 2 的 molten Bronze 已可由玩家直接选择运行。
 
 - [ ] **步骤 6：创建 Ready PR 后停止**
 
