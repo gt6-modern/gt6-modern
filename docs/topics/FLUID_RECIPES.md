@@ -33,10 +33,17 @@ data/<namespace>/gt6modern/fluid_processing_recipes/*.json
 ```
 
 One invalid file rejects the entire replacement and leaves the last valid
-index published. Datagen emits the selected recipe and the dedicated server
-must report exactly one loaded fluid-processing recipe.
+index published. Datagen emits the selected recipe; the original T062
+dedicated-server gate reported exactly one loaded fluid-processing recipe.
 
-T062 does not add a powered Mixer block. RU transfer, axles and Mixer machine
-lifecycle have not been implemented; routing this 16 RU/t requirement through
-the existing KU capability would change GT6 physics. The recipe is ready for
-that future inspected machine slice without lying about present playability.
+T062 did not add a powered Mixer block. P12-E03/D129 now supplies the catalog
+Mixer and the rest of `basic_processing` with the shared native-family runtime,
+queries this fluid-only index alongside generalized recipes, and persists its
+selector. The selector-2 Bronze path therefore remains RU rather than being
+routed through KU. A complete player-facing selector GUI remains P12-E10.
+
+D129 also resolves the runtime join for the later generated fluid-only batches.
+All 124 currently loaded rows have at least one compatible catalog consumer;
+the 11 D080 rows whose maps have no EU machine retain their legacy rate but bind
+to the only catalog family for that map: HU for Smelter, Drying and
+SteamCracking, and RU for Centrifuge.

@@ -56,9 +56,9 @@ basic_processing 当前包含数十个配方图和 247 个目录行。逐图实�
 
 `BasicProcessingFluidStorage` 固定提供 6 输入 + 9 输出 tank。对外 capability 只向输入填充、只从输出排出；内部事务按 fluid identity 跨 tank 预检/消费/提交。容量采用 NeoForge `int` 上限作为共享运行时的弹性上界，替代旧版根据完整 recipe map 内容动态放大的 tank；逐图容量与侧面策略留给 P12-E02/E10。
 
-`BasicProcessingMachineRuntime` 在同一个服务端 tick 内完成：查找目录指定 recipe map → 求最大批次 → 最坏输出预检 → 固化概率输出 → 提交输入 → 按功率推进 → 完成或堵塞。`MachineBlockEntity` 在 basic family 时不再执行发电占位逻辑，并公开 item/fluid/native packet capabilities。
+`BasicProcessingMachineRuntime` 在同一个服务端 tick 内完成：按能源族查找目录指定 recipe map（同时查询 generalized 与 fluid-only selector 两个索引）→ 求最大批次 → 最坏输出预检 → 固化概率输出 → 提交输入 → 按功率推进 → 完成或堵塞。目录的 `steamcracking` 拼写归一化为已加载的 `steam_cracking`。`MachineBlockEntity` 在 basic family 时不再执行发电占位逻辑，并公开 item/fluid/native packet capabilities。
 
-外层机器保存 schema 升到 2；schema 1 能量/太阳能存档继续迁移读取。basic processing 的库存、tank 与运行快照使用独立 schema 1 子结构。损坏或不完整的 basic 子结构拒绝加载，而不是部分恢复造成复制。
+外层机器保存 schema 升到 2；schema 1 能量/太阳能存档继续迁移读取。旧 basic 壳把空的 emitted family 当成通用 heat placeholder；只有与新 receiver 同族的旧能量才保留，其他族丢弃而不进行隐式转换。basic processing 的库存、tank、selector 与运行快照使用独立 schema 2 子结构，并从子 schema 1 以 selector 0 迁移。损坏或不完整的 basic 子结构拒绝加载，而不是部分恢复造成复制。
 
 ## 验收
 
