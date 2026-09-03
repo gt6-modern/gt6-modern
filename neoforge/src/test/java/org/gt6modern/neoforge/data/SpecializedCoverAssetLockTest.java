@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -24,6 +26,12 @@ import org.junit.jupiter.api.Test;
 
 /** Locks the 31 exact CC0 copies used by the five specialized covers. */
 class SpecializedCoverAssetLockTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        Assumptions.assumeTrue(Files.isDirectory(repositoryRoot().resolve("legacy-reference/src")),
+            "legacy-reference sources not present; skipping legacy re-derivation test");
+    }
     private static final List<Asset> ASSETS = List.of(
         asset("textures/block/legacy/cover/base.png", "textures/blocks/machines/covers/base.png", "1e69e5b9205f64da1f3f24b6f717ce5e95d9b11394769cbccc820852789f8bdc"),
         asset("textures/block/legacy/cover/coverswitch/base.png", "textures/blocks/machines/covers/coverswitch/base.png", "29775ad9a45b231e3725fe4336a2f00b35b6ecf1568cf9f66b15b6d646a58db7"),

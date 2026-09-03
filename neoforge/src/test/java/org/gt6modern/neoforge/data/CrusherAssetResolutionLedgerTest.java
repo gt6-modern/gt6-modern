@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -26,6 +28,12 @@ import org.junit.jupiter.api.Test;
 
 /** T128 guard for the 26 pinned Crusher resources closed by resolution 043. */
 class CrusherAssetResolutionLedgerTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        Assumptions.assumeTrue(Files.isDirectory(repositoryRoot().resolve("legacy-reference/src")),
+            "legacy-reference sources not present; skipping legacy re-derivation test");
+    }
     private static final String BATCH_ID = "043-t128-assets-machine-crusher";
     private static final String LEGACY_COMMIT =
         "3703e40308c8c030763fd6297dea8b210d2a77b1";

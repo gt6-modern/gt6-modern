@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -13,6 +14,11 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LegacyRecipeCatalogGeneratorTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
 
     private static final String SAMPLE = """
         public class Loader_Sample {

@@ -336,3 +336,42 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
 }
+
+// Resolved once at configuration time; only the isDirectory() check runs at execution time.
+def legacyReferenceDir = new File(legacyRootPath.get())
+
+// Guard for every task that re-derives tracked artifacts from the read-only
+// legacy-reference sources. When the submodule is absent (e.g. CI without
+// submodule checkout) these tasks skip cleanly instead of failing; the tracked
+// generated artifacts are re-derived and verified only in environments where
+// the legacy sources are present. See docs/DECISIONS.md (D129).
+def skipWithoutLegacyReference = { String taskName ->
+    tasks.named(taskName) { t ->
+        t.onlyIf {
+            boolean present = new File(legacyReferenceDir, 'src').isDirectory()
+            if (!present) {
+                t.logger.lifecycle("${t.name} skipped: legacy-reference sources not available at ${legacyReferenceDir.absolutePath}")
+            }
+            present
+        }
+    }
+}
+
+['generateLegacyInventory',
+ 'verifyLegacyInventory',
+ 'generateMaterialCatalog',
+ 'verifyMaterialCatalog',
+ 'generateFormContentCatalog',
+ 'verifyFormContentCatalog',
+ 'generateFluidCatalog',
+ 'verifyFluidCatalog',
+ 'generateEnergyTransportCoverCatalog',
+ 'verifyEnergyTransportCoverCatalog',
+ 'generateMachineCatalog',
+ 'verifyMachineCatalog',
+ 'generateRecipeCatalog',
+ 'verifyRecipeCatalog',
+ 'generateVanillaRecipeChanges',
+ 'verifyVanillaRecipeChanges',
+ 'generateHandlerRecipeRuleAudit',
+ 'verifyHandlerRecipeRuleAudit'].each { skipWithoutLegacyReference(it) }

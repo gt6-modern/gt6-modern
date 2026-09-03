@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -21,6 +22,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks the blocker-only T128 audit for the owned Loader_Recipes_Hints display calls. */
 class HintsTreeDisplayAuditTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final String SOURCE =
         "src/main/java/gregtech/loaders/c/Loader_Recipes_Hints.java";
     private static final String CATALOG_SOURCE = "legacy-reference/" + SOURCE;

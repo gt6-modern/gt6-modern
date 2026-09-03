@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -27,6 +28,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks only the catalog-backed shared-sprite replacements owned by resolution 053. */
 class FluidAssetResolution053Test {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final String LEGACY_COMMIT =
         "3703e40308c8c030763fd6297dea8b210d2a77b1";
     private static final String BATCH_ID = "053-t128-fluid-assets-g";

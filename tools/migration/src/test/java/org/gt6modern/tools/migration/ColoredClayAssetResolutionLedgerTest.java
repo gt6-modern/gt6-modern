@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,6 +20,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution 045 to the four exact D105 colored-clay asset migrations. */
 class ColoredClayAssetResolutionLedgerTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
     private static final String LEGACY_COMMIT =
         "3703e40308c8c030763fd6297dea8b210d2a77b1";

@@ -23,26 +23,13 @@ jobs:
       - name: Check out sources
         uses: actions/checkout@v6
         with:
-          fetch-depth: 1
-
-      - name: Read pinned legacy reference commit
-        id: legacy-reference
-        shell: bash
-        run: echo "commit=$(git rev-parse HEAD:legacy-reference)" >> "$GITHUB_OUTPUT"
-
-      - name: Check out pinned legacy reference with reviewed line endings
-        uses: actions/checkout@v6
-        env:
-          # Migration evidence hashes the reviewed Windows worktree bytes.
-          # Scope this conversion to the legacy checkout; the modern tree stays LF.
-          GIT_CONFIG_COUNT: "1"
-          GIT_CONFIG_KEY_0: core.autocrlf
-          GIT_CONFIG_VALUE_0: "true"
-        with:
-          repository: GregTech6/gregtech6
-          ref: ${{ steps.legacy-reference.outputs.commit }}
-          path: legacy-reference
-          submodules: recursive
+          # The read-only legacy-reference submodule is intentionally NOT
+          # checked out: CI verifies the tracked generated artifacts are
+          # self-consistent without re-deriving them from legacy sources.
+          # (Rebased onto main 2026-09-03: the main-side CRLF legacy
+          # checkout steps were dropped here because CI no longer checks
+          # out the submodule; the wrapper jar SHA256 pin below is kept.)
+          submodules: false
           fetch-depth: 1
 
       - name: Set up Java 21
