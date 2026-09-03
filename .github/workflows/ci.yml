@@ -1,10 +1,9 @@
 name: CI
 
 on:
-  # No push trigger: agent branches push constantly and CI would fire on
-  # every one. CI runs when a PR is opened/updated, or on demand via
-  # "Run workflow" / `gh workflow run CI --ref <branch>`.
-  pull_request:
+  # Manual on-demand only: no push / pull_request auto triggers.
+  # Run via "Run workflow" in the Actions tab or
+  # `gh workflow run CI --ref <branch>`.
   workflow_dispatch:
 
 permissions:
