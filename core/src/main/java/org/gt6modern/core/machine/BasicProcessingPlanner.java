@@ -26,6 +26,9 @@ public final class BasicProcessingPlanner {
     ) {
         validateInputs(config, recipe, availableItems, availableFluids);
         long rate = recipe.energy().unitsPerTick();
+        if (rate > 0 && !recipe.energy().energyType().equals(config.acceptedEnergyType())) {
+            return 0;
+        }
         if (!config.timeUnit() && rate > config.maximumInputUnits()) {
             return 0;
         }

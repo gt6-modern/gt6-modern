@@ -90,6 +90,15 @@ public final class BasicProcessingInventory extends ItemStackHandler {
         return plannedOutputState(outputs).isPresent();
     }
 
+    public boolean outputsEmpty() {
+        for (int slot = OUTPUT_START; slot < SLOT_COUNT; slot++) {
+            if (!getStackInSlot(slot).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public void insertOutputsExact(List<MaterialFormStack> outputs) {
         List<ItemStack> planned = plannedOutputState(outputs).orElseThrow(
             () -> new IllegalStateException("Basic-processing outputs changed after preflight")

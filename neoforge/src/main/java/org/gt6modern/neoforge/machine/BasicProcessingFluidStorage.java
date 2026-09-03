@@ -112,6 +112,15 @@ public final class BasicProcessingFluidStorage {
         return plannedOutputs(pending).isPresent();
     }
 
+    public boolean outputsEmpty() {
+        for (FluidStack output : outputs) {
+            if (!output.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public boolean tryInsertOutputs(List<FluidVolume> pending) {
         Optional<FluidStack[]> planned = plannedOutputs(pending);
         if (planned.isEmpty()) {

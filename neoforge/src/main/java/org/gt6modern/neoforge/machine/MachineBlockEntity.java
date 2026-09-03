@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
 import org.gt6modern.core.energy.EnergyFamilyDefinition;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -35,6 +37,7 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
@@ -44,7 +47,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private static final String MACHINE_ID = "machine_id";
     private static final String ENERGY = "energy";
     private static final String SOLAR = "solar";
-    static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final String BASIC_PROCESSING = "basic_processing";
+    static final int PERSISTENCE_SCHEMA_VERSION = 2;
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final long PROBE_PACKET_COUNT = Long.MAX_VALUE / 2;
 
@@ -52,6 +56,7 @@ public final class MachineBlockEntity extends BlockEntity {
     private final EnergyMachineState energy;
     private final PacketEnergyBuffer buffer;
     private final Gt6EnergyHandler nativeHandler;
+    private final BasicProcessingMachineRuntime basicProcessing;
     private long observedServerTicks;
     private long lastEmittedUnits;
     private SolarPanelState solar;
@@ -94,20 +99,35 @@ public final class MachineBlockEntity extends BlockEntity {
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
-        EnergyTypeId accepted = energyType(entry.energyAccepted());
-        EnergyTypeId emitted = energyType(entry.energyEmitted());
-        long capacity = entry.capacity() > 0 ? entry.capacity() : 4096;
-        long production = entry.input() > 0 ? entry.input() : 16;
-        EnergyFamilyDefinition family = CompleteEnergyCatalog.loadDefault().require(emitted);
-        this.buffer = new PacketEnergyBuffer(
-            family, 1, capacity, capacity, capacity
-        );
-        this.nativeHandler = new PacketEnergyCapabilityAdapter(buffer, this::setChanged);
-        this.energy = new EnergyMachineState(new EnergyMachineSnapshot(
-            accepted, emitted, 0, capacity, production,
-            entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
-        ));
-        this.solar = isElectricSolarPanel(entry) ? new SolarPanelState(expectedSolarOutput(entry)) : null;
+        if (entry.family() == MachineFamily.BASIC_PROCESSING) {
+            basicProcessing = new BasicProcessingMachineRuntime(entry, this::setChanged);
+            buffer = basicProcessing.energyBuffer();
+            nativeHandler = basicProcessing.nativeEnergyHandler();
+            EnergyTypeId accepted = basicProcessing.config().acceptedEnergyType();
+            long capacity = buffer.capacity();
+            energy = new EnergyMachineState(new EnergyMachineSnapshot(
+                accepted, accepted, 0, capacity, 0,
+                entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
+            ));
+            solar = null;
+        } else {
+            basicProcessing = null;
+            EnergyTypeId accepted = energyType(entry.energyAccepted());
+            EnergyTypeId emitted = energyType(entry.energyEmitted());
+            long capacity = entry.capacity() > 0 ? entry.capacity() : 4096;
+            long production = entry.input() > 0 ? entry.input() : 16;
+            EnergyFamilyDefinition family = CompleteEnergyCatalog.loadDefault().require(emitted);
+            buffer = new PacketEnergyBuffer(
+                family, 1, capacity, capacity, capacity
+            );
+            nativeHandler = new PacketEnergyCapabilityAdapter(buffer, this::setChanged);
+            energy = new EnergyMachineState(new EnergyMachineSnapshot(
+                accepted, emitted, 0, capacity, production,
+                entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
+            ));
+            solar = isElectricSolarPanel(entry)
+                ? new SolarPanelState(expectedSolarOutput(entry)) : null;
+        }
     }
 
     public MachineCatalogEntry entry() {
@@ -126,11 +146,34 @@ public final class MachineBlockEntity extends BlockEntity {
         return lastEmittedUnits;
     }
 
+    public BasicProcessingMachineRuntime basicProcessing() {
+        return basicProcessing;
+    }
+
+    public IItemHandler itemHandler(Direction side) {
+        if (basicProcessing == null) {
+            return null;
+        }
+        return side == Direction.DOWN
+            ? basicProcessing.inventory().outputView()
+            : basicProcessing.inventory().inputView();
+    }
+
+    public IFluidHandler fluidHandler(Direction side) {
+        if (basicProcessing == null) {
+            return null;
+        }
+        return side == Direction.DOWN
+            ? basicProcessing.fluids().outputView()
+            : basicProcessing.fluids().inputView();
+    }
+
     /**
      * Native GT packet receiver boundary.  Generic catalog machines retain their
      * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
@@ -175,6 +218,10 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (basicProcessing != null) {
+            basicProcessing.tick(ProcessingRecipeManager.instance().index());
+            return;
+        }
         if (solar != null) {
             tickSolar(level);
             return;
@@ -345,6 +392,9 @@ public final class MachineBlockEntity extends BlockEntity {
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
         machine.put(ENERGY, PacketEnergyNbt.write(buffer.snapshot()));
+        if (basicProcessing != null) {
+            machine.put(BASIC_PROCESSING, basicProcessing.save(registries));
+        }
         if (solar != null) {
             SolarPanelSnapshot state = solar.snapshot();
             CompoundTag solarTag = new CompoundTag();
@@ -366,7 +416,8 @@ public final class MachineBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
-        if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
+        int schemaVersion = machine.getInt(SCHEMA);
+        if (schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
             LOGGER.warn(
                 "Skipping machine {} save data: unsupported schema version {} (expected {})",
                 entry.id(), machine.getInt(SCHEMA), PERSISTENCE_SCHEMA_VERSION
@@ -376,6 +427,17 @@ public final class MachineBlockEntity extends BlockEntity {
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
             buffer.restore(snapshot);
+        }
+        if (basicProcessing != null && schemaVersion >= 2
+            && machine.contains(BASIC_PROCESSING, Tag.TAG_COMPOUND)) {
+            try {
+                basicProcessing.load(machine.getCompound(BASIC_PROCESSING), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn(
+                    "Skipping corrupt basic-processing state for {}: {}",
+                    entry.id(), exception.getMessage()
+                );
+            }
         }
         if (solar != null && machine.contains(SOLAR, Tag.TAG_COMPOUND)) {
             try {

@@ -1,0 +1,260 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Function;
+import java.util.function.IntUnaryOperator;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.gt6modern.core.energy.CompleteEnergyCatalog;
+import org.gt6modern.core.energy.EnergyAmountMeaning;
+import org.gt6modern.core.energy.EnergyFamilyDefinition;
+import org.gt6modern.core.energy.EnergySizeMeaning;
+import org.gt6modern.core.energy.PacketEnergyBuffer;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.machine.BasicProcessingConfig;
+import org.gt6modern.core.machine.BasicProcessingPlan;
+import org.gt6modern.core.machine.BasicProcessingPlanner;
+import org.gt6modern.core.machine.BasicProcessingRuntime;
+import org.gt6modern.core.machine.BasicProcessingSnapshot;
+import org.gt6modern.core.machine.BasicProcessingTickResult;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.ProcessingPhase;
+import org.gt6modern.core.machine.ProcessingTickEvent;
+import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.recipe.RecipeIndex;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
+import org.gt6modern.neoforge.fluid.FluidStackAdapter;
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+
+/** NeoForge transaction coordinator shared by every basic-processing catalog row. */
+public final class BasicProcessingMachineRuntime {
+    private static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final long ENERGY_BUFFER_TICKS = 600;
+    private static final String SCHEMA = "schema_version";
+    private static final String INVENTORY = "inventory";
+    private static final String FLUIDS = "fluids";
+    private static final String PROCESSING = "processing";
+
+    private final BasicProcessingConfig config;
+    private final Function<ItemStack, Optional<MaterialFormStack>> itemInputAdapter;
+    private final Function<MaterialFormStack, ItemStack> itemOutputAdapter;
+    private final Function<FluidStack, Optional<FluidVolume>> fluidInputAdapter;
+    private final Function<FluidVolume, FluidStack> fluidOutputAdapter;
+    private final Runnable changeListener;
+    private final IntUnaryOperator chanceRoll;
+    private final BasicProcessingInventory inventory;
+    private final BasicProcessingFluidStorage fluids;
+    private final PacketEnergyBuffer energyBuffer;
+    private final Gt6EnergyHandler nativeEnergyHandler;
+    private BasicProcessingRuntime processing = new BasicProcessingRuntime();
+
+    public BasicProcessingMachineRuntime(MachineCatalogEntry entry, Runnable changeListener) {
+        this(
+            entry,
+            new ItemStackRecipeAdapter(),
+            new FluidStackAdapter(),
+            changeListener,
+            bound -> ThreadLocalRandom.current().nextInt(bound)
+        );
+    }
+
+    private BasicProcessingMachineRuntime(
+        MachineCatalogEntry entry,
+        ItemStackRecipeAdapter itemAdapter,
+        FluidStackAdapter fluidAdapter,
+        Runnable changeListener,
+        IntUnaryOperator chanceRoll
+    ) {
+        this(
+            entry,
+            itemAdapter::toCoreInput,
+            itemAdapter::toMinecraftOutput,
+            fluidAdapter::toCore,
+            fluidAdapter::toPlatform,
+            changeListener,
+            chanceRoll
+        );
+    }
+
+    BasicProcessingMachineRuntime(
+        MachineCatalogEntry entry,
+        Function<ItemStack, Optional<MaterialFormStack>> itemInputAdapter,
+        Function<MaterialFormStack, ItemStack> itemOutputAdapter,
+        Function<FluidStack, Optional<FluidVolume>> fluidInputAdapter,
+        Function<FluidVolume, FluidStack> fluidOutputAdapter,
+        Runnable changeListener,
+        IntUnaryOperator chanceRoll
+    ) {
+        this.config = BasicProcessingConfig.fromCatalog(entry);
+        this.itemInputAdapter = Objects.requireNonNull(itemInputAdapter, "itemInputAdapter");
+        this.itemOutputAdapter = Objects.requireNonNull(itemOutputAdapter, "itemOutputAdapter");
+        this.fluidInputAdapter = Objects.requireNonNull(fluidInputAdapter, "fluidInputAdapter");
+        this.fluidOutputAdapter = Objects.requireNonNull(fluidOutputAdapter, "fluidOutputAdapter");
+        this.changeListener = Objects.requireNonNull(changeListener, "changeListener");
+        this.chanceRoll = Objects.requireNonNull(chanceRoll, "chanceRoll");
+        inventory = new BasicProcessingInventory(
+            itemInputAdapter, itemOutputAdapter, changeListener
+        );
+        fluids = new BasicProcessingFluidStorage(
+            Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, changeListener
+        );
+        EnergyFamilyDefinition family = energyFamily(entry, config);
+        long minimum = family.sizeIrrelevant() ? 1 : config.minimumInputUnits();
+        long recommended = family.sizeIrrelevant() ? 1 : config.recommendedInputUnits();
+        long maximum = family.sizeIrrelevant() ? 1 : config.maximumInputUnits();
+        long capacity = Math.multiplyExact(config.maximumInputUnits(), ENERGY_BUFFER_TICKS);
+        energyBuffer = new PacketEnergyBuffer(
+            family, minimum, recommended, maximum, capacity
+        );
+        nativeEnergyHandler = new PacketEnergyCapabilityAdapter(energyBuffer, changeListener);
+    }
+
+    public BasicProcessingConfig config() {
+        return config;
+    }
+
+    public BasicProcessingInventory inventory() {
+        return inventory;
+    }
+
+    public BasicProcessingFluidStorage fluids() {
+        return fluids;
+    }
+
+    public PacketEnergyBuffer energyBuffer() {
+        return energyBuffer;
+    }
+
+    public Gt6EnergyHandler nativeEnergyHandler() {
+        return nativeEnergyHandler;
+    }
+
+    public BasicProcessingSnapshot state() {
+        return processing.state();
+    }
+
+    public BasicProcessingTickResult tick(RecipeIndex recipes) {
+        Objects.requireNonNull(recipes, "recipes");
+        BasicProcessingSnapshot before = processing.state();
+        long energyBefore = energyBuffer.storedUnits();
+        if (before.phase() == ProcessingPhase.IDLE) {
+            tryStart(recipes);
+        }
+
+        BasicProcessingSnapshot active = processing.state();
+        if (active.phase() == ProcessingPhase.IDLE) {
+            return processing.tick(false, true);
+        }
+        boolean outputsFit = inventory.outputsFit(active.pendingItemOutputs())
+            && fluids.outputsFit(active.pendingFluidOutputs());
+        boolean workAvailable = active.phase() == ProcessingPhase.OUTPUT_BLOCKED
+            || active.energyUnitsPerTick() == 0
+            || energyBuffer.consumeExact(active.energyUnitsPerTick(), false);
+        BasicProcessingTickResult result = processing.tick(workAvailable, outputsFit);
+        if (result.event() == ProcessingTickEvent.COMPLETED) {
+            inventory.insertOutputsExact(result.completedItemOutputs());
+            fluids.insertOutputsExact(result.completedFluidOutputs());
+        }
+        if (!processing.state().equals(before) || energyBuffer.storedUnits() != energyBefore) {
+            changeListener.run();
+        }
+        return result;
+    }
+
+    public CompoundTag save(HolderLookup.Provider registries) {
+        CompoundTag root = new CompoundTag();
+        root.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
+        root.put(INVENTORY, inventory.serializeNBT(registries));
+        root.put(FLUIDS, fluids.save());
+        root.put(PROCESSING, BasicProcessingSnapshotNbt.write(processing.state()));
+        return root;
+    }
+
+    public void load(CompoundTag root, HolderLookup.Provider registries) {
+        if (!root.contains(SCHEMA, Tag.TAG_INT)
+            || root.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION
+            || !root.contains(INVENTORY, Tag.TAG_COMPOUND)
+            || !root.contains(FLUIDS, Tag.TAG_COMPOUND)
+            || !root.contains(PROCESSING, Tag.TAG_COMPOUND)) {
+            throw new IllegalArgumentException("Invalid basic-processing machine save");
+        }
+        ItemStackHandler validatedInventory = new ItemStackHandler(BasicProcessingInventory.SLOT_COUNT);
+        validatedInventory.deserializeNBT(registries, root.getCompound(INVENTORY));
+        BasicProcessingFluidStorage validatedFluids = new BasicProcessingFluidStorage(
+            Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, () -> { }
+        );
+        validatedFluids.load(root.getCompound(FLUIDS));
+        BasicProcessingSnapshot validatedProcessing = BasicProcessingSnapshotNbt.read(
+            root.getCompound(PROCESSING)
+        );
+        inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
+        fluids.load(root.getCompound(FLUIDS));
+        processing.restoreState(validatedProcessing);
+    }
+
+    private void tryStart(RecipeIndex recipes) {
+        Optional<ProcessingRecipe> matched = recipes.find(
+            config.recipeMapId(),
+            inventory.semanticInputs(),
+            fluids.semanticInputs(),
+            config.maximumInputUnits()
+        );
+        if (matched.isEmpty()) {
+            return;
+        }
+        ProcessingRecipe recipe = matched.orElseThrow();
+        int maximum = BasicProcessingPlanner.maximumBatch(
+            config, recipe, inventory.semanticInputs(), fluids.semanticInputs()
+        );
+        for (int batch = maximum; batch >= 1; batch--) {
+            List<MaterialFormStack> itemOutputs =
+                BasicProcessingPlanner.potentialItemOutputs(recipe, batch);
+            List<FluidVolume> fluidOutputs =
+                BasicProcessingPlanner.potentialFluidOutputs(recipe, batch);
+            if (recipe.flags().needsEmptyOutput()
+                && (!inventory.outputsEmpty() || !fluids.outputsEmpty())) {
+                return;
+            }
+            if (!inventory.outputsFit(itemOutputs) || !fluids.outputsFit(fluidOutputs)) {
+                continue;
+            }
+            BasicProcessingPlan plan = BasicProcessingPlanner.plan(
+                config, recipe, inventory.semanticInputs(), fluids.semanticInputs(), batch, chanceRoll
+            );
+            inventory.consumeInputsExact(plan.consumedItemInputs());
+            fluids.consumeInputsExact(plan.consumedFluidInputs());
+            processing.start(plan);
+            return;
+        }
+    }
+
+    private static EnergyFamilyDefinition energyFamily(
+        MachineCatalogEntry entry,
+        BasicProcessingConfig config
+    ) {
+        return CompleteEnergyCatalog.loadDefault().get(config.acceptedEnergyType()).orElseGet(
+            () -> new EnergyFamilyDefinition(
+                config.acceptedEnergyType(),
+                entry.energyAccepted(),
+                EnergySizeMeaning.VOLTAGE,
+                EnergyAmountMeaning.AMPERAGE,
+                false,
+                false,
+                false,
+                false,
+                false,
+                Math.max(1, entry.sourceLine())
+            )
+        );
+    }
+}
