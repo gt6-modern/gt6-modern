@@ -161,6 +161,8 @@ for (long unit = 0; unit < output.itemCount() * batchCount; unit++) {
 
 首轮审查发现 1 Critical、2 Important 和 1 Warning；候选提交逐项修复后，第二轮独立复审结论为 0 Critical / 0 Important / 0 Minor / 1 Warning。剩余 Warning 是完整玩家侧 recipe selector 入口按冻结范围延至 P12-E10，不阻塞 Ready PR，且 PR 不得宣称 selector 2 的 molten Bronze 已可由玩家直接选择运行。
 
-- [ ] **步骤 6：创建 Ready PR 后停止**
+- [x] **步骤 6：创建 Ready PR 后停止**
 
 PR 目标 `main`，正文包含范围、旧版依据、验证、审查、已知剩余边界与回滚提交。不要 merge；等待其他审核者。
+
+已创建 Ready PR #159；状态保持 OPEN，未合并，等待其他审核者。
