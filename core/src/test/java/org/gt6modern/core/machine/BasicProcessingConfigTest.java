@@ -34,7 +34,7 @@ class BasicProcessingConfigTest {
         BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(entry);
 
         assertEquals("gt6modern:autoclave", config.recipeMapId().toString());
-        assertEquals("gt6modern:time", config.acceptedEnergyType().toString());
+        assertEquals("gt6modern:tu", config.acceptedEnergyType().toString());
         assertEquals(1, config.parallelLimit());
         assertFalse(config.parallelDuration());
         assertTrue(config.timeUnit());
