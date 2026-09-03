@@ -101,7 +101,7 @@ feat(P12-F02): model exact ore processing profiles
 
 ## 任务 2：Reviewed profile 生成管线
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 扩展 `ReviewedContentGeneratorTest`，用真实 batch fixture 断言生成文件包含 `GeneratedReviewedOreProcessingProfiles.java`，Cu 的副产物顺序严格为 `cobaltite, gold, nickel, malachite, arsenic`，Gold 带 `MERCURY`，Cu 带 `PERSULFATE`，Ilmenite 带 `FIRESTONE`。另加重复 material、负 multiplier、负 tool quality、空 provenance 和未知 wash 名称的拒绝测试。
 
@@ -113,7 +113,7 @@ assertTrue(source.indexOf("cobaltite") < source.indexOf("gold"));
 assertThrows(IllegalArgumentException.class, () -> generate(duplicateMaterialBatch));
 ```
 
-- [ ] **步骤 2：运行测试验证正确失败**
+- [x] **步骤 2：运行测试验证正确失败**
 
 在远端 Docker 工作副本运行：
 
@@ -123,7 +123,7 @@ assertThrows(IllegalArgumentException.class, () -> generate(duplicateMaterialBat
 
 预期：FAIL，原因是生成结果尚无 `GeneratedReviewedOreProcessingProfiles.java`，而不是 fixture 解析错误。
 
-- [ ] **步骤 3：加入 reviewed profile 数据与最小生成实现**
+- [x] **步骤 3：加入 reviewed profile 数据与最小生成实现**
 
 在 batch-002 增加 `oreProfiles`。每条 profile 必须含 `sourceEntryKey`、material、crushing/pulver target 与精确分数、ore multiplier、ore-processing multiplier、tool quality、有序 byproducts、special washes 和四字段 legacy provenance。八条 material 固定为：
 
@@ -150,7 +150,7 @@ private record OreProfileDef(
 
 生成类构造 `MaterialAmount.ofWholeFraction(numerator, denominator)`，不得在生成阶段做浮点换算。profile material、target 与 byproduct 重复或空值必须抛出带 material ID 的异常。扩展 `OreProcessingProfileTest`，断言八条生成 profile 均能解析，且 Cu/Gold/Tin/Bauxite/Ilmenite/Rutile/Oil Shale 的副产物顺序与 `MT.java:3025,3029-3032,3040` 的字面序列一致。
 
-- [ ] **步骤 4：重新生成并验证绿灯**
+- [x] **步骤 4：重新生成并验证绿灯**
 
 运行：
 
@@ -163,7 +163,7 @@ private record OreProfileDef(
 
 预期：四条均 `BUILD SUCCESSFUL`；第二次生成 profile 顺序与第一遍相同。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交文件仅含 batch、生成器、生成器测试、生成 profile 类、profile 测试扩展和 reviewed manifest；提交信息：
 

@@ -13,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.ore.generated.GeneratedReviewedOreProcessingProfiles;
 import org.junit.jupiter.api.Test;
 
 class OreProcessingProfileTest {
@@ -102,6 +103,47 @@ class OreProcessingProfileTest {
         ));
     }
 
+    @Test
+    void generatedReviewedProfilesPreserveLiteralTargetsAndByproductOrder() {
+        List<OreProcessingProfile> profiles = GeneratedReviewedOreProcessingProfiles.all();
+        assertEquals(
+            List.of("bauxite", "copper", "gold", "ilmenite", "iron", "oil_shale", "rutile", "tin"),
+            profiles.stream().map(profile -> profile.materialId().value().path()).toList()
+        );
+
+        Map<String, OreProcessingProfile> byMaterial = profiles.stream().collect(
+            java.util.stream.Collectors.toMap(
+                profile -> profile.materialId().value().path(),
+                profile -> profile
+            )
+        );
+        assertByproducts(byMaterial.get("bauxite"),
+            "kaolinite", "ilmenite", "hematite", "alumina", "aluminium_hydroxide");
+        assertByproducts(byMaterial.get("copper"),
+            "cobaltite", "gold", "nickel", "malachite", "arsenic");
+        assertByproducts(byMaterial.get("gold"), "copper", "nickel", "cinnabar");
+        assertByproducts(byMaterial.get("ilmenite"),
+            "rutile", "hematite", "magnesium_carbonate", "pyrolusite");
+        assertByproducts(byMaterial.get("iron"));
+        assertByproducts(byMaterial.get("oil_shale"));
+        assertByproducts(byMaterial.get("rutile"), "hematite", "zircon");
+        assertByproducts(byMaterial.get("tin"),
+            "molybdenite", "wolframite", "black_fluorite", "arsenopyrite",
+            "stannite", "sperrylite", "huebnerite", "apatite");
+
+        OreProcessingProfile iron = byMaterial.get("iron");
+        assertEquals("hematite", iron.crushingTargetMaterial().value().path());
+        assertEquals("iron", iron.pulverTargetMaterial().value().path());
+        assertEquals(3, iron.oreMultiplier());
+        assertEquals(2, iron.toolQuality());
+        assertEquals(Set.of(OreProcessingWash.PERSULFATE),
+            byMaterial.get("copper").specialWashes());
+        assertEquals(Set.of(OreProcessingWash.MERCURY),
+            byMaterial.get("gold").specialWashes());
+        assertEquals(Set.of(OreProcessingWash.FIRESTONE),
+            byMaterial.get("ilmenite").specialWashes());
+    }
+
     private static OreProcessingProfile profile(
         List<MaterialId> byproducts,
         Set<OreProcessingWash> washes,
@@ -130,6 +172,13 @@ class OreProcessingProfileTest {
             "legacyLines", "418,3040",
             "registrationSite",
                 "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385"
+        );
+    }
+
+    private static void assertByproducts(OreProcessingProfile profile, String... expected) {
+        assertEquals(
+            List.of(expected),
+            profile.byproducts().stream().map(id -> id.value().path()).toList()
         );
     }
 }

@@ -2,6 +2,7 @@
 package org.gt6modern.tools.migration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -336,6 +337,100 @@ class ReviewedContentGeneratorTest {
     }
 
     @Test
+    void oreProcessingProfilesAreGeneratedDeterministicallyAndValidated() throws IOException {
+        Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
+        Path root = temporaryDirectory.resolve("ore-profile-repository");
+        for (String relative : List.of(
+            "migration/generated/legacy-inventory.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json",
+            "neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json",
+            "neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json",
+            "localization/mappings/legacy_gt6_keys.json",
+            "migration/reviewed/batch-002-ore-processing.json"
+        )) {
+            copyRequiredInput(sourceRoot, root, relative);
+        }
+
+        Path reviewed = root.resolve("migration/reviewed");
+        var first = ReviewedContentGenerator.generate(root, reviewed);
+        var second = ReviewedContentGenerator.generate(root, reviewed);
+        assertEquals(first.files(), second.files());
+
+        String generatedPath = "core/src/main/java/org/gt6modern/core/recipe/ore/generated/"
+            + "GeneratedReviewedOreProcessingProfiles.java";
+        String source = first.files().get(generatedPath);
+        assertNotNull(source);
+        JsonObject manifest = JsonParser.parseString(
+            first.files().get("migration/generated/reviewed-content-manifest.json")
+        ).getAsJsonObject();
+        assertEquals(8, manifest.get("oreProfileCount").getAsInt());
+
+        String profileStart = "new OreProcessingProfile(\n"
+            + "                MaterialId.gt6Modern(\"";
+        int bauxite = source.indexOf(profileStart + "bauxite\")");
+        int copper = source.indexOf(profileStart + "copper\")");
+        int gold = source.indexOf(profileStart + "gold\")");
+        int ilmenite = source.indexOf(profileStart + "ilmenite\")");
+        int iron = source.indexOf(profileStart + "iron\")");
+        int oilShale = source.indexOf(profileStart + "oil_shale\")");
+        int rutile = source.indexOf(profileStart + "rutile\")");
+        int tin = source.indexOf(profileStart + "tin\")");
+        assertTrue(bauxite >= 0 && bauxite < copper && copper < gold && gold < ilmenite
+            && ilmenite < iron && iron < oilShale && oilShale < rutile && rutile < tin);
+
+        String copperProfile = source.substring(copper, gold);
+        assertTrue(copperProfile.indexOf("gt6Modern(\"cobaltite\")")
+            < copperProfile.indexOf("gt6Modern(\"gold\")"));
+        assertTrue(copperProfile.indexOf("gt6Modern(\"gold\")")
+            < copperProfile.indexOf("gt6Modern(\"nickel\")"));
+        assertTrue(copperProfile.indexOf("gt6Modern(\"nickel\")")
+            < copperProfile.indexOf("gt6Modern(\"malachite\")"));
+        assertTrue(copperProfile.indexOf("gt6Modern(\"malachite\")")
+            < copperProfile.indexOf("gt6Modern(\"arsenic\")"));
+        assertTrue(copperProfile.contains("OreProcessingWash.PERSULFATE"));
+        assertTrue(source.substring(gold, ilmenite).contains("OreProcessingWash.MERCURY"));
+        assertTrue(source.substring(ilmenite, iron).contains("OreProcessingWash.FIRESTONE"));
+
+        Path batchPath = reviewed.resolve("batch-002-ore-processing.json");
+        String original = Files.readString(batchPath, StandardCharsets.UTF_8);
+
+        IllegalArgumentException duplicate = generateInvalidOreProfileBatch(
+            root, batchPath, original, batch -> {
+                JsonArray profiles = batch.getAsJsonArray("oreProfiles");
+                profiles.add(profiles.get(0).deepCopy());
+            }
+        );
+        assertTrue(duplicate.getMessage().contains("Duplicate ore-processing profile material"));
+
+        IllegalArgumentException multiplier = generateInvalidOreProfileBatch(
+            root, batchPath, original,
+            batch -> batch.getAsJsonArray("oreProfiles").get(0).getAsJsonObject()
+                .addProperty("oreMultiplier", -1)
+        );
+        assertTrue(multiplier.getMessage().contains("positive multipliers"));
+
+        IllegalArgumentException quality = generateInvalidOreProfileBatch(
+            root, batchPath, original,
+            batch -> batch.getAsJsonArray("oreProfiles").get(0).getAsJsonObject()
+                .addProperty("toolQuality", -1)
+        );
+        assertTrue(quality.getMessage().contains("tool quality"));
+
+        IllegalArgumentException provenance = generateInvalidOreProfileBatch(
+            root, batchPath, original,
+            batch -> batch.getAsJsonArray("oreProfiles").get(0).getAsJsonObject()
+                .remove("legacyProvenance")
+        );
+        assertTrue(provenance.getMessage().contains("legacy provenance"));
+
+        IllegalArgumentException wash = generateInvalidOreProfileBatch(
+            root, batchPath, original, batch -> batch.getAsJsonArray("oreProfiles")
+                .get(0).getAsJsonObject().getAsJsonArray("specialWashes").add("UNKNOWN")
+        );
+        assertTrue(wash.getMessage().contains("Unknown ore-processing wash"));
+    }
+
+    @Test
     void fluidRecipeBatchCarriesLockedFluidRecipesAndProvenance() throws IOException {
         Path sourceRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path root = temporaryDirectory.resolve("fluid-batch-repository");
@@ -553,5 +648,25 @@ class ReviewedContentGeneratorTest {
         Path target = targetRoot.resolve(relative);
         Files.createDirectories(target.getParent());
         Files.copy(sourceRoot.resolve(relative), target);
+    }
+
+    private static IllegalArgumentException generateInvalidOreProfileBatch(
+        Path root,
+        Path batchPath,
+        String original,
+        java.util.function.Consumer<JsonObject> mutation
+    ) throws IOException {
+        JsonObject batch = JsonParser.parseString(original).getAsJsonObject();
+        mutation.accept(batch);
+        Files.writeString(
+            batchPath,
+            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(batch)
+                + "\n",
+            StandardCharsets.UTF_8
+        );
+        return assertThrows(
+            IllegalArgumentException.class,
+            () -> ReviewedContentGenerator.generate(root, root.resolve("migration/reviewed"))
+        );
     }
 }
