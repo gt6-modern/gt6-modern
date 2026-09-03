@@ -72,10 +72,10 @@
       "fluidInputs": [{"fluid": "gt6modern:molten_copper", "amountMb": 1}],
       "fluidOutputs": [{"fluid": "gt6modern:molten_annealed_copper", "amountMb": 1}],
       "durationTicks": 16,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make amounts (1 mB molten Copper -> 1 mB molten Annealed Copper, the Smelter annealing pass), 16 ticks, legacy EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make amounts (1 mB molten Copper -> 1 mB molten Annealed Copper, the Smelter annealing pass), 16 ticks, legacy EUt 16 consumed as HU by the only catalog Smelter machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java",
         "legacyLines": "34",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
@@ -89,10 +89,10 @@
       "fluidInputs": [{"fluid": "gt6modern:molten_iron", "amountMb": 1}],
       "fluidOutputs": [{"fluid": "gt6modern:molten_wrought_iron", "amountMb": 1}],
       "durationTicks": 16,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make amounts (1 mB molten Iron -> 1 mB molten Wrought Iron), 16 ticks, legacy EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make amounts (1 mB molten Iron -> 1 mB molten Wrought Iron), 16 ticks, legacy EUt 16 consumed as HU by the only catalog Smelter machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Alloys.java",
         "legacyLines": "35",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
@@ -278,10 +278,10 @@
         {"fluid": "gt6modern:propylene", "amountMb": 19}
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make mB amounts for propane steam cracking (1000 steam + 100 propane -> 2 H2 + 27 CH4 + 42 C2H4 + 19 C3H6), 64 ticks, EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make mB amounts for propane steam cracking (1000 steam + 100 propane -> 2 H2 + 27 CH4 + 42 C2H4 + 19 C3H6), 64 ticks, legacy EUt 16 consumed as HU by the only catalog Steam Cracker machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "368",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.SteamCracking)"
@@ -303,10 +303,10 @@
         {"fluid": "gt6modern:propylene", "amountMb": 3}
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make mB amounts for butane steam cracking (1000 steam + 100 butane -> 5 H2 + 9 CH4 + 78 C2H4 + 3 C3H6), 64 ticks, EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make mB amounts for butane steam cracking (1000 steam + 100 butane -> 5 H2 + 9 CH4 + 78 C2H4 + 3 C3H6), 64 ticks, legacy EUt 16 consumed as HU by the only catalog Steam Cracker machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "369",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.SteamCracking)"
@@ -324,10 +324,10 @@
         {"fluid": "gt6modern:tritiated_water", "amountMb": 1}
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "kinetic_rotation",
       "energyUnitsPerTick": 64,
       "legacyProvenance": {
-        "reviewBasis": "D080: geothermal water isotope separation (50000 mB -> U10 HDO 100 mB + U100 D2O 10 mB + U1000 T2O 1 mB), 64 ticks, EUt 64 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: geothermal water isotope separation (50000 mB -> U10 HDO 100 mB + U100 D2O 10 mB + U1000 T2O 1 mB), 64 ticks, legacy EUt 64 consumed as RU by the only catalog Centrifuge machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "471",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
@@ -344,10 +344,10 @@
         {"fluid": "gt6modern:tritiated_water", "amountMb": 10}
       ],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "kinetic_rotation",
       "energyUnitsPerTick": 64,
       "legacyProvenance": {
-        "reviewBasis": "D080: 1 U semiheavy water -> U10 heavy water (100 mB) + U100 tritiated water (10 mB) isotope enrichment, 64 ticks, EUt 64 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: 1 U semiheavy water -> U10 heavy water (100 mB) + U100 tritiated water (10 mB) isotope enrichment, 64 ticks, legacy EUt 64 consumed as RU by the only catalog Centrifuge machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "476",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
@@ -361,10 +361,10 @@
       "fluidInputs": [{"fluid": "gt6modern:heavy_water", "amountMb": 1000}],
       "fluidOutputs": [{"fluid": "gt6modern:tritiated_water", "amountMb": 100}],
       "durationTicks": 64,
-      "energyType": "electricity",
+      "energyType": "kinetic_rotation",
       "energyUnitsPerTick": 64,
       "legacyProvenance": {
-        "reviewBasis": "D080: 1 U heavy water -> U10 tritiated water (100 mB) isotope enrichment, 64 ticks, EUt 64 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: 1 U heavy water -> U10 tritiated water (100 mB) isotope enrichment, 64 ticks, legacy EUt 64 consumed as RU by the only catalog Centrifuge machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "477",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
@@ -378,10 +378,10 @@
       "fluidInputs": [{"fluid": "gt6modern:spectral_dew", "amountMb": 10}],
       "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 8}],
       "durationTicks": 16,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make mB amounts (10 mB spectral dew -> 8 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make mB amounts (10 mB spectral dew -> 8 mB distilled water), 16 ticks, legacy EUt 16 consumed as HU by the only catalog Drying machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "526",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
@@ -395,10 +395,10 @@
       "fluidInputs": [{"fluid": "gt6modern:potion_mineralwater", "amountMb": 10}],
       "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 8}],
       "durationTicks": 16,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make mB amounts (10 mB mineral water potion -> 8 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make mB amounts (10 mB mineral water potion -> 8 mB distilled water), 16 ticks, legacy EUt 16 consumed as HU by the only catalog Drying machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "527",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
@@ -412,10 +412,10 @@
       "fluidInputs": [{"fluid": "gt6modern:watergeothermal", "amountMb": 25}],
       "fluidOutputs": [{"fluid": "gt6modern:distilled_water", "amountMb": 20}],
       "durationTicks": 16,
-      "energyType": "electricity",
+      "energyType": "heat",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080: verbatim FL.make mB amounts (25 mB geothermal water -> 20 mB distilled water), 16 ticks, EUt 16 bound to ELECTRICITY",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.make mB amounts (25 mB geothermal water -> 20 mB distilled water), 16 ticks, legacy EUt 16 consumed as HU by the only catalog Drying machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "528",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
@@ -521,10 +521,10 @@
         {"fluid": "gt6modern:uranium_235_hexafluoride", "amountMb": 2000}
       ],
       "durationTicks": 120,
-      "energyType": "electricity",
+      "energyType": "kinetic_rotation",
       "energyUnitsPerTick": 512,
       "legacyProvenance": {
-        "reviewBasis": "D080 review fix: UF6 isotope separation (7 U uranium hexafluoride gas -> 5 U U-238 hexafluoride + 2 U U-235 hexafluoride; the legacy 5:2 split is the game-balance enrichment ratio, not the natural abundance) at 1000 mB per unit, 120 ticks, EUt 512 bound to ELECTRICITY",
+        "reviewBasis": "D080 review fix + D129 runtime join: UF6 isotope separation (7 U uranium hexafluoride gas -> 5 U U-238 hexafluoride + 2 U U-235 hexafluoride; the legacy 5:2 split is the game-balance enrichment ratio, not the natural abundance) at 1000 mB per unit, 120 ticks, legacy EUt 512 consumed as RU by the only catalog Centrifuge machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "182",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
