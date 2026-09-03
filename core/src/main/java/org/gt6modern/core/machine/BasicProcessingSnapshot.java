@@ -31,23 +31,25 @@ public record BasicProcessingSnapshot(
                 || progressTicks != 0 || durationTicks != 0 || energyUnitsPerTick != 0) {
                 throw new IllegalArgumentException("Idle basic-processing state must be empty");
             }
-            return;
-        }
-        if (phase != ProcessingPhase.PROCESSING && phase != ProcessingPhase.OUTPUT_BLOCKED) {
-            throw new IllegalArgumentException("Unsupported basic-processing phase: " + phase);
-        }
-        if (selectedRecipeId.isEmpty() || batchCount <= 0) {
-            throw new IllegalArgumentException("Active basic-processing state requires a recipe and batch");
-        }
-        if (durationTicks <= 0 || progressTicks < 0 || progressTicks > durationTicks
-            || energyUnitsPerTick < 0) {
-            throw new IllegalArgumentException("Invalid basic-processing progress or energy rate");
-        }
-        if (phase == ProcessingPhase.PROCESSING && progressTicks >= durationTicks) {
-            throw new IllegalArgumentException("Processing state must be below its duration");
-        }
-        if (phase == ProcessingPhase.OUTPUT_BLOCKED && progressTicks != durationTicks) {
-            throw new IllegalArgumentException("Blocked output state must be at full progress");
+        } else {
+            if (phase != ProcessingPhase.PROCESSING && phase != ProcessingPhase.OUTPUT_BLOCKED) {
+                throw new IllegalArgumentException("Unsupported basic-processing phase: " + phase);
+            }
+            if (selectedRecipeId.isEmpty() || batchCount <= 0) {
+                throw new IllegalArgumentException(
+                    "Active basic-processing state requires a recipe and batch"
+                );
+            }
+            if (durationTicks <= 0 || progressTicks < 0 || progressTicks > durationTicks
+                || energyUnitsPerTick < 0) {
+                throw new IllegalArgumentException("Invalid basic-processing progress or energy rate");
+            }
+            if (phase == ProcessingPhase.PROCESSING && progressTicks >= durationTicks) {
+                throw new IllegalArgumentException("Processing state must be below its duration");
+            }
+            if (phase == ProcessingPhase.OUTPUT_BLOCKED && progressTicks != durationTicks) {
+                throw new IllegalArgumentException("Blocked output state must be at full progress");
+            }
         }
     }
 
