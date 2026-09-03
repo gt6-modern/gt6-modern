@@ -157,6 +157,10 @@ class BasicProcessingMachineRuntimeTest {
         assertEquals(ProcessingPhase.IDLE,
             runtime.tick(noItemRecipes, fluidRecipes).state().phase());
         runtime.setRecipeSelector(2);
+        net.minecraft.nbt.CompoundTag selected = runtime.save(registries());
+        runtime.setRecipeSelector(0);
+        runtime.load(selected, registries());
+        assertEquals(2, runtime.recipeSelector(), "fluid selector must survive reload");
         for (int tick = 0; tick < 3; tick++) {
             assertEquals(ProcessingPhase.PROCESSING,
                 runtime.tick(noItemRecipes, fluidRecipes).state().phase());
@@ -270,5 +274,11 @@ class BasicProcessingMachineRuntimeTest {
 
     private static MaterialFormStack stack(MaterialFormVariant variant, long count) {
         return new MaterialFormStack(variant, count);
+    }
+
+    private static net.minecraft.core.RegistryAccess registries() {
+        return net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
+            net.minecraft.core.registries.BuiltInRegistries.REGISTRY
+        );
     }
 }
