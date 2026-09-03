@@ -38,6 +38,9 @@ public final class StarterMaterialForms {
     public static final MaterialForm DUST = exactForm(
         "dust", MaterialTags.DUST_FORMS, MaterialAmount.ONE_WHOLE
     );
+    public static final MaterialForm DUST_DIV72 = exactForm(
+        "dust_div72", MaterialTags.DUST_FORMS, MaterialAmount.ofWholeFraction(1, 72)
+    );
     public static final MaterialForm SMALL_DUST = exactForm(
         "small_dust", MaterialTags.DUST_FORMS, MaterialAmount.ofWholeFraction(1, 4)
     );
@@ -84,6 +87,7 @@ public final class StarterMaterialForms {
         registry.register(CRUSHED_CENTRIFUGED);
         registry.register(CRUSHED_CENTRIFUGED_TINY);
         registry.register(DUST);
+        registry.register(DUST_DIV72);
         registry.register(SMALL_DUST);
         registry.register(TINY_DUST);
         registry.register(INGOT);

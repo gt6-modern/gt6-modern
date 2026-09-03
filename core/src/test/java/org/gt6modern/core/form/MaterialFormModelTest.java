@@ -44,7 +44,7 @@ class MaterialFormModelTest {
     void formRegistryOrderAndCapabilityRulesAreDeterministic() {
         MaterialFormRegistry registry = StarterMaterialForms.createRegistry();
 
-        assertEquals(12, registry.size());
+        assertEquals(13, registry.size());
         assertEquals(
             List.of(
                 StarterMaterialForms.CRUSHED,
@@ -54,6 +54,7 @@ class MaterialFormModelTest {
                 StarterMaterialForms.CRUSHED_PURIFIED_TINY,
                 StarterMaterialForms.CRUSHED_TINY,
                 StarterMaterialForms.DUST,
+                StarterMaterialForms.DUST_DIV72,
                 StarterMaterialForms.INGOT,
                 StarterMaterialForms.NUGGET,
                 StarterMaterialForms.ORE,
@@ -85,6 +86,14 @@ class MaterialFormModelTest {
         assertEquals(
             org.gt6modern.core.material.MaterialAmount.ofWholeFraction(9, 72),
             StarterMaterialForms.CRUSHED_TINY.materialPerItem().orElseThrow()
+        );
+        assertEquals(
+            org.gt6modern.core.material.MaterialAmount.ofWholeFraction(1, 72),
+            StarterMaterialForms.DUST_DIV72.materialPerItem().orElseThrow()
+        );
+        assertTrue(
+            StarterMaterialForms.DUST_DIV72.requiredMaterialTags()
+                .contains(MaterialTags.DUST_FORMS)
         );
         assertThrows(
             IllegalArgumentException.class,

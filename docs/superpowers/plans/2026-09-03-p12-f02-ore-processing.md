@@ -38,7 +38,7 @@
 
 ## 任务 1：精确形态与 profile 领域约束
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 先扩展 `MaterialFormModelTest`，断言 `DUST_DIV72` 每件含 `U/72`、要求 `DUST_FORMS` 且出现在默认 registry。再创建 `OreProcessingProfileTest`，用手工构造的 Cu profile 断言：
 
@@ -54,7 +54,7 @@ assertEquals(MaterialAmount.ofWholeFraction(1, 72),
     StarterMaterialForms.DUST_DIV72.materialPerItem().orElseThrow());
 ```
 
-- [ ] **步骤 2：运行测试验证正确失败**
+- [x] **步骤 2：运行测试验证正确失败**
 
 运行：
 
@@ -64,7 +64,7 @@ assertEquals(MaterialAmount.ofWholeFraction(1, 72),
 
 预期：编译失败，缺少 `DUST_DIV72`、`OreProcessingProfile` 或 `OreProcessingWash`。
 
-- [ ] **步骤 3：编写最小领域实现**
+- [x] **步骤 3：编写最小领域实现**
 
 创建 `OreProcessingWash` 与 `OreProcessingProfile`。record 构造器复制集合、验证数值，并公开精确目标：
 
@@ -87,11 +87,11 @@ public record OreProcessingProfile(
 
 在 `StarterMaterialForms` 注册 `DUST_DIV72`，不改其他形态数量或标签。
 
-- [ ] **步骤 4：运行 focused tests 验证绿灯**
+- [x] **步骤 4：运行 focused tests 验证绿灯**
 
 重跑任务 1 命令，预期全部 PASS 且输出无 warning/error。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：
 
