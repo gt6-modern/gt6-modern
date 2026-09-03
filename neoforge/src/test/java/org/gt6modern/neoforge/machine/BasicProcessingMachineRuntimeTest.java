@@ -64,10 +64,10 @@ class BasicProcessingMachineRuntimeTest {
         for (int tick = 1; tick < 7; tick++) {
             runtime.tick(recipes);
         }
-        runtime.inventory().setStackInSlot(
-            BasicProcessingInventory.OUTPUT_START,
-            new ItemStack(Items.RAW_COPPER, 64)
-        );
+        for (int slot = BasicProcessingInventory.OUTPUT_START;
+             slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
+            runtime.inventory().setStackInSlot(slot, new ItemStack(Items.RAW_COPPER, 64));
+        }
 
         assertEquals(ProcessingTickEvent.OUTPUT_BLOCKED, runtime.tick(recipes).event());
         assertEquals(4, runtime.energyBuffer().storedUnits());
