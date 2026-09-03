@@ -44,8 +44,8 @@ public final class GeneratedReviewedProcessingRecipes {
                 RecipeId.gt6Modern("crusher/iron_ore"),
                 StarterRecipeMaps.CRUSHER,
                 stack(materials, forms, "iron", "ore", 1),
-                List.of(stack(materials, forms, "iron", "dust", 2)),
-                384,
+                List.of(stack(materials, forms, "hematite", "crushed", 6)),
+                1152,
                 new KineticPowerRequirement(16)
             ),
             new ProcessingRecipe(

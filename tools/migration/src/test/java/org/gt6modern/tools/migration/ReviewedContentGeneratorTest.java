@@ -360,6 +360,15 @@ class ReviewedContentGeneratorTest {
             + "GeneratedReviewedOreProcessingProfiles.java";
         String source = first.files().get(generatedPath);
         assertNotNull(source);
+        String processingSource = first.files().get(
+            "core/src/main/java/org/gt6modern/core/recipe/generated/"
+                + "GeneratedReviewedProcessingRecipes.java"
+        );
+        assertNotNull(processingSource);
+        assertTrue(processingSource.contains(
+            "stack(materials, forms, \"hematite\", \"crushed\", 6)"
+        ));
+        assertTrue(processingSource.contains("                1152,"));
         JsonObject manifest = JsonParser.parseString(
             first.files().get("migration/generated/reviewed-content-manifest.json")
         ).getAsJsonObject();

@@ -214,7 +214,7 @@ public static List<ProcessingRecipe> expand(
 )
 ```
 
-先按 material ID 排 profiles，再按 recipe ID 排输出。Crusher 候选若与既有四条 ID 相同，只有 record 完全相等时复用既有行；语义不等立即失败。Shredder 为每种可支持形态生成下列精确输出，保持重复 `dust_div72` 为独立槽位：
+先按 material ID 排 profiles，再按 recipe ID 排输出。Crusher 候选若与既有四条 ID 相同，只有 record 完全相等时复用既有行；语义不等立即失败。既有 Copper/Gold/Tin 三行保持不变；Iron 行按固定旧源中的 `Fe.setOreMultiplier(3).setCrushing(Fe2O3, U)` 纠正为 `hematite crushed ×6 / 1152 ticks`，替代 D079 在缺少完整 profile 时写入的 `iron dust ×2 / 384 ticks`。Shredder 为每种可支持形态生成下列精确输出，保持重复 `dust_div72` 为独立槽位：
 
 ```text
 crushed                 -> dust + tiny_dust + dust_div72
@@ -235,7 +235,7 @@ crushed_centrifuged_tiny-> tiny_dust + dust_div72 + dust_div72 + dust_div72
 ./gradlew --no-daemon --console=plain :core:test --tests '*OreProcessingRuleCatalogTest' --tests '*OreProcessingRecipeChainTest' --tests '*RecipeIndexTest'
 ```
 
-预期：全部 PASS，既有四条 Crusher 的 ID、产量、时长和功率不变。
+预期：全部 PASS；既有四条 Crusher 的 ID 和功率不变，Copper/Gold/Tin 产量与时长不变，Iron 通过新 profile 锁定上述纠正值。
 
 - [ ] **步骤 5：提交并立即推送**
 

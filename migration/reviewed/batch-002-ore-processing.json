@@ -191,13 +191,13 @@
       "modernId": "crusher/iron_ore",
       "recipeMap": "crusher",
       "input": {"material": "iron", "form": "ore", "count": 1},
-      "outputs": [{"material": "iron", "form": "dust", "count": 2}],
-      "durationTicks": 384,
+      "outputs": [{"material": "hematite", "form": "crushed", "count": 6}],
+      "durationTicks": 1152,
       "kineticUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing; iron has no crushed target form and falls through to dust (Recipe.java prefix fallback order crushed -> dust -> gem)",
+        "reviewBasis": "P12-F02 correction to D079: fixed MT.java declares Fe oreMultiplier=3 and crushing target Fe2O3 (hematite); RecipeMapHandlerCrushing emits two identical crushed stacks and derives duration from the first three-item stack at toolQuality 2",
         "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
-        "legacyLines": "78-81",
+        "legacyLines": "53-82",
         "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
         "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
       }

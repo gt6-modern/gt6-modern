@@ -77,14 +77,14 @@ public final class ReviewedContentGenerator {
         "MERCURY", "PERSULFATE", "FIRESTONE"
     );
     /**
-     * Catalog-extension materials registered by core {@code ChemistryMaterials} (D081) and
-     * core {@code CoalFamilyMaterials} (T127G/D087), usable by generalized reviewed recipes
-     * even though they are not part of a reviewed materials batch.
+     * Catalog-extension materials registered by hand-written core families, usable by reviewed
+     * recipes even though they are not part of a generated materials batch.
      */
-    private static final Set<String> CHEMISTRY_CATALOG_MATERIALS = Set.of(
+    private static final Set<String> HAND_WRITTEN_CORE_MATERIALS = Set.of(
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
-        "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt"
+        "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
+        "hematite"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
@@ -136,7 +136,7 @@ public final class ReviewedContentGenerator {
         JsonObject inventory = loadObject(root.resolve("migration/generated/legacy-inventory.json"));
         Set<String> inventoryKeys = inventoryKeys(inventory);
         Set<String> generalizedMaterials = new HashSet<>(STARTER_MATERIALS);
-        generalizedMaterials.addAll(CHEMISTRY_CATALOG_MATERIALS);
+        generalizedMaterials.addAll(HAND_WRITTEN_CORE_MATERIALS);
         batch.materials().forEach(material -> generalizedMaterials.add(material.modernId()));
         validate(batches, batch, inventory, inventoryKeys, generalizedMaterials);
 
@@ -471,8 +471,8 @@ public final class ReviewedContentGenerator {
                     || recipe.durationTicks() <= 0 || recipe.kineticUnitsPerTick() <= 0) {
                 throw new IllegalArgumentException("Unsupported reviewed recipe: " + recipe.modernId());
             }
-            validateStack(recipe.input(), ids);
-            recipe.outputs().forEach(stack -> validateStack(stack, ids));
+            validateStack(recipe.input(), generalizedMaterials);
+            recipe.outputs().forEach(stack -> validateStack(stack, generalizedMaterials));
         }
 
         Set<String> fluidRecipeIds = new HashSet<>();
