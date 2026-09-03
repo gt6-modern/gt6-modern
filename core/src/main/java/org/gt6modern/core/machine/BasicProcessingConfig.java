@@ -54,9 +54,11 @@ public record BasicProcessingConfig(
                 "Invalid catalog recipe-map identity: " + entry.recipeMapId()
             );
         }
-        RecipeMapId recipeMapId = new RecipeMapId(
-            catalogMap.namespace(), catalogMap.path().substring(prefix.length())
-        );
+        String recipeMapPath = catalogMap.path().substring(prefix.length());
+        if (recipeMapPath.equals("steamcracking")) {
+            recipeMapPath = "steam_cracking";
+        }
+        RecipeMapId recipeMapId = new RecipeMapId(catalogMap.namespace(), recipeMapPath);
         String acceptedSymbol = entry.energyAccepted().trim();
         if (acceptedSymbol.isEmpty()) {
             throw new IllegalArgumentException("Basic-processing row has no accepted energy: " + entry.id());

@@ -30,6 +30,8 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.recipe.FluidProcessingRecipe;
+import org.gt6modern.core.recipe.FluidRecipeIndex;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
@@ -38,12 +40,13 @@ import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 
 /** NeoForge transaction coordinator shared by every basic-processing catalog row. */
 public final class BasicProcessingMachineRuntime {
-    private static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    private static final int PERSISTENCE_SCHEMA_VERSION = 2;
     private static final long ENERGY_BUFFER_TICKS = 600;
     private static final String SCHEMA = "schema_version";
     private static final String INVENTORY = "inventory";
     private static final String FLUIDS = "fluids";
     private static final String PROCESSING = "processing";
+    private static final String RECIPE_SELECTOR = "recipe_selector";
 
     private final BasicProcessingConfig config;
     private final Function<ItemStack, Optional<MaterialFormStack>> itemInputAdapter;
@@ -57,6 +60,7 @@ public final class BasicProcessingMachineRuntime {
     private final PacketEnergyBuffer energyBuffer;
     private final Gt6EnergyHandler nativeEnergyHandler;
     private BasicProcessingRuntime processing = new BasicProcessingRuntime();
+    private int recipeSelector;
 
     public BasicProcessingMachineRuntime(MachineCatalogEntry entry, Runnable changeListener) {
         this(
@@ -144,11 +148,30 @@ public final class BasicProcessingMachineRuntime {
     }
 
     public BasicProcessingTickResult tick(RecipeIndex recipes) {
+        return tick(recipes, new FluidRecipeIndex(List.of()));
+    }
+
+    public int recipeSelector() {
+        return recipeSelector;
+    }
+
+    public void setRecipeSelector(int recipeSelector) {
+        if (recipeSelector < 0) {
+            throw new IllegalArgumentException("Recipe selector must not be negative");
+        }
+        if (this.recipeSelector != recipeSelector) {
+            this.recipeSelector = recipeSelector;
+            changeListener.run();
+        }
+    }
+
+    public BasicProcessingTickResult tick(RecipeIndex recipes, FluidRecipeIndex fluidRecipes) {
         Objects.requireNonNull(recipes, "recipes");
+        Objects.requireNonNull(fluidRecipes, "fluidRecipes");
         BasicProcessingSnapshot before = processing.state();
         long energyBefore = energyBuffer.storedUnits();
         if (before.phase() == ProcessingPhase.IDLE) {
-            tryStart(recipes);
+            tryStart(recipes, fluidRecipes);
         }
 
         BasicProcessingSnapshot active = processing.state();
@@ -177,17 +200,20 @@ public final class BasicProcessingMachineRuntime {
         root.put(INVENTORY, inventory.serializeNBT(registries));
         root.put(FLUIDS, fluids.save());
         root.put(PROCESSING, BasicProcessingSnapshotNbt.write(processing.state()));
+        root.putInt(RECIPE_SELECTOR, recipeSelector);
         return root;
     }
 
     public void load(CompoundTag root, HolderLookup.Provider registries) {
         if (!root.contains(SCHEMA, Tag.TAG_INT)
-            || root.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION
+            || (root.getInt(SCHEMA) != 1
+                && root.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
             || !root.contains(INVENTORY, Tag.TAG_COMPOUND)
             || !root.contains(FLUIDS, Tag.TAG_COMPOUND)
             || !root.contains(PROCESSING, Tag.TAG_COMPOUND)) {
             throw new IllegalArgumentException("Invalid basic-processing machine save");
         }
+        int loadedSelector = root.getInt(SCHEMA) == 1 ? 0 : readRecipeSelector(root);
         ItemStackHandler validatedInventory = new ItemStackHandler(BasicProcessingInventory.SLOT_COUNT);
         validatedInventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         BasicProcessingFluidStorage validatedFluids = new BasicProcessingFluidStorage(
@@ -200,19 +226,38 @@ public final class BasicProcessingMachineRuntime {
         inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         fluids.load(root.getCompound(FLUIDS));
         processing.restoreState(validatedProcessing);
+        recipeSelector = loadedSelector;
     }
 
-    private void tryStart(RecipeIndex recipes) {
+    private static int readRecipeSelector(CompoundTag root) {
+        if (!root.contains(RECIPE_SELECTOR, Tag.TAG_INT) || root.getInt(RECIPE_SELECTOR) < 0) {
+            throw new IllegalArgumentException("Invalid basic-processing recipe selector");
+        }
+        return root.getInt(RECIPE_SELECTOR);
+    }
+
+    private void tryStart(RecipeIndex recipes, FluidRecipeIndex fluidRecipes) {
         Optional<ProcessingRecipe> matched = recipes.find(
             config.recipeMapId(),
             inventory.semanticInputs(),
             fluids.semanticInputs(),
+            config.acceptedEnergyType(),
             config.maximumInputUnits()
         );
-        if (matched.isEmpty()) {
+        if (matched.isPresent()) {
+            tryStart(matched.orElseThrow());
             return;
         }
-        ProcessingRecipe recipe = matched.orElseThrow();
+        fluidRecipes.find(
+            config.recipeMapId(),
+            recipeSelector,
+            fluids.semanticInputs(),
+            config.acceptedEnergyType(),
+            config.maximumInputUnits()
+        ).ifPresent(this::tryStart);
+    }
+
+    private void tryStart(ProcessingRecipe recipe) {
         int maximum = BasicProcessingPlanner.maximumBatch(
             config, recipe, inventory.semanticInputs(), fluids.semanticInputs()
         );
@@ -238,6 +283,23 @@ public final class BasicProcessingMachineRuntime {
         }
     }
 
+    private void tryStart(FluidProcessingRecipe recipe) {
+        int maximum = BasicProcessingPlanner.maximumBatch(
+            config, recipe, fluids.semanticInputs()
+        );
+        for (int batch = maximum; batch >= 1; batch--) {
+            List<FluidVolume> fluidOutputs =
+                BasicProcessingPlanner.potentialFluidOutputs(recipe, batch);
+            if (!fluids.outputsFit(fluidOutputs)) continue;
+            BasicProcessingPlan plan = BasicProcessingPlanner.plan(
+                config, recipe, fluids.semanticInputs(), batch
+            );
+            fluids.consumeInputsExact(plan.consumedFluidInputs());
+            processing.start(plan);
+            return;
+        }
+    }
+
     private static EnergyFamilyDefinition energyFamily(
         MachineCatalogEntry entry,
         BasicProcessingConfig config
@@ -252,8 +314,11 @@ public final class BasicProcessingMachineRuntime {
         BasicProcessingConfig config
     ) {
         String symbol = entry.energyAccepted().toUpperCase(java.util.Locale.ROOT);
-        boolean sizeIrrelevant = symbol.equals("CU") || symbol.equals("TU");
-        boolean signedSize = symbol.equals("MU");
+        boolean sizeIrrelevant = symbol.equals("CU") || symbol.equals("QU")
+            || symbol.equals("TU");
+        boolean signedSize = symbol.equals("MU") || symbol.equals("QU");
+        boolean exploding = symbol.equals("LU") || symbol.equals("MU")
+            || symbol.equals("QU");
         EnergyAmountMeaning amountMeaning = symbol.equals("CU")
             ? EnergyAmountMeaning.HEAT : symbol.equals("MU")
                 ? EnergyAmountMeaning.POWER : EnergyAmountMeaning.AMPERAGE;
@@ -265,7 +330,7 @@ public final class BasicProcessingMachineRuntime {
             signedSize,
             sizeIrrelevant,
             false,
-            false,
+            exploding,
             false,
             Math.max(1, entry.sourceLine())
         );

@@ -38,6 +38,7 @@ import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
+import org.gt6modern.neoforge.recipe.FluidProcessingRecipeManager;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
@@ -219,7 +220,10 @@ public final class MachineBlockEntity extends BlockEntity {
     private void tickServer(Level level) {
         observedServerTicks++;
         if (basicProcessing != null) {
-            basicProcessing.tick(ProcessingRecipeManager.instance().index());
+            basicProcessing.tick(
+                ProcessingRecipeManager.instance().index(),
+                FluidProcessingRecipeManager.instance().index()
+            );
             return;
         }
         if (solar != null) {
@@ -425,8 +429,23 @@ public final class MachineBlockEntity extends BlockEntity {
             return;
         }
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
-            PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
-            buffer.restore(snapshot);
+            try {
+                PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
+                if (basicProcessing != null && schemaVersion == 1
+                    && !snapshot.energyType().equals(buffer.family().id())) {
+                    LOGGER.warn(
+                        "Discarding legacy placeholder energy for {}: {} cannot convert to {}",
+                        entry.id(), snapshot.energyType(), buffer.family().id()
+                    );
+                } else {
+                    buffer.restore(snapshot);
+                }
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn(
+                    "Skipping corrupt machine energy for {}: {}",
+                    entry.id(), exception.getMessage()
+                );
+            }
         }
         if (basicProcessing != null && schemaVersion >= 2
             && machine.contains(BASIC_PROCESSING, Tag.TAG_COMPOUND)) {

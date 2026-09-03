@@ -8,6 +8,7 @@ import java.util.function.IntUnaryOperator;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeItemInput;
 
@@ -54,16 +55,46 @@ public final class BasicProcessingPlanner {
                 .sum();
             maximum = Math.min(maximum, safeBatchCount(available, required.amountMb()));
         }
-        if (maximum == 0) {
+        return constrainBatch(config, recipe.durationTicks(), rate, maximum);
+    }
+
+    public static int maximumBatch(
+        BasicProcessingConfig config,
+        FluidProcessingRecipe recipe,
+        List<FluidVolume> availableFluids
+    ) {
+        validateInputs(config, recipe, availableFluids);
+        long rate = recipe.requiredEnergy().unitsPerTick();
+        if (rate > 0 && !recipe.requiredEnergy().energyType().equals(config.acceptedEnergyType())) {
             return 0;
         }
+        if (!config.timeUnit() && rate > config.maximumInputUnits()) {
+            return 0;
+        }
+        int maximum = config.parallelLimit();
+        for (FluidVolume required : recipe.fluidInputs()) {
+            long available = availableFluids.stream()
+                .filter(volume -> volume.fluidId().equals(required.fluidId()))
+                .mapToLong(FluidVolume::amountMb)
+                .sum();
+            maximum = Math.min(maximum, safeBatchCount(available, required.amountMb()));
+        }
+        return constrainBatch(config, recipe.durationTicks(), rate, maximum);
+    }
 
+    private static int constrainBatch(
+        BasicProcessingConfig config,
+        long durationTicks,
+        long rate,
+        int maximum
+    ) {
+        if (maximum == 0) return 0;
         if (!config.parallelDuration() && !config.timeUnit() && rate > 0 && maximum > 1) {
             long powered = Math.max(1, config.recommendedInputUnits() / rate);
             maximum = Math.min(maximum, Math.toIntExact(Math.min(Integer.MAX_VALUE, powered)));
         }
         if (config.parallelDuration() && rate > 0) {
-            long workPerBatch = Math.multiplyExact(rate, recipe.durationTicks());
+            long workPerBatch = Math.multiplyExact(rate, durationTicks);
             long workLimit = Math.multiplyExact(
                 config.maximumInputUnits(), PARALLEL_DURATION_MAX_TICKS
             );
@@ -134,8 +165,50 @@ public final class BasicProcessingPlanner {
             .toList();
     }
 
+    public static BasicProcessingPlan plan(
+        BasicProcessingConfig config,
+        FluidProcessingRecipe recipe,
+        List<FluidVolume> availableFluids,
+        int batchCount
+    ) {
+        int maximum = maximumBatch(config, recipe, availableFluids);
+        if (batchCount <= 0 || batchCount > maximum) {
+            throw new IllegalArgumentException(
+                "Batch count " + batchCount + " exceeds available maximum " + maximum
+            );
+        }
+        long duration = config.parallelDuration()
+            ? Math.multiplyExact(recipe.durationTicks(), batchCount)
+            : recipe.durationTicks();
+        duration = applyEfficiency(duration, config.efficiencyBasisPoints());
+        long energyRate = recipe.requiredEnergy().unitsPerTick();
+        if (!config.parallelDuration()) {
+            energyRate = Math.multiplyExact(energyRate, batchCount);
+        }
+        return new BasicProcessingPlan(
+            recipe.id(),
+            batchCount,
+            List.of(),
+            scaleFluids(recipe.fluidInputs(), batchCount),
+            List.of(),
+            scaleFluids(recipe.fluidOutputs(), batchCount),
+            duration,
+            energyRate,
+            false
+        );
+    }
+
     public static List<FluidVolume> potentialFluidOutputs(
         ProcessingRecipe recipe,
+        int batchCount
+    ) {
+        Objects.requireNonNull(recipe, "recipe");
+        requireBatch(batchCount);
+        return scaleFluids(recipe.fluidOutputs(), batchCount);
+    }
+
+    public static List<FluidVolume> potentialFluidOutputs(
+        FluidProcessingRecipe recipe,
         int batchCount
     ) {
         Objects.requireNonNull(recipe, "recipe");
@@ -204,6 +277,24 @@ public final class BasicProcessingPlanner {
             );
         }
         if (items.stream().anyMatch(Objects::isNull) || fluids.stream().anyMatch(Objects::isNull)) {
+            throw new IllegalArgumentException("Available inputs must not contain null");
+        }
+    }
+
+    private static void validateInputs(
+        BasicProcessingConfig config,
+        FluidProcessingRecipe recipe,
+        List<FluidVolume> fluids
+    ) {
+        Objects.requireNonNull(config, "config");
+        Objects.requireNonNull(recipe, "recipe");
+        Objects.requireNonNull(fluids, "availableFluids");
+        if (!recipe.recipeMapId().equals(config.recipeMapId())) {
+            throw new IllegalArgumentException(
+                "Recipe map " + recipe.recipeMapId() + " does not match " + config.recipeMapId()
+            );
+        }
+        if (fluids.stream().anyMatch(Objects::isNull)) {
             throw new IllegalArgumentException("Available inputs must not contain null");
         }
     }
