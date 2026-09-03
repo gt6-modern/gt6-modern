@@ -1,6 +1,6 @@
 {
   "duration_ticks": 120,
-  "energy_type": "gt6modern:electricity",
+  "energy_type": "gt6modern:kinetic_rotation",
   "energy_units_per_tick": 512,
   "fluid_inputs": [
     {
