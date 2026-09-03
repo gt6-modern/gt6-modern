@@ -39,4 +39,12 @@ class BasicProcessingConfigTest {
         assertFalse(config.parallelDuration());
         assertTrue(config.timeUnit());
     }
+
+    @Test
+    void steamCrackingCatalogSpellingNormalizesToLoadedRecipeMap() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20491).getFirst();
+
+        assertEquals("gt6modern:steam_cracking",
+            BasicProcessingConfig.fromCatalog(entry).recipeMapId().toString());
+    }
 }

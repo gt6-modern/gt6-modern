@@ -85,10 +85,12 @@ class MachineBlockEntityTest {
     }
 
     @Test
-    void basicProcessingSchemaTwoRoundTripsAndSchemaOneMigratesEnergyOnly() {
+    void basicProcessingSchemaTwoRoundTripsAndRealSchemaOneDropsMismatchedPlaceholderEnergy() {
         MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20021).getFirst();
         MachineBlockEntity donor = entity(entry);
-        donor.nativeEnergyHandler(null).receive(new EnergyPacket(KU, -32, 1), false);
+        donor.nativeEnergyHandler(null).receive(new EnergyPacket(
+            org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH, -32, 1
+        ), false);
         CompoundTag current = new CompoundTag();
         donor.saveAdditional(current, registries());
         assertEquals(2, current.getCompound("gt6modern_machine").getInt("schema_version"));
@@ -102,10 +104,17 @@ class MachineBlockEntityTest {
         CompoundTag schemaOne = current.copy();
         schemaOne.getCompound("gt6modern_machine").putInt("schema_version", 1);
         schemaOne.getCompound("gt6modern_machine").remove("basic_processing");
+        CompoundTag legacyEnergy = schemaOne.getCompound("gt6modern_machine")
+            .getCompound("energy");
+        legacyEnergy.putString("energy_type", "gt6modern:heat");
+        legacyEnergy.putLong("stored_units", 32);
+        legacyEnergy.putInt("last_sign", 1);
         MachineBlockEntity migrated = entity(entry);
         migrated.loadAdditional(schemaOne, registries());
-        assertEquals(donor.basicProcessing().energyBuffer().snapshot(),
-            migrated.basicProcessing().energyBuffer().snapshot());
+        assertEquals(org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH,
+            migrated.basicProcessing().energyBuffer().snapshot().energyType());
+        assertEquals(0, migrated.basicProcessing().energyBuffer().storedUnits(),
+            "schema-1 heat placeholder energy must not convert into KU");
         assertEquals(ProcessingPhase.IDLE, migrated.basicProcessing().state().phase());
     }
 

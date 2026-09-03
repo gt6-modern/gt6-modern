@@ -25,6 +25,8 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.recipe.EnergyRequirement;
+import org.gt6modern.core.recipe.FluidProcessingRecipe;
+import org.gt6modern.core.recipe.FluidRecipeIndex;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
@@ -125,6 +127,71 @@ class BasicProcessingMachineRuntimeTest {
         assertEquals(active, BasicProcessingSnapshotNbt.read(
             BasicProcessingSnapshotNbt.write(active)
         ));
+    }
+
+    @Test
+    void fluidOnlyIndexRunsTheSelectedMixerRecipe() {
+        MachineCatalogEntry mixer = MachineCatalog.loadDefault().getByLegacyId(20181).getFirst();
+        BasicProcessingMachineRuntime runtime = runtime(mixer, bound -> 0);
+        runtime.fluids().inputView().fill(
+            new FluidStack(Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE
+        );
+        runtime.fluids().inputView().fill(
+            new FluidStack(Fluids.LAVA, 50), IFluidHandler.FluidAction.EXECUTE
+        );
+        runtime.energyBuffer().receive(
+            new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 16, 4), false
+        );
+        FluidProcessingRecipe recipe = new FluidProcessingRecipe(
+            RecipeId.gt6Modern("test/fluid_mixer"),
+            runtime.config().recipeMapId(),
+            2,
+            List.of(new FluidVolume(WATER, 100), new FluidVolume(LAVA, 50)),
+            List.of(new FluidVolume(LAVA, 150)),
+            4,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16)
+        );
+        RecipeIndex noItemRecipes = new RecipeIndex(List.of());
+        FluidRecipeIndex fluidRecipes = new FluidRecipeIndex(List.of(recipe));
+
+        assertEquals(ProcessingPhase.IDLE,
+            runtime.tick(noItemRecipes, fluidRecipes).state().phase());
+        runtime.setRecipeSelector(2);
+        for (int tick = 0; tick < 3; tick++) {
+            assertEquals(ProcessingPhase.PROCESSING,
+                runtime.tick(noItemRecipes, fluidRecipes).state().phase());
+        }
+        assertEquals(ProcessingTickEvent.COMPLETED,
+            runtime.tick(noItemRecipes, fluidRecipes).event());
+        assertEquals(150, runtime.fluids().outputView().getFluidInTank(0).getAmount());
+        assertEquals(0, runtime.energyBuffer().storedUnits());
+    }
+
+    @Test
+    void supplementalPacketFamiliesKeepPinnedTdTraits() {
+        assertFamily("CU", false, true, false);
+        assertFamily("LU", false, false, true);
+        assertFamily("MU", true, false, true);
+        assertFamily("QU", true, true, true);
+        assertFamily("TU", false, true, false);
+    }
+
+    private static void assertFamily(
+        String symbol,
+        boolean negativeSize,
+        boolean sizeIrrelevant,
+        boolean exploding
+    ) {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault()
+            .ofFamily(org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING).stream()
+            .filter(candidate -> candidate.energyAccepted().equals(symbol))
+            .findFirst()
+            .orElseThrow();
+        org.gt6modern.core.energy.EnergyFamilyDefinition family =
+            runtime(entry, bound -> 0).energyBuffer().family();
+        assertEquals(negativeSize, family.negativeSizeAllowed(), symbol);
+        assertEquals(sizeIrrelevant, family.sizeIrrelevant(), symbol);
+        assertEquals(exploding, family.exploding(), symbol);
     }
 
     private static BasicProcessingMachineRuntime runtime(

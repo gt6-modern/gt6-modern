@@ -11,6 +11,7 @@ import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.recipe.EnergyRequirement;
+import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
@@ -160,6 +161,36 @@ class BasicProcessingPlannerTest {
             config(1, false, 10_000, 4, 8), electricRecipe, items,
             List.of(new FluidVolume(StarterFluids.STEAM, 500))
         ));
+    }
+
+    @Test
+    void fluidOnlyRecipeUsesTheSameParallelDurationAndTransactionalPlan() {
+        FluidProcessingRecipe recipe = new FluidProcessingRecipe(
+            RecipeId.gt6Modern("test/fluid_only"),
+            StarterRecipeMaps.CRUSHER,
+            2,
+            List.of(new FluidVolume(StarterFluids.STEAM, 500)),
+            List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 250)),
+            40,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 8)
+        );
+        List<FluidVolume> available = List.of(
+            new FluidVolume(StarterFluids.STEAM, 1_000)
+        );
+
+        assertEquals(2, BasicProcessingPlanner.maximumBatch(
+            config(4, true, 10_000, 32, 64), recipe, available
+        ));
+        BasicProcessingPlan plan = BasicProcessingPlanner.plan(
+            config(4, true, 10_000, 32, 64), recipe, available, 2
+        );
+        assertEquals(List.of(), plan.consumedItemInputs());
+        assertEquals(List.of(new FluidVolume(StarterFluids.STEAM, 1_000)),
+            plan.consumedFluidInputs());
+        assertEquals(List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 500)),
+            plan.pendingFluidOutputs());
+        assertEquals(80, plan.durationTicks());
+        assertEquals(8, plan.energyUnitsPerTick());
     }
 
     private static BasicProcessingConfig config(
