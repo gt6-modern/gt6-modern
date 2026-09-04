@@ -20,6 +20,7 @@ dependencies {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    maxParallelForks = 4
 }
 
 tasks.withType(JavaCompile).configureEach {
