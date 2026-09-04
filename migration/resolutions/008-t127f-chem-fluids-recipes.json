@@ -55,7 +55,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_alloys.java:34 reviewed and locked into batch-003 as smelter/molten_copper_to_annealed_copper under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_alloys.java:34 reviewed and locked into batch-003 as smelter/molten_copper_to_annealed_copper under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -66,7 +66,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_alloys.java:35 reviewed and locked into batch-003 as smelter/molten_iron_to_wrought_iron under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_alloys.java:35 reviewed and locked into batch-003 as smelter/molten_iron_to_wrought_iron under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -816,7 +816,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:182 reviewed and locked into batch-003 as centrifuge/uf6_enrichment under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:182 reviewed and locked into batch-003 as centrifuge/uf6_enrichment under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as RU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -2172,7 +2172,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:368 reviewed and locked into batch-003 as steam_cracking/propane under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:368 reviewed and locked into batch-003 as steam_cracking/propane under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -2183,7 +2183,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:369 reviewed and locked into batch-003 as steam_cracking/butane under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:369 reviewed and locked into batch-003 as steam_cracking/butane under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -2954,7 +2954,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:471 reviewed and locked into batch-003 as centrifuge/watergeothermal under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:471 reviewed and locked into batch-003 as centrifuge/watergeothermal under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as RU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -3005,7 +3005,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:476 reviewed and locked into batch-003 as centrifuge/semiheavy_water under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:476 reviewed and locked into batch-003 as centrifuge/semiheavy_water under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as RU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -3016,7 +3016,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:477 reviewed and locked into batch-003 as centrifuge/heavy_water under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:477 reviewed and locked into batch-003 as centrifuge/heavy_water under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as RU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -3477,7 +3477,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:526 reviewed and locked into batch-003 as drying/spectral_dew under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:526 reviewed and locked into batch-003 as drying/spectral_dew under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -3488,7 +3488,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:527 reviewed and locked into batch-003 as drying/potion_mineralwater under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:527 reviewed and locked into batch-003 as drying/potion_mineralwater under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"
@@ -3499,7 +3499,7 @@
                         "resolution":  "PARTIALLY_MIGRATED",
                         "target":  "migration/reviewed/batch-003-chem-fluids.json",
                         "decision":  "T127F-D/migrated-fluid-slice",
-                        "evidence":  "Fluid-only call at loader_recipes_chem.java:528 reviewed and locked into batch-003 as drying/watergeothermal under the D080 arbitration (FL.make/material-unit amounts, UT.Code.units rounding, EUt bound to ELECTRICITY); regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:528 reviewed and locked into batch-003 as drying/watergeothermal under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt is consumed as HU; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
                                              "ChemFluidRecipeBatchTest",
                                              "ReviewedContentGeneratorTest"

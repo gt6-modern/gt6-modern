@@ -333,6 +333,39 @@ a server warning rather than failing the chunk, keeping the schema version as
 the forward-compatibility surface. T127F wires real fuel, inventory, fluid and
 sided routing into these shells.
 
+P12-E03 replaces the placeholder producer path for the complete 247-row
+`basic_processing` family with one real consumer. `BasicProcessingConfig`
+normalizes the catalog recipe-map and input window; `BasicProcessingPlanner`
+selects a bounded batch from all item/template/fluid inputs and fixes chance
+outputs before input commit; `BasicProcessingRuntime` owns only the persistent
+pause/progress/block/complete lifecycle. The platform coordinator joins those
+types to the live immutable `RecipeIndex`, packet buffer and atomic storage in
+one server-thread operation. Both the generalized item-capable index and the
+fluid-only selector index are queried; legacy `steamcracking` catalog rows are
+normalized to the loaded `steam_cracking` identity. A reload restores the
+already-selected batch and buffered item/fluid outputs, so it never selects or
+consumes the recipe again.
+
+The shared platform envelope is deliberately the maximum size of the current
+legacy recipe-map surface: 12 item inputs plus 12 outputs, and 6 fluid inputs
+plus 9 outputs. External item/fluid views are one-way; internal start and
+completion paths simulate the complete transaction before committing it.
+Ordinary parallelism raises the exact per-tick energy rate, while
+parallel-duration raises total time at one rate and stays inside 600 ticks of
+the machine's maximum input. Modern does not infer the legacy cheap-overclock
+effect from oversized packets. Per-catalog-row side masks, a generalized GUI,
+and the final multiplayer/chunk-unload gate remain P12-E02/E10 rather than
+being hidden inside this family adapter.
+
+The fluid selector is explicit persisted runtime state (default 0), so the
+selector-2 Bronze Mixer path can be exercised without inventing a consumed
+circuit item; its complete player GUI remains deferred. The runtime join also
+corrects 11 provisional D080 family bindings where no EU catalog consumer
+exists: HU for Smelter/Drying/SteamCracking and RU for Centrifuge. Outer
+schema-1 basic shells used a generic emitted-heat placeholder even for non-HU
+machines; that mismatched energy is dropped on migration instead of being
+silently converted into KU/EU/RU.
+
 T113 audits UI reuse at the end of the first vertical slice. Only
 `CrusherScreen` is a real modern container screen; the Bronze Steam Engine has
 no menu and is not given one merely to manufacture a second example. Therefore

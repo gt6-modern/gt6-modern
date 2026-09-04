@@ -65,9 +65,9 @@ public final class ReviewedContentGenerator {
         "steam_cracking", "catalytic_cracking", "electrolyzer", "roasting",
         "autoclave", "injector", "fermenter", "lightning"
     );
-    /** D128: fluid-only batches may use only the reviewed EU or HU families. */
+    /** D129: fluid-only batches may use only reviewed catalog-backed machine families. */
     private static final Set<String> ALLOWED_FLUID_RECIPE_ENERGY_TYPES = Set.of(
-        "electricity", "heat"
+        "electricity", "heat", "kinetic_rotation"
     );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
@@ -902,6 +902,7 @@ public final class ReviewedContentGenerator {
         return switch (energyType) {
             case "electricity" -> "ELECTRICITY";
             case "heat" -> "HEAT";
+            case "kinetic_rotation" -> "KINETIC_ROTATION";
             default -> throw new IllegalArgumentException(
                 "Unsupported fluid recipe energy type: " + energyType
             );

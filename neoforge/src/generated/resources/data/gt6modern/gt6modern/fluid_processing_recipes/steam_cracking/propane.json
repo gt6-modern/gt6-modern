@@ -1,6 +1,6 @@
 {
   "duration_ticks": 64,
-  "energy_type": "gt6modern:electricity",
+  "energy_type": "gt6modern:heat",
   "energy_units_per_tick": 16,
   "fluid_inputs": [
     {

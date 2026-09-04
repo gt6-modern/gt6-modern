@@ -22,7 +22,8 @@ import org.junit.jupiter.api.Test;
  * {@code migration/reviewed/batch-003-chem-fluids.json}; values were locked from
  * {@code Loader_Recipes_Chem.java} and {@code Loader_Recipes_Alloys.java} under the
  * D080 arbitration (legacy {@code FL.make}/material-unit amounts, {@code UT.Code.units}
- * rounding, legacy EUt bound to ELECTRICITY). No chance outputs exist in this batch:
+ * rounding, with D129 binding each legacy EUt rate to its catalog consumer family).
+ * No chance outputs exist in this batch:
  * legacy {@code Recipe.getOutputs} applies {@code mChances} only to item outputs, and
  * every chance-bearing chemistry call site needs materials/forms outside the current
  * catalogs (see resolutions/008).</p>
@@ -52,11 +53,16 @@ class ChemFluidRecipeBatchTest {
     }
 
     @Test
-    void energyIsElectricityAtTheLockedLegacyRates() {
+    void energyUsesTheCatalogConsumerFamilyAtTheLockedLegacyRates() {
         for (FluidProcessingRecipe recipe : GeneratedReviewedFluidProcessingRecipes.all()) {
-            // D128 admits heat for the Fermenter sub-slice; everything else stays electricity.
-            if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)) {
+            if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.SMELTER)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.DRYING)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.STEAM_CRACKING)) {
                 assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
+            } else if (recipe.recipeMapId().equals(StarterRecipeMaps.CENTRIFUGE)) {
+                assertEquals(StarterEnergyTypes.KINETIC_ROTATION,
+                    recipe.requiredEnergy().energyType());
             } else {
                 assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.requiredEnergy().energyType());
             }

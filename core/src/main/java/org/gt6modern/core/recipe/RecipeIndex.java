@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormId;
 import org.gt6modern.core.form.MaterialFormStack;
@@ -84,6 +85,33 @@ public final class RecipeIndex {
         List<FluidVolume> availableFluids,
         long availableUnitsPerTick
     ) {
+        return findInternal(
+            recipeMapId, availableInputs, availableFluids, null, availableUnitsPerTick
+        );
+    }
+
+    /** Generalized lookup that also rejects nonzero recipes from another energy family. */
+    public Optional<ProcessingRecipe> find(
+        RecipeMapId recipeMapId,
+        List<MaterialFormStack> availableInputs,
+        List<FluidVolume> availableFluids,
+        EnergyTypeId availableEnergyType,
+        long availableUnitsPerTick
+    ) {
+        Objects.requireNonNull(availableEnergyType, "availableEnergyType");
+        return findInternal(
+            recipeMapId, availableInputs, availableFluids,
+            availableEnergyType, availableUnitsPerTick
+        );
+    }
+
+    private Optional<ProcessingRecipe> findInternal(
+        RecipeMapId recipeMapId,
+        List<MaterialFormStack> availableInputs,
+        List<FluidVolume> availableFluids,
+        EnergyTypeId availableEnergyType,
+        long availableUnitsPerTick
+    ) {
         Objects.requireNonNull(recipeMapId, "recipeMapId");
         Objects.requireNonNull(availableInputs, "availableInputs");
         Objects.requireNonNull(availableFluids, "availableFluids");
@@ -109,6 +137,9 @@ public final class RecipeIndex {
         return candidates.stream()
             .filter(recipe -> matchesItems(recipe, availableInputs))
             .filter(recipe -> matchesFluids(recipe, availableFluids))
+            .filter(recipe -> availableEnergyType == null
+                || recipe.energy().unitsPerTick() == 0
+                || recipe.energy().energyType().equals(availableEnergyType))
             .filter(recipe -> availableUnitsPerTick >= recipe.requiredPower().unitsPerTick())
             .findFirst();
     }

@@ -374,7 +374,8 @@ class ReviewedContentGeneratorTest {
         assertTrue(fluidRecipesJava.contains(
             "new FluidVolume(FluidId.parse(\"gt6modern:nitric_acid\"), 5000)"));
         assertTrue(fluidRecipesJava.contains("StarterRecipeMaps.STEAM_CRACKING"));
-        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.ELECTRICITY, 64"));
+        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.KINETIC_ROTATION, 64"));
+        assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.HEAT, 16"));
 
         // A fluid recipe without legacy provenance is rejected, never guessed.
         JsonObject batch = JsonParser.parseString(Files.readString(
