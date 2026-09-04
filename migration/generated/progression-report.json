@@ -58,9 +58,9 @@
       "batch": "batch-002-ore-processing",
       "recipeMap": "crusher",
       "reachable": true,
-      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-81",
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L53-82",
       "unlockedNodes": [
-        "item:iron/dust"
+        "item:hematite/crushed"
       ]
     },
     "crusher/tin_ore": {
@@ -2509,7 +2509,7 @@
     "item:gold/crushed": [
       "crusher/gold_ore"
     ],
-    "item:iron/dust": [
+    "item:hematite/crushed": [
       "crusher/iron_ore"
     ],
     "item:tin/crushed": [

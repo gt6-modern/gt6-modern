@@ -273,6 +273,16 @@ A recipe may eventually contain:
 
 Do not model all GT6 recipe features in T030. Add fields only when an inspected legacy feature requires them.
 
+The P12-F02 branch candidate adds a bounded rule-generation layer without
+changing that boundary. Reviewed, immutable ore profiles enter a pure-core,
+fail-closed expander that resolves materials, forms and fluids before producing
+a stable sorted `ProcessingRecipe` list. Eight current profiles yield 316 rows
+across Crusher, Shredder, Sluice, Centrifuge and profile-gated Bath routes;
+NeoForge only serializes and reloads those already-validated rows. Missing
+catalog references, ambiguous full input signatures and inexact quantities stop
+generation. This remains branch-local evidence until its Ready PR is reviewed
+and merged; `main` architecture status is unchanged.
+
 ## 8. Machine policy
 
 Machines are server-authoritative state machines.

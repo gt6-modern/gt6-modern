@@ -18,9 +18,13 @@ class StarterProcessingRecipesTest {
     void completeStarterCrusherSetMatchesLegacyRatiosDurationsAndPower() {
         assertEquals(
             List.of(
+                RecipeId.gt6Modern("crusher/bauxite_ore"),
                 RecipeId.gt6Modern("crusher/copper_ore"),
                 RecipeId.gt6Modern("crusher/gold_ore"),
+                RecipeId.gt6Modern("crusher/ilmenite_ore"),
                 RecipeId.gt6Modern("crusher/iron_ore"),
+                RecipeId.gt6Modern("crusher/oil_shale_ore"),
+                RecipeId.gt6Modern("crusher/rutile_ore"),
                 RecipeId.gt6Modern("crusher/tin_ore")
             ),
             StarterProcessingRecipes.all().stream()

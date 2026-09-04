@@ -194,12 +194,12 @@ class ProgressionReachabilityCheckerTest {
         }
         assertTrue(noProducer > 0);
         assertTrue(unreachableProducers > 0);
-        // The four crushed/dust products have no consumer yet: dead ends. The CokeOven
+        // The four crushed products have no modeled consumer yet: dead ends. The CokeOven
         // outputs are not dead ends because their rows are unreachable (coal is not an
         // initial item), so the products never enter the obtainable closure.
         assertEquals(4, analysis.deadEnds().size());
         assertTrue(analysis.deadEnds().contains("item:copper/crushed"));
-        assertTrue(analysis.deadEnds().contains("item:iron/dust"));
+        assertTrue(analysis.deadEnds().contains("item:hematite/crushed"));
         assertTrue(analysis.cycles().isEmpty());
         // T128 Food L742 is registered in the graph, but both fluid inputs have no
         // producer in the current migrated set, so it remains honestly unreachable.

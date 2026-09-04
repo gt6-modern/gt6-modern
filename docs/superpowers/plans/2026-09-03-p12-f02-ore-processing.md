@@ -341,7 +341,7 @@ assertEquals(recipe, decoded, recipe.id().toString());
 
 预期：focused tests PASS；第二次 datagen 报告 `written: 0`，生成树无额外漂移。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交 runtime、测试与 datagen 生成资源；提交信息：
 
@@ -351,7 +351,7 @@ feat(P12-F02): publish complete ore processing recipes
 
 ## 任务 6：迁移裁定、文档、完整验证与开放 PR
 
-- [ ] **步骤 1：先写失败的 ledger 测试**
+- [x] **步骤 1：先写失败的 ledger 测试**
 
 修改 `OreProcessingResolutionLedgerTest`，断言总数仍为 296，并逐行验证：
 
@@ -370,7 +370,7 @@ feat(P12-F02): publish complete ore processing recipes
 
 预期：FAIL，因为旧生成脚本仍输出 `T127F-C/*` 裁定。
 
-- [ ] **步骤 2：最小修改 ledger 生成器并重新生成**
+- [x] **步骤 2：最小修改 ledger 生成器并重新生成**
 
 在 `generate-ore-processing-resolutions.ps1` 用固定 legacy 文件+行区间和 sourceEntryKey 做所有权表，不以正则猜测能力。每个 `MIGRATED` 行指向 `batch-002`、生成 profile 或具体核心测试；F03/Phase 13/fake 行携带精确原因。
 
@@ -384,11 +384,11 @@ feat(P12-F02): publish complete ore processing recipes
 
 预期：测试和两项 coverage 任务均通过，第二次 ledger 生成无 diff。
 
-- [ ] **步骤 3：更新任务文档**
+- [x] **步骤 3：更新任务文档**
 
 更新 legacy mapping、parity、architecture 和 Phase 12 package 表，内容必须区分：分支实现已验证、PR 尚未合并、主线状态仍未改变。若实现没有新增 intentional difference，不创建新的 Decision。
 
-- [ ] **步骤 4：运行最终格式与远端 Docker 验证**
+- [x] **步骤 4：运行最终格式与远端 Docker 验证**
 
 确认分支、staged 文件和工作树边界后，分别运行：
 
@@ -402,6 +402,13 @@ git diff --check
 ```
 
 预期：test/build 各自 `BUILD SUCCESSFUL`；verifier 通过；第二次 datagen `written: 0`；`git diff --check` 无输出。
+
+实测：远端 Docker 中独立执行的 `test`（45 秒）与 `build`（19 秒）均为
+`BUILD SUCCESSFUL`；reviewed-content digest 为
+`45a4b4d2bfe064e661c9ae13657c6d54fedbf69d4d7773cf0c279aeab31fef1c3`，
+semantic-coverage digest 为
+`f37c06d65596ca2b0e6282078f459c0249d3b0ff008df77a210e50dcc7db9aa8`；
+连续两次 datagen 均报告 `written: 0`，且 `git diff --check` 无输出。
 
 - [ ] **步骤 5：一次性组合验证 PR #159**
 
