@@ -1,0 +1,47 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:kinetic_rotation",
+  "energy_units_per_tick": 16,
+  "input": {
+    "count": 1,
+    "form": "gt6modern:crushed_centrifuged",
+    "material": "gt6modern:tin"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_centrifuged",
+      "material": "gt6modern:tin"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000,
+    10000,
+    10000,
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:small_dust",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:dust_div72",
+      "material": "gt6modern:tin"
+    }
+  ],
+  "recipe_map": "gt6modern:shredder"
+}

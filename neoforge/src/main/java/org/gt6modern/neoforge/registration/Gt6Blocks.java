@@ -1233,10 +1233,12 @@ public final class Gt6Blocks {
         // carriers = 494. The reviewed gem, stone-site, fluorite, KNO3,
         // Balas Ruby/Spinel and Aventurine-B slices bring the active SMALL_ORE
         // producer union to 127 materials (254 gravel/sand carriers) and the
-        // complete host-aware ore registry to 920 blocks.
-        if (ORE_BLOCKS.size() != 920) {
+        // complete host-aware ore registry to 920 blocks. P12-F02 then promotes
+        // Kaolinite, Alumina, Arsenic and Aluminium Hydroxide to reviewed ore
+        // byproducts with ORE_FORMS, adding two host carriers each (+8).
+        if (ORE_BLOCKS.size() != 928) {
             throw new IllegalStateException(
-                "Expected 920 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Expected 928 host-aware ore Blocks, found " + ORE_BLOCKS.size()
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {

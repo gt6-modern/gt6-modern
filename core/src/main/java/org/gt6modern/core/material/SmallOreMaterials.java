@@ -22,12 +22,10 @@ import java.util.Set;
  * <p>All entries carry {@link MaterialTags#ORE_FORMS} because the small-ore
  * generator places the primary material as host-aware small-ore blocks
  * (D092); {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator
- * dust capability. MORTAR_GRINDABLE mirrors the legacy factory-chain flags
- * verbatim. ORE_PROCESSING (purified/centrifuged families) is deliberately
- * NOT granted: those forms stay owned by the reviewed ore-processing recipe
- * batches (D081/D087/D089 precedent). Composition components reference
- * not-yet-registered materials (zircon, sodium, calcium, caesium, ...) following
- * the D081 precedent that components are owned by their own batches.</p>
+ * dust capability. MORTAR_GRINDABLE mirrors the legacy factory-chain flags.
+ * P12-F02 grants ORE_PROCESSING only to Malachite because the reviewed Copper
+ * chain emits its purified/centrifuged tiny forms; other entries remain deferred.
+ * Composition components may reference materials owned by other reviewed batches.</p>
  */
 public final class SmallOreMaterials {
 
@@ -93,7 +91,12 @@ public final class SmallOreMaterials {
         MaterialId.gt6Modern("malachite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(5, 95, 5, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE
+        ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("copper"), 2),
             // CO3 resolves through the T120 mechanical mapping (carbon_trioxide),

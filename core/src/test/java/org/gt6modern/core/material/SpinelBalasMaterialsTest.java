@@ -51,7 +51,10 @@ class SpinelBalasMaterialsTest {
         for (Material material : SpinelBalasMaterials.values()) {
             assertEquals(expected, material.tags(), material.id().toString());
             assertEquals(
-                List.of("crushed", "crushed_tiny", "dust", "ore", "small_dust", "tiny_dust"),
+                List.of(
+                    "crushed", "crushed_tiny", "dust", "dust_div72", "ore",
+                    "small_dust", "tiny_dust"
+                ),
                 StarterMaterialForms.createRegistry().values().stream()
                     .filter(form -> form.supports(material))
                     .map(form -> form.id().value().path())

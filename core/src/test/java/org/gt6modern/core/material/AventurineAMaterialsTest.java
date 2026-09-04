@@ -47,7 +47,10 @@ class AventurineAMaterialsTest {
             .map(id -> id.value().path())
             .collect(java.util.stream.Collectors.toUnmodifiableSet());
         assertEquals(
-            Set.of("ore", "crushed", "crushed_tiny", "dust", "small_dust", "tiny_dust"),
+            Set.of(
+                "ore", "crushed", "crushed_tiny", "dust", "dust_div72",
+                "small_dust", "tiny_dust"
+            ),
             forms
         );
         assertFalse(AventurineAMaterials.BROWN.hasTag(MaterialTags.ORE_PROCESSING));

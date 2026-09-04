@@ -33,6 +33,13 @@ public final class CrusherStorageAdapter {
         if (machine.state().phase() != ProcessingPhase.IDLE) {
             return false;
         }
+        // The original vertical-slice Crusher deliberately owns one output slot (D019).
+        // Generalized multi-output and chance recipes are consumed by the catalog-backed basic
+        // processing runtime; this legacy shell must leave their input untouched instead of
+        // throwing from output preflight after a data reload publishes them.
+        if (!supports(recipe)) {
+            return false;
+        }
 
         Optional<MaterialFormStack> input = inventory.semanticInput();
         if (input.isEmpty()) {
@@ -56,6 +63,11 @@ public final class CrusherStorageAdapter {
             }
         }
         return false;
+    }
+
+    static boolean supports(ProcessingRecipe recipe) {
+        Objects.requireNonNull(recipe, "recipe");
+        return recipe.outputs().size() == 1 && !recipe.hasChanceOutputs();
     }
 
     public ProcessingTickResult tick(ProcessingStateMachine machine, boolean workAvailable) {

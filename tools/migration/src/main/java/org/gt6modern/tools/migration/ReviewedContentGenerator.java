@@ -73,21 +73,24 @@ public final class ReviewedContentGenerator {
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
         "autoclave", "coke_oven"
     );
+    private static final Set<String> ALLOWED_ORE_PROCESSING_WASHES = Set.of(
+        "MERCURY", "PERSULFATE", "FIRESTONE"
+    );
     /**
-     * Catalog-extension materials registered by core {@code ChemistryMaterials} (D081) and
-     * core {@code CoalFamilyMaterials} (T127G/D087), usable by generalized reviewed recipes
-     * even though they are not part of a reviewed materials batch.
+     * Catalog-extension materials registered by hand-written core families, usable by reviewed
+     * recipes even though they are not part of a generated materials batch.
      */
-    private static final Set<String> CHEMISTRY_CATALOG_MATERIALS = Set.of(
+    private static final Set<String> HAND_WRITTEN_CORE_MATERIALS = Set.of(
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
-        "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt"
+        "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
+        "hematite", "cinnabar"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
         "ore", "crushed", "crushed_tiny", "crushed_purified", "crushed_purified_tiny",
         "crushed_centrifuged", "crushed_centrifuged_tiny",
-        "dust", "small_dust", "tiny_dust", "ingot", "nugget"
+        "dust", "small_dust", "tiny_dust", "gem", "ingot", "nugget"
     );
     private static final Pattern SYMBOL = Pattern.compile("[A-Z][a-z]?");
     private static final Pattern PLACEHOLDER = Pattern.compile("%\\d+\\$[a-zA-Z]");
@@ -133,7 +136,7 @@ public final class ReviewedContentGenerator {
         JsonObject inventory = loadObject(root.resolve("migration/generated/legacy-inventory.json"));
         Set<String> inventoryKeys = inventoryKeys(inventory);
         Set<String> generalizedMaterials = new HashSet<>(STARTER_MATERIALS);
-        generalizedMaterials.addAll(CHEMISTRY_CATALOG_MATERIALS);
+        generalizedMaterials.addAll(HAND_WRITTEN_CORE_MATERIALS);
         batch.materials().forEach(material -> generalizedMaterials.add(material.modernId()));
         validate(batches, batch, inventory, inventoryKeys, generalizedMaterials);
 
@@ -159,6 +162,11 @@ public final class ReviewedContentGenerator {
         files.put(
             "core/src/main/java/org/gt6modern/core/recipe/generated/GeneratedReviewedProcessingRecipes.java",
             generateRecipesJava(batch)
+        );
+        files.put(
+            "core/src/main/java/org/gt6modern/core/recipe/ore/generated/"
+                + "GeneratedReviewedOreProcessingProfiles.java",
+            generateOreProcessingProfilesJava(batch)
         );
         files.put(
             "core/src/main/java/org/gt6modern/core/recipe/generated/GeneratedReviewedFluidProcessingRecipes.java",
@@ -208,12 +216,14 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("materialCount", batch.materials().size());
         manifest.addProperty("formVariantCount", batch.materials().size() * batch.forms().size());
         manifest.addProperty("recipeCount", batch.recipes().size());
+        manifest.addProperty("oreProfileCount", batch.oreProfiles().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());
         manifest.addProperty("generalizedRecipeCount", batch.generalizedRecipes().size());
         manifest.addProperty("handlerRuleCount", batch.handlerRuleCount());
         manifest.addProperty("translationKeyCount", content.entries().size());
         manifest.addProperty("payloadDigest", payloadDigest);
         manifest.add("recipeBatchIds", stringArray(batch.recipeBatchIds()));
+        manifest.add("oreProfileBatchIds", stringArray(batch.oreProfileBatchIds()));
         manifest.add("fluidRecipeBatchIds", stringArray(batch.fluidRecipeBatchIds()));
         manifest.add("generalizedRecipeBatchIds", stringArray(batch.generalizedRecipeBatchIds()));
         manifest.add("handlerRuleBatchIds", stringArray(batch.handlerRuleBatchIds()));
@@ -244,6 +254,13 @@ public final class ReviewedContentGenerator {
             }
             if (!batchIds.add(reviewed.batchId())) {
                 throw new IllegalArgumentException("Duplicate reviewed batch ID: " + reviewed.batchId());
+            }
+            if (!reviewed.kind().equals("processing-recipes")
+                    && !reviewed.oreProfiles().isEmpty()) {
+                throw new IllegalArgumentException(
+                    "Only a processing-recipe batch may define ore profiles: "
+                        + reviewed.batchId()
+                );
             }
             if (reviewed.kind().equals("processing-recipes")) {
                 if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()) {
@@ -392,6 +409,58 @@ public final class ReviewedContentGenerator {
             }
         }
 
+        Set<String> oreProfileMaterials = new HashSet<>();
+        for (OreProfileDef profile : batch.oreProfiles()) {
+            requireInventoryKey(profile.sourceEntryKey(), "materials/", inventoryKeys);
+            if (!ID.matcher(profile.material()).matches()
+                    || !oreProfileMaterials.add(profile.material())) {
+                throw new IllegalArgumentException(
+                    "Duplicate ore-processing profile material: " + profile.material()
+                );
+            }
+            validateOreTarget(profile.material(), "crushing", profile.crushingTarget());
+            validateOreTarget(profile.material(), "pulver", profile.pulverTarget());
+            if (profile.oreMultiplier() <= 0 || profile.oreProcessingMultiplier() <= 0) {
+                throw new IllegalArgumentException(
+                    "Ore-processing profile requires positive multipliers: " + profile.material()
+                );
+            }
+            if (profile.toolQuality() < 0) {
+                throw new IllegalArgumentException(
+                    "Ore-processing profile tool quality must not be negative: "
+                        + profile.material()
+                );
+            }
+            Set<String> byproducts = new HashSet<>();
+            for (String byproduct : profile.byproducts()) {
+                if (!ID.matcher(byproduct).matches() || byproduct.equals(profile.material())
+                        || !byproducts.add(byproduct)) {
+                    throw new IllegalArgumentException(
+                        "Invalid ore-processing byproduct for " + profile.material()
+                            + ": " + byproduct
+                    );
+                }
+            }
+            for (String wash : profile.specialWashes()) {
+                if (!ALLOWED_ORE_PROCESSING_WASHES.contains(wash)) {
+                    throw new IllegalArgumentException(
+                        "Unknown ore-processing wash for " + profile.material() + ": " + wash
+                    );
+                }
+            }
+            if (profile.legacyProvenance().isEmpty()
+                    || !profile.legacyProvenance().keySet().containsAll(
+                        Set.of("reviewBasis", "legacyFile", "legacyLines", "registrationSite"))
+                    || profile.legacyProvenance().values().stream().anyMatch(String::isBlank)
+                    || !profile.legacyProvenance().get("legacyFile")
+                        .startsWith("legacy-reference/")) {
+                throw new IllegalArgumentException(
+                    "Reviewed ore-processing profile lacks legacy provenance: "
+                        + profile.material()
+                );
+            }
+        }
+
         Set<String> recipeIds = new HashSet<>();
         for (RecipeDef recipe : batch.recipes()) {
             requireInventoryKey(recipe.sourceEntryKey(), "recipes/", inventoryKeys);
@@ -402,8 +471,21 @@ public final class ReviewedContentGenerator {
                     || recipe.durationTicks() <= 0 || recipe.kineticUnitsPerTick() <= 0) {
                 throw new IllegalArgumentException("Unsupported reviewed recipe: " + recipe.modernId());
             }
-            validateStack(recipe.input(), ids);
-            recipe.outputs().forEach(stack -> validateStack(stack, ids));
+            validateStack(recipe.input(), generalizedMaterials);
+            recipe.outputs().forEach(stack -> validateStack(stack, generalizedMaterials));
+            if (recipe.outputChances().size() != recipe.outputs().size()) {
+                throw new IllegalArgumentException(
+                    "Reviewed recipe chance count must match output count: " + recipe.modernId()
+                );
+            }
+            for (int chance : recipe.outputChances()) {
+                if (chance < 0 || chance > 10_000) {
+                    throw new IllegalArgumentException(
+                        "Reviewed recipe chance must be within [0, 10000]: "
+                            + recipe.modernId()
+                    );
+                }
+            }
         }
 
         Set<String> fluidRecipeIds = new HashSet<>();
@@ -424,6 +506,21 @@ public final class ReviewedContentGenerator {
                     "Invalid/duplicate generalized recipe ID: " + recipe.modernId()
                 );
             }
+        }
+    }
+
+    private static void validateOreTarget(String material, String kind, TargetDef target) {
+        if (!ID.matcher(target.material()).matches()
+                || target.numerator() <= 0 || target.denominator() <= 0) {
+            throw new IllegalArgumentException(
+                "Invalid ore-processing " + kind + " target for " + material
+            );
+        }
+        long units = Math.multiplyExact(648_648_000L, target.numerator());
+        if (units % target.denominator() != 0) {
+            throw new IllegalArgumentException(
+                "Inexact ore-processing " + kind + " target for " + material
+            );
         }
     }
 
@@ -573,7 +670,7 @@ public final class ReviewedContentGenerator {
 
     private static void validateStack(StackDef stack, Set<String> materials) {
         if (!materials.contains(stack.material()) || stack.count() <= 0
-                || !Set.of("ore", "crushed", "dust", "small_dust", "tiny_dust", "ingot", "nugget")
+                || !Set.of("ore", "crushed", "dust", "small_dust", "tiny_dust", "gem", "ingot", "nugget")
                     .contains(stack.form())) {
             throw new IllegalArgumentException("Invalid recipe stack: " + stack);
         }
@@ -657,9 +754,12 @@ public final class ReviewedContentGenerator {
             import org.gt6modern.core.material.MaterialId;
             import org.gt6modern.core.material.MaterialRegistry;
             import org.gt6modern.core.material.StarterMaterials;
-            import org.gt6modern.core.recipe.KineticPowerRequirement;
+            import org.gt6modern.core.energy.StarterEnergyTypes;
+            import org.gt6modern.core.recipe.EnergyRequirement;
             import org.gt6modern.core.recipe.ProcessingRecipe;
+            import org.gt6modern.core.recipe.RecipeFlags;
             import org.gt6modern.core.recipe.RecipeId;
+            import org.gt6modern.core.recipe.RecipeItemInput;
             import org.gt6modern.core.recipe.StarterRecipeMaps;
 
             public final class GeneratedReviewedProcessingRecipes {
@@ -673,17 +773,24 @@ public final class ReviewedContentGenerator {
             """);
         for (int index = 0; index < batch.recipes().size(); index++) {
             RecipeDef recipe = batch.recipes().get(index);
-            source.append("            new ProcessingRecipe(\n")
+            source.append("            ProcessingRecipe.generalized(\n")
                 .append("                RecipeId.gt6Modern(\"").append(recipe.modernId()).append("\"),\n")
                 .append("                StarterRecipeMaps.CRUSHER,\n")
-                .append("                ").append(stackJava(recipe.input())).append(",\n")
+                .append("                List.of(RecipeItemInput.of(")
+                .append(stackJava(recipe.input())).append(")),\n")
                 .append("                List.of(")
                 .append(recipe.outputs().stream().map(ReviewedContentGenerator::stackJava)
                     .reduce((left, right) -> left + ", " + right).orElseThrow())
                 .append("),\n")
+                .append("                List.of(")
+                .append(chancesJava(recipe.outputChances())).append("),\n")
+                .append("                List.of(),\n")
+                .append("                List.of(),\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
-                .append("                new KineticPowerRequirement(")
-                .append(recipe.kineticUnitsPerTick()).append(")\n            )")
+                .append("                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, ")
+                .append(recipe.kineticUnitsPerTick()).append("),\n")
+                .append("                ProcessingRecipe.NO_SPECIAL_VALUE,\n")
+                .append("                RecipeFlags.LEGACY_DEFAULTS\n            )")
                 .append(index + 1 == batch.recipes().size() ? "\n" : ",\n");
         }
         source.append("""
@@ -708,6 +815,76 @@ public final class ReviewedContentGenerator {
             }
             """);
         return source.toString();
+    }
+
+    private static String generateOreProcessingProfilesJava(Batch batch) {
+        StringBuilder source = new StringBuilder("""
+            // SPDX-License-Identifier: AGPL-3.0-or-later
+            // Generated by ReviewedContentGenerator from approved migration/reviewed batches.
+            package org.gt6modern.core.recipe.ore.generated;
+
+            import java.util.List;
+            import java.util.Map;
+            import java.util.Set;
+            import org.gt6modern.core.material.MaterialAmount;
+            import org.gt6modern.core.material.MaterialId;
+            import org.gt6modern.core.recipe.ore.OreProcessingProfile;
+            import org.gt6modern.core.recipe.ore.OreProcessingWash;
+
+            public final class GeneratedReviewedOreProcessingProfiles {
+                private GeneratedReviewedOreProcessingProfiles() {
+                }
+
+                public static List<OreProcessingProfile> all() {
+                    return List.of(
+            """);
+        for (int index = 0; index < batch.oreProfiles().size(); index++) {
+            OreProfileDef profile = batch.oreProfiles().get(index);
+            source.append("            new OreProcessingProfile(\n")
+                .append("                MaterialId.gt6Modern(\"")
+                .append(profile.material()).append("\"),\n")
+                .append(targetJava(profile.crushingTarget()))
+                .append(",\n")
+                .append(targetJava(profile.pulverTarget()))
+                .append(",\n")
+                .append("                ").append(profile.oreMultiplier()).append(",\n")
+                .append("                ").append(profile.oreProcessingMultiplier()).append(",\n")
+                .append("                ").append(profile.toolQuality()).append(",\n")
+                .append("                List.of(")
+                .append(profile.byproducts().stream()
+                    .map(material -> "MaterialId.gt6Modern(\"" + material + "\")")
+                    .reduce((left, right) -> left + ", " + right).orElse(""))
+                .append("),\n")
+                .append("                Set.of(")
+                .append(profile.specialWashes().stream().sorted()
+                    .map(wash -> "OreProcessingWash." + wash)
+                    .reduce((left, right) -> left + ", " + right).orElse(""))
+                .append("),\n")
+                .append("                \"").append(javaString(profile.sourceEntryKey()))
+                .append("\",\n")
+                .append("                Map.ofEntries(\n")
+                .append(profile.legacyProvenance().entrySet().stream()
+                    .sorted(Map.Entry.comparingByKey())
+                    .map(entry -> "                    Map.entry(\""
+                        + javaString(entry.getKey()) + "\", \""
+                        + javaString(entry.getValue()) + "\")")
+                    .reduce((left, right) -> left + ",\n" + right).orElseThrow())
+                .append("\n                )\n")
+                .append("            )")
+                .append(index + 1 == batch.oreProfiles().size() ? "\n" : ",\n");
+        }
+        source.append("""
+                    );
+                }
+            }
+            """);
+        return source.toString();
+    }
+
+    private static String targetJava(TargetDef target) {
+        return "                MaterialId.gt6Modern(\"" + target.material() + "\"),\n"
+            + "                MaterialAmount.ofWholeFraction(" + target.numerator() + ", "
+            + target.denominator() + ")";
     }
 
     private static String stackJava(StackDef stack) {
@@ -1330,12 +1507,30 @@ public final class ReviewedContentGenerator {
     ) {
     }
 
+    private record TargetDef(String material, long numerator, long denominator) {
+    }
+
+    private record OreProfileDef(
+        String sourceEntryKey,
+        String material,
+        TargetDef crushingTarget,
+        TargetDef pulverTarget,
+        long oreMultiplier,
+        long oreProcessingMultiplier,
+        int toolQuality,
+        List<String> byproducts,
+        Set<String> specialWashes,
+        Map<String, String> legacyProvenance
+    ) {
+    }
+
     private record RecipeDef(
         String sourceEntryKey,
         String modernId,
         String recipeMap,
         StackDef input,
         List<StackDef> outputs,
+        List<Integer> outputChances,
         long durationTicks,
         long kineticUnitsPerTick,
         Map<String, String> legacyProvenance
@@ -1363,12 +1558,14 @@ public final class ReviewedContentGenerator {
         List<String> forms,
         List<MaterialDef> materials,
         List<RecipeDef> recipes,
+        List<OreProfileDef> oreProfiles,
         List<FluidRecipeDef> fluidRecipes,
         List<GeneralizedRecipeDef> generalizedRecipes,
         int handlerRuleCount,
         List<String> runtimeRecipeCarriers,
         List<String> sourceBatchIds,
         List<String> recipeBatchIds,
+        List<String> oreProfileBatchIds,
         List<String> fluidRecipeBatchIds,
         List<String> generalizedRecipeBatchIds,
         List<String> handlerRuleBatchIds
@@ -1406,6 +1603,12 @@ public final class ReviewedContentGenerator {
             List<String> recipeBatchIds = batches.stream()
                 .filter(batch -> !batch.recipes().isEmpty())
                 .map(Batch::batchId).sorted().toList();
+            List<OreProfileDef> oreProfiles = batches.stream()
+                .flatMap(batch -> batch.oreProfiles().stream())
+                .sorted(Comparator.comparing(OreProfileDef::material)).toList();
+            List<String> oreProfileBatchIds = batches.stream()
+                .filter(batch -> !batch.oreProfiles().isEmpty())
+                .map(Batch::batchId).sorted().toList();
             List<FluidRecipeDef> fluidRecipes = batches.stream()
                 .flatMap(batch -> batch.fluidRecipes().stream())
                 .sorted(Comparator.comparing(FluidRecipeDef::modernId)).toList();
@@ -1440,12 +1643,14 @@ public final class ReviewedContentGenerator {
                 forms,
                 materials,
                 recipes,
+                oreProfiles,
                 fluidRecipes,
                 generalizedRecipes,
                 handlerRuleCount,
                 runtimeRecipeCarriers,
                 batchIds,
                 recipeBatchIds,
+                oreProfileBatchIds,
                 fluidRecipeBatchIds,
                 generalizedRecipeBatchIds,
                 handlerRuleBatchIds
@@ -1490,12 +1695,21 @@ public final class ReviewedContentGenerator {
                     recipe.getAsJsonArray("outputs").forEach(output ->
                         outputs.add(stack(output.getAsJsonObject()))
                     );
+                    List<Integer> outputChances = new ArrayList<>();
+                    if (recipe.has("outputChances")) {
+                        recipe.getAsJsonArray("outputChances").forEach(chance ->
+                            outputChances.add(chance.getAsInt())
+                        );
+                    } else {
+                        outputs.forEach(output -> outputChances.add(10_000));
+                    }
                     recipes.add(new RecipeDef(
                         string(recipe, "sourceEntryKey"),
                         string(recipe, "modernId"),
                         string(recipe, "recipeMap"),
                         stack(recipe.getAsJsonObject("input")),
                         List.copyOf(outputs),
+                        List.copyOf(outputChances),
                         number(recipe, "durationTicks"),
                         number(recipe, "kineticUnitsPerTick"),
                         provenance(recipe)
@@ -1503,6 +1717,25 @@ public final class ReviewedContentGenerator {
                 }
             }
             recipes.sort(Comparator.comparing(RecipeDef::modernId));
+            List<OreProfileDef> oreProfiles = new ArrayList<>();
+            if (root.has("oreProfiles")) {
+                for (JsonElement element : root.getAsJsonArray("oreProfiles")) {
+                    JsonObject profile = element.getAsJsonObject();
+                    oreProfiles.add(new OreProfileDef(
+                        string(profile, "sourceEntryKey"),
+                        string(profile, "material"),
+                        target(profile.getAsJsonObject("crushingTarget")),
+                        target(profile.getAsJsonObject("pulverTarget")),
+                        number(profile, "oreMultiplier"),
+                        number(profile, "oreProcessingMultiplier"),
+                        integer(profile, "toolQuality"),
+                        strings(profile.getAsJsonArray("byproducts")),
+                        Set.copyOf(strings(profile.getAsJsonArray("specialWashes"))),
+                        provenance(profile)
+                    ));
+                }
+            }
+            oreProfiles.sort(Comparator.comparing(OreProfileDef::material));
             List<FluidRecipeDef> fluidRecipes = new ArrayList<>();
             if (root.has("fluidRecipes")) {
                 for (JsonElement element : root.getAsJsonArray("fluidRecipes")) {
@@ -1563,6 +1796,7 @@ public final class ReviewedContentGenerator {
                 List.copyOf(forms),
                 List.copyOf(materials),
                 List.copyOf(recipes),
+                List.copyOf(oreProfiles),
                 List.copyOf(fluidRecipes),
                 List.copyOf(generalizedRecipes),
                 root.has("handlerRules") ? root.getAsJsonArray("handlerRules").size() : 0,
@@ -1570,6 +1804,7 @@ public final class ReviewedContentGenerator {
                     ? List.of(string(root, "runtimeRecipe")) : List.of(),
                 List.of(string(root, "batchId")),
                 recipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
+                oreProfiles.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 fluidRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 root.has("handlerRules") && !root.getAsJsonArray("handlerRules").isEmpty()
@@ -1604,6 +1839,17 @@ public final class ReviewedContentGenerator {
                 string(object, "material"),
                 string(object, "form"),
                 number(object, "count")
+            );
+        }
+
+        private static TargetDef target(JsonObject object) {
+            if (object == null) {
+                throw new IllegalArgumentException("Missing ore-processing target");
+            }
+            return new TargetDef(
+                string(object, "material"),
+                number(object, "numerator"),
+                number(object, "denominator")
             );
         }
     }

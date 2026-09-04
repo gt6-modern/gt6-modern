@@ -15,17 +15,19 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1212, StarterMaterialFormTags.entries().size());
+        assertEquals(1535, StarterMaterialFormTags.entries().size());
         assertEquals(
-            1212,
+            1535,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
         );
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
+        assertTrue(hasTag("c:dusts_1_72/gold"));
         assertTrue(hasTag("c:small_dusts/copper"));
         assertTrue(hasTag("c:nuggets/tin"));
+        assertTrue(hasTag("c:gems/cinnabar"));
         assertTrue(hasTag("c:ingots/tungsten"));
         // T127F batch D2 processed-ore tag families.
         assertTrue(hasTag("c:purified_ores/iron"));

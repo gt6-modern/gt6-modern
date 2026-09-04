@@ -26,8 +26,9 @@ import org.gt6modern.core.registry.DomainRegistry;
  * <p>Two shapes share this codec: the legacy single-input crusher shape ({@code input} plus
  * optional {@code kinetic_power_per_tick}) and the generalized T127F shape ({@code item_inputs}
  * with per-output {@code output_chances}, fluid sides and an explicit energy family). The
- * legacy shape round-trips byte-identically for the four starter crusher JSONs; the generalized
- * fields are optional and only present when the recipe actually uses them.</p>
+ * legacy shape round-trips byte-identically for the three deterministic starter Crusher JSONs;
+ * Gold uses the generalized shape for its reviewed chance byproduct. Generalized fields are
+ * optional and only present when the recipe actually uses them.</p>
  */
 public record ProcessingRecipeData(
     ResourceLocation recipeMap,

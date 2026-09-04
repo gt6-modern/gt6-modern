@@ -55,9 +55,27 @@ class FluoriteMaterialsTest {
             MaterialTags.MORTAR_GRINDABLE
         );
         for (Material material : FluoriteMaterials.values().subList(0, 9)) {
-            assertEquals(common, material.tags(), material.id().toString());
+            Set<MaterialTag> expectedTags = material.equals(FluoriteMaterials.BLACK)
+                ? Set.of(
+                    MaterialTags.ORE_FORMS,
+                    MaterialTags.ORE_PROCESSING,
+                    MaterialTags.DUST_FORMS,
+                    MaterialTags.DECOMPOSABLE,
+                    MaterialTags.MORTAR_GRINDABLE
+                )
+                : common;
+            assertEquals(expectedTags, material.tags(), material.id().toString());
             assertEquals(
-                List.of("crushed", "crushed_tiny", "dust", "ore", "small_dust", "tiny_dust"),
+                material.equals(FluoriteMaterials.BLACK)
+                    ? List.of(
+                        "crushed", "crushed_centrifuged", "crushed_centrifuged_tiny",
+                        "crushed_purified", "crushed_purified_tiny", "crushed_tiny",
+                        "dust", "dust_div72", "ore", "small_dust", "tiny_dust"
+                    )
+                    : List.of(
+                        "crushed", "crushed_tiny", "dust", "dust_div72", "ore",
+                        "small_dust", "tiny_dust"
+                    ),
                 supportedForms(material)
             );
         }
@@ -74,13 +92,17 @@ class FluoriteMaterialsTest {
         );
         assertEquals(
             List.of(
-                "crushed", "crushed_tiny", "dust", "ingot", "nugget", "ore",
-                "small_dust", "tiny_dust"
+                "crushed", "crushed_tiny", "dust", "dust_div72", "ingot", "nugget",
+                "ore", "small_dust", "tiny_dust"
             ),
             supportedForms(FluoriteMaterials.FLUORITE)
         );
         for (Material material : FluoriteMaterials.values()) {
-            assertFalse(material.hasTag(MaterialTags.ORE_PROCESSING), material.id().toString());
+            assertEquals(
+                material.equals(FluoriteMaterials.BLACK),
+                material.hasTag(MaterialTags.ORE_PROCESSING),
+                material.id().toString()
+            );
             assertTrue(material.hasTag(MaterialTags.ORE_FORMS), material.id().toString());
         }
     }

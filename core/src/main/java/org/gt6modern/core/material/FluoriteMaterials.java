@@ -10,17 +10,17 @@ import java.util.Set;
  * <p>The ten identities are copied from {@code MT.java L1109-L1118}. The
  * {@code fluorite(...)} factory fixes SET_RUBY, Ca:F = 1:2, 1633/3266 K,
  * RANDOM_SMALL_GEM_ORE and the common decomposable/mortar capabilities. This
- * batch exposes only the reviewed starter ore/dust forms; purified/refined,
- * gem and tool forms remain with their owning content/processing batches.
- * Base {@code fluorite} additionally keeps its explicit legacy INGOTS and
- * MOLTEN capabilities.</p>
+ * batch exposes the reviewed starter ore/dust forms. P12-F02 additionally
+ * grants purified/refined forms only to Black Fluorite because it is an ordered
+ * Tin byproduct; the other colors remain deferred. Base {@code fluorite} keeps
+ * its explicit legacy INGOTS and MOLTEN capabilities.</p>
  */
 public final class FluoriteMaterials {
     public static final Material RED = fluorite("red_fluorite", 226, 56, 65, false);
     public static final Material PINK = fluorite("pink_fluorite", 226, 117, 148, false);
     public static final Material BLUE = fluorite("blue_fluorite", 88, 172, 180, false);
     public static final Material GREEN = fluorite("green_fluorite", 37, 168, 35, false);
-    public static final Material BLACK = fluorite("black_fluorite", 48, 48, 48, false);
+    public static final Material BLACK = fluorite("black_fluorite", 48, 48, 48, false, true);
     public static final Material WHITE = fluorite("white_fluorite", 180, 180, 180, false);
     public static final Material YELLOW = fluorite("yellow_fluorite", 206, 182, 80, false);
     public static final Material ORANGE = fluorite("orange_fluorite", 255, 189, 88, false);
@@ -36,6 +36,17 @@ public final class FluoriteMaterials {
     }
 
     private static Material fluorite(String path, int red, int green, int blue, boolean base) {
+        return fluorite(path, red, green, blue, base, false);
+    }
+
+    private static Material fluorite(
+        String path,
+        int red,
+        int green,
+        int blue,
+        boolean base,
+        boolean oreProcessing
+    ) {
         Set<MaterialTag> tags = base
             ? Set.of(
                 MaterialTags.ORE_FORMS,
@@ -45,7 +56,13 @@ public final class FluoriteMaterials {
                 MaterialTags.MOLTEN,
                 MaterialTags.MORTAR_GRINDABLE
             )
-            : Set.of(
+            : oreProcessing ? Set.of(
+                MaterialTags.ORE_FORMS,
+                MaterialTags.ORE_PROCESSING,
+                MaterialTags.DUST_FORMS,
+                MaterialTags.DECOMPOSABLE,
+                MaterialTags.MORTAR_GRINDABLE
+            ) : Set.of(
                 MaterialTags.ORE_FORMS,
                 MaterialTags.DUST_FORMS,
                 MaterialTags.DECOMPOSABLE,

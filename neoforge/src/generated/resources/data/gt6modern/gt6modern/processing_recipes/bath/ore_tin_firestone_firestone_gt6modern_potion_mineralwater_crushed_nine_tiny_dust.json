@@ -1,0 +1,76 @@
+{
+  "duration_ticks": 144,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 0,
+  "fluid_inputs": [
+    {
+      "amount_mb": 900,
+      "fluid": "gt6modern:potion_mineralwater"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 144000,
+      "fluid": "gt6modern:steam"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:crushed",
+    "material": "gt6modern:tin"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 9,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:firestone"
+    }
+  ],
+  "kinetic_power_per_tick": 0,
+  "output_chances": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:molybdenite"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:molybdenite"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:molybdenite"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:molybdenite"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:molybdenite"
+    }
+  ],
+  "recipe_map": "gt6modern:bath"
+}

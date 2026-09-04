@@ -31,12 +31,10 @@ import java.util.Set;
  * <p>All entries carry {@link MaterialTags#ORE_FORMS} because the
  * stone-layer pass places them as host-aware ore blocks (D094).
  * {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator dust
- * capability where the legacy factory flags include MORTAR. ORE_PROCESSING
- * (purified/centrifuged families) is deliberately NOT granted: those forms
- * stay owned by the reviewed ore-processing recipe batches (D081/D087/D089
- * precedent). Composition components may reference not-yet-registered
- * materials (magic) following the D081 precedent that components are owned
- * by their own batches.</p>
+ * capability where the legacy factory flags include MORTAR. P12-F02 grants
+ * ORE_PROCESSING only to Stannite because the reviewed Tin chain emits its
+ * purified/centrifuged tiny forms; other entries remain deferred. Composition
+ * components may reference materials owned by other reviewed batches.</p>
  */
 public final class StoneLayerOreMaterials {
 
@@ -200,6 +198,7 @@ public final class StoneLayerOreMaterials {
         new RgbaColor(155, 145, 55, 255),
         Set.of(
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.MORTAR_GRINDABLE,
             MaterialTags.DECOMPOSABLE

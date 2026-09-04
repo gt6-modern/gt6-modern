@@ -17,6 +17,7 @@ import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
+import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
@@ -24,8 +25,11 @@ class CrusherProcessorTest {
     private static final RecipeIndex RECIPES = new RecipeIndex(StarterProcessingRecipes.all());
 
     @Test
-    void everyStarterRecipeRunsInputToProgressToExactOutput() {
-        for (ProcessingRecipe recipe : StarterProcessingRecipes.all()) {
+    void everyCrusherRecipeRunsInputToProgressToExactOutput() {
+        for (ProcessingRecipe recipe : StarterProcessingRecipes.all().stream()
+            .filter(candidate -> candidate.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+            .filter(CrusherStorageAdapter::supports)
+            .toList()) {
             CrusherBlockEntity crusher = crusherFor(recipe.input().variant());
             crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
 
@@ -42,8 +46,21 @@ class CrusherProcessorTest {
             assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).isEmpty());
             ItemStack output = crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT);
             assertTrue(output.is(Items.COBBLESTONE));
-            assertEquals(2, output.getCount());
+            assertEquals(recipe.outputs().getFirst().itemCount(), output.getCount());
         }
+    }
+
+    @Test
+    void multiOutputCrusherRecipeRemainsForSharedRuntimeButLegacyShellDoesNotConsumeIt() {
+        ProcessingRecipe recipe = StarterProcessingRecipes.GOLD_ORE;
+        CrusherBlockEntity crusher = crusherFor(recipe.input().variant());
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+
+        crusher.tickProcessing(RECIPES, 16);
+
+        assertEquals(ProcessingPhase.IDLE, crusher.processingState().phase());
+        assertEquals(1, crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
     }
 
     @Test

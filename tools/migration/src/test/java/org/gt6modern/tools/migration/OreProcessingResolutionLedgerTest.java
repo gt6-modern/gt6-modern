@@ -3,8 +3,12 @@ package org.gt6modern.tools.migration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -12,61 +16,121 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/**
- * T127F batch C review fix (Important-1): locks the arbitration-table classification of the
- * ore-processing domain so static rows are never mislabeled as runtime-generated.
- *
- * <p>The 29 straight-line static Bath Pyrotheum rows of
- * {@code Loader_Recipes_Ores.java} L193–221 use concrete materials and the in-catalog
- * {@code crushed} form; their only "dynamic" tokens are the local aliases
- * {@code tStack}/{@code tPyrotheum} assigned once at L191–192 from concrete
- * {@code OP.chunkGt}/{@code MT.Pyrotheum.liquid} expressions. Their real blockers are the
- * missing {@code chunkGt} form, the unbound Pyrotheum fluid and the
- * {@code IL.TE_Slag_Rich}/{@code IL.IE_Slag} item symbols.</p>
- */
+/** Locks the final P12-F02 ownership arbitration for the legacy ore-processing domain. */
 class OreProcessingResolutionLedgerTest {
-    private static final Pattern LINE = Pattern.compile(
-        "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores\\.java-(\\d+)-c\\d+-[a-z0-9]+-[0-9a-f]+"
-    );
+    private static final int EXPECTED_ENTRY_COUNT = 296;
 
     @Test
-    void staticPyrotheumRowsAreFormFluidItemPendingNotDynamic() throws IOException {
+    void everyOwnedRowHasTheResolutionRequiredByItsTerminalDecision() throws IOException {
         JsonObject ledger = loadLedger();
-        int corrected = 0;
-        for (var element : ledger.getAsJsonArray("entries")) {
+        assertEquals("fixed-source-ownership-table", ledger.get("classificationMode").getAsString());
+
+        Set<String> sourceKeys = new HashSet<>();
+        Map<String, Integer> families = new HashMap<>();
+        for (var element : entries(ledger)) {
             JsonObject entry = element.getAsJsonObject();
-            Matcher matcher = LINE.matcher(entry.get("sourceEntryKey").getAsString());
-            if (!matcher.matches()) {
-                continue;
-            }
-            int line = Integer.parseInt(matcher.group(1));
+            String sourceKey = entry.get("sourceEntryKey").getAsString();
+            String resolution = entry.get("resolution").getAsString();
             String decision = entry.get("decision").getAsString();
-            String evidence = entry.get("evidence").getAsString();
-            if (line >= 193 && line <= 221) {
-                assertEquals("T127F-C/form-fluid-item-pending", decision, "line " + line);
-                assertTrue(evidence.contains("chunkGt"), "line " + line);
-                assertTrue(evidence.contains("Pyrotheum"), "line " + line);
-                assertTrue(evidence.contains("TE_Slag_Rich"), "line " + line);
-                assertTrue(evidence.contains("NOT runtime-generated"), "line " + line);
-                corrected++;
+            assertTrue(sourceKeys.add(sourceKey), "duplicate sourceEntryKey: " + sourceKey);
+
+            if (decision.startsWith("P12-F02/")) {
+                assertEquals("MIGRATED", resolution, sourceKey);
+                families.merge("P12-F02", 1, Integer::sum);
+            } else if (decision.startsWith("P12-F03/")) {
+                assertEquals("PARTIALLY_MIGRATED", resolution, sourceKey);
+                families.merge("P12-F03", 1, Integer::sum);
+            } else if (decision.startsWith("P12-F08/")) {
+                assertEquals("PARTIALLY_MIGRATED", resolution, sourceKey);
+                families.merge("P12-F08", 1, Integer::sum);
+            } else if (decision.startsWith("PHASE_13_COMPAT/")) {
+                assertEquals("PHASE_13_COMPAT", resolution, sourceKey);
+                families.merge("PHASE_13_COMPAT", 1, Integer::sum);
+            } else if (decision.startsWith("INTENTIONAL_DROP/")) {
+                assertEquals("INTENTIONAL_DROP", resolution, sourceKey);
+                families.merge("INTENTIONAL_DROP", 1, Integer::sum);
             } else {
-                assertFalse(decision.equals("T127F-C/form-fluid-item-pending")
-                    && !evidence.contains("chunkGt"), "line " + line);
+                fail("unknown decision family for " + sourceKey + ": " + decision);
             }
+            assertFalse(
+                resolution.equals("PARTIALLY_MIGRATED") && decision.startsWith("P12-F02/"),
+                sourceKey
+            );
         }
-        assertEquals(29, corrected);
+
+        assertEquals(EXPECTED_ENTRY_COUNT, sourceKeys.size());
+        assertTrue(families.getOrDefault("P12-F02", 0) > 0);
+        assertTrue(families.getOrDefault("P12-F03", 0) > 0);
+        assertTrue(families.getOrDefault("P12-F08", 0) > 0);
+        assertTrue(families.getOrDefault("PHASE_13_COMPAT", 0) > 0);
+        assertEquals(1, families.getOrDefault("INTENTIONAL_DROP", 0));
     }
 
     @Test
-    void decisionSummaryMatchesEntryCounts() throws IOException {
+    void byProductListDisplayRecipeIsAnExplicitIntentionalDrop() throws IOException {
+        JsonObject fake = null;
+        for (var element : entries(loadLedger())) {
+            JsonObject entry = element.getAsJsonObject();
+            if (entry.get("sourceEntryKey").getAsString().contains("addfakerecipe")) {
+                assertNull(fake, "multiple fake recipe entries");
+                fake = entry;
+            }
+        }
+        assertNotNull(fake);
+        assertEquals("INTENTIONAL_DROP", fake.get("resolution").getAsString());
+        assertEquals(
+            "INTENTIONAL_DROP/byproduct-list-display",
+            fake.get("decision").getAsString()
+        );
+        assertTrue(fake.get("evidence").getAsString().contains("ByProductList"));
+        assertTrue(fake.get("evidence").getAsString().contains("D079"));
+    }
+
+    @Test
+    void compatibilityRowsAreDeferredToPhaseThirteen() throws IOException {
+        int compatibilityRows = 0;
+        for (var element : entries(loadLedger())) {
+            JsonObject entry = element.getAsJsonObject();
+            if (entry.get("decision").getAsString().startsWith("PHASE_13_COMPAT/")) {
+                assertEquals("PHASE_13_COMPAT", entry.get("resolution").getAsString());
+                compatibilityRows++;
+            }
+        }
+        assertTrue(compatibilityRows >= 35, "expected IC2 and cross-mod compatibility rows");
+    }
+
+    @Test
+    void baseGameAndGtOwnedSiftingRowsRemainWithTheSharedRecipePackage() throws IOException {
+        JsonObject ledger = loadLedger();
+        for (int line : new int[] {224, 225, 242, 254, 264, 267, 271, 272, 273, 274}) {
+            JsonObject entry = entryAtLine(ledger, line);
+            assertEquals("PARTIALLY_MIGRATED", entry.get("resolution").getAsString(),
+                "Loader_Recipes_Ores.java:" + line);
+            assertEquals(
+                "P12-F08/shared-handler-or-alternate-processing",
+                entry.get("decision").getAsString(),
+                "Loader_Recipes_Ores.java:" + line
+            );
+        }
+
+        for (int line : new int[] {193, 223, 243, 279}) {
+            JsonObject entry = entryAtLine(ledger, line);
+            assertEquals("PHASE_13_COMPAT", entry.get("resolution").getAsString(),
+                "Loader_Recipes_Ores.java:" + line);
+            assertTrue(entry.get("decision").getAsString().startsWith("PHASE_13_COMPAT/"));
+        }
+    }
+
+    @Test
+    void decisionSummaryMatchesEveryEntry() throws IOException {
         JsonObject ledger = loadLedger();
         Map<String, Integer> actual = new HashMap<>();
-        for (var element : ledger.getAsJsonArray("entries")) {
+        for (var element : entries(ledger)) {
             String decision = element.getAsJsonObject().get("decision").getAsString();
             actual.merge(decision, 1, Integer::sum);
         }
@@ -75,26 +139,25 @@ class OreProcessingResolutionLedgerTest {
         summary.entrySet().forEach(entry ->
             assertEquals(entry.getValue().getAsInt(), actual.get(entry.getKey()), entry.getKey())
         );
-        assertEquals(296, actual.values().stream().mapToInt(Integer::intValue).sum());
-        assertEquals(71, actual.get("T127F-C/dynamic-handler").intValue());
-        assertEquals(29, actual.get("T127F-C/form-fluid-item-pending").intValue());
-        // T127F batch D2 (D081): adding the crushedPurified/crushedCentrifuged(+Tiny) forms to
-        // the core form catalog reclassifies the former form-pending rows; those whose
-        // materials are outside the reviewed set (stone/gem families) shift to
-        // material-pending. form-pending 95 -> 43, material-pending 69 -> 121.
-        assertEquals(43, actual.get("T127F-C/form-pending").intValue());
-        assertEquals(121, actual.get("T127F-C/material-pending").intValue());
-        assertEquals(30, actual.get("T127F-C/item-symbol-pending").intValue());
+        assertEquals(EXPECTED_ENTRY_COUNT, actual.values().stream().mapToInt(Integer::intValue).sum());
     }
 
-    @Test
-    void ledgerRecordsTheCorrectionAndItsGenerator() throws IOException {
-        JsonObject ledger = loadLedger();
-        assertEquals(
-            "tools/migration/scripts/generate-ore-processing-resolutions.ps1",
-            ledger.get("generatedBy").getAsString()
-        );
-        assertTrue(ledger.get("correctionNote").getAsString().contains("dynamic-handler 100 -> 71"));
+    private static JsonArray entries(JsonObject ledger) {
+        return ledger.getAsJsonArray("entries");
+    }
+
+    private static JsonObject entryAtLine(JsonObject ledger, int line) {
+        String anchor = "loader_recipes_ores.java-" + line + "-";
+        JsonObject match = null;
+        for (var element : entries(ledger)) {
+            JsonObject entry = element.getAsJsonObject();
+            if (entry.get("sourceEntryKey").getAsString().contains(anchor)) {
+                assertNull(match, "multiple entries at Loader_Recipes_Ores.java:" + line);
+                match = entry;
+            }
+        }
+        assertNotNull(match, "missing Loader_Recipes_Ores.java:" + line);
+        return match;
     }
 
     private static JsonObject loadLedger() throws IOException {

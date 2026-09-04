@@ -2357,11 +2357,36 @@ public final class StarterTranslations {
         }
         String material = registration.variant().material().id().value().path();
         String form = registration.variant().form().id().value().path();
+        if ("dust_div72".equals(form)) {
+            var generatedDust = GeneratedBulkMaterialPresentation.translation(
+                locale,
+                "item.gt6modern." + material + "_dust"
+            );
+            if (generatedDust.isPresent()) {
+                return switch (locale) {
+                    case EN_US -> "1/72nd of a Pile of "
+                        + removeSuffix(generatedDust.get(), " Dust") + " Dust";
+                    case ZH_CN -> "1/72 堆" + removeSuffix(generatedDust.get(), "粉") + "粉";
+                    default -> throw new IllegalArgumentException(
+                        "Unsupported generated locale: " + locale
+                    );
+                };
+            }
+        }
         return switch (locale) {
             case EN_US -> englishFormName(englishMaterialName(material), form);
             case ZH_CN -> simplifiedChineseFormName(simplifiedChineseMaterialName(material), form);
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         };
+    }
+
+    private static String removeSuffix(String value, String suffix) {
+        if (!value.endsWith(suffix)) {
+            throw new IllegalArgumentException(
+                "Generated material translation has unexpected suffix: " + value
+            );
+        }
+        return value.substring(0, value.length() - suffix.length());
     }
 
     /**
@@ -2389,8 +2414,10 @@ public final class StarterTranslations {
             case "crushed_centrifuged" -> "Refined " + material + " Ore";
             case "crushed_centrifuged_tiny" -> "Tiny Refined " + material + " Ore";
             case "dust" -> material + " Dust";
+            case "dust_div72" -> "1/72nd of a Pile of " + material + " Dust";
             case "small_dust" -> "Small Pile of " + material + " Dust";
             case "tiny_dust" -> "Tiny Pile of " + material + " Dust";
+            case "gem" -> material + " Gem";
             case "ingot" -> material + " Ingot";
             case "nugget" -> material + " Nugget";
             default -> throw new IllegalArgumentException("Missing English form name: " + form);
@@ -2413,10 +2440,20 @@ public final class StarterTranslations {
             case "bauxite" -> "铝土矿";
             case "ilmenite" -> "钛铁矿";
             case "rutile" -> "金红石";
+            case "kaolinite" -> "高岭石";
+            case "alumina" -> "氧化铝";
+            case "arsenic" -> "砷";
+            case "aluminium_hydroxide" -> "氢氧化铝";
             case "potassium_hydroxide" -> "氢氧化钾";
             case "sodium_hydroxide" -> "氢氧化钠";
             case "potassium_aluminate" -> "铝酸钾";
             case "sodium_aluminate" -> "铝酸钠";
+            // P12-F02 reviewed special ore-washing reagents.
+            case "mercury" -> "汞";
+            case "sodium_persulfate" -> "过硫酸钠";
+            case "potassium_persulfate" -> "过硫酸钾";
+            case "pyrotheum" -> "炽焱";
+            case "octine" -> "奥克汀";
             // T127G coal-system extension (T120 oreDictionaryName).
             case "coal" -> "煤";
             case "coal_coke" -> "焦炭";
@@ -2646,8 +2683,10 @@ public final class StarterTranslations {
             case "crushed_centrifuged" -> "精炼" + material + "矿石";
             case "crushed_centrifuged_tiny" -> "微量精炼" + material + "矿石";
             case "dust" -> material + "粉";
+            case "dust_div72" -> "1/72 堆" + material + "粉";
             case "small_dust" -> "小堆" + material + "粉";
             case "tiny_dust" -> "微小堆" + material + "粉";
+            case "gem" -> material + "宝石";
             case "ingot" -> material + "锭";
             case "nugget" -> material + "粒";
             default -> throw new IllegalArgumentException(

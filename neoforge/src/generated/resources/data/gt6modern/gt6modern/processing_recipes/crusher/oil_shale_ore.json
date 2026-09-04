@@ -1,0 +1,17 @@
+{
+  "duration_ticks": 128,
+  "input": {
+    "count": 1,
+    "form": "gt6modern:ore",
+    "material": "gt6modern:oil_shale"
+  },
+  "kinetic_power_per_tick": 16,
+  "outputs": [
+    {
+      "count": 2,
+      "form": "gt6modern:crushed",
+      "material": "gt6modern:oil_shale"
+    }
+  ],
+  "recipe_map": "gt6modern:crusher"
+}

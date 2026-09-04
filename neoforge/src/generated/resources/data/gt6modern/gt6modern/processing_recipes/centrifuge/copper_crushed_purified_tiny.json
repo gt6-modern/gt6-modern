@@ -1,0 +1,47 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:kinetic_rotation",
+  "energy_units_per_tick": 16,
+  "input": {
+    "count": 1,
+    "form": "gt6modern:crushed_purified_tiny",
+    "material": "gt6modern:copper"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:copper"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000,
+    1000,
+    1000,
+    1000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:copper"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:cobaltite"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:gold"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:nickel"
+    }
+  ],
+  "recipe_map": "gt6modern:centrifuge"
+}

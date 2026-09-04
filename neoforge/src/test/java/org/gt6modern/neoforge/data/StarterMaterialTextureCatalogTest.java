@@ -72,7 +72,8 @@ class StarterMaterialTextureCatalogTest {
         assertProfile(JasperColorMaterials.YELLOW_JASPER, StaticMaterialTextureSet.METALLIC, "969C8027");
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
-        assertEquals(202, StarterMaterialTextureCatalog.profiles().size());
+        // P12-F02 adds five special ore-washing reagents.
+        assertEquals(211, StarterMaterialTextureCatalog.profiles().size());
         assertProfile(AmazoniteOpalMaterials.OPAL, StaticMaterialTextureSet.METALLIC, "7F0000FF");
         assertProfile(AmazoniteOpalMaterials.AMAZONITE, StaticMaterialTextureSet.METALLIC, "FF47F1AA");
         assertProfile(TigerEyeAMaterials.TIGER_EYE, StaticMaterialTextureSet.METALLIC, "C88E743D");
@@ -116,6 +117,20 @@ class StarterMaterialTextureCatalogTest {
             StarterMaterialTextureCatalog.itemOverlayTexture(
                 StarterMaterials.IRON,
                 StarterMaterialForms.INGOT
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:item/material/shiny/tiny_dust",
+            StarterMaterialTextureCatalog.itemTexture(
+                StarterMaterials.GOLD,
+                StarterMaterialForms.DUST_DIV72
+            ).toString()
+        );
+        assertEquals(
+            "gt6modern:item/material/metallic/gem",
+            StarterMaterialTextureCatalog.itemTexture(
+                org.gt6modern.core.material.LargeVeinMaterials.CINNABAR,
+                StarterMaterialForms.GEM
             ).toString()
         );
         assertEquals(

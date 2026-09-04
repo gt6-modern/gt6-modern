@@ -24,12 +24,11 @@ import java.util.Set;
  * deposits place the primary material as deepslate-hosted ore blocks (D091);
  * {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator dust
  * capability. MORTAR_GRINDABLE / MAGNETIC_PASSIVE mirror the legacy
- * factory-chain flags verbatim. ORE_PROCESSING (purified/centrifuged families)
- * is deliberately NOT granted: those forms stay owned by the reviewed
- * ore-processing recipe batches (D081/D087/D089 precedent). Composition
- * components reference not-yet-registered materials (tungsten_trioxide,
- * arsenic, sulfur, zinc, potassium_nitrate, sodium_nitrate, ...) following the
- * D081 precedent that components are owned by their own batches.</p>
+ * factory-chain flags verbatim. P12-F02 grants ORE_PROCESSING only to
+ * Wolframite, Huebnerite, Arsenopyrite and Hematite because the reviewed Tin,
+ * Bauxite and Copper chains emit their purified/centrifuged tiny forms. Other
+ * entries remain deferred. Composition components may reference materials owned
+ * by other reviewed batches.</p>
  */
 public final class BedrockOreMaterials {
 
@@ -53,7 +52,7 @@ public final class BedrockOreMaterials {
         MaterialId.gt6Modern("wolframite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(55, 50, 35, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("magnesium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
@@ -81,7 +80,7 @@ public final class BedrockOreMaterials {
         MaterialId.gt6Modern("huebnerite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(55, 50, 35, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("manganese"), 1),
             new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
@@ -95,7 +94,12 @@ public final class BedrockOreMaterials {
         MaterialId.gt6Modern("arsenopyrite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(250, 240, 30, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS,
+            MaterialTags.MORTAR_GRINDABLE
+        ),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
             new MaterialComponent(MaterialId.gt6Modern("arsenic"), 1),
@@ -130,6 +134,7 @@ public final class BedrockOreMaterials {
         new RgbaColor(145, 90, 90, 255),
         Set.of(
             MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
             MaterialTags.DUST_FORMS,
             MaterialTags.MORTAR_GRINDABLE,
             MaterialTags.MAGNETIC_PASSIVE

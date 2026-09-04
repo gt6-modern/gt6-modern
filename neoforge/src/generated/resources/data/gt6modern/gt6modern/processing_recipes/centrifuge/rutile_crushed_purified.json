@@ -1,0 +1,47 @@
+{
+  "duration_ticks": 432,
+  "energy_type": "gt6modern:kinetic_rotation",
+  "energy_units_per_tick": 16,
+  "input": {
+    "count": 1,
+    "form": "gt6modern:crushed_purified",
+    "material": "gt6modern:rutile"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified",
+      "material": "gt6modern:rutile"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000,
+    1000,
+    1000,
+    1000
+  ],
+  "outputs": [
+    {
+      "count": 9,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:rutile"
+    },
+    {
+      "count": 9,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:hematite"
+    },
+    {
+      "count": 9,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:zircon"
+    },
+    {
+      "count": 9,
+      "form": "gt6modern:crushed_centrifuged_tiny",
+      "material": "gt6modern:rutile"
+    }
+  ],
+  "recipe_map": "gt6modern:centrifuge"
+}

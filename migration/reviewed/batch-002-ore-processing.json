@@ -7,6 +7,152 @@
   "reviewStatus": "APPROVED_FOR_GENERATION",
   "materials": [],
   "forms": [],
+  "oreProfiles": [
+    {
+      "sourceEntryKey": "materials/9105-cfbce9bbf6c39aac",
+      "material": "bauxite",
+      "crushingTarget": {"material": "bauxite", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "bauxite", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 2,
+      "byproducts": ["kaolinite", "ilmenite", "hematite", "alumina", "aluminium_hydroxide"],
+      "specialWashes": ["FIRESTONE"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed material defaults plus ordered mByProducts; FIRESTONE is selected from the first matching byproduct, Ilmenite",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "3029,3749",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/290-332d7e6868c0a186",
+      "material": "copper",
+      "crushingTarget": {"material": "copper", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "copper", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 0,
+      "byproducts": ["cobaltite", "gold", "nickel", "malachite", "arsenic"],
+      "specialWashes": ["PERSULFATE"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Copper factory flags, final quality and ordered mByProducts",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "418,586,3040",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/790-e65c08045258a056",
+      "material": "gold",
+      "crushingTarget": {"material": "gold", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "gold", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 2,
+      "byproducts": ["copper", "nickel", "cinnabar"],
+      "specialWashes": ["MERCURY"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Gold factory flags, final quality and ordered mByProducts",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "468,636,3163",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/9120-bfb546847872ad0b",
+      "material": "ilmenite",
+      "crushingTarget": {"material": "ilmenite", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "ilmenite", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 2,
+      "byproducts": ["rutile", "hematite", "magnesium_carbonate", "pyrolusite"],
+      "specialWashes": ["FIRESTONE"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Ilmenite flags, final quality and ordered mByProducts",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "3031,3748",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/260-67053be4c6bf7603",
+      "material": "iron",
+      "crushingTarget": {"material": "hematite", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "iron", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 3,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 2,
+      "byproducts": [],
+      "specialWashes": [],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Iron final quality and explicit ore multiplier/crushing target override",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "414,582,1973",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/9853-96ec4adaf18bc7af",
+      "material": "oil_shale",
+      "crushingTarget": {"material": "oil_shale", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "oil_shale", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 0,
+      "byproducts": [],
+      "specialWashes": [],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Oilshale declaration with default ore targets, multipliers and quality",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "1646",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,229,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/9192-28b38e780a0c98d6",
+      "material": "rutile",
+      "crushingTarget": {"material": "rutile", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "rutile", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 2,
+      "byproducts": ["hematite", "zircon"],
+      "specialWashes": ["FIRESTONE"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Rutile final quality and ordered mByProducts; FIRESTONE is selected from Zircon",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "1086,3032",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,284-285"
+      }
+    },
+    {
+      "sourceEntryKey": "materials/500-3c044ec55203bff9",
+      "material": "tin",
+      "crushingTarget": {"material": "tin", "numerator": 1, "denominator": 1},
+      "pulverTarget": {"material": "tin", "numerator": 1, "denominator": 1},
+      "oreMultiplier": 1,
+      "oreProcessingMultiplier": 1,
+      "toolQuality": 0,
+      "byproducts": ["molybdenite", "wolframite", "black_fluorite", "arsenopyrite", "stannite", "sperrylite", "huebnerite", "apatite"],
+      "specialWashes": ["FIRESTONE", "MERCURY"],
+      "legacyProvenance": {
+        "reviewBasis": "P12-F02: reviewed Tin defaults and ordered mByProducts; washes are selected from Molybdenite and Sperrylite",
+        "legacyFile": "legacy-reference/src/main/java/gregapi/data/MT.java",
+        "legacyLines": "439,607,3025",
+        "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java:385-404",
+        "targetDefaults": "legacy-reference/src/main/java/gregapi/oredict/OreDictMaterial.java:223,229,284-285"
+      }
+    }
+  ],
   "recipes": [
     {
       "sourceEntryKey": "recipes/gt.recipe.crusher-0036f6fa75545c74",
@@ -29,13 +175,17 @@
       "modernId": "crusher/gold_ore",
       "recipeMap": "crusher",
       "input": {"material": "gold", "form": "ore", "count": 1},
-      "outputs": [{"material": "gold", "form": "crushed", "count": 2}],
+      "outputs": [
+        {"material": "gold", "form": "crushed", "count": 2},
+        {"material": "cinnabar", "form": "gem", "count": 1}
+      ],
+      "outputChances": [10000, 500],
       "durationTicks": 384,
       "kineticUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing (128 ticks * output stack * max(1, toolQuality+1), 16 EUt against the KU/RU Crusher binding)",
+        "reviewBasis": "P12-F02 review correction: RecipeMapHandlerCrushing emits the two Gold crushed stacks plus one Cinnabar gem at 500/10000 because Gold lists Cinnabar as a byproduct; duration remains 128 ticks * first output stack * max(1, toolQuality+1) at 16 EUt",
         "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
-        "legacyLines": "78-137",
+        "legacyLines": "78-124",
         "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
         "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
       }
@@ -45,13 +195,13 @@
       "modernId": "crusher/iron_ore",
       "recipeMap": "crusher",
       "input": {"material": "iron", "form": "ore", "count": 1},
-      "outputs": [{"material": "iron", "form": "dust", "count": 2}],
-      "durationTicks": 384,
+      "outputs": [{"material": "hematite", "form": "crushed", "count": 6}],
+      "durationTicks": 1152,
       "kineticUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing; iron has no crushed target form and falls through to dust (Recipe.java prefix fallback order crushed -> dust -> gem)",
+        "reviewBasis": "P12-F02 correction to D079: fixed MT.java declares Fe oreMultiplier=3 and crushing target Fe2O3 (hematite); RecipeMapHandlerCrushing emits two identical crushed stacks and derives duration from the first three-item stack at toolQuality 2",
         "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
-        "legacyLines": "78-81",
+        "legacyLines": "53-82",
         "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
         "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
       }

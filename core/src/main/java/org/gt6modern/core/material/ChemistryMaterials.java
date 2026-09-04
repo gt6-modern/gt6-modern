@@ -22,6 +22,11 @@ import java.util.Set;
 public final class ChemistryMaterials {
     public static final MaterialId BAUXITE_ID = MaterialId.gt6Modern("bauxite");
     public static final MaterialId ILMENITE_ID = MaterialId.gt6Modern("ilmenite");
+    public static final MaterialId KAOLINITE_ID = MaterialId.gt6Modern("kaolinite");
+    public static final MaterialId ALUMINA_ID = MaterialId.gt6Modern("alumina");
+    public static final MaterialId ARSENIC_ID = MaterialId.gt6Modern("arsenic");
+    public static final MaterialId ALUMINIUM_HYDROXIDE_ID =
+        MaterialId.gt6Modern("aluminium_hydroxide");
 
     // MT.OREMATS.Bauxite, legacy id 9105, MT.java L3749:
     // setMcfg(0, TiO2 1U, Ilmenite 2U, Al2O3 2U), heat(2800), SET_DULL 200/100/0.
@@ -82,6 +87,73 @@ public final class ChemistryMaterials {
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("titanium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)
+        )
+    );
+
+    // MT.Kaolinite, legacy id 9167, MT.java L217/L1286:
+    // clay(..., Ca) expands to Ca 1U + Clay 18U and heat(2000). The ore-processing profile
+    // requires the legacy crushed/purified family in addition to its dust forms.
+    public static final Material KAOLINITE = Material.alloy(
+        KAOLINITE_ID,
+        new ThermalProperties(2000, 4000),
+        new RgbaColor(245, 235, 235, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("calcium"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("clay"), 18)
+        )
+    );
+
+    // MT.Al2O3 "Alumina", legacy id 8008, MT.java L1081:
+    // uumMcfg(0, Al 2U, O 3U), heat(2345, 3250), SET_METALLIC 120/195/235.
+    public static final Material ALUMINA = Material.alloy(
+        ALUMINA_ID,
+        new ThermalProperties(2345, 3250),
+        new RgbaColor(120, 195, 235, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("aluminium"), 2),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 3)
+        )
+    );
+
+    // MT.As "Arsenic", legacy id 330, MT.java L422:
+    // metalloid("As", 33p/42n, 887/1090 K), SET_SHINY 103/103/86.
+    public static final Material ARSENIC = Material.element(
+        ARSENIC_ID,
+        new ElementStats("As", 33, 42),
+        new ThermalProperties(887, 1090),
+        new RgbaColor(103, 103, 86, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        )
+    );
+
+    // MT.AlO3H3 "Aluminium Hydroxide", legacy id 8014, MT.java L1083:
+    // uumMcfg(0, Al 1U, O 3U, H 3U), heat(573) -> boiling 1146.
+    public static final Material ALUMINIUM_HYDROXIDE = Material.alloy(
+        ALUMINIUM_HYDROXIDE_ID,
+        new ThermalProperties(573, 1146),
+        new RgbaColor(190, 190, 200, 255),
+        Set.of(
+            MaterialTags.ORE_FORMS,
+            MaterialTags.ORE_PROCESSING,
+            MaterialTags.DUST_FORMS
+        ),
+        List.of(
+            new MaterialComponent(MaterialId.gt6Modern("aluminium"), 1),
+            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 3),
+            new MaterialComponent(MaterialId.gt6Modern("hydrogen"), 3)
         )
     );
 
@@ -149,6 +221,10 @@ public final class ChemistryMaterials {
             BAUXITE,
             ILMENITE,
             RUTILE,
+            KAOLINITE,
+            ALUMINA,
+            ARSENIC,
+            ALUMINIUM_HYDROXIDE,
             POTASSIUM_HYDROXIDE,
             SODIUM_HYDROXIDE,
             POTASSIUM_ALUMINATE,

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -24,10 +25,14 @@ class BedrockOreMaterialsTest {
             "vanadium_pentoxide", "hematite", "sphalerite", "smithsonite", "niter",
             "cassiterite", "chalcopyrite"
         ), ids);
+        Set<String> oreProcessing = Set.of(
+            "wolframite", "huebnerite", "arsenopyrite", "hematite"
+        );
         for (Material material : BedrockOreMaterials.values()) {
             assertTrue(material.hasTag(MaterialTags.ORE_FORMS), material.id().toString());
             assertTrue(material.hasTag(MaterialTags.DUST_FORMS), material.id().toString());
-            assertFalse(
+            assertEquals(
+                oreProcessing.contains(material.id().value().path()),
                 material.hasTag(MaterialTags.ORE_PROCESSING),
                 material.id().toString()
             );

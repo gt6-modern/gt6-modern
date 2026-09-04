@@ -23,11 +23,9 @@ import java.util.Set;
  * each role material as host ore blocks (D088 precedent); {@link MaterialTags#DUST_FORMS}
  * covers the legacy mortar/macerator dust capability. Additional processing tags
  * (MORTAR_GRINDABLE / DECOMPOSABLE / MAGNETIC_PASSIVE) mirror the legacy factory-chain
- * flags verbatim. ORE_PROCESSING (purified/centrifuged families) is deliberately NOT
- * granted: those forms stay owned by the reviewed ore-processing recipe batches
- * (D081/D087 precedent). Composition components reference not-yet-registered materials
- * (alumina/silicon_dioxide/...) following the D081 precedent that components are owned
- * by their own batches.</p>
+ * flags verbatim. P12-F02 grants ORE_PROCESSING only to the eight reviewed
+ * byproducts used by this capability package; all other entries stay deferred.
+ * Composition components may reference materials owned by other reviewed batches.</p>
  */
 public final class LargeVeinMaterials {
     // ====================================================================================================
@@ -39,7 +37,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("apatite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(120, 180, 250, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("calcium"), 5),
             new MaterialComponent(MaterialId.gt6Modern("phosphate"), 3),
@@ -529,7 +527,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("zircon"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(99, 24, 29, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("zirconium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 3),
@@ -543,7 +541,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("pyrolusite"),
         new ThermalProperties(808, 2334),
         new RgbaColor(50, 50, 70, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE, MaterialTags.MAGNETIC_PASSIVE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE, MaterialTags.MAGNETIC_PASSIVE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("manganese"), 1),
             new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)
@@ -556,7 +554,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("magnesium_carbonate"),
         new ThermalProperties(623, 3000),
         new RgbaColor(240, 230, 230, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.DECOMPOSABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.DECOMPOSABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("magnesium"), 1),
             new MaterialComponent(MaterialId.gt6Modern("carbon_trioxide"), 4)
@@ -828,7 +826,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("sperrylite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(105, 105, 105, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("platinum"), 1),
             new MaterialComponent(MaterialId.gt6Modern("arsenic"), 2)
@@ -855,7 +853,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("molybdenite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(25, 25, 25, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("molybdenum"), 1),
             new MaterialComponent(MaterialId.gt6Modern("sulfur"), 2)
@@ -952,7 +950,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("cobaltite"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(80, 80, 250, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE, MaterialTags.MAGNETIC_PASSIVE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE, MaterialTags.DECOMPOSABLE, MaterialTags.MAGNETIC_PASSIVE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("cobalt"), 1),
             new MaterialComponent(MaterialId.gt6Modern("arsenic"), 1),
@@ -979,7 +977,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("cinnabar"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(150, 0, 0, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.GEM_FORMS, MaterialTags.MORTAR_GRINDABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("mercury"), 1),
             new MaterialComponent(MaterialId.gt6Modern("sulfur"), 1)

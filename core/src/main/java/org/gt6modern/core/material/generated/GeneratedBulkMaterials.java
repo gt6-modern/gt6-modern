@@ -106,7 +106,7 @@ public final class GeneratedBulkMaterials {
                 new ElementStats("Ni", 28, 30),
                 new ThermalProperties(1728, 3186),
                 new RgbaColor(250, 250, 200, 255),
-                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS)
+                Set.of(MaterialTags.DUST_FORMS, MaterialTags.INGOT_FORMS, MaterialTags.METAL, MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING)
             ),
             Material.element(
                 MaterialId.gt6Modern("osmium"),

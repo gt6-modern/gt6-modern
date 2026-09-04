@@ -89,8 +89,10 @@ public final class StarterMaterialTextureCatalog {
             case "crushed_centrifuged" -> "crushed_centrifuged";
             case "crushed_centrifuged_tiny" -> "crushed_centrifuged_tiny";
             case "dust" -> "dust";
+            case "dust_div72" -> "tiny_dust";
             case "small_dust" -> "small_dust";
             case "tiny_dust" -> "tiny_dust";
+            case "gem" -> "gem";
             case "ingot" -> "ingot";
             case "nugget" -> "nugget";
             default -> throw new IllegalArgumentException(
@@ -142,6 +144,17 @@ public final class StarterMaterialTextureCatalog {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException(
                     "Duplicate chemistry material texture set: " + material.id()
+                );
+            }
+        }
+        // P12-F02 special-wash reagents. Their legacy SET_COPPER/SET_CUBE/
+        // SET_FIERY shape families are not ported, so retain the established
+        // D081 METALLIC presentation placeholder while preserving core RGBA.
+        for (org.gt6modern.core.material.Material material
+                : org.gt6modern.core.material.OreProcessingReagentMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate ore-washing reagent texture set: " + material.id()
                 );
             }
         }

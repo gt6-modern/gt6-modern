@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -19,12 +20,19 @@ class LargeVeinMaterialsTest {
     @Test
     void allSeventyOneVeinRoleMaterialsAreRegisteredWithOreForms() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
+        Set<String> oreProcessing = Set.of(
+            "apatite", "zircon", "pyrolusite", "magnesium_carbonate",
+            "sperrylite", "molybdenite", "cobaltite", "cinnabar"
+        );
         for (Material material : LargeVeinMaterials.values()) {
             assertEquals(material, registry.get(material.id()).orElseThrow());
             assertTrue(material.hasTag(MaterialTags.ORE_FORMS), material.id().toString());
             assertTrue(material.hasTag(MaterialTags.DUST_FORMS), material.id().toString());
-            // Purified/centrifuged forms stay owned by the reviewed processing batches.
-            assertFalse(material.hasTag(MaterialTags.ORE_PROCESSING), material.id().toString());
+            assertEquals(
+                oreProcessing.contains(material.id().value().path()),
+                material.hasTag(MaterialTags.ORE_PROCESSING),
+                material.id().toString()
+            );
         }
         assertEquals(71, LargeVeinMaterials.values().size());
     }
