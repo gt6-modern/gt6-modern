@@ -2,6 +2,7 @@
 package org.gt6modern.core.recipe.ore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,19 +20,18 @@ import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidDefinition;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluidDefinitions;
 import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.machine.MachineCatalog;
-import org.gt6modern.core.material.ElementStats;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.MaterialRegistry;
 import org.gt6modern.core.material.MaterialTags;
-import org.gt6modern.core.material.RgbaColor;
+import org.gt6modern.core.material.OreProcessingReagentMaterials;
 import org.gt6modern.core.material.StarterMaterials;
-import org.gt6modern.core.material.ThermalProperties;
 import org.gt6modern.core.recipe.KineticPowerRequirement;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeEnergyBinding;
@@ -56,7 +56,7 @@ class OreProcessingRuleCatalogTest {
             forward.stream().map(ProcessingRecipe::id).sorted().toList(),
             forward.stream().map(ProcessingRecipe::id).toList()
         );
-        assertEquals(88, forward.size());
+        assertEquals(316, forward.size());
 
         assertCrusher(forward, "copper", "copper", 2, 128);
         assertCrusher(forward, "gold", "gold", 2, 384);
@@ -360,6 +360,120 @@ class OreProcessingRuleCatalogTest {
         assertTrue(ambiguousFailure.getMessage().contains("mercury"));
     }
 
+    @Test
+    void specialWashesAreProfileGatedAndKeepLegacyInputsOutputs() {
+        List<ProcessingRecipe> recipes = expand(PROFILES);
+
+        ProcessingRecipe mercury = require(
+            recipes,
+            "bath/ore_gold_mercury_mercury_no_water_crushed"
+        );
+        assertEquals(StarterRecipeMaps.BATH, mercury.recipeMapId());
+        assertEquals(List.of("gold"), inputMaterials(mercury));
+        assertEquals(List.of("crushed"), inputForms(mercury));
+        assertEquals(List.of(1L), inputCounts(mercury));
+        assertEquals(
+            List.of("gold", "gold", "gold", "gold", "gold", "gold"),
+            outputMaterials(mercury)
+        );
+        assertEquals(List.of(1L, 2L, 2L, 2L, 2L, 1L), outputCounts(mercury));
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 1_000)),
+            mercury.fluidInputs()
+        );
+        assertTrue(mercury.fluidOutputs().isEmpty());
+        assertEquals(144, mercury.durationTicks());
+        assertEquals(StarterEnergyTypes.ELECTRICITY, mercury.energy().energyType());
+        assertEquals(0, mercury.energy().unitsPerTick());
+
+        ProcessingRecipe mercuryTiny = require(
+            recipes,
+            "bath/ore_gold_mercury_mercury_no_water_crushed_tiny"
+        );
+        assertEquals(List.of(1L), inputCounts(mercuryTiny));
+        assertEquals(List.of(1L, 1L), outputCounts(mercuryTiny));
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 112)),
+            mercuryTiny.fluidInputs()
+        );
+        assertEquals(16, mercuryTiny.durationTicks());
+
+        ProcessingRecipe persulfate = require(
+            recipes,
+            "bath/ore_copper_persulfate_sodium_persulfate_minecraft_water_crushed_dust"
+        );
+        assertEquals(List.of("copper", "sodium_persulfate"), inputMaterials(persulfate));
+        assertEquals(List.of("crushed", "dust"), inputForms(persulfate));
+        assertEquals(List.of(1L, 1L), inputCounts(persulfate));
+        assertEquals(
+            List.of("copper", "cobaltite", "cobaltite", "cobaltite", "cobaltite",
+                "cobaltite"),
+            outputMaterials(persulfate)
+        );
+        assertEquals(List.of(1L, 2L, 2L, 2L, 2L, 1L), outputCounts(persulfate));
+        assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 900)),
+            persulfate.fluidInputs());
+        assertTrue(persulfate.fluidOutputs().isEmpty());
+
+        ProcessingRecipe firestone = require(
+            recipes,
+            "bath/ore_ilmenite_firestone_firestone_minecraft_water_crushed_dust"
+        );
+        assertEquals(List.of("ilmenite", "firestone"), inputMaterials(firestone));
+        assertEquals(List.of("ilmenite", "ilmenite", "ilmenite", "ilmenite", "ilmenite",
+            "ilmenite"), outputMaterials(firestone));
+        assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 900)),
+            firestone.fluidInputs());
+        assertEquals(List.of(new FluidVolume(StarterFluids.STEAM, 144_000)),
+            firestone.fluidOutputs());
+
+        for (OreProcessingProfile profile : PROFILES) {
+            for (OreProcessingWash wash : OreProcessingWash.values()) {
+                if (!profile.specialWashes().contains(wash)) {
+                    String prefix = "bath/ore_" + profile.materialId().value().path() + '_'
+                        + wash.name().toLowerCase(java.util.Locale.ROOT) + '_';
+                    assertTrue(
+                        recipes.stream().noneMatch(recipe ->
+                            recipe.id().value().path().startsWith(prefix)),
+                        () -> "unexpected special wash for " + profile.materialId() + ": " + wash
+                    );
+                }
+            }
+        }
+    }
+
+    @Test
+    void specialWashReagentsAndFixedWaterFamilyResolveFromCatalogs() {
+        MaterialRegistry materials = StarterMaterials.createRegistry();
+        CompleteContentCatalog content = CompleteContentCatalog.loadDefault();
+        for (String reagent : List.of(
+            "mercury", "sodium_persulfate", "potassium_persulfate",
+            "firestone", "pyrotheum", "octine"
+        )) {
+            assertEquals(MaterialId.gt6Modern(reagent),
+                materials.require(MaterialId.gt6Modern(reagent)).id());
+        }
+        for (String dustReagent : List.of(
+            "sodium_persulfate", "potassium_persulfate", "firestone", "pyrotheum", "octine"
+        )) {
+            assertTrue(content.supports(MaterialId.gt6Modern(dustReagent), "dust"));
+            assertTrue(content.supports(MaterialId.gt6Modern(dustReagent), "dust_tiny"));
+        }
+
+        CompleteFluidCatalog fluids = CompleteFluidCatalog.loadDefault();
+        assertEquals(StarterFluidDefinitions.WATER,
+            StarterFluidDefinitions.createRegistry().require(StarterFluids.WATER));
+        for (FluidId id : List.of(
+            FluidId.gt6Modern("potion_mineralwater"),
+            StarterFluids.DISTILLED_WATER,
+            FluidId.gt6Modern("spectral_dew"),
+            FluidId.gt6Modern("mercury"),
+            StarterFluids.STEAM
+        )) {
+            assertFalse(fluids.get(id).isEmpty(), id.toString());
+        }
+    }
+
     private static List<ProcessingRecipe> expand(List<OreProcessingProfile> profiles) {
         return expand(
             profiles,
@@ -468,6 +582,22 @@ class OreProcessingRuleCatalogTest {
         return recipe.outputs().stream().map(MaterialFormStack::itemCount).toList();
     }
 
+    private static List<String> inputMaterials(ProcessingRecipe recipe) {
+        return recipe.itemInputs().stream()
+            .map(input -> input.variant().materialId().value().path())
+            .toList();
+    }
+
+    private static List<String> inputForms(ProcessingRecipe recipe) {
+        return recipe.itemInputs().stream()
+            .map(input -> input.variant().formId().value().path())
+            .toList();
+    }
+
+    private static List<Long> inputCounts(ProcessingRecipe recipe) {
+        return recipe.itemInputs().stream().map(input -> input.itemCount()).toList();
+    }
+
     private static OreProcessingProfile profile(String path) {
         MaterialId id = MaterialId.gt6Modern(path);
         return PROFILES.stream().filter(profile -> profile.materialId().equals(id))
@@ -544,17 +674,25 @@ class OreProcessingRuleCatalogTest {
     }
 
     private static MaterialRegistry materialsWithMercury() {
-        MaterialRegistry materials = StarterMaterials.createRegistry();
-        materials.register(Material.element(
-            MaterialId.gt6Modern("mercury"),
-            new ElementStats("Hg", 80, 120),
-            new ThermalProperties(234, 629),
-            new RgbaColor(230, 220, 220, 255),
+        MaterialRegistry materials = new MaterialRegistry();
+        StarterMaterials.createRegistry().values().stream()
+            .filter(material -> !material.id().equals(MaterialId.gt6Modern("mercury")))
+            .forEach(materials::register);
+        Material production = OreProcessingReagentMaterials.MERCURY;
+        materials.register(new Material(
+            production.id(),
+            production.kind(),
+            production.elementStats(),
+            production.thermalProperties(),
+            production.solidColor(),
             Set.of(
+                MaterialTags.METAL,
+                MaterialTags.MOLTEN,
+                MaterialTags.DUST_FORMS,
                 MaterialTags.ORE_FORMS,
-                MaterialTags.ORE_PROCESSING,
-                MaterialTags.DUST_FORMS
-            )
+                MaterialTags.ORE_PROCESSING
+            ),
+            production.components()
         ));
         return materials;
     }

@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.junit.jupiter.api.Test;
 
@@ -33,7 +36,7 @@ class OreProcessingRecipeChainTest {
 
     @Test
     void everyCrusherOutputIsGuaranteedLegacyChanceSemantics() {
-        for (ProcessingRecipe recipe : StarterProcessingRecipes.all()) {
+        for (ProcessingRecipe recipe : crusherRecipes()) {
             assertFalse(recipe.hasChanceOutputs(), recipe.id().toString());
             for (int index = 0; index < recipe.outputs().size(); index++) {
                 assertEquals(
@@ -47,7 +50,7 @@ class OreProcessingRecipeChainTest {
 
     @Test
     void crusherEnergyFamilyBindsToTheMachineCatalogKuRuJoin() {
-        for (ProcessingRecipe recipe : StarterProcessingRecipes.all()) {
+        for (ProcessingRecipe recipe : crusherRecipes()) {
             assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
             assertEquals(16, recipe.requiredPower().unitsPerTick());
             assertTrue(
@@ -58,8 +61,31 @@ class OreProcessingRecipeChainTest {
     }
 
     @Test
-    void generatedSliceContainsExactlyTheFourReviewedRecipes() {
-        assertEquals(4, StarterProcessingRecipes.all().size());
+    void completeEightMaterialChainsArePublishedWithoutInputCollisions() {
+        assertEquals(316, StarterProcessingRecipes.all().size());
+        for (String material : List.of(
+            "bauxite", "copper", "gold", "ilmenite", "iron", "oil_shale", "rutile", "tin"
+        )) {
+            assertPresent("crusher/" + material + "_ore");
+            assertPresent("shredder/" + material + "_crushed");
+            assertPresent("sluice/" + material + "_crushed");
+            assertPresent("centrifuge/" + material + "_crushed_purified");
+        }
+
+        Set<RecipeId> ids = new HashSet<>();
+        Set<String> signatures = new HashSet<>();
+        for (ProcessingRecipe recipe : StarterProcessingRecipes.all()) {
+            assertTrue(ids.add(recipe.id()), () -> "duplicate recipe ID: " + recipe.id());
+            String signature = recipe.recipeMapId() + "|" + recipe.itemInputs() + "|"
+                + recipe.fluidInputs();
+            assertTrue(signatures.add(signature), () -> "duplicate full input signature: "
+                + signature);
+        }
+
+        assertEquals(require("crusher/copper_ore"), StarterProcessingRecipes.COPPER_ORE);
+        assertEquals(require("crusher/gold_ore"), StarterProcessingRecipes.GOLD_ORE);
+        assertEquals(require("crusher/iron_ore"), StarterProcessingRecipes.IRON_ORE);
+        assertEquals(require("crusher/tin_ore"), StarterProcessingRecipes.TIN_ORE);
     }
 
     private static void assertCrusherSlice(
@@ -70,10 +96,7 @@ class OreProcessingRecipeChainTest {
         long outputCount,
         long durationTicks
     ) {
-        ProcessingRecipe recipe = StarterProcessingRecipes.all().stream()
-            .filter(candidate -> candidate.id().equals(RecipeId.gt6Modern(id)))
-            .findFirst()
-            .orElseThrow();
+        ProcessingRecipe recipe = require(id);
         assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
         assertEquals("gt6modern:" + inputMaterial,
             recipe.input().variant().materialId().toString());
@@ -86,5 +109,22 @@ class OreProcessingRecipeChainTest {
             recipe.outputs().getFirst().variant().formId().toString());
         assertEquals(outputCount, recipe.outputs().getFirst().itemCount());
         assertEquals(durationTicks, recipe.durationTicks());
+    }
+
+    private static List<ProcessingRecipe> crusherRecipes() {
+        return StarterProcessingRecipes.all().stream()
+            .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+            .toList();
+    }
+
+    private static void assertPresent(String path) {
+        require(path);
+    }
+
+    private static ProcessingRecipe require(String path) {
+        return StarterProcessingRecipes.all().stream()
+            .filter(candidate -> candidate.id().equals(RecipeId.gt6Modern(path)))
+            .findFirst()
+            .orElseThrow();
     }
 }

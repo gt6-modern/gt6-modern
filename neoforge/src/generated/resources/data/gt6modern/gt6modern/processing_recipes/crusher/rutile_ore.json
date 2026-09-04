@@ -1,0 +1,17 @@
+{
+  "duration_ticks": 384,
+  "input": {
+    "count": 1,
+    "form": "gt6modern:ore",
+    "material": "gt6modern:rutile"
+  },
+  "kinetic_power_per_tick": 16,
+  "outputs": [
+    {
+      "count": 2,
+      "form": "gt6modern:crushed",
+      "material": "gt6modern:rutile"
+    }
+  ],
+  "recipe_map": "gt6modern:crusher"
+}

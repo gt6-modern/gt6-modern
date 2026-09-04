@@ -15,6 +15,7 @@ import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluidDefinitions;
 import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialForm;
 import org.gt6modern.core.form.MaterialFormId;
@@ -39,6 +40,25 @@ public final class OreProcessingRuleCatalog {
     private static final long PROCESSING_POWER = 16;
     private static final long LEGACY_ENVIRONMENT_TEMPERATURE_KELVIN = 293;
     private static final FluidId SLUICE_JUICE = FluidId.gt6Modern("sluicejuice");
+    private static final FluidId MERCURY = FluidId.gt6Modern("mercury");
+    private static final FluidId MINERAL_WATER = FluidId.gt6Modern("potion_mineralwater");
+    private static final FluidId SPECTRAL_DEW = FluidId.gt6Modern("spectral_dew");
+    private static final List<FluidId> WATER_FAMILY = List.of(
+        StarterFluids.WATER,
+        MINERAL_WATER,
+        StarterFluids.DISTILLED_WATER,
+        SPECTRAL_DEW
+    );
+    private static final List<MaterialId> PERSULFATE_REAGENTS = List.of(
+        MaterialId.gt6Modern("sodium_persulfate"),
+        MaterialId.gt6Modern("potassium_persulfate")
+    );
+    private static final List<MaterialId> FIRESTONE_REAGENTS = List.of(
+        MaterialId.gt6Modern("firestone"),
+        MaterialId.gt6Modern("pyrotheum"),
+        MaterialId.gt6Modern("octine")
+    );
+    private static final long STEAM_PER_WATER = 160;
     private static final List<Integer> SLUICE_CHANCES = List.of(
         10_000, 300, 300, 300, 300, 300, 300, 300, 300
     );
@@ -106,6 +126,16 @@ public final class OreProcessingRuleCatalog {
             List<Material> byproducts = requireByproducts(profile, source, materials);
             expandSluice(recipes, source, byproducts, forms, content, fluids);
             expandCentrifuge(recipes, profile, source, byproducts, forms, content, fluids);
+            expandSpecialWashes(
+                recipes,
+                profile,
+                source,
+                byproducts,
+                materials,
+                forms,
+                content,
+                fluids
+            );
         }
         return List.copyOf(recipes.values());
     }
@@ -375,6 +405,249 @@ public final class OreProcessingRuleCatalog {
         );
     }
 
+    private static void expandSpecialWashes(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        OreProcessingProfile profile,
+        Material source,
+        List<Material> byproducts,
+        MaterialRegistry materials,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        for (OreProcessingWash wash : profile.specialWashes().stream().sorted().toList()) {
+            Material washTarget = selectWashTarget(wash, source, byproducts);
+            switch (wash) {
+                case MERCURY -> expandMercuryWash(
+                    recipes, source, washTarget, materials, forms, content, fluids
+                );
+                case PERSULFATE -> expandDustWash(
+                    recipes,
+                    wash,
+                    source,
+                    washTarget,
+                    PERSULFATE_REAGENTS,
+                    false,
+                    materials,
+                    forms,
+                    content,
+                    fluids
+                );
+                case FIRESTONE -> expandDustWash(
+                    recipes,
+                    wash,
+                    source,
+                    washTarget,
+                    FIRESTONE_REAGENTS,
+                    true,
+                    materials,
+                    forms,
+                    content,
+                    fluids
+                );
+            }
+        }
+    }
+
+    private static void expandMercuryWash(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        Material source,
+        Material washTarget,
+        MaterialRegistry materials,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        requireMaterial(materials, MaterialId.gt6Modern("mercury"), "mercury reagent");
+        requireFluid(fluids, MERCURY);
+        putCandidate(recipes, bathRecipe(
+            RecipeId.gt6Modern(
+                "bath/ore_" + path(source.id()) + "_mercury_mercury_no_water_crushed"
+            ),
+            List.of(stack(source, "crushed", 1, forms, content)),
+            washOutputs(source, washTarget, false, forms, content),
+            List.of(new FluidVolume(MERCURY, 1_000)),
+            List.of(),
+            144
+        ));
+        putCandidate(recipes, bathRecipe(
+            RecipeId.gt6Modern(
+                "bath/ore_" + path(source.id()) + "_mercury_mercury_no_water_crushed_tiny"
+            ),
+            List.of(stack(source, "crushed_tiny", 1, forms, content)),
+            washOutputs(source, washTarget, true, forms, content),
+            List.of(new FluidVolume(MERCURY, divideRoundingUp(1_000, 9))),
+            List.of(),
+            16
+        ));
+    }
+
+    private static void expandDustWash(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        OreProcessingWash wash,
+        Material source,
+        Material washTarget,
+        List<MaterialId> reagentIds,
+        boolean producesSteam,
+        MaterialRegistry materials,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        for (MaterialId reagentId : reagentIds) {
+            Material reagent = requireMaterial(materials, reagentId, "special-wash reagent");
+            for (FluidId water : WATER_FAMILY) {
+                requireFluid(fluids, water);
+                putDustWashCandidate(
+                    recipes, wash, source, washTarget, reagent, water,
+                    "crushed_dust", "crushed", 1, "dust", 1, false, producesSteam,
+                    forms, content
+                );
+                putDustWashCandidate(
+                    recipes, wash, source, washTarget, reagent, water,
+                    "nine_crushed_tiny_dust", "crushed_tiny", 9, "dust", 1,
+                    false, producesSteam, forms, content
+                );
+                putDustWashCandidate(
+                    recipes, wash, source, washTarget, reagent, water,
+                    "crushed_nine_tiny_dust", "crushed", 1, "tiny_dust", 9,
+                    false, producesSteam, forms, content
+                );
+                putDustWashCandidate(
+                    recipes, wash, source, washTarget, reagent, water,
+                    "crushed_tiny_tiny_dust", "crushed_tiny", 1, "tiny_dust", 1,
+                    true, producesSteam, forms, content
+                );
+            }
+        }
+    }
+
+    private static void putDustWashCandidate(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        OreProcessingWash wash,
+        Material source,
+        Material washTarget,
+        Material reagent,
+        FluidId water,
+        String sizePath,
+        String sourceForm,
+        long sourceCount,
+        String reagentForm,
+        long reagentCount,
+        boolean tinyOutput,
+        boolean producesSteam,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content
+    ) {
+        long waterAmount = tinyOutput ? 100 : 900;
+        List<FluidVolume> fluidOutputs = producesSteam
+            ? List.of(new FluidVolume(
+                StarterFluids.STEAM,
+                Math.multiplyExact(waterAmount, STEAM_PER_WATER)
+            ))
+            : List.of();
+        putCandidate(recipes, bathRecipe(
+            RecipeId.gt6Modern(
+                "bath/ore_" + path(source.id()) + '_'
+                    + wash.name().toLowerCase(java.util.Locale.ROOT) + '_'
+                    + path(reagent.id()) + '_' + fluidPath(water) + '_' + sizePath
+            ),
+            List.of(
+                stack(source, sourceForm, sourceCount, forms, content),
+                stack(reagent, reagentForm, reagentCount, forms, content)
+            ),
+            washOutputs(source, washTarget, tinyOutput, forms, content),
+            List.of(new FluidVolume(water, waterAmount)),
+            fluidOutputs,
+            tinyOutput ? 16 : 144
+        ));
+    }
+
+    private static ProcessingRecipe bathRecipe(
+        RecipeId id,
+        List<MaterialFormStack> inputs,
+        List<MaterialFormStack> outputs,
+        List<FluidVolume> fluidInputs,
+        List<FluidVolume> fluidOutputs,
+        long duration
+    ) {
+        return ProcessingRecipe.generalized(
+            id,
+            StarterRecipeMaps.BATH,
+            inputs.stream().map(RecipeItemInput::of).toList(),
+            outputs,
+            null,
+            fluidInputs,
+            fluidOutputs,
+            duration,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0),
+            ProcessingRecipe.NO_SPECIAL_VALUE,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
+    }
+
+    private static List<MaterialFormStack> washOutputs(
+        Material source,
+        Material washTarget,
+        boolean tiny,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content
+    ) {
+        if (tiny) {
+            return List.of(
+                stack(source, "crushed_purified_tiny", 1, forms, content),
+                stack(washTarget, "crushed_purified_tiny", 1, forms, content)
+            );
+        }
+        return List.of(
+            stack(source, "crushed_purified", 1, forms, content),
+            stack(washTarget, "crushed_purified_tiny", 2, forms, content),
+            stack(washTarget, "crushed_purified_tiny", 2, forms, content),
+            stack(washTarget, "crushed_purified_tiny", 2, forms, content),
+            stack(washTarget, "crushed_purified_tiny", 2, forms, content),
+            stack(washTarget, "crushed_purified_tiny", 1, forms, content)
+        );
+    }
+
+    private static Material selectWashTarget(
+        OreProcessingWash wash,
+        Material source,
+        List<Material> byproducts
+    ) {
+        Set<MaterialId> capable = switch (wash) {
+            case MERCURY -> Set.of(
+                MaterialId.gt6Modern("gold"),
+                MaterialId.gt6Modern("sperrylite")
+            );
+            case PERSULFATE -> Set.of(MaterialId.gt6Modern("cobaltite"));
+            case FIRESTONE -> Set.of(
+                MaterialId.gt6Modern("ilmenite"),
+                MaterialId.gt6Modern("zircon"),
+                MaterialId.gt6Modern("molybdenite")
+            );
+        };
+        for (Material byproduct : byproducts) {
+            if (capable.contains(byproduct.id())) {
+                return byproduct;
+            }
+        }
+        if (capable.contains(source.id())) {
+            return source;
+        }
+        throw new IllegalArgumentException(
+            "No reviewed " + wash + " target for " + source.id()
+        );
+    }
+
+    private static void requireFluid(CompleteFluidCatalog fluids, FluidId id) {
+        boolean present = id.equals(StarterFluids.WATER)
+            ? StarterFluidDefinitions.createRegistry().get(id).isPresent()
+            : fluids.get(id).isPresent();
+        if (!present) {
+            throw new IllegalArgumentException("Missing required fluid: " + id);
+        }
+    }
+
     private static List<Material> requireByproducts(
         OreProcessingProfile profile,
         Material source,
@@ -484,6 +757,10 @@ public final class OreProcessingRuleCatalog {
 
     private static String path(MaterialId id) {
         return id.value().path();
+    }
+
+    private static String fluidPath(FluidId id) {
+        return id.value().namespace() + '_' + id.value().path();
     }
 
     private record ShredderRule(String inputForm, List<String> outputForms) {

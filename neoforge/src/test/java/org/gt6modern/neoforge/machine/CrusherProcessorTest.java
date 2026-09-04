@@ -17,6 +17,7 @@ import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeIndex;
 import org.gt6modern.core.recipe.StarterProcessingRecipes;
+import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
@@ -24,8 +25,10 @@ class CrusherProcessorTest {
     private static final RecipeIndex RECIPES = new RecipeIndex(StarterProcessingRecipes.all());
 
     @Test
-    void everyStarterRecipeRunsInputToProgressToExactOutput() {
-        for (ProcessingRecipe recipe : StarterProcessingRecipes.all()) {
+    void everyCrusherRecipeRunsInputToProgressToExactOutput() {
+        for (ProcessingRecipe recipe : StarterProcessingRecipes.all().stream()
+            .filter(candidate -> candidate.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+            .toList()) {
             CrusherBlockEntity crusher = crusherFor(recipe.input().variant());
             crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
 
@@ -42,7 +45,7 @@ class CrusherProcessorTest {
             assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).isEmpty());
             ItemStack output = crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT);
             assertTrue(output.is(Items.COBBLESTONE));
-            assertEquals(2, output.getCount());
+            assertEquals(recipe.outputs().getFirst().itemCount(), output.getCount());
         }
     }
 

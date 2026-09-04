@@ -1,0 +1,52 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 0,
+  "fluid_inputs": [
+    {
+      "amount_mb": 100,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 16000,
+      "fluid": "gt6modern:steam"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:crushed_tiny",
+    "material": "gt6modern:ilmenite"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_tiny",
+      "material": "gt6modern:ilmenite"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:pyrotheum"
+    }
+  ],
+  "kinetic_power_per_tick": 0,
+  "output_chances": [
+    10000,
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:ilmenite"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:crushed_purified_tiny",
+      "material": "gt6modern:ilmenite"
+    }
+  ],
+  "recipe_map": "gt6modern:bath"
+}

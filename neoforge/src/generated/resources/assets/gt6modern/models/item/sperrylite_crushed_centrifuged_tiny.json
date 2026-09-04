@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "0": {
+        "color": "FF696969"
+      }
+    }
+  },
+  "textures": {
+    "layer0": "gt6modern:item/material/metallic/crushed_centrifuged_tiny",
+    "layer1": "gt6modern:item/material/metallic/crushed_centrifuged_tiny_overlay"
+  }
+}

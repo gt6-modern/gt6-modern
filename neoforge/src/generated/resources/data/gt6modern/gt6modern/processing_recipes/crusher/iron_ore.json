@@ -1,5 +1,5 @@
 {
-  "duration_ticks": 384,
+  "duration_ticks": 1152,
   "input": {
     "count": 1,
     "form": "gt6modern:ore",
@@ -8,9 +8,9 @@
   "kinetic_power_per_tick": 16,
   "outputs": [
     {
-      "count": 2,
-      "form": "gt6modern:dust",
-      "material": "gt6modern:iron"
+      "count": 6,
+      "form": "gt6modern:crushed",
+      "material": "gt6modern:hematite"
     }
   ],
   "recipe_map": "gt6modern:crusher"

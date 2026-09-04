@@ -15,15 +15,16 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1212, StarterMaterialFormTags.entries().size());
+        assertEquals(1534, StarterMaterialFormTags.entries().size());
         assertEquals(
-            1212,
+            1534,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()
         );
         assertTrue(hasTag("c:ores/iron"));
         assertTrue(hasTag("c:dusts/bronze"));
+        assertTrue(hasTag("c:dusts_1_72/gold"));
         assertTrue(hasTag("c:small_dusts/copper"));
         assertTrue(hasTag("c:nuggets/tin"));
         assertTrue(hasTag("c:ingots/tungsten"));

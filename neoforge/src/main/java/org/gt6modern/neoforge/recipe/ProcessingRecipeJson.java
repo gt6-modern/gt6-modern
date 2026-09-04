@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidDefinition;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.StarterFluidDefinitions;
 import org.gt6modern.core.form.MaterialFormRegistry;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialRegistry;
@@ -25,7 +26,7 @@ public final class ProcessingRecipeJson {
             json,
             StarterMaterials.createRegistry(),
             StarterMaterialForms.createRegistry(),
-            CompleteFluidCatalog.loadDefault().registry()
+            allRecipeFluids()
         );
     }
 
@@ -56,5 +57,16 @@ public final class ProcessingRecipeJson {
             .getOrThrow(message -> new IllegalArgumentException(
                 "Cannot encode GT6 Modern processing recipe " + recipe.id() + ": " + message
             ));
+    }
+
+    private static DomainRegistry<FluidId, FluidDefinition> allRecipeFluids() {
+        DomainRegistry<FluidId, FluidDefinition> fluids =
+            CompleteFluidCatalog.loadDefault().registry();
+        for (FluidDefinition starter : StarterFluidDefinitions.all()) {
+            if (fluids.get(starter.id()).isEmpty()) {
+                fluids.register(starter);
+            }
+        }
+        return fluids;
     }
 }

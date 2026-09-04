@@ -122,6 +122,9 @@ public final class StarterMaterials {
         for (Material material : ChemistryMaterials.values()) {
             registry.register(material);
         }
+        for (Material material : OreProcessingReagentMaterials.values()) {
+            registry.register(material);
+        }
         // T127G coal-system extension (D087): unlocks the CokeOven batch-005 slice.
         for (Material material : CoalFamilyMaterials.values()) {
             registry.register(material);

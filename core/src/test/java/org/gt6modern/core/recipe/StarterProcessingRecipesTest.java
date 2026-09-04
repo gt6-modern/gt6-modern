@@ -23,7 +23,10 @@ class StarterProcessingRecipesTest {
                 RecipeId.gt6Modern("crusher/iron_ore"),
                 RecipeId.gt6Modern("crusher/tin_ore")
             ),
-            StarterProcessingRecipes.all().stream().map(ProcessingRecipe::id).toList()
+            StarterProcessingRecipes.all().stream()
+                .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+                .map(ProcessingRecipe::id)
+                .toList()
         );
 
         assertRecipe(
@@ -64,7 +67,9 @@ class StarterProcessingRecipesTest {
     void everyStarterInputRunsThroughTheCoreIndex() {
         RecipeIndex index = new RecipeIndex(StarterProcessingRecipes.all());
 
-        for (ProcessingRecipe expected : StarterProcessingRecipes.all()) {
+        for (ProcessingRecipe expected : StarterProcessingRecipes.all().stream()
+                .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+                .toList()) {
             assertEquals(expected, index.find(
                 StarterRecipeMaps.CRUSHER,
                 expected.input(),

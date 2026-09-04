@@ -239,7 +239,9 @@ class GeneratedStarterResourcesTest {
         // T127G-MC-BEDROCK-FLOWERS adds the 17 used legacy flower identities.
         // Tiger-Eye-A adds 33 bilingual material, form and carrier keys.
         // Amazonite/Opal add 22 bilingual material, form and carrier keys.
-        int expected = 7_019
+        // P12-F02 publishes dustDiv72 plus the reviewed ore-byproduct/reagent
+        // material forms, adding 326 bilingual canonical keys.
+        int expected = 7_019 + 326
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

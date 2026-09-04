@@ -173,7 +173,7 @@ feat(P12-F02): generate reviewed ore profiles
 
 ## 任务 3：Crusher 与 Shredder 的确定性展开
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 创建 `OreProcessingRuleCatalogTest`，先点名会被捕获的破坏：错误 multiplier 会改变 Crusher 产量，错误 tool quality 会改变 duration，错误 dust 组合会破坏物料守恒，遍历顺序变化会改变 ID/顺序。
 
@@ -189,7 +189,7 @@ assertMaterialUnitsConserved("shredder/copper_crushed");
 
 增加以下失败输入测试：缺 profile material、缺 target、目标形态不受材料支持、相同 recipe ID 但语义不同的 reviewed row、两个 profile 使用同 material。对 profiles 正序与反序展开后比较完整 recipe list 相等。
 
-- [ ] **步骤 2：运行测试验证正确失败**
+- [x] **步骤 2：运行测试验证正确失败**
 
 运行：
 
@@ -199,7 +199,7 @@ assertMaterialUnitsConserved("shredder/copper_crushed");
 
 预期：编译失败，缺少 `OreProcessingRuleCatalog`。
 
-- [ ] **步骤 3：实现 Crusher/Shredder 最小规则**
+- [x] **步骤 3：实现 Crusher/Shredder 最小规则**
 
 创建 `OreProcessingRuleCatalog`，默认入口签名保持稳定：
 
@@ -227,7 +227,7 @@ crushed_centrifuged_tiny-> tiny_dust + dust_div72 + dust_div72 + dust_div72
 
 带 `MORTAR_GRINDABLE` 的材料使用 16 ticks，否则使用 256 ticks；Shredder 统一 16 EU/t 并通过现有 map-energy binding 校验。
 
-- [ ] **步骤 4：运行 focused tests 与既有 Crusher 回归**
+- [x] **步骤 4：运行 focused tests 与既有 Crusher 回归**
 
 运行：
 
@@ -237,7 +237,7 @@ crushed_centrifuged_tiny-> tiny_dust + dust_div72 + dust_div72 + dust_div72
 
 预期：全部 PASS；既有四条 Crusher 的 ID 和功率不变，Copper/Gold/Tin 产量与时长不变，Iron 通过新 profile 锁定上述纠正值。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：
 
@@ -247,7 +247,7 @@ feat(P12-F02): expand crusher and shredder ore rules
 
 ## 任务 4：Sluice、Centrifuge 与有序副产物
 
-- [ ] **步骤 1：添加下一组失败测试**
+- [x] **步骤 1：添加下一组失败测试**
 
 继续扩展 `OreProcessingRuleCatalogTest`，先点名破坏：交换 byproducts 会改变输出槽位，复用主材料代替缺失引用会掩盖 catalog 错误，错误 chance 会改变收益，fluid/solid 判定错误会把常温流体放入物品槽。
 
@@ -263,17 +263,17 @@ assertEquals(144L, sluice.durationTicks());
 
 同时断言 tiny 路线为 100 mB/16 ticks；Centrifuge 只取前三个有序副产物，常温可用 fluid 进入 fluid outputs，否则进入 `crushed_centrifuged_tiny`；时长分别为 `144 * (toolQuality + 1)` 与 `16 * (toolQuality + 1)`，均为 16 EU/t。
 
-- [ ] **步骤 2：运行测试验证正确失败**
+- [x] **步骤 2：运行测试验证正确失败**
 
 运行任务 3 的 focused 命令，预期：测试失败，原因是尚无 Sluice/Centrifuge recipe ID。
 
-- [ ] **步骤 3：加入最小清洗与分离规则**
+- [x] **步骤 3：加入最小清洗与分离规则**
 
 使用 `ProcessingRecipe.generalized` 创建真实多输入/流体配方。Sluice 对每个 profile 生成 normal/tiny 两条；副产物不足八个时按旧版 `UT.Code.select(index, aMat, byproducts)` 规则用主材料补足，输出顺序不压缩。
 
 Centrifuge 对 purified normal/tiny 各生成一条。通过 `CompleteFluidCatalog.entries()` 建立唯一的 material-id→常温 fluid 映射；零个映射走固体，恰好一个映射走 fluid，多于一个映射 fail-closed。不要加入 IC2 mirror、Sifting gem 支线或 Steam Cracking。
 
-- [ ] **步骤 4：运行 focused tests 验证绿灯**
+- [x] **步骤 4：运行 focused tests 验证绿灯**
 
 运行：
 
@@ -283,7 +283,7 @@ Centrifuge 对 purified normal/tiny 各生成一条。通过 `CompleteFluidCatal
 
 预期：全部 PASS，输出顺序、概率与 exact material units 均被字面断言锁住。
 
-- [ ] **步骤 5：提交并立即推送**
+- [x] **步骤 5：提交并立即推送**
 
 提交信息：
 
@@ -293,7 +293,7 @@ feat(P12-F02): add washing and separation ore rules
 
 ## 任务 5：Reviewed 特殊洗矿、运行时入口与序列化
 
-- [ ] **步骤 1：编写失败测试**
+- [x] **步骤 1：编写失败测试**
 
 在 `OreProcessingRuleCatalogTest` 增加三种 profile-gated 特殊路线：Gold/Mercury、Copper/Persulfate、Ilmenite/Firestone。测试明确断言其他五种材料不生成相应 Bath ID；所有 reagent material/fluid 和 water-family fluid 必须先由 catalog 解析。
 
@@ -309,7 +309,7 @@ ProcessingRecipe decoded = ProcessingRecipeJson.decode(resourceId, encoded);
 assertEquals(recipe, decoded, recipe.id().toString());
 ```
 
-- [ ] **步骤 2：运行测试验证正确失败**
+- [x] **步骤 2：运行测试验证正确失败**
 
 运行：
 
@@ -319,7 +319,7 @@ assertEquals(recipe, decoded, recipe.id().toString());
 
 预期：FAIL，原因是特殊 Bath rows 尚未生成、starter 入口尚未接线或序列化测试发现缺失 catalog 引用。
 
-- [ ] **步骤 3：最小实现特殊路线与接线**
+- [x] **步骤 3：最小实现特殊路线与接线**
 
 特殊路线只由 reviewed profile 的 `specialWashes` 枚举触发：
 
@@ -329,7 +329,7 @@ assertEquals(recipe, decoded, recipe.id().toString());
 
 每条 ID 包含 material、wash 类型、reagent、water ID 与 size，避免不同流体候选碰撞。将 `StarterProcessingRecipes.ALL` 改为 `OreProcessingRuleCatalog.expand(...)` 的不可变结果；NeoForge provider 保持现有 `StarterProcessingRecipes + GeneratedReviewedGeneralizedRecipes` 组合，不新建运行时。
 
-- [ ] **步骤 4：运行 focused tests、生成数据并验证幂等**
+- [x] **步骤 4：运行 focused tests、生成数据并验证幂等**
 
 远端 Docker 中串行运行：
 
