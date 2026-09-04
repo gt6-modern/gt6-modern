@@ -317,7 +317,6 @@ tasks.register('verifyPhase12Coverage', JavaExec) {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
-    maxParallelForks = 2
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
     systemProperty 'gt6modern.handlerLegacyRoot', handlerRecipeLegacyRoot.get()
 }

@@ -326,7 +326,6 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
 
 tasks.named('test', Test) {
     useJUnitPlatform()
-    maxParallelForks = 2
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
