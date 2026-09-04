@@ -5,7 +5,7 @@
 // structure (model parent / variant cardinality), the same signal a
 // screenshot representative has to exercise. The enumeration is
 // RECURSIVE: the machine/ and transport/ subtrees carry 2,450 of the
-// 3,245 generated blockstates and are part of the census (R1 finding F1).
+// 3,700 generated blockstates and are part of the census (R1 finding F1).
 // Unparseable blockstates are recorded in manifest.skipped, never
 // silently dropped (R1 finding F2). Writes a deterministic manifest.
 'use strict';

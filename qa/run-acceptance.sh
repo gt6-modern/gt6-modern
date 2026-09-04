@@ -276,11 +276,12 @@ current_step='prepare_dedicated_server'
 server_world_status='running'
 write_server_configuration
 start_acceptance_server "$report_directory/server-first.log"
-grep -Fq 'Loaded 24 GT6 Modern fluid processing recipes' \
+grep -Fq 'Loaded 124 GT6 Modern fluid processing recipes' \
     "$report_directory/server-first.log" \
-    || fail 'Dedicated server did not load exactly 24 fluid processing recipes'
-# T127F batch D2: four starter Crusher recipes plus the twelve reviewed generalized
-# Autoclave bauxite recipes (batch-004, D082) load through the processing listener.
+    || fail 'Dedicated server did not load exactly 124 fluid processing recipes'
+# T127F batch D2 and successors: four starter Crusher recipes plus the reviewed
+# generalized recipes (batch-004+ and later fluid batches, 31 processing total)
+# load through the processing listener.
 grep -Fq 'Loaded 31 GT6 Modern processing recipes' \
     "$report_directory/server-first.log" \
     || fail 'Dedicated server did not load exactly 31 processing recipes'
