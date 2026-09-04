@@ -400,19 +400,27 @@ def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
     'verifyPhase12Coverage']
 
 def legacyCommitValue = providers.gradleProperty('legacy_reference_commit').get()
-tasks.withType(JavaExec).configureEach { t ->
-    if (t.name in migrationExecTasks) {
-        inputs.property('legacyReferenceCommit', legacyCommitValue)
-        inputs.files(legacyReferenceDir)
-        inputs.dir(rootProject.layout.projectDirectory.dir('migration/generated'))
-        inputs.dir(rootProject.layout.projectDirectory.dir('migration/resolutions'))
-        inputs.dir(rootProject.layout.projectDirectory.dir('migration/reviewed'))
-        outputs.file(t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker"))
-        def markerFile = t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker")
-        t.doLast {
-            def marker = markerFile.get().asFile
-            marker.parentFile.mkdirs()
-            marker.text = legacyCommitValue
+// Incremental up-to-date support only pays off in environments that actually
+// re-run verification repeatedly against the legacy sources (local dev). On
+// cold CI runners the legacy checkout is absent, every task would be skipped
+// by the onlyIf guard anyway, and hashing the tracked artifact directories for
+// all migration tasks would add pure overhead — so the inputs/outputs are
+// declared only when the legacy sources are present.
+if (new File(legacyReferenceDir, 'src').isDirectory()) {
+    tasks.withType(JavaExec).configureEach { t ->
+        if (t.name in migrationExecTasks) {
+            inputs.property('legacyReferenceCommit', legacyCommitValue)
+            inputs.files(legacyReferenceDir)
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/generated'))
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/resolutions'))
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/reviewed'))
+            outputs.file(t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker"))
+            def markerFile = t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker")
+            t.doLast {
+                def marker = markerFile.get().asFile
+                marker.parentFile.mkdirs()
+                marker.text = legacyCommitValue
+            }
         }
     }
 }
