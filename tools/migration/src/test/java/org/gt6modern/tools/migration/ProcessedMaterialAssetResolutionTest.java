@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -29,6 +30,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution 040 to the 24 exact D081 processed-form texture assets. */
 class ProcessedMaterialAssetResolutionTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
     private static final String BATCH_ID = "040-t128-assets-material-processed";
     private static final String LEGACY_COMMIT =

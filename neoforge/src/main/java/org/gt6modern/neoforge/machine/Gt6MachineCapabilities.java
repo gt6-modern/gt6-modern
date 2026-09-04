@@ -23,6 +23,20 @@ public final class Gt6MachineCapabilities {
             CrusherBlockEntity::itemHandler
         );
         event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
+            ),
+            MachineBlockEntity::itemHandler
+        );
+        event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
+            ),
+            MachineBlockEntity::fluidHandler
+        );
+        event.registerBlockEntity(
             Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.BRONZE_STEAM_ENGINE.get(),
             BronzeSteamEngineBlockEntity::fluidHandler
@@ -76,6 +90,13 @@ public final class Gt6MachineCapabilities {
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
             CrusherBlockEntity::nativeEnergyHandler
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
+            ),
+            MachineBlockEntity::nativeEnergyHandler
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,

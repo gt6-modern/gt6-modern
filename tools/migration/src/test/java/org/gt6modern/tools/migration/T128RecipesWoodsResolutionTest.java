@@ -185,6 +185,7 @@ class T128RecipesWoodsResolutionTest {
 
     @Test
     void legacyGatesAndWoodDictionaryYieldSemanticsRemainVisible() throws IOException {
+        LegacyReferenceAvailability.assumePresent();
         String source = Files.readString(root.resolve(LEGACY_SOURCE), StandardCharsets.UTF_8);
         assertTrue(source.contains("if (MD.FR.mLoaded)"));
         assertTrue(source.contains("if (IL.RC_Tie_Wood.exists())"));

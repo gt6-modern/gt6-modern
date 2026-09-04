@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static java.util.Map.entry;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -32,6 +33,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution 039 to the exact byte-identical, production-used T110 item templates. */
 class MaterialBaseAssetResolutionLedgerTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
     private static final String BATCH_ID = "039-t128-assets-material-base";
     private static final String LEGACY_COMMIT =

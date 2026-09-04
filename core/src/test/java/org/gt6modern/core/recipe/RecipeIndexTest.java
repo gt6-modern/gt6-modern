@@ -253,6 +253,33 @@ class RecipeIndexTest {
         }
     }
 
+    @Test
+    void familyAwareLookupSkipsAnEarlierRecipeFromTheWrongEnergyFamily() {
+        ProcessingRecipe kinetic = generalized("crusher/z_kinetic", 8);
+        ProcessingRecipe electric = ProcessingRecipe.generalized(
+            RecipeId.gt6Modern("crusher/a_electric"),
+            kinetic.recipeMapId(),
+            kinetic.itemInputs(),
+            kinetic.outputs(),
+            kinetic.outputChances(),
+            kinetic.fluidInputs(),
+            kinetic.fluidOutputs(),
+            kinetic.durationTicks(),
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 8),
+            kinetic.specialValue(),
+            kinetic.flags()
+        );
+        RecipeIndex index = new RecipeIndex(List.of(electric, kinetic));
+
+        assertEquals(kinetic, index.find(
+            StarterRecipeMaps.CRUSHER,
+            List.of(kinetic.input()),
+            List.of(),
+            StarterEnergyTypes.KINETIC_PUSH,
+            8
+        ).orElseThrow());
+    }
+
     private static MaterialFormVariant ironOreVariant() {
         return new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE);
     }

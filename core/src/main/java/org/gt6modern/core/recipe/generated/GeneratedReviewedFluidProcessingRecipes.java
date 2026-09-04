@@ -24,7 +24,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:heavy_water"), 1000)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:tritiated_water"), 100)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 64)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("centrifuge/semiheavy_water"),
@@ -33,7 +33,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:semiheavy_water"), 1000)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:heavy_water"), 100), new FluidVolume(FluidId.parse("gt6modern:tritiated_water"), 10)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 64)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("centrifuge/uf6_enrichment"),
@@ -42,7 +42,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:uranium_hexafluoride"), 7000)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:uranium_238_hexafluoride"), 5000), new FluidVolume(FluidId.parse("gt6modern:uranium_235_hexafluoride"), 2000)),
                 120,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 512)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 512)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("centrifuge/watergeothermal"),
@@ -51,7 +51,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:watergeothermal"), 50000)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:semiheavy_water"), 100), new FluidVolume(FluidId.parse("gt6modern:heavy_water"), 10), new FluidVolume(FluidId.parse("gt6modern:tritiated_water"), 1)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 64)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("drying/potion_mineralwater"),
@@ -60,7 +60,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_mineralwater"), 10)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
                 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("drying/spectral_dew"),
@@ -69,7 +69,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:spectral_dew"), 10)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
                 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("drying/watergeothermal"),
@@ -78,7 +78,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:watergeothermal"), 25)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 20)),
                 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/potion_awkward_to_potion_weakness"),
@@ -1095,7 +1095,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:molten_copper"), 1)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:molten_annealed_copper"), 1)),
                 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("smelter/molten_iron_to_wrought_iron"),
@@ -1104,7 +1104,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:molten_iron"), 1)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:molten_wrought_iron"), 1)),
                 16,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("steam_cracking/butane"),
@@ -1113,7 +1113,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:steam"), 1000), new FluidVolume(FluidId.parse("gt6modern:butane"), 100)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 5), new FluidVolume(FluidId.parse("gt6modern:methane"), 9), new FluidVolume(FluidId.parse("gt6modern:ethylene"), 78), new FluidVolume(FluidId.parse("gt6modern:propylene"), 3)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("steam_cracking/propane"),
@@ -1122,7 +1122,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:steam"), 1000), new FluidVolume(FluidId.parse("gt6modern:propane"), 100)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2), new FluidVolume(FluidId.parse("gt6modern:methane"), 27), new FluidVolume(FluidId.parse("gt6modern:ethylene"), 42), new FluidVolume(FluidId.parse("gt6modern:propylene"), 19)),
                 64,
-                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             )
         );
     }

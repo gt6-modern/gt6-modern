@@ -18,6 +18,7 @@ import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.junit.jupiter.api.Test;
 
@@ -62,8 +63,59 @@ class MachineBlockEntityTest {
         // Buffer content is persisted via PacketEnergyNbt; the restored shell admits the
         // same remaining room as the donor shell and keeps the schema version.
         assertTrue(tag.contains("gt6modern_machine"));
-        assertEquals(1, tag.getCompound("gt6modern_machine").getInt("schema_version"));
+        assertEquals(2, tag.getCompound("gt6modern_machine").getInt("schema_version"));
         assertEquals(roomAfterReceive, probeRoom(restored));
+    }
+
+    @Test
+    void everyBasicProcessingCatalogRowBuildsSharedStorageAndNativeEnergyEndpoints() {
+        List<MachineCatalogEntry> entries = MachineCatalog.loadDefault()
+            .ofFamily(MachineFamily.BASIC_PROCESSING);
+
+        assertEquals(247, entries.size());
+        for (MachineCatalogEntry entry : entries) {
+            MachineBlockEntity entity = entity(entry);
+            assertNotNull(entity.basicProcessing(), entry.id().toString());
+            assertNotNull(entity.itemHandler(net.minecraft.core.Direction.UP), entry.id().toString());
+            assertNotNull(entity.itemHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
+            assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.UP), entry.id().toString());
+            assertNotNull(entity.fluidHandler(net.minecraft.core.Direction.DOWN), entry.id().toString());
+            assertNotNull(entity.nativeEnergyHandler(null), entry.id().toString());
+        }
+    }
+
+    @Test
+    void basicProcessingSchemaTwoRoundTripsAndRealSchemaOneDropsMismatchedPlaceholderEnergy() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20021).getFirst();
+        MachineBlockEntity donor = entity(entry);
+        donor.nativeEnergyHandler(null).receive(new EnergyPacket(
+            org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH, -32, 1
+        ), false);
+        CompoundTag current = new CompoundTag();
+        donor.saveAdditional(current, registries());
+        assertEquals(2, current.getCompound("gt6modern_machine").getInt("schema_version"));
+        assertTrue(current.getCompound("gt6modern_machine").contains("basic_processing"));
+
+        MachineBlockEntity restored = entity(entry);
+        restored.loadAdditional(current, registries());
+        assertEquals(donor.basicProcessing().energyBuffer().snapshot(),
+            restored.basicProcessing().energyBuffer().snapshot());
+
+        CompoundTag schemaOne = current.copy();
+        schemaOne.getCompound("gt6modern_machine").putInt("schema_version", 1);
+        schemaOne.getCompound("gt6modern_machine").remove("basic_processing");
+        CompoundTag legacyEnergy = schemaOne.getCompound("gt6modern_machine")
+            .getCompound("energy");
+        legacyEnergy.putString("energy_type", "gt6modern:heat");
+        legacyEnergy.putLong("stored_units", 32);
+        legacyEnergy.putInt("last_sign", 1);
+        MachineBlockEntity migrated = entity(entry);
+        migrated.loadAdditional(schemaOne, registries());
+        assertEquals(org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH,
+            migrated.basicProcessing().energyBuffer().snapshot().energyType());
+        assertEquals(0, migrated.basicProcessing().energyBuffer().storedUnits(),
+            "schema-1 heat placeholder energy must not convert into KU");
+        assertEquals(ProcessingPhase.IDLE, migrated.basicProcessing().state().phase());
     }
 
     @Test

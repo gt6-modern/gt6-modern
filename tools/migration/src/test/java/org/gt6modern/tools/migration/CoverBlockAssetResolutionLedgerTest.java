@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.tools.migration;
 
+import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -26,6 +27,11 @@ import org.junit.jupiter.api.Test;
 
 /** Locks resolution 038 to the 26 production-used, byte-identical cover surface assets. */
 class CoverBlockAssetResolutionLedgerTest {
+
+    @BeforeAll
+    static void requireLegacyReferenceSources() {
+        LegacyReferenceAvailability.assumePresent();
+    }
     private static final Path ROOT = Path.of(System.getProperty("gt6modern.repoRoot"));
     private static final String BATCH_ID = "038-t128-assets-cover-blocks";
     private static final String DECISION = "D047";
