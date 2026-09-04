@@ -6,9 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.machine.ProcessingPhase;
 import org.gt6modern.core.machine.ProcessingStateMachine;
 import org.gt6modern.core.machine.ProcessingTickEvent;
@@ -114,11 +116,17 @@ class CrusherStorageAdapterTest {
 
     @Test
     void generalizedMultiOutputRecipeIsRejectedWithoutConsumingInput() {
-        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        ProcessingRecipe gold = StarterProcessingRecipes.GOLD_ORE;
+        CrusherInventory inventory = new CrusherInventory(
+            stack -> stack.is(Items.GOLD_ORE)
+                ? Optional.of(new MaterialFormStack(gold.input().variant(), stack.getCount()))
+                : Optional.empty(),
+            () -> { }
+        );
         inventory.inputView().insertItem(0, new ItemStack(Items.GOLD_ORE), false);
         ProcessingStateMachine machine = new ProcessingStateMachine();
 
-        assertFalse(storage(inventory).tryStart(machine, StarterProcessingRecipes.GOLD_ORE));
+        assertFalse(storage(inventory).tryStart(machine, gold));
 
         assertEquals(ProcessingPhase.IDLE, machine.state().phase());
         assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());

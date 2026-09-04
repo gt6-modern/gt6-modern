@@ -251,8 +251,9 @@ class GeneratedStarterResourcesTest {
         // Tiger-Eye-A adds 33 bilingual material, form and carrier keys.
         // Amazonite/Opal add 22 bilingual material, form and carrier keys.
         // P12-F02 publishes dustDiv72 plus the reviewed ore-byproduct/reagent
-        // material forms, adding 326 bilingual canonical keys.
-        int expected = 7_019 + 326
+        // material forms, adding 326 bilingual canonical keys, then one
+        // direct Cinnabar gem key required by Gold's reviewed chance output.
+        int expected = 7_019 + 326 + 1
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
