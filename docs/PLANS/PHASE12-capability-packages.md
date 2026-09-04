@@ -65,7 +65,7 @@
 | ID | 能力与整包验收边界 | 当前状态 | 当前证据/剩余边界 |
 |---|---|---|---|
 | P12-F01 | 通用配方值模型、旧版提取器、reviewed batch 生成管线和 provenance | `COMPLETE_ON_MAIN` | T127F 批 A/B 及既有生成器已建立；不代表配方内容完成 |
-| P12-F02 | 矿石处理完整链：ore/crushed/purified/centrifuged/dust/by-product | `PARTIAL` | 分支候选已用 8 个 reviewed profile 生成 316 条 Crusher/Shredder/Sluice/Centrifuge/Bath 配方，并将 resolution 007 的 F02 自有条目全部裁定为 MIGRATED；focused、ledger、完整 test/build、verifier 与双次零写入 datagen 已通过。仍须完成与 E03 的一次性组合验证及独立审查；PR 未合并，main 状态不变 |
+| P12-F02 | 矿石处理完整链：ore/crushed/purified/centrifuged/dust/by-product | `PARTIAL` | 分支候选已用 8 个 reviewed profile 生成 316 条 Crusher/Shredder/Sluice/Centrifuge/Bath 配方，并将 resolution 007 的 F02 自有条目全部裁定为 MIGRATED；focused、ledger、完整 test/build、verifier、双次零写入 datagen，以及与已合并 P12-E03 head `d5e9d0bd` 的一次性组合 test/build 均已通过。仍须完成独立审查；P12-F02 PR 未合并，main 状态不变 |
 | P12-F03 | 化学、流体、离心、电解、蒸馏、发酵和高炉类处理域 | `PARTIAL` | T127F 化学流体批及部分开放 PR 有证据；完整 map/消费者未闭合 |
 | P12-F04 | 成型、热加工、合金、木材、挤压和 vanilla 改写域 | `PARTIAL` | 既有 reviewed batches/裁定存在；未形成完整可执行域 |
 | P12-F05 | 食物、作物、药水和生物材料处理域 | `PARTIAL` | PR #118/#120 等提供部分实现/审计；未审核条目不能算完成 |

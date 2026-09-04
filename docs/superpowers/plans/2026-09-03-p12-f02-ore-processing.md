@@ -410,19 +410,31 @@ semantic-coverage digest 为
 `f37c06d65596ca2b0e6282078f459c0249d3b0ff008df77a210e50dcc7db9aa8`；
 连续两次 datagen 均报告 `written: 0`，且 `git diff --check` 无输出。
 
-- [ ] **步骤 5：一次性组合验证 PR #159**
+- [x] **步骤 5：一次性组合验证 PR #159**
 
 在远端临时 integration branch/worktree 合并当前 P12-F02 head 与 `origin/agent/codex-sol/p12-e03-basic-processing`，不推送、不写回任一源分支。添加或运行临时测试，证明至少一个 Crusher、Sluice、Centrifuge 和 Shredder 配方能被 `BasicProcessingPlanner` 找到并执行完整事务；验证结束删除该临时 branch/worktree，不删除 Gradle 持久缓存。
 
-预期：组合 `test` 与 `build` 通过；源分支 SHA 不变；PR #159 仍 OPEN、未合并。
+预期（制定计划时）：组合 `test` 与 `build` 通过；源分支 SHA 不变；不修改或合并 PR #159。
 
-- [ ] **步骤 6：提交文档/ledger 并立即推送**
+实测：开始组合验证前，PR #159 已由外部于 2026-09-04 02:23 UTC 合并；
+本任务未修改或合并它。一次性组合树精确使用 P12-F02 `f0a63de4` 与
+P12-E03/PR #159 原 head `d5e9d0bd`，重新生成两边共享的 reviewed-content
+与 semantic-coverage 产物。临时测试证明 Crusher、Shredder、Sluice、
+Centrifuge 各一条代表配方均可被 `RecipeIndex` 找到，经
+`BasicProcessingPlanner` 规划并由 `BasicProcessingRuntime` 跑到
+`COMPLETED`；focused test、完整 `test`（52 秒）及独立 `build`（22 秒）
+全部 `BUILD SUCCESSFUL`。两个源 SHA 均未变化，也没有推送组合分支；
+临时测试、分支和 worktree 已删除。
+
+- [x] **步骤 6：提交文档/ledger 并立即推送**
 
 提交信息：
 
 ```text
 docs(P12-F02): close ore processing migration evidence
 ```
+
+已提交并推送：`f0a63de4`。
 
 - [ ] **步骤 7：独立审查并逐项处理发现**
 
