@@ -14,6 +14,7 @@ public final class MaterialTags {
     public static final MaterialTag ORE_PROCESSING =
         MaterialTag.gt6Modern("forms/ore_processing");
     public static final MaterialTag DUST_FORMS = MaterialTag.gt6Modern("forms/dust");
+    public static final MaterialTag GEM_FORMS = MaterialTag.gt6Modern("forms/gem");
     public static final MaterialTag INGOT_FORMS = MaterialTag.gt6Modern("forms/ingot");
     public static final MaterialTag DECOMPOSABLE =
         MaterialTag.gt6Modern("processing/decomposable");

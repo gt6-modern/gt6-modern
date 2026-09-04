@@ -977,7 +977,7 @@ public final class LargeVeinMaterials {
         MaterialId.gt6Modern("cinnabar"),
         new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
         new RgbaColor(150, 0, 0, 255),
-        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
+        Set.of(MaterialTags.ORE_FORMS, MaterialTags.ORE_PROCESSING, MaterialTags.DUST_FORMS, MaterialTags.GEM_FORMS, MaterialTags.MORTAR_GRINDABLE),
         List.of(
             new MaterialComponent(MaterialId.gt6Modern("mercury"), 1),
             new MaterialComponent(MaterialId.gt6Modern("sulfur"), 1)

@@ -105,6 +105,28 @@ class OreProcessingResolutionLedgerTest {
     }
 
     @Test
+    void baseGameAndGtOwnedSiftingRowsRemainWithTheSharedRecipePackage() throws IOException {
+        JsonObject ledger = loadLedger();
+        for (int line : new int[] {224, 225, 242, 254, 264, 267, 271, 272, 273, 274}) {
+            JsonObject entry = entryAtLine(ledger, line);
+            assertEquals("PARTIALLY_MIGRATED", entry.get("resolution").getAsString(),
+                "Loader_Recipes_Ores.java:" + line);
+            assertEquals(
+                "P12-F08/shared-handler-or-alternate-processing",
+                entry.get("decision").getAsString(),
+                "Loader_Recipes_Ores.java:" + line
+            );
+        }
+
+        for (int line : new int[] {193, 223, 243, 279}) {
+            JsonObject entry = entryAtLine(ledger, line);
+            assertEquals("PHASE_13_COMPAT", entry.get("resolution").getAsString(),
+                "Loader_Recipes_Ores.java:" + line);
+            assertTrue(entry.get("decision").getAsString().startsWith("PHASE_13_COMPAT/"));
+        }
+    }
+
+    @Test
     void decisionSummaryMatchesEveryEntry() throws IOException {
         JsonObject ledger = loadLedger();
         Map<String, Integer> actual = new HashMap<>();
@@ -122,6 +144,20 @@ class OreProcessingResolutionLedgerTest {
 
     private static JsonArray entries(JsonObject ledger) {
         return ledger.getAsJsonArray("entries");
+    }
+
+    private static JsonObject entryAtLine(JsonObject ledger, int line) {
+        String anchor = "loader_recipes_ores.java-" + line + "-";
+        JsonObject match = null;
+        for (var element : entries(ledger)) {
+            JsonObject entry = element.getAsJsonObject();
+            if (entry.get("sourceEntryKey").getAsString().contains(anchor)) {
+                assertNull(match, "multiple entries at Loader_Recipes_Ores.java:" + line);
+                match = entry;
+            }
+        }
+        assertNotNull(match, "missing Loader_Recipes_Ores.java:" + line);
+        return match;
     }
 
     private static JsonObject loadLedger() throws IOException {

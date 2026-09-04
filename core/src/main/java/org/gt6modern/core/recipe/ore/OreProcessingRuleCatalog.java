@@ -4,8 +4,10 @@ package org.gt6modern.core.recipe.ore;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
@@ -43,6 +45,7 @@ public final class OreProcessingRuleCatalog {
     private static final FluidId MERCURY = FluidId.gt6Modern("mercury");
     private static final FluidId MINERAL_WATER = FluidId.gt6Modern("potion_mineralwater");
     private static final FluidId SPECTRAL_DEW = FluidId.gt6Modern("spectral_dew");
+    private static final MaterialId CINNABAR = MaterialId.gt6Modern("cinnabar");
     private static final List<FluidId> WATER_FAMILY = List.of(
         StarterFluids.WATER,
         MINERAL_WATER,
@@ -121,8 +124,19 @@ public final class OreProcessingRuleCatalog {
             }
             Material source = requireMaterial(materials, profile.materialId(), "profile material");
             requireContentForm(content, source.id(), "ore");
+            Material pulverTarget = requireMaterial(
+                materials,
+                profile.pulverTargetMaterial(),
+                "pulver target"
+            );
+            if (!profile.pulverTargetAmount().equals(MaterialAmount.ONE_WHOLE)) {
+                throw new IllegalArgumentException(
+                    "Shredder pulver target must be exactly one whole material unit: "
+                        + source.id()
+                );
+            }
             putCandidate(recipes, crusher(profile, source, materials, forms, content));
-            expandShredder(recipes, source, forms, content);
+            expandShredder(recipes, source, pulverTarget, forms, content);
             List<Material> byproducts = requireByproducts(profile, source, materials);
             expandSluice(recipes, source, byproducts, forms, content, fluids);
             expandCentrifuge(recipes, profile, source, byproducts, forms, content, fluids);
@@ -137,6 +151,7 @@ public final class OreProcessingRuleCatalog {
                 fluids
             );
         }
+        validateUniqueInputSignatures(recipes.values());
         return List.copyOf(recipes.values());
     }
 
@@ -183,19 +198,33 @@ public final class OreProcessingRuleCatalog {
             Math.multiplyExact(128L, primaryOutputCount),
             Math.max(1L, Math.addExact((long) profile.toolQuality(), 1L))
         );
-        return new ProcessingRecipe(
+        List<MaterialFormStack> outputs = new ArrayList<>();
+        outputs.add(stack(target, outputForm, outputCount, forms, content));
+        List<Integer> chances = null;
+        if (profile.byproducts().contains(CINNABAR)) {
+            Material cinnabar = requireMaterial(materials, CINNABAR, "Crusher Cinnabar byproduct");
+            outputs.add(stack(cinnabar, "gem", 1, forms, content));
+            chances = List.of(ProcessingRecipe.FULL_CHANCE, 500);
+        }
+        return ProcessingRecipe.generalized(
             RecipeId.gt6Modern("crusher/" + path(source.id()) + "_ore"),
             StarterRecipeMaps.CRUSHER,
-            stack(source, "ore", 1, forms, content),
-            List.of(stack(target, outputForm, outputCount, forms, content)),
+            List.of(RecipeItemInput.of(stack(source, "ore", 1, forms, content))),
+            outputs,
+            chances,
+            List.of(),
+            List.of(),
             duration,
-            new org.gt6modern.core.recipe.KineticPowerRequirement(PROCESSING_POWER)
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, PROCESSING_POWER),
+            ProcessingRecipe.NO_SPECIAL_VALUE,
+            RecipeFlags.LEGACY_DEFAULTS
         );
     }
 
     private static void expandShredder(
         TreeMap<RecipeId, ProcessingRecipe> recipes,
         Material material,
+        Material pulverTarget,
         MaterialFormRegistry forms,
         CompleteContentCatalog content
     ) {
@@ -203,7 +232,7 @@ public final class OreProcessingRuleCatalog {
         for (ShredderRule rule : SHREDDER_RULES) {
             MaterialFormStack input = stack(material, rule.inputForm(), 1, forms, content);
             List<MaterialFormStack> outputs = rule.outputForms().stream()
-                .map(form -> stack(material, form, 1, forms, content))
+                .map(form -> stack(pulverTarget, form, 1, forms, content))
                 .toList();
             ProcessingRecipe recipe = ProcessingRecipe.generalized(
                 RecipeId.gt6Modern(
@@ -755,6 +784,25 @@ public final class OreProcessingRuleCatalog {
         }
     }
 
+    private static void validateUniqueInputSignatures(
+        Collection<ProcessingRecipe> recipes
+    ) {
+        Map<RecipeInputSignature, RecipeId> owners = new HashMap<>();
+        for (ProcessingRecipe recipe : recipes) {
+            RecipeInputSignature signature = new RecipeInputSignature(
+                recipe.recipeMapId(),
+                recipe.itemInputs(),
+                recipe.fluidInputs()
+            );
+            RecipeId existing = owners.putIfAbsent(signature, recipe.id());
+            if (existing != null && !existing.equals(recipe.id())) {
+                throw new IllegalArgumentException(
+                    "Duplicate full input signature: " + existing + " and " + recipe.id()
+                );
+            }
+        }
+    }
+
     private static String path(MaterialId id) {
         return id.value().path();
     }
@@ -766,6 +814,17 @@ public final class OreProcessingRuleCatalog {
     private record ShredderRule(String inputForm, List<String> outputForms) {
         private ShredderRule {
             outputForms = List.copyOf(outputForms);
+        }
+    }
+
+    private record RecipeInputSignature(
+        RecipeMapId recipeMapId,
+        List<RecipeItemInput> itemInputs,
+        List<FluidVolume> fluidInputs
+    ) {
+        private RecipeInputSignature {
+            itemInputs = List.copyOf(itemInputs);
+            fluidInputs = List.copyOf(fluidInputs);
         }
     }
 }

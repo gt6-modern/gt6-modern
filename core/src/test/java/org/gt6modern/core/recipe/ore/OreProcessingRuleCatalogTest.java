@@ -65,6 +65,17 @@ class OreProcessingRuleCatalogTest {
     }
 
     @Test
+    void goldCrusherKeepsTheLegacyFivePercentCinnabarGemByproduct() {
+        ProcessingRecipe gold = require(expand(PROFILES), "crusher/gold_ore");
+
+        assertEquals(List.of("gold", "cinnabar"), outputMaterials(gold));
+        assertEquals(List.of("crushed", "gem"), outputForms(gold));
+        assertEquals(List.of(2L, 1L), outputCounts(gold));
+        assertEquals(List.of(10_000, 500), gold.outputChances());
+        assertTrue(gold.hasChanceOutputs());
+    }
+
+    @Test
     void shredderRulesKeepLegacySlotsExactAndConserveMaterial() {
         List<ProcessingRecipe> recipes = expand(PROFILES);
 
@@ -125,6 +136,51 @@ class OreProcessingRuleCatalogTest {
     }
 
     @Test
+    void shredderUsesTheReviewedPulverTargetMaterial() {
+        OreProcessingProfile targeted = copyWithPulver(
+            profile("copper"),
+            MaterialId.gt6Modern("iron"),
+            MaterialAmount.ONE_WHOLE
+        );
+
+        ProcessingRecipe recipe = require(
+            expand(List.of(targeted), List.of(), CompleteContentCatalog.loadDefault()),
+            "shredder/copper_crushed"
+        );
+        assertEquals(List.of("iron", "iron", "iron"), outputMaterials(recipe));
+    }
+
+    @Test
+    void rejectsMissingPulverTargetMaterial() {
+        OreProcessingProfile targeted = copyWithPulver(
+            profile("copper"),
+            MaterialId.gt6Modern("missing_pulver_target"),
+            MaterialAmount.ONE_WHOLE
+        );
+
+        IllegalArgumentException failure = assertThrows(
+            IllegalArgumentException.class,
+            () -> expand(List.of(targeted), List.of(), CompleteContentCatalog.loadDefault())
+        );
+        assertTrue(failure.getMessage().contains("missing_pulver_target"));
+    }
+
+    @Test
+    void rejectsUnsupportedNonWholePulverTargetAmount() {
+        OreProcessingProfile targeted = copyWithPulver(
+            profile("copper"),
+            MaterialId.gt6Modern("copper"),
+            MaterialAmount.ofWholeFraction(3, 2)
+        );
+
+        IllegalArgumentException failure = assertThrows(
+            IllegalArgumentException.class,
+            () -> expand(List.of(targeted), List.of(), CompleteContentCatalog.loadDefault())
+        );
+        assertTrue(failure.getMessage().contains("one whole material unit"));
+    }
+
+    @Test
     void rejectsReviewedRecipeThatConflictsWithExpandedSemantics() {
         ProcessingRecipe copper = GeneratedReviewedProcessingRecipes.all().stream()
             .filter(recipe -> recipe.id().equals(RecipeId.gt6Modern("crusher/copper_ore")))
@@ -148,6 +204,32 @@ class OreProcessingRuleCatalogTest {
         );
         assertTrue(failure.getMessage().contains("Conflicting reviewed recipe"));
         assertTrue(failure.getMessage().contains("crusher/copper_ore"));
+    }
+
+    @Test
+    void rejectsDifferentRecipeIdsWithTheSameMapAndCompleteInputs() {
+        ProcessingRecipe copper = GeneratedReviewedProcessingRecipes.all().stream()
+            .filter(recipe -> recipe.id().equals(RecipeId.gt6Modern("crusher/copper_ore")))
+            .findFirst()
+            .orElseThrow();
+        ProcessingRecipe ambiguous = new ProcessingRecipe(
+            RecipeId.gt6Modern("crusher/alternate_copper_ore"),
+            copper.recipeMapId(),
+            copper.input(),
+            copper.outputs(),
+            copper.durationTicks(),
+            copper.requiredPower()
+        );
+        List<ProcessingRecipe> reviewed = new ArrayList<>(GeneratedReviewedProcessingRecipes.all());
+        reviewed.add(ambiguous);
+
+        IllegalArgumentException failure = assertThrows(
+            IllegalArgumentException.class,
+            () -> expand(PROFILES, reviewed, CompleteContentCatalog.loadDefault())
+        );
+        assertTrue(failure.getMessage().contains("Duplicate full input signature"));
+        assertTrue(failure.getMessage().contains("crusher/copper_ore"));
+        assertTrue(failure.getMessage().contains("crusher/alternate_copper_ore"));
     }
 
     @Test
@@ -534,7 +616,7 @@ class OreProcessingRuleCatalogTest {
         assertEquals(MaterialId.gt6Modern(sourceMaterial), recipe.input().variant().materialId());
         assertEquals("ore", recipe.input().variant().formId().value().path());
         assertEquals(1, recipe.input().itemCount());
-        assertEquals(1, recipe.outputs().size());
+        assertFalse(recipe.outputs().isEmpty());
         assertEquals(MaterialId.gt6Modern(outputMaterial),
             recipe.outputs().getFirst().variant().materialId());
         assertEquals("crushed", recipe.outputs().getFirst().variant().formId().value().path());
@@ -615,6 +697,27 @@ class OreProcessingRuleCatalogTest {
             amount,
             source.pulverTargetMaterial(),
             source.pulverTargetAmount(),
+            source.oreMultiplier(),
+            source.oreProcessingMultiplier(),
+            source.toolQuality(),
+            source.byproducts(),
+            source.specialWashes(),
+            source.sourceEntryKey(),
+            source.legacyProvenance()
+        );
+    }
+
+    private static OreProcessingProfile copyWithPulver(
+        OreProcessingProfile source,
+        MaterialId target,
+        MaterialAmount amount
+    ) {
+        return new OreProcessingProfile(
+            source.materialId(),
+            source.crushingTargetMaterial(),
+            source.crushingTargetAmount(),
+            target,
+            amount,
             source.oreMultiplier(),
             source.oreProcessingMultiplier(),
             source.toolQuality(),

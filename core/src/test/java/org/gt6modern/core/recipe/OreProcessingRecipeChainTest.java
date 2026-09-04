@@ -35,8 +35,20 @@ class OreProcessingRecipeChainTest {
     }
 
     @Test
-    void everyCrusherOutputIsGuaranteedLegacyChanceSemantics() {
+    void goldCrusherKeepsTheLegacyCinnabarGemChance() {
+        ProcessingRecipe gold = require("crusher/gold_ore");
+        assertEquals(2, gold.outputs().size());
+        assertEquals("gt6modern:cinnabar",
+            gold.outputs().get(1).variant().materialId().toString());
+        assertEquals("gt6modern:gem", gold.outputs().get(1).variant().formId().toString());
+        assertEquals(1, gold.outputs().get(1).itemCount());
+        assertEquals(List.of(10_000, 500), gold.outputChances());
+        assertTrue(gold.hasChanceOutputs());
+
         for (ProcessingRecipe recipe : crusherRecipes()) {
+            if (recipe.equals(gold)) {
+                continue;
+            }
             assertFalse(recipe.hasChanceOutputs(), recipe.id().toString());
             for (int index = 0; index < recipe.outputs().size(); index++) {
                 assertEquals(
@@ -102,7 +114,7 @@ class OreProcessingRecipeChainTest {
             recipe.input().variant().materialId().toString());
         assertEquals("gt6modern:ore", recipe.input().variant().formId().toString());
         assertEquals(1, recipe.input().itemCount());
-        assertEquals(1, recipe.outputs().size());
+        assertFalse(recipe.outputs().isEmpty());
         assertEquals("gt6modern:" + outputMaterial,
             recipe.outputs().getFirst().variant().materialId().toString());
         assertEquals("gt6modern:" + outputForm,

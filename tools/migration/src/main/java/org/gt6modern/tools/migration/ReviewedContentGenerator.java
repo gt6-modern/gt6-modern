@@ -84,13 +84,13 @@ public final class ReviewedContentGenerator {
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
         "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
-        "hematite"
+        "hematite", "cinnabar"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
         "ore", "crushed", "crushed_tiny", "crushed_purified", "crushed_purified_tiny",
         "crushed_centrifuged", "crushed_centrifuged_tiny",
-        "dust", "small_dust", "tiny_dust", "ingot", "nugget"
+        "dust", "small_dust", "tiny_dust", "gem", "ingot", "nugget"
     );
     private static final Pattern SYMBOL = Pattern.compile("[A-Z][a-z]?");
     private static final Pattern PLACEHOLDER = Pattern.compile("%\\d+\\$[a-zA-Z]");
@@ -473,6 +473,19 @@ public final class ReviewedContentGenerator {
             }
             validateStack(recipe.input(), generalizedMaterials);
             recipe.outputs().forEach(stack -> validateStack(stack, generalizedMaterials));
+            if (recipe.outputChances().size() != recipe.outputs().size()) {
+                throw new IllegalArgumentException(
+                    "Reviewed recipe chance count must match output count: " + recipe.modernId()
+                );
+            }
+            for (int chance : recipe.outputChances()) {
+                if (chance < 0 || chance > 10_000) {
+                    throw new IllegalArgumentException(
+                        "Reviewed recipe chance must be within [0, 10000]: "
+                            + recipe.modernId()
+                    );
+                }
+            }
         }
 
         Set<String> fluidRecipeIds = new HashSet<>();
@@ -657,7 +670,7 @@ public final class ReviewedContentGenerator {
 
     private static void validateStack(StackDef stack, Set<String> materials) {
         if (!materials.contains(stack.material()) || stack.count() <= 0
-                || !Set.of("ore", "crushed", "dust", "small_dust", "tiny_dust", "ingot", "nugget")
+                || !Set.of("ore", "crushed", "dust", "small_dust", "tiny_dust", "gem", "ingot", "nugget")
                     .contains(stack.form())) {
             throw new IllegalArgumentException("Invalid recipe stack: " + stack);
         }
@@ -741,9 +754,12 @@ public final class ReviewedContentGenerator {
             import org.gt6modern.core.material.MaterialId;
             import org.gt6modern.core.material.MaterialRegistry;
             import org.gt6modern.core.material.StarterMaterials;
-            import org.gt6modern.core.recipe.KineticPowerRequirement;
+            import org.gt6modern.core.energy.StarterEnergyTypes;
+            import org.gt6modern.core.recipe.EnergyRequirement;
             import org.gt6modern.core.recipe.ProcessingRecipe;
+            import org.gt6modern.core.recipe.RecipeFlags;
             import org.gt6modern.core.recipe.RecipeId;
+            import org.gt6modern.core.recipe.RecipeItemInput;
             import org.gt6modern.core.recipe.StarterRecipeMaps;
 
             public final class GeneratedReviewedProcessingRecipes {
@@ -757,17 +773,24 @@ public final class ReviewedContentGenerator {
             """);
         for (int index = 0; index < batch.recipes().size(); index++) {
             RecipeDef recipe = batch.recipes().get(index);
-            source.append("            new ProcessingRecipe(\n")
+            source.append("            ProcessingRecipe.generalized(\n")
                 .append("                RecipeId.gt6Modern(\"").append(recipe.modernId()).append("\"),\n")
                 .append("                StarterRecipeMaps.CRUSHER,\n")
-                .append("                ").append(stackJava(recipe.input())).append(",\n")
+                .append("                List.of(RecipeItemInput.of(")
+                .append(stackJava(recipe.input())).append(")),\n")
                 .append("                List.of(")
                 .append(recipe.outputs().stream().map(ReviewedContentGenerator::stackJava)
                     .reduce((left, right) -> left + ", " + right).orElseThrow())
                 .append("),\n")
+                .append("                List.of(")
+                .append(chancesJava(recipe.outputChances())).append("),\n")
+                .append("                List.of(),\n")
+                .append("                List.of(),\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
-                .append("                new KineticPowerRequirement(")
-                .append(recipe.kineticUnitsPerTick()).append(")\n            )")
+                .append("                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, ")
+                .append(recipe.kineticUnitsPerTick()).append("),\n")
+                .append("                ProcessingRecipe.NO_SPECIAL_VALUE,\n")
+                .append("                RecipeFlags.LEGACY_DEFAULTS\n            )")
                 .append(index + 1 == batch.recipes().size() ? "\n" : ",\n");
         }
         source.append("""
@@ -1507,6 +1530,7 @@ public final class ReviewedContentGenerator {
         String recipeMap,
         StackDef input,
         List<StackDef> outputs,
+        List<Integer> outputChances,
         long durationTicks,
         long kineticUnitsPerTick,
         Map<String, String> legacyProvenance
@@ -1671,12 +1695,21 @@ public final class ReviewedContentGenerator {
                     recipe.getAsJsonArray("outputs").forEach(output ->
                         outputs.add(stack(output.getAsJsonObject()))
                     );
+                    List<Integer> outputChances = new ArrayList<>();
+                    if (recipe.has("outputChances")) {
+                        recipe.getAsJsonArray("outputChances").forEach(chance ->
+                            outputChances.add(chance.getAsInt())
+                        );
+                    } else {
+                        outputs.forEach(output -> outputChances.add(10_000));
+                    }
                     recipes.add(new RecipeDef(
                         string(recipe, "sourceEntryKey"),
                         string(recipe, "modernId"),
                         string(recipe, "recipeMap"),
                         stack(recipe.getAsJsonObject("input")),
                         List.copyOf(outputs),
+                        List.copyOf(outputChances),
                         number(recipe, "durationTicks"),
                         number(recipe, "kineticUnitsPerTick"),
                         provenance(recipe)

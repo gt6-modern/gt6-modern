@@ -175,13 +175,17 @@
       "modernId": "crusher/gold_ore",
       "recipeMap": "crusher",
       "input": {"material": "gold", "form": "ore", "count": 1},
-      "outputs": [{"material": "gold", "form": "crushed", "count": 2}],
+      "outputs": [
+        {"material": "gold", "form": "crushed", "count": 2},
+        {"material": "cinnabar", "form": "gem", "count": 1}
+      ],
+      "outputChances": [10000, 500],
       "durationTicks": 384,
       "kineticUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D079: values locked from the T120-reviewed hand expansion of RecipeMapHandlerCrushing (128 ticks * output stack * max(1, toolQuality+1), 16 EUt against the KU/RU Crusher binding)",
+        "reviewBasis": "P12-F02 review correction: RecipeMapHandlerCrushing emits the two Gold crushed stacks plus one Cinnabar gem at 500/10000 because Gold lists Cinnabar as a byproduct; duration remains 128 ticks * first output stack * max(1, toolQuality+1) at 16 EUt",
         "legacyFile": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java",
-        "legacyLines": "78-137",
+        "legacyLines": "78-124",
         "registrationSite": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java:77",
         "recipeMapDeclaration": "legacy-reference/src/main/java/gregapi/data/RM.java:135"
       }

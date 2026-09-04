@@ -295,7 +295,7 @@ feat(P12-F02): add washing and separation ore rules
 
 - [x] **步骤 1：编写失败测试**
 
-在 `OreProcessingRuleCatalogTest` 增加三种 profile-gated 特殊路线：Gold/Mercury、Copper/Persulfate、Ilmenite/Firestone。测试明确断言其他五种材料不生成相应 Bath ID；所有 reagent material/fluid 和 water-family fluid 必须先由 catalog 解析。
+在 `OreProcessingRuleCatalogTest` 增加三种 profile-gated 特殊路线：Gold/Mercury、Copper/Persulfate、Ilmenite/Firestone。测试按每个 profile 实际声明的 `specialWashes` 逐项断言：未声明某种 wash 的材料不得生成对应 Bath ID；这也覆盖 Bauxite、Rutile 以及同时声明 Firestone/Mercury 的 Tin。所有 reagent material/fluid 和 water-family fluid 必须先由 catalog 解析。
 
 在 `OreProcessingRecipeChainTest` 断言 `StarterProcessingRecipes.all()` 含完整八材料链、没有重复 recipe ID 或重复 map+完整输入签名，且原四条 Crusher 对象仍可由公开常量找到。
 
@@ -383,6 +383,8 @@ feat(P12-F02): publish complete ore processing recipes
 ```
 
 预期：测试和两项 coverage 任务均通过，第二次 ledger 生成无 diff。
+
+已知边界：当前 `ProgressionReachabilityChecker` 只读取静态 reviewed batches 和 Bronze starter，不执行 `OreProcessingRuleCatalog` 的 316 条 profile 动态展开。因此现有 `progression-report.json` 仍是 P12-F09 收口前的静态子图报告，不能解读为当前完整配方图；本任务只记录该边界，不扩大到 P12-F09 的全图分析实现。
 
 - [x] **步骤 3：更新任务文档**
 

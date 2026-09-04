@@ -11,9 +11,12 @@ import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.MaterialRegistry;
 import org.gt6modern.core.material.StarterMaterials;
-import org.gt6modern.core.recipe.KineticPowerRequirement;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.recipe.EnergyRequirement;
 import org.gt6modern.core.recipe.ProcessingRecipe;
+import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
+import org.gt6modern.core.recipe.RecipeItemInput;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 
 public final class GeneratedReviewedProcessingRecipes {
@@ -24,37 +27,57 @@ public final class GeneratedReviewedProcessingRecipes {
         MaterialRegistry materials = StarterMaterials.createRegistry();
         MaterialFormRegistry forms = StarterMaterialForms.createRegistry();
         return List.of(
-            new ProcessingRecipe(
+            ProcessingRecipe.generalized(
                 RecipeId.gt6Modern("crusher/copper_ore"),
                 StarterRecipeMaps.CRUSHER,
-                stack(materials, forms, "copper", "ore", 1),
+                List.of(RecipeItemInput.of(stack(materials, forms, "copper", "ore", 1))),
                 List.of(stack(materials, forms, "copper", "crushed", 2)),
+                List.of(10000),
+                List.of(),
+                List.of(),
                 128,
-                new KineticPowerRequirement(16)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+                ProcessingRecipe.NO_SPECIAL_VALUE,
+                RecipeFlags.LEGACY_DEFAULTS
             ),
-            new ProcessingRecipe(
+            ProcessingRecipe.generalized(
                 RecipeId.gt6Modern("crusher/gold_ore"),
                 StarterRecipeMaps.CRUSHER,
-                stack(materials, forms, "gold", "ore", 1),
-                List.of(stack(materials, forms, "gold", "crushed", 2)),
+                List.of(RecipeItemInput.of(stack(materials, forms, "gold", "ore", 1))),
+                List.of(stack(materials, forms, "gold", "crushed", 2), stack(materials, forms, "cinnabar", "gem", 1)),
+                List.of(10000, 500),
+                List.of(),
+                List.of(),
                 384,
-                new KineticPowerRequirement(16)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+                ProcessingRecipe.NO_SPECIAL_VALUE,
+                RecipeFlags.LEGACY_DEFAULTS
             ),
-            new ProcessingRecipe(
+            ProcessingRecipe.generalized(
                 RecipeId.gt6Modern("crusher/iron_ore"),
                 StarterRecipeMaps.CRUSHER,
-                stack(materials, forms, "iron", "ore", 1),
+                List.of(RecipeItemInput.of(stack(materials, forms, "iron", "ore", 1))),
                 List.of(stack(materials, forms, "hematite", "crushed", 6)),
+                List.of(10000),
+                List.of(),
+                List.of(),
                 1152,
-                new KineticPowerRequirement(16)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+                ProcessingRecipe.NO_SPECIAL_VALUE,
+                RecipeFlags.LEGACY_DEFAULTS
             ),
-            new ProcessingRecipe(
+            ProcessingRecipe.generalized(
                 RecipeId.gt6Modern("crusher/tin_ore"),
                 StarterRecipeMaps.CRUSHER,
-                stack(materials, forms, "tin", "ore", 1),
+                List.of(RecipeItemInput.of(stack(materials, forms, "tin", "ore", 1))),
                 List.of(stack(materials, forms, "tin", "crushed", 2)),
+                List.of(10000),
+                List.of(),
+                List.of(),
                 128,
-                new KineticPowerRequirement(16)
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
+                ProcessingRecipe.NO_SPECIAL_VALUE,
+                RecipeFlags.LEGACY_DEFAULTS
             )
         );
     }

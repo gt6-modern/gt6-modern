@@ -52954,7 +52954,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 193 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 193 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -52968,7 +52968,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 194 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 194 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -52982,7 +52982,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 195 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 195 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -52996,7 +52996,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 196 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 196 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53010,7 +53010,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 197 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 197 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53024,7 +53024,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 198 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 198 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53038,7 +53038,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 199 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 199 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53052,7 +53052,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 200 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 200 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53066,7 +53066,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 201 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 201 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53080,7 +53080,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 202 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 202 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53094,7 +53094,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 203 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 203 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53108,7 +53108,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 204 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 204 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53122,7 +53122,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 205 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 205 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53136,7 +53136,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 206 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 206 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53150,7 +53150,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 207 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 207 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53164,7 +53164,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 208 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 208 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53178,7 +53178,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 209 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 209 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53192,7 +53192,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 210 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 210 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53206,7 +53206,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 211 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 211 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53220,7 +53220,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 212 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 212 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53234,7 +53234,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 213 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 213 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53248,7 +53248,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 214 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 214 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53262,7 +53262,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 215 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 215 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53276,7 +53276,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 216 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 216 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53290,7 +53290,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 217 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 217 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53304,7 +53304,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 218 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 218 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53318,7 +53318,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 219 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 219 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53332,7 +53332,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 220 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 220 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53346,7 +53346,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 221 (RM.Bath.addRecipe1).",
+      "evidence": "These Pyrotheum Bath rows emit optional Thermal Expansion or Immersive Engineering slag identities and remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 221 (RM.Bath.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53360,7 +53360,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 223 (RM.Sifting.addRecipe1).",
+      "evidence": "This Sifting row exists only for an optional external-mod input identity. Legacy call: loader_recipes_ores.java line 223 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53371,11 +53371,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 224,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 224 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 224 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53385,11 +53387,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 225,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 225 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 225 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53402,7 +53406,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 226 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 226 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53416,7 +53420,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 227 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 227 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53430,7 +53434,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 228 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 228 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53444,7 +53448,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 229 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 229 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53458,7 +53462,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 230 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 230 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53472,7 +53476,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 231 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 231 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53486,7 +53490,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 232 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 232 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53500,7 +53504,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 233 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 233 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53514,7 +53518,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 234 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 234 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53528,7 +53532,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 235 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 235 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53542,7 +53546,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 236 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 236 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53556,7 +53560,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 237 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 237 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53570,7 +53574,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 238 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 238 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53584,7 +53588,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 239 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 239 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53598,7 +53602,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 240 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 240 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53612,7 +53616,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 241 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 241 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53623,11 +53627,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 242,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 242 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 242 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53640,7 +53646,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 243 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 243 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53654,7 +53660,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 244 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 244 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53668,7 +53674,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 245 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 245 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53682,7 +53688,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 246 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 246 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53696,7 +53702,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 247 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 247 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53710,7 +53716,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 248 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 248 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53724,7 +53730,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 249 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 249 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53738,7 +53744,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 250 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 250 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53752,7 +53758,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 251 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 251 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53766,7 +53772,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 252 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 252 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53780,7 +53786,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 253 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 253 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53791,11 +53797,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 254,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 254 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 254 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53808,7 +53816,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 255 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 255 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53822,7 +53830,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 256 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 256 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53836,7 +53844,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 257 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 257 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53850,7 +53858,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 258 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 258 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53864,7 +53872,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 259 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 259 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53878,7 +53886,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 260 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 260 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53892,7 +53900,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 261 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 261 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53906,7 +53914,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 262 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 262 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53920,7 +53928,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 263 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 263 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53931,11 +53939,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 264,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 264 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 264 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53948,7 +53958,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 265 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 265 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53962,7 +53972,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 266 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 266 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -53973,11 +53983,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 267,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 267 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 267 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -53990,7 +54002,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 268 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 268 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54004,7 +54016,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 269 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 269 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54018,7 +54030,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 270 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 270 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54029,11 +54041,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 271,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 271 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 271 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -54043,11 +54057,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 272,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 272 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 272 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -54057,11 +54073,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 273,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 273 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 273 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -54071,11 +54089,13 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
       "sourceLine": 274,
-      "resolution": "PHASE_13_COMPAT",
-      "target": "",
-      "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 274 (RM.Sifting.addRecipe1).",
-      "testEvidence": [],
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "docs/PLANS/PHASE12-capability-packages.md#p12-f08",
+      "decision": "P12-F08/shared-handler-or-alternate-processing",
+      "evidence": "These fixed Sifting rows have a vanilla or GT-owned primary input and base-game output path. Optional bonus outputs do not make the whole recipe compatibility-only; P12-F08 retains shared-recipe ownership. Legacy call: loader_recipes_ores.java line 274 (RM.Sifting.addRecipe1).",
+      "testEvidence": [
+        "OreProcessingResolutionLedgerTest"
+      ],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
     {
@@ -54088,7 +54108,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 275 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 275 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54102,7 +54122,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 276 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 276 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54116,7 +54136,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 277 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 277 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54130,7 +54150,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 278 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 278 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
@@ -54144,7 +54164,7 @@
       "resolution": "PHASE_13_COMPAT",
       "target": "",
       "decision": "PHASE_13_COMPAT/cross-mod-recipe",
-      "evidence": "These fixed legacy ranges bind optional external-mod item or fluid identities (including Thermal Expansion/Immersive Engineering slag and optional sifting inputs); they remain Phase 13 compatibility work. Legacy call: loader_recipes_ores.java line 279 (RM.Sifting.addRecipe1).",
+      "evidence": "These Sifting rows exist only for optional external-mod input identities. Legacy call: loader_recipes_ores.java line 279 (RM.Sifting.addRecipe1).",
       "testEvidence": [],
       "reviewSource": "007-t127f-ore-processing-recipes"
     },
