@@ -112,6 +112,19 @@ class CrusherStorageAdapterTest {
         assertTrue(inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
     }
 
+    @Test
+    void generalizedMultiOutputRecipeIsRejectedWithoutConsumingInput() {
+        CrusherInventory inventory = CrusherInventoryTest.inventory(new AtomicInteger());
+        inventory.inputView().insertItem(0, new ItemStack(Items.GOLD_ORE), false);
+        ProcessingStateMachine machine = new ProcessingStateMachine();
+
+        assertFalse(storage(inventory).tryStart(machine, StarterProcessingRecipes.GOLD_ORE));
+
+        assertEquals(ProcessingPhase.IDLE, machine.state().phase());
+        assertEquals(1, inventory.getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(inventory.getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
+    }
+
     private static CrusherStorageAdapter storage(CrusherInventory inventory) {
         return new CrusherStorageAdapter(
             inventory,

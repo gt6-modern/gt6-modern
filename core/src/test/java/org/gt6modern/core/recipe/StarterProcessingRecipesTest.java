@@ -9,6 +9,7 @@ import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.BedrockOreMaterials;
+import org.gt6modern.core.material.LargeVeinMaterials;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
@@ -36,33 +37,32 @@ class StarterProcessingRecipesTest {
         assertRecipe(
             StarterProcessingRecipes.COPPER_ORE,
             StarterMaterials.COPPER,
-            StarterMaterials.COPPER,
-            StarterMaterialForms.CRUSHED,
-            2,
+            List.of(stack(StarterMaterials.COPPER, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
             128
         );
         assertRecipe(
             StarterProcessingRecipes.GOLD_ORE,
             StarterMaterials.GOLD,
-            StarterMaterials.GOLD,
-            StarterMaterialForms.CRUSHED,
-            2,
+            List.of(
+                stack(StarterMaterials.GOLD, StarterMaterialForms.CRUSHED, 2),
+                stack(LargeVeinMaterials.CINNABAR, StarterMaterialForms.GEM, 1)
+            ),
+            List.of(ProcessingRecipe.FULL_CHANCE, 500),
             384
         );
         assertRecipe(
             StarterProcessingRecipes.IRON_ORE,
             StarterMaterials.IRON,
-            BedrockOreMaterials.HEMATITE,
-            StarterMaterialForms.CRUSHED,
-            6,
+            List.of(stack(BedrockOreMaterials.HEMATITE, StarterMaterialForms.CRUSHED, 6)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
             1152
         );
         assertRecipe(
             StarterProcessingRecipes.TIN_ORE,
             StarterMaterials.TIN,
-            StarterMaterials.TIN,
-            StarterMaterialForms.CRUSHED,
-            2,
+            List.of(stack(StarterMaterials.TIN, StarterMaterialForms.CRUSHED, 2)),
+            List.of(ProcessingRecipe.FULL_CHANCE),
             128
         );
     }
@@ -90,14 +90,14 @@ class StarterProcessingRecipesTest {
     private static void assertRecipe(
         ProcessingRecipe recipe,
         Material inputMaterial,
-        Material outputMaterial,
-        org.gt6modern.core.form.MaterialForm outputForm,
-        long outputCount,
+        List<MaterialFormStack> outputs,
+        List<Integer> outputChances,
         long duration
     ) {
         assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
         assertEquals(stack(inputMaterial, StarterMaterialForms.ORE, 1), recipe.input());
-        assertEquals(List.of(stack(outputMaterial, outputForm, outputCount)), recipe.outputs());
+        assertEquals(outputs, recipe.outputs());
+        assertEquals(outputChances, recipe.outputChances());
         assertEquals(duration, recipe.durationTicks());
         assertEquals(16, recipe.requiredPower().unitsPerTick());
     }

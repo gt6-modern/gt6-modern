@@ -19,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1534, Gt6Items.materialFormItems().size());
+        assertEquals(1535, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -65,6 +65,7 @@ class Gt6ItemsTest {
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
         assertTrue(Gt6Items.materialFormItems().containsKey(id("red_jasper_dust")));
         assertTrue(Gt6Items.materialFormItems().containsKey(id("ocean_jasper_ore")));
+        assertTrue(Gt6Items.materialFormItems().containsKey(id("cinnabar_gem")));
         assertTrue(Gt6Items.oreBlockItems().containsKey(id("sand_small_rainforest_jasper_ore")));
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
         assertEquals("distilled_water_bucket", Gt6Items.DISTILLED_WATER_BUCKET_ID.getPath());

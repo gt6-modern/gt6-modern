@@ -127,6 +127,13 @@ class StarterMaterialTextureCatalogTest {
             ).toString()
         );
         assertEquals(
+            "gt6modern:item/material/metallic/gem",
+            StarterMaterialTextureCatalog.itemTexture(
+                org.gt6modern.core.material.LargeVeinMaterials.CINNABAR,
+                StarterMaterialForms.GEM
+            ).toString()
+        );
+        assertEquals(
             "gt6modern:block/material/copper/ore",
             StarterMaterialTextureCatalog.oreTexture(StarterMaterials.TIN).toString()
         );

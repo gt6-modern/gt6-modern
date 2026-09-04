@@ -92,6 +92,7 @@ public final class StarterMaterialTextureCatalog {
             case "dust_div72" -> "tiny_dust";
             case "small_dust" -> "small_dust";
             case "tiny_dust" -> "tiny_dust";
+            case "gem" -> "gem";
             case "ingot" -> "ingot";
             case "nugget" -> "nugget";
             default -> throw new IllegalArgumentException(

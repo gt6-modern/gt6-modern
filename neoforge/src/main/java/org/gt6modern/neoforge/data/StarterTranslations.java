@@ -2417,6 +2417,7 @@ public final class StarterTranslations {
             case "dust_div72" -> "1/72nd of a Pile of " + material + " Dust";
             case "small_dust" -> "Small Pile of " + material + " Dust";
             case "tiny_dust" -> "Tiny Pile of " + material + " Dust";
+            case "gem" -> material + " Gem";
             case "ingot" -> material + " Ingot";
             case "nugget" -> material + " Nugget";
             default -> throw new IllegalArgumentException("Missing English form name: " + form);
@@ -2685,6 +2686,7 @@ public final class StarterTranslations {
             case "dust_div72" -> "1/72 堆" + material + "粉";
             case "small_dust" -> "小堆" + material + "粉";
             case "tiny_dust" -> "微小堆" + material + "粉";
+            case "gem" -> material + "宝石";
             case "ingot" -> material + "锭";
             case "nugget" -> material + "粒";
             default -> throw new IllegalArgumentException(

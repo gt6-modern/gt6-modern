@@ -28,6 +28,7 @@ class CrusherProcessorTest {
     void everyCrusherRecipeRunsInputToProgressToExactOutput() {
         for (ProcessingRecipe recipe : StarterProcessingRecipes.all().stream()
             .filter(candidate -> candidate.recipeMapId().equals(StarterRecipeMaps.CRUSHER))
+            .filter(CrusherStorageAdapter::supports)
             .toList()) {
             CrusherBlockEntity crusher = crusherFor(recipe.input().variant());
             crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
@@ -47,6 +48,19 @@ class CrusherProcessorTest {
             assertTrue(output.is(Items.COBBLESTONE));
             assertEquals(recipe.outputs().getFirst().itemCount(), output.getCount());
         }
+    }
+
+    @Test
+    void multiOutputCrusherRecipeRemainsForSharedRuntimeButLegacyShellDoesNotConsumeIt() {
+        ProcessingRecipe recipe = StarterProcessingRecipes.GOLD_ORE;
+        CrusherBlockEntity crusher = crusherFor(recipe.input().variant());
+        crusher.inventory().inputView().insertItem(0, new ItemStack(Items.STONE), false);
+
+        crusher.tickProcessing(RECIPES, 16);
+
+        assertEquals(ProcessingPhase.IDLE, crusher.processingState().phase());
+        assertEquals(1, crusher.inventory().getStackInSlot(CrusherInventory.INPUT_SLOT).getCount());
+        assertTrue(crusher.inventory().getStackInSlot(CrusherInventory.OUTPUT_SLOT).isEmpty());
     }
 
     @Test

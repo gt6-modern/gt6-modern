@@ -43,6 +43,17 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
+    void cinnabarGemHasBilingualNameAndStaticInventoryModel() throws IOException {
+        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
+
+        assertEquals("Cinnabar Gem", enUs.get("item.gt6modern.cinnabar_gem").getAsString());
+        assertEquals("朱砂宝石", zhCn.get("item.gt6modern.cinnabar_gem").getAsString());
+        assertNotNull(loadJson("/assets/gt6modern/models/item/cinnabar_gem.json"));
+        assertNotNull(loadJson("/data/c/tags/item/gems/cinnabar.json"));
+    }
+
+    @Test
     void spinelBalasBatchHasAllReviewedCarriersAndBilingualNames() throws IOException {
         JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
         JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");

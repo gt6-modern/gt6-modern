@@ -28,6 +28,7 @@ public final class MaterialFormTagNames {
         Map.entry(StarterMaterialForms.DUST_DIV72.id(), "dusts_1_72"),
         Map.entry(StarterMaterialForms.SMALL_DUST.id(), "small_dusts"),
         Map.entry(StarterMaterialForms.TINY_DUST.id(), "tiny_dusts"),
+        Map.entry(StarterMaterialForms.GEM.id(), "gems"),
         Map.entry(StarterMaterialForms.INGOT.id(), "ingots"),
         Map.entry(StarterMaterialForms.NUGGET.id(), "nuggets")
     );
