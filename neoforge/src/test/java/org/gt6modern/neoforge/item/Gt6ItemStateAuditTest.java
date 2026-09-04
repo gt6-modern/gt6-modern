@@ -24,8 +24,9 @@ class Gt6ItemStateAuditTest {
         // Tiger-eye-B raises the gem-slice lock to 6_654; T127G-MC-TREE-GROWTH
         // adds nine dedicated sapling items (+9).
         // P12-F02 makes dust_div72 available for all 326 component-backed
-        // material profiles; every added item remains stateless.
-        assertEquals(7_307 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // material profiles and adds the direct Cinnabar gem output; every
+        // added item remains stateless.
+        assertEquals(7_308 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -37,7 +38,7 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(2_298, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        assertEquals(2_299, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
