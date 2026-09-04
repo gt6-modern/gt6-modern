@@ -8,6 +8,7 @@ import java.util.List;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.BedrockOreMaterials;
 import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
@@ -28,25 +29,33 @@ class StarterProcessingRecipesTest {
         assertRecipe(
             StarterProcessingRecipes.COPPER_ORE,
             StarterMaterials.COPPER,
+            StarterMaterials.COPPER,
             StarterMaterialForms.CRUSHED,
+            2,
             128
         );
         assertRecipe(
             StarterProcessingRecipes.GOLD_ORE,
             StarterMaterials.GOLD,
+            StarterMaterials.GOLD,
             StarterMaterialForms.CRUSHED,
+            2,
             384
         );
         assertRecipe(
             StarterProcessingRecipes.IRON_ORE,
             StarterMaterials.IRON,
-            StarterMaterialForms.DUST,
-            384
+            BedrockOreMaterials.HEMATITE,
+            StarterMaterialForms.CRUSHED,
+            6,
+            1152
         );
         assertRecipe(
             StarterProcessingRecipes.TIN_ORE,
             StarterMaterials.TIN,
+            StarterMaterials.TIN,
             StarterMaterialForms.CRUSHED,
+            2,
             128
         );
     }
@@ -71,13 +80,15 @@ class StarterProcessingRecipesTest {
 
     private static void assertRecipe(
         ProcessingRecipe recipe,
-        Material material,
+        Material inputMaterial,
+        Material outputMaterial,
         org.gt6modern.core.form.MaterialForm outputForm,
+        long outputCount,
         long duration
     ) {
         assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
-        assertEquals(stack(material, StarterMaterialForms.ORE, 1), recipe.input());
-        assertEquals(List.of(stack(material, outputForm, 2)), recipe.outputs());
+        assertEquals(stack(inputMaterial, StarterMaterialForms.ORE, 1), recipe.input());
+        assertEquals(List.of(stack(outputMaterial, outputForm, outputCount)), recipe.outputs());
         assertEquals(duration, recipe.durationTicks());
         assertEquals(16, recipe.requiredPower().unitsPerTick());
     }

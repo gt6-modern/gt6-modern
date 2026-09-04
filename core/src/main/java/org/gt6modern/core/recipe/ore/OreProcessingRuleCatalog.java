@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.recipe.ore;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -11,6 +12,10 @@ import java.util.TreeMap;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidCatalogEntry;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialForm;
 import org.gt6modern.core.form.MaterialFormId;
 import org.gt6modern.core.form.MaterialFormRegistry;
@@ -26,11 +31,17 @@ import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeItemInput;
+import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 
 /** Deterministically expands reviewed ore profiles into exact core processing recipes. */
 public final class OreProcessingRuleCatalog {
     private static final long PROCESSING_POWER = 16;
+    private static final long LEGACY_ENVIRONMENT_TEMPERATURE_KELVIN = 293;
+    private static final FluidId SLUICE_JUICE = FluidId.gt6Modern("sluicejuice");
+    private static final List<Integer> SLUICE_CHANCES = List.of(
+        10_000, 300, 300, 300, 300, 300, 300, 300, 300
+    );
 
     private static final List<ShredderRule> SHREDDER_RULES = List.of(
         new ShredderRule("crushed", List.of("dust", "tiny_dust", "dust_div72")),
@@ -92,6 +103,9 @@ public final class OreProcessingRuleCatalog {
             requireContentForm(content, source.id(), "ore");
             putCandidate(recipes, crusher(profile, source, materials, forms, content));
             expandShredder(recipes, source, forms, content);
+            List<Material> byproducts = requireByproducts(profile, source, materials);
+            expandSluice(recipes, source, byproducts, forms, content, fluids);
+            expandCentrifuge(recipes, profile, source, byproducts, forms, content, fluids);
         }
         return List.copyOf(recipes.values());
     }
@@ -178,6 +192,233 @@ public final class OreProcessingRuleCatalog {
             );
             putCandidate(recipes, recipe);
         }
+    }
+
+    private static void expandSluice(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        Material material,
+        List<Material> byproducts,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        if (fluids.get(SLUICE_JUICE).isEmpty()) {
+            throw new IllegalArgumentException("Missing required fluid: " + SLUICE_JUICE);
+        }
+        List<Material> selected = selectWithFallback(byproducts, material, 8);
+        putCandidate(recipes, sluiceRecipe(
+            material,
+            selected,
+            false,
+            forms,
+            content
+        ));
+        putCandidate(recipes, sluiceRecipe(
+            material,
+            selected,
+            true,
+            forms,
+            content
+        ));
+    }
+
+    private static ProcessingRecipe sluiceRecipe(
+        Material material,
+        List<Material> byproducts,
+        boolean tiny,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content
+    ) {
+        String inputForm = tiny ? "crushed_tiny" : "crushed";
+        String mainOutputForm = tiny ? "crushed_purified_tiny" : "crushed_purified";
+        long byproductCount = tiny ? 1 : 9;
+        long fluidAmount = tiny ? 100 : 900;
+        long duration = tiny ? 16 : 144;
+        MaterialFormStack input = stack(material, inputForm, 1, forms, content);
+        List<MaterialFormStack> outputs = new ArrayList<>();
+        outputs.add(stack(material, mainOutputForm, 1, forms, content));
+        byproducts.forEach(byproduct -> outputs.add(stack(
+            byproduct,
+            "crushed_purified_tiny",
+            byproductCount,
+            forms,
+            content
+        )));
+        return processingRecipe(
+            RecipeId.gt6Modern("sluice/" + path(material.id()) + '_' + inputForm),
+            StarterRecipeMaps.SLUICE,
+            input,
+            outputs,
+            SLUICE_CHANCES,
+            List.of(new FluidVolume(StarterFluids.WATER, fluidAmount)),
+            List.of(new FluidVolume(SLUICE_JUICE, fluidAmount)),
+            duration
+        );
+    }
+
+    private static void expandCentrifuge(
+        TreeMap<RecipeId, ProcessingRecipe> recipes,
+        OreProcessingProfile profile,
+        Material material,
+        List<Material> byproducts,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        List<Material> selected = selectWithFallback(byproducts, material, 3);
+        putCandidate(recipes, centrifugeRecipe(
+            profile,
+            material,
+            selected,
+            false,
+            forms,
+            content,
+            fluids
+        ));
+        putCandidate(recipes, centrifugeRecipe(
+            profile,
+            material,
+            selected,
+            true,
+            forms,
+            content,
+            fluids
+        ));
+    }
+
+    private static ProcessingRecipe centrifugeRecipe(
+        OreProcessingProfile profile,
+        Material material,
+        List<Material> byproducts,
+        boolean tiny,
+        MaterialFormRegistry forms,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        String inputForm = tiny ? "crushed_purified_tiny" : "crushed_purified";
+        long outputCount = tiny ? 1 : 9;
+        long durationBase = tiny ? 16 : 144;
+        MaterialFormStack input = stack(material, inputForm, 1, forms, content);
+        List<MaterialFormStack> outputs = new ArrayList<>();
+        List<Integer> chances = new ArrayList<>();
+        outputs.add(stack(
+            material,
+            "crushed_centrifuged_tiny",
+            outputCount,
+            forms,
+            content
+        ));
+        chances.add(ProcessingRecipe.FULL_CHANCE);
+
+        TreeMap<FluidId, Long> fluidAmounts = new TreeMap<>();
+        for (Material byproduct : byproducts) {
+            FluidCatalogEntry ambientFluid = ambientFluid(byproduct, fluids);
+            if (ambientFluid == null) {
+                outputs.add(stack(
+                    byproduct,
+                    "crushed_centrifuged_tiny",
+                    outputCount,
+                    forms,
+                    content
+                ));
+                chances.add(1_000);
+            } else {
+                long oneTinyAmount = divideRoundingUp(
+                    ambientFluid.amountPerMaterialUnitMb(),
+                    72
+                );
+                long amount = Math.multiplyExact(oneTinyAmount, outputCount);
+                fluidAmounts.merge(ambientFluid.id(), amount, Math::addExact);
+            }
+        }
+        List<FluidVolume> fluidOutputs = fluidAmounts.entrySet().stream()
+            .map(entry -> new FluidVolume(entry.getKey(), entry.getValue()))
+            .toList();
+        long duration = Math.multiplyExact(
+            durationBase,
+            Math.addExact((long) profile.toolQuality(), 1L)
+        );
+        return processingRecipe(
+            RecipeId.gt6Modern("centrifuge/" + path(material.id()) + '_' + inputForm),
+            StarterRecipeMaps.CENTRIFUGE,
+            input,
+            outputs,
+            chances,
+            List.of(),
+            fluidOutputs,
+            duration
+        );
+    }
+
+    private static ProcessingRecipe processingRecipe(
+        RecipeId id,
+        RecipeMapId recipeMap,
+        MaterialFormStack input,
+        List<MaterialFormStack> outputs,
+        List<Integer> outputChances,
+        List<FluidVolume> fluidInputs,
+        List<FluidVolume> fluidOutputs,
+        long duration
+    ) {
+        return ProcessingRecipe.generalized(
+            id,
+            recipeMap,
+            List.of(RecipeItemInput.of(input)),
+            outputs,
+            outputChances,
+            fluidInputs,
+            fluidOutputs,
+            duration,
+            new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, PROCESSING_POWER),
+            ProcessingRecipe.NO_SPECIAL_VALUE,
+            RecipeFlags.LEGACY_DEFAULTS
+        );
+    }
+
+    private static List<Material> requireByproducts(
+        OreProcessingProfile profile,
+        Material source,
+        MaterialRegistry materials
+    ) {
+        return profile.byproducts().stream()
+            .map(id -> requireMaterial(materials, id, "byproduct of " + source.id()))
+            .toList();
+    }
+
+    private static List<Material> selectWithFallback(
+        List<Material> byproducts,
+        Material fallback,
+        int count
+    ) {
+        List<Material> selected = new ArrayList<>(count);
+        for (int index = 0; index < count; index++) {
+            selected.add(index < byproducts.size() ? byproducts.get(index) : fallback);
+        }
+        return List.copyOf(selected);
+    }
+
+    private static FluidCatalogEntry ambientFluid(
+        Material material,
+        CompleteFluidCatalog fluids
+    ) {
+        if (material.thermalProperties().meltingPointKelvin()
+                > LEGACY_ENVIRONMENT_TEMPERATURE_KELVIN) {
+            return null;
+        }
+        List<FluidCatalogEntry> candidates = fluids.entries().stream()
+            .filter(entry -> entry.materialId().equals(material.id().toString()))
+            .toList();
+        if (candidates.size() > 1) {
+            throw new IllegalArgumentException(
+                "Ambiguous ambient fluid for material " + material.id() + ": "
+                    + candidates.stream().map(FluidCatalogEntry::id).sorted().toList()
+            );
+        }
+        return candidates.isEmpty() ? null : candidates.getFirst();
+    }
+
+    private static long divideRoundingUp(long numerator, long denominator) {
+        return Math.floorDiv(Math.addExact(numerator, denominator - 1), denominator);
     }
 
     private static MaterialFormStack stack(

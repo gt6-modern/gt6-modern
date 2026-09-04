@@ -19,12 +19,12 @@ import org.junit.jupiter.api.Test;
  */
 class ChemistryMaterialsTest {
     @Test
-    void allSevenExtensionMaterialsAreRegistered() {
+    void allElevenExtensionMaterialsAreRegistered() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
         for (Material material : ChemistryMaterials.values()) {
             assertEquals(material, registry.get(material.id()).orElseThrow());
         }
-        // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 T127G task 4
+        // 5 starters + 20 bulk + 11 chemistry + 6 coal-family + 71 T127G task 4
         // vein-role materials (D089) + 12 task 5 bedrock-ore primaries (D091)
         // + 7 task 6 small-ore primaries (D092) + 8 task 7 stone-layer
         // rocks (D093) + 8 task 8 stone-layer ore primaries (D094)
@@ -35,7 +35,7 @@ class ChemistryMaterialsTest {
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 3 Tiger-Eye-A random-small-gem primaries.
-        assertEquals(202, registry.size());
+        assertEquals(206, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
@@ -91,6 +91,44 @@ class ChemistryMaterialsTest {
         assertEquals(3840, ChemistryMaterials.POTASSIUM_ALUMINATE.thermalProperties().boilingPointKelvin());
         assertEquals(1920, ChemistryMaterials.SODIUM_ALUMINATE.thermalProperties().meltingPointKelvin());
         assertEquals(3840, ChemistryMaterials.SODIUM_ALUMINATE.thermalProperties().boilingPointKelvin());
+    }
+
+    @Test
+    void oreByproductExtensionsMatchThePinnedDefinitions() {
+        assertEquals(
+            List.of(
+                new MaterialComponent(MaterialId.gt6Modern("calcium"), 1),
+                new MaterialComponent(MaterialId.gt6Modern("clay"), 18)
+            ),
+            ChemistryMaterials.KAOLINITE.components()
+        );
+        assertEquals(new ThermalProperties(2000, 4000),
+            ChemistryMaterials.KAOLINITE.thermalProperties());
+        assertEquals(
+            List.of(
+                new MaterialComponent(MaterialId.gt6Modern("aluminium"), 2),
+                new MaterialComponent(MaterialId.gt6Modern("oxygen"), 3)
+            ),
+            ChemistryMaterials.ALUMINA.components()
+        );
+        assertEquals(new ThermalProperties(2345, 3250),
+            ChemistryMaterials.ALUMINA.thermalProperties());
+        assertEquals(MaterialKind.ELEMENT, ChemistryMaterials.ARSENIC.kind());
+        assertEquals(new ElementStats("As", 33, 42),
+            ChemistryMaterials.ARSENIC.elementStats().orElseThrow());
+        assertEquals(new ThermalProperties(887, 1090),
+            ChemistryMaterials.ARSENIC.thermalProperties());
+        assertEquals(new ThermalProperties(573, 1146),
+            ChemistryMaterials.ALUMINIUM_HYDROXIDE.thermalProperties());
+        for (Material material : List.of(
+            ChemistryMaterials.KAOLINITE,
+            ChemistryMaterials.ALUMINA,
+            ChemistryMaterials.ARSENIC,
+            ChemistryMaterials.ALUMINIUM_HYDROXIDE
+        )) {
+            new MaterialFormVariant(material, StarterMaterialForms.CRUSHED_PURIFIED_TINY);
+            new MaterialFormVariant(material, StarterMaterialForms.CRUSHED_CENTRIFUGED_TINY);
+        }
     }
 
     @Test

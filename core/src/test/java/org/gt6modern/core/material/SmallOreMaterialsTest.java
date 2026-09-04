@@ -29,7 +29,8 @@ class SmallOreMaterialsTest {
         for (Material material : SmallOreMaterials.values()) {
             assertTrue(material.hasTag(MaterialTags.ORE_FORMS), material.id().toString());
             assertTrue(material.hasTag(MaterialTags.DUST_FORMS), material.id().toString());
-            assertFalse(
+            assertEquals(
+                material.equals(SmallOreMaterials.MALACHITE),
                 material.hasTag(MaterialTags.ORE_PROCESSING),
                 material.id().toString()
             );

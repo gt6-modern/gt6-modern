@@ -222,7 +222,7 @@
       "boilingPointKelvin": 3186,
       "rgba": [250, 250, 200, 255],
       "tags": ["METAL", "DUST_FORMS", "INGOT_FORMS"],
-      "extraTags": ["ORE_FORMS"],
+      "extraTags": ["ORE_FORMS", "ORE_PROCESSING"],
       "textureSet": "METALLIC"
     },
     {

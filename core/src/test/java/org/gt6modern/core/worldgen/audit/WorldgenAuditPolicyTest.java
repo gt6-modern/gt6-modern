@@ -243,9 +243,12 @@ class WorldgenAuditPolicyTest {
         // The merged gem, fluorite and stone-site slices bring the active
         // SMALL_ORE producer union to 125 materials, hence 250 gravel/sand
         // carriers. Together with their reviewed normal and small host pairs,
-        // the complete replacement set contains 920 block identities.
+        // the complete replacement set contains 920 block identities. P12-F02
+        // registers four missing ore-processing byproducts with ORE_FORMS
+        // (Kaolinite, Alumina, Arsenic, Aluminium Hydroxide), adding two host
+        // blocks each and bringing the total to 928.
         org.junit.jupiter.api.Assertions.assertEquals(
-            920,
+            928,
             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
         );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(

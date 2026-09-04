@@ -63,7 +63,10 @@ class TigerEyeAMaterialsTest {
             assertEquals(tags, material.tags());
             assertFalse(material.hasTag(MaterialTags.ORE_PROCESSING));
             assertEquals(
-                List.of("crushed", "crushed_tiny", "dust", "ore", "small_dust", "tiny_dust"),
+                List.of(
+                    "crushed", "crushed_tiny", "dust", "dust_div72", "ore",
+                    "small_dust", "tiny_dust"
+                ),
                 supportedForms(material)
             );
         }

@@ -52,7 +52,7 @@ class StarterMaterialsTest {
     void starterRegistryIsCompleteAndDeterministic() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
 
-        // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089)
+        // 5 starters + 20 bulk + 11 chemistry + 6 coal-family + 71 task 4 (D089)
         // + 12 task 5 bedrock-ore primaries (D091) + 7 task 6 small-ore
         // primaries (D092) + 8 task 7 stone-layer rocks (D093)
         // + 8 task 8 stone-layer ore primaries (D094)
@@ -62,7 +62,7 @@ class StarterMaterialsTest {
         // + 3 random-gem primaries Jade/Onyx Red/Onyx Black
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
-        assertEquals(202, registry.size());
+        assertEquals(206, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).

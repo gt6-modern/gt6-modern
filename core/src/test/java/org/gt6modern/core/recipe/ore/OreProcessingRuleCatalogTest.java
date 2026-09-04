@@ -2,6 +2,7 @@
 package org.gt6modern.core.recipe.ore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -14,12 +15,23 @@ import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.fluid.FluidCatalogEntry;
+import org.gt6modern.core.fluid.FluidDefinition;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.fluid.StarterFluids;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.material.ElementStats;
+import org.gt6modern.core.material.Material;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.MaterialRegistry;
+import org.gt6modern.core.material.MaterialTags;
+import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.core.material.ThermalProperties;
 import org.gt6modern.core.recipe.KineticPowerRequirement;
 import org.gt6modern.core.recipe.ProcessingRecipe;
 import org.gt6modern.core.recipe.RecipeEnergyBinding;
@@ -44,7 +56,7 @@ class OreProcessingRuleCatalogTest {
             forward.stream().map(ProcessingRecipe::id).sorted().toList(),
             forward.stream().map(ProcessingRecipe::id).toList()
         );
-        assertEquals(56, forward.size());
+        assertEquals(88, forward.size());
 
         assertCrusher(forward, "copper", "copper", 2, 128);
         assertCrusher(forward, "gold", "gold", 2, 384);
@@ -194,6 +206,160 @@ class OreProcessingRuleCatalogTest {
         assertTrue(failure.getMessage().contains("exact whole-item count"));
     }
 
+    @Test
+    void sluiceKeepsEightOrderedByproductSlotsAndMainMaterialFallbacks() {
+        List<ProcessingRecipe> recipes = expand(PROFILES);
+        ProcessingRecipe normal = require(recipes, "sluice/copper_crushed");
+        assertEquals(StarterRecipeMaps.SLUICE, normal.recipeMapId());
+        assertEquals(144, normal.durationTicks());
+        assertEquals(
+            List.of(
+                "copper", "cobaltite", "gold", "nickel", "malachite", "arsenic",
+                "copper", "copper", "copper"
+            ),
+            outputMaterials(normal)
+        );
+        assertEquals(
+            List.of(
+                "crushed_purified", "crushed_purified_tiny", "crushed_purified_tiny",
+                "crushed_purified_tiny", "crushed_purified_tiny", "crushed_purified_tiny",
+                "crushed_purified_tiny", "crushed_purified_tiny", "crushed_purified_tiny"
+            ),
+            outputForms(normal)
+        );
+        assertEquals(List.of(1L, 9L, 9L, 9L, 9L, 9L, 9L, 9L, 9L), outputCounts(normal));
+        assertEquals(
+            List.of(10_000, 300, 300, 300, 300, 300, 300, 300, 300),
+            normal.outputChances()
+        );
+        assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 900)), normal.fluidInputs());
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("sluicejuice"), 900)),
+            normal.fluidOutputs()
+        );
+
+        ProcessingRecipe tiny = require(recipes, "sluice/copper_crushed_tiny");
+        assertEquals(16, tiny.durationTicks());
+        assertTrue(outputCounts(tiny).stream().allMatch(count -> count == 1));
+        assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 100)), tiny.fluidInputs());
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("sluicejuice"), 100)),
+            tiny.fluidOutputs()
+        );
+
+        OreProcessingProfile copper = profile("copper");
+        List<MaterialId> swapped = new ArrayList<>(copper.byproducts());
+        Collections.swap(swapped, 0, 1);
+        ProcessingRecipe swappedRecipe = require(
+            expand(List.of(copyWithByproducts(copper, swapped)), List.of(),
+                CompleteContentCatalog.loadDefault()),
+            "sluice/copper_crushed"
+        );
+        assertNotEquals(outputMaterials(normal), outputMaterials(swappedRecipe));
+        assertEquals("gold", outputMaterials(swappedRecipe).get(1));
+        assertEquals("cobaltite", outputMaterials(swappedRecipe).get(2));
+    }
+
+    @Test
+    void centrifugeUsesOnlyFirstThreeByproductsWithLockedChancesAndDurations() {
+        List<ProcessingRecipe> recipes = expand(PROFILES);
+        ProcessingRecipe normal = require(recipes, "centrifuge/gold_crushed_purified");
+        assertEquals(StarterRecipeMaps.CENTRIFUGE, normal.recipeMapId());
+        assertEquals(432, normal.durationTicks());
+        assertEquals(List.of("gold", "copper", "nickel", "cinnabar"),
+            outputMaterials(normal));
+        assertEquals(List.of(9L, 9L, 9L, 9L), outputCounts(normal));
+        assertEquals(List.of(10_000, 1_000, 1_000, 1_000), normal.outputChances());
+        assertTrue(normal.fluidInputs().isEmpty());
+        assertTrue(normal.fluidOutputs().isEmpty());
+
+        ProcessingRecipe tiny = require(
+            recipes,
+            "centrifuge/gold_crushed_purified_tiny"
+        );
+        assertEquals(48, tiny.durationTicks());
+        assertEquals(List.of("gold", "copper", "nickel", "cinnabar"),
+            outputMaterials(tiny));
+        assertEquals(List.of(1L, 1L, 1L, 1L), outputCounts(tiny));
+
+        ProcessingRecipe fallback = require(
+            recipes,
+            "centrifuge/iron_crushed_purified"
+        );
+        assertEquals(List.of("iron", "iron", "iron", "iron"),
+            outputMaterials(fallback));
+    }
+
+    @Test
+    void centrifugeRoutesOneAmbientMaterialFluidWithoutFabricatingASolidSlot() {
+        OreProcessingProfile copper = copyWithByproducts(
+            profile("copper"),
+            List.of(
+                MaterialId.gt6Modern("mercury"),
+                MaterialId.gt6Modern("cobaltite"),
+                MaterialId.gt6Modern("gold")
+            )
+        );
+        CompleteFluidCatalog fluids = fluidsWithMercuryMaterialBinding(false);
+        List<ProcessingRecipe> recipes = expand(
+            List.of(copper),
+            List.of(),
+            CompleteContentCatalog.loadDefault(),
+            fluids,
+            materialsWithMercury()
+        );
+
+        ProcessingRecipe normal = require(
+            recipes,
+            "centrifuge/copper_crushed_purified"
+        );
+        assertEquals(List.of("copper", "cobaltite", "gold"), outputMaterials(normal));
+        assertEquals(List.of(10_000, 1_000, 1_000), normal.outputChances());
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 126)),
+            normal.fluidOutputs()
+        );
+
+        ProcessingRecipe tiny = require(
+            recipes,
+            "centrifuge/copper_crushed_purified_tiny"
+        );
+        assertEquals(
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 14)),
+            tiny.fluidOutputs()
+        );
+    }
+
+    @Test
+    void rejectsMissingByproductMaterialAndAmbiguousAmbientFluidMapping() {
+        OreProcessingProfile missing = copyWithByproducts(
+            profile("copper"),
+            List.of(MaterialId.gt6Modern("missing_byproduct"))
+        );
+        IllegalArgumentException missingFailure = assertThrows(
+            IllegalArgumentException.class,
+            () -> expand(List.of(missing), List.of(), CompleteContentCatalog.loadDefault())
+        );
+        assertTrue(missingFailure.getMessage().contains("missing_byproduct"));
+
+        OreProcessingProfile mercury = copyWithByproducts(
+            profile("copper"),
+            List.of(MaterialId.gt6Modern("mercury"))
+        );
+        IllegalArgumentException ambiguousFailure = assertThrows(
+            IllegalArgumentException.class,
+            () -> expand(
+                List.of(mercury),
+                List.of(),
+                CompleteContentCatalog.loadDefault(),
+                fluidsWithMercuryMaterialBinding(true),
+                materialsWithMercury()
+            )
+        );
+        assertTrue(ambiguousFailure.getMessage().contains("Ambiguous ambient fluid"));
+        assertTrue(ambiguousFailure.getMessage().contains("mercury"));
+    }
+
     private static List<ProcessingRecipe> expand(List<OreProcessingProfile> profiles) {
         return expand(
             profiles,
@@ -207,13 +373,38 @@ class OreProcessingRuleCatalogTest {
         List<ProcessingRecipe> reviewed,
         CompleteContentCatalog content
     ) {
+        return expand(profiles, reviewed, content, CompleteFluidCatalog.loadDefault());
+    }
+
+    private static List<ProcessingRecipe> expand(
+        List<OreProcessingProfile> profiles,
+        List<ProcessingRecipe> reviewed,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids
+    ) {
+        return expand(
+            profiles,
+            reviewed,
+            content,
+            fluids,
+            StarterMaterials.createRegistry()
+        );
+    }
+
+    private static List<ProcessingRecipe> expand(
+        List<OreProcessingProfile> profiles,
+        List<ProcessingRecipe> reviewed,
+        CompleteContentCatalog content,
+        CompleteFluidCatalog fluids,
+        MaterialRegistry materials
+    ) {
         return OreProcessingRuleCatalog.expand(
             profiles,
             reviewed,
-            StarterMaterials.createRegistry(),
+            materials,
             StarterMaterialForms.createRegistry(),
             content,
-            CompleteFluidCatalog.loadDefault()
+            fluids
         );
     }
 
@@ -261,6 +452,22 @@ class OreProcessingRuleCatalogTest {
         return recipes.stream().filter(recipe -> recipe.id().equals(id)).findFirst().orElseThrow();
     }
 
+    private static List<String> outputMaterials(ProcessingRecipe recipe) {
+        return recipe.outputs().stream()
+            .map(stack -> stack.variant().materialId().value().path())
+            .toList();
+    }
+
+    private static List<String> outputForms(ProcessingRecipe recipe) {
+        return recipe.outputs().stream()
+            .map(stack -> stack.variant().formId().value().path())
+            .toList();
+    }
+
+    private static List<Long> outputCounts(ProcessingRecipe recipe) {
+        return recipe.outputs().stream().map(MaterialFormStack::itemCount).toList();
+    }
+
     private static OreProcessingProfile profile(String path) {
         MaterialId id = MaterialId.gt6Modern(path);
         return PROFILES.stream().filter(profile -> profile.materialId().equals(id))
@@ -285,6 +492,96 @@ class OreProcessingRuleCatalogTest {
             source.specialWashes(),
             source.sourceEntryKey(),
             source.legacyProvenance()
+        );
+    }
+
+    private static OreProcessingProfile copyWithByproducts(
+        OreProcessingProfile source,
+        List<MaterialId> byproducts
+    ) {
+        return new OreProcessingProfile(
+            source.materialId(),
+            source.crushingTargetMaterial(),
+            source.crushingTargetAmount(),
+            source.pulverTargetMaterial(),
+            source.pulverTargetAmount(),
+            source.oreMultiplier(),
+            source.oreProcessingMultiplier(),
+            source.toolQuality(),
+            byproducts,
+            source.specialWashes(),
+            source.sourceEntryKey(),
+            source.legacyProvenance()
+        );
+    }
+
+    private static CompleteFluidCatalog fluidsWithMercuryMaterialBinding(boolean duplicate) {
+        CompleteFluidCatalog base = CompleteFluidCatalog.loadDefault();
+        FluidCatalogEntry mercury = base.get(FluidId.gt6Modern("mercury")).orElseThrow();
+        List<FluidCatalogEntry> entries = new ArrayList<>(base.entries());
+        entries.remove(mercury);
+        entries.add(copyFluidEntry(
+            mercury,
+            mercury.definition(),
+            "gt6modern:mercury"
+        ));
+        if (duplicate) {
+            FluidDefinition duplicateDefinition = new FluidDefinition(
+                FluidId.gt6Modern("mercury_duplicate"),
+                mercury.phase(),
+                mercury.temperatureKelvin(),
+                mercury.definition().color(),
+                mercury.definition().tags(),
+                Set.of("mercury_duplicate")
+            );
+            entries.add(copyFluidEntry(
+                mercury,
+                duplicateDefinition,
+                "gt6modern:mercury"
+            ));
+        }
+        return new CompleteFluidCatalog(entries, base.fixedContainers());
+    }
+
+    private static MaterialRegistry materialsWithMercury() {
+        MaterialRegistry materials = StarterMaterials.createRegistry();
+        materials.register(Material.element(
+            MaterialId.gt6Modern("mercury"),
+            new ElementStats("Hg", 80, 120),
+            new ThermalProperties(234, 629),
+            new RgbaColor(230, 220, 220, 255),
+            Set.of(
+                MaterialTags.ORE_FORMS,
+                MaterialTags.ORE_PROCESSING,
+                MaterialTags.DUST_FORMS
+            )
+        ));
+        return materials;
+    }
+
+    private static FluidCatalogEntry copyFluidEntry(
+        FluidCatalogEntry source,
+        FluidDefinition definition,
+        String materialId
+    ) {
+        return new FluidCatalogEntry(
+            definition,
+            source.enUs(),
+            source.zhCn(),
+            source.legacyState(),
+            source.amountPerMaterialUnitMb(),
+            source.density(),
+            source.viscosity(),
+            source.luminosity(),
+            source.legacyAliasLabels(),
+            materialId,
+            source.provenance(),
+            source.sourcePath(),
+            source.sourceLine(),
+            source.materialSourceLine(),
+            source.legacyFullContainerExpression(),
+            source.legacyEmptyContainerExpression(),
+            source.legacyContainerAmountMb()
         );
     }
 }
