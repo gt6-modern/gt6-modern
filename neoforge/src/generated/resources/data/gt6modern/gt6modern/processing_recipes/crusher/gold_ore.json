@@ -1,16 +1,34 @@
 {
   "duration_ticks": 384,
+  "energy_type": "gt6modern:kinetic_push",
+  "energy_units_per_tick": 16,
   "input": {
     "count": 1,
     "form": "gt6modern:ore",
     "material": "gt6modern:gold"
   },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:ore",
+      "material": "gt6modern:gold"
+    }
+  ],
   "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000,
+    500
+  ],
   "outputs": [
     {
       "count": 2,
       "form": "gt6modern:crushed",
       "material": "gt6modern:gold"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:gem",
+      "material": "gt6modern:cinnabar"
     }
   ],
   "recipe_map": "gt6modern:crusher"

@@ -33,7 +33,7 @@
     "no-producer": 175,
     "unreachable-producers": 47
   },
-  "deadEndCount": 4,
+  "deadEndCount": 5,
   "cycleCount": 0,
   "recipes": {
     "crusher/copper_ore": {
@@ -49,8 +49,9 @@
       "batch": "batch-002-ore-processing",
       "recipeMap": "crusher",
       "reachable": true,
-      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-137",
+      "legacyProvenance": "legacy-reference/src/main/java/gregapi/recipes/handlers/RecipeMapHandlerCrushing.java L78-124",
       "unlockedNodes": [
+        "item:cinnabar/gem",
         "item:gold/crushed"
       ]
     },
@@ -2503,6 +2504,9 @@
     }
   },
   "deadEnds": {
+    "item:cinnabar/gem": [
+      "crusher/gold_ore"
+    ],
     "item:copper/crushed": [
       "crusher/copper_ore"
     ],
