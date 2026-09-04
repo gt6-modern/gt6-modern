@@ -174,3 +174,21 @@
 2. 读 `AGENTS.md` → `docs/README.md` → `docs/WORKFLOW/WORKFLOW.md` + `CONVENTIONS.md`；
 3. Phase 12 只从 `docs/PLANS/PHASE12-capability-packages.md` 选择仍可进入的 `OPEN`/`PARTIAL` 固定 `P12-*` 能力包；`docs/reports/` 勘察结果只作为包内证据，不再生成独立任务；
 4. 确认全仓 ACTIVE 能力包未超过 3 个且依赖已满足，再认领（规则 1）→ 开工。现有 `T127H-VISUAL` 映射 `P12-H06`，应更新原行而不是重复认领。
+
+## 追溯审计补注（2026-09-03，Stop That Shit 全仓审查轮）
+
+本轮对 13 个已合并 PR 完成独立 verifier 三重追溯审计，全部 PASS；模块审查（core/neoforge/tools/qa）另行落盘 docs/reports/。各批审计注记：
+
+| PR | 批次/内容 | 审计人 | 裁定 | 报告 |
+|---|---|---|---|---|
+| #6 | T127G-W-I1 下界小矿宿主批 | verifier-a2 | PASS 0C/0I/0M | docs/reports/PR_REVIEW_QUEUE_2026-08-31（t3 output） |
+| #93 | Aventurine-B random gems | verifier-b2 | PASS | PR93_AVENTURINE_B_AUDIT_2026-09-03 |
+| #94 | Tiger-Eye-A random gems | verifier-b2 | PASS | PR94_PR95_AUDIT_2026-09-03 |
+| #95 | color Jasper random gems | verifier-b2 | PASS（遗留 M-2 PARITY_MATRIX 数字漂移 96→99 待修） | PR94_PR95_AUDIT_2026-09-03 |
+| #96 | Amazonite+Opal random gems | verifier-b2 | PASS（ci.yml 越权项核实为有效基线修复 315c2093，披露缺失已记录） | PR96_AMAZONITE_OPAL_AUDIT_2026-09-03 |
+| #112/#114/#119/#124 | T128 fuels/rm-maps 同构批 | verifier-a2 | PASS 各 0C/0I/0M | 任务 t20 output |
+| #115 | RCP-SRC-TEMPORARY | verifier-a2 | PASS 0C/0I/0M | 任务 t14 output |
+| #117 | OreDict recipe listener rules | verifier-a2 | PASS 0C/0I/0M | 任务 t12 output |
+| #123 | RM modern-replacement（覆盖 #112/#114/#119 同构模板） | verifier-a2 | PASS 0C/0I/0M | 任务 t15/t20 output |
+
+总汇总裁定见 docs/reports/STOP_THAT_SHIT_REVIEW_SUMMARY_2026-09-03.zh_CN.md。
