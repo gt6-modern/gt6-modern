@@ -112,10 +112,6 @@ public final class OverworldSurfaceRockFeature
         return biome.is(SURFACE_ROCK_ELIGIBLE);
     }
 
-    static boolean isAllowedBiome(boolean eligible) {
-        return eligible;
-    }
-
     static int upperScanY(int heightmapY, int maximumBuildHeight) {
         return Math.min(maximumBuildHeight - 1, heightmapY - 1);
     }

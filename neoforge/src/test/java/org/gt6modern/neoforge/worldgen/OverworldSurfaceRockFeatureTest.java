@@ -203,12 +203,6 @@ class OverworldSurfaceRockFeatureTest {
         );
     }
 
-    @Test
-    void eligibilityUsesTheDedicatedBiomeTagDecision() {
-        assertTrue(OverworldSurfaceRockFeature.isAllowedBiome(true));
-        assertFalse(OverworldSurfaceRockFeature.isAllowedBiome(false));
-    }
-
     private static OverworldSurfaceRockFeature.ContactDecision classify(
         net.minecraft.world.level.block.Block block
     ) {

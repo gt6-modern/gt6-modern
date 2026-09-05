@@ -2,7 +2,9 @@
 package org.gt6modern.neoforge.worldgen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -75,8 +77,16 @@ class EndWorldgenResourcesTest {
 
     @Test
     void catalogsResolveThroughTheCodeOwnedRegistries() {
-        assertNotNull(Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.endSmallOresId()));
-        assertNotNull(Gt6OreVeinCatalogs.find(Gt6OreVeinCatalogs.endLargeOreVeinsId()));
+        assertTrue(Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.endSmallOresId()).isPresent());
+        assertSame(
+            org.gt6modern.core.worldgen.EndSmallOres.catalog(),
+            Gt6SmallOreCatalogs.find(Gt6SmallOreCatalogs.endSmallOresId()).orElseThrow()
+        );
+        assertTrue(Gt6OreVeinCatalogs.find(Gt6OreVeinCatalogs.endLargeOreVeinsId()).isPresent());
+        assertSame(
+            org.gt6modern.core.worldgen.EndLargeOreVeins.catalog(),
+            Gt6OreVeinCatalogs.find(Gt6OreVeinCatalogs.endLargeOreVeinsId()).orElseThrow()
+        );
     }
 
     private static JsonObject load(String path) throws IOException {

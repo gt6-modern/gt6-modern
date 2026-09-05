@@ -19,6 +19,7 @@ import org.gt6modern.core.material.StoneLayerOreMaterials;
 import org.gt6modern.core.worldgen.OverworldStoneLayers;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -48,6 +49,12 @@ class Gt6StoneLayerFeatureTest {
             Blocks.DEEPSLATE, Blocks.TUFF
         ));
         BuiltInRegistries.BLOCK.bindTags(tags);
+    }
+
+    /** Restores the shared test registry to its pre-test (empty) tag state. */
+    @AfterAll
+    static void unbindVanillaHostTags() {
+        BuiltInRegistries.BLOCK.bindTags(Map.of());
     }
 
     private static List<Holder<Block>> holders(Block... blocks) {
