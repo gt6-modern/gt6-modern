@@ -191,7 +191,7 @@ public record OreVeinPlacement(
     private long positionSeed(int x, int z, long salt) {
         long mixedCoordinates = (long) x * 0x632b_e59b_d9b4_e019L
             ^ (long) z * 0x9e37_79b9_7f4a_7c15L;
-        return OreVeinPlacementPlanner.mix64(identitySeed ^ mixedCoordinates ^ salt);
+        return WorldgenHashing.mix64(identitySeed ^ mixedCoordinates ^ salt);
     }
 
     private static int bounded(long value, int bound) {

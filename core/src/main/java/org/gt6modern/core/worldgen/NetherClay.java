@@ -68,13 +68,6 @@ public final class NetherClay {
             ^ Long.rotateLeft(worldSeed, 17)
             ^ (long) blockX * 0x632b_e59b_d9b4_e019L
             ^ (long) blockZ * 0x9e37_79b9_7f4a_7c15L;
-        return mix64(hash);
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
+        return WorldgenHashing.mix64(hash);
     }
 }

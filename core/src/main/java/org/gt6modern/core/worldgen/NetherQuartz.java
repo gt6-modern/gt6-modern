@@ -55,14 +55,7 @@ public final class NetherQuartz {
         // Legacy get(x, 0|64, z, 200) returns 0..199 (NoiseGenerator.java
         // L49-L51: min(optionCount-1, (noise+1)/2*optionCount)); floorMod
         // keeps the band non-negative.
-        long spread = Math.floorMod(mix64(hash), NOISE_FREQUENCY);
+        long spread = Math.floorMod(WorldgenHashing.mix64(hash), NOISE_FREQUENCY);
         return BAND_CENTER_Y + (int) spread;
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
     }
 }

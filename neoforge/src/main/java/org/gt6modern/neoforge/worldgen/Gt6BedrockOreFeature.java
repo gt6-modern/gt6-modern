@@ -18,6 +18,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.WorldgenHashing;
 import org.gt6modern.core.worldgen.BedrockOreCatalog;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
@@ -42,8 +43,6 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * host at the target (deepslate in the Overworld, Netherrack in the Nether).</p>
  */
 public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConfiguration> {
-    private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
-    private static final long HASH_PRIME = 0x0000_0100_0000_01b3L;
 
     private final Function<ResourceLocation, Optional<BedrockOreCatalog>> catalogSource;
     private final OreBlockResolver blockResolver;
@@ -282,26 +281,9 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         int chunkX,
         int chunkZ
     ) {
-        long seed = mix64(worldSeed ^ stableIdHash(dimensionId));
-        seed = mix64(seed ^ Long.rotateLeft(stableIdHash(catalogId), 23));
-        seed = mix64(seed ^ (long) chunkX * 0x632b_e59b_d9b4_e019L);
-        return mix64(seed ^ (long) chunkZ * 0x9e37_79b9_7f4a_7c15L);
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
-    }
-
-    private static long stableIdHash(NamespacedId id) {
-        long hash = HASH_OFFSET;
-        String value = id.toString();
-        for (int index = 0; index < value.length(); index++) {
-            hash ^= value.charAt(index);
-            hash *= HASH_PRIME;
-        }
-        return hash;
+        long seed = WorldgenHashing.mix64(worldSeed ^ WorldgenHashing.stableIdHash(dimensionId));
+        seed = WorldgenHashing.mix64(seed ^ Long.rotateLeft(WorldgenHashing.stableIdHash(catalogId), 23));
+        seed = WorldgenHashing.mix64(seed ^ (long) chunkX * 0x632b_e59b_d9b4_e019L);
+        return WorldgenHashing.mix64(seed ^ (long) chunkZ * 0x9e37_79b9_7f4a_7c15L);
     }
 }
