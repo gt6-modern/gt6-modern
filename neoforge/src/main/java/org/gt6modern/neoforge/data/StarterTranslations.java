@@ -411,555 +411,564 @@ public final class StarterTranslations {
         return "形态（" + title(path) + "）";
     }
 
-    private static String chineseMaterialName(String path, String fallback) {
-        return switch (path) {
-            case "copper" -> "铜";
-            case "iron" -> "铁";
-            case "gold" -> "金";
-            case "tin" -> "锡";
-            case "bronze" -> "青铜";
-            case "silver" -> "银";
-            case "lead" -> "铅";
-            case "zinc" -> "锌";
-            case "nickel" -> "镍";
-            case "aluminium" -> "铝";
-            case "tungsten" -> "钨";
-            case "titanium" -> "钛";
-            case "platinum" -> "铂";
-            case "water" -> "水";
-            case "steam" -> "蒸汽";
-            case "wood" -> "木材";
-            case "stone" -> "石头";
-            case "diamond" -> "钻石";
-            case "emerald" -> "绿宝石";
+    /**
+     * Single broad table of Simplified Chinese material display names, keyed by
+     * T120 material path (material.* catalog translation path). Unknown paths
+     * fall back to the English oreDictionaryName via
+     * {@link #chineseMaterialName(String, String)}.
+     *
+     * Reviewed together with {@link #ZH_CN_FORM_REVIEWED_MATERIAL_NAMES}:
+     * the curated table below is a strict key subset of this map except for
+     * four deliberately preserved terminology drifts (listed on that map).
+     */
+    private static final Map<String, String> ZH_CN_MATERIAL_NAMES = Map.ofEntries(
+            Map.entry("copper", "铜"),
+            Map.entry("iron", "铁"),
+            Map.entry("gold", "金"),
+            Map.entry("tin", "锡"),
+            Map.entry("bronze", "青铜"),
+            Map.entry("silver", "银"),
+            Map.entry("lead", "铅"),
+            Map.entry("zinc", "锌"),
+            Map.entry("nickel", "镍"),
+            Map.entry("aluminium", "铝"),
+            Map.entry("tungsten", "钨"),
+            Map.entry("titanium", "钛"),
+            Map.entry("platinum", "铂"),
+            Map.entry("water", "水"),
+            Map.entry("steam", "蒸汽"),
+            Map.entry("wood", "木材"),
+            Map.entry("stone", "石头"),
+            Map.entry("diamond", "钻石"),
+            Map.entry("emerald", "绿宝石"),
             // T127H-TERMS batch 1: first 214 reviewed Simplified Chinese
             // material terms (elements/isotopes, compounds, alloys, minerals,
             // rocks, woods, foods, fuels) - part of the 1354-entry zh==en
             // backlog; remaining ~1140 follow in rolling batches.
             // Superheavy elements without BMP glyphs stay on the English
             // fallback until a font-safe policy exists (T127H review).
-            case "acacia" -> "金合欢木";
-            case "actinium" -> "锕";
-            case "alder" -> "桤木";
-            case "alexandrite" -> "变石";
-            case "almond" -> "杏仁";
-            case "alumina" -> "氧化铝";
-            case "aluminium_alloy" -> "铝合金";
-            case "aluminium_brass" -> "铝黄铜";
-            case "aluminium_fluoride" -> "氟化铝";
-            case "aluminium_hydroxide" -> "氢氧化铝";
-            case "alunite" -> "明矾石";
-            case "amazonite" -> "天河石";
-            case "americium" -> "镅";
-            case "americium_241" -> "镅-241";
-            case "americium_242" -> "镅-242";
-            case "ammonia" -> "氨";
-            case "ancient_debris" -> "远古残骸";
-            case "andesite" -> "安山岩";
-            case "annealed_copper" -> "退火铜";
-            case "anthracite" -> "无烟煤";
-            case "antimony" -> "锑";
-            case "applewood" -> "苹果木";
-            case "aqua_regia" -> "王水";
-            case "argon" -> "氩";
-            case "arsenic" -> "砷";
-            case "arsenic_bronze" -> "砷青铜";
-            case "arsenic_copper" -> "砷铜";
-            case "ashes" -> "灰烬";
-            case "ashwood" -> "白蜡木";
-            case "aspen" -> "山杨木";
-            case "astatine" -> "砹";
-            case "azurite" -> "蓝铜矿";
-            case "balsa" -> "轻木";
-            case "bamboo" -> "竹子";
-            case "baobab" -> "猴面包树木";
-            case "barite" -> "重晶石";
-            case "barium" -> "钡";
-            case "bark" -> "树皮";
-            case "barley" -> "大麦";
-            case "basalt" -> "玄武岩";
-            case "basaltic_mineral_sand" -> "玄武质矿物砂";
-            case "bastnasite" -> "氟碳铈矿";
-            case "battery_alloy" -> "蓄电池合金";
-            case "bedrock" -> "基岩";
-            case "beech" -> "山毛榉木";
-            case "bentonite" -> "膨润土";
-            case "berkelium" -> "锫";
-            case "beryllium" -> "铍";
-            case "beryllium_7" -> "铍-7";
-            case "beryllium_8" -> "铍-8";
-            case "bio_fuel" -> "生物燃料";
-            case "biomass" -> "生物质";
-            case "biotite" -> "黑云母";
-            case "birch" -> "白桦木";
-            case "bischofite" -> "水氯镁石";
-            case "bismuth_bronze" -> "铋青铜";
-            case "bixbite" -> "红绿柱石";
-            case "black_aventurine" -> "黑砂金石";
-            case "black_bronze" -> "黑青铜";
-            case "black_end_sand" -> "黑色末地沙";
-            case "black_fluorite" -> "黑萤石";
-            case "black_steel" -> "黑钢";
-            case "blackstone" -> "黑石";
-            case "blue_alloy" -> "蓝合金";
-            case "blue_aventurine" -> "蓝砂金石";
-            case "blue_fluorite" -> "蓝萤石";
-            case "blue_jasper" -> "蓝碧玉";
-            case "blue_steel" -> "蓝钢";
-            case "blueschist" -> "蓝片岩";
-            case "bone" -> "骨头";
-            case "boron" -> "硼";
-            case "boron_11" -> "硼-11";
-            case "boxwood" -> "黄杨木";
-            case "brass" -> "黄铜";
-            case "brazilwood" -> "苏木";
-            case "bromargyrite" -> "溴银矿";
-            case "bromine" -> "溴";
-            case "brown_aventurine" -> "棕砂金石";
-            case "butane" -> "丁烷";
-            case "butter" -> "黄油";
-            case "butternutwood" -> "灰胡桃木";
-            case "cadmium" -> "镉";
-            case "caesium" -> "铯";
-            case "calcite" -> "方解石";
-            case "calcium" -> "钙";
-            case "calcium_chloride" -> "氯化钙";
-            case "calcium_sulfate" -> "硫酸钙";
-            case "californium" -> "锎";
-            case "carbon" -> "碳";
-            case "carbon_13" -> "碳-13";
-            case "carbon_14" -> "碳-14";
-            case "carbon_dioxide" -> "二氧化碳";
-            case "carbon_monoxide" -> "一氧化碳";
-            case "carbon_trioxide" -> "三氧化碳";
-            case "cast_iron" -> "铸铁";
-            case "cedar" -> "雪松木";
-            case "celestine" -> "天青石";
-            case "ceramic" -> "陶瓷";
-            case "cerium" -> "铈";
-            case "chalk" -> "白垩";
-            case "charcoal" -> "木炭";
-            case "cheese" -> "奶酪";
-            case "cherrywood" -> "樱桃木";
-            case "chert" -> "燧石岩";
-            case "chestnutwood" -> "栗木";
-            case "chili" -> "辣椒";
-            case "chlorine" -> "氯";
-            case "chloroauric_acid" -> "氯金酸";
-            case "chloroplatinic_acid" -> "氯铂酸";
-            case "chocolate" -> "巧克力";
-            case "chromium" -> "铬";
-            case "chromium_dioxide" -> "二氧化铬";
-            case "cinnamon" -> "肉桂";
-            case "cinnamonwood" -> "肉桂木";
-            case "citruswood" -> "柑橘木";
-            case "clay" -> "黏土";
-            case "clay_brick" -> "黏土砖";
-            case "cobalt" -> "钴";
-            case "cobalt_60" -> "钴-60";
-            case "cobalt_brass" -> "钴黄铜";
-            case "cocoa" -> "可可";
-            case "cocobolowood" -> "黄檀木";
-            case "coconutwood" -> "椰木";
-            case "coffee" -> "咖啡";
-            case "concrete" -> "混凝土";
-            case "constantan" -> "康铜";
-            case "corn" -> "玉米";
-            case "creosote" -> "杂酚油";
-            case "crude_oil" -> "原油";
-            case "cryolite" -> "冰晶石";
-            case "curium" -> "锔";
-            case "curry" -> "咖喱";
-            case "cypress" -> "柏木";
-            case "dacite" -> "英安岩";
-            case "damascus_steel" -> "大马士革钢";
-            case "dark_ashes" -> "暗色灰烬";
-            case "dark_matter" -> "暗物质";
-            case "dark_oak" -> "深色橡木";
-            case "datolite" -> "硅钙硼石";
-            case "deepslate" -> "深板岩";
-            case "deuterium" -> "氘";
-            case "diatomite" -> "硅藻土";
-            case "diesel" -> "柴油";
-            case "dioptase" -> "透视石";
-            case "diorite" -> "闪长岩";
-            case "disulfuric_acid" -> "二硫酸";
-            case "dolomite" -> "白云石";
-            case "douglas_fir" -> "花旗松木";
-            case "duralumin" -> "硬铝";
-            case "dynamite" -> "炸药";
-            case "dysprosium" -> "镝";
-            case "ebony" -> "乌木";
-            case "eclogite" -> "榴辉岩";
-            case "einsteinium" -> "锿";
-            case "electrical_steel" -> "电工钢";
-            case "electron" -> "电子";
-            case "electrum" -> "琥珀金";
-            case "elm" -> "榆木";
-            case "emery" -> "刚玉砂";
-            case "endstone" -> "末地石";
-            case "epidote" -> "绿帘石";
-            case "erbium" -> "铒";
-            case "ethanol" -> "乙醇";
-            case "europium" -> "铕";
-            case "fermium" -> "镄";
-            case "ferric_chloride" -> "氯化铁";
-            case "ferric_oxyhydroxide" -> "羟基氧化铁";
-            case "ferrous_chloride" -> "氯化亚铁";
-            case "fish_oil" -> "鱼油";
-            case "flint" -> "燧石";
-            case "fluorine" -> "氟";
-            case "fluorite" -> "萤石";
-            case "francium" -> "钫";
-            case "fresh_water" -> "淡水";
-            case "fuel" -> "燃料";
-            case "gabbro" -> "辉长岩";
-            case "gadolinium" -> "钆";
-            case "gallium" -> "镓";
-            case "garnet_sand" -> "石榴石砂";
-            case "germanium" -> "锗";
-            case "glass" -> "玻璃";
-            case "glycerol" -> "甘油";
-            case "gneiss" -> "片麻岩";
-            case "gold_198" -> "金-198";
-            case "hafnium" -> "铪";
-            case "helium" -> "氦";
-            case "holmium" -> "钬";
-            case "hydrogen" -> "氢";
-            case "indium" -> "铟";
-            case "iodine" -> "碘";
-            case "jade" -> "玉";
-            case "junglewood" -> "丛林木";
-            case "kanthal" -> "铁铬铝合金";
-            case "kaolinite" -> "高岭石";
-            case "kapok" -> "木棉";
-            case "kerosine" -> "煤油";
-            case "kimberlite" -> "金伯利岩";
-            case "komatiite" -> "科马提岩";
-            case "krypton" -> "氪";
-            case "kyanite" -> "蓝晶石";
-            case "larch" -> "落叶松木";
-            case "latex" -> "乳胶";
-            case "lava" -> "熔岩";
-            case "lawrencium" -> "铹";
-            case "lazurite" -> "青金石";
-            case "leather" -> "皮革";
-            case "licorice" -> "甘草";
-            case "lignite" -> "褐煤";
-            case "lignite_coke" -> "褐煤焦";
-            case "limestone" -> "石灰岩";
-            case "limewood" -> "椴木";
-            case "lin_oil" -> "亚麻籽油";
-            case "lithium" -> "锂";
-            case "lithium_6" -> "锂-6";
+            Map.entry("acacia", "金合欢木"),
+            Map.entry("actinium", "锕"),
+            Map.entry("alder", "桤木"),
+            Map.entry("alexandrite", "变石"),
+            Map.entry("almond", "杏仁"),
+            Map.entry("alumina", "氧化铝"),
+            Map.entry("aluminium_alloy", "铝合金"),
+            Map.entry("aluminium_brass", "铝黄铜"),
+            Map.entry("aluminium_fluoride", "氟化铝"),
+            Map.entry("aluminium_hydroxide", "氢氧化铝"),
+            Map.entry("alunite", "明矾石"),
+            Map.entry("amazonite", "天河石"),
+            Map.entry("americium", "镅"),
+            Map.entry("americium_241", "镅-241"),
+            Map.entry("americium_242", "镅-242"),
+            Map.entry("ammonia", "氨"),
+            Map.entry("ancient_debris", "远古残骸"),
+            Map.entry("andesite", "安山岩"),
+            Map.entry("annealed_copper", "退火铜"),
+            Map.entry("anthracite", "无烟煤"),
+            Map.entry("antimony", "锑"),
+            Map.entry("applewood", "苹果木"),
+            Map.entry("aqua_regia", "王水"),
+            Map.entry("argon", "氩"),
+            Map.entry("arsenic", "砷"),
+            Map.entry("arsenic_bronze", "砷青铜"),
+            Map.entry("arsenic_copper", "砷铜"),
+            Map.entry("ashes", "灰烬"),
+            Map.entry("ashwood", "白蜡木"),
+            Map.entry("aspen", "山杨木"),
+            Map.entry("astatine", "砹"),
+            Map.entry("azurite", "蓝铜矿"),
+            Map.entry("balsa", "轻木"),
+            Map.entry("bamboo", "竹子"),
+            Map.entry("baobab", "猴面包树木"),
+            Map.entry("barite", "重晶石"),
+            Map.entry("barium", "钡"),
+            Map.entry("bark", "树皮"),
+            Map.entry("barley", "大麦"),
+            Map.entry("basalt", "玄武岩"),
+            Map.entry("basaltic_mineral_sand", "玄武质矿物砂"),
+            Map.entry("bastnasite", "氟碳铈矿"),
+            Map.entry("battery_alloy", "蓄电池合金"),
+            Map.entry("bedrock", "基岩"),
+            Map.entry("beech", "山毛榉木"),
+            Map.entry("bentonite", "膨润土"),
+            Map.entry("berkelium", "锫"),
+            Map.entry("beryllium", "铍"),
+            Map.entry("beryllium_7", "铍-7"),
+            Map.entry("beryllium_8", "铍-8"),
+            Map.entry("bio_fuel", "生物燃料"),
+            Map.entry("biomass", "生物质"),
+            Map.entry("biotite", "黑云母"),
+            Map.entry("birch", "白桦木"),
+            Map.entry("bischofite", "水氯镁石"),
+            Map.entry("bismuth_bronze", "铋青铜"),
+            Map.entry("bixbite", "红绿柱石"),
+            Map.entry("black_aventurine", "黑砂金石"),
+            Map.entry("black_bronze", "黑青铜"),
+            Map.entry("black_end_sand", "黑色末地沙"),
+            Map.entry("black_fluorite", "黑萤石"),
+            Map.entry("black_steel", "黑钢"),
+            Map.entry("blackstone", "黑石"),
+            Map.entry("blue_alloy", "蓝合金"),
+            Map.entry("blue_aventurine", "蓝砂金石"),
+            Map.entry("blue_fluorite", "蓝萤石"),
+            Map.entry("blue_jasper", "蓝碧玉"),
+            Map.entry("blue_steel", "蓝钢"),
+            Map.entry("blueschist", "蓝片岩"),
+            Map.entry("bone", "骨头"),
+            Map.entry("boron", "硼"),
+            Map.entry("boron_11", "硼-11"),
+            Map.entry("boxwood", "黄杨木"),
+            Map.entry("brass", "黄铜"),
+            Map.entry("brazilwood", "苏木"),
+            Map.entry("bromargyrite", "溴银矿"),
+            Map.entry("bromine", "溴"),
+            Map.entry("brown_aventurine", "棕砂金石"),
+            Map.entry("butane", "丁烷"),
+            Map.entry("butter", "黄油"),
+            Map.entry("butternutwood", "灰胡桃木"),
+            Map.entry("cadmium", "镉"),
+            Map.entry("caesium", "铯"),
+            Map.entry("calcite", "方解石"),
+            Map.entry("calcium", "钙"),
+            Map.entry("calcium_chloride", "氯化钙"),
+            Map.entry("calcium_sulfate", "硫酸钙"),
+            Map.entry("californium", "锎"),
+            Map.entry("carbon", "碳"),
+            Map.entry("carbon_13", "碳-13"),
+            Map.entry("carbon_14", "碳-14"),
+            Map.entry("carbon_dioxide", "二氧化碳"),
+            Map.entry("carbon_monoxide", "一氧化碳"),
+            Map.entry("carbon_trioxide", "三氧化碳"),
+            Map.entry("cast_iron", "铸铁"),
+            Map.entry("cedar", "雪松木"),
+            Map.entry("celestine", "天青石"),
+            Map.entry("ceramic", "陶瓷"),
+            Map.entry("cerium", "铈"),
+            Map.entry("chalk", "白垩"),
+            Map.entry("charcoal", "木炭"),
+            Map.entry("cheese", "奶酪"),
+            Map.entry("cherrywood", "樱桃木"),
+            Map.entry("chert", "燧石岩"),
+            Map.entry("chestnutwood", "栗木"),
+            Map.entry("chili", "辣椒"),
+            Map.entry("chlorine", "氯"),
+            Map.entry("chloroauric_acid", "氯金酸"),
+            Map.entry("chloroplatinic_acid", "氯铂酸"),
+            Map.entry("chocolate", "巧克力"),
+            Map.entry("chromium", "铬"),
+            Map.entry("chromium_dioxide", "二氧化铬"),
+            Map.entry("cinnamon", "肉桂"),
+            Map.entry("cinnamonwood", "肉桂木"),
+            Map.entry("citruswood", "柑橘木"),
+            Map.entry("clay", "黏土"),
+            Map.entry("clay_brick", "黏土砖"),
+            Map.entry("cobalt", "钴"),
+            Map.entry("cobalt_60", "钴-60"),
+            Map.entry("cobalt_brass", "钴黄铜"),
+            Map.entry("cocoa", "可可"),
+            Map.entry("cocobolowood", "黄檀木"),
+            Map.entry("coconutwood", "椰木"),
+            Map.entry("coffee", "咖啡"),
+            Map.entry("concrete", "混凝土"),
+            Map.entry("constantan", "康铜"),
+            Map.entry("corn", "玉米"),
+            Map.entry("creosote", "杂酚油"),
+            Map.entry("crude_oil", "原油"),
+            Map.entry("cryolite", "冰晶石"),
+            Map.entry("curium", "锔"),
+            Map.entry("curry", "咖喱"),
+            Map.entry("cypress", "柏木"),
+            Map.entry("dacite", "英安岩"),
+            Map.entry("damascus_steel", "大马士革钢"),
+            Map.entry("dark_ashes", "暗色灰烬"),
+            Map.entry("dark_matter", "暗物质"),
+            Map.entry("dark_oak", "深色橡木"),
+            Map.entry("datolite", "硅钙硼石"),
+            Map.entry("deepslate", "深板岩"),
+            Map.entry("deuterium", "氘"),
+            Map.entry("diatomite", "硅藻土"),
+            Map.entry("diesel", "柴油"),
+            Map.entry("dioptase", "透视石"),
+            Map.entry("diorite", "闪长岩"),
+            Map.entry("disulfuric_acid", "二硫酸"),
+            Map.entry("dolomite", "白云石"),
+            Map.entry("douglas_fir", "花旗松木"),
+            Map.entry("duralumin", "硬铝"),
+            Map.entry("dynamite", "炸药"),
+            Map.entry("dysprosium", "镝"),
+            Map.entry("ebony", "乌木"),
+            Map.entry("eclogite", "榴辉岩"),
+            Map.entry("einsteinium", "锿"),
+            Map.entry("electrical_steel", "电工钢"),
+            Map.entry("electron", "电子"),
+            Map.entry("electrum", "琥珀金"),
+            Map.entry("elm", "榆木"),
+            Map.entry("emery", "刚玉砂"),
+            Map.entry("endstone", "末地石"),
+            Map.entry("epidote", "绿帘石"),
+            Map.entry("erbium", "铒"),
+            Map.entry("ethanol", "乙醇"),
+            Map.entry("europium", "铕"),
+            Map.entry("fermium", "镄"),
+            Map.entry("ferric_chloride", "氯化铁"),
+            Map.entry("ferric_oxyhydroxide", "羟基氧化铁"),
+            Map.entry("ferrous_chloride", "氯化亚铁"),
+            Map.entry("fish_oil", "鱼油"),
+            Map.entry("flint", "燧石"),
+            Map.entry("fluorine", "氟"),
+            Map.entry("fluorite", "萤石"),
+            Map.entry("francium", "钫"),
+            Map.entry("fresh_water", "淡水"),
+            Map.entry("fuel", "燃料"),
+            Map.entry("gabbro", "辉长岩"),
+            Map.entry("gadolinium", "钆"),
+            Map.entry("gallium", "镓"),
+            Map.entry("garnet_sand", "石榴石砂"),
+            Map.entry("germanium", "锗"),
+            Map.entry("glass", "玻璃"),
+            Map.entry("glycerol", "甘油"),
+            Map.entry("gneiss", "片麻岩"),
+            Map.entry("gold_198", "金-198"),
+            Map.entry("hafnium", "铪"),
+            Map.entry("helium", "氦"),
+            Map.entry("holmium", "钬"),
+            Map.entry("hydrogen", "氢"),
+            Map.entry("indium", "铟"),
+            Map.entry("iodine", "碘"),
+            Map.entry("jade", "玉"),
+            Map.entry("junglewood", "丛林木"),
+            Map.entry("kanthal", "铁铬铝合金"),
+            Map.entry("kaolinite", "高岭石"),
+            Map.entry("kapok", "木棉"),
+            Map.entry("kerosine", "煤油"),
+            Map.entry("kimberlite", "金伯利岩"),
+            Map.entry("komatiite", "科马提岩"),
+            Map.entry("krypton", "氪"),
+            Map.entry("kyanite", "蓝晶石"),
+            Map.entry("larch", "落叶松木"),
+            Map.entry("latex", "乳胶"),
+            Map.entry("lava", "熔岩"),
+            Map.entry("lawrencium", "铹"),
+            Map.entry("lazurite", "青金石"),
+            Map.entry("leather", "皮革"),
+            Map.entry("licorice", "甘草"),
+            Map.entry("lignite", "褐煤"),
+            Map.entry("lignite_coke", "褐煤焦"),
+            Map.entry("limestone", "石灰岩"),
+            Map.entry("limewood", "椴木"),
+            Map.entry("lin_oil", "亚麻籽油"),
+            Map.entry("lithium", "锂"),
+            Map.entry("lithium_6", "锂-6"),
             // T127H-TERMS batch 2: 300 more reviewed terms - priority 1
             // ores/minerals (garnet family, tungstates, gem color
             // variants, vitriols), priority 2 petrology (schists,
             // greywacke, rhyolite, planet rocks), priority 3 chemical
             // intermediates, elements and isotopes (uranium/plutonium
             // families, rare earths; BMP glyphs only). Backlog 1140 -> 840.
-            case "almandine" -> "铁铝榴石";
-            case "amber" -> "琥珀";
-            case "amethyst" -> "紫水晶";
-            case "andradite" -> "钙铁榴石";
-            case "apatite" -> "磷灰石";
-            case "aquamarine" -> "海蓝宝石";
-            case "arsenopyrite" -> "砷黄铁矿";
-            case "balas_ruby" -> "巴拉斯红宝石";
-            case "bauxite" -> "铝土矿";
-            case "black_vitriol" -> "黑矾";
-            case "blue_diamond" -> "蓝钻石";
-            case "blue_phosphorus" -> "蓝磷";
-            case "blue_sapphire" -> "蓝宝石";
-            case "blue_vitriol" -> "蓝矾";
-            case "borax" -> "硼砂";
-            case "carborundum" -> "金刚砂";
-            case "cassiterite" -> "锡石";
-            case "cat_s_eye" -> "猫眼石";
-            case "chalcopyrite" -> "黄铜矿";
-            case "chromite" -> "铬铁矿";
-            case "cinnabar" -> "朱砂";
-            case "cobalt_hexahydrate" -> "六水合钴";
-            case "cobaltite" -> "辉钴矿";
-            case "coltan" -> "钶钽铁矿";
-            case "columbite" -> "铌铁矿";
-            case "cooperite" -> "硫铂矿";
-            case "copernicium" -> "鎶";
-            case "cyan_vitriol" -> "青矾";
-            case "dominican_amber" -> "多米尼加琥珀";
-            case "ethylene" -> "乙烯";
-            case "eudialyte" -> "异性石";
-            case "ferberite" -> "铁钨矿";
-            case "galena" -> "方铅矿";
-            case "garnierite" -> "硅镁镍矿";
-            case "glauconite" -> "海绿石";
-            case "glue" -> "胶水";
-            case "golden_amber" -> "金色琥珀";
-            case "goshenite" -> "透绿柱石";
-            case "granite" -> "花岗岩";
-            case "granite_black" -> "黑花岗岩";
-            case "granite_red" -> "红花岗岩";
-            case "granitic_mineral_sand" -> "花岗质矿物砂";
-            case "graphene" -> "石墨烯";
-            case "graphite" -> "石墨";
-            case "gray_vitriol" -> "灰矾";
-            case "grayschist" -> "灰片岩";
-            case "green_aventurine" -> "绿砂金石";
-            case "green_diamond" -> "绿钻石";
-            case "green_fluorite" -> "绿萤石";
-            case "green_jasper" -> "绿碧玉";
-            case "green_sapphire" -> "绿色蓝宝石";
-            case "green_vitriol" -> "绿矾";
-            case "greenschist" -> "绿片岩";
-            case "greenstone" -> "绿岩";
-            case "greywacke" -> "杂砂岩";
-            case "grossular" -> "钙铝榴石";
-            case "gunpowder" -> "火药";
-            case "hawk_s_eye" -> "鹰眼石";
-            case "heavy_water" -> "重水";
-            case "heliodor" -> "金绿柱石";
-            case "hexafluorosilicic_acid" -> "氟硅酸";
-            case "holy_water" -> "圣水";
-            case "honey" -> "蜂蜜";
-            case "huebnerite" -> "锰钨矿";
-            case "hydrochloric_acid" -> "盐酸";
-            case "hydrogen_fluoride" -> "氟化氢";
-            case "hydrogen_peroxide" -> "过氧化氢";
-            case "hydrosulfuric_acid" -> "氢硫酸";
-            case "ice" -> "冰";
-            case "ilmenite" -> "钛铁矿";
-            case "invar" -> "因瓦合金";
-            case "iridium" -> "铱";
-            case "kesterite" -> "锌黄锡矿";
-            case "lanthanium" -> "镧";
-            case "lapis" -> "青金岩";
-            case "lepidolite" -> "锂云母";
-            case "lithium_chlorate" -> "氯酸锂";
-            case "lithium_chloride" -> "氯化锂";
-            case "lithium_hydroxide" -> "氢氧化锂";
-            case "lithium_oxide" -> "氧化锂";
-            case "lithium_perchlorate" -> "高氯酸锂";
-            case "lonsdaleite" -> "朗斯代尔石";
-            case "lutetium" -> "镥";
-            case "magenta_fluorite" -> "品红萤石";
-            case "magnalium" -> "铝镁合金";
-            case "magnesium" -> "镁";
-            case "magnesium_carbonate" -> "碳酸镁";
-            case "magnesium_chloride" -> "氯化镁";
-            case "magnetite" -> "磁铁矿";
-            case "malachite" -> "孔雀石";
-            case "manganese" -> "锰";
-            case "manganese_chloride" -> "氯化锰";
-            case "marble" -> "大理石";
-            case "mars_sand" -> "火星沙";
-            case "mars_stone" -> "火星岩石";
-            case "martian_vitriol" -> "火星矾";
-            case "maxixe" -> "马克西绿柱石";
-            case "mercury" -> "汞";
-            case "methane" -> "甲烷";
-            case "methane_ice" -> "甲烷冰";
-            case "mica" -> "云母";
-            case "migmatite" -> "混合岩";
-            case "milk" -> "牛奶";
-            case "milky_quartz" -> "乳石英";
-            case "mirabilite" -> "芒硝";
-            case "molybdenite" -> "辉钼矿";
-            case "molybdenum" -> "钼";
-            case "monazite" -> "独居石";
-            case "moon_stone" -> "月球岩石";
-            case "moonstone" -> "月长石";
-            case "morganite" -> "摩根石";
-            case "neon" -> "氖";
-            case "neptunium" -> "镎";
-            case "nether_brick" -> "下界砖";
-            case "netherrack" -> "下界岩";
-            case "nichrome" -> "镍铬合金";
-            case "niobium" -> "铌";
-            case "niter" -> "硝石";
-            case "nitric_acid" -> "硝酸";
-            case "nitrogen" -> "氮";
-            case "nitrogen_dioxide" -> "二氧化氮";
-            case "nitrogen_monoxide" -> "一氧化氮";
-            case "obsidian" -> "黑曜石";
-            case "ocean_jasper" -> "海洋碧玉";
-            case "oil" -> "油";
-            case "oil_sand" -> "油砂";
-            case "oil_shale" -> "油页岩";
-            case "opal" -> "蛋白石";
-            case "orange_fluorite" -> "橙萤石";
-            case "orange_sapphire" -> "橙色蓝宝石";
-            case "osmiridium" -> "锇铱合金";
-            case "oxygen" -> "氧";
-            case "palladium" -> "钯";
-            case "palygorskite" -> "坡缕石";
-            case "paper" -> "纸";
-            case "peat" -> "泥炭";
-            case "pentlandite" -> "镍黄铁矿";
-            case "perlite" -> "珍珠岩";
-            case "petrol" -> "汽油";
-            case "petroleum_coke" -> "石油焦";
-            case "phosphate" -> "磷酸盐";
-            case "phosphorite" -> "磷块岩";
-            case "phosphorus" -> "磷";
-            case "pinalite" -> "皮纳尔矿";
-            case "pink_diamond" -> "粉红钻石";
-            case "pink_fluorite" -> "粉红萤石";
-            case "pink_vitriol" -> "粉矾";
-            case "pinkschist" -> "粉红片岩";
-            case "pitchblende" -> "沥青铀矿";
-            case "plutonium" -> "钚";
-            case "plutonium_238" -> "钚-238";
-            case "plutonium_239" -> "钚-239";
-            case "plutonium_240" -> "钚-240";
-            case "plutonium_241" -> "钚-241";
-            case "plutonium_243" -> "钚-243";
-            case "pollucite" -> "铯榴石";
-            case "polonium" -> "钋";
-            case "potassium" -> "钾";
-            case "powellite" -> "钼钙矿";
-            case "praseodymium" -> "镨";
-            case "promethium" -> "钷";
-            case "propane" -> "丙烷";
-            case "propylene" -> "丙烯";
-            case "protactinium" -> "镤";
-            case "pumice" -> "浮石";
-            case "purple_alloy" -> "紫色合金";
-            case "purple_diamond" -> "紫钻石";
-            case "purple_sapphire" -> "紫色蓝宝石";
-            case "pyrite" -> "黄铁矿";
-            case "pyrolusite" -> "软锰矿";
-            case "pyrope" -> "镁铝榴石";
-            case "quartz_sand" -> "石英砂";
-            case "quartzite" -> "石英岩";
-            case "quicklime" -> "生石灰";
-            case "radium" -> "镭";
-            case "radon" -> "氡";
-            case "rainforest_jasper" -> "雨林碧玉";
-            case "realgar" -> "雄黄";
-            case "red_alloy" -> "红色合金";
-            case "red_aventurine" -> "红砂金石";
-            case "red_diamond" -> "红钻石";
-            case "red_fluorite" -> "红萤石";
-            case "red_jasper" -> "红碧玉";
-            case "red_phosphorus" -> "红磷";
-            case "red_sand" -> "红沙";
-            case "red_vitriol" -> "红矾";
-            case "redrock" -> "红岩";
-            case "rhenium" -> "铼";
-            case "rhodium" -> "铑";
-            case "rhyolite" -> "流纹岩";
-            case "rose_gold" -> "玫瑰金";
-            case "rubber" -> "橡胶";
-            case "rubidium" -> "铷";
-            case "ruby" -> "红宝石";
-            case "russellite" -> "铋钨矿";
-            case "ruthenium" -> "钌";
-            case "rutile" -> "金红石";
+            Map.entry("almandine", "铁铝榴石"),
+            Map.entry("amber", "琥珀"),
+            Map.entry("amethyst", "紫水晶"),
+            Map.entry("andradite", "钙铁榴石"),
+            Map.entry("apatite", "磷灰石"),
+            Map.entry("aquamarine", "海蓝宝石"),
+            Map.entry("arsenopyrite", "砷黄铁矿"),
+            Map.entry("balas_ruby", "巴拉斯红宝石"),
+            Map.entry("bauxite", "铝土矿"),
+            Map.entry("black_vitriol", "黑矾"),
+            Map.entry("blue_diamond", "蓝钻石"),
+            Map.entry("blue_phosphorus", "蓝磷"),
+            Map.entry("blue_sapphire", "蓝宝石"),
+            Map.entry("blue_vitriol", "蓝矾"),
+            Map.entry("borax", "硼砂"),
+            Map.entry("carborundum", "金刚砂"),
+            Map.entry("cassiterite", "锡石"),
+            Map.entry("cat_s_eye", "猫眼石"),
+            Map.entry("chalcopyrite", "黄铜矿"),
+            Map.entry("chromite", "铬铁矿"),
+            Map.entry("cinnabar", "朱砂"),
+            Map.entry("cobalt_hexahydrate", "六水合钴"),
+            Map.entry("cobaltite", "辉钴矿"),
+            Map.entry("coltan", "钶钽铁矿"),
+            Map.entry("columbite", "铌铁矿"),
+            Map.entry("cooperite", "硫铂矿"),
+            Map.entry("copernicium", "鎶"),
+            Map.entry("cyan_vitriol", "青矾"),
+            Map.entry("dominican_amber", "多米尼加琥珀"),
+            Map.entry("ethylene", "乙烯"),
+            Map.entry("eudialyte", "异性石"),
+            Map.entry("ferberite", "铁钨矿"),
+            Map.entry("galena", "方铅矿"),
+            Map.entry("garnierite", "硅镁镍矿"),
+            Map.entry("glauconite", "海绿石"),
+            Map.entry("glue", "胶水"),
+            Map.entry("golden_amber", "金色琥珀"),
+            Map.entry("goshenite", "透绿柱石"),
+            Map.entry("granite", "花岗岩"),
+            Map.entry("granite_black", "黑花岗岩"),
+            Map.entry("granite_red", "红花岗岩"),
+            Map.entry("granitic_mineral_sand", "花岗质矿物砂"),
+            Map.entry("graphene", "石墨烯"),
+            Map.entry("graphite", "石墨"),
+            Map.entry("gray_vitriol", "灰矾"),
+            Map.entry("grayschist", "灰片岩"),
+            Map.entry("green_aventurine", "绿砂金石"),
+            Map.entry("green_diamond", "绿钻石"),
+            Map.entry("green_fluorite", "绿萤石"),
+            Map.entry("green_jasper", "绿碧玉"),
+            Map.entry("green_sapphire", "绿色蓝宝石"),
+            Map.entry("green_vitriol", "绿矾"),
+            Map.entry("greenschist", "绿片岩"),
+            Map.entry("greenstone", "绿岩"),
+            Map.entry("greywacke", "杂砂岩"),
+            Map.entry("grossular", "钙铝榴石"),
+            Map.entry("gunpowder", "火药"),
+            Map.entry("hawk_s_eye", "鹰眼石"),
+            Map.entry("heavy_water", "重水"),
+            Map.entry("heliodor", "金绿柱石"),
+            Map.entry("hexafluorosilicic_acid", "氟硅酸"),
+            Map.entry("holy_water", "圣水"),
+            Map.entry("honey", "蜂蜜"),
+            Map.entry("huebnerite", "锰钨矿"),
+            Map.entry("hydrochloric_acid", "盐酸"),
+            Map.entry("hydrogen_fluoride", "氟化氢"),
+            Map.entry("hydrogen_peroxide", "过氧化氢"),
+            Map.entry("hydrosulfuric_acid", "氢硫酸"),
+            Map.entry("ice", "冰"),
+            Map.entry("ilmenite", "钛铁矿"),
+            Map.entry("invar", "因瓦合金"),
+            Map.entry("iridium", "铱"),
+            Map.entry("kesterite", "锌黄锡矿"),
+            Map.entry("lanthanium", "镧"),
+            Map.entry("lapis", "青金岩"),
+            Map.entry("lepidolite", "锂云母"),
+            Map.entry("lithium_chlorate", "氯酸锂"),
+            Map.entry("lithium_chloride", "氯化锂"),
+            Map.entry("lithium_hydroxide", "氢氧化锂"),
+            Map.entry("lithium_oxide", "氧化锂"),
+            Map.entry("lithium_perchlorate", "高氯酸锂"),
+            Map.entry("lonsdaleite", "朗斯代尔石"),
+            Map.entry("lutetium", "镥"),
+            Map.entry("magenta_fluorite", "品红萤石"),
+            Map.entry("magnalium", "铝镁合金"),
+            Map.entry("magnesium", "镁"),
+            Map.entry("magnesium_carbonate", "碳酸镁"),
+            Map.entry("magnesium_chloride", "氯化镁"),
+            Map.entry("magnetite", "磁铁矿"),
+            Map.entry("malachite", "孔雀石"),
+            Map.entry("manganese", "锰"),
+            Map.entry("manganese_chloride", "氯化锰"),
+            Map.entry("marble", "大理石"),
+            Map.entry("mars_sand", "火星沙"),
+            Map.entry("mars_stone", "火星岩石"),
+            Map.entry("martian_vitriol", "火星矾"),
+            Map.entry("maxixe", "马克西绿柱石"),
+            Map.entry("mercury", "汞"),
+            Map.entry("methane", "甲烷"),
+            Map.entry("methane_ice", "甲烷冰"),
+            Map.entry("mica", "云母"),
+            Map.entry("migmatite", "混合岩"),
+            Map.entry("milk", "牛奶"),
+            Map.entry("milky_quartz", "乳石英"),
+            Map.entry("mirabilite", "芒硝"),
+            Map.entry("molybdenite", "辉钼矿"),
+            Map.entry("molybdenum", "钼"),
+            Map.entry("monazite", "独居石"),
+            Map.entry("moon_stone", "月球岩石"),
+            Map.entry("moonstone", "月长石"),
+            Map.entry("morganite", "摩根石"),
+            Map.entry("neon", "氖"),
+            Map.entry("neptunium", "镎"),
+            Map.entry("nether_brick", "下界砖"),
+            Map.entry("netherrack", "下界岩"),
+            Map.entry("nichrome", "镍铬合金"),
+            Map.entry("niobium", "铌"),
+            Map.entry("niter", "硝石"),
+            Map.entry("nitric_acid", "硝酸"),
+            Map.entry("nitrogen", "氮"),
+            Map.entry("nitrogen_dioxide", "二氧化氮"),
+            Map.entry("nitrogen_monoxide", "一氧化氮"),
+            Map.entry("obsidian", "黑曜石"),
+            Map.entry("ocean_jasper", "海洋碧玉"),
+            Map.entry("oil", "油"),
+            Map.entry("oil_sand", "油砂"),
+            Map.entry("oil_shale", "油页岩"),
+            Map.entry("opal", "蛋白石"),
+            Map.entry("orange_fluorite", "橙萤石"),
+            Map.entry("orange_sapphire", "橙色蓝宝石"),
+            Map.entry("osmiridium", "锇铱合金"),
+            Map.entry("oxygen", "氧"),
+            Map.entry("palladium", "钯"),
+            Map.entry("palygorskite", "坡缕石"),
+            Map.entry("paper", "纸"),
+            Map.entry("peat", "泥炭"),
+            Map.entry("pentlandite", "镍黄铁矿"),
+            Map.entry("perlite", "珍珠岩"),
+            Map.entry("petrol", "汽油"),
+            Map.entry("petroleum_coke", "石油焦"),
+            Map.entry("phosphate", "磷酸盐"),
+            Map.entry("phosphorite", "磷块岩"),
+            Map.entry("phosphorus", "磷"),
+            Map.entry("pinalite", "皮纳尔矿"),
+            Map.entry("pink_diamond", "粉红钻石"),
+            Map.entry("pink_fluorite", "粉红萤石"),
+            Map.entry("pink_vitriol", "粉矾"),
+            Map.entry("pinkschist", "粉红片岩"),
+            Map.entry("pitchblende", "沥青铀矿"),
+            Map.entry("plutonium", "钚"),
+            Map.entry("plutonium_238", "钚-238"),
+            Map.entry("plutonium_239", "钚-239"),
+            Map.entry("plutonium_240", "钚-240"),
+            Map.entry("plutonium_241", "钚-241"),
+            Map.entry("plutonium_243", "钚-243"),
+            Map.entry("pollucite", "铯榴石"),
+            Map.entry("polonium", "钋"),
+            Map.entry("potassium", "钾"),
+            Map.entry("powellite", "钼钙矿"),
+            Map.entry("praseodymium", "镨"),
+            Map.entry("promethium", "钷"),
+            Map.entry("propane", "丙烷"),
+            Map.entry("propylene", "丙烯"),
+            Map.entry("protactinium", "镤"),
+            Map.entry("pumice", "浮石"),
+            Map.entry("purple_alloy", "紫色合金"),
+            Map.entry("purple_diamond", "紫钻石"),
+            Map.entry("purple_sapphire", "紫色蓝宝石"),
+            Map.entry("pyrite", "黄铁矿"),
+            Map.entry("pyrolusite", "软锰矿"),
+            Map.entry("pyrope", "镁铝榴石"),
+            Map.entry("quartz_sand", "石英砂"),
+            Map.entry("quartzite", "石英岩"),
+            Map.entry("quicklime", "生石灰"),
+            Map.entry("radium", "镭"),
+            Map.entry("radon", "氡"),
+            Map.entry("rainforest_jasper", "雨林碧玉"),
+            Map.entry("realgar", "雄黄"),
+            Map.entry("red_alloy", "红色合金"),
+            Map.entry("red_aventurine", "红砂金石"),
+            Map.entry("red_diamond", "红钻石"),
+            Map.entry("red_fluorite", "红萤石"),
+            Map.entry("red_jasper", "红碧玉"),
+            Map.entry("red_phosphorus", "红磷"),
+            Map.entry("red_sand", "红沙"),
+            Map.entry("red_vitriol", "红矾"),
+            Map.entry("redrock", "红岩"),
+            Map.entry("rhenium", "铼"),
+            Map.entry("rhodium", "铑"),
+            Map.entry("rhyolite", "流纹岩"),
+            Map.entry("rose_gold", "玫瑰金"),
+            Map.entry("rubber", "橡胶"),
+            Map.entry("rubidium", "铷"),
+            Map.entry("ruby", "红宝石"),
+            Map.entry("russellite", "铋钨矿"),
+            Map.entry("ruthenium", "钌"),
+            Map.entry("rutile", "金红石"),
             // R2: legacy MT.java L1143 SaltWater (NaCl, alias Brine) vs
             // L1160 SaltedWater (KCl) are DIFFERENT fluids - distinct names.
-            case "salted_water" -> "钾盐水";
-            case "saltwater" -> "盐水";
-            case "samarium" -> "钐";
-            case "sand" -> "沙";
-            case "sapphire" -> "纯蓝宝石";
-            case "scandium" -> "钪";
-            case "scheelite" -> "白钨矿";
-            case "selenium" -> "硒";
-            case "semiheavy_water" -> "半重水";
-            case "shale" -> "页岩";
-            case "silicon" -> "硅";
-            case "silicon_dioxide" -> "二氧化硅";
-            case "siltstone" -> "粉砂岩";
-            case "silver_iodide" -> "碘化银";
-            case "slate" -> "板岩";
-            case "smithsonite" -> "菱锌矿";
-            case "smokey_quartz" -> "烟晶";
-            case "snow" -> "雪";
-            case "sodalite" -> "方钠石";
-            case "sodium" -> "钠";
-            case "sodium_aluminate" -> "铝酸钠";
-            case "sodium_bisulfate" -> "硫酸氢钠";
-            case "sodium_carbonate" -> "碳酸钠";
-            case "sodium_fluoride" -> "氟化钠";
-            case "sodium_hydrogencarbonate" -> "碳酸氢钠";
-            case "sodium_hydroxide" -> "氢氧化钠";
-            case "sodium_nitrate" -> "硝酸钠";
-            case "sodium_persulfate" -> "过硫酸钠";
-            case "sodium_pyrosulfate" -> "焦硫酸钠";
-            case "sodium_sulfate" -> "硫酸钠";
-            case "sodium_sulfide" -> "硫化钠";
-            case "sodium_sulfite" -> "亚硫酸钠";
-            case "soldering_alloy" -> "焊料合金";
-            case "soulsand" -> "灵魂沙";
-            case "spessartine" -> "锰铝榴石";
-            case "sphalerite" -> "闪锌矿";
-            case "spinel" -> "尖晶石";
-            case "spodumene" -> "锂辉石";
-            case "stainless_steel" -> "不锈钢";
-            case "stannite" -> "黄锡矿";
-            case "steel" -> "钢";
-            case "sterling_silver" -> "925银";
-            case "stibnite" -> "辉锑矿";
-            case "strontium" -> "锶";
-            case "sugar" -> "糖";
-            case "sulfur_dioxide" -> "二氧化硫";
-            case "sulfur_trioxide" -> "三氧化硫";
-            case "sulfuric_acid" -> "硫酸";
-            case "sunstone" -> "日长石";
-            case "sylvite" -> "钾盐";
-            case "tallow" -> "牛脂";
-            case "tantalite" -> "钽铁矿";
-            case "tantalum" -> "钽";
-            case "tanzanite" -> "坦桑石";
-            case "technetium" -> "锝";
-            case "tellurium" -> "碲";
-            case "terbium" -> "铽";
-            case "tetrahedrite" -> "黝铜矿";
-            case "thallium" -> "铊";
-            case "thorium" -> "钍";
-            case "thulium" -> "铥";
-            case "tiger_eye" -> "虎眼石";
-            case "tiger_iron" -> "虎铁石";
-            case "tin_alloy" -> "锡合金";
-            case "topaz" -> "托帕石";
-            case "tritiated_water" -> "氚水";
-            case "tritium" -> "氚";
-            case "trona" -> "天然碱";
-            case "uraninite" -> "晶质铀矿";
-            case "uranium" -> "铀";
-            case "uranium_233" -> "铀-233";
-            case "uranium_235" -> "铀-235";
-            case "uranium_235_hexafluoride" -> "六氟化铀-235";
-            case "uranium_235_tetrafluoride" -> "四氟化铀-235";
-            case "uranium_238_hexafluoride" -> "六氟化铀-238";
-            case "uranium_238_tetrafluoride" -> "四氟化铀-238";
-            case "uranium_hexafluoride" -> "六氟化铀";
-            case "uranium_tetrafluoride" -> "四氟化铀";
-            case "uvarovite" -> "钙铬榴石";
-            case "vanadium" -> "钒";
-            case "vanadium_magnetite" -> "钒磁铁矿";
-            case "vermiculite" -> "蛭石";
-            case "vitriol_of_clay" -> "黏土矾";
-            case "wax" -> "蜡";
-            case "white_end_sand" -> "白色末地沙";
-            case "white_fluorite" -> "白萤石";
-            case "white_phosphorus" -> "白磷";
-            case "white_vitriol" -> "白矾";
-            case "wolframite" -> "黑钨矿";
-            case "wollastonite" -> "硅灰石";
-            case "wrought_iron" -> "熟铁";
-            case "wulfenite" -> "钼铅矿";
-            case "xenon" -> "氙";
-            case "yellow_aventurine" -> "黄砂金石";
-            case "yellow_diamond" -> "黄钻石";
-            case "yellow_fluorite" -> "黄萤石";
-            case "yellow_jasper" -> "黄碧玉";
-            case "yellow_sapphire" -> "黄色蓝宝石";
-            case "ytterbium" -> "镱";
-            case "yttrium" -> "钇";
-            case "zeolite" -> "沸石";
-            case "zircon" -> "锆石";
-            case "zirconium" -> "锆";
+            Map.entry("salted_water", "钾盐水"),
+            Map.entry("saltwater", "盐水"),
+            Map.entry("samarium", "钐"),
+            Map.entry("sand", "沙"),
+            Map.entry("sapphire", "纯蓝宝石"),
+            Map.entry("scandium", "钪"),
+            Map.entry("scheelite", "白钨矿"),
+            Map.entry("selenium", "硒"),
+            Map.entry("semiheavy_water", "半重水"),
+            Map.entry("shale", "页岩"),
+            Map.entry("silicon", "硅"),
+            Map.entry("silicon_dioxide", "二氧化硅"),
+            Map.entry("siltstone", "粉砂岩"),
+            Map.entry("silver_iodide", "碘化银"),
+            Map.entry("slate", "板岩"),
+            Map.entry("smithsonite", "菱锌矿"),
+            Map.entry("smokey_quartz", "烟晶"),
+            Map.entry("snow", "雪"),
+            Map.entry("sodalite", "方钠石"),
+            Map.entry("sodium", "钠"),
+            Map.entry("sodium_aluminate", "铝酸钠"),
+            Map.entry("sodium_bisulfate", "硫酸氢钠"),
+            Map.entry("sodium_carbonate", "碳酸钠"),
+            Map.entry("sodium_fluoride", "氟化钠"),
+            Map.entry("sodium_hydrogencarbonate", "碳酸氢钠"),
+            Map.entry("sodium_hydroxide", "氢氧化钠"),
+            Map.entry("sodium_nitrate", "硝酸钠"),
+            Map.entry("sodium_persulfate", "过硫酸钠"),
+            Map.entry("sodium_pyrosulfate", "焦硫酸钠"),
+            Map.entry("sodium_sulfate", "硫酸钠"),
+            Map.entry("sodium_sulfide", "硫化钠"),
+            Map.entry("sodium_sulfite", "亚硫酸钠"),
+            Map.entry("soldering_alloy", "焊料合金"),
+            Map.entry("soulsand", "灵魂沙"),
+            Map.entry("spessartine", "锰铝榴石"),
+            Map.entry("sphalerite", "闪锌矿"),
+            Map.entry("spinel", "尖晶石"),
+            Map.entry("spodumene", "锂辉石"),
+            Map.entry("stainless_steel", "不锈钢"),
+            Map.entry("stannite", "黄锡矿"),
+            Map.entry("steel", "钢"),
+            Map.entry("sterling_silver", "925银"),
+            Map.entry("stibnite", "辉锑矿"),
+            Map.entry("strontium", "锶"),
+            Map.entry("sugar", "糖"),
+            Map.entry("sulfur_dioxide", "二氧化硫"),
+            Map.entry("sulfur_trioxide", "三氧化硫"),
+            Map.entry("sulfuric_acid", "硫酸"),
+            Map.entry("sunstone", "日长石"),
+            Map.entry("sylvite", "钾盐"),
+            Map.entry("tallow", "牛脂"),
+            Map.entry("tantalite", "钽铁矿"),
+            Map.entry("tantalum", "钽"),
+            Map.entry("tanzanite", "坦桑石"),
+            Map.entry("technetium", "锝"),
+            Map.entry("tellurium", "碲"),
+            Map.entry("terbium", "铽"),
+            Map.entry("tetrahedrite", "黝铜矿"),
+            Map.entry("thallium", "铊"),
+            Map.entry("thorium", "钍"),
+            Map.entry("thulium", "铥"),
+            Map.entry("tiger_eye", "虎眼石"),
+            Map.entry("tiger_iron", "虎铁石"),
+            Map.entry("tin_alloy", "锡合金"),
+            Map.entry("topaz", "托帕石"),
+            Map.entry("tritiated_water", "氚水"),
+            Map.entry("tritium", "氚"),
+            Map.entry("trona", "天然碱"),
+            Map.entry("uraninite", "晶质铀矿"),
+            Map.entry("uranium", "铀"),
+            Map.entry("uranium_233", "铀-233"),
+            Map.entry("uranium_235", "铀-235"),
+            Map.entry("uranium_235_hexafluoride", "六氟化铀-235"),
+            Map.entry("uranium_235_tetrafluoride", "四氟化铀-235"),
+            Map.entry("uranium_238_hexafluoride", "六氟化铀-238"),
+            Map.entry("uranium_238_tetrafluoride", "四氟化铀-238"),
+            Map.entry("uranium_hexafluoride", "六氟化铀"),
+            Map.entry("uranium_tetrafluoride", "四氟化铀"),
+            Map.entry("uvarovite", "钙铬榴石"),
+            Map.entry("vanadium", "钒"),
+            Map.entry("vanadium_magnetite", "钒磁铁矿"),
+            Map.entry("vermiculite", "蛭石"),
+            Map.entry("vitriol_of_clay", "黏土矾"),
+            Map.entry("wax", "蜡"),
+            Map.entry("white_end_sand", "白色末地沙"),
+            Map.entry("white_fluorite", "白萤石"),
+            Map.entry("white_phosphorus", "白磷"),
+            Map.entry("white_vitriol", "白矾"),
+            Map.entry("wolframite", "黑钨矿"),
+            Map.entry("wollastonite", "硅灰石"),
+            Map.entry("wrought_iron", "熟铁"),
+            Map.entry("wulfenite", "钼铅矿"),
+            Map.entry("xenon", "氙"),
+            Map.entry("yellow_aventurine", "黄砂金石"),
+            Map.entry("yellow_diamond", "黄钻石"),
+            Map.entry("yellow_fluorite", "黄萤石"),
+            Map.entry("yellow_jasper", "黄碧玉"),
+            Map.entry("yellow_sapphire", "黄色蓝宝石"),
+            Map.entry("ytterbium", "镱"),
+            Map.entry("yttrium", "钇"),
+            Map.entry("zeolite", "沸石"),
+            Map.entry("zircon", "锆石"),
+            Map.entry("zirconium", "锆"),
             // T127H-TERMS batch 3: 300 more reviewed terms - colour
             // variants, woods and wood treatments, foods/farm oils,
             // community-standard mod proper nouns (Thaumcraft/Botania/
@@ -969,313 +978,313 @@ public final class StarterTranslations {
             // rendered as <Chinese-digit>号元素 (unique two/three-root
             // parse of the digit roots; BMP-only by construction).
             // Backlog 840 -> 540.
-            case "advanced" -> "高级";
-            case "aerotheum" -> "风之馏分";
-            case "ardite" -> "阿迪特";
-            case "basic" -> "基础";
-            case "bibiennium" -> "二二九号元素";
-            case "bibihexium" -> "二二六号元素";
-            case "bibinilium" -> "二二零号元素";
-            case "bibioctium" -> "二二八号元素";
-            case "bibipentium" -> "二二五号元素";
-            case "bibiquadium" -> "二二四号元素";
-            case "bibiseptium" -> "二二七号元素";
-            case "biennennium" -> "二九九号元素";
-            case "biennhexium" -> "二九六号元素";
-            case "biennnilium" -> "二九零号元素";
-            case "biennoctium" -> "二九八号元素";
-            case "biennpentium" -> "二九五号元素";
-            case "biennquadium" -> "二九四号元素";
-            case "biennseptium" -> "二九七号元素";
-            case "biennunium" -> "二九一号元素";
-            case "bihexennium" -> "二六九号元素";
-            case "bihexhexium" -> "二六六号元素";
-            case "bihexnilium" -> "二六零号元素";
-            case "bihexoctium" -> "二六八号元素";
-            case "bihexpentium" -> "二六五号元素";
-            case "bihexquadium" -> "二六四号元素";
-            case "bihexseptium" -> "二六七号元素";
-            case "bihexunium" -> "二六一号元素";
-            case "binilennium" -> "二零九号元素";
-            case "binilhexium" -> "二零六号元素";
-            case "binilnilium" -> "二零零号元素";
-            case "biniloctium" -> "二零八号元素";
-            case "binilpentium" -> "二零五号元素";
-            case "binilquadium" -> "二零四号元素";
-            case "binilseptium" -> "二零七号元素";
-            case "binilunium" -> "二零一号元素";
-            case "bioctennium" -> "二八九号元素";
-            case "biocthexium" -> "二八六号元素";
-            case "bioctnilium" -> "二八零号元素";
-            case "bioctoctium" -> "二八八号元素";
-            case "bioctpentium" -> "二八五号元素";
-            case "bioctquadium" -> "二八四号元素";
-            case "bioctseptium" -> "二八七号元素";
-            case "bioctunium" -> "二八一号元素";
-            case "bipentennium" -> "二五九号元素";
-            case "bipenthexium" -> "二五六号元素";
-            case "bipentnilium" -> "二五零号元素";
-            case "bipentoctium" -> "二五八号元素";
-            case "bipentpentium" -> "二五五号元素";
-            case "bipentquadium" -> "二五四号元素";
-            case "bipentseptium" -> "二五七号元素";
-            case "bipentunium" -> "二五一号元素";
-            case "biquadennium" -> "二四九号元素";
-            case "biquadhexium" -> "二四六号元素";
-            case "biquadnilium" -> "二四零号元素";
-            case "biquadoctium" -> "二四八号元素";
-            case "biquadpentium" -> "二四五号元素";
-            case "biquadquadium" -> "二四四号元素";
-            case "biquadseptium" -> "二四七号元素";
-            case "biquadunium" -> "二四一号元素";
-            case "biseptennium" -> "二七九号元素";
-            case "bisepthexium" -> "二七六号元素";
-            case "biseptnilium" -> "二七零号元素";
-            case "biseptoctium" -> "二七八号元素";
-            case "biseptpentium" -> "二七五号元素";
-            case "biseptquadium" -> "二七四号元素";
-            case "biseptseptium" -> "二七七号元素";
-            case "biseptunium" -> "二七一号元素";
-            case "bitrihexium" -> "二三六号元素";
-            case "bitrinilium" -> "二三零号元素";
-            case "bitrioctium" -> "二三八号元素";
-            case "bitripentium" -> "二三五号元素";
-            case "bitriquadium" -> "二三四号元素";
-            case "bitriseptium" -> "二三七号元素";
-            case "bitriunium" -> "二三一号元素";
-            case "biunennium" -> "二一九号元素";
-            case "biunhexium" -> "二一六号元素";
-            case "biunnilium" -> "二一零号元素";
-            case "biunoctium" -> "二一八号元素";
-            case "biunpentium" -> "二一五号元素";
-            case "biunquadium" -> "二一四号元素";
-            case "biunseptium" -> "二一七号元素";
-            case "biununium" -> "二一一号元素";
-            case "black" -> "黑色";
-            case "black_eye" -> "黑龙之眼";
-            case "blue" -> "蓝色";
-            case "brown" -> "棕色";
-            case "callisto_rock" -> "木卫四岩石";
-            case "ceres_rock" -> "谷神星岩石";
-            case "conductive_iron" -> "导电铁";
-            case "cryotheum" -> "寒之馏分";
-            case "cyan" -> "青色";
-            case "dark_thaumium" -> "暗色神秘锭";
-            case "darkwood" -> "暗木";
-            case "deimos_rock" -> "火卫二岩石";
-            case "dragon_eye" -> "龙之眼";
-            case "dreamwood" -> "梦境木";
-            case "elderwood" -> "长老木";
-            case "elite" -> "精英";
-            case "elven_dragonstone" -> "龙石";
-            case "elven_elementium" -> "源质钢";
-            case "elven_quartz" -> "精灵石英";
-            case "end_steel" -> "末影钢";
-            case "ender_eye" -> "末影之眼";
-            case "ender_pearl" -> "末影珍珠";
-            case "enderium" -> "末影合金";
-            case "enderium_base" -> "末影合金基底";
+            Map.entry("advanced", "高级"),
+            Map.entry("aerotheum", "风之馏分"),
+            Map.entry("ardite", "阿迪特"),
+            Map.entry("basic", "基础"),
+            Map.entry("bibiennium", "二二九号元素"),
+            Map.entry("bibihexium", "二二六号元素"),
+            Map.entry("bibinilium", "二二零号元素"),
+            Map.entry("bibioctium", "二二八号元素"),
+            Map.entry("bibipentium", "二二五号元素"),
+            Map.entry("bibiquadium", "二二四号元素"),
+            Map.entry("bibiseptium", "二二七号元素"),
+            Map.entry("biennennium", "二九九号元素"),
+            Map.entry("biennhexium", "二九六号元素"),
+            Map.entry("biennnilium", "二九零号元素"),
+            Map.entry("biennoctium", "二九八号元素"),
+            Map.entry("biennpentium", "二九五号元素"),
+            Map.entry("biennquadium", "二九四号元素"),
+            Map.entry("biennseptium", "二九七号元素"),
+            Map.entry("biennunium", "二九一号元素"),
+            Map.entry("bihexennium", "二六九号元素"),
+            Map.entry("bihexhexium", "二六六号元素"),
+            Map.entry("bihexnilium", "二六零号元素"),
+            Map.entry("bihexoctium", "二六八号元素"),
+            Map.entry("bihexpentium", "二六五号元素"),
+            Map.entry("bihexquadium", "二六四号元素"),
+            Map.entry("bihexseptium", "二六七号元素"),
+            Map.entry("bihexunium", "二六一号元素"),
+            Map.entry("binilennium", "二零九号元素"),
+            Map.entry("binilhexium", "二零六号元素"),
+            Map.entry("binilnilium", "二零零号元素"),
+            Map.entry("biniloctium", "二零八号元素"),
+            Map.entry("binilpentium", "二零五号元素"),
+            Map.entry("binilquadium", "二零四号元素"),
+            Map.entry("binilseptium", "二零七号元素"),
+            Map.entry("binilunium", "二零一号元素"),
+            Map.entry("bioctennium", "二八九号元素"),
+            Map.entry("biocthexium", "二八六号元素"),
+            Map.entry("bioctnilium", "二八零号元素"),
+            Map.entry("bioctoctium", "二八八号元素"),
+            Map.entry("bioctpentium", "二八五号元素"),
+            Map.entry("bioctquadium", "二八四号元素"),
+            Map.entry("bioctseptium", "二八七号元素"),
+            Map.entry("bioctunium", "二八一号元素"),
+            Map.entry("bipentennium", "二五九号元素"),
+            Map.entry("bipenthexium", "二五六号元素"),
+            Map.entry("bipentnilium", "二五零号元素"),
+            Map.entry("bipentoctium", "二五八号元素"),
+            Map.entry("bipentpentium", "二五五号元素"),
+            Map.entry("bipentquadium", "二五四号元素"),
+            Map.entry("bipentseptium", "二五七号元素"),
+            Map.entry("bipentunium", "二五一号元素"),
+            Map.entry("biquadennium", "二四九号元素"),
+            Map.entry("biquadhexium", "二四六号元素"),
+            Map.entry("biquadnilium", "二四零号元素"),
+            Map.entry("biquadoctium", "二四八号元素"),
+            Map.entry("biquadpentium", "二四五号元素"),
+            Map.entry("biquadquadium", "二四四号元素"),
+            Map.entry("biquadseptium", "二四七号元素"),
+            Map.entry("biquadunium", "二四一号元素"),
+            Map.entry("biseptennium", "二七九号元素"),
+            Map.entry("bisepthexium", "二七六号元素"),
+            Map.entry("biseptnilium", "二七零号元素"),
+            Map.entry("biseptoctium", "二七八号元素"),
+            Map.entry("biseptpentium", "二七五号元素"),
+            Map.entry("biseptquadium", "二七四号元素"),
+            Map.entry("biseptseptium", "二七七号元素"),
+            Map.entry("biseptunium", "二七一号元素"),
+            Map.entry("bitrihexium", "二三六号元素"),
+            Map.entry("bitrinilium", "二三零号元素"),
+            Map.entry("bitrioctium", "二三八号元素"),
+            Map.entry("bitripentium", "二三五号元素"),
+            Map.entry("bitriquadium", "二三四号元素"),
+            Map.entry("bitriseptium", "二三七号元素"),
+            Map.entry("bitriunium", "二三一号元素"),
+            Map.entry("biunennium", "二一九号元素"),
+            Map.entry("biunhexium", "二一六号元素"),
+            Map.entry("biunnilium", "二一零号元素"),
+            Map.entry("biunoctium", "二一八号元素"),
+            Map.entry("biunpentium", "二一五号元素"),
+            Map.entry("biunquadium", "二一四号元素"),
+            Map.entry("biunseptium", "二一七号元素"),
+            Map.entry("biununium", "二一一号元素"),
+            Map.entry("black", "黑色"),
+            Map.entry("black_eye", "黑龙之眼"),
+            Map.entry("blue", "蓝色"),
+            Map.entry("brown", "棕色"),
+            Map.entry("callisto_rock", "木卫四岩石"),
+            Map.entry("ceres_rock", "谷神星岩石"),
+            Map.entry("conductive_iron", "导电铁"),
+            Map.entry("cryotheum", "寒之馏分"),
+            Map.entry("cyan", "青色"),
+            Map.entry("dark_thaumium", "暗色神秘锭"),
+            Map.entry("darkwood", "暗木"),
+            Map.entry("deimos_rock", "火卫二岩石"),
+            Map.entry("dragon_eye", "龙之眼"),
+            Map.entry("dreamwood", "梦境木"),
+            Map.entry("elderwood", "长老木"),
+            Map.entry("elite", "精英"),
+            Map.entry("elven_dragonstone", "龙石"),
+            Map.entry("elven_elementium", "源质钢"),
+            Map.entry("elven_quartz", "精灵石英"),
+            Map.entry("end_steel", "末影钢"),
+            Map.entry("ender_eye", "末影之眼"),
+            Map.entry("ender_pearl", "末影珍珠"),
+            Map.entry("enderium", "末影合金"),
+            Map.entry("enderium_base", "末影合金基底"),
             // R2: Endium (MT.java L1824, metalore, HEE HeeEndium) is not
             // Thermal's Enderium alloy (L1794) - use the curated-path name.
-            case "endium" -> "末地合金";
-            case "energetic_alloy" -> "聚能合金";
-            case "eris_rock" -> "阋神星岩石";
-            case "eucalyptus" -> "桉木";
-            case "europa_rock" -> "木卫二岩石";
-            case "fir" -> "冷杉木";
-            case "frying_oil_hot" -> "热煎油";
-            case "gaia_spirit" -> "盖亚之魂";
-            case "ganymede_rock" -> "木卫三岩石";
-            case "gingko" -> "银杏木";
-            case "glowstone" -> "荧石";
-            case "good" -> "优良";
-            case "gray" -> "灰色";
-            case "greatwood" -> "伟木";
-            case "green" -> "绿色";
-            case "hawthorn" -> "山楂木";
-            case "hazel" -> "榛木";
-            case "hemlock" -> "铁杉木";
-            case "hemp_oil" -> "大麻油";
-            case "hickory" -> "山核桃木";
-            case "holly" -> "冬青木";
-            case "honeydew" -> "蜜瓜";
-            case "hornbeam" -> "鹅耳枥木";
-            case "iapetus_rock" -> "土卫八岩石";
-            case "indigo" -> "靛青色";
+            Map.entry("endium", "末地合金"),
+            Map.entry("energetic_alloy", "聚能合金"),
+            Map.entry("eris_rock", "阋神星岩石"),
+            Map.entry("eucalyptus", "桉木"),
+            Map.entry("europa_rock", "木卫二岩石"),
+            Map.entry("fir", "冷杉木"),
+            Map.entry("frying_oil_hot", "热煎油"),
+            Map.entry("gaia_spirit", "盖亚之魂"),
+            Map.entry("ganymede_rock", "木卫三岩石"),
+            Map.entry("gingko", "银杏木"),
+            Map.entry("glowstone", "荧石"),
+            Map.entry("good", "优良"),
+            Map.entry("gray", "灰色"),
+            Map.entry("greatwood", "伟木"),
+            Map.entry("green", "绿色"),
+            Map.entry("hawthorn", "山楂木"),
+            Map.entry("hazel", "榛木"),
+            Map.entry("hemlock", "铁杉木"),
+            Map.entry("hemp_oil", "大麻油"),
+            Map.entry("hickory", "山核桃木"),
+            Map.entry("holly", "冬青木"),
+            Map.entry("honeydew", "蜜瓜"),
+            Map.entry("hornbeam", "鹅耳枥木"),
+            Map.entry("iapetus_rock", "土卫八岩石"),
+            Map.entry("indigo", "靛青色"),
             // R2: Infinite (MT.java L987) is a tier name, not the
             // Infinity alloy material (L1867 setalmachine 8801).
-            case "infinite" -> "无限级";
-            case "infinity" -> "无限";
-            case "infused_air" -> "风之灌注";
-            case "infused_balance" -> "平衡灌注";
-            case "infused_dull" -> "暗淡灌注";
-            case "infused_earth" -> "地之灌注";
-            case "infused_entropy" -> "混沌灌注";
-            case "infused_fire" -> "火之灌注";
-            case "infused_order" -> "秩序灌注";
-            case "infused_vis" -> "神秘灌注";
-            case "infused_water" -> "水之灌注";
-            case "io_rock" -> "木卫一岩石";
-            case "ipe" -> "重蚁木";
-            case "iroko" -> "绿柄桑木";
-            case "ironwood" -> "铁木";
-            case "jacaranda" -> "蓝花楹木";
-            case "jupiter_rock" -> "木星岩石";
-            case "knightmetal" -> "骑士金属";
-            case "light_blue" -> "浅蓝色";
-            case "light_gray" -> "浅灰色";
-            case "lime" -> "青柠色";
-            case "livingrock" -> "活石";
-            case "livingwood" -> "活木";
-            case "locust" -> "洋槐木";
-            case "logwood" -> "洋苏木";
-            case "lumium" -> "流明合金";
-            case "maclura" -> "桑橙木";
-            case "magenta" -> "品红色";
-            case "magicwood" -> "魔法木";
-            case "mahogany" -> "桃花心木";
-            case "mana_diamond" -> "魔力钻石";
-            case "mana_quartz" -> "魔力石英";
-            case "manasteel" -> "魔钢";
-            case "mangrove" -> "红树木";
-            case "manyullyn" -> "玛玉灵";
-            case "maple" -> "枫木";
-            case "marshmallow" -> "棉花糖";
-            case "master" -> "大师";
-            case "mercury_rock" -> "水星岩石";
-            case "meteoric_iron" -> "陨铁";
-            case "meteoric_steel" -> "陨钢";
-            case "meteorite" -> "陨石";
-            case "mint" -> "薄荷";
-            case "moon_turf" -> "月壤";
-            case "neptune_rock" -> "海王星岩石";
-            case "nether_quartz" -> "下界石英";
-            case "nether_star" -> "下界之星";
-            case "netherite" -> "下界合金";
-            case "netherized_diamond" -> "下界化钻石";
-            case "niobium_nitride" -> "氮化铌";
-            case "niobium_pentoxide" -> "五氧化二铌";
-            case "niobium_titanium" -> "铌钛合金";
-            case "nougat" -> "牛轧糖";
-            case "nut_oil" -> "坚果油";
-            case "nutmeg" -> "肉豆蔻";
-            case "oak" -> "橡木";
-            case "oat" -> "燕麦";
-            case "oberon_rock" -> "天卫四岩石";
-            case "obsidian_steel" -> "黑曜石钢";
-            case "olive_oil" -> "橄榄油";
-            case "orange" -> "橙色";
-            case "palm" -> "棕榈木";
-            case "papayawood" -> "番木瓜木";
-            case "peanut" -> "花生";
-            case "pearwood" -> "梨木";
-            case "pepper_black" -> "黑胡椒";
-            case "petrotheum" -> "岩之馏分";
-            case "phobos_rock" -> "火卫一岩石";
-            case "phosphor" -> "磷光体";
-            case "pine" -> "松木";
-            case "pink" -> "粉红色";
-            case "pistachio" -> "开心果";
-            case "plumwood" -> "李木";
-            case "pluto_rock" -> "冥王星岩石";
-            case "poplar" -> "杨木";
-            case "potassium_feldspar" -> "钾长石";
-            case "potato" -> "土豆";
-            case "primitive" -> "原始";
-            case "prismane" -> "棱烷";
-            case "pulsating_iron" -> "脉冲铁";
-            case "purple" -> "紫色";
-            case "pyrotheum" -> "炽之馏分";
-            case "red" -> "红色";
-            case "red_matter" -> "红物质";
-            case "red_meteor" -> "红色陨石";
-            case "redstone_alloy" -> "红石合金";
-            case "redwood" -> "红杉木";
-            case "rhea_rock" -> "土卫五岩石";
-            case "rice" -> "稻米";
-            case "rosewood" -> "玫瑰木";
-            case "rowan" -> "花楸木";
-            case "rye" -> "黑麦";
-            case "sakura" -> "樱花木";
-            case "salt" -> "盐";
-            case "salted_butter" -> "咸黄油";
-            case "saturn_rock" -> "土星岩石";
-            case "seed_oil" -> "种子油";
+            Map.entry("infinite", "无限级"),
+            Map.entry("infinity", "无限"),
+            Map.entry("infused_air", "风之灌注"),
+            Map.entry("infused_balance", "平衡灌注"),
+            Map.entry("infused_dull", "暗淡灌注"),
+            Map.entry("infused_earth", "地之灌注"),
+            Map.entry("infused_entropy", "混沌灌注"),
+            Map.entry("infused_fire", "火之灌注"),
+            Map.entry("infused_order", "秩序灌注"),
+            Map.entry("infused_vis", "神秘灌注"),
+            Map.entry("infused_water", "水之灌注"),
+            Map.entry("io_rock", "木卫一岩石"),
+            Map.entry("ipe", "重蚁木"),
+            Map.entry("iroko", "绿柄桑木"),
+            Map.entry("ironwood", "铁木"),
+            Map.entry("jacaranda", "蓝花楹木"),
+            Map.entry("jupiter_rock", "木星岩石"),
+            Map.entry("knightmetal", "骑士金属"),
+            Map.entry("light_blue", "浅蓝色"),
+            Map.entry("light_gray", "浅灰色"),
+            Map.entry("lime", "青柠色"),
+            Map.entry("livingrock", "活石"),
+            Map.entry("livingwood", "活木"),
+            Map.entry("locust", "洋槐木"),
+            Map.entry("logwood", "洋苏木"),
+            Map.entry("lumium", "流明合金"),
+            Map.entry("maclura", "桑橙木"),
+            Map.entry("magenta", "品红色"),
+            Map.entry("magicwood", "魔法木"),
+            Map.entry("mahogany", "桃花心木"),
+            Map.entry("mana_diamond", "魔力钻石"),
+            Map.entry("mana_quartz", "魔力石英"),
+            Map.entry("manasteel", "魔钢"),
+            Map.entry("mangrove", "红树木"),
+            Map.entry("manyullyn", "玛玉灵"),
+            Map.entry("maple", "枫木"),
+            Map.entry("marshmallow", "棉花糖"),
+            Map.entry("master", "大师"),
+            Map.entry("mercury_rock", "水星岩石"),
+            Map.entry("meteoric_iron", "陨铁"),
+            Map.entry("meteoric_steel", "陨钢"),
+            Map.entry("meteorite", "陨石"),
+            Map.entry("mint", "薄荷"),
+            Map.entry("moon_turf", "月壤"),
+            Map.entry("neptune_rock", "海王星岩石"),
+            Map.entry("nether_quartz", "下界石英"),
+            Map.entry("nether_star", "下界之星"),
+            Map.entry("netherite", "下界合金"),
+            Map.entry("netherized_diamond", "下界化钻石"),
+            Map.entry("niobium_nitride", "氮化铌"),
+            Map.entry("niobium_pentoxide", "五氧化二铌"),
+            Map.entry("niobium_titanium", "铌钛合金"),
+            Map.entry("nougat", "牛轧糖"),
+            Map.entry("nut_oil", "坚果油"),
+            Map.entry("nutmeg", "肉豆蔻"),
+            Map.entry("oak", "橡木"),
+            Map.entry("oat", "燕麦"),
+            Map.entry("oberon_rock", "天卫四岩石"),
+            Map.entry("obsidian_steel", "黑曜石钢"),
+            Map.entry("olive_oil", "橄榄油"),
+            Map.entry("orange", "橙色"),
+            Map.entry("palm", "棕榈木"),
+            Map.entry("papayawood", "番木瓜木"),
+            Map.entry("peanut", "花生"),
+            Map.entry("pearwood", "梨木"),
+            Map.entry("pepper_black", "黑胡椒"),
+            Map.entry("petrotheum", "岩之馏分"),
+            Map.entry("phobos_rock", "火卫一岩石"),
+            Map.entry("phosphor", "磷光体"),
+            Map.entry("pine", "松木"),
+            Map.entry("pink", "粉红色"),
+            Map.entry("pistachio", "开心果"),
+            Map.entry("plumwood", "李木"),
+            Map.entry("pluto_rock", "冥王星岩石"),
+            Map.entry("poplar", "杨木"),
+            Map.entry("potassium_feldspar", "钾长石"),
+            Map.entry("potato", "土豆"),
+            Map.entry("primitive", "原始"),
+            Map.entry("prismane", "棱烷"),
+            Map.entry("pulsating_iron", "脉冲铁"),
+            Map.entry("purple", "紫色"),
+            Map.entry("pyrotheum", "炽之馏分"),
+            Map.entry("red", "红色"),
+            Map.entry("red_matter", "红物质"),
+            Map.entry("red_meteor", "红色陨石"),
+            Map.entry("redstone_alloy", "红石合金"),
+            Map.entry("redwood", "红杉木"),
+            Map.entry("rhea_rock", "土卫五岩石"),
+            Map.entry("rice", "稻米"),
+            Map.entry("rosewood", "玫瑰木"),
+            Map.entry("rowan", "花楸木"),
+            Map.entry("rye", "黑麦"),
+            Map.entry("sakura", "樱花木"),
+            Map.entry("salt", "盐"),
+            Map.entry("salted_butter", "咸黄油"),
+            Map.entry("saturn_rock", "土星岩石"),
+            Map.entry("seed_oil", "种子油"),
             // R2: Forestry Sequoia (MT.java L3944) is the coast redwood;
             // Giganteum (L3933) is the giant sequoia - three-way split with
             // redwood 红杉木.
-            case "sequoia" -> "北美红杉木";
-            case "shimmerwood" -> "微光木";
-            case "signalum" -> "信号合金";
-            case "silverwood" -> "银叶木";
-            case "soularium" -> "灵魂合金";
-            case "spruce" -> "云杉木";
-            case "stannic_chloride" -> "氯化锡";
-            case "steeleaf" -> "钢叶";
-            case "sunflower_oil" -> "葵花籽油";
-            case "sweetgum" -> "枫香木";
-            case "sycamore" -> "悬铃木";
-            case "tantalum_hafnium_carbide" -> "钽铪碳化物";
-            case "tantalum_pentoxide" -> "五氧化二钽";
-            case "tea" -> "茶";
-            case "teak" -> "柚木";
-            case "terrasteel" -> "泰拉钢";
-            case "thaumium" -> "神秘锭";
-            case "titan_rock" -> "土卫六岩石";
-            case "titanium_aluminide" -> "钛铝合金";
-            case "titanium_gold" -> "钛金合金";
-            case "titanium_iridium" -> "钛铱合金";
-            case "titanium_tetrachloride" -> "四氯化钛";
-            case "tofu" -> "豆腐";
-            case "tribiennium" -> "三二九号元素";
-            case "tribihexium" -> "三二六号元素";
-            case "tribinilium" -> "三二零号元素";
-            case "tribioctium" -> "三二八号元素";
-            case "tribipentium" -> "三二五号元素";
-            case "tribiquadium" -> "三二四号元素";
-            case "tribiseptium" -> "三二七号元素";
-            case "tribiunium" -> "三二一号元素";
-            case "triennennium" -> "三九九号元素";
-            case "triennhexium" -> "三九六号元素";
-            case "triennnilium" -> "三九零号元素";
-            case "triennoctium" -> "三九八号元素";
-            case "triennpentium" -> "三九五号元素";
-            case "triennquadium" -> "三九四号元素";
-            case "triton_rock" -> "海卫一岩石";
-            case "tungsten_carbide" -> "碳化钨";
-            case "tungsten_trioxide" -> "三氧化钨";
-            case "tungstic_acid" -> "钨酸";
-            case "ultimate" -> "终极";
-            case "umber" -> "红棕色";
-            case "unstable" -> "不稳定";
-            case "uranus_rock" -> "天王星岩石";
-            case "vanadium_gallium" -> "钒镓合金";
-            case "vanadium_steel" -> "钒钢";
-            case "vanilla" -> "香草";
-            case "venus_rock" -> "金星岩石";
-            case "vibrant_alloy" -> "活力合金";
-            case "void_metal" -> "虚空金属";
-            case "walnutwood" -> "胡桃木";
-            case "wenge" -> "鸡翅木";
-            case "whale_oil" -> "鲸油";
-            case "wheat" -> "小麦";
-            case "white" -> "白色";
-            case "willow" -> "柳木";
-            case "wood_bleached" -> "漂白木";
-            case "wood_compressed" -> "压缩木";
-            case "wood_dead" -> "枯木";
-            case "wood_frozen" -> "冻结木";
-            case "wood_mossy" -> "生苔木";
-            case "wood_polished" -> "抛光木";
-            case "wood_rotten" -> "腐朽木";
-            case "wood_rubber" -> "橡胶木";
-            case "wood_scorched" -> "焦木";
-            case "wood_tainted" -> "污染木";
-            case "wood_treated" -> "处理木";
-            case "wood_varnished" -> "上漆木";
-            case "yellow" -> "黄色";
-            case "yew" -> "紫杉木";
-            case "yttrium_barium_cuprate" -> "钇钡铜氧";
+            Map.entry("sequoia", "北美红杉木"),
+            Map.entry("shimmerwood", "微光木"),
+            Map.entry("signalum", "信号合金"),
+            Map.entry("silverwood", "银叶木"),
+            Map.entry("soularium", "灵魂合金"),
+            Map.entry("spruce", "云杉木"),
+            Map.entry("stannic_chloride", "氯化锡"),
+            Map.entry("steeleaf", "钢叶"),
+            Map.entry("sunflower_oil", "葵花籽油"),
+            Map.entry("sweetgum", "枫香木"),
+            Map.entry("sycamore", "悬铃木"),
+            Map.entry("tantalum_hafnium_carbide", "钽铪碳化物"),
+            Map.entry("tantalum_pentoxide", "五氧化二钽"),
+            Map.entry("tea", "茶"),
+            Map.entry("teak", "柚木"),
+            Map.entry("terrasteel", "泰拉钢"),
+            Map.entry("thaumium", "神秘锭"),
+            Map.entry("titan_rock", "土卫六岩石"),
+            Map.entry("titanium_aluminide", "钛铝合金"),
+            Map.entry("titanium_gold", "钛金合金"),
+            Map.entry("titanium_iridium", "钛铱合金"),
+            Map.entry("titanium_tetrachloride", "四氯化钛"),
+            Map.entry("tofu", "豆腐"),
+            Map.entry("tribiennium", "三二九号元素"),
+            Map.entry("tribihexium", "三二六号元素"),
+            Map.entry("tribinilium", "三二零号元素"),
+            Map.entry("tribioctium", "三二八号元素"),
+            Map.entry("tribipentium", "三二五号元素"),
+            Map.entry("tribiquadium", "三二四号元素"),
+            Map.entry("tribiseptium", "三二七号元素"),
+            Map.entry("tribiunium", "三二一号元素"),
+            Map.entry("triennennium", "三九九号元素"),
+            Map.entry("triennhexium", "三九六号元素"),
+            Map.entry("triennnilium", "三九零号元素"),
+            Map.entry("triennoctium", "三九八号元素"),
+            Map.entry("triennpentium", "三九五号元素"),
+            Map.entry("triennquadium", "三九四号元素"),
+            Map.entry("triton_rock", "海卫一岩石"),
+            Map.entry("tungsten_carbide", "碳化钨"),
+            Map.entry("tungsten_trioxide", "三氧化钨"),
+            Map.entry("tungstic_acid", "钨酸"),
+            Map.entry("ultimate", "终极"),
+            Map.entry("umber", "红棕色"),
+            Map.entry("unstable", "不稳定"),
+            Map.entry("uranus_rock", "天王星岩石"),
+            Map.entry("vanadium_gallium", "钒镓合金"),
+            Map.entry("vanadium_steel", "钒钢"),
+            Map.entry("vanilla", "香草"),
+            Map.entry("venus_rock", "金星岩石"),
+            Map.entry("vibrant_alloy", "活力合金"),
+            Map.entry("void_metal", "虚空金属"),
+            Map.entry("walnutwood", "胡桃木"),
+            Map.entry("wenge", "鸡翅木"),
+            Map.entry("whale_oil", "鲸油"),
+            Map.entry("wheat", "小麦"),
+            Map.entry("white", "白色"),
+            Map.entry("willow", "柳木"),
+            Map.entry("wood_bleached", "漂白木"),
+            Map.entry("wood_compressed", "压缩木"),
+            Map.entry("wood_dead", "枯木"),
+            Map.entry("wood_frozen", "冻结木"),
+            Map.entry("wood_mossy", "生苔木"),
+            Map.entry("wood_polished", "抛光木"),
+            Map.entry("wood_rotten", "腐朽木"),
+            Map.entry("wood_rubber", "橡胶木"),
+            Map.entry("wood_scorched", "焦木"),
+            Map.entry("wood_tainted", "污染木"),
+            Map.entry("wood_treated", "处理木"),
+            Map.entry("wood_varnished", "上漆木"),
+            Map.entry("yellow", "黄色"),
+            Map.entry("yew", "紫杉木"),
+            Map.entry("yttrium_barium_cuprate", "钇钡铜氧"),
             // T127H-TERMS batch 4: 300 more reviewed terms - fictional
             // metals with community-standard zh names (vibranium/
             // adamantium/naquadah families incl. tri-/duranium compound
@@ -1285,306 +1294,306 @@ public final class StarterTranslations {
             // elementary particles, and the remaining 122 IUPAC-systematic
             // hypothetical superheavy elements as <Chinese-digit>号元素.
             // Backlog 540 -> 240.
-            case "abyssal_oat" -> "深渊燕麦";
-            case "abyssalnite" -> "深渊矿";
-            case "adamantine" -> "精金";
-            case "adamantite" -> "精金矿";
-            case "adamantium" -> "亚德曼金属";
-            case "air" -> "空气";
-            case "alduorite" -> "阿尔多矿";
-            case "ambrosium" -> "安布罗粉";
-            case "amethyst_ender" -> "末地紫水晶";
-            case "amordrine" -> "阿莫德矿";
-            case "angmallen" -> "安马伦";
-            case "aqua_middle" -> "水之髓石";
-            case "atlarus" -> "阿特拉矿";
-            case "basalz" -> "玄武元素";
-            case "bedrock_hsla_alloy" -> "基岩HSLA合金";
-            case "bedrockium" -> "基岩合金";
-            case "betweenstone" -> "间界石";
-            case "blaze" -> "烈焰元素";
-            case "blaze_quartz" -> "烈焰石英";
-            case "blitz" -> "闪电元素";
-            case "blizz" -> "冰雪元素";
-            case "blue_mahoe" -> "蓝槿木";
-            case "bluestone" -> "蓝岩";
-            case "blutonium" -> "蓝钚";
-            case "breeze" -> "旋风元素";
-            case "carminite" -> "胭脂矿";
-            case "castlerock" -> "城堡岩";
-            case "celenegil" -> "塞勒矿";
-            case "certus_quartz" -> "赛特斯石英";
-            case "ceruclase" -> "瑟鲁矿";
-            case "charged_certus_quartz" -> "充能赛特斯石英";
-            case "chimerite" -> "嵌合矿";
-            case "continuum" -> "连续体";
-            case "coralium" -> "珊瑚矿";
-            case "cosmic_neutronium" -> "宇宙中子素";
-            case "cragrock" -> "峭壁岩";
-            case "crimson_middle" -> "绯之髓石";
-            case "dark_iron" -> "暗铁";
-            case "data" -> "数据";
-            case "deadrock" -> "死岩";
-            case "deep_iron" -> "深渊铁";
-            case "desh" -> "德什";
-            case "desichalkos" -> "德西铜";
-            case "diamond_industrial" -> "工业钻石";
-            case "diduranium_trioxide" -> "三氧化二杜拉尼姆";
-            case "draconium" -> "龙锭";
-            case "draconium_awakened" -> "觉醒龙锭";
-            case "dreadium" -> "惧锭";
-            case "duranium" -> "杜拉尼姆";
-            case "duranium_elemental" -> "元素杜拉尼姆";
-            case "duranium_hexaastatide" -> "六砹化杜拉尼姆";
-            case "duranium_hexabromide" -> "六溴化杜拉尼姆";
-            case "duranium_hexachloride" -> "六氯化杜拉尼姆";
-            case "duranium_hexafluoride" -> "六氟化杜拉尼姆";
-            case "duranium_hexaiodide" -> "六碘化杜拉尼姆";
-            case "ectoplasm" -> "灵质";
-            case "efrine" -> "艾弗林";
-            case "enori" -> "恩诺里";
-            case "ethaxium" -> "埃克萨斯";
-            case "eximite" -> "艾克斯矿";
-            case "fiery_steel" -> "炽焰钢";
-            case "fireleaf" -> "火叶";
-            case "flamascus_steel" -> "焰纹钢";
-            case "fluix" -> "福洛伊克斯";
-            case "force" -> "原力";
-            case "foxfirewood" -> "狐火木";
-            case "frozen_iron" -> "寒冰铁";
-            case "giganteumwood" -> "巨杉木";
-            case "gilded_iron" -> "鎏金铁";
-            case "gloomstone" -> "幽暗石";
-            case "glowstone_ceres" -> "谷神星荧石";
-            case "glowstone_enceladus" -> "土卫二荧石";
-            case "glowstone_io" -> "木卫一荧石";
-            case "glowstone_pluto" -> "冥王星荧石";
-            case "glowstone_proteus" -> "海卫八荧石";
-            case "glowstone_refined" -> "精炼荧石";
-            case "glyceryl" -> "甘油酯";
-            case "gold_inductive" -> "感应金";
-            case "gravitonium" -> "引力子素";
-            case "green_middle" -> "绿之髓石";
-            case "haderoth" -> "哈德矿";
-            case "holystone" -> "圣石";
-            case "hsla_spring_steel" -> "HSLA弹簧钢";
-            case "hsla_steel" -> "HSLA钢";
-            case "hsla_tungsten_alloy" -> "HSLA钨合金";
-            case "hss_e" -> "HSS-E钢";
-            case "hss_g" -> "HSS-G钢";
-            case "hss_s" -> "HSS-S钢";
-            case "iffesal" -> "伊弗萨尔";
-            case "ignatius" -> "伊格纳矿";
-            case "infuscolium" -> "因福斯矿";
-            case "inolashite" -> "因诺矿";
-            case "iron_compressed" -> "压缩铁";
-            case "iron_magnetic" -> "磁化铁";
-            case "kalendrite" -> "卡伦矿";
-            case "kreknorite" -> "克雷克矿";
-            case "lavender_quartz" -> "薰衣草石英";
-            case "lemurite" -> "雷姆矿";
-            case "ludicrite" -> "卢迪矿";
-            case "magic" -> "魔法";
-            case "mahoe" -> "槿木";
-            case "mauftrium" -> "莫夫矿";
-            case "mazestone" -> "迷宫石";
-            case "meutoite" -> "缪托矿";
-            case "midasium" -> "弥达斯矿";
-            case "naquadah" -> "那夸达";
-            case "naquadah_enriched" -> "富集那夸达";
-            case "naquadria" -> "那夸德里亚";
-            case "neodymium_magnetic" -> "磁化钕";
-            case "neutrino" -> "中微子";
-            case "neutron" -> "中子";
-            case "nitro_carbon" -> "硝基碳";
-            case "nitro_fuel" -> "硝基燃料";
-            case "obsidian_refined" -> "精炼黑曜石";
-            case "octine" -> "奥克汀";
-            case "onyx_black" -> "黑缟玛瑙";
-            case "onyx_red" -> "红缟玛瑙";
-            case "orichalcum" -> "奥利哈刚";
-            case "oriharukon" -> "奥里哈康";
-            case "photon" -> "光子";
-            case "pitstone" -> "坑石";
-            case "prometheum" -> "普罗米修姆";
-            case "proton" -> "质子";
-            case "quantum" -> "量子";
-            case "quartz_black" -> "黑石英";
-            case "red_quartz" -> "红石英";
-            case "redstonia" -> "红石尼亚";
-            case "rubracium" -> "鲁布拉矿";
-            case "sacred_oak" -> "神圣橡木";
-            case "sanguinite" -> "血石矿";
-            case "scabyst" -> "痂岩";
-            case "shadow_iron" -> "暗影铁";
-            case "shadow_steel" -> "暗影钢";
-            case "slimy_bone" -> "黏液骨";
-            case "spectre_iron" -> "幽灵铁";
-            case "steel_galvanized" -> "镀锌钢";
-            case "steel_magnetic" -> "磁化钢";
-            case "sunnarium" -> "太阳合金";
-            case "superconductor" -> "超导体";
-            case "syrmorite" -> "瑟莫矿";
-            case "tartarite" -> "塔尔矿";
-            case "templerock" -> "庙岩";
-            case "thorntree" -> "荆棘木";
-            case "triennseptium" -> "三九七号元素";
-            case "triennunium" -> "三九一号元素";
-            case "trihexennium" -> "三六九号元素";
-            case "trihexhexium" -> "三六六号元素";
-            case "trihexnilium" -> "三六零号元素";
-            case "trihexoctium" -> "三六八号元素";
-            case "trihexpentium" -> "三六五号元素";
-            case "trihexquadium" -> "三六四号元素";
-            case "trihexseptium" -> "三六七号元素";
-            case "trihexunium" -> "三六一号元素";
-            case "trinaquadalloy" -> "三那夸达合金";
-            case "trinilennium" -> "三零九号元素";
-            case "trinilhexium" -> "三零六号元素";
-            case "trinilnilium" -> "三零零号元素";
-            case "triniloctium" -> "三零八号元素";
-            case "trinilpentium" -> "三零五号元素";
-            case "trinilquadium" -> "三零四号元素";
-            case "trinilseptium" -> "三零七号元素";
-            case "trinilunium" -> "三零一号元素";
-            case "trinium" -> "特里尼姆";
-            case "trioctennium" -> "三八九号元素";
-            case "triocthexium" -> "三八六号元素";
-            case "trioctnilium" -> "三八零号元素";
-            case "trioctoctium" -> "三八八号元素";
-            case "trioctpentium" -> "三八五号元素";
-            case "trioctquadium" -> "三八四号元素";
-            case "trioctseptium" -> "三八七号元素";
-            case "trioctunium" -> "三八一号元素";
-            case "tripentennium" -> "三五九号元素";
-            case "tripenthexium" -> "三五六号元素";
-            case "tripentnilium" -> "三五零号元素";
-            case "tripentoctium" -> "三五八号元素";
-            case "tripentpentium" -> "三五五号元素";
-            case "tripentquadium" -> "三五四号元素";
-            case "tripentseptium" -> "三五七号元素";
-            case "tripentunium" -> "三五一号元素";
-            case "triquadennium" -> "三四九号元素";
-            case "triquadhexium" -> "三四六号元素";
-            case "triquadnilium" -> "三四零号元素";
-            case "triquadoctium" -> "三四八号元素";
-            case "triquadpentium" -> "三四五号元素";
-            case "triquadquadium" -> "三四四号元素";
-            case "triquadseptium" -> "三四七号元素";
-            case "triquadunium" -> "三四一号元素";
-            case "triseptennium" -> "三七九号元素";
-            case "trisepthexium" -> "三七六号元素";
-            case "triseptnilium" -> "三七零号元素";
-            case "triseptoctium" -> "三七八号元素";
-            case "triseptpentium" -> "三七五号元素";
-            case "triseptquadium" -> "三七四号元素";
-            case "triseptseptium" -> "三七七号元素";
-            case "triseptunium" -> "三七一号元素";
-            case "tritanium" -> "三钛";
-            case "tritanium_dioxide" -> "二氧化三钛";
-            case "tritanium_elemental" -> "元素三钛";
-            case "tritanium_hexaastatide" -> "六砹化三钛";
-            case "tritanium_hexabromide" -> "六溴化三钛";
-            case "tritanium_hexachloride" -> "六氯化三钛";
-            case "tritanium_hexafluoride" -> "六氟化三钛";
-            case "tritanium_hexaiodide" -> "六碘化三钛";
-            case "tritriennium" -> "三三九号元素";
-            case "tritrihexium" -> "三三六号元素";
-            case "tritrinilium" -> "三三零号元素";
-            case "tritrioctium" -> "三三八号元素";
-            case "tritripentium" -> "三三五号元素";
-            case "tritriquadium" -> "三三四号元素";
-            case "tritriseptium" -> "三三七号元素";
-            case "tritriunium" -> "三三一号元素";
-            case "triunennium" -> "三一九号元素";
-            case "triunhexium" -> "三一六号元素";
-            case "triunnilium" -> "三一零号元素";
-            case "triunoctium" -> "三一八号元素";
-            case "triunpentium" -> "三一五号元素";
-            case "triunquadium" -> "三一四号元素";
-            case "triunseptium" -> "三一七号元素";
-            case "triununium" -> "三一一号元素";
-            case "tungsten_sintered" -> "烧结钨";
-            case "unbiennium" -> "一二九号元素";
-            case "unbinilium" -> "一二零号元素";
-            case "unbioctium" -> "一二八号元素";
-            case "unbiquadium" -> "一二四号元素";
-            case "unbiseptium" -> "一二七号元素";
-            case "unbiunium" -> "一二一号元素";
-            case "unennennium" -> "一九九号元素";
-            case "unennhexium" -> "一九六号元素";
-            case "unennnilium" -> "一九零号元素";
-            case "unennoctium" -> "一九八号元素";
-            case "unennpentium" -> "一九五号元素";
-            case "unennquadium" -> "一九四号元素";
-            case "unennseptium" -> "一九七号元素";
-            case "unennunium" -> "一九一号元素";
-            case "unhexennium" -> "一六九号元素";
-            case "unhexhexium" -> "一六六号元素";
-            case "unhexnilium" -> "一六零号元素";
-            case "unhexoctium" -> "一六八号元素";
-            case "unhexpentium" -> "一六五号元素";
-            case "unhexquadium" -> "一六四号元素";
-            case "unhexseptium" -> "一六七号元素";
-            case "unhexunium" -> "一六一号元素";
-            case "unoctennium" -> "一八九号元素";
-            case "unoctnilium" -> "一八零号元素";
-            case "unoctquadium" -> "一八四号元素";
-            case "unoctunium" -> "一八一号元素";
-            case "unpentennium" -> "一五九号元素";
-            case "unpenthexium" -> "一五六号元素";
-            case "unpentnilium" -> "一五零号元素";
-            case "unpentoctium" -> "一五八号元素";
-            case "unpentpentium" -> "一五五号元素";
-            case "unpentquadium" -> "一五四号元素";
-            case "unpentseptium" -> "一五七号元素";
-            case "unpentunium" -> "一五一号元素";
-            case "unquadennium" -> "一四九号元素";
-            case "unquadhexium" -> "一四六号元素";
-            case "unquadnilium" -> "一四零号元素";
-            case "unquadoctium" -> "一四八号元素";
-            case "unquadquadium" -> "一四四号元素";
-            case "unquadseptium" -> "一四七号元素";
-            case "unquadunium" -> "一四一号元素";
-            case "unseptennium" -> "一七九号元素";
-            case "unsepthexium" -> "一七六号元素";
-            case "unseptnilium" -> "一七零号元素";
-            case "unseptoctium" -> "一七八号元素";
-            case "unseptpentium" -> "一七五号元素";
-            case "unseptseptium" -> "一七七号元素";
-            case "unseptunium" -> "一七一号元素";
-            case "untriennium" -> "一三九号元素";
-            case "untrihexium" -> "一三六号元素";
-            case "untrinilium" -> "一三零号元素";
-            case "untrioctium" -> "一三八号元素";
-            case "untripentium" -> "一三五号元素";
-            case "untriquadium" -> "一三四号元素";
-            case "untriseptium" -> "一三七号元素";
-            case "untriunium" -> "一三一号元素";
-            case "uu_amplifier" -> "UU放大器";
-            case "uu_matter" -> "UU物质";
-            case "valonite" -> "瓦洛矿";
-            case "vibramantium" -> "振德曼金属";
-            case "vibranium" -> "振金";
-            case "vibranium_silver" -> "振金银合金";
-            case "vibranium_steel" -> "振金钢";
-            case "vinteum" -> "文特姆";
-            case "vinteum_purified" -> "纯化文特姆";
-            case "void_crystal" -> "虚空水晶";
-            case "void_quartz" -> "虚空石英";
-            case "vulcanite" -> "火神矿";
-            case "vyroxeres" -> "维罗矿";
-            case "wax_amnesic" -> "失忆蜡";
-            case "wax_bee" -> "蜂蜡";
-            case "wax_magic" -> "魔法蜡";
-            case "wax_paraffin" -> "石蜡";
-            case "wax_plant" -> "植物蜡";
-            case "wax_refractory" -> "耐火蜡";
-            case "wax_soulful" -> "灵魂蜡";
-            case "witchwood" -> "巫木";
-            case "workers_alloy" -> "工人合金";
-            case "yellorite" -> "黄铀矿";
-            case "yellorium" -> "黄铀";
+            Map.entry("abyssal_oat", "深渊燕麦"),
+            Map.entry("abyssalnite", "深渊矿"),
+            Map.entry("adamantine", "精金"),
+            Map.entry("adamantite", "精金矿"),
+            Map.entry("adamantium", "亚德曼金属"),
+            Map.entry("air", "空气"),
+            Map.entry("alduorite", "阿尔多矿"),
+            Map.entry("ambrosium", "安布罗粉"),
+            Map.entry("amethyst_ender", "末地紫水晶"),
+            Map.entry("amordrine", "阿莫德矿"),
+            Map.entry("angmallen", "安马伦"),
+            Map.entry("aqua_middle", "水之髓石"),
+            Map.entry("atlarus", "阿特拉矿"),
+            Map.entry("basalz", "玄武元素"),
+            Map.entry("bedrock_hsla_alloy", "基岩HSLA合金"),
+            Map.entry("bedrockium", "基岩合金"),
+            Map.entry("betweenstone", "间界石"),
+            Map.entry("blaze", "烈焰元素"),
+            Map.entry("blaze_quartz", "烈焰石英"),
+            Map.entry("blitz", "闪电元素"),
+            Map.entry("blizz", "冰雪元素"),
+            Map.entry("blue_mahoe", "蓝槿木"),
+            Map.entry("bluestone", "蓝岩"),
+            Map.entry("blutonium", "蓝钚"),
+            Map.entry("breeze", "旋风元素"),
+            Map.entry("carminite", "胭脂矿"),
+            Map.entry("castlerock", "城堡岩"),
+            Map.entry("celenegil", "塞勒矿"),
+            Map.entry("certus_quartz", "赛特斯石英"),
+            Map.entry("ceruclase", "瑟鲁矿"),
+            Map.entry("charged_certus_quartz", "充能赛特斯石英"),
+            Map.entry("chimerite", "嵌合矿"),
+            Map.entry("continuum", "连续体"),
+            Map.entry("coralium", "珊瑚矿"),
+            Map.entry("cosmic_neutronium", "宇宙中子素"),
+            Map.entry("cragrock", "峭壁岩"),
+            Map.entry("crimson_middle", "绯之髓石"),
+            Map.entry("dark_iron", "暗铁"),
+            Map.entry("data", "数据"),
+            Map.entry("deadrock", "死岩"),
+            Map.entry("deep_iron", "深渊铁"),
+            Map.entry("desh", "德什"),
+            Map.entry("desichalkos", "德西铜"),
+            Map.entry("diamond_industrial", "工业钻石"),
+            Map.entry("diduranium_trioxide", "三氧化二杜拉尼姆"),
+            Map.entry("draconium", "龙锭"),
+            Map.entry("draconium_awakened", "觉醒龙锭"),
+            Map.entry("dreadium", "惧锭"),
+            Map.entry("duranium", "杜拉尼姆"),
+            Map.entry("duranium_elemental", "元素杜拉尼姆"),
+            Map.entry("duranium_hexaastatide", "六砹化杜拉尼姆"),
+            Map.entry("duranium_hexabromide", "六溴化杜拉尼姆"),
+            Map.entry("duranium_hexachloride", "六氯化杜拉尼姆"),
+            Map.entry("duranium_hexafluoride", "六氟化杜拉尼姆"),
+            Map.entry("duranium_hexaiodide", "六碘化杜拉尼姆"),
+            Map.entry("ectoplasm", "灵质"),
+            Map.entry("efrine", "艾弗林"),
+            Map.entry("enori", "恩诺里"),
+            Map.entry("ethaxium", "埃克萨斯"),
+            Map.entry("eximite", "艾克斯矿"),
+            Map.entry("fiery_steel", "炽焰钢"),
+            Map.entry("fireleaf", "火叶"),
+            Map.entry("flamascus_steel", "焰纹钢"),
+            Map.entry("fluix", "福洛伊克斯"),
+            Map.entry("force", "原力"),
+            Map.entry("foxfirewood", "狐火木"),
+            Map.entry("frozen_iron", "寒冰铁"),
+            Map.entry("giganteumwood", "巨杉木"),
+            Map.entry("gilded_iron", "鎏金铁"),
+            Map.entry("gloomstone", "幽暗石"),
+            Map.entry("glowstone_ceres", "谷神星荧石"),
+            Map.entry("glowstone_enceladus", "土卫二荧石"),
+            Map.entry("glowstone_io", "木卫一荧石"),
+            Map.entry("glowstone_pluto", "冥王星荧石"),
+            Map.entry("glowstone_proteus", "海卫八荧石"),
+            Map.entry("glowstone_refined", "精炼荧石"),
+            Map.entry("glyceryl", "甘油酯"),
+            Map.entry("gold_inductive", "感应金"),
+            Map.entry("gravitonium", "引力子素"),
+            Map.entry("green_middle", "绿之髓石"),
+            Map.entry("haderoth", "哈德矿"),
+            Map.entry("holystone", "圣石"),
+            Map.entry("hsla_spring_steel", "HSLA弹簧钢"),
+            Map.entry("hsla_steel", "HSLA钢"),
+            Map.entry("hsla_tungsten_alloy", "HSLA钨合金"),
+            Map.entry("hss_e", "HSS-E钢"),
+            Map.entry("hss_g", "HSS-G钢"),
+            Map.entry("hss_s", "HSS-S钢"),
+            Map.entry("iffesal", "伊弗萨尔"),
+            Map.entry("ignatius", "伊格纳矿"),
+            Map.entry("infuscolium", "因福斯矿"),
+            Map.entry("inolashite", "因诺矿"),
+            Map.entry("iron_compressed", "压缩铁"),
+            Map.entry("iron_magnetic", "磁化铁"),
+            Map.entry("kalendrite", "卡伦矿"),
+            Map.entry("kreknorite", "克雷克矿"),
+            Map.entry("lavender_quartz", "薰衣草石英"),
+            Map.entry("lemurite", "雷姆矿"),
+            Map.entry("ludicrite", "卢迪矿"),
+            Map.entry("magic", "魔法"),
+            Map.entry("mahoe", "槿木"),
+            Map.entry("mauftrium", "莫夫矿"),
+            Map.entry("mazestone", "迷宫石"),
+            Map.entry("meutoite", "缪托矿"),
+            Map.entry("midasium", "弥达斯矿"),
+            Map.entry("naquadah", "那夸达"),
+            Map.entry("naquadah_enriched", "富集那夸达"),
+            Map.entry("naquadria", "那夸德里亚"),
+            Map.entry("neodymium_magnetic", "磁化钕"),
+            Map.entry("neutrino", "中微子"),
+            Map.entry("neutron", "中子"),
+            Map.entry("nitro_carbon", "硝基碳"),
+            Map.entry("nitro_fuel", "硝基燃料"),
+            Map.entry("obsidian_refined", "精炼黑曜石"),
+            Map.entry("octine", "奥克汀"),
+            Map.entry("onyx_black", "黑缟玛瑙"),
+            Map.entry("onyx_red", "红缟玛瑙"),
+            Map.entry("orichalcum", "奥利哈刚"),
+            Map.entry("oriharukon", "奥里哈康"),
+            Map.entry("photon", "光子"),
+            Map.entry("pitstone", "坑石"),
+            Map.entry("prometheum", "普罗米修姆"),
+            Map.entry("proton", "质子"),
+            Map.entry("quantum", "量子"),
+            Map.entry("quartz_black", "黑石英"),
+            Map.entry("red_quartz", "红石英"),
+            Map.entry("redstonia", "红石尼亚"),
+            Map.entry("rubracium", "鲁布拉矿"),
+            Map.entry("sacred_oak", "神圣橡木"),
+            Map.entry("sanguinite", "血石矿"),
+            Map.entry("scabyst", "痂岩"),
+            Map.entry("shadow_iron", "暗影铁"),
+            Map.entry("shadow_steel", "暗影钢"),
+            Map.entry("slimy_bone", "黏液骨"),
+            Map.entry("spectre_iron", "幽灵铁"),
+            Map.entry("steel_galvanized", "镀锌钢"),
+            Map.entry("steel_magnetic", "磁化钢"),
+            Map.entry("sunnarium", "太阳合金"),
+            Map.entry("superconductor", "超导体"),
+            Map.entry("syrmorite", "瑟莫矿"),
+            Map.entry("tartarite", "塔尔矿"),
+            Map.entry("templerock", "庙岩"),
+            Map.entry("thorntree", "荆棘木"),
+            Map.entry("triennseptium", "三九七号元素"),
+            Map.entry("triennunium", "三九一号元素"),
+            Map.entry("trihexennium", "三六九号元素"),
+            Map.entry("trihexhexium", "三六六号元素"),
+            Map.entry("trihexnilium", "三六零号元素"),
+            Map.entry("trihexoctium", "三六八号元素"),
+            Map.entry("trihexpentium", "三六五号元素"),
+            Map.entry("trihexquadium", "三六四号元素"),
+            Map.entry("trihexseptium", "三六七号元素"),
+            Map.entry("trihexunium", "三六一号元素"),
+            Map.entry("trinaquadalloy", "三那夸达合金"),
+            Map.entry("trinilennium", "三零九号元素"),
+            Map.entry("trinilhexium", "三零六号元素"),
+            Map.entry("trinilnilium", "三零零号元素"),
+            Map.entry("triniloctium", "三零八号元素"),
+            Map.entry("trinilpentium", "三零五号元素"),
+            Map.entry("trinilquadium", "三零四号元素"),
+            Map.entry("trinilseptium", "三零七号元素"),
+            Map.entry("trinilunium", "三零一号元素"),
+            Map.entry("trinium", "特里尼姆"),
+            Map.entry("trioctennium", "三八九号元素"),
+            Map.entry("triocthexium", "三八六号元素"),
+            Map.entry("trioctnilium", "三八零号元素"),
+            Map.entry("trioctoctium", "三八八号元素"),
+            Map.entry("trioctpentium", "三八五号元素"),
+            Map.entry("trioctquadium", "三八四号元素"),
+            Map.entry("trioctseptium", "三八七号元素"),
+            Map.entry("trioctunium", "三八一号元素"),
+            Map.entry("tripentennium", "三五九号元素"),
+            Map.entry("tripenthexium", "三五六号元素"),
+            Map.entry("tripentnilium", "三五零号元素"),
+            Map.entry("tripentoctium", "三五八号元素"),
+            Map.entry("tripentpentium", "三五五号元素"),
+            Map.entry("tripentquadium", "三五四号元素"),
+            Map.entry("tripentseptium", "三五七号元素"),
+            Map.entry("tripentunium", "三五一号元素"),
+            Map.entry("triquadennium", "三四九号元素"),
+            Map.entry("triquadhexium", "三四六号元素"),
+            Map.entry("triquadnilium", "三四零号元素"),
+            Map.entry("triquadoctium", "三四八号元素"),
+            Map.entry("triquadpentium", "三四五号元素"),
+            Map.entry("triquadquadium", "三四四号元素"),
+            Map.entry("triquadseptium", "三四七号元素"),
+            Map.entry("triquadunium", "三四一号元素"),
+            Map.entry("triseptennium", "三七九号元素"),
+            Map.entry("trisepthexium", "三七六号元素"),
+            Map.entry("triseptnilium", "三七零号元素"),
+            Map.entry("triseptoctium", "三七八号元素"),
+            Map.entry("triseptpentium", "三七五号元素"),
+            Map.entry("triseptquadium", "三七四号元素"),
+            Map.entry("triseptseptium", "三七七号元素"),
+            Map.entry("triseptunium", "三七一号元素"),
+            Map.entry("tritanium", "三钛"),
+            Map.entry("tritanium_dioxide", "二氧化三钛"),
+            Map.entry("tritanium_elemental", "元素三钛"),
+            Map.entry("tritanium_hexaastatide", "六砹化三钛"),
+            Map.entry("tritanium_hexabromide", "六溴化三钛"),
+            Map.entry("tritanium_hexachloride", "六氯化三钛"),
+            Map.entry("tritanium_hexafluoride", "六氟化三钛"),
+            Map.entry("tritanium_hexaiodide", "六碘化三钛"),
+            Map.entry("tritriennium", "三三九号元素"),
+            Map.entry("tritrihexium", "三三六号元素"),
+            Map.entry("tritrinilium", "三三零号元素"),
+            Map.entry("tritrioctium", "三三八号元素"),
+            Map.entry("tritripentium", "三三五号元素"),
+            Map.entry("tritriquadium", "三三四号元素"),
+            Map.entry("tritriseptium", "三三七号元素"),
+            Map.entry("tritriunium", "三三一号元素"),
+            Map.entry("triunennium", "三一九号元素"),
+            Map.entry("triunhexium", "三一六号元素"),
+            Map.entry("triunnilium", "三一零号元素"),
+            Map.entry("triunoctium", "三一八号元素"),
+            Map.entry("triunpentium", "三一五号元素"),
+            Map.entry("triunquadium", "三一四号元素"),
+            Map.entry("triunseptium", "三一七号元素"),
+            Map.entry("triununium", "三一一号元素"),
+            Map.entry("tungsten_sintered", "烧结钨"),
+            Map.entry("unbiennium", "一二九号元素"),
+            Map.entry("unbinilium", "一二零号元素"),
+            Map.entry("unbioctium", "一二八号元素"),
+            Map.entry("unbiquadium", "一二四号元素"),
+            Map.entry("unbiseptium", "一二七号元素"),
+            Map.entry("unbiunium", "一二一号元素"),
+            Map.entry("unennennium", "一九九号元素"),
+            Map.entry("unennhexium", "一九六号元素"),
+            Map.entry("unennnilium", "一九零号元素"),
+            Map.entry("unennoctium", "一九八号元素"),
+            Map.entry("unennpentium", "一九五号元素"),
+            Map.entry("unennquadium", "一九四号元素"),
+            Map.entry("unennseptium", "一九七号元素"),
+            Map.entry("unennunium", "一九一号元素"),
+            Map.entry("unhexennium", "一六九号元素"),
+            Map.entry("unhexhexium", "一六六号元素"),
+            Map.entry("unhexnilium", "一六零号元素"),
+            Map.entry("unhexoctium", "一六八号元素"),
+            Map.entry("unhexpentium", "一六五号元素"),
+            Map.entry("unhexquadium", "一六四号元素"),
+            Map.entry("unhexseptium", "一六七号元素"),
+            Map.entry("unhexunium", "一六一号元素"),
+            Map.entry("unoctennium", "一八九号元素"),
+            Map.entry("unoctnilium", "一八零号元素"),
+            Map.entry("unoctquadium", "一八四号元素"),
+            Map.entry("unoctunium", "一八一号元素"),
+            Map.entry("unpentennium", "一五九号元素"),
+            Map.entry("unpenthexium", "一五六号元素"),
+            Map.entry("unpentnilium", "一五零号元素"),
+            Map.entry("unpentoctium", "一五八号元素"),
+            Map.entry("unpentpentium", "一五五号元素"),
+            Map.entry("unpentquadium", "一五四号元素"),
+            Map.entry("unpentseptium", "一五七号元素"),
+            Map.entry("unpentunium", "一五一号元素"),
+            Map.entry("unquadennium", "一四九号元素"),
+            Map.entry("unquadhexium", "一四六号元素"),
+            Map.entry("unquadnilium", "一四零号元素"),
+            Map.entry("unquadoctium", "一四八号元素"),
+            Map.entry("unquadquadium", "一四四号元素"),
+            Map.entry("unquadseptium", "一四七号元素"),
+            Map.entry("unquadunium", "一四一号元素"),
+            Map.entry("unseptennium", "一七九号元素"),
+            Map.entry("unsepthexium", "一七六号元素"),
+            Map.entry("unseptnilium", "一七零号元素"),
+            Map.entry("unseptoctium", "一七八号元素"),
+            Map.entry("unseptpentium", "一七五号元素"),
+            Map.entry("unseptseptium", "一七七号元素"),
+            Map.entry("unseptunium", "一七一号元素"),
+            Map.entry("untriennium", "一三九号元素"),
+            Map.entry("untrihexium", "一三六号元素"),
+            Map.entry("untrinilium", "一三零号元素"),
+            Map.entry("untrioctium", "一三八号元素"),
+            Map.entry("untripentium", "一三五号元素"),
+            Map.entry("untriquadium", "一三四号元素"),
+            Map.entry("untriseptium", "一三七号元素"),
+            Map.entry("untriunium", "一三一号元素"),
+            Map.entry("uu_amplifier", "UU放大器"),
+            Map.entry("uu_matter", "UU物质"),
+            Map.entry("valonite", "瓦洛矿"),
+            Map.entry("vibramantium", "振德曼金属"),
+            Map.entry("vibranium", "振金"),
+            Map.entry("vibranium_silver", "振金银合金"),
+            Map.entry("vibranium_steel", "振金钢"),
+            Map.entry("vinteum", "文特姆"),
+            Map.entry("vinteum_purified", "纯化文特姆"),
+            Map.entry("void_crystal", "虚空水晶"),
+            Map.entry("void_quartz", "虚空石英"),
+            Map.entry("vulcanite", "火神矿"),
+            Map.entry("vyroxeres", "维罗矿"),
+            Map.entry("wax_amnesic", "失忆蜡"),
+            Map.entry("wax_bee", "蜂蜡"),
+            Map.entry("wax_magic", "魔法蜡"),
+            Map.entry("wax_paraffin", "石蜡"),
+            Map.entry("wax_plant", "植物蜡"),
+            Map.entry("wax_refractory", "耐火蜡"),
+            Map.entry("wax_soulful", "灵魂蜡"),
+            Map.entry("witchwood", "巫木"),
+            Map.entry("workers_alloy", "工人合金"),
+            Map.entry("yellorite", "黄铀矿"),
+            Map.entry("yellorium", "黄铀"),
             // T127H-TERMS batch 5 (final): the remaining 226 terms -
             // T120/legacy reviewed terms never mirrored at the material.*
             // level, potassium salt series, simple organics/plastics,
@@ -1611,234 +1620,236 @@ public final class StarterTranslations {
             //   rutherfordium
             //   seaborgium
             // Backlog 240 -> 0 (14 whitelisted).
-            case "alumite" -> "阿卢米特";
-            case "arcane_ashes" -> "奥术灰烬";
-            case "arcane_compound" -> "奥术化合物";
-            case "aredrite" -> "阿雷德矿";
-            case "asbestos" -> "石棉";
-            case "asphalt" -> "沥青";
-            case "astral_silver" -> "星辉银";
-            case "autumnwood" -> "秋木";
-            case "bakelite" -> "电木";
-            case "bibitrium" -> "二二三号元素";
-            case "biennbium" -> "二九二号元素";
-            case "bienntrium" -> "二九三号元素";
-            case "bihexbium" -> "二六二号元素";
-            case "bihextrium" -> "二六三号元素";
-            case "binilbium" -> "二零二号元素";
-            case "biniltrium" -> "二零三号元素";
-            case "bioctbium" -> "二八二号元素";
-            case "biocttrium" -> "二八三号元素";
-            case "bipentbium" -> "二五二号元素";
-            case "bipenttrium" -> "二五三号元素";
-            case "biquadbium" -> "二四二号元素";
-            case "biquadtrium" -> "二四三号元素";
-            case "biseptbium" -> "二七二号元素";
-            case "bisepttrium" -> "二七三号元素";
-            case "bismuth" -> "铋";
-            case "bitribium" -> "二三二号元素";
-            case "bitritrium" -> "二三三号元素";
-            case "biunbium" -> "二一二号元素";
-            case "biuntrium" -> "二一三号元素";
-            case "blue_spruce" -> "蓝云杉木";
-            case "blue_topaz" -> "蓝托帕石";
-            case "brown_limonite" -> "褐铁矿";
-            case "carmot" -> "卡莫特矿";
-            case "cd_in_ag_alloy" -> "镉铟银合金";
-            case "clay_brown" -> "棕黏土";
-            case "clay_compound" -> "黏土混合物";
-            case "clay_red" -> "红黏土";
-            case "coal" -> "煤";
-            case "coal_coke" -> "焦炭";
-            case "construction_foam" -> "建筑泡沫";
-            case "craponite" -> "克拉波尼特";
-            case "crimsonwood" -> "绯红木";
-            case "crystal_matrix" -> "晶体矩阵";
-            case "crystalline_alloy" -> "晶体合金";
-            case "crystalline_pink_slime" -> "晶体粉红黏液";
-            case "cyanite" -> "青晶石";
-            case "diamantine" -> "钻石合金";
-            case "dilithium" -> "二锂";
-            case "dolamide" -> "多拉迈德";
-            case "electrotine_alloy" -> "电石合金";
-            case "electrum_flux" -> "通量琥珀金";
-            case "elvorium" -> "埃尔沃姆";
-            case "emeradic" -> "艾默拉迪克";
-            case "energetic_silver" -> "聚能银";
-            case "energium_cyan" -> "能量青晶";
-            case "energium_red" -> "能量红晶";
-            case "etherealwood" -> "缥缈木";
-            case "farnsium" -> "法恩西姆";
-            case "ferrite" -> "铁氧体";
-            case "figwood" -> "无花果木";
-            case "firestone" -> "火焰石";
-            case "fish_cooked" -> "熟鱼";
-            case "fish_raw" -> "生鱼";
-            case "fish_rotten" -> "腐鱼";
-            case "forcicium" -> "原力晶体";
-            case "forcillium" -> "原力矿";
-            case "frezarite" -> "弗雷扎矿";
-            case "goldwood" -> "金木";
-            case "gravitite" -> "重力石";
-            case "greenheart" -> "绿心木";
-            case "gypsum" -> "石膏";
-            case "hard_plastic" -> "硬塑料";
-            case "hazelnut" -> "榛子";
-            case "helium_3" -> "氦-3";
-            case "helium_neon" -> "氦氖混合";
-            case "hellbark" -> "地狱皮木";
-            case "hematite" -> "赤铁矿";
-            case "hepatizon" -> "肝铜";
-            case "hexorium_black" -> "黑六索矿";
-            case "hexorium_blue" -> "蓝六索矿";
-            case "hexorium_green" -> "绿六索矿";
-            case "hexorium_red" -> "红六索矿";
-            case "hexorium_white" -> "白六索矿";
-            case "hydrated_coal" -> "含水煤";
-            case "hydrogen_borate" -> "硼酸";
-            case "iodine_salt" -> "碘盐";
-            case "japanese_maple" -> "日本枫木";
-            case "kepler22b_rock" -> "开普勒22b岩石";
-            case "live_root" -> "活根";
-            case "lubricant" -> "润滑剂";
-            case "mac_guffium" -> "麦高芬元素";
-            case "meat_cooked" -> "熟肉";
-            case "meat_raw" -> "生肉";
-            case "meat_rotten" -> "腐肉";
-            case "melodic_alloy" -> "律动合金";
-            case "mendelevium" -> "钔";
-            case "meteoflame_black_steel" -> "黑陨焰钢";
-            case "meteoflame_blue_steel" -> "蓝陨焰钢";
-            case "meteoflame_red_steel" -> "红陨焰钢";
-            case "meteoflame_steel" -> "陨焰钢";
-            case "meteoric_black_steel" -> "陨质黑钢";
-            case "meteoric_blue_steel" -> "陨质蓝钢";
-            case "meteoric_red_steel" -> "陨质红钢";
-            case "mingrade" -> "明级";
-            case "mithril" -> "秘银";
-            case "muspelheim_power" -> "穆斯贝尔海姆之力";
-            case "neodymium" -> "钕";
-            case "niflheim_power" -> "尼福尔海姆之力";
-            case "nikoline_alloy" -> "尼古拉合金";
-            case "nikolite" -> "尼古拉石";
-            case "nobelium" -> "锘";
-            case "ogrewood" -> "食人魔木";
-            case "olivewood" -> "橄榄木";
-            case "osmium_elemental" -> "元素锇";
-            case "oureclase" -> "欧雷矿";
-            case "padauk" -> "缅茄木";
-            case "palis" -> "帕利斯";
-            case "peanut_wood" -> "花生木";
-            case "peat_bituminous" -> "沥青质泥炭";
-            case "peridot" -> "橄榄石";
-            case "petrified_wood" -> "化石木";
-            case "pez" -> "PEZ糖";
-            case "pig_iron" -> "生铁";
-            case "pink_ivory" -> "粉红象牙木";
-            case "plastic" -> "塑料";
-            case "platinum_group_sludge" -> "铂族泥浆";
-            case "porcelain" -> "瓷器";
-            case "potassium_aluminate" -> "铝酸钾";
-            case "potassium_bisulfate" -> "硫酸氢钾";
-            case "potassium_carbonate" -> "碳酸钾";
-            case "potassium_fluoride" -> "氟化钾";
-            case "potassium_heptafluorotantalate" -> "七氟钽酸钾";
-            case "potassium_hydroxide" -> "氢氧化钾";
-            case "potassium_nitrate" -> "硝酸钾";
-            case "potassium_persulfate" -> "过硫酸钾";
-            case "potassium_pyrosulfate" -> "焦硫酸钾";
-            case "potassium_sulfate" -> "硫酸钾";
-            case "potassium_sulfide" -> "硫化钾";
-            case "potassium_sulfite" -> "亚硫酸钾";
-            case "prismarine" -> "海晶石";
-            case "prismarine_dark" -> "暗海晶石";
-            case "purpleheart" -> "紫心木";
-            case "pvc" -> "聚氯乙烯";
-            case "rainbow_eucalyptus" -> "彩虹桉木";
-            case "rainbowood" -> "彩虹木";
-            case "rare_earth" -> "稀土";
-            case "red_steel" -> "红钢";
-            case "redstone" -> "红石";
-            case "sea_water" -> "海水";
-            case "silver_pine" -> "银松木";
-            case "sky_stone" -> "天空石";
-            case "skyroot" -> "天根木";
-            case "sluice_sand" -> "淘洗砂";
-            case "soylent_green" -> "索伦特绿";
-            case "space_stone" -> "太空石";
-            case "sperrylite" -> "砷铂矿";
-            case "stellar_alloy" -> "星辰合金";
-            case "stolzite" -> "钨铅矿";
-            case "sugilite" -> "苏纪石";
-            case "sulfur" -> "硫";
-            case "sunny_quartz" -> "阳光石英";
-            case "syzgium" -> "蒲桃木";
-            case "talc" -> "滑石";
-            case "technical/cobblestone" -> "圆石";
-            case "technical/crystal" -> "水晶";
-            case "technical/empty" -> "空";
-            case "technical/null" -> "空值";
-            case "technical/organic" -> "有机物";
-            case "technical/refined_iron" -> "精炼铁";
-            case "technical/unknown" -> "未知";
-            case "teflon" -> "特氟龙";
-            case "titania_rock" -> "天卫三岩石";
-            case "towerwood" -> "塔木";
-            case "tribibium" -> "三二二号元素";
-            case "tribitrium" -> "三二三号元素";
-            case "triennbium" -> "三九二号元素";
-            case "trienntrium" -> "三九三号元素";
-            case "trihexbium" -> "三六二号元素";
-            case "trihextrium" -> "三六三号元素";
-            case "trinilbium" -> "三零二号元素";
-            case "triniltrium" -> "三零三号元素";
-            case "trinitanium" -> "特里尼坦";
-            case "trioctbium" -> "三八二号元素";
-            case "triocttrium" -> "三八三号元素";
-            case "tripentbium" -> "三五二号元素";
-            case "tripenttrium" -> "三五三号元素";
-            case "triquadbium" -> "三四二号元素";
-            case "triquadtrium" -> "三四三号元素";
-            case "trisepttrium" -> "三七三号元素";
-            case "tritribium" -> "三三二号元素";
-            case "tritritrium" -> "三三三号元素";
-            case "triunbium" -> "三一二号元素";
-            case "triuntrium" -> "三一三号元素";
-            case "tungstate" -> "钨酸盐";
-            case "tungstensteel" -> "钨钢";
-            case "ultimet" -> "极限合金";
-            case "unbibium" -> "一二二号元素";
-            case "unbitrium" -> "一二三号元素";
-            case "unennbium" -> "一九二号元素";
-            case "unenntrium" -> "一九三号元素";
-            case "unhexbium" -> "一六二号元素";
-            case "unhextrium" -> "一六三号元素";
-            case "unoctbium" -> "一八二号元素";
-            case "unocttrium" -> "一八三号元素";
-            case "unpenttrium" -> "一五三号元素";
-            case "unquadbium" -> "一四二号元素";
-            case "unquadtrium" -> "一四三号元素";
-            case "unseptbium" -> "一七二号元素";
-            case "unsepttrium" -> "一七三号元素";
-            case "untribium" -> "一三二号元素";
-            case "untritrium" -> "一三三号元素";
-            case "ununennium" -> "一一九号元素";
-            case "vanadium_pentoxide" -> "五氧化二钒";
-            case "vivid_alloy" -> "鲜活合金";
-            case "volcanic_ashes" -> "火山灰";
-            case "warpedwood" -> "诡异木";
-            case "water_dirty" -> "污水";
-            case "water_distilled" -> "蒸馏水";
-            case "weedwood" -> "杂草木";
-            case "white_cedar" -> "白雪松木";
-            case "white_elm" -> "白榆木";
-            case "whitebeam" -> "白面子木";
-            case "wyvernwood" -> "飞龙木";
-            case "yellow_limonite" -> "沼铁矿";
-            case "zanite" -> "赞尼特";
-            case "zebrawood" -> "斑马木";
-            default -> fallback;
-        };
+            Map.entry("alumite", "阿卢米特"),
+            Map.entry("arcane_ashes", "奥术灰烬"),
+            Map.entry("arcane_compound", "奥术化合物"),
+            Map.entry("aredrite", "阿雷德矿"),
+            Map.entry("asbestos", "石棉"),
+            Map.entry("asphalt", "沥青"),
+            Map.entry("astral_silver", "星辉银"),
+            Map.entry("autumnwood", "秋木"),
+            Map.entry("bakelite", "电木"),
+            Map.entry("bibitrium", "二二三号元素"),
+            Map.entry("biennbium", "二九二号元素"),
+            Map.entry("bienntrium", "二九三号元素"),
+            Map.entry("bihexbium", "二六二号元素"),
+            Map.entry("bihextrium", "二六三号元素"),
+            Map.entry("binilbium", "二零二号元素"),
+            Map.entry("biniltrium", "二零三号元素"),
+            Map.entry("bioctbium", "二八二号元素"),
+            Map.entry("biocttrium", "二八三号元素"),
+            Map.entry("bipentbium", "二五二号元素"),
+            Map.entry("bipenttrium", "二五三号元素"),
+            Map.entry("biquadbium", "二四二号元素"),
+            Map.entry("biquadtrium", "二四三号元素"),
+            Map.entry("biseptbium", "二七二号元素"),
+            Map.entry("bisepttrium", "二七三号元素"),
+            Map.entry("bismuth", "铋"),
+            Map.entry("bitribium", "二三二号元素"),
+            Map.entry("bitritrium", "二三三号元素"),
+            Map.entry("biunbium", "二一二号元素"),
+            Map.entry("biuntrium", "二一三号元素"),
+            Map.entry("blue_spruce", "蓝云杉木"),
+            Map.entry("blue_topaz", "蓝托帕石"),
+            Map.entry("brown_limonite", "褐铁矿"),
+            Map.entry("carmot", "卡莫特矿"),
+            Map.entry("cd_in_ag_alloy", "镉铟银合金"),
+            Map.entry("clay_brown", "棕黏土"),
+            Map.entry("clay_compound", "黏土混合物"),
+            Map.entry("clay_red", "红黏土"),
+            Map.entry("coal", "煤"),
+            Map.entry("coal_coke", "焦炭"),
+            Map.entry("construction_foam", "建筑泡沫"),
+            Map.entry("craponite", "克拉波尼特"),
+            Map.entry("crimsonwood", "绯红木"),
+            Map.entry("crystal_matrix", "晶体矩阵"),
+            Map.entry("crystalline_alloy", "晶体合金"),
+            Map.entry("crystalline_pink_slime", "晶体粉红黏液"),
+            Map.entry("cyanite", "青晶石"),
+            Map.entry("diamantine", "钻石合金"),
+            Map.entry("dilithium", "二锂"),
+            Map.entry("dolamide", "多拉迈德"),
+            Map.entry("electrotine_alloy", "电石合金"),
+            Map.entry("electrum_flux", "通量琥珀金"),
+            Map.entry("elvorium", "埃尔沃姆"),
+            Map.entry("emeradic", "艾默拉迪克"),
+            Map.entry("energetic_silver", "聚能银"),
+            Map.entry("energium_cyan", "能量青晶"),
+            Map.entry("energium_red", "能量红晶"),
+            Map.entry("etherealwood", "缥缈木"),
+            Map.entry("farnsium", "法恩西姆"),
+            Map.entry("ferrite", "铁氧体"),
+            Map.entry("figwood", "无花果木"),
+            Map.entry("firestone", "火焰石"),
+            Map.entry("fish_cooked", "熟鱼"),
+            Map.entry("fish_raw", "生鱼"),
+            Map.entry("fish_rotten", "腐鱼"),
+            Map.entry("forcicium", "原力晶体"),
+            Map.entry("forcillium", "原力矿"),
+            Map.entry("frezarite", "弗雷扎矿"),
+            Map.entry("goldwood", "金木"),
+            Map.entry("gravitite", "重力石"),
+            Map.entry("greenheart", "绿心木"),
+            Map.entry("gypsum", "石膏"),
+            Map.entry("hard_plastic", "硬塑料"),
+            Map.entry("hazelnut", "榛子"),
+            Map.entry("helium_3", "氦-3"),
+            Map.entry("helium_neon", "氦氖混合"),
+            Map.entry("hellbark", "地狱皮木"),
+            Map.entry("hematite", "赤铁矿"),
+            Map.entry("hepatizon", "肝铜"),
+            Map.entry("hexorium_black", "黑六索矿"),
+            Map.entry("hexorium_blue", "蓝六索矿"),
+            Map.entry("hexorium_green", "绿六索矿"),
+            Map.entry("hexorium_red", "红六索矿"),
+            Map.entry("hexorium_white", "白六索矿"),
+            Map.entry("hydrated_coal", "含水煤"),
+            Map.entry("hydrogen_borate", "硼酸"),
+            Map.entry("iodine_salt", "碘盐"),
+            Map.entry("japanese_maple", "日本枫木"),
+            Map.entry("kepler22b_rock", "开普勒22b岩石"),
+            Map.entry("live_root", "活根"),
+            Map.entry("lubricant", "润滑剂"),
+            Map.entry("mac_guffium", "麦高芬元素"),
+            Map.entry("meat_cooked", "熟肉"),
+            Map.entry("meat_raw", "生肉"),
+            Map.entry("meat_rotten", "腐肉"),
+            Map.entry("melodic_alloy", "律动合金"),
+            Map.entry("mendelevium", "钔"),
+            Map.entry("meteoflame_black_steel", "黑陨焰钢"),
+            Map.entry("meteoflame_blue_steel", "蓝陨焰钢"),
+            Map.entry("meteoflame_red_steel", "红陨焰钢"),
+            Map.entry("meteoflame_steel", "陨焰钢"),
+            Map.entry("meteoric_black_steel", "陨质黑钢"),
+            Map.entry("meteoric_blue_steel", "陨质蓝钢"),
+            Map.entry("meteoric_red_steel", "陨质红钢"),
+            Map.entry("mingrade", "明级"),
+            Map.entry("mithril", "秘银"),
+            Map.entry("muspelheim_power", "穆斯贝尔海姆之力"),
+            Map.entry("neodymium", "钕"),
+            Map.entry("niflheim_power", "尼福尔海姆之力"),
+            Map.entry("nikoline_alloy", "尼古拉合金"),
+            Map.entry("nikolite", "尼古拉石"),
+            Map.entry("nobelium", "锘"),
+            Map.entry("ogrewood", "食人魔木"),
+            Map.entry("olivewood", "橄榄木"),
+            Map.entry("osmium_elemental", "元素锇"),
+            Map.entry("oureclase", "欧雷矿"),
+            Map.entry("padauk", "缅茄木"),
+            Map.entry("palis", "帕利斯"),
+            Map.entry("peanut_wood", "花生木"),
+            Map.entry("peat_bituminous", "沥青质泥炭"),
+            Map.entry("peridot", "橄榄石"),
+            Map.entry("petrified_wood", "化石木"),
+            Map.entry("pez", "PEZ糖"),
+            Map.entry("pig_iron", "生铁"),
+            Map.entry("pink_ivory", "粉红象牙木"),
+            Map.entry("plastic", "塑料"),
+            Map.entry("platinum_group_sludge", "铂族泥浆"),
+            Map.entry("porcelain", "瓷器"),
+            Map.entry("potassium_aluminate", "铝酸钾"),
+            Map.entry("potassium_bisulfate", "硫酸氢钾"),
+            Map.entry("potassium_carbonate", "碳酸钾"),
+            Map.entry("potassium_fluoride", "氟化钾"),
+            Map.entry("potassium_heptafluorotantalate", "七氟钽酸钾"),
+            Map.entry("potassium_hydroxide", "氢氧化钾"),
+            Map.entry("potassium_nitrate", "硝酸钾"),
+            Map.entry("potassium_persulfate", "过硫酸钾"),
+            Map.entry("potassium_pyrosulfate", "焦硫酸钾"),
+            Map.entry("potassium_sulfate", "硫酸钾"),
+            Map.entry("potassium_sulfide", "硫化钾"),
+            Map.entry("potassium_sulfite", "亚硫酸钾"),
+            Map.entry("prismarine", "海晶石"),
+            Map.entry("prismarine_dark", "暗海晶石"),
+            Map.entry("purpleheart", "紫心木"),
+            Map.entry("pvc", "聚氯乙烯"),
+            Map.entry("rainbow_eucalyptus", "彩虹桉木"),
+            Map.entry("rainbowood", "彩虹木"),
+            Map.entry("rare_earth", "稀土"),
+            Map.entry("red_steel", "红钢"),
+            Map.entry("redstone", "红石"),
+            Map.entry("sea_water", "海水"),
+            Map.entry("silver_pine", "银松木"),
+            Map.entry("sky_stone", "天空石"),
+            Map.entry("skyroot", "天根木"),
+            Map.entry("sluice_sand", "淘洗砂"),
+            Map.entry("soylent_green", "索伦特绿"),
+            Map.entry("space_stone", "太空石"),
+            Map.entry("sperrylite", "砷铂矿"),
+            Map.entry("stellar_alloy", "星辰合金"),
+            Map.entry("stolzite", "钨铅矿"),
+            Map.entry("sugilite", "苏纪石"),
+            Map.entry("sulfur", "硫"),
+            Map.entry("sunny_quartz", "阳光石英"),
+            Map.entry("syzgium", "蒲桃木"),
+            Map.entry("talc", "滑石"),
+            Map.entry("technical/cobblestone", "圆石"),
+            Map.entry("technical/crystal", "水晶"),
+            Map.entry("technical/empty", "空"),
+            Map.entry("technical/null", "空值"),
+            Map.entry("technical/organic", "有机物"),
+            Map.entry("technical/refined_iron", "精炼铁"),
+            Map.entry("technical/unknown", "未知"),
+            Map.entry("teflon", "特氟龙"),
+            Map.entry("titania_rock", "天卫三岩石"),
+            Map.entry("towerwood", "塔木"),
+            Map.entry("tribibium", "三二二号元素"),
+            Map.entry("tribitrium", "三二三号元素"),
+            Map.entry("triennbium", "三九二号元素"),
+            Map.entry("trienntrium", "三九三号元素"),
+            Map.entry("trihexbium", "三六二号元素"),
+            Map.entry("trihextrium", "三六三号元素"),
+            Map.entry("trinilbium", "三零二号元素"),
+            Map.entry("triniltrium", "三零三号元素"),
+            Map.entry("trinitanium", "特里尼坦"),
+            Map.entry("trioctbium", "三八二号元素"),
+            Map.entry("triocttrium", "三八三号元素"),
+            Map.entry("tripentbium", "三五二号元素"),
+            Map.entry("tripenttrium", "三五三号元素"),
+            Map.entry("triquadbium", "三四二号元素"),
+            Map.entry("triquadtrium", "三四三号元素"),
+            Map.entry("trisepttrium", "三七三号元素"),
+            Map.entry("tritribium", "三三二号元素"),
+            Map.entry("tritritrium", "三三三号元素"),
+            Map.entry("triunbium", "三一二号元素"),
+            Map.entry("triuntrium", "三一三号元素"),
+            Map.entry("tungstate", "钨酸盐"),
+            Map.entry("tungstensteel", "钨钢"),
+            Map.entry("ultimet", "极限合金"),
+            Map.entry("unbibium", "一二二号元素"),
+            Map.entry("unbitrium", "一二三号元素"),
+            Map.entry("unennbium", "一九二号元素"),
+            Map.entry("unenntrium", "一九三号元素"),
+            Map.entry("unhexbium", "一六二号元素"),
+            Map.entry("unhextrium", "一六三号元素"),
+            Map.entry("unoctbium", "一八二号元素"),
+            Map.entry("unocttrium", "一八三号元素"),
+            Map.entry("unpenttrium", "一五三号元素"),
+            Map.entry("unquadbium", "一四二号元素"),
+            Map.entry("unquadtrium", "一四三号元素"),
+            Map.entry("unseptbium", "一七二号元素"),
+            Map.entry("unsepttrium", "一七三号元素"),
+            Map.entry("untribium", "一三二号元素"),
+            Map.entry("untritrium", "一三三号元素"),
+            Map.entry("ununennium", "一一九号元素"),
+            Map.entry("vanadium_pentoxide", "五氧化二钒"),
+            Map.entry("vivid_alloy", "鲜活合金"),
+            Map.entry("volcanic_ashes", "火山灰"),
+            Map.entry("warpedwood", "诡异木"),
+            Map.entry("water_dirty", "污水"),
+            Map.entry("water_distilled", "蒸馏水"),
+            Map.entry("weedwood", "杂草木"),
+            Map.entry("white_cedar", "白雪松木"),
+            Map.entry("white_elm", "白榆木"),
+            Map.entry("whitebeam", "白面子木"),
+            Map.entry("wyvernwood", "飞龙木"),
+            Map.entry("yellow_limonite", "沼铁矿"),
+            Map.entry("zanite", "赞尼特"),
+            Map.entry("zebrawood", "斑马木")
+    );
+
+    private static String chineseMaterialName(String path, String fallback) {
+        return ZH_CN_MATERIAL_NAMES.getOrDefault(path, fallback);
     }
 
     private static String title(String path) {
@@ -2429,248 +2440,269 @@ public final class StarterTranslations {
      * names for the T127G task 4 vein families; final terminology polish stays
      * with the T127H review (same policy as T127B uncommon-name retention).
      */
-    private static String simplifiedChineseMaterialName(String material) {
-        return switch (material) {
-            case "bronze" -> "青铜";
-            case "copper" -> "铜";
-            case "gold" -> "金";
-            case "iron" -> "铁";
-            case "tin" -> "锡";
+
+    /**
+     * Curated Simplified Chinese material terminology for the generated form
+     * names (item/block display path). Strict resolution: paths outside this
+     * table throw instead of falling back to English.
+     *
+     * Relationship to {@link #ZH_CN_MATERIAL_NAMES}: same terms, declared
+     * adjacently because the two paths cannot share one map without changing
+     * behavior. Every key is a subset of the broad map, and every term is
+     * identical to it except four status-quo drifts preserved verbatim
+     * pending T127H terminology review (do not silently unify):
+     * jade 玉vs翡翠; onyx_red 红缟玛瑙vs红玛瑙;
+     * onyx_black 黑缟玛瑙vs黑玛瑙; naquadah 那夸达vs钠克达.
+     */
+    private static final Map<String, String> ZH_CN_FORM_REVIEWED_MATERIAL_NAMES = Map.ofEntries(
+            Map.entry("bronze", "青铜"),
+            Map.entry("copper", "铜"),
+            Map.entry("gold", "金"),
+            Map.entry("iron", "铁"),
+            Map.entry("tin", "锡"),
             // T127F batch D2 chemistry/ore extension.
-            case "bauxite" -> "铝土矿";
-            case "ilmenite" -> "钛铁矿";
-            case "rutile" -> "金红石";
-            case "kaolinite" -> "高岭石";
-            case "alumina" -> "氧化铝";
-            case "arsenic" -> "砷";
-            case "aluminium_hydroxide" -> "氢氧化铝";
-            case "potassium_hydroxide" -> "氢氧化钾";
-            case "sodium_hydroxide" -> "氢氧化钠";
-            case "potassium_aluminate" -> "铝酸钾";
-            case "sodium_aluminate" -> "铝酸钠";
+            Map.entry("bauxite", "铝土矿"),
+            Map.entry("ilmenite", "钛铁矿"),
+            Map.entry("rutile", "金红石"),
+            Map.entry("kaolinite", "高岭石"),
+            Map.entry("alumina", "氧化铝"),
+            Map.entry("arsenic", "砷"),
+            Map.entry("aluminium_hydroxide", "氢氧化铝"),
+            Map.entry("potassium_hydroxide", "氢氧化钾"),
+            Map.entry("sodium_hydroxide", "氢氧化钠"),
+            Map.entry("potassium_aluminate", "铝酸钾"),
+            Map.entry("sodium_aluminate", "铝酸钠"),
             // P12-F02 reviewed special ore-washing reagents.
-            case "mercury" -> "汞";
-            case "sodium_persulfate" -> "过硫酸钠";
-            case "potassium_persulfate" -> "过硫酸钾";
-            case "pyrotheum" -> "炽焱";
-            case "octine" -> "奥克汀";
+            Map.entry("mercury", "汞"),
+            Map.entry("sodium_persulfate", "过硫酸钠"),
+            Map.entry("potassium_persulfate", "过硫酸钾"),
+            Map.entry("pyrotheum", "炽焱"),
+            Map.entry("octine", "奥克汀"),
             // T127G coal-system extension (T120 oreDictionaryName).
-            case "coal" -> "煤";
-            case "coal_coke" -> "焦炭";
-            case "lignite" -> "褐煤";
-            case "lignite_coke" -> "褐煤焦";
-            case "oil_shale" -> "油页岩";
-            case "asphalt" -> "沥青";
+            Map.entry("coal", "煤"),
+            Map.entry("coal_coke", "焦炭"),
+            Map.entry("lignite", "褐煤"),
+            Map.entry("lignite_coke", "褐煤焦"),
+            Map.entry("oil_shale", "油页岩"),
+            Map.entry("asphalt", "沥青"),
             // T127G task 4 bulk vein-role metals (D089; ore/crushed items).
-            case "silver" -> "银";
-            case "lead" -> "铅";
-            case "neodymium" -> "钕";
-            case "palladium" -> "钯";
+            Map.entry("silver", "银"),
+            Map.entry("lead", "铅"),
+            Map.entry("neodymium", "钕"),
+            Map.entry("palladium", "钯"),
             // T127G-W-END (D122; renumbers the void predeclared D103):
             // platinum gains ORE_FORMS, so its ore-family carrier names now
             // resolve through this switch too.
-            case "platinum" -> "铂";
-            case "iridium" -> "铱";
-            case "molybdenum" -> "钼";
-            case "nickel" -> "镍";
-            case "thorium" -> "钍";
+            Map.entry("platinum", "铂"),
+            Map.entry("iridium", "铱"),
+            Map.entry("molybdenum", "钼"),
+            Map.entry("nickel", "镍"),
+            Map.entry("thorium", "钍"),
             // T127G task 4 W-A2 gem/mineral families.
-            case "apatite" -> "磷灰石";
-            case "blue_phosphorus" -> "蓝磷";
-            case "phosphate" -> "磷酸盐";
-            case "lazurite" -> "青金石";
-            case "sodalite" -> "方钠石";
-            case "lapis" -> "青金岩";
-            case "azurite" -> "蓝铜矿";
-            case "blue_sapphire" -> "蓝宝石";
-            case "orange_sapphire" -> "橙色蓝宝石";
-            case "yellow_sapphire" -> "黄色蓝宝石";
-            case "green_sapphire" -> "绿色蓝宝石";
-            case "purple_sapphire" -> "紫色蓝宝石";
-            case "ruby" -> "红宝石";
-            case "almandine" -> "铁铝榴石";
-            case "pyrope" -> "镁铝榴石";
-            case "andradite" -> "钙铁榴石";
-            case "uvarovite" -> "钙铬榴石";
-            case "grossular" -> "钙铝榴石";
-            case "spessartine" -> "锰铝榴石";
-            case "graphite" -> "石墨";
-            case "diamond" -> "钻石";
-            case "aquamarine" -> "海蓝宝石";
-            case "maxixe" -> "马克西绿柱石";
-            case "emerald" -> "绿宝石";
-            case "bixbite" -> "红绿柱石";
-            case "goshenite" -> "透绿柱石";
-            case "heliodor" -> "金绿柱石";
-            case "morganite" -> "摩根石";
+            Map.entry("apatite", "磷灰石"),
+            Map.entry("blue_phosphorus", "蓝磷"),
+            Map.entry("phosphate", "磷酸盐"),
+            Map.entry("lazurite", "青金石"),
+            Map.entry("sodalite", "方钠石"),
+            Map.entry("lapis", "青金岩"),
+            Map.entry("azurite", "蓝铜矿"),
+            Map.entry("blue_sapphire", "蓝宝石"),
+            Map.entry("orange_sapphire", "橙色蓝宝石"),
+            Map.entry("yellow_sapphire", "黄色蓝宝石"),
+            Map.entry("green_sapphire", "绿色蓝宝石"),
+            Map.entry("purple_sapphire", "紫色蓝宝石"),
+            Map.entry("ruby", "红宝石"),
+            Map.entry("almandine", "铁铝榴石"),
+            Map.entry("pyrope", "镁铝榴石"),
+            Map.entry("andradite", "钙铁榴石"),
+            Map.entry("uvarovite", "钙铬榴石"),
+            Map.entry("grossular", "钙铝榴石"),
+            Map.entry("spessartine", "锰铝榴石"),
+            Map.entry("graphite", "石墨"),
+            Map.entry("diamond", "钻石"),
+            Map.entry("aquamarine", "海蓝宝石"),
+            Map.entry("maxixe", "马克西绿柱石"),
+            Map.entry("emerald", "绿宝石"),
+            Map.entry("bixbite", "红绿柱石"),
+            Map.entry("goshenite", "透绿柱石"),
+            Map.entry("heliodor", "金绿柱石"),
+            Map.entry("morganite", "摩根石"),
             // T127G-MAT-RANDOM-GEM-AVENTURINE-A, legacy ids 8446-8448.
-            case "brown_aventurine" -> "棕砂金石";
-            case "yellow_aventurine" -> "黄砂金石";
-            case "green_aventurine" -> "绿砂金石";
+            Map.entry("brown_aventurine", "棕砂金石"),
+            Map.entry("yellow_aventurine", "黄砂金石"),
+            Map.entry("green_aventurine", "绿砂金石"),
             // T127G task 8 stone-layer ore primaries (D094).
-            case "amethyst" -> "紫水晶";
-            case "topaz" -> "托帕石";
-            case "tanzanite" -> "坦桑石";
-            case "blue_topaz" -> "蓝托帕石";
+            Map.entry("amethyst", "紫水晶"),
+            Map.entry("topaz", "托帕石"),
+            Map.entry("tanzanite", "坦桑石"),
+            Map.entry("blue_topaz", "蓝托帕石"),
             // T127G warm Jasper slice; canonical terms match the complete
             // catalog's reviewed zh_cn material-name table.
-            case "red_jasper" -> "红碧玉";
-            case "ocean_jasper" -> "海洋碧玉";
-            case "rainforest_jasper" -> "雨林碧玉";
-            case "mithril" -> "秘银";
-            case "pink_diamond" -> "粉红钻石";
-            case "brown_limonite" -> "褐铁矿";
-            case "yellow_limonite" -> "沼铁矿"; // legacy "BogIron" alias, MT.java L3741
+            Map.entry("red_jasper", "红碧玉"),
+            Map.entry("ocean_jasper", "海洋碧玉"),
+            Map.entry("rainforest_jasper", "雨林碧玉"),
+            Map.entry("mithril", "秘银"),
+            Map.entry("pink_diamond", "粉红钻石"),
+            Map.entry("brown_limonite", "褐铁矿"),
+            Map.entry("yellow_limonite", "沼铁矿"), // legacy "BogIron" alias, MT.java L3741
             // T127G-MAT-STONE-SITES reviewed material/form families. These
             // terms match the existing ore-block translation catalog above.
-            case "bromargyrite" -> "溴银矿";
-            case "dioptase" -> "透视石";
-            case "dolomite" -> "白云石";
-            case "phosphorite" -> "磷块岩";
-            case "red_phosphorus" -> "红磷";
-            case "alexandrite" -> "变石";
+            Map.entry("bromargyrite", "溴银矿"),
+            Map.entry("dioptase", "透视石"),
+            Map.entry("dolomite", "白云石"),
+            Map.entry("phosphorite", "磷块岩"),
+            Map.entry("red_phosphorus", "红磷"),
+            Map.entry("alexandrite", "变石"),
             // T127G task 9 inline-site primaries (D096). Plain Sapphire and
             // BlueSapphire are distinct legacy materials that both render as
             // 蓝宝石; 纯蓝宝石 disambiguates the plain one in the modern ids.
-            case "stannite" -> "黄锡矿";
-            case "kesterite" -> "锌黄锡矿";
-            case "tantalite" -> "钽铁矿";
-            case "columbite" -> "铌铁矿";
-            case "sapphire" -> "纯蓝宝石";
+            Map.entry("stannite", "黄锡矿"),
+            Map.entry("kesterite", "锌黄锡矿"),
+            Map.entry("tantalite", "钽铁矿"),
+            Map.entry("columbite", "铌铁矿"),
+            Map.entry("sapphire", "纯蓝宝石"),
             // T127G task 4 W-A3 simple/OREMATS families.
-            case "iodine_salt" -> "碘盐";
-            case "salt" -> "盐";
-            case "sylvite" -> "钾盐";
-            case "redstone" -> "红石";
-            case "milky_quartz" -> "乳石英";
-            case "certus_quartz" -> "赛特斯石英";
-            case "peridot" -> "橄榄石";
-            case "zircon" -> "锆石";
-            case "pyrolusite" -> "软锰矿";
-            case "magnesium_carbonate" -> "碳酸镁";
-            case "talc" -> "滑石";
-            case "gypsum" -> "石膏";
-            case "asbestos" -> "石棉";
-            case "monazite" -> "独居石";
-            case "borax" -> "硼砂";
-            case "zeolite" -> "沸石";
-            case "coltan" -> "钶钽铁矿";
-            case "lepidolite" -> "锂云母";
-            case "spodumene" -> "锂辉石";
-            case "chromite" -> "铬铁矿";
-            case "pitchblende" -> "沥青铀矿";
-            case "uraninite" -> "晶质铀矿";
-            case "bastnasite" -> "氟碳铈矿";
-            case "galena" -> "方铅矿";
-            case "barite" -> "重晶石";
-            case "kyanite" -> "蓝晶石";
-            case "glauconite" -> "海绿石";
-            case "cooperite" -> "硫铂矿";
-            case "sperrylite" -> "砷铂矿";
-            case "wulfenite" -> "钼铅矿";
-            case "molybdenite" -> "辉钼矿";
-            case "powellite" -> "钼钙矿";
-            case "scheelite" -> "白钨矿";
-            case "russellite" -> "铋钨矿";
-            case "tungstate" -> "钨酸盐";
-            case "pinalite" -> "皮纳尔矿";
-            case "garnierite" -> "硅镁镍矿";
-            case "cobaltite" -> "辉钴矿";
-            case "pentlandite" -> "镍黄铁矿";
-            case "cinnabar" -> "朱砂";
-            case "tetrahedrite" -> "黝铜矿";
-            case "stibnite" -> "辉锑矿";
+            Map.entry("iodine_salt", "碘盐"),
+            Map.entry("salt", "盐"),
+            Map.entry("sylvite", "钾盐"),
+            Map.entry("redstone", "红石"),
+            Map.entry("milky_quartz", "乳石英"),
+            Map.entry("certus_quartz", "赛特斯石英"),
+            Map.entry("peridot", "橄榄石"),
+            Map.entry("zircon", "锆石"),
+            Map.entry("pyrolusite", "软锰矿"),
+            Map.entry("magnesium_carbonate", "碳酸镁"),
+            Map.entry("talc", "滑石"),
+            Map.entry("gypsum", "石膏"),
+            Map.entry("asbestos", "石棉"),
+            Map.entry("monazite", "独居石"),
+            Map.entry("borax", "硼砂"),
+            Map.entry("zeolite", "沸石"),
+            Map.entry("coltan", "钶钽铁矿"),
+            Map.entry("lepidolite", "锂云母"),
+            Map.entry("spodumene", "锂辉石"),
+            Map.entry("chromite", "铬铁矿"),
+            Map.entry("pitchblende", "沥青铀矿"),
+            Map.entry("uraninite", "晶质铀矿"),
+            Map.entry("bastnasite", "氟碳铈矿"),
+            Map.entry("galena", "方铅矿"),
+            Map.entry("barite", "重晶石"),
+            Map.entry("kyanite", "蓝晶石"),
+            Map.entry("glauconite", "海绿石"),
+            Map.entry("cooperite", "硫铂矿"),
+            Map.entry("sperrylite", "砷铂矿"),
+            Map.entry("wulfenite", "钼铅矿"),
+            Map.entry("molybdenite", "辉钼矿"),
+            Map.entry("powellite", "钼钙矿"),
+            Map.entry("scheelite", "白钨矿"),
+            Map.entry("russellite", "铋钨矿"),
+            Map.entry("tungstate", "钨酸盐"),
+            Map.entry("pinalite", "皮纳尔矿"),
+            Map.entry("garnierite", "硅镁镍矿"),
+            Map.entry("cobaltite", "辉钴矿"),
+            Map.entry("pentlandite", "镍黄铁矿"),
+            Map.entry("cinnabar", "朱砂"),
+            Map.entry("tetrahedrite", "黝铜矿"),
+            Map.entry("stibnite", "辉锑矿"),
             // T127G task 5 bedrock-ore primaries (D091).
-            case "ferberite" -> "铁钨矿";
-            case "wolframite" -> "黑钨矿";
-            case "stolzite" -> "钨铅矿";
-            case "huebnerite" -> "锰钨矿";
-            case "arsenopyrite" -> "砷黄铁矿";
-            case "vanadium_pentoxide" -> "五氧化二钒";
-            case "hematite" -> "赤铁矿";
-            case "sphalerite" -> "闪锌矿";
-            case "smithsonite" -> "菱锌矿";
-            case "niter" -> "硝石";
-            case "cassiterite" -> "锡石";
-            case "chalcopyrite" -> "黄铜矿";
+            Map.entry("ferberite", "铁钨矿"),
+            Map.entry("wolframite", "黑钨矿"),
+            Map.entry("stolzite", "钨铅矿"),
+            Map.entry("huebnerite", "锰钨矿"),
+            Map.entry("arsenopyrite", "砷黄铁矿"),
+            Map.entry("vanadium_pentoxide", "五氧化二钒"),
+            Map.entry("hematite", "赤铁矿"),
+            Map.entry("sphalerite", "闪锌矿"),
+            Map.entry("smithsonite", "菱锌矿"),
+            Map.entry("niter", "硝石"),
+            Map.entry("cassiterite", "锡石"),
+            Map.entry("chalcopyrite", "黄铜矿"),
             // T127G task 6 small-ore primaries (D092).
-            case "amber" -> "琥珀";
-            case "craponite" -> "克拉波尼特";
-            case "eudialyte" -> "异性石";
-            case "malachite" -> "孔雀石";
-            case "pollucite" -> "铯榴石";
-            case "pyrite" -> "黄铁矿";
-            case "sulfur" -> "硫";
-            case "blue_jasper" -> "蓝碧玉";
-            case "green_jasper" -> "绿碧玉";
-            case "yellow_jasper" -> "黄碧玉";
+            Map.entry("amber", "琥珀"),
+            Map.entry("craponite", "克拉波尼特"),
+            Map.entry("eudialyte", "异性石"),
+            Map.entry("malachite", "孔雀石"),
+            Map.entry("pollucite", "铯榴石"),
+            Map.entry("pyrite", "黄铁矿"),
+            Map.entry("sulfur", "硫"),
+            Map.entry("blue_jasper", "蓝碧玉"),
+            Map.entry("green_jasper", "绿碧玉"),
+            Map.entry("yellow_jasper", "黄碧玉"),
             // T127G random-small-gem tiger-eye batch B.
-            case "black_eye" -> "黑龙之眼";
-            case "hawk_s_eye" -> "鹰眼石";
-            case "tiger_iron" -> "虎铁石";
+            Map.entry("black_eye", "黑龙之眼"),
+            Map.entry("hawk_s_eye", "鹰眼石"),
+            Map.entry("tiger_iron", "虎铁石"),
             // T127G fluorite random-small-gem family.
-            case "fluorite" -> "萤石";
-            case "red_fluorite" -> "红萤石";
-            case "pink_fluorite" -> "粉红萤石";
-            case "blue_fluorite" -> "蓝萤石";
-            case "green_fluorite" -> "绿萤石";
-            case "black_fluorite" -> "黑萤石";
-            case "white_fluorite" -> "白萤石";
-            case "yellow_fluorite" -> "黄萤石";
-            case "orange_fluorite" -> "橙萤石";
-            case "magenta_fluorite" -> "品红萤石";
+            Map.entry("fluorite", "萤石"),
+            Map.entry("red_fluorite", "红萤石"),
+            Map.entry("pink_fluorite", "粉红萤石"),
+            Map.entry("blue_fluorite", "蓝萤石"),
+            Map.entry("green_fluorite", "绿萤石"),
+            Map.entry("black_fluorite", "黑萤石"),
+            Map.entry("white_fluorite", "白萤石"),
+            Map.entry("yellow_fluorite", "黄萤石"),
+            Map.entry("orange_fluorite", "橙萤石"),
+            Map.entry("magenta_fluorite", "品红萤石"),
             // T127G task 11 (D098): nikolite, legacy MT.java L1541
             // aliases "Electrotine"/"Teslatite" are not ported (identity
             // is the T120 oreDictionaryName "Nikolite").
-            case "nikolite" -> "尼古拉石";
+            Map.entry("nikolite", "尼古拉石"),
             // T127G random-small-gem Tiger-Eye-A material slice. Keep these
             // aligned with the reviewed T127H terminology catalog above.
-            case "tiger_eye" -> "虎眼石";
-            case "cat_s_eye" -> "猫眼石";
-            case "dragon_eye" -> "龙之眼";
+            Map.entry("tiger_eye", "虎眼石"),
+            Map.entry("cat_s_eye", "猫眼石"),
+            Map.entry("dragon_eye", "龙之眼"),
             // T127G RANDOM_SMALL_GEM_ORE Amazonite/Opal slice.
-            case "opal" -> "蛋白石";
-            case "amazonite" -> "天河石";
+            Map.entry("opal", "蛋白石"),
+            Map.entry("amazonite", "天河石"),
             // T127G-MAT-RANDOM-GEM-AVENTURINE-B (legacy ids 8449-8451).
-            case "black_aventurine" -> "黑砂金石";
-            case "blue_aventurine" -> "蓝砂金石";
-            case "red_aventurine" -> "红砂金石";
+            Map.entry("black_aventurine", "黑砂金石"),
+            Map.entry("blue_aventurine", "蓝砂金石"),
+            Map.entry("red_aventurine", "红砂金石"),
             // T127G-MAT-RANDOM-GEM-SPINEL-BALAS: reviewed T127H terms
             // already present in the complete-catalog translation path.
-            case "balas_ruby" -> "巴拉斯红宝石";
-            case "spinel" -> "尖晶石";
+            Map.entry("balas_ruby", "巴拉斯红宝石"),
+            Map.entry("spinel", "尖晶石"),
             // T127G-W-I1 (D099): T127H-TERMS R1 dual-path unification -
             // the curated switch now agrees with chineseMaterialName.
-            case "efrine" -> "艾弗林";
+            Map.entry("efrine", "艾弗林"),
             // T127G random-gem Jade/Onyx extension. The canonical ids keep
             // the two legacy Onyx colours distinct; alias "Onyx" remains
             // evidence rather than a third material identity.
-            case "jade" -> "翡翠";
-            case "onyx_red" -> "红玛瑙";
-            case "onyx_black" -> "黑玛瑙";
+            Map.entry("jade", "翡翠"),
+            Map.entry("onyx_red", "红玛瑙"),
+            Map.entry("onyx_black", "黑玛瑙"),
             // T127G-W-I2 (D100): vanilla-aligned terms where the vanilla
             // zh_cn name is canonical; T127H-TERMS R1 unified the rest with
             // chineseMaterialName so both paths render the same name.
-            case "glowstone" -> "荧石";
-            case "nether_quartz" -> "下界石英";
-            case "void_quartz" -> "虚空石英";
-            case "gloomstone" -> "幽暗石";
-            case "firestone" -> "火焰石";
+            Map.entry("glowstone", "荧石"),
+            Map.entry("nether_quartz", "下界石英"),
+            Map.entry("void_quartz", "虚空石英"),
+            Map.entry("gloomstone", "幽暗石"),
+            Map.entry("firestone", "火焰石"),
             // T127G task 6 extraTags (D092): bulk zinc/bismuth gain ORE_FORMS,
             // so their ore-family item names now resolve through this switch.
-            case "zinc" -> "锌";
-            case "bismuth" -> "铋";
+            Map.entry("zinc", "锌"),
+            Map.entry("bismuth", "铋"),
             // T127G-MAT-KNO3-NODEEP: the T127H catalog already owns the
             // reviewed term; this form-rendering switch must agree with it.
-            case "potassium_nitrate" -> "硝酸钾";
+            Map.entry("potassium_nitrate", "硝酸钾"),
             // T127G-W-END (D122; renumbers the void predeclared D103): the
             // End-dimension material identities.
-            case "naquadah" -> "钠克达";
-            case "trinium" -> "特里尼姆";
-            case "endium" -> "末地合金";
-            case "sugilite" -> "苏纪石";
-            default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
-        };
+            Map.entry("naquadah", "钠克达"),
+            Map.entry("trinium", "特里尼姆"),
+            Map.entry("endium", "末地合金"),
+            Map.entry("sugilite", "苏纪石")
+    );
+
+    private static String simplifiedChineseMaterialName(String material) {
+        String curated = ZH_CN_FORM_REVIEWED_MATERIAL_NAMES.get(material);
+        if (curated == null) {
+            throw new IllegalArgumentException(
+                "Missing Simplified Chinese material name: " + material
+            );
+        }
+        return curated;
     }
 
     private static String simplifiedChineseFormName(String material, String form) {
