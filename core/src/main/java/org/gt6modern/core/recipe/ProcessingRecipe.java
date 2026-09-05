@@ -152,9 +152,7 @@ public record ProcessingRecipe(
         if (outputs.isEmpty()) {
             throw new IllegalArgumentException("Processing recipe must have at least one output");
         }
-        if (outputs.stream().anyMatch(Objects::isNull)) {
-            throw new IllegalArgumentException("Processing recipe outputs must not contain null");
-        }
+        // Null entries in outputs are impossible: List.copyOf (above) rejects nulls.
         if (durationTicks <= 0) {
             throw new IllegalArgumentException("Processing duration must be positive");
         }
@@ -181,9 +179,7 @@ public record ProcessingRecipe(
         if (itemInputs.isEmpty()) {
             throw new IllegalArgumentException("Processing recipe must have at least one item input");
         }
-        if (itemInputs.stream().anyMatch(Objects::isNull)) {
-            throw new IllegalArgumentException("Processing recipe item inputs must not contain null");
-        }
+        // Null entries in itemInputs are impossible: List.copyOf (above) rejects nulls.
         RecipeItemInput primary = itemInputs.getFirst();
         if (primary.isTemplate()
             || !primary.variant().equals(input.variant())

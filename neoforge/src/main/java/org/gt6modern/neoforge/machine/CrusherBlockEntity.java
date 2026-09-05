@@ -297,6 +297,8 @@ public final class CrusherBlockEntity extends BlockEntity implements MenuProvide
         restoredInventory.deserializeNBT(registries, machine.getCompound(INVENTORY));
         ProcessingStateSnapshot restored = ProcessingSnapshotNbt.read(machine.getCompound(PROCESSING));
         var restoredKinetic = KineticEnergyNbt.read(machine.getCompound(KINETIC_ENERGY));
+        // Validate on a scratch buffer so a corrupt kinetic snapshot fails here,
+        // before any real field below is mutated (atomic loadMachineData).
         KineticEnergyBuffer validatedKinetic = new KineticEnergyBuffer(16, 32, 64, 64);
         validatedKinetic.restore(restoredKinetic);
         if (!machine.contains(AWAITING_PULL, Tag.TAG_BYTE)) {

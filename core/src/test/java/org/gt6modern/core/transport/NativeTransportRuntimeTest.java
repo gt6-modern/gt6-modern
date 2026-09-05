@@ -53,13 +53,13 @@ class NativeTransportRuntimeTest {
             catalog.byLegacyId(26_000).orElseThrow()
         );
         assertTrue(wood.accepts(new TransportMediumProperties(
-            300, false, false, false, false, false
+            300, false, false, false, false
         )));
         assertFalse(wood.accepts(new TransportMediumProperties(
-            341, false, false, false, false, false
+            341, false, false, false, false
         )));
         assertFalse(wood.accepts(new TransportMediumProperties(
-            300, true, false, false, false, false
+            300, true, false, false, false
         )));
 
         NativeTransportRuntime cable = new NativeTransportRuntime(

@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.registry;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
@@ -39,10 +37,6 @@ public final class DomainRegistry<I extends Comparable<? super I>, V> {
 
     public List<V> values() {
         return List.copyOf(entries.values());
-    }
-
-    public Map<I, V> snapshot() {
-        return Collections.unmodifiableMap(new TreeMap<>(entries));
     }
 
     public int size() {

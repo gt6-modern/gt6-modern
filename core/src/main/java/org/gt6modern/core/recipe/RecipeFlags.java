@@ -18,14 +18,4 @@ public record RecipeFlags(
     public RecipeFlags withNeedsEmptyOutput() {
         return new RecipeFlags(true, noNBTChecks, canBeBuffered);
     }
-
-    /** The legacy {@code setNoNBTChecks()} chain setter. */
-    public RecipeFlags withNoNBTChecks() {
-        return new RecipeFlags(needsEmptyOutput, true, canBeBuffered);
-    }
-
-    /** The legacy {@code setNoBuffering()} chain setter. */
-    public RecipeFlags withNoBuffering() {
-        return new RecipeFlags(needsEmptyOutput, noNBTChecks, false);
-    }
 }

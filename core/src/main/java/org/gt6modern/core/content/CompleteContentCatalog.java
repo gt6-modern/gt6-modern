@@ -66,7 +66,16 @@ public final class CompleteContentCatalog {
         this.variantCount = count;
     }
 
+    /** Memoized default catalog: the 78k-variant TSV is parsed once, not once per static initializer. */
+    private static final class DefaultHolder {
+        static final CompleteContentCatalog INSTANCE = parseDefault();
+    }
+
     public static CompleteContentCatalog loadDefault() {
+        return DefaultHolder.INSTANCE;
+    }
+
+    private static CompleteContentCatalog parseDefault() {
         InputStream input = CompleteContentCatalog.class.getResourceAsStream(RESOURCE);
         if (input == null) throw new IllegalStateException("Missing generated content catalog: " + RESOURCE);
         List<FormCatalogEntry> forms = new ArrayList<>();
@@ -118,7 +127,6 @@ public final class CompleteContentCatalog {
         }
         return new CompleteContentCatalog(forms, variants, items, blocks);
     }
-
     public List<FormCatalogEntry> forms() { return forms; }
     public List<FormCatalogEntry> activeForms() { return forms.stream().filter(FormCatalogEntry::active).toList(); }
     public Optional<FormCatalogEntry> form(String path) { return Optional.ofNullable(formsByPath.get(path)); }

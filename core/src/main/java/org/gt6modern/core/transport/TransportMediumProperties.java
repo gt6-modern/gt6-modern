@@ -7,8 +7,7 @@ public record TransportMediumProperties(
     boolean gas,
     boolean acid,
     boolean plasma,
-    boolean magic,
-    boolean flammable
+    boolean magic
 ) {
     public TransportMediumProperties {
         if (temperatureKelvin < 0) {
