@@ -1,8 +1,9 @@
 # Continuous integration
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` protects the modern
-build baseline on every push and pull request and can also be started
-manually.
+build baseline. It has no automatic triggers: it runs only via manual
+`workflow_dispatch` (on-demand). The wrapper JAR is pinned and verified by
+SHA256 instead of Gradle's automatic wrapper validation.
 
 ## Environment
 
@@ -11,8 +12,8 @@ manually.
 - Checked-in Gradle wrapper.
 - Read-only recursive initialization of `legacy-reference`.
 - Read-only repository token permissions.
-- Gradle's basic GitHub Actions cache provider and automatic wrapper JAR
-  validation.
+- Gradle's basic GitHub Actions cache provider; the checked-in wrapper JAR is
+  verified by a SHA256 pin step instead of automatic wrapper validation.
 
 The workflow uses the current official major versions selected during T003:
 
