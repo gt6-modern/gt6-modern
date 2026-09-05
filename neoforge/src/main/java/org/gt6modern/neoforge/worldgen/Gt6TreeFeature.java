@@ -202,7 +202,6 @@ public final class Gt6TreeFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Legacy easyRep: air or replaceable (the sapling cell). */
     private static boolean isReplaceableForTree(WorldGenLevel level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
         return isReplaceableForTreeAt(level, pos);
     }
 

@@ -77,9 +77,9 @@ public final class WorldgenAuditPolicy {
      * T127G task 10 (D097): the decoration blocks of the W-G/H batch -
      * the three surface-water fluid blocks, the prismarine pylon pair,
      * the three GT sand variants, peat, the four ground logs, the nine
-     * tree log/leaves pairs, and the sticks/glowtus/bush plant blocks
-     * Red clay from W-I3a and the Nether rack from W-I3b join these 34
-     * blocks, for 36 total. Tracked so
+     * tree log/leaves pairs, and the sticks/glowtus/bush plant blocks,
+     * plus red clay from W-I3a, the Nether rack from W-I3b and the twelve
+     * Nether indicator/crystal carriers — 48 blocks in total. Tracked so
      * the audit digest covers the decoration
      * placements; counted separately from ore by the qa scripts.
      */

@@ -25,18 +25,30 @@ public final class FluidTankTransaction {
         return this;
     }
 
+    /**
+     * Applies every staged mutation exactly-once; a failed step restores every
+     * participating tank to its pre-transaction snapshot. The transaction is
+     * spent afterwards: a second {@link #commit()} on the same instance is a
+     * no-op that returns {@code true}.
+     */
     public boolean commit() {
+        if (mutations.isEmpty()) {
+            return true;
+        }
         Map<SingleFluidTank, FluidTankSnapshot> before = new IdentityHashMap<>();
         for (Mutation mutation : mutations) {
             before.putIfAbsent(mutation.tank(), mutation.tank().snapshot());
         }
+        boolean committed = true;
         for (Mutation mutation : mutations) {
             if (!mutation.apply()) {
                 before.forEach(SingleFluidTank::restore);
-                return false;
+                committed = false;
+                break;
             }
         }
-        return true;
+        mutations.clear();
+        return committed;
     }
 
     private static void requirePositive(long amountMb) {

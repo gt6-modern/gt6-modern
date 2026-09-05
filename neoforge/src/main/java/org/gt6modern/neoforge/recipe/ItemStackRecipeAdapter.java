@@ -37,9 +37,7 @@ public final class ItemStackRecipeAdapter {
             return Optional.empty();
         }
         int count = stack.getCount();
-        if (count <= 0) {
-            throw new IllegalArgumentException("Minecraft input stack count must be positive");
-        }
+        // A non-empty ItemStack always has count > 0, so no extra count check here.
         return inputResolver.apply(stack).map(variant -> new MaterialFormStack(variant, count));
     }
 

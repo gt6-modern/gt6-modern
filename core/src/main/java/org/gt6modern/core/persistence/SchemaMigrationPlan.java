@@ -24,9 +24,7 @@ public final class SchemaMigrationPlan<T> {
         ToIntFunction<T> versionReader,
         Map<Integer, UnaryOperator<T>> steps
     ) {
-        if (currentVersion < 1) {
-            throw new IllegalArgumentException("Current schema version must be positive");
-        }
+        // currentVersion is validated by Builder; this constructor is Builder-only.
         this.currentVersion = currentVersion;
         this.versionReader = Objects.requireNonNull(versionReader, "versionReader");
         this.steps = Collections.unmodifiableMap(new LinkedHashMap<>(steps));

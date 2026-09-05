@@ -20,7 +20,6 @@ public final class BronzeSteamEngine {
     public static final long STEAM_TANK_CAPACITY_MB = 4_800;
     public static final long CONDENSATE_TANK_CAPACITY_MB = 1_000;
     public static final long KINETIC_CAPACITY = 24_000;
-    public static final int EFFICIENCY_PER_TEN_THOUSAND = 5_000;
     public static final long LEGACY_RECOMMENDED_OUTPUT = 12;
 
     private final SingleFluidTank steamTank = new SingleFluidTank(STEAM_TANK_CAPACITY_MB);
