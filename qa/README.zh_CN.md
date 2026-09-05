@@ -77,6 +77,10 @@ bash qa/run-acceptance.sh
 
 独立图形验收还会输出：
 
+- `neoforge/build/visual-qa/screenshots/01-machine-direction.png`
+- `neoforge/build/visual-qa/screenshots/02-wrong-side-feedback.png`
+- `neoforge/build/visual-qa/screenshots/03-rear-steam-input.png`
+- `neoforge/build/visual-qa/screenshots/04-crusher-ui.png`
 - `neoforge/build/visual-qa/screenshots/05-phase8-pipe-connections.png`
 - `neoforge/build/visual-qa/screenshots/06-phase9-redstone-emitter-cover.png`
 - `neoforge/build/visual-qa/screenshots/07-phase9-resource-filter-covers.png`
@@ -99,6 +103,9 @@ bash qa/run-acceptance.sh
 - `neoforge/build/visual-qa/report/t112-color-pixel-assertions.txt`
 - `neoforge/build/visual-qa/report/t127-bulk-material-inventory.txt`
 - `neoforge/build/visual-qa/report/summary.txt`
+- `neoforge/build/visual-qa/screenshots/t127h-family-<family>.png`（每视觉族一张，
+  由 `qa/derive-visual-families.js` 的 manifest 驱动，8 族清单见
+  `docs/reports/screenshots/visual-families-manifest.json`）
 
 截图来自 Xvfb 中真实运行的 1280×720 NeoForge 客户端，连接状态同时由
 RCON 读取服务器方块状态断言，不把后期绘制的示意图当作运行证据。
@@ -183,6 +190,13 @@ T112 先做动态渲染必要性审计：粉碎机已有真实资源动画，继
 
 ```bash
 bash qa/run-worldgen-audit.sh
+```
+
+Windows 主机可用等价的 PowerShell 入口（相同的双跑流程与报告布局，
+默认经仓库 `gradlew.bat` 调用 Gradle，需要 pwsh 7+）：
+
+```powershell
+pwsh qa/run-worldgen-audit.ps1
 ```
 
 它会在 `neoforge/build/worldgen-audit` 下创建两份全新主世界，默认使用种子

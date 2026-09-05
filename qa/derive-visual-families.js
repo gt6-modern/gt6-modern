@@ -6,8 +6,9 @@
 // screenshot representative has to exercise. The enumeration is
 // RECURSIVE: the machine/ and transport/ subtrees carry 2,450 of the
 // 3,700 generated blockstates and are part of the census (R1 finding F1).
-// Unparseable blockstates are recorded in manifest.skipped, never
-// silently dropped (R1 finding F2). Writes a deterministic manifest.
+// Unparseable blockstates abort the derivation fail-closed (never silently
+// dropped); manifest.skipped stays structurally present but only ever empty
+// (R1 finding F2, superseded by the R3 fail-closed decision).
 'use strict';
 const fs = require('fs');
 const path = require('path');
