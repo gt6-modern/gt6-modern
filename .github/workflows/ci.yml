@@ -53,8 +53,7 @@ jobs:
         run: |
           echo "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
-      - name: Run tests
-        run: ./gradlew test --no-daemon --stacktrace
-
-      - name: Build
+      # Single Gradle invocation: `build` depends on `check`, which runs `test`
+      # for every module — one JVM/config pass instead of two sequential calls.
+      - name: Build (includes tests)
         run: ./gradlew build --no-daemon --stacktrace

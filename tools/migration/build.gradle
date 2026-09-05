@@ -62,7 +62,7 @@ tasks.register('generateMaterialCatalog', JavaExec) {
 def verifyMaterialCatalog = tasks.register('verifyMaterialCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127A material catalog and resolution batch.'
-    dependsOn classes, verifyLegacyInventory
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyMaterialCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -98,7 +98,7 @@ tasks.register('generateEnergyTransportCoverCatalog', JavaExec) {
 def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127B form, item and block catalog.'
-    dependsOn classes, verifyMaterialCatalog
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFormContentCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -108,7 +108,7 @@ def verifyFormContentCatalog = tasks.register('verifyFormContentCatalog', JavaEx
 def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127C fluid, alias and fixed-container catalog.'
-    dependsOn classes, verifyFormContentCatalog
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -117,7 +117,7 @@ def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
 def verifyEnergyTransportCoverCatalog = tasks.register('verifyEnergyTransportCoverCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127D energy, transport and cover catalog.'
-    dependsOn classes, verifyFluidCatalog
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyEnergyTransportCoverCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -157,7 +157,7 @@ tasks.register('generateMachineCatalog', JavaExec) {
 def verifyMachineCatalog = tasks.register('verifyMachineCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127E machine catalog is current.'
-    dependsOn classes, verifyEnergyTransportCoverCatalog
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyMachineCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -175,7 +175,7 @@ tasks.register('generateRecipeCatalog', JavaExec) {
 def verifyRecipeCatalog = tasks.register('verifyRecipeCatalog', JavaExec) {
     group = 'verification'
     description = 'Verifies the tracked T127F recipe catalog is current.'
-    dependsOn classes, verifyMachineCatalog
+    dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyRecipeCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
@@ -375,3 +375,51 @@ def skipWithoutLegacyReference = { String taskName ->
  'verifyVanillaRecipeChanges',
  'generateHandlerRecipeRuleAudit',
  'verifyHandlerRecipeRuleAudit'].each { skipWithoutLegacyReference(it) }
+
+// Incremental up-to-date support: every migration JavaExec task reads the
+// pinned legacy tree (when present), the tracked artifact directories and the
+// pinned commit property, so its outcome cannot change while those inputs are
+// unchanged. Each task records a private marker file under build/ as its only
+// output so Gradle can skip no-op runs; markers are never tracked. Verify
+// tasks write nothing else; generate tasks keep their tracked outputs.
+def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
+    'generateMaterialCatalog', 'verifyMaterialCatalog',
+    'generateFormContentCatalog', 'verifyFormContentCatalog',
+    'generateFluidCatalog', 'verifyFluidCatalog',
+    'generateEnergyTransportCoverCatalog', 'verifyEnergyTransportCoverCatalog',
+    'generateMachineCatalog', 'verifyMachineCatalog',
+    'generateRecipeCatalog', 'verifyRecipeCatalog',
+    'generateVanillaRecipeChanges', 'verifyVanillaRecipeChanges',
+    'generateProgressionReport', 'verifyProgressionReport',
+    'generateOreDictRecipeRuleAudit', 'verifyOreDictRecipeRuleAudit',
+    'generateT128Triage', 'verifyT128Triage',
+    'generateSemanticCoverage', 'verifySemanticCoverage',
+    'generateHandlerRecipeRuleAudit', 'verifyHandlerRecipeRuleAudit',
+    'generateReviewedContent', 'verifyReviewedContent',
+    'verifyPhase12Coverage']
+
+def legacyCommitValue = providers.gradleProperty('legacy_reference_commit').get()
+// Incremental up-to-date support only pays off in environments that actually
+// re-run verification repeatedly against the legacy sources (local dev). On
+// cold CI runners the legacy checkout is absent, every task would be skipped
+// by the onlyIf guard anyway, and hashing the tracked artifact directories for
+// all migration tasks would add pure overhead — so the inputs/outputs are
+// declared only when the legacy sources are present.
+if (new File(legacyReferenceDir, 'src').isDirectory()) {
+    tasks.withType(JavaExec).configureEach { t ->
+        if (t.name in migrationExecTasks) {
+            inputs.property('legacyReferenceCommit', legacyCommitValue)
+            inputs.files(legacyReferenceDir)
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/generated'))
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/resolutions'))
+            inputs.dir(rootProject.layout.projectDirectory.dir('migration/reviewed'))
+            outputs.file(t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker"))
+            def markerFile = t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker")
+            t.doLast {
+                def marker = markerFile.get().asFile
+                marker.parentFile.mkdirs()
+                marker.text = legacyCommitValue
+            }
+        }
+    }
+}
