@@ -15,6 +15,7 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.WorldgenHashing;
 import org.gt6modern.core.worldgen.FluidSpringDefinition;
 import org.gt6modern.core.worldgen.NetherLavaSprings;
 
@@ -37,8 +38,6 @@ import org.gt6modern.core.worldgen.NetherLavaSprings;
  * plantable GT grass surface exists in the Nether. The body is vanilla lava.</p>
  */
 public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfiguration> {
-    private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
-    private static final long HASH_PRIME = 0x0000_0100_0000_01b3L;
     private static final NamespacedId FEATURE_ID =
         NamespacedId.parse("gt6modern:nether_lava_spring");
 
@@ -226,26 +225,9 @@ public final class Gt6NetherLavaSpringFeature extends Feature<NoneFeatureConfigu
         int chunkX,
         int chunkZ
     ) {
-        long seed = mix64(worldSeed ^ stableIdHash(dimensionId));
-        seed = mix64(seed ^ Long.rotateLeft(stableIdHash(featureId), 23));
-        seed = mix64(seed ^ (long) chunkX * 0x632b_e59b_d9b4_e019L);
-        return mix64(seed ^ (long) chunkZ * 0x9e37_79b9_7f4a_7c15L);
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
-    }
-
-    private static long stableIdHash(NamespacedId id) {
-        long hash = HASH_OFFSET;
-        String value = id.toString();
-        for (int index = 0; index < value.length(); index++) {
-            hash ^= value.charAt(index);
-            hash *= HASH_PRIME;
-        }
-        return hash;
+        long seed = WorldgenHashing.mix64(worldSeed ^ WorldgenHashing.stableIdHash(dimensionId));
+        seed = WorldgenHashing.mix64(seed ^ Long.rotateLeft(WorldgenHashing.stableIdHash(featureId), 23));
+        seed = WorldgenHashing.mix64(seed ^ (long) chunkX * 0x632b_e59b_d9b4_e019L);
+        return WorldgenHashing.mix64(seed ^ (long) chunkZ * 0x9e37_79b9_7f4a_7c15L);
     }
 }

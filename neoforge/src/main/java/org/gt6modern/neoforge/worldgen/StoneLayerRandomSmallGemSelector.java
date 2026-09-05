@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.worldgen;
 
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.RandomSmallGemOres;
+import org.gt6modern.core.worldgen.WorldgenHashing;
 
 /**
  * Per-position deterministic candidate selector for the stone-layer
@@ -14,9 +15,7 @@ import org.gt6modern.core.worldgen.RandomSmallGemOres;
  * block position because the legacy fallback runs per block.</p>
  */
 final class StoneLayerRandomSmallGemSelector implements RandomSmallGemOres.CandidateSelector {
-    private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
-    private static final long HASH_PRIME = 0x0000_0100_0000_01b3L;
-    private static final long FEATURE_SALT = stableIdHash(
+    private static final long FEATURE_SALT = WorldgenHashing.stableIdHash(
         "gt6modern:stone_layer_random_small_gems"
     );
 
@@ -28,27 +27,11 @@ final class StoneLayerRandomSmallGemSelector implements RandomSmallGemOres.Candi
 
     @Override
     public MaterialId select(int x, int y, int z) {
-        long seed = mix64(worldSeed ^ FEATURE_SALT);
-        seed = mix64(seed ^ (long) x * 0x632b_e59b_d9b4_e019L);
-        seed = mix64(seed ^ (long) y * 0x94d0_49bb_1331_11ebL);
-        seed = mix64(seed ^ (long) z * 0x9e37_79b9_7f4a_7c15L);
+        long seed = WorldgenHashing.mix64(worldSeed ^ FEATURE_SALT);
+        seed = WorldgenHashing.mix64(seed ^ (long) x * 0x632b_e59b_d9b4_e019L);
+        seed = WorldgenHashing.mix64(seed ^ (long) y * 0x94d0_49bb_1331_11ebL);
+        seed = WorldgenHashing.mix64(seed ^ (long) z * 0x9e37_79b9_7f4a_7c15L);
         int index = (int) Math.floorMod(seed, (long) RandomSmallGemOres.MATERIALS.size());
         return RandomSmallGemOres.MATERIALS.get(index);
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
-    }
-
-    private static long stableIdHash(String value) {
-        long hash = HASH_OFFSET;
-        for (int index = 0; index < value.length(); index++) {
-            hash ^= value.charAt(index);
-            hash *= HASH_PRIME;
-        }
-        return hash;
     }
 }

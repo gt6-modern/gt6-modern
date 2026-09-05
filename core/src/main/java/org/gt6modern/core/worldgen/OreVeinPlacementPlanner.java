@@ -8,8 +8,6 @@ import org.gt6modern.core.registry.NamespacedId;
 
 /** Pure, order-independent selection and footprint planning for large veins. */
 public final class OreVeinPlacementPlanner {
-    private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
-    private static final long HASH_PRIME = 0x0000_0100_0000_01b3L;
 
     private OreVeinPlacementPlanner() {
     }
@@ -92,13 +90,6 @@ public final class OreVeinPlacementPlanner {
         ));
     }
 
-    static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
-    }
-
     private static long identitySeed(
         long worldSeed,
         NamespacedId dimensionId,
@@ -106,55 +97,12 @@ public final class OreVeinPlacementPlanner {
         OreVeinRegion region,
         int gridSpacingChunks
     ) {
-        long seed = mix64(worldSeed ^ stableIdHash(dimensionId));
-        seed = mix64(seed ^ Long.rotateLeft(stableIdHash(catalogId), 23));
-        seed = mix64(seed ^ (long) gridSpacingChunks * 0xd6e8_feb8_6659_fd93L);
-        seed = mix64(seed ^ (long) region.x() * 0x632b_e59b_d9b4_e019L);
-        return mix64(seed ^ (long) region.z() * 0x9e37_79b9_7f4a_7c15L);
-    }
-
-    private static long stableIdHash(NamespacedId id) {
-        long hash = HASH_OFFSET;
-        String value = id.toString();
-        for (int index = 0; index < value.length(); index++) {
-            hash ^= value.charAt(index);
-            hash *= HASH_PRIME;
-        }
-        return hash;
-    }
-
-    private static final class StableRandom {
-        private static final long GAMMA = 0x9e37_79b9_7f4a_7c15L;
-        private long state;
-
-        private StableRandom(long seed) {
-            state = seed;
-        }
-
-        private long nextRaw() {
-            state += GAMMA;
-            return mix64(state);
-        }
-
-        private int nextInt(int bound) {
-            return Math.toIntExact(nextLong(bound));
-        }
-
-        private long nextLong(long bound) {
-            if (bound <= 0) {
-                throw new IllegalArgumentException("Random bound must be positive");
-            }
-            long mask = bound - 1;
-            long candidate = nextRaw() >>> 1;
-            if ((bound & mask) == 0) {
-                return candidate & mask;
-            }
-            long result = candidate % bound;
-            while (candidate + mask - result < 0) {
-                candidate = nextRaw() >>> 1;
-                result = candidate % bound;
-            }
-            return result;
-        }
+        long seed = WorldgenHashing.mix64(worldSeed ^ WorldgenHashing.stableIdHash(dimensionId));
+        seed = WorldgenHashing.mix64(
+            seed ^ Long.rotateLeft(WorldgenHashing.stableIdHash(catalogId), 23)
+        );
+        seed = WorldgenHashing.mix64(seed ^ (long) gridSpacingChunks * 0xd6e8_feb8_6659_fd93L);
+        seed = WorldgenHashing.mix64(seed ^ (long) region.x() * 0x632b_e59b_d9b4_e019L);
+        return WorldgenHashing.mix64(seed ^ (long) region.z() * 0x9e37_79b9_7f4a_7c15L);
     }
 }

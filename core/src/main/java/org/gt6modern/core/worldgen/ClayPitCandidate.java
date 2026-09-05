@@ -45,9 +45,9 @@ public record ClayPitCandidate(int schedulingChunkX, int schedulingChunkZ)
         if (chance == divider) {
             return true;
         }
-        long seed = mix64(worldSeed ^ selectionSalt);
-        seed = mix64(seed ^ (long) schedulingChunkX * 0x632b_e59b_d9b4_e019L);
-        seed = mix64(seed ^ (long) schedulingChunkZ * 0x9e37_79b9_7f4a_7c15L);
+        long seed = WorldgenHashing.mix64(worldSeed ^ selectionSalt);
+        seed = WorldgenHashing.mix64(seed ^ (long) schedulingChunkX * 0x632b_e59b_d9b4_e019L);
+        seed = WorldgenHashing.mix64(seed ^ (long) schedulingChunkZ * 0x9e37_79b9_7f4a_7c15L);
         return Long.remainderUnsigned(seed, divider) < chance;
     }
 
@@ -70,12 +70,5 @@ public record ClayPitCandidate(int schedulingChunkX, int schedulingChunkZ)
     public int compareTo(ClayPitCandidate other) {
         int xOrder = Integer.compare(schedulingChunkX, other.schedulingChunkX);
         return xOrder != 0 ? xOrder : Integer.compare(schedulingChunkZ, other.schedulingChunkZ);
-    }
-
-    private static long mix64(long value) {
-        long mixed = value;
-        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
-        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
-        return mixed ^ (mixed >>> 31);
     }
 }
