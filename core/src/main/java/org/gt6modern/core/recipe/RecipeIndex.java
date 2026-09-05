@@ -12,7 +12,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
-import java.util.TreeSet;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormId;
@@ -125,23 +124,50 @@ public final class RecipeIndex {
             Objects.requireNonNull(availableFluid, "availableFluids element");
         }
 
-        // Gather candidates from every bucket a available variant could key on, deduplicated
-        // and ordered by stable recipe ID.
-        Set<ProcessingRecipe> candidates = new TreeSet<>(RECIPE_ORDER);
+        // Gather candidates from every bucket an available variant could key on. Each bucket is
+        // pre-sorted by stable recipe ID at construction time, so a k-way merge walks the
+        // deduplicated candidates in ascending ID order without a per-call TreeSet.
+        List<List<ProcessingRecipe>> buckets = new ArrayList<>(availableInputs.size());
         for (MaterialFormStack availableInput : availableInputs) {
-            candidates.addAll(recipesByInput.getOrDefault(
+            buckets.add(recipesByInput.getOrDefault(
                 InputKey.of(recipeMapId, availableInput),
                 List.of()
             ));
         }
-        return candidates.stream()
-            .filter(recipe -> matchesItems(recipe, availableInputs))
-            .filter(recipe -> matchesFluids(recipe, availableFluids))
-            .filter(recipe -> availableEnergyType == null
-                || recipe.energy().unitsPerTick() == 0
-                || recipe.energy().energyType().equals(availableEnergyType))
-            .filter(recipe -> availableUnitsPerTick >= recipe.requiredPower().unitsPerTick())
-            .findFirst();
+        int[] cursors = new int[buckets.size()];
+        while (true) {
+            ProcessingRecipe next = null;
+            for (int i = 0; i < buckets.size(); i++) {
+                List<ProcessingRecipe> bucket = buckets.get(i);
+                int cursor = cursors[i];
+                if (cursor < bucket.size()) {
+                    ProcessingRecipe candidate = bucket.get(cursor);
+                    if (next == null || candidate.id().compareTo(next.id()) < 0) {
+                        next = candidate;
+                    }
+                }
+            }
+            if (next == null) {
+                return Optional.empty();
+            }
+            // Advance every cursor whose head carries the emitted ID: a recipe reachable from
+            // several inputs is considered exactly once, matching the previous Set semantics.
+            for (int i = 0; i < buckets.size(); i++) {
+                List<ProcessingRecipe> bucket = buckets.get(i);
+                if (cursors[i] < bucket.size()
+                    && bucket.get(cursors[i]).id().equals(next.id())) {
+                    cursors[i]++;
+                }
+            }
+            if (matchesItems(next, availableInputs)
+                && matchesFluids(next, availableFluids)
+                && (availableEnergyType == null
+                    || next.energy().unitsPerTick() == 0
+                    || next.energy().energyType().equals(availableEnergyType))
+                && availableUnitsPerTick >= next.requiredPower().unitsPerTick()) {
+                return Optional.of(next);
+            }
+        }
     }
 
     /** Consumed inputs need sufficient counts; template inputs only need presence. */
