@@ -10,7 +10,9 @@ repository uses a modern architecture instead of compiling the 1.7.10 source.
   dependencies.
 - `neoforge`: Minecraft 1.21.1 and NeoForge integration; depends on `core`.
 
-No GT6 gameplay content is present at the T000 bootstrap milestone.
+The set of GT6 content that exists in the repository changes with each
+completed task; the current task status and milestones are tracked in
+`docs/PORTING_PLAN.md` rather than snapshotted here.
 
 ## Build
 
@@ -61,13 +63,11 @@ The development-only legacy localization importer lives in
 `tools/localization`. It can turn the pinned TeamNED GT6 Chinese source into a
 separate standard resource pack plus an audit report; third-party translations
 are not bundled in the base mod.
-The T005 bootstrap includes complete `en_us` and `zh_cn` catalogs plus normal
-build validation; legacy/community translation import remains a later task.
-
-Phase 1 T010–T014 now includes pure-core stable IDs, registries, a verified
-Iron/Copper/Tin/Bronze catalog, seven starter forms and exact checked material
-quantities/conversions. These are domain definitions only; Minecraft Items and
-registration belong to Phase 2.
+Localization and the pure-core domain catalogs are foundational early tasks;
+their current scope and status are defined in `docs/PORTING_PLAN.md`. Legacy
+and community translation import remains a separate later task. What each
+completed phase delivered is recorded in that plan and the task reports, not
+as time-stamped counts here.
 
 ## License and provenance
 

@@ -31,39 +31,11 @@ Before finishing:
 - STOP.
 ```
 
-## First run
+## Choosing the task
 
-```text
-Read AGENTS.md and docs/PORTING_PLAN.md.
-
-Execute T000 only.
-
-Create the minimal Java 21 project for Minecraft 1.21.1 + NeoForge.
-Use a structure that separates a pure-Java `core` module from the
-Minecraft/NeoForge `neoforge` module. `neoforge` may depend on `core`;
-`core` must not import Minecraft or NeoForge.
-
-Choose and pin exact compatible build/plugin/NeoForge versions and
-record those versions in project documentation. Set up JUnit for core.
-
-Acceptance:
-- ./gradlew test passes;
-- ./gradlew build passes;
-- core contains zero imports from net.minecraft or net.neoforged;
-- neoforge builds against Minecraft 1.21.1;
-- a minimal mod entry point exists;
-- do not add GT6 gameplay content;
-- update project docs;
-- report and STOP.
-
-Do not execute T001.
-```
-
-## Example next run
-
-```text
-Read AGENTS.md and docs/PORTING_PLAN.md.
-Execute ONLY T001.
-Follow all T001 acceptance criteria.
-Report and STOP.
-```
+The generic prompt above is task-agnostic. T000/T001 example prompts
+("First run", "Example next run") that used to appear in this section are
+historical examples; both tasks are long completed and the task structure has
+changed since. Always pick the current task ID and its acceptance criteria
+from `docs/PORTING_PLAN.md` — that plan is the source of truth for what to
+execute next.

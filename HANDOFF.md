@@ -1,6 +1,17 @@
 # GT6 Modern Handoff
 
-更新时间：2026-08-31
+更新时间：2026-09-05
+
+## 2026-09-05 状态更新
+
+以下为 2026-09-01 以后 `main` 上发生的关键事件（旧章节内容保留为历史，不再重写）：
+
+- 2026-09-01：PR #56（T127H-VISUAL，2026-08-30 认领）已合并（`d908c914`），CLAIMS 行已收口 DONE。
+- 2026-09-03：P12-F02（矿石处理完整链）已认领（`e93993d2`，agent/codex-sol/p12-f02-ore-processing，见 CLAIMS.md）。
+- 2026-09-04：PR #159（P12-E03 basic processing 共享运行时）已合并（merge `b1d0fa8c`），CLAIMS 中 P12-E03 行已收口为 DONE。
+- 2026-09-04：PR #160（captain qa assertion fix）已合并（`7a372a72`）。
+- 2026-09-05：全仓审查的修复批次以拆分 PR 提交：#163（移除同义反复测试与恒等 biome 重载、恢复 tag 绑定、不变量补测）、#164（dead API 清理）、#165（worldgen 种子族去重）、#166（本文档与 CI/README/CLAIMS 勘误）、#167（qa/migration 修复）。状态以 GitHub PR 页为准；并入 main 的批次以真实 merge commit 为准，不在本文件预记提交号。
+- 本文下方 2026-08-31 重基线小节中「第一波最多再启动两个包」「P12-E03 未收口」「T127H-VISUAL 占用 ACTIVE 名额」等表述已因上述合并失效；当前活跃认领与包状态以 `docs/COORDINATION/CLAIMS.md` 与 `docs/PLANS/PHASE12-capability-packages.md` 为准。
 
 ## 2026-08-31 会话：Phase 12 有限能力包重基线
 
