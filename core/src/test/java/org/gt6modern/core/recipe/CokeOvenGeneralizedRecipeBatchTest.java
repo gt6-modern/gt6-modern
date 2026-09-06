@@ -56,7 +56,6 @@ class CokeOvenGeneralizedRecipeBatchTest {
     @Test
     void everyRecipeCarriesTheCokeOvenSemantics() {
         for (ProcessingRecipe recipe : cokeOven()) {
-            assertEquals(StarterRecipeMaps.COKE_OVEN, recipe.recipeMapId(), recipe.id().toString());
             assertEquals(3600, recipe.durationTicks(), recipe.id().toString());
             assertEquals(1, recipe.itemInputs().size(), recipe.id().toString());
             assertEquals(1, recipe.outputs().size(), recipe.id().toString());

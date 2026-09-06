@@ -56,12 +56,6 @@ class VanillaClayPitFeatureTest {
     }
 
     @Test
-    void onlyConfiguredPlainsAndSavannaBiomesAreEligible() {
-        assertTrue(VanillaClayPitFeature.isAllowedBiome(true));
-        assertFalse(VanillaClayPitFeature.isAllowedBiome(false));
-    }
-
-    @Test
     void blockClassificationMatchesTheLegacyColumnRules() {
         assertEquals(
             ClayPitColumnScanner.BlockKind.TARGET_CLAY,

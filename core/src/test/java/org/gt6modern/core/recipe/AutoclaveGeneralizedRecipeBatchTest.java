@@ -58,7 +58,6 @@ class AutoclaveGeneralizedRecipeBatchTest {
             if (!recipe.recipeMapId().equals(StarterRecipeMaps.AUTOCLAVE)) {
                 continue;
             }
-            assertEquals(StarterRecipeMaps.AUTOCLAVE, recipe.recipeMapId());
             assertTrue(recipe.hasChanceOutputs(), recipe.id().toString());
             assertEquals(3, recipe.outputs().size(), recipe.id().toString());
             assertEquals(10000, recipe.outputChanceBasisPoints(0), recipe.id().toString());

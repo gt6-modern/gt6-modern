@@ -538,59 +538,33 @@ class GeneratedStarterResourcesTest {
     }
 
     @Test
-    void bronzeFluidPipeHasCompletePlaceholderWorldResources() throws IOException {
-        JsonObject blockstate = loadJson(
-            "/assets/gt6modern/blockstates/bronze_fluid_pipe.json"
-        );
-        JsonObject model = loadJson(
-            "/assets/gt6modern/models/block/bronze_fluid_pipe.json"
-        );
-        JsonObject itemModel = loadJson(
-            "/assets/gt6modern/models/item/bronze_fluid_pipe.json"
-        );
-        JsonObject loot = loadJson(
-            "/data/gt6modern/loot_table/blocks/bronze_fluid_pipe.json"
-        );
+    void starterPipeMaterialsHaveCompletePlaceholderWorldResources() throws IOException {
+        for (String pipe : new String[] {"bronze_fluid_pipe", "brass_item_pipe"}) {
+            JsonObject blockstate = loadJson(
+                "/assets/gt6modern/blockstates/" + pipe + ".json"
+            );
+            JsonObject model = loadJson(
+                "/assets/gt6modern/models/block/" + pipe + ".json"
+            );
+            JsonObject itemModel = loadJson(
+                "/assets/gt6modern/models/item/" + pipe + ".json"
+            );
+            JsonObject loot = loadJson(
+                "/data/gt6modern/loot_table/blocks/" + pipe + ".json"
+            );
 
-        assertConnectedTransportResources(blockstate, model);
-        assertEquals(
-            "gt6modern:block/bronze_fluid_pipe",
-            itemModel.get("parent").getAsString()
-        );
-        assertEquals(
-            "gt6modern:bronze_fluid_pipe",
-            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
-                .getAsJsonArray("entries").get(0).getAsJsonObject()
-                .get("name").getAsString()
-        );
-    }
-
-    @Test
-    void brassItemPipeHasCompletePlaceholderWorldResources() throws IOException {
-        JsonObject blockstate = loadJson(
-            "/assets/gt6modern/blockstates/brass_item_pipe.json"
-        );
-        JsonObject model = loadJson(
-            "/assets/gt6modern/models/block/brass_item_pipe.json"
-        );
-        JsonObject itemModel = loadJson(
-            "/assets/gt6modern/models/item/brass_item_pipe.json"
-        );
-        JsonObject loot = loadJson(
-            "/data/gt6modern/loot_table/blocks/brass_item_pipe.json"
-        );
-
-        assertConnectedTransportResources(blockstate, model);
-        assertEquals(
-            "gt6modern:block/brass_item_pipe",
-            itemModel.get("parent").getAsString()
-        );
-        assertEquals(
-            "gt6modern:brass_item_pipe",
-            loot.getAsJsonArray("pools").get(0).getAsJsonObject()
-                .getAsJsonArray("entries").get(0).getAsJsonObject()
-                .get("name").getAsString()
-        );
+            assertConnectedTransportResources(blockstate, model);
+            assertEquals(
+                "gt6modern:block/" + pipe,
+                itemModel.get("parent").getAsString()
+            );
+            assertEquals(
+                "gt6modern:" + pipe,
+                loot.getAsJsonArray("pools").get(0).getAsJsonObject()
+                    .getAsJsonArray("entries").get(0).getAsJsonObject()
+                    .get("name").getAsString()
+            );
+        }
     }
 
     private static void assertConnectedTransportResources(

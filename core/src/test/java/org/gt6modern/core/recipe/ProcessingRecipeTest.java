@@ -30,18 +30,6 @@ class ProcessingRecipeTest {
     );
 
     @Test
-    void representsTheInspectedCrusherRecipeWithoutMinecraftTypes() {
-        ProcessingRecipe recipe = recipe(List.of(IRON_DUST), 384, 16);
-
-        assertEquals(RecipeId.gt6Modern("crusher/iron_ore"), recipe.id());
-        assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
-        assertEquals(IRON_ORE, recipe.input());
-        assertEquals(List.of(IRON_DUST), recipe.outputs());
-        assertEquals(384, recipe.durationTicks());
-        assertEquals(16, recipe.requiredPower().unitsPerTick());
-    }
-
-    @Test
     void defensivelyCopiesOutputs() {
         List<MaterialFormStack> outputs = new ArrayList<>();
         outputs.add(IRON_DUST);

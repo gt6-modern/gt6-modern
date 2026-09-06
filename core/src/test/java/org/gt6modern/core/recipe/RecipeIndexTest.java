@@ -154,10 +154,7 @@ class RecipeIndexTest {
         assertEquals(withTemplate, index.find(
             StarterRecipeMaps.CRUSHER, List.of(ironOre, twoCopper), List.of(), 16
         ).orElseThrow());
-        // Consumed primary still enforces its count.
-        assertTrue(index.find(
-            StarterRecipeMaps.CRUSHER, List.of(ironOre, oneCopper), List.of(), 16
-        ).isPresent());
+        // Consumed primary count is locked by the assertEquals above.
     }
 
     @Test

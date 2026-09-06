@@ -96,10 +96,6 @@ public final class VanillaClayPitFeature extends Feature<ClayPitFeatureConfigura
         return biome.is(CLAY_PIT_ELIGIBLE);
     }
 
-    static boolean isAllowedBiome(boolean eligible) {
-        return eligible;
-    }
-
     static ClayPitColumnScanner.BlockKind classify(BlockState state) {
         return classify(state, Blocks.CLAY.defaultBlockState());
     }
