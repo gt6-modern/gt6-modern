@@ -11,4 +11,7 @@ out/
 tmp_out_energy/
 /gametest_run*.txt
 /tasks_check.txt
+/Task
+.gradle-ci-home/
+.agent-teams/
 .tmp/

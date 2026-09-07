@@ -8,7 +8,12 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.TreeMap;
 
-/** Immutable, stable-ID-ordered catalog for scope and weight selection. */
+/**
+ * Immutable, stable-ID-ordered catalog for scope and weight selection.
+ * Ordering is observable behavior ({@link #selectDefault} partitions the
+ * weighted roll interval along it); stable-ID order is the ratified modern
+ * order per decision D131 - do not change it without a new decision.
+ */
 public final class OreVeinCatalog {
     private final List<OreVeinDefinition> definitions;
 
