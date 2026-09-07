@@ -518,6 +518,39 @@ Potentially:
 
 ---
 
+## T022A — Creative mode tab categorization
+
+### Goal
+
+Give registered GT6 content categorized creative mode tabs (`CreativeModeTab`), preserving the legacy GT6 creative-tab organization semantics.
+
+### Legacy reference
+
+GT6 registers creative tabs per regular Multiitem group, per Prefix (on a per-MetaItem base) and for MultiTileEntities; see `Loader_MultiTileEntities` and the Multiitem creative-tab registrations in the pinned legacy source, and `legacy-reference/CHANGELOG.md` entries "Creative Tabs for the regular Multiitems", "Creative Tabs for MultiTileEntities" and "Creative Tabs for each Type of Prefix".
+
+### Implement in `neoforge`
+
+- `CreativeModeTab` registration via the central registration layer (T020);
+- category structure derived from core domain identity (material/form groups, machine categories), not from display names;
+- every normal, non-hidden registered item/block is placed in exactly one intended tab;
+- legacy-hidden items/materials stay out of the tabs (no config to reveal them in v0.x);
+- tab display names and icons use stable translation keys per `docs/topics/LOCALIZATION.md`.
+
+### Do NOT
+
+- use localized text as catalog identity;
+- add a search/empty-tab workaround for missing registrations.
+
+### Acceptance
+
+- client loads with all defined tabs visible;
+- every registered non-hidden starter item/block appears in its intended tab;
+- tab labels resolve in `en_us` and `zh_cn`;
+- registration data (not client code) determines tab membership so future generated content (T122, T127B) is categorized by table update only.
+
+---
+
+
 ## T023 — Tag architecture replacing OreDictionary semantics
 
 ### Goal
