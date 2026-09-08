@@ -88,8 +88,14 @@ function Read-RconResponseId([System.IO.Stream]$Stream) {
     # Reads one length-prefixed RCON packet and returns its response id
     # (-1 means authentication was rejected by the server).
     $header = [byte[]]::new(4)
-    $read = $Stream.Read($header, 0, 4)
-    if ($read -lt 4) { throw "rcon: truncated packet header" }
+    $offset = 0
+    while ($offset -lt 4) {
+        # A healthy TCP response may deliver the four header bytes in any
+        # split; only a zero read (genuine EOF) means the connection died.
+        $read = $Stream.Read($header, $offset, 4 - $offset)
+        if ($read -le 0) { throw "rcon: truncated packet header (got $offset of 4 bytes)" }
+        $offset += $read
+    }
     $length = [BitConverter]::ToInt32($header, 0)
     $rest = [byte[]]::new($length)
     $offset = 0
