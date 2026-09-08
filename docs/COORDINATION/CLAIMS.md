@@ -21,7 +21,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-G04 完整岩层与转换矿 | codex-ten-g04 | agent/codex/ten-g04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-G06 完整树木植物地表获取 | codex-ten-g06 | agent/codex/ten-g06 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
-| Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | DONE 934f1c12（PR #198 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日（2 轮修后复审） | 42 项实际双 driver 契约通过，8 类变异有效捕获；focused 10 fresh、完整 test build 1432 项零失败（缓存归属见 PR 报告）；独立复审 0C/0I。无真实大世界采样；PR 等待外部审核，禁止自行合并 |
 
 ## 2026-09-08 Survival M1 功能批次
 
