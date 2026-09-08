@@ -132,6 +132,7 @@ public final class OreDictRecipeRuleAuditGenerator {
     private static Map<Integer, String> catalogReasons(Path root) throws IOException {
         JsonObject catalog = loadObject(root.resolve("migration/generated/recipe-catalog.json"));
         Map<Integer, String> reasons = new TreeMap<>();
+        Set<Integer> multiInputLines = new TreeSet<>();
         for (JsonElement element : catalog.getAsJsonArray("recipeCalls")) {
             JsonObject call = element.getAsJsonObject();
             JsonObject source = call.getAsJsonObject("source");
@@ -139,6 +140,7 @@ public final class OreDictRecipeRuleAuditGenerator {
                 continue;
             }
             int line = source.get("line").getAsInt();
+            if (requiredString(call, "method").equals("addRecipeX")) multiInputLines.add(line);
             if (!requiredString(call, "status").equals("unresolved")) {
                 throw new IllegalArgumentException(
                     "OreDict listener call unexpectedly became statically resolved at line " + line
@@ -149,9 +151,12 @@ public final class OreDictRecipeRuleAuditGenerator {
                 throw new IllegalArgumentException("Duplicate recipe-catalog line " + line);
             }
         }
-        if (reasons.size() != 70) {
+        if (!multiInputLines.equals(Set.of(107, 108, 116, 117))) {
+            throw new IllegalArgumentException("Unexpected pinned OreDict addRecipeX lines: " + multiInputLines);
+        }
+        if (reasons.size() != 74) {
             throw new IllegalArgumentException(
-                "Expected 70 cataloged OreDict calls, found " + reasons.size()
+                "Expected 74 cataloged OreDict calls, found " + reasons.size()
             );
         }
         return Map.copyOf(reasons);
@@ -180,7 +185,7 @@ public final class OreDictRecipeRuleAuditGenerator {
 
         Set<Integer> missingFromCatalog = new TreeSet<>(inventoryLines);
         missingFromCatalog.removeAll(catalogReasons.keySet());
-        if (!missingFromCatalog.equals(Set.of(107, 108, 116, 117))) {
+        if (!missingFromCatalog.isEmpty() || !inventoryLines.equals(catalogReasons.keySet())) {
             throw new IllegalArgumentException(
                 "Unexpected no-catalog extraction surface: " + missingFromCatalog
             );
@@ -203,9 +208,9 @@ public final class OreDictRecipeRuleAuditGenerator {
             .filter("dynamic-argument"::equals)
             .count();
         long loopCount = catalogReasons.values().stream().filter("loop-context"::equals).count();
-        if (dynamicCount != 63 || loopCount != 7) {
+        if (dynamicCount != 67 || loopCount != 7) {
             throw new IllegalArgumentException(
-                "Expected catalog split 63 dynamic + 7 loop, found "
+                "Expected catalog split 67 dynamic + 7 loop, found "
                     + dynamicCount + " + " + loopCount
             );
         }
@@ -248,9 +253,9 @@ public final class OreDictRecipeRuleAuditGenerator {
         );
 
         JsonObject catalogCounts = new JsonObject();
-        catalogCounts.addProperty("dynamic-argument", 63);
+        catalogCounts.addProperty("dynamic-argument", 67);
         catalogCounts.addProperty("loop-context", 7);
-        catalogCounts.addProperty("not-extracted-addRecipeX", 4);
+        catalogCounts.addProperty("not-extracted-addRecipeX", 0);
         audit.add("catalogClassificationCounts", catalogCounts);
 
         JsonArray ruleArray = new JsonArray();

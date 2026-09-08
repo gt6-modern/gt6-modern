@@ -43,7 +43,7 @@ class FoodRecipeSourceResolutionTest {
         JsonArray catalog = foodCatalog();
 
         assertEquals(304, inventory.size());
-        assertEquals(298, catalog.size());
+        assertEquals(304, catalog.size());
         assertEquals(304, uniqueInventoryKeys(inventory).size());
         assertEquals(304, uniqueInventoryLines(inventory).size());
 
@@ -92,11 +92,10 @@ class FoodRecipeSourceResolutionTest {
         }
 
         assertEquals(Map.of(
-            "dynamic-argument", 101,
-            "extraction-gap", 6,
+            "dynamic-argument", 104,
             "fluid-map-parity", 75,
             "item-symbol", 6,
-            "loop-context", 41,
+            "loop-context", 44,
             "material-form", 16,
             "migrated-fluid-slice", 1,
             "selector-dependent", 58
@@ -120,21 +119,29 @@ class FoodRecipeSourceResolutionTest {
     }
 
     @Test
-    void extractionGapsAreOnlyTheSixAddRecipeXRows() throws IOException {
+    void sixExactAddRecipeXRowsAreExtractedWithoutChangingInventoryCoverage() throws IOException {
         JsonArray inventory = foodInventory();
-        Set<Integer> catalogLines = catalogByLine(foodCatalog()).keySet();
+        var catalog=catalogByLine(foodCatalog());
+        Set<Integer> catalogLines = catalog.keySet();
         Set<Integer> gaps = new HashSet<>();
+        Set<Integer> multiInput = new HashSet<>();
         for (var element : inventory) {
             JsonObject entry = element.getAsJsonObject();
             int line = entry.getAsJsonObject("source").get("line").getAsInt();
-            if (catalogLines.contains(line)) {
-                continue;
+            if (entry.get("label").getAsString().equals("addRecipeX")) {
+                multiInput.add(line);
+                assertTrue(evidence(entry).contains("RM.Mixer"));
+                assertTrue(evidence(entry).contains("aEvent.mStack"));
+                assertEquals("addRecipeX",catalog.get(line).get("method").getAsString());
+                // Preserve extractor classification; this is not semantic loop expansion evidence.
+                assertEquals(Set.of(394,523,524).contains(line)?"loop-context":"dynamic-argument",
+                    catalog.get(line).get("unresolvedReason").getAsString());
             }
-            gaps.add(line);
-            assertEquals("addRecipeX", entry.get("label").getAsString());
-            assertTrue(evidence(entry).contains("RM.Mixer"));
+            if (!catalogLines.contains(line)) gaps.add(line);
         }
-        assertEquals(Set.of(394, 395, 396, 397, 523, 524), gaps);
+        assertEquals(Set.of(394, 395, 396, 397, 523, 524), multiInput);
+        assertEquals(Set.of(),gaps);
+        assertEquals(uniqueInventoryLines(inventory),catalogLines);
     }
 
     @Test

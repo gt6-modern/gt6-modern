@@ -19,9 +19,10 @@
   "oreProfileCount": 8,
   "fluidRecipeCount": 123,
   "generalizedRecipeCount": 27,
+  "universalRecipeCount": 0,
   "handlerRuleCount": 38,
   "translationKeyCount": 100,
-  "payloadDigest": "110e49a23dc04ab249f37f06b074c0b42b54b19c4e645c8de9fde37fa07f4baf",
+  "payloadDigest": "5539c2349c7ad8addbe92852e8558dc3ca11a9a4f61dc5b8e44617331cc8c68d",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],

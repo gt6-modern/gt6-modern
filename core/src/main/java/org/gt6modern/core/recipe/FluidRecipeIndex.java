@@ -68,6 +68,22 @@ public final class FluidRecipeIndex {
         return Optional.ofNullable(byId.get(Objects.requireNonNull(id, "id")));
     }
 
+    /** Recipe.findRecipe's explicit identity-only query; does not fabricate available fluid quantities. */
+    public Optional<FluidProcessingRecipe> findIgnoringAmounts(RecipeMapId recipeMapId, int selector,
+            Collection<FluidId> availableFluidIds, EnergyTypeId availableEnergyType, long availableUnitsPerTick) {
+        Objects.requireNonNull(recipeMapId, "recipeMapId");
+        Objects.requireNonNull(availableEnergyType, "availableEnergyType");
+        if (selector < 0 || availableUnitsPerTick < 0) {
+            throw new IllegalArgumentException("Selector and available power must not be negative");
+        }
+        var identities = Set.copyOf(Objects.requireNonNull(availableFluidIds, "availableFluidIds"));
+        return candidates.getOrDefault(new InputKey(recipeMapId, selector), List.of()).stream()
+            .filter(recipe -> recipe.requiredEnergy().energyType().equals(availableEnergyType))
+            .filter(recipe -> recipe.requiredEnergy().unitsPerTick() <= availableUnitsPerTick)
+            .filter(recipe -> recipe.fluidInputs().stream().allMatch(input -> identities.contains(input.fluidId())))
+            .findFirst();
+    }
+
     public int size() {
         return byId.size();
     }
