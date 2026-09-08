@@ -17,7 +17,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-F08 完整动态配方与监听规则 | codex-ten-f08 | agent/codex/ten-f08 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-F04 完整成型合金热加工木材 | codex-ten-f04 | agent/codex/ten-f04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-F05 完整食物作物药水 | codex-ten-f05 | agent/codex/ten-f05 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
-| P12-G02 完整Overworld矿脉勘探开采 | codex-ten-g02 | agent/codex/ten-g02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-G02 完整Overworld矿脉勘探开采 | codex-ten-g02 | agent/codex/ten-g02 | DONE 443d65fd（PR #199 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日（源码与最终证据两阶段） | 完整 test build 1446 项零失败/错误/跳过（缓存归属见永久报告）；实际开采、配置消费、自然标记真实卸载重载/采收通过；两次169区块同种子审计一致；双datagen第二次written0；独立审查0C/0I。PR等待外部审核，不是COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-G04 完整岩层与转换矿 | codex-ten-g04 | agent/codex/ten-g04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-G06 完整树木植物地表获取 | codex-ten-g06 | agent/codex/ten-g06 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
