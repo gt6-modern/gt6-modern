@@ -128,8 +128,7 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     @Override
     public AttachmentAccessPolicy accessPolicy(
         AttachmentSide side,
-        SideAttachment attachment,
-        AttachmentHostState hostState
+        SideAttachment attachment
     ) {
         validate(attachment);
         boolean outward = outward(attachment);
