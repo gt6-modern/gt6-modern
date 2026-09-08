@@ -6,6 +6,23 @@
 
 2026-09-08 起，[Survival M1 执行修订](../PLANS/SURVIVAL-M1-2026-09-08.md) 覆盖下述旧并行上限和“只允许整包一次 PR”的要求；不改变先认领、单 owner、独立审查及未验收不得宣告整包完成的规则。
 
+## 2026-09-08 十任务完整功能批次
+
+Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本批九个完整功能包 + Issue #187，可各有一个独立实现 owner；测试、审查、集成不计任务名额。本修订覆盖旧 3/5 项并行上限。已进入外部审核且无写入的旧 PR 不占实现配额，原认领历史保留；同包仍不得重复认领。全部新 PR 只提交，不自行合并。
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E07 完整流体储存与输送 | codex-ten-e07 | agent/codex/ten-e07 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-E04 完整手工与自动工具机器 | codex-ten-e04 | agent/codex/ten-e04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-F08 完整动态配方与监听规则 | codex-ten-f08 | agent/codex/ten-f08 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-F04 完整成型合金热加工木材 | codex-ten-f04 | agent/codex/ten-f04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-F05 完整食物作物药水 | codex-ten-f05 | agent/codex/ten-f05 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-G02 完整Overworld矿脉勘探开采 | codex-ten-g02 | agent/codex/ten-g02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-G04 完整岩层与转换矿 | codex-ten-g04 | agent/codex/ten-g04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-G06 完整树木植物地表获取 | codex-ten-g06 | agent/codex/ten-g06 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
