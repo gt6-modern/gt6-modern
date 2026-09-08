@@ -9,6 +9,16 @@
 3. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号和 PR；只有整包验收进入 `main` 后，能力包计划中的状态才能改为 `COMPLETE_ON_MAIN`。开放 PR、纯审计和目录骨架只能记为证据。
 4. **禁止自由微切片**：实现方式在能力包边界内自主，但不得按少量账本 key、单个源文件行段、纯计数/纯审计结果或“刚好十个 agent”新增项目任务。确需拆包时先修改能力包计划，并遵守其 32–50 总量和净不增长规则。
 
+## 2026-09-08 既有 Issue 维护批次
+
+Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的回归维护，不新增或拆分 Phase 12 能力包，也不宣告所属能力包完成。每个 Issue 使用独立分支及 PR，远端 Docker 验证和独立审查后保持 OPEN Ready，等待他人审核，禁止自行合并。
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| Issue #175 满仓生产仍须处理当 tick 输出 | codex-root-issue175 | agent/codex/issue-175-energy-overflow | ACTIVE | 2026-09-08 | — | — | core/machine EnergyMachineState 与 BronzeSteamEngine 回归；保留 legacy 6749/6750 KU 门槛；不扩展 P12-E05/E06 |
+| Issue #177 附件二参方向策略 | codex-root-issue177 | agent/codex/issue-177-attachment-direction | ACTIVE | 2026-09-08 | — | — | core/attachment 及专属测试；ITEM_MOVER/FLUID_MOVER 双入口方向契约；不重构平台附件基类或热路径 |
+| Issue #179 默认配方解码流体注册表复用 | codex-root-issue179 | agent/codex/issue-179-fluid-decode-registry | ACTIVE | 2026-09-08 | — | — | neoforge/recipe FluidProcessingRecipeJson 及专属测试；保留自定义 registry 注入和外部可变 registry 隔离；不改全局注册表契约 |
+
 ## 认领表格式
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
