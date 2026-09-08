@@ -1569,3 +1569,13 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 1.7.10 selected veins from registration-ordered lists; a given roll could map to a different vein than the modern catalog does.
 - **Consequences:** Roll-to-vein mapping intentionally differs from legacy ordering wherever ID order != registration order. Changing the order later would invalidate the locked audit digests and must go through a new decision.
 - **Tests or evidence:** `WorldgenAuditPolicyTest` digest goldens; `OreVeinCatalog` selection interval tests.
+
+### D132 — Ignition-gated basic-processing rows are deferred until their recipes and the igniter interaction exist
+
+- **Status:** Accepted (P12-E03 gap audit, 2026-09-04)
+- **Task:** P12-E03
+- **Context:** The gap audit of merged P12-E03 (`d5e9d0bd`) against the pinned legacy found one unmodeled semantic: legacy machines registered with `NBT_NEEDS_IGNITION` (for example BurnMixer, legacy MTE IDs 20521–20524) refuse to apply a recipe until an igniter tool lights them (`MultiTileEntityBasicMachine.java` L724/L737 gating, igniter handling L373–379, registrations in `Loader_MultiTileEntities.java` L1595–1598). Modern `MachineCatalogEntry` carries no ignition field and the shared consumer has no ignition state.
+- **Decision:** Defer ignition modeling. Full parity requires a T127E catalog generator field, a player igniter interaction (P12-E04 tool territory) and an ignition state in GUI/persistence exit gates (P12-E10). Until then, ignition rows start without ignition. This is safe today because P12-E03 adds no recipes (D130) and no BurnMixer recipes are loaded, so those machines stay idle. Any F-domain task that introduces recipes for an ignition-gated map must first implement the ignition gate or revise this decision.
+- **Legacy behavior:** `NBT_NEEDS_IGNITION` rows skip recipe application while unlit (`aApplyRecipe = (!mRequiresIgnition || mIgnited > 0 || mActive)`), and the igniter tool sets a 40-tick ignited window.
+- **Consequences:** If an ignition-gated map gains loaded recipes before the gate exists, affected machines would run continuously instead of requiring ignition — an intentional, recorded difference, not a bug to patch silently.
+- **Tests or evidence:** `docs/reports/P12-E03-GAP-AUDIT.md` §2; no loaded recipes for BurnMixer maps on `main` at audit time.
