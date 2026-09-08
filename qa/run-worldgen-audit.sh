@@ -209,7 +209,9 @@ perl -MJSON::PP - \
     "$maximum_total_ms" \
     "$maximum_chunk_ms" \
     "$audit_mode" \
-    "$audit_dimension" <<'PERL'
+    "$audit_dimension" \
+    "$configuration_text" \
+    "$configuration_digest" <<'PERL'
 use strict;
 use warnings;
 use utf8;
@@ -224,7 +226,8 @@ sub read_json {
 }
 
 my ($first_path, $second_path, $output_path, $markdown_path,
-    $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension) = @ARGV;
+    $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension,
+    $configuration_text, $expected_configuration_digest) = @ARGV;
 my $is_overworld_audit = ($audit_dimension // 'minecraft:overworld') eq 'minecraft:overworld' ? 1 : 0;
 my $first = read_json($first_path);
 my $second = read_json($second_path);
@@ -253,6 +256,10 @@ for my $entry (['run-a', $first], ['run-b', $second]) {
 
 die "Repeated worldgen configuration digests differ\n"
     unless $first->{configuration_digest} eq $second->{configuration_digest};
+die "run-a worldgen configuration digest does not match the driver configuration\n"
+    unless $first->{configuration_digest} eq $expected_configuration_digest;
+die "run-b worldgen configuration digest does not match the driver configuration\n"
+    unless $second->{configuration_digest} eq $expected_configuration_digest;
 
 my $exact_digest_match =
     $first->{deterministic_digest} eq $second->{deterministic_digest};
@@ -365,9 +372,10 @@ if ($expected_mode eq 'vanilla_baseline') {
             eq $json->encode($second_surface->{rocks});
 }
 my %second_totals = map { $_->{block} => $_->{count} } @{$second->{block_totals}};
-for my $block (keys %totals) {
-    my $first_count = $totals{$block};
-    my $second_count = $second_totals{$block};
+my %total_keys = map { $_ => 1 } (keys %totals, keys %second_totals);
+for my $block (keys %total_keys) {
+    my $first_count = $totals{$block} // 0;
+    my $second_count = $second_totals{$block} // 0;
     my $delta = abs($first_count - $second_count);
     my $largest = $first_count > $second_count ? $first_count : $second_count;
     my $relative_allowance = int($largest * 0.005 + 0.999999);
@@ -387,6 +395,7 @@ my $total_relative_delta = $total_delta / $first->{observed_ore_blocks};
 my $combined = {
     status => 'passed',
     seed => $first->{seed},
+    configuration_text => $configuration_text,
     configuration_digest => $first->{configuration_digest},
     first_deterministic_digest => $first->{deterministic_digest},
     second_deterministic_digest => $second->{deterministic_digest},

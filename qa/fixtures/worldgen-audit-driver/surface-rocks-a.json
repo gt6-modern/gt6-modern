@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "mode": "gt6_replacement",
+  "seed": 602214076000,
+  "dimension": "minecraft:overworld",
+  "observed_surface_rocks": 1,
+  "deterministic_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "rocks": [
+    {
+      "x": 1040,
+      "y": 64,
+      "z": 1040,
+      "material": "gt6modern:iron"
+    }
+  ]
+}
