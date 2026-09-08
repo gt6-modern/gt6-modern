@@ -14,6 +14,31 @@ import org.junit.jupiter.api.Test;
 
 class LegacyFluidCatalogGeneratorTest {
 
+    @Test void pinnedMaterialVolumesKeepL144AndExplicitExceptionsWithoutRescalingBottles() throws IOException {
+        var generated = LegacyFluidCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        var catalog = JsonParser.parseString(generated.files().get("migration/generated/fluid-catalog.json")).getAsJsonObject();
+        // CS129 L=144; FL1074 molten default L; Loader214 explicit Alumina504,
+        // Loader195 Blaze9L; Loader121-125 dyeL/cfoam100; FL1087 generic create1000.
+        String[] ids = {"molten_aluminium_fluoride", "molten_copper", "molten_alumina", "blaze",
+            "dye_watermixed_black", "dye_flower_blue", "dye_chemical_red", "cfoam_black", "distilled_water"};
+        long[] expected = {144,144,504,1296,144,144,144,100,1000};
+        var checks = new java.util.ArrayList<org.junit.jupiter.api.function.Executable>();
+        for (int index = 0; index < ids.length; index++) {
+            String id = "gt6modern:" + ids[index];
+            long amount = expected[index];
+            checks.add(() -> {
+                var fluid = catalog.getAsJsonArray("fluids").asList().stream().map(JsonElement::getAsJsonObject)
+                    .filter(row -> row.get("id").getAsString().equals(id)).findFirst().orElseThrow();
+                assertEquals(amount, fluid.get("amountPerMaterialUnitMb").getAsLong(), id);
+            });
+        }
+        checks.add(() -> {
+            assertEquals(152, catalog.getAsJsonArray("fixedContainers").size());
+            for (var item : catalog.getAsJsonArray("fixedContainers")) assertEquals(250, item.getAsJsonObject().get("amountMb").getAsInt());
+        });
+        org.junit.jupiter.api.Assertions.assertAll(checks);
+    }
+
     @BeforeAll
     static void requireLegacyReferenceSources() {
         LegacyReferenceAvailability.assumePresent();
