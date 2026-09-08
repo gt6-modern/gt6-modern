@@ -321,6 +321,24 @@ tasks.named('test', Test) {
     systemProperty 'gt6modern.handlerLegacyRoot', handlerRecipeLegacyRoot.get()
 }
 
+tasks.register('generateRuleMaterialSource', JavaExec) {
+    group = 'migration'
+    description = 'Generates the pinned material-rule factory, mutation and ANY source projection.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.RuleMaterialSourceGenerator'
+    args legacyRootPath.get(), rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the tracked material-rule source projection without writing it.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.RuleMaterialSourceGenerator'
+    args legacyRootPath.get(), rootProject.layout.projectDirectory.asFile.absolutePath, 'verify'
+}
+
 tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
@@ -329,7 +347,7 @@ tasks.named('check') {
         verifyOreDictRecipeRuleAudit,
         verifyHandlerRecipeRuleAudit,
         verifySemanticCoverage,
-        verifyT128Triage
+        verifyT128Triage, verifyRuleMaterialSource
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -374,7 +392,9 @@ def skipWithoutLegacyReference = { String taskName ->
  'generateVanillaRecipeChanges',
  'verifyVanillaRecipeChanges',
  'generateHandlerRecipeRuleAudit',
- 'verifyHandlerRecipeRuleAudit'].each { skipWithoutLegacyReference(it) }
+ 'verifyHandlerRecipeRuleAudit',
+ 'generateRuleMaterialSource',
+ 'verifyRuleMaterialSource'].each { skipWithoutLegacyReference(it) }
 
 // Incremental up-to-date support: every migration JavaExec task reads the
 // pinned legacy tree (when present), the tracked artifact directories and the
@@ -395,6 +415,7 @@ def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
     'generateT128Triage', 'verifyT128Triage',
     'generateSemanticCoverage', 'verifySemanticCoverage',
     'generateHandlerRecipeRuleAudit', 'verifyHandlerRecipeRuleAudit',
+    'generateRuleMaterialSource', 'verifyRuleMaterialSource',
     'generateReviewedContent', 'verifyReviewedContent',
     'verifyPhase12Coverage']
 
