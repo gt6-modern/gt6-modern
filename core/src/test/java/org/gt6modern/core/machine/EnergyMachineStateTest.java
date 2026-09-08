@@ -99,6 +99,123 @@ class EnergyMachineStateTest {
     }
 
     @Test
+    void fullStoreContinuesEmittingAcrossProductionOverflowTicks() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 1000, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        long totalEmitted = 0;
+        long totalLoss = 0;
+        for (int tick = 1; tick <= 3; tick++) {
+            EnergyTickResult result = machine.tick(true, 100);
+            assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+            assertEquals(100, result.emittedUnits());
+            assertEquals(tick == 1 ? 200 : 80, result.overflowDiscarded());
+            assertEquals(880, result.state().storedUnits());
+            assertEquals(20, result.state().conversionLoss());
+            assertEquals(100, result.state().demandFulfilled());
+            totalEmitted += result.emittedUnits();
+            totalLoss += result.state().conversionLoss();
+            assertEquals(1000 + tick * 200,
+                result.state().storedUnits() + totalEmitted + totalLoss
+                    + result.state().overflowDiscarded());
+        }
+        assertEquals(360, machine.snapshot().overflowDiscarded());
+    }
+
+    @Test
+    void productionExactlyFillingCapacityStillEmitsWithoutOverflow() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 800, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(true, 100);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(100, result.emittedUnits());
+        assertEquals(0, result.overflowDiscarded());
+        assertEquals(880, result.state().storedUnits());
+        assertEquals(20, result.state().conversionLoss());
+        assertEquals(1000, result.state().storedUnits() + result.emittedUnits()
+            + result.state().conversionLoss());
+    }
+
+    @Test
+    void productionLargerThanCapacityDiscardsBeforeScalingEmissionAndLoss() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 0, 100, 250, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(true, 200);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(150, result.overflowDiscarded());
+        assertEquals(83, result.emittedUnits());
+        assertEquals(17, result.state().conversionLoss());
+        assertEquals(0, result.state().storedUnits());
+        assertEquals(250, result.overflowDiscarded() + result.emittedUnits()
+            + result.state().conversionLoss() + result.state().storedUnits());
+    }
+
+    @Test
+    void overflowWithoutDemandClearsPreviousTickEmissionAccounting() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 1000, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        machine.tick(false, 100);
+        EnergyTickResult result = machine.tick(true, 0);
+        assertEquals(EnergyMachinePhase.OVERFLOW_DISCARDED, result.phase());
+        assertEquals(80, result.overflowDiscarded());
+        assertEquals(1000, result.state().storedUnits());
+        assertEquals(0, result.emittedUnits());
+        assertEquals(0, result.state().conversionLoss());
+        assertEquals(0, result.state().demandFulfilled());
+    }
+
+    @Test
+    void disablingProductionStillLetsDemandUseStoredEnergy() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 1000, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(false, 100);
+        assertEquals(EnergyMachinePhase.EMITTED, result.phase());
+        assertEquals(100, result.emittedUnits());
+        assertEquals(880, result.state().storedUnits());
+        assertEquals(20, result.state().conversionLoss());
+        assertEquals(0, result.overflowDiscarded());
+        assertEquals(1000, result.state().storedUnits() + result.emittedUnits()
+            + result.state().conversionLoss());
+    }
+
+    @Test
+    void restoredOverflowStateContinuesWithoutRepeatingPreviousEmission() {
+        EnergyMachineState original = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 1000, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        original.tick(true, 100);
+        EnergyMachineState restored = EnergyMachineState.idle(HU, KU, 1000)
+            .restore(original.snapshot());
+        EnergyTickResult result = restored.tick(true, 100);
+        assertEquals(original.tick(true, 100), result);
+        assertEquals(100, result.emittedUnits());
+        assertEquals(80, result.overflowDiscarded());
+        assertEquals(280, result.state().overflowDiscarded());
+        assertEquals(880, result.state().storedUnits());
+        assertEquals(1400, result.state().storedUnits() + 200 + 40
+            + result.state().overflowDiscarded());
+    }
+
+    @Test
+    void undeliveredOverflowTickOutputReturnsWithoutRefundingConversionLoss() {
+        EnergyMachineState machine = new EnergyMachineState(
+            new EnergyMachineSnapshot(HU, KU, 1000, 1000, 200, 8000, 0, 0, 0, 1)
+        );
+        EnergyTickResult result = machine.tick(true, 100);
+        assertEquals(100, result.emittedUnits());
+        machine.returnUndelivered(30);
+        assertEquals(910, machine.snapshot().storedUnits());
+        assertEquals(20, machine.snapshot().conversionLoss());
+        assertEquals(200, machine.snapshot().overflowDiscarded());
+        assertEquals(1200, machine.snapshot().storedUnits() + 70
+            + machine.snapshot().conversionLoss() + machine.snapshot().overflowDiscarded());
+    }
+
+    @Test
     void returnUndeliveredCreditsBackToBuffer() {
         EnergyMachineState machine = new EnergyMachineState(
             new EnergyMachineSnapshot(HU, KU, 200, 6400, 0, 8000, 0, 0, 0, 1)

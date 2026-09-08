@@ -116,6 +116,49 @@ class BronzeSteamEngineTest {
     }
 
     @Test
+    void lowStoreThresholdPreservesLegacySilenceThenFirstSevenKuPacket() {
+        // Pinned MultiTileEntityEngineSteam.onTick2:138-141 requires output * 2 > mOutput.
+        // With output basis 12 and capacity 24000, 6749 KU yields 6 and 6750 yields 7.
+        BronzeSteamEngine engine = new BronzeSteamEngine();
+        engine.restore(new SteamEngineSnapshot(
+            SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
+            FluidTankSnapshot.empty(), FluidTankSnapshot.empty(), 6749, false, 0
+        ));
+        assertFalse(engine.emitKineticPacket().isPresent());
+        assertEquals(6749, engine.storedKineticUnits());
+        assertEquals(0, engine.pistonPhase());
+
+        engine.restore(new SteamEngineSnapshot(
+            SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
+            FluidTankSnapshot.empty(), FluidTankSnapshot.empty(), 6750, false, 0
+        ));
+        var packet = engine.emitKineticPacket().orElseThrow();
+        assertEquals(7, packet.signedSize());
+        assertEquals(1, packet.packetCount());
+        assertEquals(6743, engine.storedKineticUnits());
+        assertEquals(6750, engine.storedKineticUnits() + packet.signedSize());
+        assertEquals(1, engine.pistonPhase());
+        assertFalse(engine.emitKineticPacket().isPresent());
+        assertEquals(6743, engine.storedKineticUnits());
+    }
+
+    @Test
+    void stoppedEngineAtOutputThresholdKeepsEnergyAndPhaseUntilResumed() {
+        BronzeSteamEngine engine = new BronzeSteamEngine();
+        engine.restore(new SteamEngineSnapshot(
+            SteamEngineSnapshot.CURRENT_SCHEMA_VERSION,
+            FluidTankSnapshot.empty(), FluidTankSnapshot.empty(), 6750, true, 2
+        ));
+        assertFalse(engine.emitKineticPacket().isPresent());
+        assertEquals(6750, engine.storedKineticUnits());
+        assertEquals(2, engine.pistonPhase());
+        engine.setStopped(false);
+        assertEquals(-7, engine.emitKineticPacket().orElseThrow().signedSize());
+        assertEquals(6743, engine.storedKineticUnits());
+        assertEquals(3, engine.pistonPhase());
+    }
+
+    @Test
     void fullCondensateTankMakesOnlyTheExplicitOverflowAConversionLoss() {
         BronzeSteamEngine engine = new BronzeSteamEngine();
         engine.condensateTank().insert(
