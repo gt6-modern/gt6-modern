@@ -15,9 +15,9 @@ Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| Issue #175 满仓生产仍须处理当 tick 输出 | codex-root-issue175 | agent/codex/issue-175-energy-overflow | ACTIVE | 2026-09-08 | — | — | core/machine EnergyMachineState 与 BronzeSteamEngine 回归；保留 legacy 6749/6750 KU 门槛；不扩展 P12-E05/E06 |
-| Issue #177 附件二参方向策略 | codex-root-issue177 | agent/codex/issue-177-attachment-direction | ACTIVE | 2026-09-08 | — | — | core/attachment 及专属测试；ITEM_MOVER/FLUID_MOVER 双入口方向契约；不重构平台附件基类或热路径 |
-| Issue #179 默认配方解码流体注册表复用 | codex-root-issue179 | agent/codex/issue-179-fluid-decode-registry | ACTIVE | 2026-09-08 | — | — | neoforge/recipe FluidProcessingRecipeJson 及专属测试；保留自定义 registry 注入和外部可变 registry 隔离；不改全局注册表契约 |
+| Issue #175 满仓生产仍须处理当 tick 输出 | codex-root-issue175 | agent/codex/issue-175-energy-overflow | DONE feb32b51（PR #192 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | core/machine 修复及 6749/6750 KU 门槛保护；远端 Docker RED/GREEN、test build 通过（1299 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；不扩展 P12-E05/E06 |
+| Issue #177 附件二参方向策略 | codex-root-issue177 | agent/codex/issue-177-attachment-direction | DONE 63924f65（PR #193 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | core/attachment 双入口方向契约；远端 Docker RED/GREEN、test build 通过（1300 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改平台附件基类 |
+| Issue #179 默认配方解码流体注册表复用 | codex-root-issue179 | agent/codex/issue-179-fluid-decode-registry | DONE b59ac631（PR #194 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | 私有 lazy registry，保留注入和外部隔离；远端 Docker RED/GREEN、test build 通过（1294 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改公共 registry 契约 |
 
 ## 认领表格式
 
