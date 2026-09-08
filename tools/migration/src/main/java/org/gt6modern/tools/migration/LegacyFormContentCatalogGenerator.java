@@ -42,6 +42,12 @@ public final class LegacyFormContentCatalogGenerator {
         "migration/resolutions/003-t127b-forms-items-blocks.json";
     private static final String REVIEWED_VARIANT_ADDITIONS =
         "migration/overrides/form-variant-additions.json";
+    // Previously reviewed worldgen acquisition proofs remain provenance after setOreStats is restored.
+    // These exact fourteen identities were independently enumerated through condition/exception logic.
+    private static final Set<String> SOURCE_DERIVED_CRYSTAL_ORES = Set.of(
+        "gt6modern:arsenopyrite", "gt6modern:chalcopyrite", "gt6modern:cinnabar", "gt6modern:cobaltite",
+        "gt6modern:galena", "gt6modern:kesterite", "gt6modern:molybdenite", "gt6modern:pyrite",
+        "gt6modern:sphalerite", "gt6modern:stannite", "gt6modern:stibnite", "gt6modern:tetrahedrite");
     private static final Pattern CAMEL_BOUNDARY = Pattern.compile("([a-z0-9])([A-Z])");
     private static final Pattern TOKEN = Pattern.compile("(?<![A-Za-z0-9_.])([A-Z][A-Z0-9_]{1,})(?![A-Za-z0-9_])");
     private static final Gson GSON = new GsonBuilder()
@@ -402,6 +408,13 @@ public final class LegacyFormContentCatalogGenerator {
             String amount = callBody(evidence, "setMaterialStats");
             String stack = callBody(evidence, "setStacksize");
             Set<String> tags = expandTokens(tokens(callBody(evidence, "add")));
+            if (!callBody(evidence, "setOreStats").isEmpty()) {
+                // OreDictPrefix174-179: the argument is weight, not material amount. All
+                // 72 pinned OP calls inherit ORES and these four tags from this helper.
+                if (condition.isEmpty()) condition = "ORES";
+                if (amount.isEmpty()) amount = "-1";
+                tags = union(tags, set("MATERIAL_BASED UNIFICATABLE ORE TOOLTIP_ENCHANTS"));
+            }
             String kind = formKind(id, tags);
             result.add(new FormInfo(
                 requiredString(candidate, "entryKey"), id, modernPath, active,
@@ -447,7 +460,10 @@ public final class LegacyFormContentCatalogGenerator {
                 boolean conditionAllows = !isBlocked && condition(
                     form.condition(), material, formsByLegacy, new HashSet<>()
                 );
-                if (reviewedAddition != null && (isBlocked || isForced || conditionAllows)) {
+                boolean sourceAnnotation = reviewedAddition != null && conditionAllows && !isBlocked && !isForced
+                    && form.modernPath().equals("ore_raw") && form.condition().equals("ORES")
+                    && isSourceDerivedOreAnnotation(reviewedAddition);
+                if (reviewedAddition != null && (isBlocked || isForced || (conditionAllows && !sourceAnnotation))) {
                     throw new IllegalArgumentException(
                         "Reviewed form variant is blocked or redundant: " + key
                     );
@@ -485,6 +501,15 @@ public final class LegacyFormContentCatalogGenerator {
             );
         }
         return result.stream().sorted(Comparator.comparing(VariantInfo::registryPath)).toList();
+    }
+
+    private static boolean isSourceDerivedOreAnnotation(ReviewedVariantAddition addition) {
+        return switch (addition.batchId()) {
+            case "t127g-w-f1-surface-rocks" -> addition.materialId().equals("gt6modern:meteoric_iron");
+            case "t127g-w-i3b-nether-racks" -> addition.materialId().equals("gt6modern:ancient_debris");
+            case "t127g-w-i3c-nether-crystals" -> SOURCE_DERIVED_CRYSTAL_ORES.contains(addition.materialId());
+            default -> false;
+        };
     }
 
     private static List<ReviewedVariantAddition> reviewedVariantAdditions(
@@ -881,7 +906,7 @@ public final class LegacyFormContentCatalogGenerator {
             form.modernPath(), form.legacyId(), Boolean.toString(form.active()),
             form.category(), form.preMaterial(), form.postMaterial(), form.condition(),
             form.amountExpression(), Integer.toString(form.stackSize()), form.kind(),
-            String.join("\u001f", form.tags()), form.sourceEntryKey()
+            String.join("\u001f", form.tags().stream().sorted().toList()), form.sourceEntryKey()
         )));
         variantsByMaterial(variants).forEach((materialId, materialVariants) -> row(
             out,
