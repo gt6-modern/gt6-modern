@@ -11,13 +11,13 @@
 
 ## 2026-09-08 既有 Issue 维护批次
 
-Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的回归维护，不新增或拆分 Phase 12 能力包，也不宣告所属能力包完成。每个 Issue 使用独立分支及 PR，远端 Docker 验证和独立审查后保持 OPEN Ready，等待他人审核，禁止自行合并。
+Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的回归维护，不新增或拆分 Phase 12 能力包，也不宣告所属能力包完成。每个 Issue 使用独立分支及 PR，远端 Docker 验证和独立审查后以 OPEN Ready 交付。2026-09-08 三个 PR 均获 huangsijun17 对最终 head 的 APPROVE，随后按 Owner 本轮明确授权合入 main。
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| Issue #175 满仓生产仍须处理当 tick 输出 | codex-root-issue175 | agent/codex/issue-175-energy-overflow | DONE feb32b51（PR #192 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | core/machine 修复及 6749/6750 KU 门槛保护；远端 Docker RED/GREEN、test build 通过（1299 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；不扩展 P12-E05/E06 |
-| Issue #177 附件二参方向策略 | codex-root-issue177 | agent/codex/issue-177-attachment-direction | DONE 63924f65（PR #193 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | core/attachment 双入口方向契约；远端 Docker RED/GREEN、test build 通过（1300 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改平台附件基类 |
-| Issue #179 默认配方解码流体注册表复用 | codex-root-issue179 | agent/codex/issue-179-fluid-decode-registry | DONE b59ac631（PR #194 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日 | 私有 lazy registry，保留注入和外部隔离；远端 Docker RED/GREEN、test build 通过（1294 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改公共 registry 契约 |
+| Issue #175 满仓生产仍须处理当 tick 输出 | codex-root-issue175 | agent/codex/issue-175-energy-overflow | DONE feb32b51（PR #192 merged a11c7c1a） | 2026-09-08 | 2026-09-08 | 同日 | core/machine 修复及 6749/6750 KU 门槛保护；远端 Docker RED/GREEN、test build 通过（1299 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；不扩展 P12-E05/E06 |
+| Issue #177 附件二参方向策略 | codex-root-issue177 | agent/codex/issue-177-attachment-direction | DONE 63924f65（PR #193 merged cbc4e16a） | 2026-09-08 | 2026-09-08 | 同日 | core/attachment 双入口方向契约；远端 Docker RED/GREEN、test build 通过（1300 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改平台附件基类 |
+| Issue #179 默认配方解码流体注册表复用 | codex-root-issue179 | agent/codex/issue-179-fluid-decode-registry | DONE b59ac631（PR #194 merged 1e504ece） | 2026-09-08 | 2026-09-08 | 同日 | 私有 lazy registry，保留注入和外部隔离；远端 Docker RED/GREEN、test build 通过（1294 非跳过通过记录，119 跳过，含缓存）；独立审查 0C/0I/0M；共享两行编译类型提示经双 datagen 验证；未改公共 registry 契约 |
 
 ## 认领表格式
 
