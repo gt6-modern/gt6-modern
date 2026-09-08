@@ -69,8 +69,9 @@ public final class TransportNetworkRefreshGameTests {
         helper.setBlock(removed, Blocks.AIR.defaultBlockState());
 
         helper.succeedWhen(() -> {
-            helper.assertBlock(
-                removed, Blocks.AIR,
+            helper.assertBlockState(
+                removed,
+                state -> state.isAir(),
                 () -> "Pipe at " + removed + " should be removed"
             );
             helper.assertBlockState(
