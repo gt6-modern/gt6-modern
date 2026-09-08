@@ -213,8 +213,19 @@ T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独
 矿石摘要通过不能替代这条地表岩石证据。W-I2 以后可用
 `GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_nether` 和
 `GT6_WORLDGEN_AUDIT_CATALOG=gt6modern:nether_bedrock_ores` 审计下界；W-I3b
-把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 36
+把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 48
 个装饰 ID 由跨驱动精确集合测试锁定。
+
+两个驱动的比较与配置契约另由同一组完整夹具实际执行：
+
+```bash
+bash qa/test-worldgen-audit-driver-contract.sh
+```
+
+该轻量门覆盖 baseline 的 bucket/block-total 绝对下限与相对 ceil 边界、
+replacement 零容差、两轮配置摘要绑定、三维度配置文本/摘要及非法维度。
+它只伪造耗时的世界/服务器生成边界，不运行真实大世界采样；需要 Linux 上的
+`bash`、`perl`、`pwsh` 和 `sha256sum`，缺少任一工具都会失败而不是跳过。
 
 当前 W-I3b 固定窗口中，Overworld 两次摘要均为 `1e5c265f...`，统计
 353,587 个 GT6 矿石、3,336 个泉体、103,819 个装饰和 57 个地表岩石；
