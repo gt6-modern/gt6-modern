@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.registration;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -269,7 +270,12 @@ class Gt6BlocksTest {
         // dedicated tree saplings on top (3_339 + 9).
         // P12-F02 adds eight self-dropping ore carriers for its four
         // newly reviewed ORE_FORMS byproducts.
-        assertEquals(3_540, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(3_540 + 9, Gt6Blocks.selfDroppingBlockIds().size());
+        for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
+                "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
+            assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
+                ResourceLocation.parse("gt6modern:" + species + "_beam")), species);
+        }
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(Gt6Blocks.SURFACE_ROCK_ID));
         assertFalse(Gt6Blocks.selfDroppingBlockIds().contains(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID

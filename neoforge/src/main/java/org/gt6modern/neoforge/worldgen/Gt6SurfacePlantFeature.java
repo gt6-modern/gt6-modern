@@ -34,8 +34,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * <li>bush - not-frozen and plains/woods; the core above a greens
  *      contact (grass converts to dirt, legacy L75) plus the random
  *      4-direction spread and the side blocks (L65-L83); the berry is
- *      the clean-install BushesGT default (string); every generated cell
- *      starts mature and uses the restored picking behavior.</li>
+ *      selected from String and the eight owned BushesGT berry registrations;
+ *      each cluster shares its selected identity and starts mature.</li>
  * </ul>
  */
 public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfiguration> {
@@ -119,7 +119,8 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
         if (sticks == null) {
             return false;
         }
-        level.setBlock(target, sticks.defaultBlockState(), Block.UPDATE_CLIENTS);
+        // WorldGenRegion writes proto-chunks without Block.onPlace; persist the source geometry here.
+        level.setBlock(target, ((org.gt6modern.neoforge.block.SurfaceStickBlock) sticks).stateAt(target), Block.UPDATE_CLIENTS);
         return true;
     }
 
@@ -166,7 +167,10 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
             return false;
         }
         Random random = new Random(randomSource.nextLong());
-        if (!placeBushCore(level, pos, bush)) {
+        var berry = org.gt6modern.neoforge.block.BushBerry.valueOf(
+            org.gt6modern.core.worldgen.BushBerryCatalog.at(level.getSeed(), pos.getX(), pos.getZ())
+                .id().toUpperCase(java.util.Locale.ROOT));
+        if (!placeBushCore(level, pos, bush, berry)) {
             return false;
         }
         // The random 4-direction spread (each 50%, cardinal order), each
@@ -175,7 +179,7 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
             Direction.WEST, Direction.EAST, Direction.NORTH, Direction.SOUTH
         }) {
             if (random.nextBoolean()
-                && placeBushCore(level, pos.relative(direction), bush)) {
+                && placeBushCore(level, pos.relative(direction), bush, berry)) {
                 placeBushSides(level, pos.relative(direction), bush);
             }
         }
@@ -189,6 +193,13 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
      * stand-in).
      */
     boolean placeBushCore(WorldGenLevel level, BlockPos ground, Block bush) {
+        return placeBushCore(level, ground, bush, org.gt6modern.neoforge.block.BushBerry.valueOf(
+            org.gt6modern.core.worldgen.BushBerryCatalog.at(level.getSeed(), ground.getX(), ground.getZ())
+                .id().toUpperCase(java.util.Locale.ROOT)));
+    }
+
+    private boolean placeBushCore(WorldGenLevel level, BlockPos ground, Block bush,
+            org.gt6modern.neoforge.block.BushBerry berry) {
         BlockState soil = level.getBlockState(ground);
         if (!soil.is(Blocks.GRASS_BLOCK) && !soil.is(Blocks.DIRT)
             && !soil.is(Blocks.FARMLAND)) {
@@ -203,7 +214,7 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
         }
         level.setBlock(
             target,
-            matureBushState(bush),
+            matureBushState(bush).setValue(BushBlock.BERRY, berry),
             Block.UPDATE_CLIENTS
         );
         return true;
@@ -213,15 +224,17 @@ public final class Gt6SurfacePlantFeature extends Feature<NoneFeatureConfigurati
      * Legacy placeBushSides (L79-L86): the four cardinal cells beside the
      * bush and the cell above it (all replace-gated, never failing).
      */
-    private void placeBushSides(WorldGenLevel level, BlockPos core, Block bush) {
-        BlockPos[] sides = {
-            core.east(), core.west(), core.south(), core.north(), core.above()
-        };
-        for (BlockPos side : sides) {
+    private void placeBushSides(WorldGenLevel level, BlockPos ground, Block bush) {
+        BlockPos core = ground.above();
+        BlockState parent = level.getBlockState(core);
+        for (Direction direction : new Direction[] {Direction.EAST, Direction.WEST,
+                Direction.SOUTH, Direction.NORTH, Direction.UP}) {
+            BlockPos side = core.relative(direction);
             if (level.getBlockState(side).canBeReplaced() && level.ensureCanWrite(side)) {
                 level.setBlock(
                     side,
-                    matureBushState(bush),
+                    ((BushBlock) bush).attachedState(direction.getOpposite(), 3)
+                        .setValue(BushBlock.BERRY, parent.getValue(BushBlock.BERRY)),
                     Block.UPDATE_CLIENTS
                 );
             }

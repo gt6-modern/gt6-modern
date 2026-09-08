@@ -110,9 +110,26 @@ public final class BushBlockEntity extends BlockEntity {
     public static void serverTick(
         Level level, BlockPos pos, BlockState blockState, BushBlockEntity bush
     ) {
-        if (!tickDue(level.getGameTime())) {
+        if (!tickDue(level.getGameTime()) && level.getGameTime() % 128 != 64) {
             return;
         }
+        BlockPos root = pos;
+        if (blockState.getValue(BushBlock.ATTACHED)) {
+            root = pos.relative(blockState.getValue(BushBlock.FACING));
+            if (!level.hasChunkAt(root)) return;
+            BlockState parent = level.getBlockState(root);
+            if (!parent.is(blockState.getBlock()) || parent.getValue(BushBlock.ATTACHED)) {
+                level.destroyBlock(pos, true); return;
+            }
+            if (parent.getValue(BushBlock.BERRY) != blockState.getValue(BushBlock.BERRY)) {
+                blockState = blockState.setValue(BushBlock.BERRY, parent.getValue(BushBlock.BERRY));
+                level.setBlock(pos, blockState, Block.UPDATE_CLIENTS);
+            }
+        }
+        if (level.getBlockState(pos.above()).is(Blocks.SNOW)) {
+            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+        }
+        if (!tickDue(level.getGameTime()) || blockState.getValue(BushBlock.BERRY) == BushBerry.EMPTY) return;
         bush.reconcileStage(blockState);
         if (bush.growth.isMature()) {
             return;
@@ -120,9 +137,13 @@ public final class BushBlockEntity extends BlockEntity {
 
         BlockPos above = pos.above();
         BlockPos rainAndLight = rainAndLightSample(pos);
+        if (blockState.getValue(BushBlock.ATTACHED)) {
+            var facing = blockState.getValue(BushBlock.FACING);
+            rainAndLight = pos.offset(facing.getStepX(), facing == net.minecraft.core.Direction.UP ? 1 : 2, facing.getStepZ());
+        }
         BushGrowthState next = nextGrowthState(
             bush.growth,
-            growthSpeed(level.getBlockState(pos.below())),
+            growthSpeed(level.getBlockState(root.below())),
             level.canSeeSky(above),
             legacyRainAt(level, rainAndLight),
             level.getMaxLocalRawBrightness(rainAndLight)

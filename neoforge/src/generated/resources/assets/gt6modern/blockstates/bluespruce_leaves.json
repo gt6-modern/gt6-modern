@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "persistent=false": {
+      "model": "gt6modern:block/bluespruce_leaves"
+    },
+    "persistent=true": {
       "model": "gt6modern:block/bluespruce_leaves"
     }
   }
