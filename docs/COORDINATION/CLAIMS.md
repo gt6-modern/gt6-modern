@@ -4,6 +4,16 @@
 
 ## 四条规则
 
+2026-09-08 起，[Survival M1 执行修订](../PLANS/SURVIVAL-M1-2026-09-08.md) 覆盖下述旧并行上限和“只允许整包一次 PR”的要求；不改变先认领、单 owner、独立审查及未验收不得宣告整包完成的规则。
+
+## 2026-09-08 Survival M1 功能批次
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E05 真实燃烧箱与锅炉供汽检查点 | codex-root-survival-machine | agent/codex/p12-e05-survival-steam | ACTIVE | 2026-09-08 | — | — | 1102/1202 燃料-HU-蒸汽与真实操作/保存；保持整包 PARTIAL；不得以指令注能或廉价配方冒充生存闭环 |
+| P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | 现有 Handler 合成的完整无歧义单输入拆包族与守恒；不宣告 F07/F09 完成 |
+| Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | 已完成态与运行态分支、精确产出校验、fixture 与真实 restart；维护不新增能力包 |
+
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
 3. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号和 PR；只有整包验收进入 `main` 后，能力包计划中的状态才能改为 `COMPLETE_ON_MAIN`。开放 PR、纯审计和目录骨架只能记为证据。

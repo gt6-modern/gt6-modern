@@ -1309,6 +1309,11 @@ change.
 
 This phase is essential for scale.
 
+The Owner-approved 2026-09-08 execution amendment in
+`docs/PLANS/SURVIVAL-M1-2026-09-08.md` supersedes the older three-active limit
+and first-wave-only sequencing below, without changing the forty-package
+scope or completion gates. Verified functional checkpoint PRs remain PARTIAL.
+
 As of the 2026-08-31 execution rebaseline, T127E–T129 are implemented only
 through the fixed 40 capability packages in
 `docs/PLANS/PHASE12-capability-packages.md`. T120–T127D retain their completed
