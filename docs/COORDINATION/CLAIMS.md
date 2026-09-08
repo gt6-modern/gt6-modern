@@ -10,9 +10,9 @@
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| P12-E05 真实燃烧箱与锅炉供汽检查点 | codex-root-survival-machine | agent/codex/p12-e05-survival-steam | ACTIVE | 2026-09-08 | — | — | 1102/1202 燃料-HU-蒸汽与真实操作/保存；保持整包 PARTIAL；不得以指令注能或廉价配方冒充生存闭环 |
-| P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | 现有 Handler 合成的完整无歧义单输入拆包族与守恒；不宣告 F07/F09 完成 |
-| Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | 已完成态与运行态分支、精确产出校验、fixture 与真实 restart；维护不新增能力包 |
+| P12-E05 真实燃烧箱与锅炉供汽检查点 | codex-root-survival-machine | agent/codex/p12-e05-survival-steam | ACTIVE | 2026-09-08 | — | — | cbdf2544 / [PR #196](https://github.com/gt6-modern/gt6-modern/pull/196) OPEN 待外部审核；远端 test/build 与新增 3 项 GameTest 通过，旧屋顶失败基线已复现；煤水蓄压加工批次，非持续供能/完整获取链；整包 PARTIAL |
+| P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | a626b4c8 / [PR #195](https://github.com/gt6-modern/gt6-modern/pull/195) OPEN 待外部审核；7 条无歧义 1→Y、保留 38 条 X→Y；远端 test/build 通过；raw 变体与完整工具获取链未闭合，不宣告 F07/F09 完成 |
+| Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | a8cc5d56 / [PR #197](https://github.com/gt6-modern/gt6-modern/pull/197) OPEN 待外部审核；Shell/test/build 与真实 restart07 通过，铜 21/128 保存后自然完成且精确产物；无重启后注能，未改生产引擎/配方 |
 
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
