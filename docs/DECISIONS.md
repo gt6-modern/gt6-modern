@@ -1596,7 +1596,7 @@ Do not record routine implementation details.
 
 ### D139 — Complete clean-install stone layers retain source identity and explicit targets
 
-- **Status:** Implementation approved; full test/build, directed runtime tests, normal-world audit/lifecycle and independent source review passed; final assembled-head validation pending.
+- **Status:** Implementation approved; full test/build, directed runtime tests, normal-world audit/lifecycle, independent source review and final assembled-code-head validation passed. External PR review remains separate.
 - **Date:** 2026-09-08
 - **Task:** P12-G04
 - **Decision:** Preserve all 123 ordered clean-install source shares, 123 active inline calls and 40 directed interfaces containing 83 site occurrences. Semantic material, physical host and individual layer identity are distinct. Optional provider blocks use the exact source fallback; positive optional-mod ore gates remain inactive. D092 vertical remapping, D095 deep-host behavior and D118 noDeep rules remain in force.

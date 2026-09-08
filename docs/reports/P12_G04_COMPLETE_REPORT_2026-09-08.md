@@ -4,8 +4,8 @@
 
 P12-G04 complete clean-install ordered stone layers and layer-owned ores.
 Implementation, full test/build, directed validation and normal-world natural/lifecycle
-gates have passed. Final assembly of the reviewed QA-driver commit and exact combined-head
-validation remain with the root integration lane; publication has not occurred.
+gates have passed, including the final self-contained assembled code head. Ready for
+external PR review; this does not claim merge or completion on main.
 
 ## Changed
 
@@ -119,7 +119,14 @@ All execution occurred on the authorized remote Docker validator; no local Gradl
   a repeated request produced no additional item. The server exited normally at
   16:47:51 UTC. This is one natural lifecycle sample, separate from the prior all-5160
   constructed-carrier survival/loot coverage. The second audit world was left untouched.
-- Pending: final assembly and exact combined-head validation only.
+- Final assembled code head `0d4c1ec111a005a0370781032b60bc7af350dff0` includes
+  PR198, the D139 QA changes and the latest main documentation. Its clean Git archive,
+  with no uncommitted overlays, passed `test build` in 54 seconds: 1464 tests,
+  zero failures/errors/skips. Core 635, NeoForge 600 and migration 226 ran freshly;
+  localization 3 reused cache. All source verification tasks executed, none skipped.
+  There were 53 tasks (47 executed, 6 from cache). Subsequent changes only finalize
+  these four documentation files; production, test, QA and generated artifacts match
+  that validated head. Raw evidence: `g04-exact-head-full.log` and its JUnit XML.
 
 TDD evidence is chronological: an initial Bone fixture addressed the wrong source
 layer/band and its failure was withdrawn. Production had already been written, so
@@ -132,26 +139,23 @@ before their corresponding production changes.
 ## Documentation updated
 
 `DECISIONS.md` D139, `LEGACY_MAPPING.md` current package mapping, `PARITY_MATRIX.md`
-stone-layer row and this permanent report. Shared adjudication and final QA-driver
-assembly remain root-owned; historical partial-slice audit records are not silently rewritten.
+stone-layer row and this permanent report. The verified QA driver is integrated;
+historical partial-slice audit records and shared adjudication are not silently rewritten.
 
 ## Risks / TODO
 
-- Integrate the verified QA-driver commit on the PR198 base into the final branch;
-  preserve configuration binding and both-side key union while enforcing D139's
-  exact allowed/forbidden separation. No G02 sediment-family implementation is required.
-- Run the final exact combined-head validation after that assembly. All implemented
-  source-domain and natural-world gates above have already passed on their recorded candidates.
+- External review and merge remain separate. PR198's QA dependency is included in
+  this self-contained branch; no G02 sediment-family implementation is required.
+- Natural observations and temporary PrefixBlock physics have the limits stated above.
 
 ## Next task
 
-Root completes final G04 assembly/publication gates. Do not start another package.
+Wait for independent external PR review. No further G04 implementation task is started.
 
 ## Workflow self-assessment
 
 1. Complete source-domain census, implementation, directed runtime and normal-world
-   lifecycle evidence are present; final assembled-head/publication gates remain separate.
+   lifecycle evidence are present; the clean assembled code head also passed full validation.
 2. Invalid fixture evidence and later replay timing are disclosed above.
-3. Remaining work is final QA-driver integration and exact-head validation, not missing
-   source tables or unregistered carriers.
+3. External review is pending; no known G04 implementation or validation gate remains open.
 4. Explicit snapshot ownership kept the ordinary and layer registration domains separate.

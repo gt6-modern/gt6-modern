@@ -20,7 +20,8 @@ worlds have equal exact digests, zero bucket deltas and no forbidden vanilla tar
 the natural layer subset is 213859 blocks over 1751 IDs. One actual natural carrier
 also survived save/real unload/new-chunk reload and a survival harvest with one correct
 drop and no duplicate. This does not claim natural coverage of all 5160 registered IDs.
-Exact evidence and remaining assembled-head gate: [P12-G04 report](reports/P12_G04_COMPLETE_REPORT_2026-09-08.md).
+The self-contained assembled code head also passed 1464 tests with zero failures/errors/skips.
+Exact evidence and external-review boundary: [P12-G04 report](reports/P12_G04_COMPLETE_REPORT_2026-09-08.md).
 
 Legacy baseline:
 
