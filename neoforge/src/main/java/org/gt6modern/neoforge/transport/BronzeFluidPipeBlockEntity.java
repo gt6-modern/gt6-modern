@@ -14,7 +14,6 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -24,30 +23,21 @@ import org.gt6modern.core.transport.TransportType;
 import org.gt6modern.neoforge.fluid.VersionedFluidTank;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
-import org.gt6modern.neoforge.attachment.Gt6Attachments;
-import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
-import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 
 /** World identity and family connection policy for the medium Bronze fluid pipe. */
-public final class BronzeFluidPipeBlockEntity extends BlockEntity
-        implements TypedTransportNodeHost, SideAttachmentHost {
+public final class BronzeFluidPipeBlockEntity extends SideAttachmentBlockEntity
+        implements TypedTransportNodeHost {
     public static final int CAPACITY_MB = 900;
     public static final int PER_CONNECTION_LIMIT_MB = CAPACITY_MB / 2;
     private static final int PERSISTENCE_SCHEMA_VERSION = 1;
     private static final String PIPE_DATA = "gt6modern_pipe";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String TANK = "tank";
-    private static final String ATTACHMENTS = "gt6modern_attachments";
-    private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
 
     private final VersionedFluidTank tank = new VersionedFluidTank(CAPACITY_MB, this::setChanged);
     private final EnumSet<Direction> receivedFrom = EnumSet.noneOf(Direction.class);
     private final Map<Direction, IFluidHandler> sidedHandlers = createSidedHandlers();
-    private final SideAttachmentComponent attachments = new SideAttachmentComponent(
-        Gt6Attachments.REGISTRY,
-        this::attachmentChanged
-    );
     private long observedServerTicks;
     private int lastTransferredMb;
 
@@ -69,13 +59,8 @@ public final class BronzeFluidPipeBlockEntity extends BlockEntity
     }
 
     @Override
-    public SideAttachmentComponent attachments() {
-        return attachments;
-    }
-
-    @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
-        return SideAttachmentHost.super.supportsAttachment(requirement)
+        return defaultSupportsAttachment(requirement)
             || requirement == AttachmentHostRequirement.FLUID;
     }
 
@@ -195,7 +180,7 @@ public final class BronzeFluidPipeBlockEntity extends BlockEntity
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put(PIPE_DATA, savePipeData());
-        tag.put(ATTACHMENTS, attachments.savePersistent());
+        putAttachments(tag);
     }
 
     @Override
@@ -204,48 +189,11 @@ public final class BronzeFluidPipeBlockEntity extends BlockEntity
         if (tag.contains(PIPE_DATA, Tag.TAG_COMPOUND)) {
             loadPipeData(tag.getCompound(PIPE_DATA));
         }
-        if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
-            attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
-        }
+        loadAttachments(tag);
         applyAttachmentVisuals(tag);
     }
 
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
-        return tag;
-    }
-
-    @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        applyAttachmentVisuals(tag);
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    private void applyAttachmentVisuals(CompoundTag tag) {
-        if (!tag.contains(ATTACHMENT_VISUALS, Tag.TAG_COMPOUND)) {
-            return;
-        }
-        boolean changed = attachments.applyVisualUpdateTag(
-            tag.getCompound(ATTACHMENT_VISUALS)
-        );
-        if (changed && level != null) {
-            BlockState state = getBlockState();
-            level.sendBlockUpdated(
-                getBlockPos(),
-                state,
-                state,
-                net.minecraft.world.level.block.Block.UPDATE_CLIENTS
-            );
-        }
-    }
-
-    private void attachmentChanged() {
+    protected void attachmentChanged() {
         setChanged();
         if (level == null || level.isClientSide) {
             return;
