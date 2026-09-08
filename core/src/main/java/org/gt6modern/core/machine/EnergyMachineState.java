@@ -47,18 +47,16 @@ public final class EnergyMachineState {
         long capacity = current.capacityUnits();
         long efficiency = current.efficiencyBasisPoints();
         long newStored = stored;
+        long overflow = 0;
 
         if (fuelAvailable) {
             newStored += current.productionPerTick();
         }
         if (newStored > capacity) {
-            long overflow = newStored - capacity;
+            // Preserve clamp-before-demand loss, but still serve this tick's receivers.
+            overflow = newStored - capacity;
             newStored = capacity;
-            state = current.withStored(newStored)
-                .withOverflowDiscarded(current.overflowDiscarded() + overflow);
-            return new EnergyTickResult(
-                EnergyMachinePhase.OVERFLOW_DISCARDED, overflow, 0, accepted, emitted, state
-            );
+            current = current.withOverflowDiscarded(current.overflowDiscarded() + overflow);
         }
 
         if (newStored > 0 && demandUnits > 0) {
@@ -81,14 +79,14 @@ public final class EnergyMachineState {
                 .withConversionLoss(efficiencyLoss)
                 .withDemandFulfilled(emit);
             return new EnergyTickResult(
-                EnergyMachinePhase.EMITTED, 0, emit, accepted, emitted, state
+                EnergyMachinePhase.EMITTED, overflow, emit, accepted, emitted, state
             );
         }
 
         state = current.withStored(newStored).withConversionLoss(0).withDemandFulfilled(0);
-        EnergyMachinePhase phase = newStored > 0
-            ? EnergyMachinePhase.STORED : EnergyMachinePhase.PAUSED;
-        return new EnergyTickResult(phase, 0, 0, accepted, emitted, state);
+        EnergyMachinePhase phase = overflow > 0 ? EnergyMachinePhase.OVERFLOW_DISCARDED
+            : newStored > 0 ? EnergyMachinePhase.STORED : EnergyMachinePhase.PAUSED;
+        return new EnergyTickResult(phase, overflow, 0, accepted, emitted, state);
     }
 
     /** Applies an incoming packet; rejects packets above capacity with a conserved discard. */
