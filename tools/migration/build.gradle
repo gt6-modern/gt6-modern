@@ -19,6 +19,28 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+tasks.register('generateAlloyRules', JavaExec) {
+    group = 'migration'
+    description = 'Projects pinned F04 alloy declarations and additional crucible recipes.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.AlloyRuleSourceGenerator'
+    args 'generate', providers.gradleProperty('legacy_reference_root')
+        .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath).get(),
+        rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+tasks.register('verifyAlloyRules', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the exact source-projected F04 alloy catalog.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.AlloyRuleSourceGenerator'
+    args 'verify', providers.gradleProperty('legacy_reference_root')
+        .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath).get(),
+        rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 def legacyRootPath = providers.gradleProperty('legacy_reference_root')
     .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath)
 def inventoryOutput = rootProject.layout.projectDirectory.dir('migration/generated')
@@ -340,7 +362,7 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
+    dependsOn verifyAlloyRules, verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
         verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
@@ -375,7 +397,9 @@ def skipWithoutLegacyReference = { String taskName ->
     }
 }
 
-['generateLegacyInventory',
+['generateAlloyRules',
+ 'verifyAlloyRules',
+ 'generateLegacyInventory',
  'verifyLegacyInventory',
  'generateMaterialCatalog',
  'verifyMaterialCatalog',
@@ -402,7 +426,8 @@ def skipWithoutLegacyReference = { String taskName ->
 // unchanged. Each task records a private marker file under build/ as its only
 // output so Gradle can skip no-op runs; markers are never tracked. Verify
 // tasks write nothing else; generate tasks keep their tracked outputs.
-def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
+def migrationExecTasks = ['generateAlloyRules', 'verifyAlloyRules',
+    'generateLegacyInventory', 'verifyLegacyInventory',
     'generateMaterialCatalog', 'verifyMaterialCatalog',
     'generateFormContentCatalog', 'verifyFormContentCatalog',
     'generateFluidCatalog', 'verifyFluidCatalog',
