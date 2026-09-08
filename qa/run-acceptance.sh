@@ -211,7 +211,7 @@ EOF
 - 无界面客户端资源加载：$client_label
 - Core 测试数：$core_tests
 - NeoForge 测试数：$neoforge_tests
-- 保存前铁矿进度：$saved_progress / 384
+- 保存前铜矿进度：$saved_progress / 128
 - JAR SHA-256：$artifact_sha256
 - 开始：$started_at
 - 结束：$ended_at
@@ -242,6 +242,7 @@ trap on_exit EXIT
 
 cd "$repository_root"
 bash "$script_directory/tests/client-log-policy-test.sh"
+bash "$script_directory/tests/phase5-powered-chain-test.sh"
 case "$acceptance_root" in
     "$repository_root"/neoforge/build/acceptance) ;;
     *) fail "Unsafe acceptance directory: $acceptance_root" ;;
