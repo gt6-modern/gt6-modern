@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 193,
+  "migratedRecipeTotal": 200,
   "progressionModeledRecipeTotal": 155,
   "runtimeCarrierCount": 1,
-  "runtimeRuleCount": 38,
+  "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
   "unreachableRecipeCount": 151,
-  "progressionUnmodeledRuntimeRuleCount": 38,
+  "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
       "item:copper/ore": "StarterOverworldOreVeins starter/copper vein (mineable with vanilla tools)",
@@ -25,7 +25,7 @@
     "gt6modern:handler_material_conversion": {
       "batch": "batch-014-handler-rules",
       "kind": "handler-rules",
-      "ruleCount": 38,
+      "ruleCount": 45,
       "progressionMode": "UNMODELED_DYNAMIC_MATERIAL_SET"
     }
   },
