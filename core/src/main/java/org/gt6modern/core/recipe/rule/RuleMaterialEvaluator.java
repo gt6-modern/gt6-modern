@@ -15,6 +15,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.FormCatalogEntry;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialCatalogEntry;
@@ -67,6 +69,46 @@ final class RuleMaterialEvaluator {
     long oreMultiplier(MaterialId id) {
         State state = states.get(id);
         return (state == null ? virtualById.get(id) : state).oreMultiplier;
+    }
+    Map<String, List<RuleMaterialTarget>> formByproducts() {
+        Map<String, FormCatalogEntry> formsByLegacy = new LinkedHashMap<>();
+        Map<String, List<RuleMaterialTarget>> result = new LinkedHashMap<>();
+        for (var form : CompleteContentCatalog.loadDefault().forms()) {
+            formsByLegacy.put(form.legacyId(), form);
+            result.put(form.path(), new ArrayList<>());
+        }
+        // OP639-738 appends to prefix lists; never substitute an ANY group's first member.
+        for (String[] row : supplemental) {
+            if (!row[0].equals("form-byproduct")) continue;
+            var form = formsByLegacy.get(row[1]);
+            if (form == null) throw new IllegalArgumentException("Unknown byproduct prefix: " + row[1]);
+            var args = RuleMaterialExpressions.split(row[2], ',');
+            if (args.size() != 2) throw new IllegalArgumentException("Invalid form byproduct: " + row[2]);
+            String symbol = args.getFirst();
+            MaterialId material;
+            if (symbol.startsWith("ANY.")) {
+                material = virtualProfile(virtual(symbol).id).materialId();
+            } else {
+                material = catalog.resolveLegacySymbol(symbol)
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown byproduct material: " + symbol)).id();
+                if (unresolved.containsKey(material))
+                    throw new IllegalArgumentException("Unresolved byproduct material: " + symbol);
+            }
+            Number amount = RuleMaterialExpressions.number(args.get(1), token -> {
+                Number unit = unitConstant(token);
+                if (unit != null) return unit;
+                if (token.endsWith(".mAmount")) {
+                    var reference = formsByLegacy.get(token.substring(0, token.length() - ".mAmount".length()));
+                    if (reference != null)
+                        return formAmount(reference.materialAmountExpression(), reference.path()).units();
+                }
+                throw new IllegalArgumentException("Unknown byproduct amount: " + token);
+            });
+            if (!(amount instanceof Long)) throw new IllegalArgumentException("Noninteger byproduct amount: " + row[2]);
+            result.get(form.path()).add(new RuleMaterialTarget(material, new MaterialAmount(amount.longValue())));
+        }
+        result.replaceAll((path, targets) -> List.copyOf(targets));
+        return Collections.unmodifiableMap(result);
     }
     static MaterialAmount formAmount(String expression, String path) {
         if (expression.isBlank()) throw new IllegalArgumentException("No fixed material amount for form: " + path);
