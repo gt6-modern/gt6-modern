@@ -55,7 +55,7 @@
 |---|---|---|---|
 | P12-E01 | 1,354 个机器/多方块身份、26 行为族、注册、资源骨架和语义目录 | `COMPLETE_ON_MAIN` | T127E 目录报告；`machines`、`multitile_registrations` 已终态。身份完成不代表行为完成 |
 | P12-E02 | 通用机器库存/槽位、tank、原子事务、版本化保存、区块生命周期和服务端权限 | `PARTIAL` | Crusher、容器、流体附件等已有真实切片；尚未覆盖全部需要这些能力的族 |
-| P12-E03 | `basic_processing` 全族真实配方消费、并行、堵塞输出和能源约束 | `PARTIAL` | Crusher 纵切片已在 main；其余处理器需按共享运行时成组完成 |
+| P12-E03 | `basic_processing` 全族真实配方消费、并行、堵塞输出和能源约束 | `COMPLETE_ON_MAIN` | PR #159 已合并（`d5e9d0bd`，2026-09-04）：247 行全部接入一个事务性消费者，双配方索引、selector、chance 输出、普通/parallelDuration 批次、堵塞输出保留、schema-2 持久化（D130）；缺口审计（`docs/reports/P12-E03-GAP-AUDIT.md`）逐条核对 legacy 语义，点火档按 D132 推迟。E10 退出门（完整 GUI/side mask/多人/区块）仍开放 |
 | P12-E04 | `tool_machine` 与 `autotool` 全族工具/玩家交互、耐久、权限和事务语义 | `PARTIAL` | Tap/Funnel/Nozzle/Hand Crank 等已有切片；不得再按单 ID 建项目任务 |
 | P12-E05 | burning box、boiler、steam engine、generator 与热/蒸汽生产链 | `PARTIAL` | Bronze Steam Engine 与通用能量壳存在；全族生产、损耗、排放和保存未闭合 |
 | P12-E06 | battery、converter、charger、gear/laser/nuclear 能量存储与转换族 | `PARTIAL` | 目录和通用状态机存在；receive-to-convert、真实世界端点及全族测试未闭合 |
@@ -119,7 +119,7 @@
 | P12-X01 | 自动化候选门：全量 test/build、双 datagen、GameTest、专服、保存/区块/多人、性能基线 | `GATED` | R03 完成后在同一候选提交执行 |
 | P12-X02 | 真实客户端/服务端最终验收，记录 exact JAR、commit、ledger digest 和回滚点 | `GATED` | X01 通过后执行；这是 Phase 12 唯一完成声明门 |
 
-当前 40 包状态：`COMPLETE_ON_MAIN` 6、`PARTIAL` 24、`OPEN` 3、`GATED` 7。这里的 15% 是能力包管理状态，不是游戏内容百分比。
+当前 40 包状态：`COMPLETE_ON_MAIN` 7、`PARTIAL` 23、`OPEN` 3、`GATED` 7。这里的 15% 是能力包管理状态，不是游戏内容百分比。
 
 ## 5. 认领与并行规则
 
