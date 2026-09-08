@@ -421,7 +421,7 @@ public final class StarterTranslations {
      * the curated table below is a strict key subset of this map except for
      * four deliberately preserved terminology drifts (listed on that map).
      */
-    private static final Map<String, String> ZH_CN_MATERIAL_NAMES = Map.ofEntries(
+    private static final Map<String, String> ZH_CN_MATERIAL_NAMES = Map.<String, String>ofEntries(
             Map.entry("copper", "铜"),
             Map.entry("iron", "铁"),
             Map.entry("gold", "金"),
@@ -2454,7 +2454,7 @@ public final class StarterTranslations {
      * jade 玉vs翡翠; onyx_red 红缟玛瑙vs红玛瑙;
      * onyx_black 黑缟玛瑙vs黑玛瑙; naquadah 那夸达vs钠克达.
      */
-    private static final Map<String, String> ZH_CN_FORM_REVIEWED_MATERIAL_NAMES = Map.ofEntries(
+    private static final Map<String, String> ZH_CN_FORM_REVIEWED_MATERIAL_NAMES = Map.<String, String>ofEntries(
             Map.entry("bronze", "青铜"),
             Map.entry("copper", "铜"),
             Map.entry("gold", "金"),

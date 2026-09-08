@@ -15,8 +15,15 @@ public final class FluidProcessingRecipeJson {
     private FluidProcessingRecipeJson() {
     }
 
+    private static final class DefaultFluids {
+        // The built-in catalog is fixed across recipe reloads. Keep this mutable
+        // registry private; catalog.registry() still gives callers independent copies.
+        private static final DomainRegistry<FluidId, FluidDefinition> REGISTRY =
+            CompleteFluidCatalog.loadDefault().registry();
+    }
+
     public static FluidProcessingRecipe decode(ResourceLocation id, JsonElement json) {
-        return decode(id, json, CompleteFluidCatalog.loadDefault().registry());
+        return decode(id, json, DefaultFluids.REGISTRY);
     }
 
     static FluidProcessingRecipe decode(
