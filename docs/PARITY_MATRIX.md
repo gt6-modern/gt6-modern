@@ -90,3 +90,4 @@ Statuses:
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
 | Broad GT6 feature parity | `NOT_STARTED` | M6→M7 | T127A-T129 must close base content before Phase 13 compatibility and Phase 14 release hardening |
+| P12-E05 Survival M1 Bronze 1102/1202 | `PARTIAL` | M6 | D141: coal/charcoal burning box, actual HU/water boiler, pressure/cooling/calcification/world hazards, player fuel/ignition/buckets and versioned save runtime. Focused unit and accelerated real-level chain tests supplied; final remote gates, process restart and player acceptance remain separate. Other fuels/tools/variants and reviewed visual art remain open. |
