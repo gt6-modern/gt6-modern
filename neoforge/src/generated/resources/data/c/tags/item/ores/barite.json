@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:barite_ore",
-    "gt6modern:deepslate_barite_ore"
+    "gt6modern:deepslate_barite_ore",
+    "gt6modern:gravel_barite_ore",
+    "gt6modern:sand_barite_ore"
   ]
 }

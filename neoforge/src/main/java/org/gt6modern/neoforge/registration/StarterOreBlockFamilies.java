@@ -39,6 +39,36 @@ public final class StarterOreBlockFamilies {
         ResourceLocation endStoneSmallId,
         ResourceLocation endStoneOreId
     ) {
+        /** Normal sediment carriers required by active Overworld vein roles. */
+        public boolean hasSedimentOre() {
+            return OVERWORLD_VEIN_MATERIAL_PATHS.contains(material.id().value().path());
+        }
+
+        public ResourceLocation gravelOreId() {
+            return ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "gravel_" + material.id().value().path() + "_ore");
+        }
+
+        public ResourceLocation sandOreId() {
+            return ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "sand_" + material.id().value().path() + "_ore");
+        }
+
+        public List<ResourceLocation> sedimentOreIds() {
+            return hasSedimentOre() ? List.of(gravelOreId(), sandOreId()) : List.of();
+        }
+
+        public List<ResourceLocation> oreIds() {
+            var ids = new java.util.ArrayList<ResourceLocation>();
+            ids.add(stoneId);
+            ids.add(deepslateId);
+            ids.addAll(smallOreIds());
+            ids.addAll(sedimentOreIds());
+            if (hasNetherrackOre()) ids.add(netherrackOreId);
+            if (hasEndStoneOre()) ids.add(endStoneOreId);
+            return List.copyOf(ids);
+        }
+
         public boolean hasSmallOre() {
             return smallStoneId != null;
         }
@@ -109,6 +139,11 @@ public final class StarterOreBlockFamilies {
         }
     }
 
+    private static final Set<String> OVERWORLD_VEIN_MATERIAL_PATHS =
+        org.gt6modern.core.worldgen.StarterOverworldOreVeins.catalog().definitions()
+            .stream().flatMap(definition -> definition.materials().distinctMaterials().stream())
+            .map(material -> material.value().path())
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
     private static final Set<String> SMALL_ORE_MATERIAL_PATHS = smallOrePaths();
     private static final Set<String> ACTIVE_SMALL_ORE_MATERIAL_PATHS =
         activeSmallOrePaths();

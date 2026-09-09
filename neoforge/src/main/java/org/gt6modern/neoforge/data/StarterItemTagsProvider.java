@@ -69,6 +69,11 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 family.material(),
                 StarterMaterialForms.ORE
             ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
+            for (var id : family.sedimentOreIds()) {
+                tag(MaterialFormTagNames.itemTag(new MaterialFormVariant(
+                    family.material(), StarterMaterialForms.ORE)))
+                    .add(ResourceKey.create(Registries.ITEM, id));
+            }
             // T127G-W-I2 (D100): the netherrack normal-ore carriers join the
             // same material's ore tag.
             if (family.hasNetherrackOre()) {

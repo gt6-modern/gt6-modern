@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:thorium_ore",
-    "gt6modern:deepslate_thorium_ore"
+    "gt6modern:deepslate_thorium_ore",
+    "gt6modern:gravel_thorium_ore",
+    "gt6modern:sand_thorium_ore"
   ]
 }

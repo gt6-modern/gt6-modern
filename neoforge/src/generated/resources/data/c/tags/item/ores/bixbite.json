@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:bixbite_ore",
-    "gt6modern:deepslate_bixbite_ore"
+    "gt6modern:deepslate_bixbite_ore",
+    "gt6modern:gravel_bixbite_ore",
+    "gt6modern:sand_bixbite_ore"
   ]
 }

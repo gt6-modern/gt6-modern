@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:coltan_ore",
-    "gt6modern:deepslate_coltan_ore"
+    "gt6modern:deepslate_coltan_ore",
+    "gt6modern:gravel_coltan_ore",
+    "gt6modern:sand_coltan_ore"
   ]
 }

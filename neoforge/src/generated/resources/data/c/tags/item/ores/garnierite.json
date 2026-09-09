@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:garnierite_ore",
-    "gt6modern:deepslate_garnierite_ore"
+    "gt6modern:deepslate_garnierite_ore",
+    "gt6modern:gravel_garnierite_ore",
+    "gt6modern:sand_garnierite_ore"
   ]
 }

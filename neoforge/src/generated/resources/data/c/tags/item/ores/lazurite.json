@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:lazurite_ore",
-    "gt6modern:deepslate_lazurite_ore"
+    "gt6modern:deepslate_lazurite_ore",
+    "gt6modern:gravel_lazurite_ore",
+    "gt6modern:sand_lazurite_ore"
   ]
 }

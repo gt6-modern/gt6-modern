@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:emerald_ore",
-    "gt6modern:deepslate_emerald_ore"
+    "gt6modern:deepslate_emerald_ore",
+    "gt6modern:gravel_emerald_ore",
+    "gt6modern:sand_emerald_ore"
   ]
 }

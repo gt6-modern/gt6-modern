@@ -327,6 +327,14 @@ public final class WorldgenAuditPolicy {
             ids.add(NamespacedId.parse("gt6modern:gravel_small_" + path + "_ore"));
             ids.add(NamespacedId.parse("gt6modern:sand_small_" + path + "_ore"));
         }
+        for (var definition : org.gt6modern.core.worldgen.StarterOverworldOreVeins
+            .catalog().definitions()) {
+            for (var material : definition.materials().distinctMaterials()) {
+                String path = material.value().path();
+                ids.add(NamespacedId.parse("gt6modern:gravel_" + path + "_ore"));
+                ids.add(NamespacedId.parse("gt6modern:sand_" + path + "_ore"));
+            }
+        }
         for (var definition
                 : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {
             String path = definition.primaryMaterial().value().path();

@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:galena_ore",
     "gt6modern:deepslate_galena_ore",
+    "gt6modern:gravel_galena_ore",
+    "gt6modern:sand_galena_ore",
     "gt6modern:netherrack_galena_ore"
   ]
 }

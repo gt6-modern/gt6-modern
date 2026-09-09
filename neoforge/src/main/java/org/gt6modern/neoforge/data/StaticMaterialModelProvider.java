@@ -67,6 +67,12 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     blockModelPath(family.smallDeepslateId())
                 ));
             }
+            if (family.hasSedimentOre()) {
+                writes.add(DataProvider.saveStable(cache, gravelOreModel(family.material()),
+                    blockModelPath(family.gravelOreId())));
+                writes.add(DataProvider.saveStable(cache, sandOreModel(family.material()),
+                    blockModelPath(family.sandOreId())));
+            }
             if (family.hasGravelSmallOre()) {
                 writes.add(DataProvider.saveStable(
                     cache,

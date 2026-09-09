@@ -30,7 +30,7 @@ class Gt6ItemsTest {
         // The merged reviewed slices produce 122 alternate-host families and
         // 872 total host-aware ore BlockItems. P12-F02 adds eight carriers
         // for its four newly reviewed ORE_FORMS byproducts.
-        assertEquals(928, Gt6Items.oreBlockItems().size());
+        assertEquals(Gt6Blocks.oreBlocks().keySet(), Gt6Items.oreBlockItems().keySet());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
         assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;

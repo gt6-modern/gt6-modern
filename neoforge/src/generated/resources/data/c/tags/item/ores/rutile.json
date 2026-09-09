@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:rutile_ore",
-    "gt6modern:deepslate_rutile_ore"
+    "gt6modern:deepslate_rutile_ore",
+    "gt6modern:gravel_rutile_ore",
+    "gt6modern:sand_rutile_ore"
   ]
 }

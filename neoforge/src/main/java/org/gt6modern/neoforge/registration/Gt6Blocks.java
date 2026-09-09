@@ -1080,6 +1080,14 @@ public final class Gt6Blocks {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             registerOreBlock(blocks, family.stoneId(), 3.0F, 3.0F);
             registerOreBlock(blocks, family.deepslateId(), 3.0F, 3.0F);
+            // Loader_Ores L65-66: normal sediment ores keep gravity and
+            // the exact gravel/sand strength just like the small carriers.
+            if (family.hasSedimentOre()) {
+                registerFallingSmallOreBlock(blocks, family.gravelOreId(),
+                    0.6F, 0.8F, SoundType.GRAVEL, -8_356_741);
+                registerFallingSmallOreBlock(blocks, family.sandOreId(),
+                    0.4F, 0.6F, SoundType.SAND, 0xDBD3A0);
+            }
             // T127G task 6 (D092): legacy small ores are soft single blocks
             // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
             // ore family's 3.0).
@@ -1268,9 +1276,12 @@ public final class Gt6Blocks {
         // complete host-aware ore registry to 920 blocks. P12-F02 then promotes
         // Kaolinite, Alumina, Arsenic and Aluminium Hydroxide to reviewed ore
         // byproducts with ORE_FORMS, adding two host carriers each (+8).
-        if (ORE_BLOCKS.size() != 928) {
+        var expectedOreIds = StarterOreBlockFamilies.entries().stream()
+            .flatMap(family -> family.oreIds().stream())
+            .collect(java.util.stream.Collectors.toSet());
+        if (!ORE_BLOCKS.keySet().equals(expectedOreIds)) {
             throw new IllegalStateException(
-                "Expected 928 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Host-aware ore Blocks do not match the declared carrier families"
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {
