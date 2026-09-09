@@ -26,10 +26,10 @@ class BronzeDrumDefinitionTest {
     @Test void metalDrumFamilyLocksExactIdsStrictBoundsAndAcidDifference() {
         assertEquals(32064, BronzeDrumDefinition.INVAR.legacyId());
         assertEquals(32716, BronzeDrumDefinition.STAINLESS_STEEL.legacyId());
-        assertTrue(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2390)));
-        assertFalse(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2391)));
-        assertTrue(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2426)));
-        assertFalse(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2427)));
+        assertTrue(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2394)));
+        assertFalse(BronzeDrumDefinition.INVAR.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2395)));
+        assertTrue(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2427)));
+        assertFalse(BronzeDrumDefinition.STAINLESS_STEEL.allows(new BronzeDrumDefinition.FluidProperties(false, false, false, false, 2428)));
         var acid = new BronzeDrumDefinition.FluidProperties(false, false, true, false, 300);
         assertFalse(BronzeDrumDefinition.INVAR.allows(acid));
         assertTrue(BronzeDrumDefinition.STAINLESS_STEEL.allows(acid));

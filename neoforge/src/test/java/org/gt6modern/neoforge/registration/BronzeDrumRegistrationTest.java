@@ -18,7 +18,7 @@ class BronzeDrumRegistrationTest {
             assertTrue(Gt6Blocks.isBronzeDrum(entry));
             assertInstanceOf(BronzeDrumBlock.class, block);
             assertTrue(Gt6BlockEntities.BRONZE_DRUM.get().isValid(block.defaultBlockState()));
-            assertFalse(Gt6BlockEntities.familyType(entry.family()).isValid(block.defaultBlockState()));
+            assertNull(Gt6BlockEntities.familyType(entry.family()));
         }
         assertEquals(3, Gt6Blocks.bronzeDrumBlocks().size());
     }

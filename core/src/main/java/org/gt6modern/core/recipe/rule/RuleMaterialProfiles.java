@@ -15,6 +15,9 @@ public final class RuleMaterialProfiles {
         static final Map<MaterialId, RuleMaterialProfile> PROFILES = EVALUATOR.profiles();
         static final Map<String, List<MaterialId>> MEMBERS = EVALUATOR.memberships();
     }
+    private static final class FormByproductsHolder {
+        static final Map<String, List<RuleMaterialTarget>> BYPRODUCTS = Holder.EVALUATOR.formByproducts();
+    }
     public static Map<MaterialId, RuleMaterialProfile> all() { return Holder.PROFILES; }
     public static Map<MaterialId, String> unresolved() { return Holder.EVALUATOR.unresolved(); }
     public static MaterialAmount formAmount(String modernFormPath) {
@@ -23,6 +26,13 @@ public final class RuleMaterialProfiles {
         var form = CompleteContentCatalog.loadDefault().form(modernFormPath)
             .orElseThrow(() -> new IllegalArgumentException("Unknown modern form: " + modernFormPath));
         return RuleMaterialEvaluator.formAmount(form.materialAmountExpression(), modernFormPath);
+    }
+    public static List<RuleMaterialTarget> formByproducts(String modernFormPath) {
+        if (modernFormPath == null || modernFormPath.isBlank())
+            throw new IllegalArgumentException("Missing modern form path");
+        var result = FormByproductsHolder.BYPRODUCTS.get(modernFormPath);
+        if (result == null) throw new IllegalArgumentException("Unknown modern form: " + modernFormPath);
+        return result;
     }
     public static long oreMultiplier(MaterialId id) {
         require(id);

@@ -471,6 +471,8 @@ Do not record routine implementation details.
 
 ### D080 — Chemistry/fluid recipe batch resolves legacy fluid arguments by catalog arbitration; batch kind `fluid-processing-recipes`
 
+- **Material-volume correction (2026-09-09, P12-E07):** The historical blanket 1000 mB/unit assertion below was an erroneous translation of D072, not an intentional balance change. Pinned CS.java:129 defines L=144; FL.java:1074–1085 defaults molten/vapour/plasma to L/8L/L², while explicit registration amounts and ordinary liquid/gas 1000 remain unchanged. Material-state recipes must consume the actual registered per-unit quantity. The narrow existing consumers corrected are Chem.java:156 and179–181 (four reviewed recipes/thirteen amount fields) and Ores.java:423–424 mercury washes (registered U and ceil(U/9)); the centrifuge ceil(per-unit/72)-then-multiply ordering remains unchanged. Literal FL.make amounts, fixed250 mB bottles and1000 mB buckets are not rescaled. See docs/topics/FLUID_CATALOG.md for the D072 correction and exact source boundaries.
+
 - **Status:** Accepted
 - **Date:** 2026-08-23
 - **Task:** T127F (batch D)

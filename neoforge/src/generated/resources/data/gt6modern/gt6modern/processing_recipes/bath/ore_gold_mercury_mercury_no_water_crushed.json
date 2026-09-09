@@ -4,7 +4,7 @@
   "energy_units_per_tick": 0,
   "fluid_inputs": [
     {
-      "amount_mb": 1000,
+      "amount_mb": 144,
       "fluid": "gt6modern:mercury"
     }
   ],

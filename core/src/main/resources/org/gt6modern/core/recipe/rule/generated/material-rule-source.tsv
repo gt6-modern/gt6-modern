@@ -998,3 +998,102 @@ late	Constantan	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack
 late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(AnnealedCopper , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
 late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(Cu , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
 late	Li2Fe2O4	addAlloyingRecipe(new OreDictConfigurationComponent( 8, OM.stack(Fe2O3 , 5*U), OM.stack(Li2O , 3*U)))
+form-byproduct	pipeRestrictiveTiny	ANY.Steel , ring.mAmount
+form-byproduct	pipeRestrictiveSmall	ANY.Steel , ring.mAmount * 2
+form-byproduct	pipeRestrictiveMedium	ANY.Steel , ring.mAmount * 3
+form-byproduct	pipeRestrictiveLarge	ANY.Steel , ring.mAmount * 4
+form-byproduct	pipeRestrictiveHuge	ANY.Steel , ring.mAmount * 5
+form-byproduct	cableGt12	ANY.Rubber , plate.mAmount * 4
+form-byproduct	cableGt08	ANY.Rubber , plate.mAmount * 3
+form-byproduct	cableGt04	ANY.Rubber , plate.mAmount * 2
+form-byproduct	cableGt02	ANY.Rubber , plate.mAmount
+form-byproduct	cableGt01	ANY.Rubber , plate.mAmount
+form-byproduct	cell	MT.Sn , plateCurved.mAmount
+form-byproduct	bottle	MT.Glass , U
+form-byproduct	chemtube	MT.Glass , U3
+form-byproduct	oreAndesite	MT.STONES.Andesite , dust.mAmount * 4
+form-byproduct	oreDiorite	MT.STONES.Diorite , dust.mAmount * 4
+form-byproduct	oreBlackstone	MT.STONES.Blackstone , dust.mAmount * 4
+form-byproduct	oreRedgranite	MT.STONES.GraniteRed , dust.mAmount * 4
+form-byproduct	oreBlackgranite	MT.STONES.GraniteBlack , dust.mAmount * 4
+form-byproduct	oreVanillagranite	MT.STONES.Granite , dust.mAmount * 4
+form-byproduct	oreVanillastone	MT.Stone , dust.mAmount * 4
+form-byproduct	oreDeepslate	MT.STONES.Deepslate , dust.mAmount * 4
+form-byproduct	oreMoon	MT.STONES.MoonRock , dust.mAmount * 4
+form-byproduct	oreMars	MT.STONES.MarsRock , dust.mAmount * 4
+form-byproduct	oreSpace	MT.STONES.SpaceRock , dust.mAmount * 4
+form-byproduct	orePhobos	MT.STONES.PhobosRock , dust.mAmount * 4
+form-byproduct	oreDeimos	MT.STONES.DeimosRock , dust.mAmount * 4
+form-byproduct	oreMercury	MT.STONES.MercuryRock , dust.mAmount * 4
+form-byproduct	oreVenus	MT.STONES.VenusRock , dust.mAmount * 4
+form-byproduct	oreCeres	MT.STONES.CeresRock , dust.mAmount * 4
+form-byproduct	oreJupiter	MT.STONES.JupiterRock , dust.mAmount * 4
+form-byproduct	oreIo	MT.STONES.IoRock , dust.mAmount * 4
+form-byproduct	oreGanymede	MT.STONES.GanymedeRock , dust.mAmount * 4
+form-byproduct	oreCallisto	MT.STONES.CallistoRock , dust.mAmount * 4
+form-byproduct	oreSaturn	MT.STONES.SaturnRock , dust.mAmount * 4
+form-byproduct	oreRhea	MT.STONES.RheaRock , dust.mAmount * 4
+form-byproduct	oreTitan	MT.STONES.TitanRock , dust.mAmount * 4
+form-byproduct	oreOberon	MT.STONES.OberonRock , dust.mAmount * 4
+form-byproduct	oreIapetus	MT.STONES.IapetusRock , dust.mAmount * 4
+form-byproduct	oreUranus	MT.STONES.UranusRock , dust.mAmount * 4
+form-byproduct	oreTitania	MT.STONES.TitaniaRock , dust.mAmount * 4
+form-byproduct	oreNeptune	MT.STONES.NeptuneRock , dust.mAmount * 4
+form-byproduct	oreTriton	MT.STONES.TritonRock , dust.mAmount * 4
+form-byproduct	orePluto	MT.STONES.PlutoRock , dust.mAmount * 4
+form-byproduct	oreEris	MT.STONES.ErisRock , dust.mAmount * 4
+form-byproduct	oreKepler22b	MT.STONES.Kepler22bRock, dust.mAmount * 4
+form-byproduct	oreHolystone	MT.STONES.Holystone , dust.mAmount * 4
+form-byproduct	oreLivingrock	MT.STONES.Livingrock , dust.mAmount * 4
+form-byproduct	oreDeadrock	MT.STONES.Deadrock , dust.mAmount * 4
+form-byproduct	oreBetweenstone	MT.STONES.Betweenstone , dust.mAmount * 4
+form-byproduct	orePitstone	MT.STONES.Pitstone , dust.mAmount * 4
+form-byproduct	oreUmberstone	MT.STONES.Umber , dust.mAmount * 4
+form-byproduct	oreKomatiite	MT.STONES.Komatiite , dust.mAmount * 4
+form-byproduct	oreBasalt	MT.STONES.Basalt , dust.mAmount * 4
+form-byproduct	oreMarble	MT.STONES.Marble , dust.mAmount * 4
+form-byproduct	oreLimestone	MT.STONES.Limestone , dust.mAmount * 4
+form-byproduct	oreSiltstone	MT.STONES.Siltstone , dust.mAmount * 4
+form-byproduct	oreShale	MT.STONES.Shale , dust.mAmount * 4
+form-byproduct	oreSlate	MT.STONES.Slate , dust.mAmount * 4
+form-byproduct	oreGreenschist	MT.STONES.Greenschist , dust.mAmount * 4
+form-byproduct	oreBlueschist	MT.STONES.Blueschist , dust.mAmount * 4
+form-byproduct	orePinkschist	MT.STONES.Pinkschist , dust.mAmount * 4
+form-byproduct	oreGrayschist	MT.STONES.Grayschist , dust.mAmount * 4
+form-byproduct	oreGneiss	MT.STONES.Gneiss , dust.mAmount * 4
+form-byproduct	oreLightprismarine	MT.PrismarineLight , dust.mAmount * 4
+form-byproduct	oreDarkprismarine	MT.PrismarineDark , dust.mAmount * 4
+form-byproduct	oreKimberlite	MT.STONES.Kimberlite , dust.mAmount * 4
+form-byproduct	oreQuartzite	MT.STONES.Quartzite , dust.mAmount * 4
+form-byproduct	oreNetherrack	MT.Netherrack , dust.mAmount * 4
+form-byproduct	oreNether	MT.Netherrack , dust.mAmount * 2
+form-byproduct	oreEndstone	MT.Endstone , dust.mAmount * 4
+form-byproduct	oreEnd	MT.Endstone , dust.mAmount * 2
+form-byproduct	orePoor	MT.Stone , dust.mAmount * 2
+form-byproduct	oreSmall	MT.Stone , dust.mAmount * 2
+form-byproduct	oreNormal	MT.Stone , dust.mAmount * 2
+form-byproduct	oreRich	MT.Stone , dust.mAmount * 2
+form-byproduct	crushed	MT.Stone , dust.mAmount
+form-byproduct	toolHeadPickaxeGem	ANY.Iron , toolHeadPickaxe.mAmount
+form-byproduct	toolHeadDrill	ANY.Steel , plate.mAmount * 4
+form-byproduct	toolHeadChainsaw	ANY.Steel , plate.mAmount * 4 + ring.mAmount * 2
+form-byproduct	toolHeadWrench	ANY.Steel , ring.mAmount + screw.mAmount * 2
+form-byproduct	crateGtGem	ANY.Wood , U
+form-byproduct	crateGtDust	ANY.Wood , U
+form-byproduct	crateGtIngot	ANY.Wood , U
+form-byproduct	crateGtPlate	ANY.Wood , U
+form-byproduct	crateGtPlateGem	ANY.Wood , U
+form-byproduct	crateGt64Gem	ANY.Wood , U
+form-byproduct	crateGt64Dust	ANY.Wood , U
+form-byproduct	crateGt64Ingot	ANY.Wood , U
+form-byproduct	crateGt64Plate	ANY.Wood , U
+form-byproduct	crateGt64PlateGem	ANY.Wood , U
+form-byproduct	plantGtTwig	ANY.Wood , stick.mAmount
+form-byproduct	arrowGtWood	ANY.Wood , stick.mAmount
+form-byproduct	arrowGtPlastic	ANY.Plastic , stick.mAmount
+form-byproduct	bulletGtSmall	MT.Brass , U9
+form-byproduct	bulletGtMedium	MT.Brass , 2*U9
+form-byproduct	bulletGtLarge	MT.Brass , U3
+form-byproduct	bulletGtSmall	MT.Gunpowder , U9
+form-byproduct	bulletGtMedium	MT.Gunpowder , 2*U9
+form-byproduct	bulletGtLarge	MT.Gunpowder , U3

@@ -48,7 +48,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             ));
             writes.add(DataProvider.saveStable(
                 cache,
-                Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
+                entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
+                    : entry.legacyId() == 10061 ? pipelineEndpointJson()
+                    : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("models/block").resolve(path + ".json")
             ));
@@ -58,6 +60,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("models/item").resolve(path + ".json")
             ));
+        }
+        for (var id : Gt6Blocks.LONG_DISTANCE_FLUID_SEGMENTS.keySet().stream().sorted().toList()) {
+            Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+            writes.add(DataProvider.saveStable(cache, blockstateJson(id), assets.resolve("blockstates").resolve(id.getPath() + ".json")));
+            var model = cubeAllJson();
+            model.getAsJsonObject("textures").addProperty("all", "gt6modern:block/legacy/standalone/iconsets/long_dist_pipe_fluid");
+            writes.add(DataProvider.saveStable(cache, model, assets.resolve("models/block").resolve(id.getPath() + ".json")));
+            writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(id.getPath() + ".json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -70,10 +80,58 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject blockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
         JsonObject variants = new JsonObject();
+        if (id.getPath().equals("machine/fluid_tank/10061")) {
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                JsonObject facing = new JsonObject();
+                facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+                switch (side) {
+                    case "south" -> facing.addProperty("y", 180);
+                    case "west" -> facing.addProperty("y", 270);
+                    case "east" -> facing.addProperty("y", 90);
+                    case "up" -> facing.addProperty("x", 270);
+                    case "down" -> facing.addProperty("x", 90);
+                    default -> { }
+                }
+                variants.add("facing=" + side, facing);
+            }
+            root.add("variants", variants);
+            return root;
+        }
         JsonObject variant = new JsonObject();
         variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
         variants.add("", variant); // default variant applies to every FACING state
         root.add("variants", variants);
+        return root;
+    }
+
+    private static JsonObject pipelineEndpointJson() {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout");
+        JsonObject textures = new JsonObject();
+        for (String side : List.of("front", "back", "side")) {
+            textures.addProperty(side, "gt6modern:block/machine/pipeline_fluid/colored/" + side);
+            textures.addProperty("overlay_" + side, "gt6modern:block/machine/pipeline_fluid/overlay/" + side);
+        }
+        textures.addProperty("particle", "#side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String texture = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
+                face.addProperty("cullface", side);
+                if (!overlay) face.addProperty("tintindex", 0);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
         return root;
     }
 
@@ -101,6 +159,34 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         element.add("faces", faces);
         JsonArray elements = new JsonArray(); elements.add(element);
         JsonObject root = new JsonObject(); root.add("textures", textures); root.add("elements", elements);
+        return root;
+    }
+
+    private static JsonObject cellJson() {
+        JsonObject root = new JsonObject();
+        JsonObject textures = new JsonObject();
+        for (String side : List.of("sides", "top", "bottom", "insides")) {
+            textures.addProperty(side, "gt6modern:block/machine/cell/colored/" + side);
+            textures.addProperty("overlay_" + side, "gt6modern:block/machine/cell/overlay/" + side);
+        }
+        textures.addProperty("particle", "#sides");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        int[][] bounds = {{5,1,6,11,11,10}, {6,1,5,10,11,11}, {6,0,6,10,12,10}};
+        for (int[] box : bounds) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(box[axis]); to.add(box[axis + 3]); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("down", "up", "north", "south", "west", "east")) {
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", side.equals("down") ? "#bottom" : side.equals("up") ? "#top" : "#sides");
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
         return root;
     }
 

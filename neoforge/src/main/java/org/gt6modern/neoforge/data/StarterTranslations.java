@@ -27,6 +27,7 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        addFluidContainerTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
                 translationKey(registration),
@@ -41,6 +42,35 @@ public final class StarterTranslations {
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addFluidContainerTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("death.attack.gt6modern.alcohol", chinese
+            ? "%1$s 死于酒精中毒" : "%1$s died from alcohol poisoning");
+        translations.put("death.attack.gt6modern.caffeine", chinese
+            ? "%1$s 摄入了过量咖啡因" : "%1$s overdosed on caffeine");
+        translations.put("death.attack.gt6modern.dehydration", chinese
+            ? "%1$s 摄入了致命剂量的盐" : "%1$s took more than the deadly dose of Salt");
+        translations.put("death.attack.gt6modern.sugar", chinese
+            ? "%1$s 死于糖尿病" : "%1$s died of Diabetes");
+        translations.put("death.attack.gt6modern.fat", chinese
+            ? "%1$s 心脏病发作了" : "%1$s got a Heart Attack");
+        translations.put("death.attack.gt6modern.exploded", chinese ? "%1$s 炸开了" : "%1$s exploded");
+        translations.put("message.gt6modern.pipeline.is_target", chinese ? "此端点是接收目标" : "Is the target");
+        translations.put("message.gt6modern.pipeline.has_target", chinese ? "已找到目标" : "Has target");
+        translations.put("message.gt6modern.pipeline.no_target", chinese ? "没有已加载的目标" : "Has no loaded target");
+        translations.put("message.gt6modern.pipeline.sender", chinese ? "发送端坐标：X %s，Y %s，Z %s" : "Sender at: X %s Y %s Z %s");
+        translations.put("message.gt6modern.pipeline.target_hint", chinese ? "目标应在：X %s，Y %s，Z %s" : "Target should be around: X %s Y %s Z %s");
+        translations.put("message.gt6modern.barrel.sealed", chinese ? "已密封" : "Sealed");
+        translations.put("message.gt6modern.barrel.normal", chinese ? "普通模式" : "Normal");
+        translations.put("message.gt6modern.barrel.auto_output_enabled", chinese
+            ? "将根据重力与物态填充上下相邻储罐" : "Will fill vertically adjacent tanks depending on gravity and state of matter");
+        translations.put("message.gt6modern.barrel.auto_output_disabled", chinese
+            ? "不会填充上下相邻储罐" : "Will not fill vertically adjacent tanks");
+        translations.put("message.gt6modern.fluid_container.contents", chinese
+            ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
+        translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
     }
 
     private static void addBedrockOreFloorTranslations(

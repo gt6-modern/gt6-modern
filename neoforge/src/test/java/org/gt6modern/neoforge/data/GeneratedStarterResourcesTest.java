@@ -254,9 +254,11 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
+        // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
+        // P12-E07 adds 17 bilingual death/container/barrel/pipeline keys.
+        // P12-E05 Survival M1 adds two machine names, fuel guidance and boiler status.
         // G04 publishes exact layer carrier/rock names and non-overlapping forms.
         int expected = loadJson("/assets/gt6modern/lang/en_us.json").size();
-
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

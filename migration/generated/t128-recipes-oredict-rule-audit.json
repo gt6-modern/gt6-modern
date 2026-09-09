@@ -6,8 +6,8 @@
   "sourceFileSha256": "b56a2e24bff741edb1b029cccb00bf8ce9b5a7c194110723d20831b7ebef76c5",
   "sourceEntryCount": 74,
   "listenerRuleCount": 16,
-  "catalogCallCount": 70,
-  "noCatalogExtractionCount": 4,
+  "catalogCallCount": 74,
+  "noCatalogExtractionCount": 0,
   "runtimeRecipeCount": 0,
   "readySourceEntryCount": 0,
   "legacyExpansionParity": "NOT_ESTABLISHED",
@@ -16,9 +16,9 @@
   "boundary": "Each rule expands once per concrete OreDict registration event. The registered aEvent.mStack, listener order, duplicate registrations and all rule guards remain semantic inputs; the 74 call sites are not a static recipe expansion.",
   "outcome": "No current-main runtime subset is ready: ProcessingRecipe item inputs and outputs are MaterialFormVariant-only, while this surface requires arbitrary registered item/tag identities and several raw vanilla/standalone outputs. D086 parity proof is absent, so every source key remains non-terminal.",
   "catalogClassificationCounts": {
-    "dynamic-argument": 63,
+    "dynamic-argument": 67,
     "loop-context": 7,
-    "not-extracted-addRecipeX": 4
+    "not-extracted-addRecipeX": 0
   },
   "rules": [
     {
@@ -517,8 +517,8 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-107-c20-addrecipex-ae5891fd73bff864",
       "sourceLine": 107,
       "ruleId": "tar-processing",
-      "bucket": "multi-input-extraction-pending",
-      "catalogClassification": "not-extracted-addRecipeX",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
       "ledgerResolution": "UNREVIEWED",
       "readiness": "BLOCKED_NO_PARITY",
       "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make((Item)OP.plantGtFiber.mRegisteredPrefixItems.get(0), 4, W)), ST.make(Items.lead, 2, 0));"
@@ -527,8 +527,8 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-108-c20-addrecipex-8f492a4ef029c2b2",
       "sourceLine": 108,
       "ruleId": "tar-processing",
-      "bucket": "multi-input-extraction-pending",
-      "catalogClassification": "not-extracted-addRecipeX",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
       "ledgerResolution": "UNREVIEWED",
       "readiness": "BLOCKED_NO_PARITY",
       "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make(Items.string, 4, W)), ST.make(Items.lead, 2, 0));"
@@ -557,8 +557,8 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-116-c20-addrecipex-e491c17e0ea20f86",
       "sourceLine": 116,
       "ruleId": "generic-slime-processing",
-      "bucket": "multi-input-extraction-pending",
-      "catalogClassification": "not-extracted-addRecipeX",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
       "ledgerResolution": "UNREVIEWED",
       "readiness": "BLOCKED_NO_PARITY",
       "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make((Item)OP.plantGtFiber.mRegisteredPrefixItems.get(0), 4, W)), ST.make(Items.lead, 2, 0));"
@@ -567,8 +567,8 @@
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_oredict.java-117-c20-addrecipex-5d759a7fe0d2731f",
       "sourceLine": 117,
       "ruleId": "generic-slime-processing",
-      "bucket": "multi-input-extraction-pending",
-      "catalogClassification": "not-extracted-addRecipeX",
+      "bucket": "listener-rule-expansion-pending",
+      "catalogClassification": "dynamic-argument",
       "ledgerResolution": "UNREVIEWED",
       "readiness": "BLOCKED_NO_PARITY",
       "evidence": "RM.Loom .addRecipeX(T, 16, 16, ST.array(ST.tag(3), aEvent.mStack, ST.make(Items.string, 4, W)), ST.make(Items.lead, 2, 0));"
