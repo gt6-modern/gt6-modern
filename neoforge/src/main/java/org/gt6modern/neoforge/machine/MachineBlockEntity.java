@@ -61,6 +61,7 @@ public final class MachineBlockEntity extends BlockEntity {
     private long observedServerTicks;
     private long lastEmittedUnits;
     private SolarPanelState solar;
+    private final SurvivalSteamRuntime survivalSteam;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -100,6 +101,8 @@ public final class MachineBlockEntity extends BlockEntity {
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
+            ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING) {
             basicProcessing = new BasicProcessingMachineRuntime(entry, this::setChanged);
             buffer = basicProcessing.energyBuffer();
@@ -152,6 +155,7 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IItemHandler itemHandler(Direction side) {
+        if (survivalSteam != null) return survivalSteam.items(side, facing());
         if (basicProcessing == null) {
             return null;
         }
@@ -161,6 +165,7 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
             return null;
         }
@@ -174,6 +179,7 @@ public final class MachineBlockEntity extends BlockEntity {
      * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (survivalSteam != null) return survivalSteam.energy();
         if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
@@ -219,6 +225,10 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (survivalSteam != null) {
+            survivalSteam.tick(level, getBlockPos(), facing());
+            return;
+        }
         if (basicProcessing != null) {
             basicProcessing.tick(
                 ProcessingRecipeManager.instance().index(),
@@ -285,6 +295,8 @@ public final class MachineBlockEntity extends BlockEntity {
         return getBlockState().hasProperty(HorizontalDirectionalBlock.FACING)
             ? getBlockState().getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
     }
+
+    SurvivalSteamRuntime survivalSteam() { return survivalSteam; }
 
     static boolean isElectricSolarPanel(MachineCatalogEntry entry) {
         return entry.legacyId() == 10050 || entry.legacyId() == 10051;
@@ -395,6 +407,11 @@ public final class MachineBlockEntity extends BlockEntity {
         CompoundTag machine = new CompoundTag();
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
+        if (survivalSteam != null) {
+            machine.put("survival_steam", survivalSteam.save());
+            tag.put(MACHINE_DATA, machine);
+            return;
+        }
         machine.put(ENERGY, PacketEnergyNbt.write(buffer.snapshot()));
         if (basicProcessing != null) {
             machine.put(BASIC_PROCESSING, basicProcessing.save(registries));
@@ -420,6 +437,21 @@ public final class MachineBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
+        if (survivalSteam != null) {
+            try {
+                require(machine, SCHEMA, Tag.TAG_INT);
+                require(machine, MACHINE_ID, Tag.TAG_STRING);
+                if (!machine.getString(MACHINE_ID).equals(entry.id().toString()))
+                    throw new IllegalArgumentException("foreign machine identity");
+                if (machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
+                    throw new IllegalArgumentException("unsupported machine schema");
+                require(machine, "survival_steam", Tag.TAG_COMPOUND);
+                survivalSteam.load(machine.getCompound("survival_steam"));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt survival steam state for {}: {}", entry.id(), exception.getMessage());
+            }
+            return;
+        }
         int schemaVersion = machine.getInt(SCHEMA);
         if (schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
             LOGGER.warn(
