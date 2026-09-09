@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:dioptase_ore",
-    "gt6modern:deepslate_dioptase_ore"
+    "gt6modern:deepslate_dioptase_ore",
+    "gt6modern:stone_layer_marble__dioptase_ore",
+    "gt6modern:stone_layer_deepslate_marble__dioptase_ore"
   ]
 }

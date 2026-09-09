@@ -2,6 +2,23 @@
   "values": [
     "gt6modern:sphalerite_ore",
     "gt6modern:deepslate_sphalerite_ore",
-    "gt6modern:netherrack_sphalerite_ore"
+    "gt6modern:netherrack_sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_stone__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_andesite__sphalerite_ore",
+    "gt6modern:stone_layer_marble__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_marble__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_granite__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_diorite__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_shale__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_slate__sphalerite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__sphalerite_ore"
   ]
 }

@@ -2,6 +2,23 @@
   "values": [
     "gt6modern:gold_ore",
     "gt6modern:deepslate_gold_ore",
-    "gt6modern:netherrack_gold_ore"
+    "gt6modern:netherrack_gold_ore",
+    "gt6modern:stone_layer_deepslate_stone__gold_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__gold_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__gold_ore",
+    "gt6modern:stone_layer_deepslate_basalt__gold_ore",
+    "gt6modern:stone_layer_andesite__gold_ore",
+    "gt6modern:stone_layer_deepslate_andesite__gold_ore",
+    "gt6modern:stone_layer_deepslate_marble__gold_ore",
+    "gt6modern:stone_layer_deepslate_limestone__gold_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__gold_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__gold_ore",
+    "gt6modern:stone_layer_deepslate_granite__gold_ore",
+    "gt6modern:stone_layer_deepslate_diorite__gold_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__gold_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__gold_ore",
+    "gt6modern:stone_layer_deepslate_shale__gold_ore",
+    "gt6modern:stone_layer_deepslate_slate__gold_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__gold_ore"
   ]
 }

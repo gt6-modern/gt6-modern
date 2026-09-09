@@ -124,6 +124,9 @@ public final class StaticMaterialModelProvider implements DataProvider {
         Set<String> generatedStoneLayerHosts = new HashSet<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+                continue;
+            }
             String hostPath = definition.stoneBlock().path();
             if (!generatedStoneLayerHosts.add(
                     definition.stoneBlock().namespace() + ":" + hostPath)) {
@@ -150,6 +153,24 @@ public final class StaticMaterialModelProvider implements DataProvider {
                     definition.deepslateBlock().path()
                 ))
             ));
+            for (String prefix : java.util.List.of("cobble_", "mossy_")) {
+                writes.add(DataProvider.saveStable(cache,
+                    stoneModel(material, prefix.equals("cobble_")
+                        ? "minecraft:block/cobblestone" : "minecraft:block/mossy_cobblestone"),
+                    blockModelPath(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        "gt6modern", prefix + hostPath))));
+            }
+        }
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            String hostTexture = entry.deepslate() ? "minecraft:block/deepslate" : "minecraft:block/stone";
+            String hostPath = entry.host().path().replaceFirst("^deepslate_", "");
+            String hostColor = entry.host().namespace().equals("minecraft") ? null
+                : StarterMaterialTextureCatalog.profile(registry.require(
+                    org.gt6modern.core.material.MaterialId.gt6Modern(hostPath))).colorHex();
+            writes.add(DataProvider.saveStable(cache,
+                oreModel(registry.require(entry.material()), hostTexture, hostColor),
+                blockModelPath(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    entry.id().namespace(), entry.id().path()))));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
@@ -198,7 +219,10 @@ public final class StaticMaterialModelProvider implements DataProvider {
         org.gt6modern.core.material.Material material,
         boolean deepslate
     ) {
-        String host = deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone";
+        return stoneModel(material, deepslate ? "minecraft:block/deepslate" : "minecraft:block/stone");
+    }
+
+    private static JsonObject stoneModel(org.gt6modern.core.material.Material material, String host) {
         var profile = StarterMaterialTextureCatalog.profile(material);
 
         JsonObject textures = new JsonObject();
@@ -253,6 +277,11 @@ public final class StaticMaterialModelProvider implements DataProvider {
         org.gt6modern.core.material.Material material,
         String host
     ) {
+        return oreModel(material, host, null);
+    }
+
+    private static JsonObject oreModel(org.gt6modern.core.material.Material material,
+        String host, String hostColor) {
         var profile = StarterMaterialTextureCatalog.profile(material);
 
         JsonObject textures = new JsonObject();
@@ -264,7 +293,7 @@ public final class StaticMaterialModelProvider implements DataProvider {
         );
 
         JsonArray elements = new JsonArray();
-        elements.add(cubeElement("#host", null));
+        elements.add(cubeElement("#host", hostColor));
         elements.add(cubeElement("#ore", profile.colorHex()));
 
         JsonObject model = new JsonObject();

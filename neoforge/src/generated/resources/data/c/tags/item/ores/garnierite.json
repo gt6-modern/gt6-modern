@@ -1,6 +1,23 @@
 {
   "values": [
     "gt6modern:garnierite_ore",
-    "gt6modern:deepslate_garnierite_ore"
+    "gt6modern:deepslate_garnierite_ore",
+    "gt6modern:stone_layer_deepslate_stone__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_andesite__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_marble__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_granite__garnierite_ore",
+    "gt6modern:stone_layer_diorite__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_diorite__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_shale__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_slate__garnierite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__garnierite_ore"
   ]
 }

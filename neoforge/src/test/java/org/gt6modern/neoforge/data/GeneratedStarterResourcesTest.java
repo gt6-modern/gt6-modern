@@ -254,7 +254,8 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        int expected = 7_019 + 326 + 1 + 9 + 4 + 16
+        // G04 publishes exact layer carrier/rock names and non-overlapping forms.
+        int expected = 7_019 + 326 + 1 + 9 + 4 + 16 + 5160 + 44 + 22 + 66
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

@@ -45,12 +45,17 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
                     id.getPath().startsWith("deepslate_")
                         ? net.minecraft.tags.BlockTags.DEEPSLATE_ORE_REPLACEABLES
                         : net.minecraft.tags.BlockTags.STONE_ORE_REPLACEABLES;
-                tag(oreReplaceable).add(ResourceKey.create(Registries.BLOCK, id));
+                if (!id.getPath().startsWith("cobble_") && !id.getPath().startsWith("mossy_")) {
+                    tag(oreReplaceable).add(ResourceKey.create(Registries.BLOCK, id));
+                }
                 tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
                     .add(ResourceKey.create(Registries.BLOCK, id));
                 tag(net.minecraft.tags.BlockTags.NEEDS_STONE_TOOL)
                     .add(ResourceKey.create(Registries.BLOCK, id));
             });
+        org.gt6modern.neoforge.registration.Gt6Blocks.stoneLayerOreBlocks()
+            .forEach((id, block) -> tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ResourceKey.create(Registries.BLOCK, id)));
         // T127G-W-F2b (D105): legacy BlockDiggable uses the shovel tool family.
         org.gt6modern.neoforge.registration.Gt6Blocks.coloredClayPitBlocks()
             .forEach((id, block) -> tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)

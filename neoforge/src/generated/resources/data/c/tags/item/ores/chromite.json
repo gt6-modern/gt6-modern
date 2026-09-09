@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:chromite_ore",
-    "gt6modern:deepslate_chromite_ore"
+    "gt6modern:deepslate_chromite_ore",
+    "gt6modern:stone_layer_basalt__chromite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__chromite_ore"
   ]
 }

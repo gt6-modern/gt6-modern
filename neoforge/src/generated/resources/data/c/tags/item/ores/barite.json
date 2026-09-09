@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:barite_ore",
-    "gt6modern:deepslate_barite_ore"
+    "gt6modern:deepslate_barite_ore",
+    "gt6modern:stone_layer_quartzite__barite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__barite_ore"
   ]
 }

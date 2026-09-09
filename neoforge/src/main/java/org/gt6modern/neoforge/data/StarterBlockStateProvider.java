@@ -135,6 +135,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
             }
         }
+        Gt6Blocks.stoneLayerOreBlocks().forEach((id, block) -> staticMaterialOre(id, block.get()));
         // T127G task 7 (D093): stone-layer blockstates + items (models come
         // from StaticMaterialModelProvider's tinted host cubes).
         Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> simpleBlockWithItem(

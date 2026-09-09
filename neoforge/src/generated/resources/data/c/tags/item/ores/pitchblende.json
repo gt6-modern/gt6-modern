@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:pitchblende_ore",
     "gt6modern:deepslate_pitchblende_ore",
-    "gt6modern:netherrack_pitchblende_ore"
+    "gt6modern:netherrack_pitchblende_ore",
+    "gt6modern:stone_layer_granite_red__pitchblende_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__pitchblende_ore"
   ]
 }

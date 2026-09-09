@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:orange_sapphire_ore",
-    "gt6modern:deepslate_orange_sapphire_ore"
+    "gt6modern:deepslate_orange_sapphire_ore",
+    "gt6modern:stone_layer_diorite__orange_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_diorite__orange_sapphire_ore"
   ]
 }

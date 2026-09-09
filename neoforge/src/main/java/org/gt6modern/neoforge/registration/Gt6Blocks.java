@@ -119,6 +119,8 @@ public final class Gt6Blocks {
     // (8 rocks x stone/deepslate hosts).
     private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_BLOCKS =
         registerStoneLayerBlocks();
+    private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_ORE_BLOCKS =
+        registerStoneLayerOreBlocks();
     // T127G task 9 (D096): the fluid-spring body blocks (one LiquidBlock
     // per GT-owned spring fluid; the lava spring uses the vanilla block).
     private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
@@ -261,6 +263,10 @@ public final class Gt6Blocks {
         return STONE_LAYER_BLOCKS;
     }
 
+    public static Map<ResourceLocation, Supplier<Block>> stoneLayerOreBlocks() {
+        return STONE_LAYER_ORE_BLOCKS;
+    }
+
     /**
      * T127G task 9 (D096): the fluid-spring body block of a spring fluid
      * identity, or null for non-GT identities (the vanilla lava spring
@@ -371,6 +377,7 @@ public final class Gt6Blocks {
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
         ids.addAll(MACHINE_BLOCKS.keySet());
         ids.addAll(STONE_LAYER_BLOCKS.keySet());
+        ids.addAll(STONE_LAYER_ORE_BLOCKS.keySet());
         ids.addAll(DECOR_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
@@ -837,6 +844,9 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+                continue;
+            }
             registerStoneLayerBlock(
                 blocks, ResourceLocation.fromNamespaceAndPath(
                     definition.stoneBlock().namespace(), definition.stoneBlock().path()
@@ -848,6 +858,10 @@ public final class Gt6Blocks {
                     definition.deepslateBlock().path()
                 )
             );
+            for (String prefix : java.util.List.of("cobble_", "mossy_")) {
+                registerStoneLayerBlock(blocks, ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", prefix + definition.stoneBlock().path()));
+            }
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -867,6 +881,17 @@ public final class Gt6Blocks {
                 .sound(SoundType.STONE)
         );
         blocks.put(id, block);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerStoneLayerOreBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            var id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path());
+            var block = Gt6Registries.BLOCKS.registerSimpleBlock(id.getPath(),
+                BlockBehaviour.Properties.of().strength(3.0F, 3.0F).sound(SoundType.STONE));
+            blocks.put(id, block);
+        }
+        return Collections.unmodifiableMap(blocks);
     }
 
     /**
@@ -1268,9 +1293,17 @@ public final class Gt6Blocks {
         // complete host-aware ore registry to 920 blocks. P12-F02 then promotes
         // Kaolinite, Alumina, Arsenic and Aluminium Hydroxide to reviewed ore
         // byproducts with ORE_FORMS, adding two host carriers each (+8).
-        if (ORE_BLOCKS.size() != 928) {
+        var expectedOreIds = new java.util.HashSet<ResourceLocation>();
+        for (var family : StarterOreBlockFamilies.entries()) {
+            expectedOreIds.add(family.stoneId());
+            expectedOreIds.add(family.deepslateId());
+            expectedOreIds.addAll(family.smallOreIds());
+            if (family.hasNetherrackOre()) expectedOreIds.add(family.netherrackOreId());
+            if (family.hasEndStoneOre()) expectedOreIds.add(family.endStoneOreId());
+        }
+        if (!ORE_BLOCKS.keySet().equals(expectedOreIds)) {
             throw new IllegalStateException(
-                "Expected 928 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Host-aware ore Blocks do not match the declared carrier families"
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {
@@ -1291,9 +1324,20 @@ public final class Gt6Blocks {
             }
         });
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
-        if (STONE_LAYER_BLOCKS.size() != 16) {
+        long expectedStoneLayerBlocks =
+            org.gt6modern.core.worldgen.OverworldStoneLayers.layers().stream()
+                .flatMap(layer -> java.util.stream.Stream.of(
+                    layer.stoneBlock(), layer.deepslateBlock(),
+                    new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
+                        "cobble_" + layer.stoneBlock().path()),
+                    new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
+                        "mossy_" + layer.stoneBlock().path())))
+                .filter(id -> id.namespace().equals("gt6modern"))
+                .distinct().count();
+        if (STONE_LAYER_BLOCKS.size() != expectedStoneLayerBlocks) {
             throw new IllegalStateException(
-                "Expected 16 stone-layer Blocks, found " + STONE_LAYER_BLOCKS.size()
+                "Expected " + expectedStoneLayerBlocks + " stone-layer Blocks, found "
+                    + STONE_LAYER_BLOCKS.size()
             );
         }
         // T127G task 9 (D096): 6 GT-owned spring body fluids (four oils,

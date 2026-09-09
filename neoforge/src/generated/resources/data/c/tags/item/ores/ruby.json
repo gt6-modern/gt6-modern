@@ -1,6 +1,23 @@
 {
   "values": [
     "gt6modern:ruby_ore",
-    "gt6modern:deepslate_ruby_ore"
+    "gt6modern:deepslate_ruby_ore",
+    "gt6modern:stone_layer_deepslate_stone__ruby_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__ruby_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__ruby_ore",
+    "gt6modern:stone_layer_deepslate_basalt__ruby_ore",
+    "gt6modern:stone_layer_deepslate_andesite__ruby_ore",
+    "gt6modern:stone_layer_deepslate_marble__ruby_ore",
+    "gt6modern:stone_layer_deepslate_limestone__ruby_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__ruby_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__ruby_ore",
+    "gt6modern:stone_layer_deepslate_granite__ruby_ore",
+    "gt6modern:stone_layer_diorite__ruby_ore",
+    "gt6modern:stone_layer_deepslate_diorite__ruby_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__ruby_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__ruby_ore",
+    "gt6modern:stone_layer_deepslate_shale__ruby_ore",
+    "gt6modern:stone_layer_deepslate_slate__ruby_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__ruby_ore"
   ]
 }

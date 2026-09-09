@@ -9,6 +9,7 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GeneratedItemTagsTest {
@@ -34,7 +35,17 @@ class GeneratedItemTagsTest {
                         .entries().stream().anyMatch(family -> family.hasNetherrackOre()
                             && family.material().id().equals(
                                 entry.registration().variant().materialId()));
-                assertEquals((oreTag ? 2 : 1) + (netherrackCarrier ? 1 : 0), values.size(), resource);
+                List<String> layerCarriers = oreTag
+                    ? org.gt6modern.core.worldgen.StoneLayerOreHosts.entries().stream()
+                        .filter(carrier -> !carrier.small() && carrier.material().equals(
+                            entry.registration().variant().materialId()))
+                        .map(carrier -> carrier.id().toString()).toList()
+                    : List.of();
+                int ordinaryCount = (oreTag ? 2 : 1) + (netherrackCarrier ? 1 : 0);
+                assertEquals(ordinaryCount + layerCarriers.size(), values.size(), resource);
+                for (int index = 0; index < layerCarriers.size(); index++) {
+                    assertEquals(layerCarriers.get(index), values.get(ordinaryCount + index).getAsString(), resource);
+                }
                 assertEquals(
                     entry.registration().itemId().toString(),
                     values.get(0).getAsString(),

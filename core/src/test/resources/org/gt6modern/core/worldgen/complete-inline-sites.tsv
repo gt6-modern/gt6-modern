@@ -1,0 +1,124 @@
+# source-line\tparent-layer-line\tmaterial\tdivisor\tlegacy-min\tlegacy-max\tindicators\tbiomes\texplicit-target
+134	133	gt6modern:peridot	64	32	64	true		-
+139	138	gt6modern:nikolite	32	0	20	true		-
+163	162	gt6modern:emerald	48	16	60	false	MOUNTAINS	emerald_ore
+164	162	gt6modern:diamond	128	8	24	false		diamond_ore
+165	162	gt6modern:lapis	48	16	48	false		lapis_ore
+166	162	gt6modern:redstone	32	8	24	false		redstone_ore
+167	162	gt6modern:cinnabar	128	8	24	false		-
+168	162	gt6modern:gold	64	8	32	false		gold_ore
+169	162	gt6modern:gold	32	33	64	false	MESA	gold_ore
+170	162	gt6modern:copper	16	20	50	false	MESA,DESERT,SAVANNA	-
+171	162	gt6modern:iron	16	40	80	false		iron_ore
+172	162	gt6modern:coal	8	60	100	false		coal_ore
+173	162	gt6modern:stone	48	0	255	false		monster_egg
+174	162	gt6modern:salt	32	50	80	false		-
+180	179	gt6modern:hematite	6	30	70	true		-
+181	179	gt6modern:red_jasper	64	32	64	true	MOUNTAINS	-
+182	179	gt6modern:blue_jasper	64	32	64	true	FROZEN	-
+183	179	gt6modern:green_jasper	64	32	64	true	DESERT	-
+184	179	gt6modern:yellow_jasper	64	32	64	true	SAVANNA	-
+185	179	gt6modern:rainforest_jasper	64	32	64	true	JUNGLE	-
+186	179	gt6modern:ocean_jasper	64	32	64	true	OCEAN_BEACH	-
+187	179	gt6modern:tiger_eye	64	32	64	true	TAIGA	-
+188	179	gt6modern:cat_s_eye	64	32	64	true	SWAMP	-
+189	179	gt6modern:dragon_eye	64	32	64	true	PLAINS	-
+190	179	gt6modern:hawk_s_eye	64	32	64	true	RIVER_LAKE	-
+191	179	gt6modern:black_eye	64	32	64	true	MESA	-
+192	179	gt6modern:tiger_iron	64	32	64	true	SHROOM	-
+218	217	gt6modern:magnesium_carbonate	16	20	50	true		-
+219	217	gt6modern:cinnabar	12	0	32	true		-
+220	217	gt6modern:redstone	8	0	30	true		-
+221	217	gt6modern:pyrite	12	0	30	true		-
+226	225	gt6modern:diamond	48	0	12	true		-
+227	225	gt6modern:spinel	48	24	48	true	MOUNTAINS	-
+228	225	gt6modern:balas_ruby	48	24	48	true	JUNGLE	-
+238	237	gt6modern:asbestos	16	16	48	true		-
+239	237	gt6modern:white_fluorite	16	0	48	true		-
+240	237	gt6modern:sulfur	8	0	32	true		-
+243	242	gt6modern:bastnasite	24	24	32	true		-
+244	242	gt6modern:monazite	32	24	32	true		-
+245	242	gt6modern:pyrolusite	8	16	48	true		-
+248	247	gt6modern:peridot	32	0	32	true		-
+249	247	gt6modern:uvarovite	32	8	40	true		-
+250	247	gt6modern:grossular	32	16	48	true		-
+251	247	gt6modern:chromite	8	32	64	true		-
+262	261	gt6modern:bromargyrite	8	0	32	true		-
+265	264	gt6modern:gold	12	0	32	true		-
+266	264	gt6modern:gold	8	33	64	true	MESA	-
+285	284	gt6modern:cassiterite	16	20	80	true		-
+286	284	gt6modern:dioptase	64	24	48	true	MOUNTAINS	-
+289	288	gt6modern:cassiterite	16	20	80	true		-
+290	288	gt6modern:stannite	16	38	82	true		-
+291	288	gt6modern:kesterite	16	38	82	true		-
+292	288	gt6modern:sphalerite	8	10	30	true		-
+293	288	gt6modern:chalcopyrite	8	0	20	true		-
+294	288	gt6modern:pyrite	12	0	30	true		-
+300	299	gt6modern:bone	8	30	60	true		-
+308	307	gt6modern:salt	8	40	80	true		-
+311	310	gt6modern:stibnite	24	10	30	true		-
+312	310	gt6modern:galena	8	30	120	true		-
+313	310	gt6modern:lead	16	50	70	true		-
+316	315	gt6modern:pyrite	16	0	30	true		-
+317	315	gt6modern:arsenopyrite	16	0	20	true		-
+318	315	gt6modern:galena	8	5	25	true		-
+319	315	gt6modern:galena	8	80	120	true		-
+320	315	gt6modern:wulfenite	32	30	45	true		-
+321	315	gt6modern:powellite	32	35	50	true		-
+322	315	gt6modern:molybdenite	128	30	50	true		-
+323	315	gt6modern:tetrahedrite	8	40	80	true		-
+324	315	gt6modern:copper	16	40	80	true		-
+327	326	gt6modern:scheelite	64	0	16	true		-
+328	326	gt6modern:wolframite	64	0	16	true		-
+329	326	gt6modern:ferberite	64	0	16	true		-
+330	326	gt6modern:huebnerite	64	0	16	true		-
+331	326	gt6modern:tungstate	64	0	16	true		-
+332	326	gt6modern:yellow_limonite	8	16	48	true		-
+333	326	gt6modern:brown_limonite	8	32	64	true		-
+334	326	gt6modern:malachite	12	16	64	true		-
+335	326	gt6modern:azurite	24	16	64	true		-
+345	344	gt6modern:cooperite	32	0	16	true		-
+346	344	gt6modern:sperrylite	32	0	16	true		-
+347	344	gt6modern:iridium	64	0	8	true		-
+348	344	gt6modern:emerald	64	24	48	true	MOUNTAINS	-
+349	344	gt6modern:aquamarine	64	8	32	true	OCEAN_BEACH	-
+350	344	gt6modern:morganite	64	24	48	true	JUNGLE	-
+351	344	gt6modern:heliodor	64	24	48	true	DESERT	-
+352	344	gt6modern:goshenite	64	24	48	true	FROZEN	-
+353	344	gt6modern:bixbite	64	24	48	true	SAVANNA	-
+354	344	gt6modern:maxixe	64	24	48	true	TAIGA	-
+360	359	gt6modern:pitchblende	32	0	18	true		-
+361	359	gt6modern:uraninite	32	0	16	true		-
+362	359	gt6modern:tantalite	64	30	40	true		-
+363	359	gt6modern:columbite	64	30	40	true		-
+364	359	gt6modern:coltan	16	20	50	true		-
+374	373	gt6modern:blue_topaz	64	8	32	true	OCEAN_BEACH	-
+375	373	gt6modern:topaz	64	24	48	true	FROZEN	-
+378	377	gt6modern:apatite	8	32	64	true		-
+379	377	gt6modern:phosphate	24	36	60	true		-
+380	377	gt6modern:phosphorite	24	40	56	true		-
+381	377	gt6modern:red_phosphorus	24	44	52	true		-
+388	387	gt6modern:sapphire	64	24	48	true	FROZEN	-
+389	387	gt6modern:green_sapphire	64	24	48	true	JUNGLE	-
+390	387	gt6modern:yellow_sapphire	64	24	48	true	MOUNTAINS	-
+391	387	gt6modern:orange_sapphire	64	24	48	true	SAVANNA	-
+392	387	gt6modern:blue_sapphire	64	8	32	true	OCEAN_BEACH	-
+393	387	gt6modern:purple_sapphire	64	24	48	true	TAIGA	-
+394	387	gt6modern:ruby	64	24	48	true	DESERT	-
+397	396	gt6modern:garnierite	8	16	48	true		-
+398	396	gt6modern:pentlandite	8	24	56	true		-
+399	396	gt6modern:cobaltite	8	32	64	true		-
+400	396	gt6modern:craponite	64	24	48	true	JUNGLE	-
+401	396	gt6modern:amethyst	64	24	48	true	TAIGA	-
+402	396	gt6modern:alexandrite	64	24	48	true	JUNGLE	-
+413	412	gt6modern:graphite	8	0	64	true		-
+414	412	gt6modern:asbestos	8	0	48	true		-
+426	425	gt6modern:andradite	32	8	40	true		-
+427	425	gt6modern:almandine	32	16	48	true		-
+432	431	gt6modern:spessartine	32	8	40	true		-
+433	431	gt6modern:pyrope	32	16	48	true		-
+459	458	gt6modern:niter	6	40	70	true	DESERT	-
+462	461	gt6modern:niter	6	40	70	true	DESERT	-
+465	464	gt6modern:niter	6	40	70	true	DESERT	-
+473	472	gt6modern:certus_quartz	16	16	48	true		-
+474	472	gt6modern:barite	32	0	32	true		-

@@ -2,6 +2,23 @@
   "values": [
     "gt6modern:cooperite_ore",
     "gt6modern:deepslate_cooperite_ore",
-    "gt6modern:netherrack_cooperite_ore"
+    "gt6modern:netherrack_cooperite_ore",
+    "gt6modern:stone_layer_deepslate_stone__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_andesite__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_marble__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__cooperite_ore",
+    "gt6modern:stone_layer_granite_black__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_granite__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_diorite__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_shale__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_slate__cooperite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__cooperite_ore"
   ]
 }

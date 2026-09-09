@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:tiger_iron_ore",
-    "gt6modern:deepslate_tiger_iron_ore"
+    "gt6modern:deepslate_tiger_iron_ore",
+    "gt6modern:stone_layer_stone__tiger_iron_ore",
+    "gt6modern:stone_layer_deepslate_stone__tiger_iron_ore"
   ]
 }

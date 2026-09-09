@@ -1,6 +1,24 @@
 {
   "values": [
     "gt6modern:peridot_ore",
-    "gt6modern:deepslate_peridot_ore"
+    "gt6modern:deepslate_peridot_ore",
+    "gt6modern:stone_layer_stone__peridot_ore",
+    "gt6modern:stone_layer_deepslate_stone__peridot_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__peridot_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__peridot_ore",
+    "gt6modern:stone_layer_basalt__peridot_ore",
+    "gt6modern:stone_layer_deepslate_basalt__peridot_ore",
+    "gt6modern:stone_layer_deepslate_andesite__peridot_ore",
+    "gt6modern:stone_layer_deepslate_marble__peridot_ore",
+    "gt6modern:stone_layer_deepslate_limestone__peridot_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__peridot_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__peridot_ore",
+    "gt6modern:stone_layer_deepslate_granite__peridot_ore",
+    "gt6modern:stone_layer_deepslate_diorite__peridot_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__peridot_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__peridot_ore",
+    "gt6modern:stone_layer_deepslate_shale__peridot_ore",
+    "gt6modern:stone_layer_deepslate_slate__peridot_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__peridot_ore"
   ]
 }

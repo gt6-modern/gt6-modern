@@ -1,6 +1,23 @@
 {
   "values": [
     "gt6modern:topaz_ore",
-    "gt6modern:deepslate_topaz_ore"
+    "gt6modern:deepslate_topaz_ore",
+    "gt6modern:stone_layer_deepslate_stone__topaz_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_basalt__topaz_ore",
+    "gt6modern:stone_layer_deepslate_andesite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_marble__topaz_ore",
+    "gt6modern:stone_layer_deepslate_limestone__topaz_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__topaz_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__topaz_ore",
+    "gt6modern:stone_layer_granite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_granite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_diorite__topaz_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__topaz_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__topaz_ore",
+    "gt6modern:stone_layer_deepslate_shale__topaz_ore",
+    "gt6modern:stone_layer_deepslate_slate__topaz_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__topaz_ore"
   ]
 }

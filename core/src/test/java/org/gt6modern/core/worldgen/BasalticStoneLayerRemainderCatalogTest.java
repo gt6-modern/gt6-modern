@@ -83,7 +83,7 @@ class BasalticStoneLayerRemainderCatalogTest {
         for (String missing : List.of(
             "gabbro", "komatiite", "kimberlite"
         )) {
-            assertFalse(has(materials, missing), () -> "unexpected ready material: " + missing);
+            assertTrue(has(materials, missing), () -> "missing migrated material: " + missing);
         }
         for (String readySite : List.of(
             "magnesium_carbonate", "cinnabar", "redstone", "pyrite", "diamond", "white_fluorite"

@@ -63,7 +63,8 @@ class Gt6BlocksTest {
         // The merged reviewed slices produce 122 alternate-host families and
         // 920 total host-aware ore blocks after the three colour Jasper families;
         // P12-F02 adds eight carriers for four reviewed ORE_FORMS byproducts.
-        assertEquals(928, Gt6Blocks.oreBlocks().size());
+        // G04 adds eleven ORE_FORMS materials, each with the ordinary two-host pair.
+        assertEquals(928 + 11 * 2, Gt6Blocks.oreBlocks().size());
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -270,7 +271,7 @@ class Gt6BlocksTest {
         // dedicated tree saplings on top (3_339 + 9).
         // P12-F02 adds eight self-dropping ore carriers for its four
         // newly reviewed ORE_FORMS byproducts.
-        assertEquals(3_540 + 9, Gt6Blocks.selfDroppingBlockIds().size());
+        assertEquals(3_540 + 9 + 5_160 + 44 + 22, Gt6Blocks.selfDroppingBlockIds().size());
         for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
@@ -284,7 +285,8 @@ class Gt6BlocksTest {
         // without BlockItems and do not self-drop (LiquidBlock family).
         assertEquals(6, Gt6Blocks.fluidBodyBlockCount());
         // T127G task 7 (D093): the Overworld stone-layer family.
-        assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());
+        assertEquals(15 * 4, Gt6Blocks.stoneLayerBlocks().size());
+        assertEquals(5160, Gt6Blocks.stoneLayerOreBlocks().size());
         for (String path : new String[] {
             "basalt", "deepslate_basalt", "andesite", "marble", "limestone",
             "granite_black", "granite_red", "granite", "diorite",

@@ -4,6 +4,23 @@
     "gt6modern:deepslate_small_hematite_ore",
     "gt6modern:gravel_small_hematite_ore",
     "gt6modern:sand_small_hematite_ore",
-    "gt6modern:netherrack_small_hematite_ore"
+    "gt6modern:netherrack_small_hematite_ore",
+    "gt6modern:stone_layer_stone__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_stone__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__hematite_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__hematite_small_ore"
   ]
 }

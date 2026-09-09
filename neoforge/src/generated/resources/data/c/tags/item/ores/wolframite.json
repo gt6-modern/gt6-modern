@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:wolframite_ore",
     "gt6modern:deepslate_wolframite_ore",
-    "gt6modern:netherrack_wolframite_ore"
+    "gt6modern:netherrack_wolframite_ore",
+    "gt6modern:stone_layer_limestone__wolframite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__wolframite_ore"
   ]
 }
