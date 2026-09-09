@@ -61,7 +61,17 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     )
                 );
             });
+        // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
+        // blockstate + item model here, while FormOreHostModelProvider owns
+        // the host-aware ore block model (D136 untinted mask).
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
+            if (FormOreHostCatalog.isFormOreBlock(id.getPath())) {
+                simpleBlockWithItem(
+                    block.get(),
+                    new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
+                );
+                return;
+            }
             // P12-H02 C1-first (T-H02-17): form blocks with a direct legacy
             // METALLIC shape match use the exact imported CC0 texture; the
             // remaining forms keep the iron placeholder until their batch.
@@ -75,8 +85,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                         : mcLoc("block/iron_block")
                 )
             );
-        });
-        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
+        });        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
         ));
         // T127G-W-F2b (D105): exact imported legacy clay textures.
