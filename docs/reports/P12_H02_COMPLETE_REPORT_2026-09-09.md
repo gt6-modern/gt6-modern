@@ -2,9 +2,10 @@
 
 ### Task
 
-P12-H02 — 完整材料、形态、物品与通用方块呈现。最终集成基线为
-`f08558edd8b50058f5027b22d831cc06a5a81b9a`，发布分支为
-`agent/codex/ten-h02-complete`。本文中的完成指 Codex 实现、自动测试、独立源码审查和实际客户端门完成，不代表已合并、发布或获得用户审美验收。
+P12-H02 — 完整材料、形态、物品与通用方块呈现。当前集成目标为
+`038e3212f0eb94bb8fef6ec02abbc28131311c41`，H02已验证head为
+`cb53bf35d4b25fdac6ae880322b2be1647d9b158`，发布分支为
+`agent/codex/ten-h02-complete`，已发布为 PR #205。本文中的完成指 Codex 实现、自动测试、独立源码审查和实际客户端门完成，不代表已合并或获得用户审美验收。
 
 ### Changed
 
@@ -32,7 +33,7 @@ P12-H02 — 完整材料、形态、物品与通用方块呈现。最终集成�
 
 ### Intentional differences
 
-D141 记录现代语义模板边界：外部模组拥有原图的形态使用明确的现代模板；无 GT 自有表面的外部矿物 host 使用中性 stone-host；薄连接器使用体积模型，源未注册的 cableGt16 使用全直径模板。未知但语法有效的工具材质显示 magenta NONE fallback，不修改保存状态或赋予能力。
+D142 记录现代语义模板边界：外部模组拥有原图的形态使用明确的现代模板；无 GT 自有表面的外部矿物 host 使用中性 stone-host；薄连接器使用体积模型，源未注册的 cableGt16 使用全直径模板。未知但语法有效的工具材质显示 magenta NONE fallback，不修改保存状态或赋予能力。
 
 ### Validation
 
@@ -40,11 +41,11 @@ D141 记录现代语义模板边界：外部模组拥有原图的形态使用明
 - owner palette 与既有七色 creative palette 共 4/4 通过；四个木 slab 旋转资源门通过。正式 runData 两轮第二轮 `written0/removed0`，桶模型 681 项全部由动态 fluid-container loader 生成。
 - 当前 main 冻结源码的实际客户端完成 40 个 item family、39 个 block family、七个 tool state、两个 coin state、九个 fluid carrier、五个 filled bucket 与一个 empty bucket，以及两次 F3+T reload；清除 coin display 遮挡后所有桶均为标准轮廓且颜色可辨。客户端正常保存并停止。
 - root 对完整源码、两处 current-main 合并冲突、流体/creative 窄增量及最终 oracle 差异定向审查均为 0 Critical / 0 Important。
-- 最终 current-main R5 正式 `generateReviewedContent` 成功，完整 `test build` 成功：408 suites、**1564 tests / failures0 / errors0 / skipped0**（core 656、NeoForge 670、migration 235、localization 3）。正式生成仅更新 reconciliation、localization QA 与 reviewed-content manifest 三份派生文件；视觉清单正式 derive/check 无差异。
+- 原H02 current-main R5正式 `generateReviewedContent` 成功，完整 `test build` 成功：408 suites、**1564 tests / failures0 / errors0 / skipped0**（core 656、NeoForge 670、migration 235、localization 3）。与E05 main `038e3212f`三方集成后，reviewed生成第二轮字节稳定、三项formal verify GREEN、runData第二轮`written0`，fresh完整门为408 suites、**1572 tests / failures0 / errors0 / skipped0**。正式生成仅更新reconciliation、localization QA与reviewed-content manifest三份派生文件；runData除内部`.cache`外仅更新`zh_cn`覆盖文件，模型/纹理无漂移，故不重复实际客户端门。
 
 ### Documentation updated
 
-新增 D141，更新 `LEGACY_MAPPING.md`、`PARITY_MATRIX.md`、本报告及
+新增 D142，更新 `LEGACY_MAPPING.md`、`PARITY_MATRIX.md`、本报告及
 `docs/topics/MATERIAL_PRESENTATION.md`；最终认领与 Phase 12 状态只标记 H02，不修改另一 owner 的 #203 认领行，也不宣称 F04/F05/E04 包完成。
 
 ### Risks / TODO
@@ -58,4 +59,4 @@ Codex 的自动测试与实际客户端观察不代替用户对美术观感的�
 
 ### Next task
 
-停止扩展 H02；由 root 完成最终提交、推送和 PR，等待用户/外部审查。
+停止扩展 H02；由 root 更新 PR #205 的 current-main 集成结果并等待外部审查，不自行合并。

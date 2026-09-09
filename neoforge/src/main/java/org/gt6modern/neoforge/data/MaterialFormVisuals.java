@@ -7,7 +7,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.content.FormCatalogEntry;
 
-/** Exact OP texture aliases plus the explicit D141 external-prefix adaptations. */
+/** Exact OP texture aliases plus the explicit D142 external-prefix adaptations. */
 public final class MaterialFormVisuals {
     private MaterialFormVisuals() {
     }
@@ -104,7 +104,7 @@ public final class MaterialFormVisuals {
             case "oreBedrock" -> "bedrock";
             case "oreDeepslate" -> "deepslate";
             case "oreBlackstone" -> "blackstone";
-            // D141: external planet/stone hosts have no GT-owned image. The
+            // D142: external planet/stone hosts have no GT-owned image. The
             // neutral stone host is an explicit adaptation, not an exact import.
             default -> "stone";
         };
@@ -125,7 +125,7 @@ public final class MaterialFormVisuals {
         if (legacy.startsWith("pipeRestrictive")) return legacy.replace("pipeRestrictive", "pipe");
         return switch (legacy) {
             case "dustImpure", "dustPure", "dustRefined" -> "dust";
-            // D141: external prefixes have no GT materialicon. Keep each
+            // D142: external prefixes have no GT materialicon. Keep each
             // identity and material tint, with the closest semantic shape.
             case "chunk", "clump", "cluster", "pebbles", "rubble", "rawOreChunk", "gemOre" -> "oreRaw";
             case "dirtyGravel" -> "crushed";
