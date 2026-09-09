@@ -61,9 +61,21 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     )
                 );
             });
-        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
-            block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
-        ));
+        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
+            // P12-H02 C1-first (T-H02-17): form blocks with a direct legacy
+            // METALLIC shape match use the exact imported CC0 texture; the
+            // remaining forms keep the iron placeholder until their batch.
+            String texture = FormBlockShapeCatalog.legacyShapeTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    texture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(texture)
+                        : mcLoc("block/iron_block")
+                )
+            );
+        });
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
         ));
