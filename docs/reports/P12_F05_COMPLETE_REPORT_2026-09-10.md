@@ -165,9 +165,28 @@ official material-rule-source generator twice with a zero-write second pass.
 Fresh validation produced 526 suites / 1,824 tests / 0 failures / 0 errors /
 0 skipped, followed by a successful full build with 55/55 actionable tasks
 executed. The two actual vanilla Apple/Beef GameTests passed 2/2; the separate
-Loom selector 10 domain unit passed 1/1. The final delta relative to b49 has
+Loom selector 10 domain unit passed 1/1. Before the Sluice restoration, the delta relative to b49 had
 772 added paths, 62 modified paths and zero deleted paths; its generated-path
 inventory contains 679 paths.
+
+The final generated-tree review found that earlier upstream merges had retained
+the single-water Sluice implementation while deleting its generated recipes.
+This follow-up restores the already reviewed four-water behavior from PR #202,
+limited to three source/test files and 64 generated recipes. The fixed legacy
+reference is `Loader_Recipes_Ores.java` L417-420 and `FL.java` L689.
+The unchanged affected core suite first reproduced three failures in 21 tests,
+then passed after the restoration. The affected NeoForge serialization and
+generated-resource tests passed, followed by `build -x test` with 40/40 tasks
+executed. Both final runData rounds produced identical 44,005-path hash
+inventories; the second wrote and removed zero files. All 16 obsolete IDs are
+absent and all 64 water-qualified IDs are present. Canonical visual verification
+remained successful. The earlier 1,824-test full pass is retained as baseline
+evidence; it was not rerun after this bounded restoration.
+
+The final publication delta relative to b49 is 836 added paths, 65 modified
+paths and zero deleted paths; 743 paths are generated resources. The Sluice
+validation archive SHA256 is
+`749a0bcb71b6db4152a0cab5ac52a786f2643fdd2fc353303a7ed9f66d1ee193`.
 
 ## Review
 
@@ -199,7 +218,8 @@ The publication base first advanced to
 prep preserved the exact 53ec decision bytes, prepended only D137, retained its
 `docs/PARITY_MATRIX.md` update and all 16 old sluice-recipe deletions. Main then
 advanced to b49 through H02 visual consolidation. The final three-way candidate
-preserves both sides; generated assets come from the formal generators and
+preserves both sides and restores the lost four-water Sluice source described
+above; generated assets come from the formal generators and
 canonical visual derivation rather than manual conflict selection. Root owns
 publication and PR #206 remains unmerged.
 Submit the frozen A/M/D delta and this report for root's final review. Do not
