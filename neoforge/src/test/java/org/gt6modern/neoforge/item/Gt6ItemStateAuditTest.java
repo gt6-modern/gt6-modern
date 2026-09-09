@@ -26,7 +26,8 @@ class Gt6ItemStateAuditTest {
         // P12-F02 makes dust_div72 available for all 326 component-backed
         // material profiles and adds the direct Cinnabar gem output; every
         // added item remains stateless.
-        assertEquals(7_308 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // P12-E07 adds four stateless long-distance fluid-pipeline segment items.
+        assertEquals(7_312 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -41,7 +42,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(2_299, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
-        assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
+        assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
         assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));

@@ -398,7 +398,7 @@ class OreProcessingRuleCatalogTest {
         assertEquals(List.of("copper", "cobaltite", "gold"), outputMaterials(normal));
         assertEquals(List.of(10_000, 1_000, 1_000), normal.outputChances());
         assertEquals(
-            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 126)),
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 18)),
             normal.fluidOutputs()
         );
 
@@ -407,7 +407,7 @@ class OreProcessingRuleCatalogTest {
             "centrifuge/copper_crushed_purified_tiny"
         );
         assertEquals(
-            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 14)),
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 2)),
             tiny.fluidOutputs()
         );
     }
@@ -460,7 +460,7 @@ class OreProcessingRuleCatalogTest {
         );
         assertEquals(List.of(1L, 2L, 2L, 2L, 2L, 1L), outputCounts(mercury));
         assertEquals(
-            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 1_000)),
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 144)),
             mercury.fluidInputs()
         );
         assertTrue(mercury.fluidOutputs().isEmpty());
@@ -475,7 +475,7 @@ class OreProcessingRuleCatalogTest {
         assertEquals(List.of(1L), inputCounts(mercuryTiny));
         assertEquals(List.of(1L, 1L), outputCounts(mercuryTiny));
         assertEquals(
-            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 112)),
+            List.of(new FluidVolume(FluidId.gt6Modern("mercury"), 16)),
             mercuryTiny.fluidInputs()
         );
         assertEquals(16, mercuryTiny.durationTicks());

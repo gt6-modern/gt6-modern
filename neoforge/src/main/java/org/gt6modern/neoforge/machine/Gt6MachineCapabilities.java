@@ -17,6 +17,10 @@ public final class Gt6MachineCapabilities {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.CATALOG_FLUID_STORAGE.get(), CatalogFluidStorageBlockEntity::fluidHandler);
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),

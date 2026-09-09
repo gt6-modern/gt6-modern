@@ -47,6 +47,20 @@ import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    public static final Map<ResourceLocation, Supplier<Block>> LONG_DISTANCE_FLUID_SEGMENTS = registerLongDistanceFluidSegments();
+    private static Map<ResourceLocation, Supplier<Block>> registerLongDistanceFluidSegments() {
+        Map<ResourceLocation, Supplier<Block>> result = new LinkedHashMap<>();
+        for (String material : new String[]{"stainless_steel", "tungsten", "adamantium", "draconium"}) {
+            var id = ResourceLocation.parse("gt6modern:long_distance_fluid_pipeline/" + material);
+            result.put(id, Gt6Registries.BLOCKS.register(id.getPath(), () ->
+                new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineSegmentBlock(
+                    BlockBehaviour.Properties.of().strength(5.0F, 20.0F).sound(SoundType.METAL)
+                        .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK), material,
+                    org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(
+                        org.gt6modern.core.material.MaterialId.parse("gt6modern:" + material)).meltingPointKelvin())));
+        }
+        return Collections.unmodifiableMap(result);
+    }
     public static final ResourceLocation FLUID_SPRING_INDICATOR_GRASS_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid_spring_indicator_grass");
     public static final Supplier<org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock>
@@ -383,7 +397,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
+            if (entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
                 || isRotationalPump(entry)
@@ -411,7 +425,15 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> isMeasuringPot(entry) ? new MeasuringPotBlock(
+                () -> entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
+                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
+                ) : isCatalogFluidStorage(entry) ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL).noOcclusion(), entry
+                ) : isMeasuringPot(entry) ? new MeasuringPotBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
                             parseFloat(entry.hardness(), 4.0F),
@@ -516,6 +538,21 @@ public final class Gt6Blocks {
             }
         }
         return Collections.unmodifiableMap(blocks);
+    }
+
+    public static boolean isCatalogFluidStorage(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && (entry.legacyClass().equals("MultiTileEntityCell")
+                || entry.legacyClass().startsWith("MultiTileEntityBarrel") && !isBronzeDrum(entry));
+    }
+
+    public static Set<Block> catalogFluidStorageBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isCatalogFluidStorage(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path())).get());
+        }
+        return Set.copyOf(result);
     }
 
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {

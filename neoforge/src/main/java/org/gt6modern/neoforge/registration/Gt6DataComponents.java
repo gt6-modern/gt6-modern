@@ -9,6 +9,8 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateCodecs;
 
 /** Stable namespaced semantic state carried by catalog-backed ItemStacks. */
 public final class Gt6DataComponents {
@@ -25,6 +27,13 @@ public final class Gt6DataComponents {
                 .networkSynchronized(ByteBufCodecs.STRING_UTF8)
                 .build()
         );
+
+    public static final Supplier<DataComponentType<ToolItemState>> TOOL_STATE =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("tool_state", () ->
+            DataComponentType.<ToolItemState>builder()
+                .persistent(ToolItemStateCodecs.CODEC)
+                .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(ToolItemStateCodecs.CODEC))
+                .build());
 
     /** Immutable, codec-backed contents carried by portable catalog fluid containers. */
     public static final Supplier<DataComponentType<SimpleFluidContent>> PORTABLE_FLUID_CONTENT =

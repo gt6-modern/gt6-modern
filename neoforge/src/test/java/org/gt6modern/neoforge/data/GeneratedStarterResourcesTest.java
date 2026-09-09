@@ -253,7 +253,8 @@ class GeneratedStarterResourcesTest {
         // P12-F02 publishes dustDiv72 plus the reviewed ore-byproduct/reagent
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
-        int expected = 7_019 + 326 + 1
+        // P12-E07 adds 17 bilingual death/container/barrel/pipeline keys.
+        int expected = 7_019 + 326 + 1 + 17
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());

@@ -19,7 +19,7 @@ public record BarometerGasCylinderDefinition(
     public static final BarometerGasCylinderDefinition STEEL =
         new BarometerGasCylinderDefinition(32055, "gt6modern:machine/fluid_tank/32055", 1_996, false, false);
     public static final BarometerGasCylinderDefinition STAINLESS_STEEL =
-        new BarometerGasCylinderDefinition(32056, "gt6modern:machine/fluid_tank/32056", 950, true, false);
+        new BarometerGasCylinderDefinition(32056, "gt6modern:machine/fluid_tank/32056", 1_893, true, false);
     public static final BarometerGasCylinderDefinition TUNGSTEN =
         new BarometerGasCylinderDefinition(32057, "gt6modern:machine/fluid_tank/32057", 3_645, true, true);
     public static final BarometerGasCylinderDefinition TANTALUM_HAFNIUM_CARBIDE =

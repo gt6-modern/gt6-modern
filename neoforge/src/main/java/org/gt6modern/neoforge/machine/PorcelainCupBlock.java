@@ -28,6 +28,11 @@ import org.gt6modern.core.registry.NamespacedId;
 
 /** Dedicated small, non-solid placed form of legacy porcelain cup 32739. */
 public final class PorcelainCupBlock extends BaseEntityBlock {
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+        Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type
+    ) {
+        return level.isClientSide ? null : FluidContainerRain::tick;
+    }
     public static final MapCodec<PorcelainCupBlock> CODEC = simpleCodec(PorcelainCupBlock::new);
     private static final VoxelShape SHAPE = box(5, 0, 5, 11, 11, 11);
     private final NamespacedId machineId;
@@ -60,9 +65,18 @@ public final class PorcelainCupBlock extends BaseEntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
         InteractionHand hand, BlockHitResult hit
     ) {
+        if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        var tool = FluidContainerToolInteraction.use(level, pos, stack, player, hand);
+        if (tool != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return tool;
         if (level.isClientSide) return ItemInteractionResult.sidedSuccess(true);
         FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
         return ItemInteractionResult.sidedSuccess(false);
+    }
+
+    @Override protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level,
+        BlockPos pos, Player player, BlockHitResult hit) {
+        return level.getBlockEntity(pos) instanceof PorcelainCupBlockEntity cup
+            ? DrinkFluidConsumption.interact(cup.fluidHandler(hit.getDirection()), player) : net.minecraft.world.InteractionResult.PASS;
     }
 
     @Override public void setPlacedBy(
