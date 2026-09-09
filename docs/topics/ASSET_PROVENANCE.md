@@ -7,6 +7,38 @@ revision and license.
 
 ## Current inventory
 
+### P12-G06 tree and plant textures (2026-09-08)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`legacy-reference/src/main/resources/assets/gregtech/textures/blocks/`.
+License: the source `LICENSE.assets` default CC0 1.0. These are plant/wood/tool
+surfaces, not logo assets and not covered by `LICENSE.logos`.
+The83 unchanged imports comprise54species textures,8ground-log textures and21source overlays/templates.
+
+- Modern `neoforge/src/main/resources/assets/gt6modern/textures/block/tree/`
+  contains unchanged PNG bytes from `iconsets/{LOG_SIDE,LOG_TOP,BEAM_SIDE,BEAM_TOP,LEAVES,SAPLING_SMALL}_{RUBBER,MAPLE,WILLOW,BLUEMAHOE,HAZEL,CINNAMON,COCONUT,RAINBOWOOD,BLUESPRUCE}.png`;
+  names are lowercased only.
+  The four existing ground-log families additionally use unchanged
+  `iconsets/LOG_{SIDE,TOP}_{DRY,ROTTEN,MOSSY,FROZEN}.png` under the same lowercase naming.
+- Its `source/` folder contains unchanged `iconsets/LOG_HOLE_*`,
+  `LOG_RESIN_RUBBER`, `LOG_SAP_{MAPLE,RAINBOWOOD}`;
+  `machines/plants/bush/{colored,overlay}/{bush,berries_immature,berries}`;
+  `machines/tools/sapbag/{colored,overlay,overlay_full}/{bottom,top,side}`.
+  Path segments are joined with underscores and lowercased.
+- `TreePlantAssetsProvider` produces derived PNGs by multiplying the bush
+  templates by the source species/age RGB and compositing the supplied overlays;
+  tree-hole fronts combine the matching trunk, hole and ready-product overlays.
+  SapBag templates use the source `MT.Leather` RGB(141,65,37), with distinct
+  empty/full overlays; these derivatives are generated, not new imported art.
+  Generated models/blockstates are project-authored, retain the source's parent-face
+  bush bounds and horizontal tree-hole facing, and reference these CC0 derivatives.
+  D140 reuses the16already-recorded D109 Glowtus PNGs without modification,
+  replacing only their project-authored geometry/item variants with source lily
+  bounds. Surface-stick models reference Minecraft's built-in oak log texture;
+  no Minecraft image bytes are bundled.
+
+No externally generated image or copied logo is used.
+
 The Phase 9 art follow-up imports the exact non-logo GT6 item icons and dynamic
 surface textures for the five implemented covers. They come from the pinned
 legacy revision, remain unmodified, and are covered by its default CC0 1.0

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "gt6modern:block/cinnamon_beam_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "gt6modern:block/cinnamon_beam"
+    },
+    "axis=z": {
+      "model": "gt6modern:block/cinnamon_beam_horizontal",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,1000 @@
+schemaVersion	1
+tag	HIDDEN	-
+tag	ARROW	-
+tag	BULLET_SMALL	-
+tag	BULLET_MEDIUM	-
+tag	BULLET_LARGE	-
+tag	PNEUMATIC_ITEM	-
+tag	PIPE_FLUID	-
+tag	WIRE_REDSTONE	-
+tag	WIRE_ELECTRIC	-
+tag	WIRE_LASER	-
+tag	WIRE_LOGISTICS	-
+tag	AXLE_ROTATION	-
+tag	ELECTRICITY	-
+tag	KINETIC_ROTATION	-
+tag	KINETIC_PUSH	-
+tag	HEAT	-
+tag	CRYO	-
+tag	LIGHT	-
+tag	MAGNETIC	-
+tag	NEUTRON	-
+tag	QUANTUM	-
+tag	TIME	-
+tag	REDSTONE_FLUX	-
+tag	MINECRAFT_JOULES	-
+tag	STEAM	-
+tag	AIR	-
+tag	VIS_ORDO	-
+tag	VIS_AER	-
+tag	VIS_AQUA	-
+tag	VIS_TERRA	-
+tag	VIS_IGNIS	-
+tag	VIS_PERDITIO	-
+tag	PREFIX_UNUSED	-
+tag	IS_CONTAINER	-
+tag	IS_CRATE	-
+tag	MATERIAL_BASED	-
+tag	BLOCK_BASED	-
+tag	STORAGE_BASED	-
+tag	PLANT_DROP	-
+tag	UNIFICATABLE	-
+tag	TOOLTIP_MATERIAL	-
+tag	TOOLTIP_ENCHANTS	-
+tag	NO_PREFIX_FILTERING	-
+tag	GEM_BASED	-
+tag	DUST_BASED	-
+tag	INGOT_BASED	-
+tag	WIRE_BASED	-
+tag	UNIFICATABLE_RECIPES	-
+tag	EXTRUDER_FODDER	-
+tag	ORE	-
+tag	STANDARD_ORE	-
+tag	DUST_ORE	-
+tag	DENSE_ORE	-
+tag	ORE_PROCESSING_DIRTY	-
+tag	ORE_PROCESSING_CLEAN	-
+tag	ORE_PROCESSING_REFINED	-
+tag	ORE_PROCESSING_BASED	-
+tag	TOOL_HEAD	-
+tag	NEEDS_HANDLE	-
+tag	NEEDS_SHARPENING	-
+tag	TOOL_ALIKE	-
+tag	WEAPON_ALIKE	-
+tag	ARMOR_ALIKE	-
+tag	AMMO_ALIKE	-
+tag	RECYCLABLE	-
+tag	SCANNABLE	-
+tag	BURNABLE	-
+tag	SIMPLIFIABLE	-
+tag	SELF_REFERENCING	-
+tag	ELEMENT	-
+tag	PARTICLE	-
+tag	MOLECULE	-
+tag	ANTIMATTER	-
+tag	METAL	-
+tag	ALKALI_METAL	-
+tag	ALKALINE_EARTH_METAL	-
+tag	LANTHANIDE	-
+tag	ACTINIDE	-
+tag	TRANSITION_METAL	-
+tag	POST_TRANSITION_METAL	-
+tag	METALLOID	-
+tag	NONMETAL	-
+tag	POLYATOMIC_NONMETAL	-
+tag	DIATOMIC_NONMETAL	-
+tag	NOBLE_GAS	-
+tag	HALOGEN	-
+tag	CHALCOGEN	-
+tag	PNICTOGEN	-
+tag	CRYSTALLOGEN	-
+tag	ICOSAGEN	-
+tag	ZINC_GROUP	-
+tag	COPPER_GROUP	-
+tag	NICKEL_GROUP	-
+tag	COBALT_GROUP	-
+tag	IRON_GROUP	-
+tag	MANGANESE_GROUP	-
+tag	CHROMIUM_GROUP	-
+tag	VANADIUM_GROUP	-
+tag	TITANIUM_GROUP	-
+tag	SCANDIUM_GROUP	-
+tag	NOBLE_METAL	-
+tag	REFRACTORY_METAL	-
+tag	PRECIOUS_METAL	-
+tag	PLATINUM_GROUP	-
+tag	ACID	-
+tag	WOOD	-
+tag	FOOD	-
+tag	MEAT	-
+tag	ROTTEN	-
+tag	COAL	-
+tag	STONE	-
+tag	PEARL	-
+tag	QUARTZ	-
+tag	CRYSTAL	-
+tag	VALUABLE	-
+tag	MAGICAL	-
+tag	WARPING	-
+tag	BETWEENLANDS	-
+tag	MAZEBREAKER	-
+tag	BURNING	-
+tag	FLAMMABLE	-
+tag	UNBURNABLE	-
+tag	EXPLOSIVE	-
+tag	BOUNCY	-
+tag	GLOWING	-
+tag	LIGHTING	-
+tag	SOFT	-
+tag	BRITTLE	-
+tag	STRETCHY	-
+tag	INVISIBLE	-
+tag	TRANSPARENT	-
+tag	MAGNETIC_PASSIVE	-
+tag	MAGNETIC_ACTIVE	-
+tag	AUTO_COLLECTING	-
+tag	ENDER_DRAGON_PROOF	-
+tag	WITHER_PROOF	-
+tag	NO_ADVANCED_TOOLS	-
+tag	HAS_TOOL_STATS	-
+tag	HAS_COLOR	-
+tag	COMMON_ORE	-
+tag	EXPLODES_IN_NONVANILLA_CRAFTING_GRID	-
+tag	RANDOM_SMALL_GEM_ORE	-
+tag	AUTO_BLACKLIST	-
+tag	AUTO_MATERIAL	-
+tag	INVALID_MATERIAL	-
+tag	UNUSED_MATERIAL	-
+tag	IGNORE_IN_COLOR_LOG	-
+tag	DONT_SHOW_THIS_COMPONENT	-
+tag	ALLOY	-
+tag	COATED	-
+tag	LAYERED	-
+tag	APPROXIMATE	-
+tag	DECOMPOSABLE	-
+tag	UNRECYCLABLE	-
+tag	CENTRIFUGE	-
+tag	ELECTROLYSER	-
+tag	CRUCIBLE_ALLOY	-
+tag	EXTRUDER	-
+tag	EXTRUDER_SIMPLE	-
+tag	UUM	-
+tag	FUSION	-
+tag	MORTAR	-
+tag	COOL2CRYSTAL	-
+tag	SMITHABLE	-
+tag	FURNACE	-
+tag	NEVER_FURNACE	-
+tag	MELTING	-
+tag	BLACKLISTED_SMELTER	-
+tag	CRYSTALLISABLE	-
+tag	REACTS_WITH_GLASS	-
+tag	SOLDERING_MATERIAL	-
+tag	SOLDERING_MATERIAL_BAD	-
+tag	SOLDERING_MATERIAL_GOOD	-
+tag	WASHING_FIRESTONE	-
+tag	WASHING_PERSULFATE	-
+tag	WASHING_MERCURY	-
+tag	PULVERIZING_CINNABAR	-
+tag	LIQUID	-
+tag	MOLTEN	-
+tag	GASES	-
+tag	VAPORS	-
+tag	PLASMA	-
+tag	GEMS	-
+tag	ORES	-
+tag	EMPTY	-
+tag	DUSTS	-
+tag	TOOLS	-
+tag	PARTS	-
+tag	PIPES	-
+tag	WIRES	-
+tag	FOILS	-
+tag	RAILS	-
+tag	LENSES	-
+tag	STICKS	-
+tag	ARMORS	-
+tag	INGOTS	-
+tag	PLATES	-
+tag	PLANTS	-
+tag	WEAPONS	-
+tag	PROJECTILES	-
+tag	INGOTS_HOT	-
+tag	CONTAINERS	-
+tag	DIRTY_DUSTS	-
+tag	MULTIINGOTS	-
+tag	MULTIPLATES	-
+tag	DENSEPLATES	-
+tag	CONTAINERS_GAS	-
+tag	CONTAINERS_SOLID	-
+tag	CONTAINERS_FLUID	-
+tag	CONTAINERS_PLASMA	-
+tags	G_ALL	GEMS, ORES, EMPTY, DUSTS, PARTS, PIPES, WIRES, FOILS, RAILS, LENSES, STICKS, ARMORS, INGOTS, INGOTS_HOT, PLATES, PLANTS, PROJECTILES, CONTAINERS, MULTIINGOTS, MULTIPLATES, DENSEPLATES, CONTAINERS_GAS, CONTAINERS_SOLID, CONTAINERS_FLUID, CONTAINERS_PLASMA
+tags	G_CONTAINERS	CONTAINERS, PLANTS
+tags	G_DUST	DUSTS, PLANTS
+tags	G_DUST_ORES	DUSTS, PLANTS, ORES
+tags	G_CRYSTAL	PROJECTILES, DUSTS, PLANTS, GEMS
+tags	G_CRYSTAL_ORES	PROJECTILES, DUSTS, PLANTS, GEMS, ORES
+tags	G_BLAZE	PROJECTILES, DUSTS, PLANTS, STICKS
+tags	G_PEARL	PROJECTILES, DUSTS, PLANTS, PLATES, GEMS
+tags	G_PEARL_TRANSPARENT	PROJECTILES, DUSTS, PLANTS, PLATES, GEMS, LENSES, TD.Properties.TRANSPARENT
+tags	G_GLASS	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ARMORS, LENSES, TD.Properties.TRANSPARENT
+tags	G_QUARTZ	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS
+tags	G_QUARTZ_ORES	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ORES
+tags	G_GEM	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ARMORS
+tags	G_GEM_ORES	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ARMORS, ORES
+tags	G_GEM_TRANSPARENT	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ARMORS, LENSES, TD.Properties.TRANSPARENT
+tags	G_GEM_ORES_TRANSPARENT	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, GEMS, ARMORS, LENSES, TD.Properties.TRANSPARENT, ORES
+tags	G_WOOD	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, FOILS
+tags	G_STONE	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS
+tags	G_BRICK	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, INGOTS
+tags	G_INGOT	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS
+tags	G_INGOT_ORES	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS, ORES
+tags	G_INGOT_MACHINE	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS, PARTS
+tags	G_INGOT_MACHINE_ORES	PROJECTILES, DUSTS, PLANTS, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS, PARTS, ORES
+tags	G_INGOT_ND	PROJECTILES, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS
+tags	G_INGOT_ND_MACHINE	PROJECTILES, PLATES, STICKS, ARMORS, INGOTS, INGOTS_HOT, MULTIINGOTS, DENSEPLATES, MULTIPLATES, FOILS, PARTS
+tags	G_MACHINE	PROJECTILES, PLATES, STICKS, ARMORS, WIRES, FOILS, PARTS
+any-name	Glowstone	-
+any-name	Diamond	-
+any-name	Sapphire	-
+any-name	Emerald	-
+any-name	Amethyst	-
+any-name	Garnet	-
+any-name	Jasper	-
+any-name	TigerEye	-
+any-name	Aventurine	-
+any-name	Amber	-
+any-name	Fluorite	-
+any-name	Phosphorus	-
+any-name	Blaze	-
+any-name	Prismarine	-
+any-name	Grains	-
+any-name	Flour	-
+any-name	FlourGrains	-
+any-name	Wax	-
+any-name	Stone	-
+any-name	Calcite	-
+any-name	Clay	-
+any-name	Salt	-
+any-name	Fe	-
+any-name	Iron	-
+any-name	Steel	-
+any-name	BlackSteel	-
+any-name	BlueSteel	-
+any-name	RedSteel	-
+any-name	MagicIron	-
+any-name	Cu	-
+any-name	Ash	-
+any-name	C	-
+any-name	Coal	-
+any-name	Si	-
+any-name	SiO2	-
+any-name	Quartz	-
+any-name	Sand	-
+any-name	W	-
+any-name	ThaumCrystal	-
+any-name	Hexorium	-
+any-name	Wood	-
+any-name	WoodDefault	-
+any-name	WoodNormal	-
+any-name	WoodMagical	-
+any-name	WoodTreated	-
+any-name	WoodUntreated	-
+any-name	WoodPlastic	-
+any-name	Rubber	-
+any-name	Plastic	-
+any-name	PlasticHard	-
+any-name	_Steel	-
+any-name	_Bronze	-
+any-name	_Metal	-
+any-init	Glowstone	stealLooks(MT.Glowstone ).steal(MT.Glowstone ).setLocal("Glowstone" ).setAllToTheOutputOf(MT.Glowstone ).put(CRYSTAL, GLOWING, LIGHTING )
+any-init	Diamond	stealLooks(MT.Diamond ).steal(MT.Diamond ).setLocal("Diamond" ).setAllToTheOutputOf(MT.Diamond ).put(CRYSTAL, VALUABLE ).addReRegistrationToThis(MT.Diamantine)
+any-init	Sapphire	stealLooks(MT.BlueSapphire ).steal(MT.Sapphire ).setLocal("Sapphire" ).setAllToTheOutputOf(MT.Sapphire ).put(CRYSTAL, VALUABLE )
+any-init	Emerald	stealLooks(MT.Emerald ).steal(MT.Emerald ).setLocal("Emerald" ).setAllToTheOutputOf(MT.Emerald ).put(CRYSTAL, VALUABLE ).addReRegistrationToThis(MT.Emeradic)
+any-init	Amethyst	stealLooks(MT.Amethyst ).steal(MT.Amethyst ).setLocal("Amethyst" ).setAllToTheOutputOf(MT.Amethyst ).put(CRYSTAL, VALUABLE ).addReRegistrationToThis(MT.Amethyst, MT.EnderAmethyst)
+any-init	Garnet	stealLooks(MT.Spessartine ).steal(MT.Spessartine ).setLocal("Garnet" ).put(CRYSTAL, VALUABLE )
+any-init	Jasper	stealLooks(MT.Jasper ).steal(MT.Jasper ).setLocal("Jasper" ).put(CRYSTAL, VALUABLE )
+any-init	TigerEye	stealLooks(MT.TigerEyeYellow ).steal(MT.TigerEyeYellow ).setLocal("Tiger Eye" ).put(CRYSTAL, VALUABLE )
+any-init	Aventurine	stealLooks(MT.AventurineGreen).steal(MT.AventurineGreen).setLocal("Aventurine" ).put(CRYSTAL, VALUABLE )
+any-init	Amber	stealLooks(MT.Amber ).steal(MT.Amber ).setLocal("Amber" ).put(CRYSTAL, VALUABLE ).addReRegistrationToThis(MT.AmberGolden, MT.AmberDominican)
+any-init	Fluorite	stealLooks(MT.CaF2 ).steal(MT.CaF2 ).setLocal("Fluorite" ).setAllToTheOutputOf(MT.CaF2 ).put(CRYSTAL, MORTAR, MELTING, BRITTLE, ACID )
+any-init	Phosphorus	stealLooks(MT.Phosphorus ).steal(MT.Phosphorus ).setLocal("Phosphorus" ).setAllToTheOutputOf(MT.Phosphorus ).put(CRYSTAL, MORTAR, MELTING, BRITTLE, FLAMMABLE, EXPLOSIVE).addReRegistrationToThis(MT.Phosphorus, MT.PhosphorusBlue, MT.PhosphorusRed, MT.PhosphorusWhite)
+any-init	Blaze	stealLooks(MT.Blaze ).steal(MT.Blaze ).setLocal("Blaze" ).put(GLOWING, MAGICAL, BRITTLE, MORTAR )
+any-init	Prismarine	stealLooks(MT.PrismarineLight).steal(MT.PrismarineLight).setLocal("Prismarine" ).setAllToTheOutputOf(MT.PrismarineLight).put(CRYSTAL ).addReRegistrationToThis(MT.PrismarineLight, MT.PrismarineDark)
+any-init	Grains	stealLooks(MT.Wheat ).steal(MT.Wheat ).setLocal("Grains" ).setAllToTheOutputOf(MT.Wheat ).put(FOOD, MORTAR, FLAMMABLE )
+any-init	Flour	stealLooks(MT.Wheat ).steal(MT.Wheat ).setLocal("Flour" ).setAllToTheOutputOf(MT.Wheat ).put(FOOD, MORTAR, FLAMMABLE ).addReRegistrationToThis(MT.Wheat, MT.Rye, MT.Oat, MT.OatAbyssal, MT.Barley, MT.Potato, MT.Corn)
+any-init	FlourGrains	stealLooks(MT.Wheat ).steal(MT.Wheat ).setLocal("Flour and Grains" ).setAllToTheOutputOf(MT.Wheat ).put(FOOD, MORTAR, FLAMMABLE ).addReRegistrationToThis(MT.Potato)
+any-init	Wax	stealLooks(MT.Wax ).steal(MT.Wax ).setLocal("Wax" ).setAllToTheOutputOf(MT.Wax ).put( )
+any-init	Stone	stealLooks(MT.Stone ).steal(MT.Stone ).setLocal("Stone" ).setAllToTheOutputOf(MT.Stone ).put(STONE, BRITTLE, UNRECYCLABLE )
+any-init	Calcite	stealLooks(MT.CaCO3 ).steal(MT.CaCO3 ).setLocal("Calcite" ).setAllToTheOutputOf(MT.CaCO3 ).put(STONE, BRITTLE, UNRECYCLABLE ).addReRegistrationToThis(MT.CaCO3, MT.STONES.Marble, MT.Chalk, MT.STONES.Limestone, MT.Dolomite)
+any-init	Clay	stealLooks(MT.ClayBrown ).steal(MT.Clay ).setLocal("Clay" ).setAllToTheOutputOf(MT.Clay ).put(MORTAR ).addReRegistrationToThis(MT.Clay)
+any-init	Salt	stealLooks(MT.NaCl ).steal(MT.NaCl ).setLocal("Salt" ).setAllToTheOutputOf(MT.NaCl ).put(BRITTLE ).addReRegistrationToThis(MT.NaCl, MT.KCl, MT.LiCl, MT.MgCl2, MT.CaCl2)
+any-init	Fe	stealLooks(MT.Fe ).steal(MT.Fe ).setLocal("Iron" ).setAllToTheOutputOf(MT.Fe ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.Fe, MT.WroughtIron, MT.IronCast, MT.IronCompressed, MT.PigIron, MT.MeteoricIron, MT.Meteorite, MT.Enori)
+any-init	Iron	stealLooks(MT.Fe ).steal(MT.Fe ).setLocal("Iron" ).setAllToTheOutputOf(MT.Fe ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.Fe, MT.WroughtIron, MT.IronCast, MT.IronCompressed, MT.PigIron, MT.MeteoricIron, MT.Meteorite, MT.Enori, MT.Steel, MT.Knightmetal, MT.MeteoricSteel)
+any-init	Steel	stealLooks(MT.Steel ).steal(MT.Steel ).setLocal("Steel" ).setAllToTheOutputOf(MT.Steel ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.Steel, MT.Knightmetal, MT.MeteoricSteel)
+any-init	BlackSteel	stealLooks(MT.BlackSteel ).steal(MT.BlackSteel ).setLocal("Black Steel" ).setAllToTheOutputOf(MT.BlackSteel ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.BlackSteel, MT.MeteoricBlackSteel, MT.MeteoflameBlackSteel)
+any-init	BlueSteel	stealLooks(MT.BlueSteel ).steal(MT.BlueSteel ).setLocal("Blue Steel" ).setAllToTheOutputOf(MT.BlueSteel ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.BlueSteel, MT.MeteoricBlueSteel, MT.MeteoflameBlueSteel)
+any-init	RedSteel	stealLooks(MT.RedSteel ).steal(MT.RedSteel ).setLocal("Red Steel" ).setAllToTheOutputOf(MT.RedSteel ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.RedSteel, MT.MeteoricRedSteel, MT.MeteoflameRedSteel)
+any-init	MagicIron	stealLooks(MT.Manasteel ).steal(MT.Manasteel ).setLocal("Magic Iron" ).setAllToTheOutputOf(MT.Fe ).put(SMITHABLE, MELTING, MAGICAL ).addReRegistrationToThis(MT.Manasteel, MT.Thaumium, MT.DarkThaumium, MT.SpectreIron, MT.FierySteel, MT.MeteoflameSteel)
+any-init	Cu	stealLooks(MT.Cu ).steal(MT.Cu ).setLocal("Copper" ).setAllToTheOutputOf(MT.Cu ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.Cu, MT.AnnealedCopper)
+any-init	Ash	stealLooks(MT.Ash ).steal(MT.Ash ).setLocal("Ashes" ).setAllToTheOutputOf(MT.Ash ).put(BRITTLE ).addReRegistrationToThis(MT.Ash, MT.DarkAsh, MT.VolcanicAsh)
+any-init	C	stealLooks(MT.C ).steal(MT.C ).setLocal("Carbon" ).setAllToTheOutputOf(MT.C ).put( ).addReRegistrationToThis(MT.C, MT.Graphite, MT.Graphene)
+any-init	Coal	stealLooks(MT.C ).steal(MT.C ).setLocal("Carbon" ).setAllToTheOutputOf(MT.C ).put( ).addReRegistrationToThis(MT.C, MT.Graphite, MT.Graphene, MT.CoalCoke, MT.Coal, MT.Charcoal)
+any-init	Si	stealLooks(MT.Si ).steal(MT.Si ).setLocal("Silicon" ).setAllToTheOutputOf(MT.Si ).put(SMITHABLE, MELTING ).addReRegistrationToThis(MT.Si)
+any-init	SiO2	stealLooks(MT.SiO2 ).steal(MT.SiO2 ).setLocal("Silicon Dioxide" ).setAllToTheOutputOf(MT.SiO2 ).put(BRITTLE, MELTING ).addReRegistrationToThis(MT.STONES.Quartzite, MT.SiO2, MT.Sand, MT.RedSand, MT.EndSandWhite, MT.EndSandBlack, MT.Glass, MT.Flint)
+any-init	Quartz	stealLooks(MT.MilkyQuartz ).steal(MT.MilkyQuartz ).setLocal("Quartz" ).setAllToTheOutputOf(MT.SiO2 ).put(BRITTLE, MELTING, QUARTZ ).addReRegistrationToThis(MT.STONES.Quartzite)
+any-init	Sand	stealLooks(MT.Sand ).steal(MT.Sand ).setLocal("Sand" ).setAllToTheOutputOf(MT.Sand ).put(BRITTLE, MELTING ).addReRegistrationToThis(MT.Sand, MT.RedSand)
+any-init	W	stealLooks(MT.W ).steal(MT.W ).setLocal("Tungsten" ).setAllToTheOutputOf(MT.W ).put(SMITHABLE, MELTING, UNBURNABLE ).addReRegistrationToThis(MT.W, MT.TungstenSintered)
+any-init	ThaumCrystal	stealLooks(MT.InfusedBalance ).steal(MT.InfusedDull ).put(DONT_SHOW_THIS_COMPONENT )
+any-init	Hexorium	stealLooks(MT.HexoriumWhite ).steal(MT.HexoriumWhite ).put(DONT_SHOW_THIS_COMPONENT )
+any-init	WoodDefault	stealLooks(MT.WOODS.Spruce ).steal(MT.Wood ).setLocal("Normal Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE ).addReRegistrationToThis(MT.Wood, MT.Peanutwood).setFurnaceBurnTime(TICKS_PER_SMELT/2)
+any-init	WoodNormal	stealLooks(MT.WOODS.Spruce ).steal(MT.Wood ).setLocal("Normal Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE ).addReRegistrationToThis(ANY.WoodDefault.mToThis.toArray(ZL_MT)).addReRegistrationToThis(MT.WoodRubber, MT.Weedwood, MT.Skyroot, MT.Bamboo).setFurnaceBurnTime(TICKS_PER_SMELT/2)
+any-init	WoodMagical	stealLooks(MT.Greatwood ).steal(MT.Wood ).setLocal("Magical Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE, MAGICAL ).addReRegistrationToThis(MT.Greatwood, MT.Silverwood, MT.Livingwood, MT.Dreamwood, MT.Shimmerwood, MT.WOODS.Magic, MT.WOODS.Tainted, MT.WOODS.Witchwood, MT.WOODS.Rainbowood).setFurnaceBurnTime(TICKS_PER_SMELT*2L)
+any-init	WoodTreated	stealLooks(MT.WoodTreated ).steal(MT.Wood ).setLocal("Treated Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE ).addReRegistrationToThis(MT.WoodTreated, MT.WoodPolished).setFurnaceBurnTime(TICKS_PER_SMELT/2)
+any-init	WoodUntreated	stealLooks(MT.WOODS.Spruce ).steal(MT.Wood ).setLocal("Untreated Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE ).addReRegistrationToThis(ANY.WoodMagical.mToThis.toArray(ZL_MT)).addReRegistrationToThis(ANY.WoodNormal.mToThis.toArray(ZL_MT)).setFurnaceBurnTime(TICKS_PER_SMELT/2)
+any-init	Wood	stealLooks(MT.WOODS.Spruce ).steal(MT.Wood ).setLocal("Wood" ).setAllToTheOutputOf(MT.Wood ).put(WOOD, FLAMMABLE ).setFurnaceBurnTime(TICKS_PER_SMELT/2)
+any-init	PlasticHard	stealLooks(MT.Polycarbonate ).steal(MT.Polycarbonate ).setLocal("Hard Plastic" ).setAllToTheOutputOf(MT.Plastic ).put( ).addReRegistrationToThis(MT.Polycarbonate, MT.PVC)
+any-init	Plastic	stealLooks(MT.Plastic ).steal(MT.Plastic ).setLocal("Plastic" ).setAllToTheOutputOf(MT.Plastic ).put( ).addReRegistrationToThis(MT.Polycarbonate, MT.PVC, MT.Teflon, MT.Bakelite, MT.Plastic)
+any-init	Rubber	stealLooks(MT.Rubber ).steal(MT.Rubber ).setLocal("Rubber" ).setAllToTheOutputOf(MT.Rubber ).put( ).addReRegistrationToThis(MT.Rubber)
+any-init	WoodPlastic	stealLooks(MT.WOODS.Spruce ).steal(MT.Wood ).put(DONT_SHOW_THIS_COMPONENT ).addReRegistrationToThis(ANY.Plastic, MT.PetrifiedWood)
+any-init	_Steel	stealLooks(MT.Steel ).put(DONT_SHOW_THIS_COMPONENT)
+any-init	_Bronze	stealLooks(MT.Bronze ).put(DONT_SHOW_THIS_COMPONENT)
+any-init	_Metal	stealLooks(MT.Fe ).put(DONT_SHOW_THIS_COMPONENT)
+early	H2O	setSolidifying(Ice, U)
+early	Lava	setSolidifying(Obsidian, U).setDensity(Obsidian.mGramPerCubicCentimeter)
+early	Netherrack	setSmelting(NetherBrick, U)
+late	Ad	setOreMultiplier( 2).setCrushing(Adamantine, U)
+late	Fe	setOreMultiplier( 3).setCrushing(Fe2O3, U)
+late	Al	setOreMultiplier( 2).setCrushing(Al2O3, U)
+late	Ti	setOreMultiplier( 2).setCrushing(TiO2, U)
+late	W	setOreMultiplier( 2).setCrushing(OREMATS.Scheelite, U)
+late	U_238	setOreMultiplier( 2).setCrushing(OREMATS.Uraninite, U)
+late	F	setOreMultiplier( 2).setCrushing(CaF2, U)
+late	Ta	setOreMultiplier( 2).setCrushing(OREMATS.Tantalite, U)
+late	Nb	setOreMultiplier( 2).setCrushing(OREMATS.Columbite, U)
+late	Nq_528	setOreMultiplier( 2).setCrushing(Nq, U)
+late	Nq_522	setOreMultiplier( 4).setCrushing(Nq, U)
+late	Dilithium	setOreMultiplier( 2).setCrushing(Dolamide, U)
+late	Meteorite	setOreMultiplier( 2)
+late	MeteoricIron	setOreMultiplier( 2)
+late	MeteoricSteel	setOreMultiplier( 2)
+late	Amber	setOreMultiplier( 2)
+late	AmberGolden	setOreMultiplier( 2)
+late	AmberDominican	setOreMultiplier( 2)
+late	Zircon	setOreMultiplier( 2)
+late	Draconium	setOreMultiplier( 2)
+late	OREMATS.Borax	setOreMultiplier( 2)
+late	OREMATS.Cassiterite	setOreMultiplier( 2)
+late	OREMATS.Bastnasite	setOreMultiplier( 3)
+late	Monazite	setOreMultiplier( 2)
+late	Scabyst	setOreMultiplier( 2)
+late	Phosphorus	setOreMultiplier( 3)
+late	PhosphorusBlue	setOreMultiplier( 3)
+late	PhosphorusRed	setOreMultiplier( 3)
+late	PhosphorusWhite	setOreMultiplier( 3)
+late	NaNO3	setOreMultiplier( 3)
+late	KNO3	setOreMultiplier( 3)
+late	Apatite	setOreMultiplier( 4)
+late	Bone	setOreMultiplier( 4)
+late	Lapis	setOreMultiplier( 5)
+late	Sodalite	setOreMultiplier( 5)
+late	Lazurite	setOreMultiplier( 5)
+late	OREMATS.Malachite	setOreMultiplier( 5)
+late	Azurite	setOreMultiplier( 5)
+late	Eudialyte	setOreMultiplier( 5)
+late	Moonstone	setOreMultiplier( 2)
+late	Sunstone	setOreMultiplier( 4)
+late	Chimerite	setOreMultiplier( 3)
+late	OREMATS.Perlite	setOreMultiplier( 8)
+late	Empty	put(MD.MC)
+late	Wood	put(MD.MC)
+late	Stone	put(MD.MC)
+late	Fe	put(MD.MC)
+late	Au	put(MD.MC, COMMON_ORE)
+late	Diamond	put(MD.MC, COMMON_ORE)
+late	Emerald	put(MD.MC, COMMON_ORE)
+late	NetherQuartz	put(MD.MC, COMMON_ORE)
+late	Lapis	put(MD.MC, COMMON_ORE)
+late	Redstone	put(MD.MC, COMMON_ORE)
+late	Glowstone	put(MD.MC, COMMON_ORE)
+late	Coal	put(MD.MC, COMMON_ORE)
+late	Charcoal	put(MD.MC)
+late	EnderPearl	put(MD.MC)
+late	EnderEye	put(MD.MC)
+late	Blaze	put(MD.MC)
+late	Breeze	put(MD.MC)
+late	Gunpowder	put(MD.MC)
+late	Sugar	put(MD.MC)
+late	Cocoa	put(MD.MC)
+late	Milk	put(MD.MC)
+late	Paper	put(MD.MC)
+late	Clay	put(MD.MC)
+late	Netherrack	put(MD.MC)
+late	NetherBrick	put(MD.MC)
+late	SoulSand	put(MD.MC)
+late	NetherStar	put(MD.MC)
+late	Endstone	put(MD.MC)
+late	Bedrock	put(MD.MC)
+late	Sand	put(MD.MC)
+late	RedSand	put(MD.MC)
+late	Glass	put(MD.MC)
+late	H2O	put(MD.MC)
+late	Snow	put(MD.MC)
+late	Ice	put(MD.MC)
+late	Bone	put(MD.MC)
+late	Lava	put(MD.MC)
+late	Flint	put(MD.MC)
+late	Obsidian	put(MD.MC)
+late	Leather	put(MD.MC)
+late	MeatRotten	put(MD.MC)
+late	Wheat	put(MD.MC)
+late	Potato	put(MD.MC)
+late	Black	put(MD.MC)
+late	Red	put(MD.MC)
+late	Green	put(MD.MC)
+late	Brown	put(MD.MC)
+late	Blue	put(MD.MC)
+late	Purple	put(MD.MC)
+late	Cyan	put(MD.MC)
+late	LightGray	put(MD.MC)
+late	Gray	put(MD.MC)
+late	Pink	put(MD.MC)
+late	Lime	put(MD.MC)
+late	Yellow	put(MD.MC)
+late	LightBlue	put(MD.MC)
+late	Magenta	put(MD.MC)
+late	Orange	put(MD.MC)
+late	White	put(MD.MC)
+late	Cu	put(MD.EtFu, COMMON_ORE)
+late	STONES.Deepslate	put(MD.EtFu)
+late	STONES.Granite	put(MD.EtFu)
+late	STONES.Diorite	put(MD.EtFu)
+late	STONES.Andesite	put(MD.EtFu)
+late	PrismarineLight	put(MD.EtFu)
+late	PrismarineDark	put(MD.EtFu)
+late	NaCl	put(MD.HaC, COMMON_ORE)
+late	WaxPlant	put(MD.HaC)
+late	Barley	put(MD.HaC)
+late	Rye	put(MD.HaC)
+late	Rice	put(MD.HaC)
+late	Oat	put(MD.HaC)
+late	Corn	put(MD.HaC)
+late	Tofu	put(MD.HaC)
+late	Chocolate	put(MD.HaC)
+late	Cinnamon	put(MD.HaC)
+late	Nutmeg	put(MD.HaC)
+late	Peanut	put(MD.HaC)
+late	Pistachio	put(MD.HaC)
+late	Almond	put(MD.HaC)
+late	Vanilla	put(MD.HaC)
+late	PepperBlack	put(MD.HaC)
+late	Curry	put(MD.HaC)
+late	ButterSalted	put(MD.HaC)
+late	OliveOil	put(MD.HaC)
+late	NaHCO3	put(MD.Salt)
+late	Butter	put(MD.GrC)
+late	Netherite	put(MD.NePl, COMMON_ORE)
+late	NetherizedDiamond	put(MD.NePl)
+late	AncientDebris	put(MD.NePl, COMMON_ORE)
+late	Efrine	put(MD.NeLi, COMMON_ORE)
+late	VoidCrystal	put(MD.NeLi, COMMON_ORE)
+late	Gloomstone	put(MD.NeLi, COMMON_ORE)
+late	OatAbyssal	put(MD.NeLi)
+late	STONES.Basalt	put(MD.NeLi)
+late	STONES.Blackstone	put(MD.NeLi)
+late	Sugilite	put(MD.EnLi, COMMON_ORE)
+late	EndSandWhite	put(MD.EnLi)
+late	EndSandBlack	put(MD.EnLi)
+late	Zn	put(MD.GT, COMMON_ORE)
+late	Be	put(MD.GT, COMMON_ORE)
+late	Th	put(MD.GT, COMMON_ORE)
+late	Li	put(MD.GT, COMMON_ORE)
+late	Phosphorus	put(MD.GT, COMMON_ORE)
+late	Craponite	put(MD.GT)
+late	NitroCarbon	put(MD.GT)
+late	NitroFuel	put(MD.GT)
+late	SoylentGreen	put(MD.GT)
+late	ClayBrown	put(MD.GT)
+late	ClayRed	put(MD.GT)
+late	Ceramic	put(MD.GT)
+late	SluiceSand	put(MD.GT)
+late	SunflowerOil	put(MD.GT)
+late	NutOil	put(MD.GT)
+late	LinOil	put(MD.GT)
+late	HempOil	put(MD.GT)
+late	Glue	put(MD.GT)
+late	HolyWater	put(MD.GT)
+late	Nichrome	put(MD.GT)
+late	Kanthal	put(MD.GT)
+late	VanadiumGallium	put(MD.GT)
+late	YttriumBariumCuprate	put(MD.GT)
+late	Graphene	put(MD.GT)
+late	Magnalium	put(MD.GT)
+late	BatteryAlloy	put(MD.GT)
+late	SolderingAlloy	put(MD.GT)
+late	AnnealedCopper	put(MD.GT)
+late	IronMagnetic	put(MD.GT)
+late	SteelMagnetic	put(MD.GT)
+late	NeodymiumMagnetic	put(MD.GT)
+late	CobaltBrass	put(MD.GT)
+late	Ultimet	put(MD.GT)
+late	SteelGalvanized	put(MD.GT)
+late	StainlessSteel	put(MD.GT)
+late	TungstenSteel	put(MD.GT)
+late	NiobiumTitanium	put(MD.GT)
+late	Ta4HfC5	put(MD.GT)
+late	Al2O3	put(MD.GT)
+late	Osmiridium	put(MD.GT)
+late	UUAmplifier	put(MD.GT)
+late	Primitive	put(MD.GT)
+late	Good	put(MD.GT)
+late	Data	put(MD.GT)
+late	Master	put(MD.GT)
+late	Vb	put(MD.GT, BETWEENLANDS, MAZEBREAKER)
+late	VibraniumSilver	put(MD.GT, BETWEENLANDS, MAZEBREAKER)
+late	Ad	put(MD.GT, BETWEENLANDS, MAZEBREAKER)
+late	Vibramantium	put(MD.GT, BETWEENLANDS, MAZEBREAKER)
+late	VibraniumSteel	put(MD.GT, BETWEENLANDS, MAZEBREAKER)
+late	Dn	put(MD.GT, COMMON_ORE)
+late	DuraniumAlloy	put(MD.GT)
+late	Ke	put(MD.GT, COMMON_ORE)
+late	Trinitanium	put(MD.GT)
+late	Nq	put(MD.GT, COMMON_ORE)
+late	Nq_522	put(MD.GT, COMMON_ORE)
+late	Nq_528	put(MD.GT, COMMON_ORE)
+late	HSSG	put(MD.GT5U)
+late	HSSE	put(MD.GT5U)
+late	HSSS	put(MD.GT5U)
+late	PlatinumGroupSludge	put(MD.GT5U)
+late	Superconductor	put(COMMON_ORE).setOriginalMod("rocketscience", "Rocket Science (Old IC2 Addon)")
+late	Os	put(COMMON_ORE).setOriginalMod("gravisuite", "Gravisuite (Old IC2 Addon)")
+late	Sn	put(MD.IC2, COMMON_ORE)
+late	Bronze	put(MD.IC2)
+late	RefinedIron	put(MD.IC2)
+late	Ir	put(MD.IC2, COMMON_ORE)
+late	U_238	put(MD.IC2)
+late	U_235	put(MD.IC2)
+late	Pu	put(MD.IC2)
+late	DistWater	put(MD.IC2)
+late	SiO2	put(MD.IC2)
+late	EnergiumRed	put(MD.IC2)
+late	ConstructionFoam	put(MD.IC2)
+late	UUMatter	put(MD.IC2)
+late	HydratedCoal	put(MD.IC2)
+late	Coffee	put(MD.IC2)
+late	Rubber	put(MD.IC2)
+late	WoodRubber	put(MD.IC2)
+late	Advanced	put(MD.IC2)
+late	SiC	put(MD.IHL)
+late	H2Ca2B2Si2O10	put(MD.IHL)
+late	H3BO3	put(MD.IHL)
+late	Li2O	put(MD.IHL)
+late	NaOH	put(MD.IHL)
+late	NaHSO4	put(MD.IHL)
+late	H2O2	put(MD.IHL)
+late	Li2Fe2O4	put(MD.IHL)
+late	Porcelain	put(MD.IHL)
+late	Oil	put(MD.BC)
+late	Fuel	put(MD.BC)
+late	I	put(MD.FR)
+late	Ash	put(MD.FR)
+late	Peat	put(MD.FR)
+late	PeatBituminous	put(MD.FR)
+late	Apatite	put(MD.FR)
+late	PhosphorusBlue	put(MD.FR)
+late	Biomass	put(MD.FR)
+late	BioFuel	put(MD.FR)
+late	Ethanol	put(MD.FR)
+late	SeedOil	put(MD.FR)
+late	Honey	put(MD.FR)
+late	Honeydew	put(MD.FR)
+late	Wax	put(MD.FR)
+late	WaxBee	put(MD.FR)
+late	WaxRefractory	put(MD.FR)
+late	WaxMagic	put(MD.FRMB)
+late	WaxAmnesic	put(MD.FRMB)
+late	WaxSoulful	put(MD.FRMB)
+late	Bark	put(MD.BINNIE)
+late	Hazelnut	put(MD.BINNIE)
+late	Bi	put(MD.TFC, COMMON_ORE)
+late	Jasper	put(MD.TFC)
+late	WroughtIron	put(MD.TFC)
+late	RoseGold	put(MD.TFC)
+late	SterlingSilver	put(MD.TFC)
+late	BlackBronze	put(MD.TFC)
+late	BismuthBronze	put(MD.TFC)
+late	BlackSteel	put(MD.TFC)
+late	RedSteel	put(MD.TFC)
+late	BlueSteel	put(MD.TFC)
+late	MeteoricBlackSteel	put(MD.TFC)
+late	MeteoricBlueSteel	put(MD.TFC)
+late	MeteoricRedSteel	put(MD.TFC)
+late	STONES.Mazestone	put(MD.TF).visDefault()
+late	STONES.Castlerock	put(MD.TF).visDefault()
+late	STONES.Deadrock	put(MD.TF).visDefault()
+late	LiveRoot	put(MD.TF)
+late	IronWood	put(MD.TF)
+late	Steeleaf	put(MD.TF)
+late	Knightmetal	put(MD.TF, MAZEBREAKER).visDefault()
+late	FierySteel	put(MD.TF, MAZEBREAKER).visDefault()
+late	Fireleaf	put(MD.TF, MAZEBREAKER).visDefault(Steeleaf)
+late	MeteoflameSteel	put(MD.TF, MAZEBREAKER).visDefault(FierySteel)
+late	MeteoflameBlackSteel	put(MD.TF, MAZEBREAKER).visDefault(FierySteel)
+late	MeteoflameBlueSteel	put(MD.TF, MAZEBREAKER).visDefault(FierySteel)
+late	MeteoflameRedSteel	put(MD.TF, MAZEBREAKER).visDefault(FierySteel)
+late	FlamascusSteel	put(MD.TF, MAZEBREAKER).visDefault(FierySteel)
+late	STONES.Umber	put(MD.ERE).visDefault()
+late	STONES.Gneiss	put(MD.ERE)
+late	PetrifiedWood	put(MD.ERE)
+late	Jade	put(MD.ERE)
+late	K	put(MD.RC)
+late	S	put(MD.RC, COMMON_ORE)
+late	KNO3	put(MD.RC, COMMON_ORE)
+late	Firestone	put(MD.RC, COMMON_ORE).visDefault()
+late	Creosote	put(MD.RC)
+late	TinAlloy	put(MD.RC)
+late	Steel	put(MD.RC)
+late	CoalCoke	put(MD.RC)
+late	Constantan	put(MD.IE)
+late	WoodTreated	put(MD.IE)
+late	Ni	put(MD.TE, COMMON_ORE)
+late	Pt	put(MD.TE, COMMON_ORE)
+late	Invar	put(MD.TE)
+late	Electrum	put(MD.TE)
+late	Enderium	put(MD.TE)
+late	Signalum	put(MD.TE)
+late	Lumium	put(MD.TE)
+late	RareEarth	put(MD.TE, COMMON_ORE)
+late	Niter	put(MD.TE, COMMON_ORE)
+late	Basalz	put(MD.TE)
+late	Blitz	put(MD.TE)
+late	Blizz	put(MD.TE)
+late	Petrotheum	put(MD.TE)
+late	Aerotheum	put(MD.TE)
+late	Pyrotheum	put(MD.TE)
+late	Cryotheum	put(MD.TE)
+late	STONES.SkyStone	put(MD.AE).visDefault()
+late	Si	put(MD.AE)
+late	CertusQuartz	put(MD.AE, COMMON_ORE)
+late	ChargedCertusQuartz	put(MD.AE, COMMON_ORE)
+late	Fluix	put(MD.AE, COMMON_ORE)
+late	IronCompressed	put(MD.PnC).visDefault()
+late	IronCast	put(MD.SC2).visDefault()
+late	WhaleOil	put(MD.SC2)
+late	Al	put(MD.TiC)
+late	Co	put(MD.TiC, COMMON_ORE)
+late	Ardite	put(MD.TiC, COMMON_ORE).visDefault()
+late	Alumite	put(MD.TiC)
+late	Manyullyn	put(MD.TiC, BETWEENLANDS).visDefault(Ardite)
+late	AluminiumBrass	put(MD.TiC)
+late	BlackQuartz	put(MD.AA).visDefault()
+late	RedstoneAlloy	put(MD.EIO)
+late	EnderiumBase	put(MD.EIO)
+late	PulsatingIron	put(MD.EIO)
+late	ConductiveIron	put(MD.EIO)
+late	EnergeticAlloy	put(MD.EIO)
+late	VibrantAlloy	put(MD.EIO)
+late	ElectricalSteel	put(MD.EIO)
+late	Soularium	put(MD.EIO)
+late	CrudeSteel	put(MD.EIO)
+late	CrystallineAlloy	put(MD.EIO)
+late	CrystallinePinkSlime	put(MD.EIO)
+late	EndSteel	put(MD.EIO)
+late	EnergeticSilver	put(MD.EIO)
+late	MelodicAlloy	put(MD.EIO)
+late	StellarAlloy	put(MD.EIO)
+late	VividAlloy	put(MD.EIO)
+late	MeatRaw	put(MD.MFR)
+late	MeatCooked	put(MD.MFR)
+late	Plastic	put(MD.MFR)
+late	Yellorium	put(MD.BR, COMMON_ORE).visDefault()
+late	Blutonium	put(MD.BR, COMMON_ORE).visDefault()
+late	Cyanite	put(MD.BR, COMMON_ORE).visDefault()
+late	Ludicrite	put(MD.BR, COMMON_ORE).visDefault()
+late	Yellorite	put(MD.BR, COMMON_ORE).visDefault()
+late	Pu_238	put(MD.HBM).visDefault()
+late	Pu_240	put(MD.HBM).visDefault()
+late	Mingrade	put(MD.HBM)
+late	PhosphorusRed	put(MD.HBM)
+late	PhosphorusWhite	put(MD.HBM)
+late	Alexandrite	put(MD.HBM)
+late	Asbestos	put(MD.HBM, COMMON_ORE)
+late	OREMATS.Columbite	put(MD.HBM, COMMON_ORE)
+late	OREMATS.Tantalite	put(MD.HBM, COMMON_ORE)
+late	OREMATS.Coltan	put(MD.HBM, COMMON_ORE)
+late	Ta	put(MD.HBM)
+late	Nb	put(MD.HBM)
+late	Nd	put(MD.HBM)
+late	DeshAlloy	put(MD.HBM)
+late	PVC	put(MD.HBM).visDefault()
+late	Teflon	put(MD.HBM).visDefault()
+late	Bakelite	put(MD.HBM).visDefault()
+late	Polycarbonate	put(MD.HBM).visDefault()
+late	In	put(MD.ReC)
+late	TungstenCarbide	put(MD.ReC)
+late	Anthracite	put(MD.RoC, COMMON_ORE).visDefault()
+late	Prismane	put(MD.RoC).visDefault()
+late	Lonsdaleite	put(MD.RoC).visDefault()
+late	Lubricant	put(MD.RoC)
+late	F	put(MD.RoC)
+late	CaF2	put(MD.RoC)
+late	AgI	put(MD.RoC)
+late	InductiveAlloy	put(MD.RoC)
+late	Prismane	put(MD.RoC)
+late	Lonsdaleite	put(MD.RoC)
+late	Cd_In_Ag_Alloy	put(MD.RoC)
+late	HSLA	put(MD.RoC).visDefault()
+late	SpringSteel	put(MD.RoC).visDefault()
+late	AluminiumAlloy	put(MD.RoC).visDefault()
+late	TungstenAlloy	put(MD.RoC).visDefault()
+late	TungstenSintered	put(MD.RoC).visDefault()
+late	Bedrock_HSLA_Alloy	put(MD.RoC, BETWEENLANDS, MAZEBREAKER).visDefault(HSLA)
+late	RefinedGlowstone	put(MD.Mek).visDefault()
+late	RefinedObsidian	put(MD.Mek).visDefault()
+late	Ge	put(MD.Mek, COMMON_ORE)
+late	Basic	put(MD.Mek)
+late	Elite	put(MD.Mek)
+late	InfusedVis	put(MD.TC).visDefault()
+late	Silverwood	put(MD.TC).visDefault()
+late	Greatwood	put(MD.TC).visDefault()
+late	Tallow	put(MD.TC).visDefault()
+late	VoidMetal	put(MD.TC, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	Thaumium	put(MD.TC, COMMON_ORE).visDefault()
+late	Amber	put(MD.TC, COMMON_ORE)
+late	Hg	put(MD.TC, COMMON_ORE)
+late	OREMATS.Cinnabar	put(MD.TC, COMMON_ORE)
+late	DarkThaumium	put(MD.TCTE).visDefault()
+late	Livingwood	put(MD.BOTA).visDefault()
+late	STONES.Livingrock	put(MD.BOTA).visDefault()
+late	Dreamwood	put(MD.BOTA).visDefault()
+late	Shimmerwood	put(MD.BOTA).visDefault()
+late	SunnyQuartz	put(MD.BOTA).visDefault()
+late	LavenderQuartz	put(MD.BOTA).visDefault()
+late	RedQuartz	put(MD.BOTA).visDefault()
+late	BlazeQuartz	put(MD.BOTA).visDefault()
+late	SmokeyQuartz	put(MD.BOTA).visDefault()
+late	ManaQuartz	put(MD.BOTA).visDefault()
+late	ElvenQuartz	put(MD.BOTA).visDefault()
+late	Manasteel	put(MD.BOTA).visDefault()
+late	ManaDiamond	put(MD.BOTA).visDefault()
+late	ElvenElementium	put(MD.BOTA).visDefault()
+late	ElvenDragonstone	put(MD.BOTA).visDefault()
+late	Terrasteel	put(MD.BOTA).visDefault()
+late	GaiaSpirit	put(MD.BOTA, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	Mauftrium	put(MD.ALF).visDefault()
+late	Elvorium	put(MD.ALF).visDefault()
+late	MuspelheimPower	put(MD.ALF).visDefault()
+late	NiflheimPower	put(MD.ALF).visDefault()
+late	Iffesal	put(MD.ALF).visDefault()
+late	PEZ	put(MD.CANDY)
+late	Licorice	put(MD.CANDY)
+late	Nougat	put(MD.CANDY)
+late	Marshmallow	put(MD.CANDY)
+late	Iritanium	put(MD.GC_ADV_ROCKETRY)
+late	TitaniumAluminide	put(MD.GC_ADV_ROCKETRY)
+late	Endium	put(MD.HEE, COMMON_ORE)
+late	OREMATS.Sphalerite	put(MD.HEE, COMMON_ORE)
+late	Ti	put(MD.MaCu)
+late	TiO2	put(MD.MaCu, COMMON_ORE)
+late	FishCooked	put(MD.MaCu)
+late	FishRaw	put(MD.MaCu)
+late	FishRotten	put(MD.MaCu)
+late	FishOil	put(MD.MaCu)
+late	An	put(MD.ABYSSAL, COMMON_ORE).visDefault()
+late	Cor	put(MD.ABYSSAL, COMMON_ORE).visDefault()
+late	Dr	put(MD.ABYSSAL, COMMON_ORE).visDefault()
+late	Etx	put(MD.ABYSSAL, COMMON_ORE).visDefault()
+late	AmberDominican	put(MD.Fossil, COMMON_ORE)
+late	Draconium	put(MD.DE, COMMON_ORE)
+late	DraconiumAwakened	put(MD.DE, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	CrystalMatrix	put(MD.AV).visDefault()
+late	CosmicNeutronium	put(MD.AV).visDefault()
+late	Infinity	put(MD.AV, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	DarkMatter	put(MD.PE, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	RedMatter	put(MD.PE, BETWEENLANDS, MAZEBREAKER).visDefault()
+late	Zr	put(MD.TROPIC)
+late	Zircon	put(MD.TROPIC)
+late	Azurite	put(MD.TROPIC)
+late	Eudialyte	put(MD.TROPIC)
+late	Topaz	put(MD.BoP, COMMON_ORE)
+late	Peridot	put(MD.BoP, COMMON_ORE)
+late	Amethyst	put(MD.BoP, COMMON_ORE)
+late	EnderAmethyst	put(MD.BoP, COMMON_ORE).visDefault()
+late	Meteorite	put(MD.FM, COMMON_ORE).visDefault()
+late	FrozenIron	put(MD.FM).visDefault()
+late	Kreknorite	put(MD.FM).visDefault()
+late	RedMeteor	put(MD.FM).visDefault()
+late	Frezarite	put(MD.FM).visDefault()
+late	Vinteum	put(MD.ARS, COMMON_ORE).visDefault()
+late	VinteumPurified	put(MD.ARS).visDefault()
+late	ArcaneAsh	put(MD.ARS).visDefault()
+late	ArcaneCompound	put(MD.ARS).visDefault()
+late	Moonstone	put(MD.ARS, COMMON_ORE).visDefault()
+late	Sunstone	put(MD.ARS, COMMON_ORE).visDefault()
+late	Chimerite	put(MD.ARS, COMMON_ORE).visDefault()
+late	BlueTopaz	put(MD.ARS, COMMON_ORE)
+late	MeteoricIron	put(MD.GC)
+late	MeteoricSteel	put(MD.GC)
+late	Desh	put(MD.GC, COMMON_ORE)
+late	Cheese	put(MD.GC, COMMON_ORE)
+late	STONES.MoonTurf	put(MD.GC).visDefault()
+late	STONES.MoonRock	put(MD.GC).visDefault()
+late	STONES.MarsSand	put(MD.GC).visDefault()
+late	STONES.MarsRock	put(MD.GC).visDefault()
+late	STONES.SpaceRock	put(MD.GC).visDefault()
+late	Ultimate	put(MD.GC)
+late	DiamondBlue	put(MD.GC_EXTRAPLANETS).visDefault()
+late	DiamondGreen	put(MD.GC_EXTRAPLANETS).visDefault()
+late	DiamondPurple	put(MD.GC_EXTRAPLANETS).visDefault()
+late	DiamondRed	put(MD.GC_EXTRAPLANETS).visDefault()
+late	DiamondYellow	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.PhobosRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.DeimosRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.MercuryRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.VenusRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.CeresRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.JupiterRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.IoRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.EuropaRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.GanymedeRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.CallistoRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.SaturnRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.RheaRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.TitanRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.OberonRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.IapetusRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.UranusRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.TitaniaRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.NeptuneRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.TritonRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.PlutoRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.ErisRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	STONES.Kepler22bRock	put(MD.GC_EXTRAPLANETS).visDefault()
+late	Duralumin	put(MD.GC_GALAXYSPACE, COMMON_ORE)
+late	Oriharukon	put(MD.GC_GALAXYSPACE, COMMON_ORE).visDefault()
+late	Adamantite	put(MD.GC_GALAXYSPACE, COMMON_ORE)
+late	GlowstoneCeres	put(MD.GC_GALAXYSPACE).visDefault()
+late	GlowstoneIo	put(MD.GC_GALAXYSPACE).visDefault()
+late	GlowstoneEnceladus	put(MD.GC_GALAXYSPACE).visDefault()
+late	GlowstoneProteus	put(MD.GC_GALAXYSPACE).visDefault()
+late	GlowstonePluto	put(MD.GC_GALAXYSPACE).visDefault()
+late	Tn	put(MD.MO)
+late	TritaniumAlloy	put(MD.MO, COMMON_ORE)
+late	Dilithium	put(MD.MO)
+late	Dolamide	put(MD.MO)
+late	SpectreIron	put(MD.RT)
+late	Ectoplasm	put(MD.RT)
+late	Unstable	put(MD.ExU, BETWEENLANDS).visDefault()
+late	Bedrockium	put(MD.ExU, BETWEENLANDS).visDefault()
+late	CrimsonMiddle	put(MD.BTL, BETWEENLANDS).visDefault()
+late	GreenMiddle	put(MD.BTL, BETWEENLANDS).visDefault()
+late	AquaMiddle	put(MD.BTL, BETWEENLANDS).visDefault()
+late	Valonite	put(MD.BTL, BETWEENLANDS).visDefault()
+late	Scabyst	put(MD.BTL, BETWEENLANDS).visDefault()
+late	SlimyBone	put(MD.BTL, BETWEENLANDS).visDefault()
+late	STONES.Betweenstone	put(MD.BTL, BETWEENLANDS).visDefault()
+late	STONES.Pitstone	put(MD.BTL, BETWEENLANDS).visDefault()
+late	STONES.Cragrock	put(MD.BTL, BETWEENLANDS).visDefault()
+late	STONES.Templerock	put(MD.BTL, BETWEENLANDS).visDefault()
+late	Weedwood	put(MD.BTL, BETWEENLANDS).visDefault()
+late	Syrmorite	put(MD.BTL, BETWEENLANDS, COMMON_ORE).visDefault()
+late	Octine	put(MD.BTL, BETWEENLANDS, COMMON_ORE).visDefault()
+late	Skyroot	put(MD.AETHER).visDefault()
+late	STONES.Holystone	put(MD.AETHER).visDefault()
+late	Zanite	put(MD.AETHER, COMMON_ORE).visDefault()
+late	AmberGolden	put(MD.AETHER, COMMON_ORE).visDefault()
+late	Ambrosium	put(MD.AETHER, COMMON_ORE).visDefault()
+late	Gravitite	put(MD.AETHER, COMMON_ORE).visDefault()
+late	Continuum	put(MD.AETHER, COMMON_ORE).visDefault()
+late	W	put(MD.RP)
+late	Ag	put(MD.RP, COMMON_ORE)
+late	Indigo	put(MD.RP)
+late	Sapphire	put(MD.RP)
+late	GreenSapphire	put(MD.RP)
+late	BlueSapphire	put(MD.RP)
+late	Ruby	put(MD.RP)
+late	BalasRuby	put(MD.RP)
+late	STONES.Marble	put(MD.RP)
+late	Brass	put(MD.RP)
+late	RedAlloy	put(MD.RP)
+late	Nikolite	put(MD.RP, COMMON_ORE).visDefault()
+late	NikolineAlloy	put(MD.RP).visDefault(Nikolite)
+late	BlueAlloy	put(MD.RP).visDefault(Nikolite)
+late	ElectrotineAlloy	put(MD.PR).visDefault(Nikolite)
+late	PurpleAlloy	put(MD.BP).visDefault(Nikolite)
+late	Pb	put(MD.FZ, COMMON_ORE)
+late	OREMATS.Galena	put(MD.FZ, COMMON_ORE)
+late	H2SO4	put(MD.FZ)
+late	AquaRegia	put(MD.FZ)
+late	DarkIron	put(MD.FZ).visDefault()
+late	Bentonite	put(MD.PFAA)
+late	Palygorskite	put(MD.PFAA)
+late	Kaolinite	put(MD.PFAA)
+late	OREMATS.BasalticMineralSand	put(MD.PFAA)
+late	OREMATS.GraniticMineralSand	put(MD.PFAA)
+late	Lignite	put(MD.UB, COMMON_ORE)
+late	Angmallen	put(MD.MET)
+late	Hepatizon	put(MD.MET)
+late	DamascusSteel	put(MD.MET)
+late	Aredrite	put(MD.MET)
+late	Atl	put(MD.MET)
+late	Tartarite	put(MD.MET)
+late	Adamantine	put(MD.MET)
+late	AstralSilver	put(MD.MET)
+late	Mithril	put(MD.MET)
+late	Infuscolium	put(MD.MET).visDefault()
+late	Rubracium	put(MD.MET).visDefault()
+late	Oureclase	put(MD.MET).visDefault()
+late	Orichalcum	put(MD.MET)
+late	Carmot	put(MD.MET).visDefault()
+late	Prometheum	put(MD.MET).visDefault()
+late	DeepIron	put(MD.MET).visDefault()
+late	Haderoth	put(MD.MET).visDefault()
+late	Celenegil	put(MD.MET).visDefault()
+late	Meutoite	put(MD.MET).visDefault()
+late	Eximite	put(MD.MET).visDefault()
+late	Desichalkos	put(MD.MET).visDefault()
+late	Midasium	put(MD.MET)
+late	Alduorite	put(MD.MET).visDefault()
+late	Lemurite	put(MD.MET).visDefault()
+late	Ceruclase	put(MD.MET).visDefault()
+late	Kalendrite	put(MD.MET).visDefault()
+late	Sanguinite	put(MD.MET).visDefault()
+late	Vyroxeres	put(MD.MET).visDefault()
+late	Ignatius	put(MD.MET).visDefault()
+late	Vulcanite	put(MD.MET)
+late	ShadowIron	put(MD.MET).visDefault()
+late	ShadowSteel	put(MD.MET).visDefault()
+late	Inolashite	put(MD.MET).visDefault()
+late	Amordrine	put(MD.MET).visDefault()
+late	Force	put(COMMON_ORE).visDefault()
+late	Forcicium	put(COMMON_ORE).visDefault()
+late	Forcillium	put(COMMON_ORE).visDefault()
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(Fe2O3 , 5*U), OM.stack(C , 1*U), OM.stack(CaCO3, 1*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(OREMATS.Magnetite ,14*U), OM.stack(C , 3*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(OREMATS.BasalticMineralSand ,14*U), OM.stack(C , 3*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(OREMATS.GraniticMineralSand ,14*U), OM.stack(C , 3*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(OREMATS.Ferrovanadium ,28*U), OM.stack(C , 3*U)))
+late	Si	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(SiO2 , 3*U), OM.stack(C , 1*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(ShadowIron , 1*U), OM.stack(Ignatius , 1*U)))
+late	Fe	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(DeepIron , 1*U), OM.stack(Prometheum , 1*U)))
+late	BlackSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(DeepIron , 1*U), OM.stack(Infuscolium , 1*U)))
+late	Steel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(WroughtIron , 1*U), OM.stack(Air , 1*U)))
+late	MeteoricSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(MeteoricIron , 1*U), OM.stack(Air , 1*U)))
+late-glowstone	EnergeticAlloy	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(InductiveAlloy , 2*U), OM.stack(tMat , 1*U)))
+late-glowstone	Lumium	addAlloyingRecipe(new OreDictConfigurationComponent( 4, OM.stack(Sn , 3*U), OM.stack(Ag , 1*U), OM.stack(tMat, 4*U)))
+late	ElectrumFlux	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(InductiveAlloy , 2*U), OM.stack(Ag , 1*U), OM.stack(Redstone, 3*U)))
+late	Ultimet	addAlloyingRecipe(new OreDictConfigurationComponent(36, OM.stack(Co ,20*U), OM.stack(Nichrome , 5*U), OM.stack(Cr, 7*U), OM.stack(Mo, 4*U)))
+late	StainlessSteel	addAlloyingRecipe(new OreDictConfigurationComponent(36, OM.stack(WroughtIron ,24*U), OM.stack(Nichrome , 5*U), OM.stack(Cr, 3*U), OM.stack(Mn, 4*U)))
+late	TungstenSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(MeteoricSteel , 1*U), OM.stack(W , 1*U)))
+late	TungstenSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(MeteoricSteel , 1*U), OM.stack(TungstenSintered , 1*U)))
+late	TungstenSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(Steel , 1*U), OM.stack(TungstenSintered , 1*U)))
+late	VanadiumSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(MeteoricSteel , 4*U), OM.stack(V , 1*U)))
+late	ElectricalSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(MeteoricSteel , 1*U), OM.stack(Si , 1*U)))
+late	ObsidianSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(MeteoricSteel , 1*U), OM.stack(Lava , 9*U)))
+late	ObsidianSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(Steel , 1*U), OM.stack(Lava , 9*U)))
+late	EndSteel	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(ObsidianSteel , 1*U), OM.stack(Endstone , 1*U), OM.stack(Lava, 9*U)))
+late	Alumite	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(Al , 5*U), OM.stack(WroughtIron , 2*U), OM.stack(Lava,18*U)))
+late	Hepatizon	addAlloyingRecipe(new OreDictConfigurationComponent(24, OM.stack(Bronze , 8*U), OM.stack(Sn , 1*U), OM.stack(RoseGold,15*U)))
+late	RedAlloy	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(Mingrade , 2*U), OM.stack(Redstone , 3*U)))
+late	RedAlloy	addAlloyingRecipe(new OreDictConfigurationComponent( 1, OM.stack(AnnealedCopper , 1*U), OM.stack(Redstone , 4*U)))
+late	RoseGold	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(AnnealedCopper , 1*U), OM.stack(Au , 4*U)))
+late	SterlingSilver	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(AnnealedCopper , 1*U), OM.stack(Ag , 4*U)))
+late	AluminiumBrass	addAlloyingRecipe(new OreDictConfigurationComponent( 4, OM.stack(AnnealedCopper , 1*U), OM.stack(Al , 3*U)))
+late	Brass	addAlloyingRecipe(new OreDictConfigurationComponent( 4, OM.stack(AnnealedCopper , 3*U), OM.stack(Zn , 1*U)))
+late	Bronze	addAlloyingRecipe(new OreDictConfigurationComponent( 4, OM.stack(AnnealedCopper , 3*U), OM.stack(Sn , 1*U)))
+late	ArsenicCopper	addAlloyingRecipe(new OreDictConfigurationComponent( 4, OM.stack(AnnealedCopper , 3*U), OM.stack(As , 1*U)))
+late	ArsenicBronze	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(ArsenicCopper , 4*U), OM.stack(Sn , 1*U)))
+late	BlackBronze	addAlloyingRecipe(new OreDictConfigurationComponent( 5, OM.stack(AnnealedCopper , 3*U), OM.stack(Electrum , 2*U)))
+late	BlackBronze	addAlloyingRecipe(new OreDictConfigurationComponent(20, OM.stack(Cu ,11*U), OM.stack(RoseGold , 5*U), OM.stack(Ag, 4*U)))
+late	BlackBronze	addAlloyingRecipe(new OreDictConfigurationComponent(20, OM.stack(AnnealedCopper ,11*U), OM.stack(RoseGold , 5*U), OM.stack(Ag, 4*U)))
+late	BlackBronze	addAlloyingRecipe(new OreDictConfigurationComponent(20, OM.stack(Cu ,11*U), OM.stack(SterlingSilver , 5*U), OM.stack(Au, 4*U)))
+late	BlackBronze	addAlloyingRecipe(new OreDictConfigurationComponent(20, OM.stack(AnnealedCopper ,11*U), OM.stack(SterlingSilver , 5*U), OM.stack(Au, 4*U)))
+late	Signalum	addAlloyingRecipe(new OreDictConfigurationComponent( 8, OM.stack(AnnealedCopper , 1*U), OM.stack(Ag , 2*U), OM.stack(RedAlloy, 5*U)))
+late	Signalum	addAlloyingRecipe(new OreDictConfigurationComponent(16, OM.stack(Cu , 1*U), OM.stack(SterlingSilver , 5*U), OM.stack(RedAlloy,10*U)))
+late	Signalum	addAlloyingRecipe(new OreDictConfigurationComponent(16, OM.stack(AnnealedCopper , 1*U), OM.stack(SterlingSilver , 5*U), OM.stack(RedAlloy,10*U)))
+late	Constantan	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack(AnnealedCopper , 1*U), OM.stack(Ni , 1*U)))
+late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(AnnealedCopper , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
+late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(Cu , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
+late	Li2Fe2O4	addAlloyingRecipe(new OreDictConfigurationComponent( 8, OM.stack(Fe2O3 , 5*U), OM.stack(Li2O , 3*U)))

@@ -13,6 +13,7 @@ public final class Gt6Client {
     }
 
     public static void bootstrap(IEventBus modEventBus) {
+        TreePlantColors.bootstrap(modEventBus);
         modEventBus.addListener(Gt6Client::registerScreens);
         modEventBus.addListener(Gt6Client::registerBlockEntityRenderers);
     }

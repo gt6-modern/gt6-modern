@@ -617,8 +617,8 @@ $machines = @(
   @{ id='mc-sl-indicator-rocks';    line=130; file=$loaderFile; sym='stone-layer indicator rocks 1/128'; what='T127G-MC-STONE-INDICATOR-ROCKS: the stone-layer pass preserves the per-column 1/128 surface gate, post-hit payload boolean, latest fallback-rock/indicator-enabled-ore state, eligible opaque surface rules and material-backed rock_gt marker'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-STONE-INDICATOR-ROCKS' },
   @{ id='mc-random-small-gems';     line=879; file=$loaderFile; sym='random small gems 1/100'; what='T127G-W-F4: the 1/100 StoneLayer.RANDOM_SMALL_GEM_ORES scatter is active through RandomSmallGemOres and the production stone-layer orchestrator'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-W-F4' },
   @{ id='mc-tree-growth';           line=100; file='src/main/java/gregapi/block/tree/BlockBaseSapling.java'; sym='random tick/two-stage/bonemeal sapling growth L100-L151'; what='T127G-MC-TREE-GROWTH: nine dedicated saplings preserve the light >= 9, one-in-seven random tick, two-stage and 45 percent bonemeal gates; mature growth uses the registered log/leaves outputs and retains the sapling on an obstructed full-shape preflight'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-TREE-GROWTH' },
-  @{ id='mc-tree-products';         line=42; file='src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java'; sym='tree holes/tree tap/resin/maple sap products'; what='Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots'; dep='tree product interaction batch' },
-  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-BUSH-BERRY' },
+  @{ id='mc-tree-products';         line=42; file='src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java'; sym='tree holes/SapBag/resin/maple and rainbow sap products'; what='P12-G06 D140: existing PLACEABLE32760-32762 tree-hole endpoints regenerate on source600loaded-tick phase; a new loaded instance starts phase0 while readiness and exact remaining products persist. Rubber growth creates resin holes, Maple/Rainbowood horizontal drilling creates sap holes, exact existing products use facing-only once-consumption, automatic SapBag32736 and the explicitly modern transactional Tap/portable-container adapters; nine species beams, source leaf lottery/decay and bark/fruit acquisition are active'; dep=$null; ruling='MIGRATED_NOW'; decision='D140' },
+  @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='P12-G06 D140: persisted stage/sub-stage and128tick server growth remain; source CS.BushesGT plus MultiItemFood registers String AND eight owned berries. Natural/player identity, parent-linked side geometry, mature1+rng(2) matching product and stage-only reset are active'; dep=$null; ruling='MIGRATED_NOW'; decision='D140' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
   @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
@@ -756,9 +756,9 @@ Assert-Count 'tree sapling growth migrated row' @($items | Where-Object {
 Assert-Count 'tree growth must not remain deferred' @($items | Where-Object {
   $_.id -eq 'mc-tree-growth' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
-Assert-Count 'tree product interactions remain fail-closed deferred' @($items | Where-Object {
-  $_.id -eq 'mc-tree-products' -and $_.ruling -eq 'DEFERRED-MACHINE' -and
-  $_.deferredBatch -eq 'tree product interaction batch'
+Assert-Count 'P12-G06 tree product interactions migrated row' @($items | Where-Object {
+  $_.id -eq 'mc-tree-products' -and $_.ruling -eq 'MIGRATED_NOW' -and
+  $_.decision -eq 'D140'
 }).Count 1
 Assert-Count 'stone-layer indicator rocks migrated row' @($items | Where-Object {
   $_.id -eq 'mc-sl-indicator-rocks' -and
@@ -777,7 +777,7 @@ Assert-Count 'D091 must not leave bedrock floor deferred' @($items | Where-Objec
 }).Count 0
 Assert-Count 'T127G-MC-BUSH-BERRY migrated row' @($items | Where-Object {
   $_.id -eq 'mc-bush-berry' -and
-  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'T127G-MC-BUSH-BERRY'
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D140'
 }).Count 1
 Assert-Count 'T127G-MC-BUSH-BERRY must not remain deferred' @($items | Where-Object {
   $_.id -eq 'mc-bush-berry' -and $_.ruling -eq 'DEFERRED-MACHINE'
@@ -809,9 +809,9 @@ Assert-Count 'custom worldgen model ready while runtime adapter remains deferred
 Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after Jasper-colour integration' $byRuling['MIGRATED_NOW'] 80
+Assert-Count 'MIGRATED_NOW total after P12-G06 tree products' $byRuling['MIGRATED_NOW'] 81
 Assert-Count 'DEFERRED-MATERIAL total after Jasper-colour integration' $byRuling['DEFERRED-MATERIAL'] 3
-Assert-Count 'DEFERRED-MACHINE total after tree split and bedrock flowers with custom runtime + tree products deferred' $byRuling['DEFERRED-MACHINE'] 2
+Assert-Count 'DEFERRED-MACHINE total after P12-G06 with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 1
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

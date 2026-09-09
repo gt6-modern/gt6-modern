@@ -71,7 +71,7 @@ class T127gAventurineBAdjudicationTest {
 
         JsonObject summary = ledger.getAsJsonObject("summary");
         assertEquals(221, summary.get("totalItems").getAsInt());
-        assertEquals(80, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(81, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
         assertEquals(3, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
     }
 
