@@ -2,7 +2,7 @@
 
 Date: 2026-09-10
 
-Status: implementation and final a928 validation complete; awaiting root publication
+Status: branch implementation and final b49 compatibility validation complete; PR #206 is OPEN and awaiting external review
 
 ## Task
 
@@ -113,7 +113,7 @@ Targeted validation completed before final integration:
 - FormContent and ReviewedContent: generate twice with stable hashes, then both
   verification tasks GREEN;
 - runData: stable second pass with zero writes;
-- actual Loom selector 10 to machine item 32011: 1/1 GREEN;
+- Loom selector 10 to machine item 32011: exact domain unit 1/1 GREEN;
 - actual vanilla Apple and Beef Finish consumption: 2/2 GREEN.
 
 The first complete-suite run intentionally remained a RED gate. Its independent
@@ -129,7 +129,7 @@ to:
 - eight exact random generator-module IDs owned as stateless standalone items;
 - four exact wood-slab item IDs owned as stateless blocks.
 
-Final acceptance on current main
+Earlier acceptance on the then-current main
 `a928707a95759ccc920cb4a4188ea5c9de94cc7b` is GREEN:
 
 - exact 11-layer assembly passed hash and environment preflight;
@@ -156,6 +156,19 @@ modified paths and zero deleted paths. Evidence archive SHA256 is
 the tested delta archive SHA256 is
 `fd263cf26e2ed504929bda53c19b7db0f4b9d1ff2d850c250e5130ba396f40ac`.
 
+PR #206 was then reconciled with current main
+`b49cb677673793330f4e91162577c057d175e1e9`, preserving both the F05 branch
+and H02 visual consolidation. The reconciled candidate passed canonical visual
+derive/check, both formal generators twice with stable outputs, both formal
+verification tasks, runData twice with a zero-write second pass, and the
+official material-rule-source generator twice with a zero-write second pass.
+Fresh validation produced 526 suites / 1,824 tests / 0 failures / 0 errors /
+0 skipped, followed by a successful full build with 55/55 actionable tasks
+executed. The two actual vanilla Apple/Beef GameTests passed 2/2; the separate
+Loom selector 10 domain unit passed 1/1. The final delta relative to b49 has
+772 added paths, 62 modified paths and zero deleted paths; its generated-path
+inventory contains 679 paths.
+
 ## Review
 
 Root GPT-6 independently reviewed the original Native11 implementation, the
@@ -166,19 +179,35 @@ finding. The last review corrections required the raw batch-018 output-shape
 assertion and exact four wood-slab state owners; both were included in the final
 test-only follow-up and passed as part of the a928 full suite.
 
-## Risks and remaining work
+## Legacy references
 
-The tested base subsequently advanced to
-`53ec4335e5eefd5a348f3579dbf4b8c7e6f39d9a` without Java changes. Its 18-path
-delta intersects the 835-path tested F05 delta only at `docs/DECISIONS.md`.
-Publication prep preserved the exact 53ec decision bytes, prepended only D137,
-retained its `docs/PARITY_MATRIX.md` update and all 16 old sluice-recipe
-deletions. The 833 paths other than `docs/DECISIONS.md` and this report retain
-their tested hashes; production, tests and generated resources are unchanged.
-Root owns publication; the tested source must not be replaced by old shared
-whole-file overlays.
+The fixed source is `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+The three loader paths are `src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java`,
+`Loader_Recipes_Crops.java` and `Loader_Recipes_Potions.java` in that same directory.
+The source-accounting tables above retain the exact conditional line ranges.
+
+## Documentation updated
+
+- This completion report records the full package, source accounting and final b49 validation.
+- `docs/DECISIONS.md` retains both upstream decisions and F05 decision D137.
+- Existing upstream parity documentation is preserved; this PR does not claim completion on main.
+
+## Risks / TODO
+
+The publication base first advanced to
+`53ec4335e5eefd5a348f3579dbf4b8c7e6f39d9a` without Java changes. Publication
+prep preserved the exact 53ec decision bytes, prepended only D137, retained its
+`docs/PARITY_MATRIX.md` update and all 16 old sluice-recipe deletions. Main then
+advanced to b49 through H02 visual consolidation. The final three-way candidate
+preserves both sides; generated assets come from the formal generators and
+canonical visual derivation rather than manual conflict selection. Root owns
+publication and PR #206 remains unmerged.
 Submit the frozen A/M/D delta and this report for root's final review. Do not
 self-merge.
 
 No local Gradle run, new validation container, stage, commit, push or PR was
 performed while preparing this report.
+
+## Next task
+
+External review of PR #206. Do not self-merge or start another capability package.

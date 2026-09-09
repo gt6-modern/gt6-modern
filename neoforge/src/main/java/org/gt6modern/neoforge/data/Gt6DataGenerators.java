@@ -38,6 +38,18 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeClient(),
+            new FormIconAssetsProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new FluidContainerIconProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new FormOreHostModelProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
             new MachineStateModelProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(

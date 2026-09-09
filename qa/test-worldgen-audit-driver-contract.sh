@@ -106,6 +106,7 @@ if ($scenario eq 'replacement-zero') {
         push @{$report->{block_totals}}, { block => $block, count => 7 };
         $report->{observed_ore_blocks} += 7;
     }
+
 } elsif ($scenario eq 'repeated-wrong-config') {
     $a->{configuration_digest} = '0' x 64;
     $b->{configuration_digest} = '0' x 64;
@@ -329,6 +330,7 @@ for dimension in minecraft:the_nether minecraft:the_end; do
         assert_rejected "source-block-$block" gt6_replacement "$dimension" 'still contains.*vanilla.*ore'
     done
 done
+
 
 assert_configuration() {
     local mode="$1"

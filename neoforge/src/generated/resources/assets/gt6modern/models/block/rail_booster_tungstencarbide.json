@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/stone"
+    "all": "gt6modern:block/world/rail_booster_tungstencarbide"
   }
 }
