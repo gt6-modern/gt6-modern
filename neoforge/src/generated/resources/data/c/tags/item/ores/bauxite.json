@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:bauxite_ore",
     "gt6modern:deepslate_bauxite_ore",
+    "gt6modern:gravel_bauxite_ore",
+    "gt6modern:sand_bauxite_ore",
     "gt6modern:netherrack_bauxite_ore"
   ]
 }

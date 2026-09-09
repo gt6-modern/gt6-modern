@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:scheelite_ore",
     "gt6modern:deepslate_scheelite_ore",
+    "gt6modern:gravel_scheelite_ore",
+    "gt6modern:sand_scheelite_ore",
     "gt6modern:netherrack_scheelite_ore"
   ]
 }

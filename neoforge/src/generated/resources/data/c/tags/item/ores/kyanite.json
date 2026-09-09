@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:kyanite_ore",
-    "gt6modern:deepslate_kyanite_ore"
+    "gt6modern:deepslate_kyanite_ore",
+    "gt6modern:gravel_kyanite_ore",
+    "gt6modern:sand_kyanite_ore"
   ]
 }

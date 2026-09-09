@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:lead_ore",
-    "gt6modern:deepslate_lead_ore"
+    "gt6modern:deepslate_lead_ore",
+    "gt6modern:gravel_lead_ore",
+    "gt6modern:sand_lead_ore"
   ]
 }

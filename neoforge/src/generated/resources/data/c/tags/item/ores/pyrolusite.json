@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:pyrolusite_ore",
-    "gt6modern:deepslate_pyrolusite_ore"
+    "gt6modern:deepslate_pyrolusite_ore",
+    "gt6modern:gravel_pyrolusite_ore",
+    "gt6modern:sand_pyrolusite_ore"
   ]
 }

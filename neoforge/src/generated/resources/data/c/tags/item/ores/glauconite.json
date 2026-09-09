@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:glauconite_ore",
-    "gt6modern:deepslate_glauconite_ore"
+    "gt6modern:deepslate_glauconite_ore",
+    "gt6modern:gravel_glauconite_ore",
+    "gt6modern:sand_glauconite_ore"
   ]
 }

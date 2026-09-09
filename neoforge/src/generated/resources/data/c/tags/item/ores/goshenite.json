@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:goshenite_ore",
-    "gt6modern:deepslate_goshenite_ore"
+    "gt6modern:deepslate_goshenite_ore",
+    "gt6modern:gravel_goshenite_ore",
+    "gt6modern:sand_goshenite_ore"
   ]
 }

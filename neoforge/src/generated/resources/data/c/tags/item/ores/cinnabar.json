@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:cinnabar_ore",
-    "gt6modern:deepslate_cinnabar_ore"
+    "gt6modern:deepslate_cinnabar_ore",
+    "gt6modern:gravel_cinnabar_ore",
+    "gt6modern:sand_cinnabar_ore"
   ]
 }

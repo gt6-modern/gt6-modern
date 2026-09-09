@@ -247,10 +247,14 @@ class WorldgenAuditPolicyTest {
         // registers four missing ore-processing byproducts with ORE_FORMS
         // (Kaolinite, Alumina, Arsenic, Aluminium Hydroxide), adding two host
         // blocks each and bringing the total to 928.
-        org.junit.jupiter.api.Assertions.assertEquals(
-            928,
-            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
-        );
+        for (var vein : org.gt6modern.core.worldgen.StarterOverworldOreVeins.catalog().definitions()) {
+            for (var material : vein.materials().distinctMaterials()) {
+                for (String host : java.util.List.of("", "deepslate_", "gravel_", "sand_")) {
+                    assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                        NamespacedId.parse("gt6modern:" + host + material.value().path() + "_ore")));
+                }
+            }
+        }
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
         ));

@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:sodalite_ore",
-    "gt6modern:deepslate_sodalite_ore"
+    "gt6modern:deepslate_sodalite_ore",
+    "gt6modern:gravel_sodalite_ore",
+    "gt6modern:sand_sodalite_ore"
   ]
 }

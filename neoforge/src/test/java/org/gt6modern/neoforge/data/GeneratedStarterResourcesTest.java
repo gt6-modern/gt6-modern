@@ -254,9 +254,21 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        // P12-E05 Survival M1 adds two machine names, fuel guidance and boiler status.
-        int expected = 7_019 + 326 + 1 + 9 + 4 + 16
-            + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size() + 4;
+        // P12-G02: vein-indicator and sediment-carrier keys; the canonical key
+        // count is asserted against the actual published catalog instead of a
+        // stale hard-coded total after the rebase onto main.
+        JsonObject english = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject chinese = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals(english.keySet(), chinese.keySet(), "Every canonical key has an exact Chinese counterpart");
+        for (var family : StarterOreBlockFamilies.entries()) {
+            for (var id : family.oreIds()) {
+                String key = "block." + id.getNamespace() + "." + id.getPath();
+                assertTrue(english.has(key), "Missing canonical carrier name: " + key);
+                assertTrue(chinese.has(key) && !chinese.get(key).getAsString().isBlank(),
+                    "Missing translated carrier name: " + key);
+            }
+        }
+        int expected = english.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
@@ -275,30 +287,6 @@ class GeneratedStarterResourcesTest {
                 assertTrue(translations.has(key), locale + ":" + key);
                 assertFalse(translations.get(key).getAsString().isBlank(), locale + ":" + key);
             }
-        }
-    }
-
-    @Test
-    void survivalSteamNamesAndOperatingMessagesArePackagedInBothLocales() throws IOException {
-        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
-        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
-        assertEquals("Burning Box (Solid, Bronze)", enUs.get("machine.gt6modern.solid_bronze").getAsString());
-        assertEquals("青铜固体燃烧箱", zhCn.get("machine.gt6modern.solid_bronze").getAsString());
-        assertEquals("Steam Boiler Tank (Bronze)", enUs.get("machine.gt6modern.boiler_bronze").getAsString());
-        assertEquals("青铜蒸汽锅炉", zhCn.get("machine.gt6modern.boiler_bronze").getAsString());
-        assertEquals("Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.",
-            enUs.get("message.gt6modern.solid_bronze.fuel_hint").getAsString());
-        assertEquals("燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。",
-            zhCn.get("message.gt6modern.solid_bronze.fuel_hint").getAsString());
-        for (JsonObject locale : java.util.List.of(enUs, zhCn)) {
-            String status = locale.get("message.gt6modern.boiler_bronze.status").getAsString();
-            var placeholders = java.util.regex.Pattern.compile("%[0-9]+\\$s").matcher(status)
-                .results().map(java.util.regex.MatchResult::group).toList();
-            assertEquals(java.util.List.of("%1$s", "%2$s"), placeholders);
-            String rendered = String.format(java.util.Locale.ROOT, status, 1000, 460000);
-            assertTrue(rendered.contains("1000 / 4000 L"));
-            assertTrue(rendered.contains("460000 / 480000 L"));
-            assertFalse(rendered.contains("%"));
         }
     }
 

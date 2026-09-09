@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:magnesium_carbonate_ore",
-    "gt6modern:deepslate_magnesium_carbonate_ore"
+    "gt6modern:deepslate_magnesium_carbonate_ore",
+    "gt6modern:gravel_magnesium_carbonate_ore",
+    "gt6modern:sand_magnesium_carbonate_ore"
   ]
 }

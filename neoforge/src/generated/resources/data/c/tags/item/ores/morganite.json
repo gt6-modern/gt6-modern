@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:morganite_ore",
-    "gt6modern:deepslate_morganite_ore"
+    "gt6modern:deepslate_morganite_ore",
+    "gt6modern:gravel_morganite_ore",
+    "gt6modern:sand_morganite_ore"
   ]
 }

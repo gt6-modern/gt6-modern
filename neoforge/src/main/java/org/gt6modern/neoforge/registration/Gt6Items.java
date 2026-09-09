@@ -552,6 +552,10 @@ public final class Gt6Items {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             items.put(family.stoneId(), MATERIAL_FORM_ITEMS.get(family.stoneId()));
             items.put(family.deepslateId(), DEEPSLATE_ORE_ITEMS.get(family.deepslateId()));
+            for (ResourceLocation id : family.sedimentOreIds()) {
+                items.put(id, Gt6Registries.ITEMS.registerSimpleBlockItem(
+                    id.getPath(), Gt6Blocks.oreBlocks().get(id), new Item.Properties()));
+            }
             if (family.hasSmallOre()) {
                 items.put(family.smallStoneId(), SMALL_ORE_ITEMS.get(family.smallStoneId()));
                 items.put(
