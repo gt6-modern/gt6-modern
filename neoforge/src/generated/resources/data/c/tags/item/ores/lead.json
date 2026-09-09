@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:lead_ore",
     "gt6modern:deepslate_lead_ore",
+    "gt6modern:gravel_lead_ore",
+    "gt6modern:sand_lead_ore",
     "gt6modern:stone_layer_deepslate_stone__lead_ore",
     "gt6modern:stone_layer_deepslate_komatiite__lead_ore",
     "gt6modern:stone_layer_deepslate_kimberlite__lead_ore",

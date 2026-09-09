@@ -41,7 +41,9 @@ public final class Gt6SmallOreCatalogs {
     }
 
     public static synchronized Optional<SmallOreCatalog> find(ResourceLocation id) {
-        return Optional.ofNullable(CATALOGS.get(Objects.requireNonNull(id, "id")));
+        var catalog = CATALOGS.get(Objects.requireNonNull(id, "id"));
+        return Optional.ofNullable(catalog == null ? null : id.equals(overworldSmallOresId())
+            ? CustomWorldgenRuntime.instance().smallOres(catalog) : catalog);
     }
 
     public static ResourceLocation overworldSmallOresId() {

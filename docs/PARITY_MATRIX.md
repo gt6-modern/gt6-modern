@@ -11,6 +11,7 @@ Statuses:
 
 | Subsystem | Status | Target milestone | Notes |
 |---|---|---|---|
+| P12-G02 Overworld exploration/mining continuation | `TESTED` | Phase 12 | DELIVERABLE candidate, not COMPLETE_ON_MAIN. All 31 large/99 small definitions and four-host carriers, material/plain markers and executable custom reload are covered. Remote full test/build: 1446 tests, 0 failure/error/skip (cache attribution in the report); real catalog-wide mining, normal-world marker save/unload/reload/one-shot collection, dual datagen and two independent 169-chunk exact-seed audits passed. Legacy surface-rock count 85 excludes generic material-marker payloads, which have separate natural lifecycle evidence. Final late-delta/report review and publication remain controller-owned; see P12-G02_COMPLETE_REPORT_2026-09-08.md. |
 | Build / loader bootstrap | `TESTED` | M0 | T000/D035: Java 21 + Minecraft 1.21.1 + tested NeoForge minimum 21.1.230; remote `test` and `build` passed |
 | Continuous integration | `PLATFORM_PORT` | M0 | T003: GitHub Actions workflow committed; equivalent Java 21 commands pass, first hosted run pending repository publication |
 | Optimized modpack compatibility | `TESTED` | M0+ | D035: pinned Optimized FPS 3.1.23/NeoForge 21.1.230, verified downloads, real 24-mod graphical client load, server join and machine interactions |

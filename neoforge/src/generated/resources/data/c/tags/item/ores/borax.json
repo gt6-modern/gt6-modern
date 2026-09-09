@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:borax_ore",
     "gt6modern:deepslate_borax_ore",
+    "gt6modern:gravel_borax_ore",
+    "gt6modern:sand_borax_ore",
     "gt6modern:stone_layer_stone__borax_ore",
     "gt6modern:stone_layer_deepslate_stone__borax_ore",
     "gt6modern:stone_layer_komatiite__borax_ore",

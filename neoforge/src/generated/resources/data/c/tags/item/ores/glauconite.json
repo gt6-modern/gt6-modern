@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:glauconite_ore",
     "gt6modern:deepslate_glauconite_ore",
+    "gt6modern:gravel_glauconite_ore",
+    "gt6modern:sand_glauconite_ore",
     "gt6modern:stone_layer_stone__glauconite_ore",
     "gt6modern:stone_layer_deepslate_stone__glauconite_ore",
     "gt6modern:stone_layer_komatiite__glauconite_ore",

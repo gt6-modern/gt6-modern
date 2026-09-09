@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:thorium_ore",
     "gt6modern:deepslate_thorium_ore",
+    "gt6modern:gravel_thorium_ore",
+    "gt6modern:sand_thorium_ore",
     "gt6modern:stone_layer_deepslate_stone__thorium_ore",
     "gt6modern:stone_layer_deepslate_komatiite__thorium_ore",
     "gt6modern:stone_layer_deepslate_kimberlite__thorium_ore",

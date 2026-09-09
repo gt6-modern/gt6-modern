@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:gold_ore",
     "gt6modern:deepslate_gold_ore",
+    "gt6modern:gravel_gold_ore",
+    "gt6modern:sand_gold_ore",
     "gt6modern:netherrack_gold_ore",
     "gt6modern:stone_layer_deepslate_stone__gold_ore",
     "gt6modern:stone_layer_deepslate_komatiite__gold_ore",

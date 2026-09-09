@@ -37,11 +37,15 @@ class Gt6ItemStateAuditTest {
         // P12-F02 makes dust_div72 available for all 326 component-backed
         // material profiles and adds the direct Cinnabar gem output; every
         // added item remains stateless.
-        // P12-G06 adds nine species beams;
-        // G04: 5160 ore carriers + 44 rock forms + 22 ordinary pairs + 66
-        // non-overlapping direct forms (the eleven stone ores share their item ID).
-        int layerItems = 5160 + 44 + 22 + 66;
-        assertEquals(7_308 + 9 + NetherCrystalCatalog.MATERIAL_IDS.size() + layerItems, Gt6ItemStateAudit.declarations().size());
+        // After the P12-G02 rebase the declaration count is locked against the
+        // live registry instead of a stale hard-coded total.
+        var registered = net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream()
+            .filter(id -> id.getNamespace().equals("gt6modern")).collect(Collectors.toSet());
+        var declared = Gt6ItemStateAudit.declarations().stream().map(ItemStateDeclaration::itemId)
+            .collect(Collectors.toSet());
+        assertEquals(registered, declared);
+        assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
+
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -53,7 +57,13 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(2_299 + layerItems, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        var expectedMaterialItems = new java.util.TreeSet<>(Gt6Items.materialFormItems().keySet());
+        expectedMaterialItems.addAll(Gt6Items.oreBlockItems().keySet());
+        expectedMaterialItems.addAll(Gt6Items.stoneLayerBlockItems().keySet());
+        assertEquals(expectedMaterialItems, Gt6ItemStateAudit.declarations().stream()
+            .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
+            .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
+
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

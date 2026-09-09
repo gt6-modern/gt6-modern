@@ -38,7 +38,9 @@ public final class Gt6OreVeinCatalogs {
     }
 
     public static synchronized Optional<OreVeinCatalog> find(ResourceLocation id) {
-        return Optional.ofNullable(CATALOGS.get(Objects.requireNonNull(id, "id")));
+        var catalog = CATALOGS.get(Objects.requireNonNull(id, "id"));
+        return Optional.ofNullable(catalog == null ? null : id.equals(starterOverworldId())
+            ? CustomWorldgenRuntime.instance().largeVeins(catalog) : catalog);
     }
 
     /** T127G-W-END (D122; renumbers the void predeclared D103). */

@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:cobaltite_ore",
     "gt6modern:deepslate_cobaltite_ore",
+    "gt6modern:gravel_cobaltite_ore",
+    "gt6modern:sand_cobaltite_ore",
     "gt6modern:stone_layer_diorite__cobaltite_ore",
     "gt6modern:stone_layer_deepslate_diorite__cobaltite_ore"
   ]

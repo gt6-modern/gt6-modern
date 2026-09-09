@@ -98,6 +98,16 @@ public final class StarterTranslations {
                         : "Netherrack Small " + englishMaterialName(path) + " Ore"
                 );
             }
+            if (family.hasSedimentOre()) {
+                translations.put("block.gt6modern." + family.gravelOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "砂砾" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Gravel " + englishMaterialName(path) + " Ore");
+                translations.put("block.gt6modern." + family.sandOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "沙子" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Sand " + englishMaterialName(path) + " Ore");
+            }
             if (family.hasGravelSmallOre()) {
                 translations.put(
                     "block.gt6modern." + family.gravelSmallId().getPath(),

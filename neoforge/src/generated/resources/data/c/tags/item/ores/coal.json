@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:coal_ore",
     "gt6modern:deepslate_coal_ore",
+    "gt6modern:gravel_coal_ore",
+    "gt6modern:sand_coal_ore",
     "gt6modern:netherrack_coal_ore",
     "gt6modern:stone_layer_deepslate_stone__coal_ore",
     "gt6modern:stone_layer_deepslate_komatiite__coal_ore",

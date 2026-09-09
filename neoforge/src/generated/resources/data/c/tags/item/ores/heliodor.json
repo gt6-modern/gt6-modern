@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:heliodor_ore",
     "gt6modern:deepslate_heliodor_ore",
+    "gt6modern:gravel_heliodor_ore",
+    "gt6modern:sand_heliodor_ore",
     "gt6modern:stone_layer_granite_black__heliodor_ore",
     "gt6modern:stone_layer_deepslate_granite_black__heliodor_ore"
   ]

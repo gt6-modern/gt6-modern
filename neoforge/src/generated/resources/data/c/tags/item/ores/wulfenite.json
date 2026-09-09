@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:wulfenite_ore",
     "gt6modern:deepslate_wulfenite_ore",
+    "gt6modern:gravel_wulfenite_ore",
+    "gt6modern:sand_wulfenite_ore",
     "gt6modern:stone_layer_limestone__wulfenite_ore",
     "gt6modern:stone_layer_deepslate_limestone__wulfenite_ore"
   ]

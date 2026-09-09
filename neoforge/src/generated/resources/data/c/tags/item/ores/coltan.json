@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:coltan_ore",
     "gt6modern:deepslate_coltan_ore",
+    "gt6modern:gravel_coltan_ore",
+    "gt6modern:sand_coltan_ore",
     "gt6modern:stone_layer_stone__coltan_ore",
     "gt6modern:stone_layer_deepslate_stone__coltan_ore",
     "gt6modern:stone_layer_komatiite__coltan_ore",

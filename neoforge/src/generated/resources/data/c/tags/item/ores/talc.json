@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:talc_ore",
     "gt6modern:deepslate_talc_ore",
+    "gt6modern:gravel_talc_ore",
+    "gt6modern:sand_talc_ore",
     "gt6modern:stone_layer_stone__talc_ore",
     "gt6modern:stone_layer_deepslate_stone__talc_ore",
     "gt6modern:stone_layer_komatiite__talc_ore",

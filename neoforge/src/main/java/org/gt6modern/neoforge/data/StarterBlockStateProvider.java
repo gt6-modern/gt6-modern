@@ -84,6 +84,9 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 family.deepslateId(),
                 Gt6Blocks.oreBlocks().get(family.deepslateId()).get()
             );
+            for (var id : family.sedimentOreIds()) {
+                staticMaterialOre(id, Gt6Blocks.oreBlocks().get(id).get());
+            }
             // T127G task 6 (D092): host-aware small-ore blocks.
             if (family.hasSmallOre()) {
                 staticMaterialOre(

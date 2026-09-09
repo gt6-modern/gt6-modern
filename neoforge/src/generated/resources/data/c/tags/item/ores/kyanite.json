@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:kyanite_ore",
     "gt6modern:deepslate_kyanite_ore",
+    "gt6modern:gravel_kyanite_ore",
+    "gt6modern:sand_kyanite_ore",
     "gt6modern:stone_layer_stone__kyanite_ore",
     "gt6modern:stone_layer_deepslate_stone__kyanite_ore",
     "gt6modern:stone_layer_komatiite__kyanite_ore",

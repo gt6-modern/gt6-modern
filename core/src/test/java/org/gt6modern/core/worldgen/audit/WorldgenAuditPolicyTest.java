@@ -258,6 +258,14 @@ class WorldgenAuditPolicyTest {
             assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
                 NamespacedId.parse("gt6modern:deepslate_" + material + "_ore")));
         }
+        for (var vein : org.gt6modern.core.worldgen.StarterOverworldOreVeins.catalog().definitions()) {
+            for (var material : vein.materials().distinctMaterials()) {
+                for (String host : java.util.List.of("", "deepslate_", "gravel_", "sand_")) {
+                    assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                        NamespacedId.parse("gt6modern:" + host + material.value().path() + "_ore")));
+                }
+            }
+        }
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
         ));

@@ -77,6 +77,10 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
         // so no needs_*_tool tier tag is added.
         org.gt6modern.neoforge.registration.StarterOreBlockFamilies.entries()
             .forEach(family -> {
+                for (var id : family.sedimentOreIds()) {
+                    tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL).add(
+                        ResourceKey.create(Registries.BLOCK, id));
+                }
                 if (family.hasGravelSmallOre()) {
                     tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL).add(
                         ResourceKey.create(Registries.BLOCK, family.gravelSmallId())
