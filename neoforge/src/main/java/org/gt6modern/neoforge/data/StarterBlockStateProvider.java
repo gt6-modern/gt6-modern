@@ -85,9 +85,21 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                         : mcLoc("block/iron_block")
                 )
             );
-        });        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
-            block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
-        ));
+        });
+        // P12-H02 C1-second (T-H02-20): standalone blocks covered by
+        // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
+        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    worldTexture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                        : mcLoc("block/stone")
+                )
+            );
+        });
         // T127G-W-F2b (D105): exact imported legacy clay textures.
         Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), modLoc("block/" + id.getPath()))
@@ -200,8 +212,15 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
                 // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
             } else {
+                // P12-H02 C1-second (T-H02-20): covered decor blocks use
+                // exact imported legacy iconsets textures.
+                String worldTexture = WorldBlockTextureCatalog.worldTexture(path);
                 simpleBlockWithItem(
-                    block.get(), models().cubeAll(path, mcLoc("block/stone"))
+                    block.get(), models().cubeAll(path,
+                        worldTexture != null
+                            ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                            : mcLoc("block/stone")
+                    )
                 );
             }
         });

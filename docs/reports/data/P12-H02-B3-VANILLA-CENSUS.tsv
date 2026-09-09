@@ -1,5 +1,5 @@
 model_path	vanilla_texture	source_class	legacy_candidate_path	note
-asphalt	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+asphalt	stone	A-legacy-imported	iconsets/ASPHALT.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 bale_crop	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 bale_grass	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 bars_adamantium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -47,7 +47,7 @@ bronze_fluid_pipe_arm_west	cut_copper+cut_copper	B-review		tail cluster; most ar
 bronze_fluid_pipe_center	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 bronze_fluid_pipe	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 bush	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-cfoam_fresh	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+cfoam_fresh	stone	A-legacy-imported	iconsets/CFOAM_FRESH.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 cfoam	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 cinnamon_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 cinnamon_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
@@ -57,8 +57,8 @@ coconut_leaves	stone	B-review		stone-host family; confirm by-design host lanes (
 coconut_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 coconut_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 coconut_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-concrete_reinforced	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-concrete	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+concrete_reinforced	stone	A-legacy-imported	iconsets/CONCRETE_REINFORCED.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+concrete	stone	A-legacy-imported	iconsets/CONCRETE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 crystalores	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 diggable	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 flower_a	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -1612,27 +1612,27 @@ prismarine_dark	stone	B-review		stone-host family; confirm by-design host lanes 
 prismarine_light	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rail_adamantium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rail_aluminium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_adamantium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_aluminium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_bronze	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_magnalium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_stainlesssteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_steel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_titanium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_tungsten	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_tungstencarbide	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_booster_tungstensteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+rail_booster_adamantium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_aluminium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_bronze	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_magnalium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_MAGNALIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_stainlesssteel	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_STAINLESSSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_steel	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_STEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_titanium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TITANIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_tungsten	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_booster_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_bronze	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_adamantium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_aluminium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_bronze	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_magnalium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_stainlesssteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_steel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_titanium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_tungsten	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_tungstencarbide	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_detector_tungstensteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+rail_detector_adamantium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_aluminium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_bronze	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_magnalium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_MAGNALIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_stainlesssteel	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_STAINLESSSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_steel	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_STEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_titanium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TITANIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_tungsten	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+rail_detector_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_magnalium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rail_road	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rail_stainlesssteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -1653,9 +1653,9 @@ rubber_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D
 rubber_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 rubber_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
 rubber_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-sand_basaltic_mineral	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-sand_granitic_mineral	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-sand_magnetite	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+sand_basaltic_mineral	stone	A-legacy-imported	iconsets/SAND_BASALT_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+sand_granitic_mineral	stone	A-legacy-imported	iconsets/SAND_GRANITE_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
+sand_magnetite	stone	A-legacy-imported	iconsets/SAND_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 sands	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 sapling_cd	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 sapling	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
