@@ -21,12 +21,12 @@ class HandlerRecipeResolutionLedgerTest {
     private static final String SOURCE = HandlerCraftingRuleCatalog.LEGACY_SOURCE;
 
     @Test
-    void onlyRuntimeProvenXToYKeysAreMigrated() throws IOException {
+    void onlyRuntimeProvenHandlerKeysAreMigrated() throws IOException {
         JsonObject resolution = read("migration/resolutions/025-t128-recipes-handlers.json");
         JsonObject reviewed = read("migration/reviewed/batch-014-handler-rules.json");
         Set<String> reviewedKeys = keys(reviewed, "handlerRules");
         Set<String> resolvedKeys = keys(resolution, "entries");
-        assertEquals(38, resolvedKeys.size());
+        assertEquals(45, resolvedKeys.size());
         assertEquals(reviewedKeys, resolvedKeys);
         for (JsonElement element : resolution.getAsJsonArray("entries")) {
             JsonObject entry = element.getAsJsonObject();
@@ -38,7 +38,7 @@ class HandlerRecipeResolutionLedgerTest {
     }
 
     @Test
-    void semanticLedgerKeepsAuditOnlyOneToYKeysUnreviewed() throws IOException {
+    void semanticLedgerKeepsAmbiguousOneToYKeysUnreviewed() throws IOException {
         JsonObject ledger = read("migration/generated/semantic-coverage-ledger.json");
         int migrated = 0;
         int unreviewed = 0;
@@ -55,8 +55,8 @@ class HandlerRecipeResolutionLedgerTest {
                 default -> throw new AssertionError("unexpected handler resolution " + entry);
             }
         }
-        assertEquals(38, migrated);
-        assertEquals(26, unreviewed);
+        assertEquals(45, migrated);
+        assertEquals(19, unreviewed);
         assertEquals(0, partial);
     }
 
@@ -66,7 +66,7 @@ class HandlerRecipeResolutionLedgerTest {
         Set<Integer> blocked = new HashSet<>();
         audit.getAsJsonObject("auditOnlyBlocker").getAsJsonArray("sourceLines")
             .forEach(line -> blocked.add(line.getAsInt()));
-        assertEquals(26, blocked.size());
+        assertEquals(19, blocked.size());
         for (JsonElement element : audit.getAsJsonArray("rules")) {
             JsonObject rule = element.getAsJsonObject();
             if (blocked.contains(rule.get("sourceLine").getAsInt())) {
@@ -75,7 +75,8 @@ class HandlerRecipeResolutionLedgerTest {
                 assertEquals("MIGRATED_RUNTIME", rule.get("runtimeStatus").getAsString());
             }
         }
-        assertTrue(blocked.containsAll(Set.of(552, 574, 615, 616, 625)));
+        assertTrue(blocked.containsAll(Set.of(552, 560, 615, 616, 625)));
+        assertFalse(blocked.contains(574));
     }
 
     private static Set<String> keys(JsonObject object, String array) {
