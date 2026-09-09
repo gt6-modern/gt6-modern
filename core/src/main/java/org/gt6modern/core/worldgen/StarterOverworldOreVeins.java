@@ -332,7 +332,7 @@ public final class StarterOverworldOreVeins {
             density,
             size,
             16,
-            false,
+            true,
             OreVeinMaterials.of(top, bottom, between, spread),
             OVERWORLD
         );

@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:niter_ore",
     "gt6modern:deepslate_niter_ore",
-    "gt6modern:netherrack_niter_ore"
+    "gt6modern:netherrack_niter_ore",
+    "gt6modern:stone_layer_quartzite__niter_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__niter_ore"
   ]
 }

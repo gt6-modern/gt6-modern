@@ -181,9 +181,16 @@ class GlowtusAssetResolutionLedgerTest {
             JsonObject model = load(generated.resolve(
                 "models/block/glowtus_" + asset.color() + ".json"
             ));
-            assertEquals("minecraft:block/cross", model.get("parent").getAsString(), asset.color());
+            assertEquals("minecraft:block/block", model.get("parent").getAsString(), asset.color());
             assertEquals(asset.textureReference(),
-                model.getAsJsonObject("textures").get("cross").getAsString(), asset.color());
+                model.getAsJsonObject("textures").get("all").getAsString(), asset.color());
+            assertEquals("#all", model.getAsJsonObject("textures").get("particle").getAsString());
+            var elements = model.getAsJsonArray("elements");
+            assertEquals(1, elements.size());
+            var element = elements.get(0).getAsJsonObject();
+            assertEquals(JsonParser.parseString("[0,0,0]"), element.getAsJsonArray("from"));
+            assertEquals(JsonParser.parseString("[16,0.25,16]"), element.getAsJsonArray("to"));
+            assertEquals(Set.of("down", "up"), element.getAsJsonObject("faces").keySet());
         }
         assertEquals("gt6modern:block/glowtus_black",
             load(generated.resolve("models/item/glowtus.json")).get("parent").getAsString());

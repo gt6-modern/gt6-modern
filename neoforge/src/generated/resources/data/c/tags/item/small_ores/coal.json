@@ -4,6 +4,22 @@
     "gt6modern:deepslate_small_coal_ore",
     "gt6modern:gravel_small_coal_ore",
     "gt6modern:sand_small_coal_ore",
-    "gt6modern:netherrack_small_coal_ore"
+    "gt6modern:netherrack_small_coal_ore",
+    "gt6modern:stone_layer_deepslate_stone__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__coal_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__coal_small_ore"
   ]
 }

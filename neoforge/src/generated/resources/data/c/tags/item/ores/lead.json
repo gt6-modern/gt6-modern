@@ -1,6 +1,25 @@
 {
   "values": [
     "gt6modern:lead_ore",
-    "gt6modern:deepslate_lead_ore"
+    "gt6modern:deepslate_lead_ore",
+    "gt6modern:gravel_lead_ore",
+    "gt6modern:sand_lead_ore",
+    "gt6modern:stone_layer_deepslate_stone__lead_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__lead_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__lead_ore",
+    "gt6modern:stone_layer_deepslate_basalt__lead_ore",
+    "gt6modern:stone_layer_deepslate_andesite__lead_ore",
+    "gt6modern:stone_layer_deepslate_marble__lead_ore",
+    "gt6modern:stone_layer_limestone__lead_ore",
+    "gt6modern:stone_layer_deepslate_limestone__lead_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__lead_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__lead_ore",
+    "gt6modern:stone_layer_deepslate_granite__lead_ore",
+    "gt6modern:stone_layer_deepslate_diorite__lead_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__lead_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__lead_ore",
+    "gt6modern:stone_layer_deepslate_shale__lead_ore",
+    "gt6modern:stone_layer_deepslate_slate__lead_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__lead_ore"
   ]
 }

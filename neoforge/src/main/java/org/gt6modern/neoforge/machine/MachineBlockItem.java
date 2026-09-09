@@ -30,10 +30,23 @@ public class MachineBlockItem extends BlockItem {
 
     @Override
     public Component getName(ItemStack stack) {
+        if (entry.family() == MachineFamily.PLACEABLE
+                && (entry.legacyId() == 32736 || entry.legacyId() >= 32760 && entry.legacyId() <= 32762)) {
+            return Component.translatable("machine.gt6modern.tree_product." + entry.legacyId());
+        }
+        if (entry.legacyId() == 1102) return Component.translatable("machine.gt6modern.solid_bronze");
+        if (entry.legacyId() == 1202) return Component.translatable("machine.gt6modern.boiler_bronze");
         return Component.translatable(
             "machine.gt6modern." + familyKey(entry.family()),
             Component.literal(String.valueOf(entry.legacyId()))
         );
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
+        java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        if (entry.legacyId() == 1102) lines.add(Component.translatable("message.gt6modern.solid_bronze.fuel_hint"));
     }
 
     private static String familyKey(MachineFamily family) {

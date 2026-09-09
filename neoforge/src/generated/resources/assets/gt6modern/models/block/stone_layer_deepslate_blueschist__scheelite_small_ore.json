@@ -1,0 +1,123 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        },
+        "east": {
+          "cullface": "east",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        },
+        "north": {
+          "cullface": "north",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        },
+        "south": {
+          "cullface": "south",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        },
+        "up": {
+          "cullface": "up",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        },
+        "west": {
+          "cullface": "west",
+          "neoforge_data": {
+            "color": "FF6969BE"
+          },
+          "texture": "#host"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        },
+        "east": {
+          "cullface": "east",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        },
+        "north": {
+          "cullface": "north",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        },
+        "south": {
+          "cullface": "south",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        },
+        "up": {
+          "cullface": "up",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        },
+        "west": {
+          "cullface": "west",
+          "neoforge_data": {
+            "color": "FFC88C14"
+          },
+          "texture": "#ore"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "host": "minecraft:block/deepslate",
+    "ore": "gt6modern:block/material/metallic/ore",
+    "particle": "minecraft:block/deepslate"
+  }
+}

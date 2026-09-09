@@ -47,6 +47,20 @@ import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlock;
 
 /** Starter world blocks selected for the ore-to-metal vertical slice. */
 public final class Gt6Blocks {
+    public static final Map<ResourceLocation, Supplier<Block>> LONG_DISTANCE_FLUID_SEGMENTS = registerLongDistanceFluidSegments();
+    private static Map<ResourceLocation, Supplier<Block>> registerLongDistanceFluidSegments() {
+        Map<ResourceLocation, Supplier<Block>> result = new LinkedHashMap<>();
+        for (String material : new String[]{"stainless_steel", "tungsten", "adamantium", "draconium"}) {
+            var id = ResourceLocation.parse("gt6modern:long_distance_fluid_pipeline/" + material);
+            result.put(id, Gt6Registries.BLOCKS.register(id.getPath(), () ->
+                new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineSegmentBlock(
+                    BlockBehaviour.Properties.of().strength(5.0F, 20.0F).sound(SoundType.METAL)
+                        .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK), material,
+                    org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(
+                        org.gt6modern.core.material.MaterialId.parse("gt6modern:" + material)).meltingPointKelvin())));
+        }
+        return Collections.unmodifiableMap(result);
+    }
     public static final ResourceLocation FLUID_SPRING_INDICATOR_GRASS_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "fluid_spring_indicator_grass");
     public static final Supplier<org.gt6modern.neoforge.block.FluidSpringIndicatorGrassBlock>
@@ -119,6 +133,8 @@ public final class Gt6Blocks {
     // (8 rocks x stone/deepslate hosts).
     private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_BLOCKS =
         registerStoneLayerBlocks();
+    private static final Map<ResourceLocation, Supplier<Block>> STONE_LAYER_ORE_BLOCKS =
+        registerStoneLayerOreBlocks();
     // T127G task 9 (D096): the fluid-spring body blocks (one LiquidBlock
     // per GT-owned spring fluid; the lava spring uses the vanilla block).
     private static final Map<ResourceLocation, Supplier<Block>> FLUID_BODY_BLOCKS =
@@ -261,6 +277,10 @@ public final class Gt6Blocks {
         return STONE_LAYER_BLOCKS;
     }
 
+    public static Map<ResourceLocation, Supplier<Block>> stoneLayerOreBlocks() {
+        return STONE_LAYER_ORE_BLOCKS;
+    }
+
     /**
      * T127G task 9 (D096): the fluid-spring body block of a spring fluid
      * identity, or null for non-GT identities (the vanilla lava spring
@@ -371,6 +391,7 @@ public final class Gt6Blocks {
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
         ids.addAll(MACHINE_BLOCKS.keySet());
         ids.addAll(STONE_LAYER_BLOCKS.keySet());
+        ids.addAll(STONE_LAYER_ORE_BLOCKS.keySet());
         ids.addAll(DECOR_BLOCKS.keySet());
         ids.sort(ResourceLocation::compareTo);
         return java.util.List.copyOf(ids);
@@ -383,13 +404,13 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
+            if (entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
                 || isRotationalPump(entry)
                 || isHandCrank(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)
-                || isFluidCapNozzle(entry)) continue;
+                || isFluidCapNozzle(entry) || isTreeHole(entry) || isSapBag(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -411,7 +432,15 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> isMeasuringPot(entry) ? new MeasuringPotBlock(
+                () -> entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
+                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
+                ) : isCatalogFluidStorage(entry) ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL).noOcclusion(), entry
+                ) : isMeasuringPot(entry) ? new MeasuringPotBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
                             parseFloat(entry.hardness(), 4.0F),
@@ -501,6 +530,11 @@ public final class Gt6Blocks {
                         .sound(SoundType.METAL)
                         .noOcclusion(),
                     entry
+                ) : isSapBag(entry) ? new org.gt6modern.neoforge.block.SapBagBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
+                ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
+                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
+                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -518,9 +552,42 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(blocks);
     }
 
+    public static boolean isCatalogFluidStorage(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.FLUID_TANK
+            && (entry.legacyClass().equals("MultiTileEntityCell")
+                || entry.legacyClass().startsWith("MultiTileEntityBarrel") && !isBronzeDrum(entry));
+    }
+
+    public static Set<Block> catalogFluidStorageBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isCatalogFluidStorage(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path())).get());
+        }
+        return Set.copyOf(result);
+    }
+
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_TANK
             && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static boolean isTreeHole(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE
+            && entry.legacyId() >= 32760 && entry.legacyId() <= 32762;
+    }
+
+    public static boolean isSapBag(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE && entry.legacyId() == 32736;
+    }
+
+    public static Set<Block> treeHoleBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (var type : org.gt6modern.core.worldgen.TreeProductRules.Type.values()) {
+            result.add(machineBlocks().get(ResourceLocation.parse(
+                "gt6modern:machine/placeable/" + type.legacyId())).get());
+        }
+        return result;
     }
 
     public static boolean isBarometerGasCylinder(MachineCatalogEntry entry) {
@@ -814,6 +881,9 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+                continue;
+            }
             registerStoneLayerBlock(
                 blocks, ResourceLocation.fromNamespaceAndPath(
                     definition.stoneBlock().namespace(), definition.stoneBlock().path()
@@ -825,6 +895,10 @@ public final class Gt6Blocks {
                     definition.deepslateBlock().path()
                 )
             );
+            for (String prefix : java.util.List.of("cobble_", "mossy_")) {
+                registerStoneLayerBlock(blocks, ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", prefix + definition.stoneBlock().path()));
+            }
         }
         return Collections.unmodifiableMap(blocks);
     }
@@ -844,6 +918,17 @@ public final class Gt6Blocks {
                 .sound(SoundType.STONE)
         );
         blocks.put(id, block);
+    }
+
+    private static Map<ResourceLocation, Supplier<Block>> registerStoneLayerOreBlocks() {
+        Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            var id = ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path());
+            var block = Gt6Registries.BLOCKS.registerSimpleBlock(id.getPath(),
+                BlockBehaviour.Properties.of().strength(3.0F, 3.0F).sound(SoundType.STONE));
+            blocks.put(id, block);
+        }
+        return Collections.unmodifiableMap(blocks);
     }
 
     /**
@@ -917,17 +1002,26 @@ public final class Gt6Blocks {
             BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL));
         // The four ground logs (BlocksGT.Log1 metas 0-3).
         for (var variant : org.gt6modern.core.worldgen.OverworldGroundLogs.VARIANTS) {
-            registerLogDecor(blocks, variant.blockId().path());
+            blocks.put(ResourceLocation.parse(variant.blockId().toString()), Gt6Registries.BLOCKS.register(
+                variant.blockId().path(), () -> new org.gt6modern.neoforge.block.GroundLogBlock(
+                    BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.WOOD), variant)));
         }
         // The nine tree log/leaves pairs (BlocksGT.LogA/B/C + Leaves).
         for (var species : org.gt6modern.core.worldgen.OverworldTrees.SPECIES) {
-            registerLogDecor(blocks, species.logBlock().path());
-            registerSimpleDecor(blocks, species.leavesBlock().path(),
-                BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
+            blocks.put(ResourceLocation.parse(species.logBlock().toString()),
+                Gt6Registries.BLOCKS.register(species.logBlock().path(),
+                    () -> new org.gt6modern.neoforge.block.Gt6TreeLogBlock(
+                        BlockBehaviour.Properties.of().strength(2.0F, 2.0F).sound(SoundType.WOOD), species)));
+            registerLogDecor(blocks, org.gt6modern.neoforge.block.Gt6TreeLogBlock.beamId(species).path());
+            blocks.put(ResourceLocation.fromNamespaceAndPath(
+                species.leavesBlock().namespace(), species.leavesBlock().path()),
+                Gt6Registries.BLOCKS.register(species.leavesBlock().path(),
+                () -> new org.gt6modern.neoforge.block.Gt6LeavesBlock(
+                BlockBehaviour.Properties.of().strength(0.2F, 0.2F).randomTicks()
                     .sound(SoundType.GRASS).noOcclusion().isValidSpawn(
                         (state, level, pos, entity) -> false
                     ).isSuffocating((state, level, pos) -> false)
-                    .isViewBlocking((state, level, pos) -> false));
+                    .isViewBlocking((state, level, pos) -> false), species)));
             Supplier<Block> sapling = Gt6Registries.BLOCKS.register(
                 species.saplingBlock().path(),
                 () -> new org.gt6modern.neoforge.block.Gt6SaplingBlock(
@@ -946,16 +1040,16 @@ public final class Gt6Blocks {
                 );
             }
         }
-        // Sticks (MTE 32756 equivalent; drops the vanilla stick).
-        registerSimpleDecor(blocks, "sticks",
-            BlockBehaviour.Properties.of().strength(0.1F, 0.1F)
-                .sound(SoundType.WOOD).noOcclusion());
+        // Existing MTE32756 clean surface stick: thin shape, pickup and biome material drops.
+        blocks.put(ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "sticks"),
+            Gt6Registries.BLOCKS.register("sticks", () -> new org.gt6modern.neoforge.block.SurfaceStickBlock(
+                BlockBehaviour.Properties.of().strength(0.25F, 0.0F).sound(SoundType.WOOD).noCollission().noOcclusion())));
         // Glowtus (16-variant property block).
         Supplier<Block> glowtus = Gt6Registries.BLOCKS.register(
             "glowtus",
             () -> new org.gt6modern.neoforge.block.GlowtusBlock(
                 BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
-                    .sound(SoundType.GRASS).noCollission().noOcclusion()
+                    .sound(SoundType.GRASS).noOcclusion()
                     // BlockGlowtus.java L51-L52: no opacity, light value 15.
                     .lightLevel(state -> 15)
             )
@@ -1048,6 +1142,14 @@ public final class Gt6Blocks {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             registerOreBlock(blocks, family.stoneId(), 3.0F, 3.0F);
             registerOreBlock(blocks, family.deepslateId(), 3.0F, 3.0F);
+            // Loader_Ores L65-66: normal sediment ores keep gravity and
+            // the exact gravel/sand strength just like the small carriers.
+            if (family.hasSedimentOre()) {
+                registerFallingSmallOreBlock(blocks, family.gravelOreId(),
+                    0.6F, 0.8F, SoundType.GRAVEL, -8_356_741);
+                registerFallingSmallOreBlock(blocks, family.sandOreId(),
+                    0.4F, 0.6F, SoundType.SAND, 0xDBD3A0);
+            }
             // T127G task 6 (D092): legacy small ores are soft single blocks
             // (Loader_Ores.java L69: hardness/resistance 1.0 vs the normal
             // ore family's 3.0).
@@ -1236,9 +1338,12 @@ public final class Gt6Blocks {
         // complete host-aware ore registry to 920 blocks. P12-F02 then promotes
         // Kaolinite, Alumina, Arsenic and Aluminium Hydroxide to reviewed ore
         // byproducts with ORE_FORMS, adding two host carriers each (+8).
-        if (ORE_BLOCKS.size() != 928) {
+        var expectedOreIds = StarterOreBlockFamilies.entries().stream()
+            .flatMap(family -> family.oreIds().stream())
+            .collect(java.util.stream.Collectors.toSet());
+        if (!ORE_BLOCKS.keySet().equals(expectedOreIds)) {
             throw new IllegalStateException(
-                "Expected 928 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+                "Host-aware ore Blocks do not match the declared carrier families"
             );
         }
         if (BEDROCK_ORE_FLOOR_BLOCKS.size() != 2) {
@@ -1259,9 +1364,20 @@ public final class Gt6Blocks {
             }
         });
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
-        if (STONE_LAYER_BLOCKS.size() != 16) {
+        long expectedStoneLayerBlocks =
+            org.gt6modern.core.worldgen.OverworldStoneLayers.layers().stream()
+                .flatMap(layer -> java.util.stream.Stream.of(
+                    layer.stoneBlock(), layer.deepslateBlock(),
+                    new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
+                        "cobble_" + layer.stoneBlock().path()),
+                    new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
+                        "mossy_" + layer.stoneBlock().path())))
+                .filter(id -> id.namespace().equals("gt6modern"))
+                .distinct().count();
+        if (STONE_LAYER_BLOCKS.size() != expectedStoneLayerBlocks) {
             throw new IllegalStateException(
-                "Expected 16 stone-layer Blocks, found " + STONE_LAYER_BLOCKS.size()
+                "Expected " + expectedStoneLayerBlocks + " stone-layer Blocks, found "
+                    + STONE_LAYER_BLOCKS.size()
             );
         }
         // T127G task 9 (D096): 6 GT-owned spring body fluids (four oils,
@@ -1280,9 +1396,9 @@ public final class Gt6Blocks {
         // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree
         // logs+leaves 18, saplings 9, plants 3) + 3 surface-water fluid blocks (no
         // BlockItems).
-        if (DECOR_BLOCKS.size() != 41) {
+        if (DECOR_BLOCKS.size() != 50) {
             throw new IllegalStateException(
-                "Expected 41 decoration Blocks, found " + DECOR_BLOCKS.size()
+                "Expected 50 decoration Blocks, found " + DECOR_BLOCKS.size()
             );
         }
         if (SURFACE_WATER_BLOCKS.size() != 3) {

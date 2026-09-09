@@ -98,7 +98,7 @@ class ReviewedContentGeneratorTest {
             "batch-014-handler-rules",
             manifest.getAsJsonArray("batchIds").get(7).getAsString()
         );
-        assertEquals(38, manifest.get("handlerRuleCount").getAsInt());
+        assertEquals(45, manifest.get("handlerRuleCount").getAsInt());
         assertEquals(1, manifest.getAsJsonArray("handlerRuleBatchIds").size());
         assertEquals("batch-014-handler-rules",
             manifest.getAsJsonArray("handlerRuleBatchIds").get(0).getAsString());

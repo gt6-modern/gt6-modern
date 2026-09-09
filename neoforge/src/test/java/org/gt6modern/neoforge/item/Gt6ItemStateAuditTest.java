@@ -14,6 +14,17 @@ import org.junit.jupiter.api.Test;
 
 class Gt6ItemStateAuditTest {
     @Test
+    void bushAndGlowtusDeclareTheirRealVanillaItemData() {
+        for (String path : new String[] {"bush", "glowtus"}) {
+            var id = net.minecraft.resources.ResourceLocation.parse("gt6modern:" + path);
+            var declaration = Gt6ItemStateAudit.declarations().stream()
+                .filter(candidate -> candidate.itemId().equals(id)).findFirst().orElseThrow();
+            assertEquals("VANILLA_CUSTOM_DATA", declaration.ownership().name(), path);
+            assertFalse(declaration.ownership().customDataComponentRequired(), path);
+        }
+    }
+
+    @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
@@ -26,7 +37,16 @@ class Gt6ItemStateAuditTest {
         // P12-F02 makes dust_div72 available for all 326 component-backed
         // material profiles and adds the direct Cinnabar gem output; every
         // added item remains stateless.
-        assertEquals(7_308 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // P12-E07 adds four stateless long-distance fluid-pipeline segment items;
+        // after the P12-G02 rebase the declaration count is locked against the
+        // live registry instead of a stale hard-coded total.
+        var registered = net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream()
+            .filter(id -> id.getNamespace().equals("gt6modern")).collect(Collectors.toSet());
+        var declared = Gt6ItemStateAudit.declarations().stream().map(ItemStateDeclaration::itemId)
+            .collect(Collectors.toSet());
+        assertEquals(registered, declared);
+        assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
+
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -38,17 +58,25 @@ class Gt6ItemStateAuditTest {
             ));
         // 1,135 = 1,100 + 35 task-9 items (5 materials x 6 forms + 5
         // deepslate ore block items).
-        assertEquals(2_299, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+        var expectedMaterialItems = new java.util.TreeSet<>(Gt6Items.materialFormItems().keySet());
+        expectedMaterialItems.addAll(Gt6Items.oreBlockItems().keySet());
+        expectedMaterialItems.addAll(Gt6Items.stoneLayerBlockItems().keySet());
+        assertEquals(expectedMaterialItems, Gt6ItemStateAudit.declarations().stream()
+            .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
+            .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
+
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
-        assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
+        assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
         assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(146 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(2, Gt6ItemStateAudit.declarations().stream()
+            .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
     }
 
     @Test

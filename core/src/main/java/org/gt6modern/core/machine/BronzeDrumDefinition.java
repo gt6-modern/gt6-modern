@@ -8,8 +8,9 @@ public final class BronzeDrumDefinition {
     public static final long CAPACITY_MB = 64_000;
     // Base08Barrel derives this from Bronze's legacy melting point (1357 K) * 1.25.
     public static final long MAXIMUM_TEMPERATURE_KELVIN = 1_696;
-    public static final Definition INVAR = new Definition(32_064, "invar", 2_391, false);
-    public static final Definition STAINLESS_STEEL = new Definition(32_716, "stainless_steel", 2_427, true);
+    // MT1655/1754/1759 recursive factory chain gives Invar1916K and StainlessSteel1943K.
+    public static final Definition INVAR = new Definition(32_064, "invar", 2_395, false);
+    public static final Definition STAINLESS_STEEL = new Definition(32_716, "stainless_steel", 2_428, true);
     public static final Definition BRONZE = new Definition(LEGACY_ID, "bronze", MAXIMUM_TEMPERATURE_KELVIN, false);
     private BronzeDrumDefinition() { }
 

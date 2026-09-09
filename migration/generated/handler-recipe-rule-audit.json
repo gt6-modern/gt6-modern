@@ -7,8 +7,8 @@
   "legacySourceSha256": "1a7d8b0a749f4bbc32534e373ed59e5dd4a05bdfae6e8ad0874b640012722167",
   "sourceEntryCount": 64,
   "ruleCount": 64,
-  "runtimeRuleCount": 38,
-  "auditOnlyRuleCount": 26,
+  "runtimeRuleCount": 45,
+  "auditOnlyRuleCount": 19,
   "prefixMappingCount": 183,
   "expandedRecipeCount": 27898,
   "expansionSha256": "f664e4c813e2244393d4e3b160a8825f9a9cbfffa3ca107781f2a1f93be745be",
@@ -32,19 +32,12 @@
       559,
       560,
       561,
-      562,
       563,
       564,
-      565,
-      566,
-      567,
       568,
       569,
       570,
       571,
-      572,
-      573,
-      574,
       615,
       616,
       625
@@ -169,7 +162,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 372,
       "expansionSha256": "d41c639cdaea4679447c593d4f5bd12ae998226febdce26bc600d77a5a14c3a8",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(billet                      , nugget                    , 6, F));"
     },
     {
@@ -202,7 +195,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 970,
       "expansionSha256": "e12ae983fa51edc09726f334bb2980a5346c484c16c77639d50ab8500b361d04",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(dustTiny                    , dustDiv72                 , 8, F));"
     },
     {
@@ -213,7 +206,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 971,
       "expansionSha256": "e2a8819f2d038a35f00c6c75e5524bc81860108aa7343b5097a83f8f6344d649",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(dustSmall                   , dustDiv72                 ,18, F));"
     },
     {
@@ -224,7 +217,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 0,
       "expansionSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(blockRaw                    , oreRaw                    , 9, F));"
     },
     {
@@ -279,7 +272,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 196,
       "expansionSha256": "4cb228b80cc9d096dabccdcbafbe6cb51ad75928d5e3f8635c7409f54590ab19",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(blockGem                    , gem                       , 9, F));"
     },
     {
@@ -290,7 +283,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 564,
       "expansionSha256": "f33ae85f7433f8fcbc45cbd9e9aadf6e0689dfbfa83e2a075917e575781f0953",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(blockPlate                  , plate                     , 9, F));"
     },
     {
@@ -301,7 +294,7 @@
       "prefixMappingCount": 1,
       "expandedRecipeCount": 201,
       "expansionSha256": "621b9ae71f0fa17438883f1a4e988757df201f1e38f81fa69a3b92d0478106b7",
-      "runtimeStatus": "AUDIT_ONLY_UNREVIEWED",
+      "runtimeStatus": "MIGRATED_RUNTIME",
       "legacyEvidence": "GameRegistry.addRecipe(new AdvancedCrafting1ToY(blockPlateGem               , plateGem                  , 9, F));"
     },
     {

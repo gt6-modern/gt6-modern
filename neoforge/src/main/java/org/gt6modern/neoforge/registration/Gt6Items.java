@@ -44,6 +44,13 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockItem;
 
 /** Generated deferred Item registrations for the approved starter material/form plan. */
 public final class Gt6Items {
+    public static final Map<ResourceLocation, Supplier<? extends Item>> LONG_DISTANCE_FLUID_SEGMENT_ITEMS = registerLongDistanceFluidSegmentItems();
+    private static Map<ResourceLocation, Supplier<? extends Item>> registerLongDistanceFluidSegmentItems() {
+        Map<ResourceLocation, Supplier<? extends Item>> result = new LinkedHashMap<>();
+        Gt6Blocks.LONG_DISTANCE_FLUID_SEGMENTS.forEach((id, block) -> result.put(id,
+            Gt6Registries.ITEMS.registerSimpleBlockItem(id.getPath(), block, new Item.Properties())));
+        return Collections.unmodifiableMap(result);
+    }
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
     private static final CompleteFluidCatalog COMPLETE_FLUID_CATALOG =
@@ -342,7 +349,9 @@ public final class Gt6Items {
             }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
                 id.getPath(),
-                () -> Gt6Blocks.isPorcelainCup(entry)
+                () -> Gt6Blocks.isCatalogFluidStorage(entry) || Gt6Blocks.isBronzeDrum(entry)
+                    ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlockItem(block.get(), entry, new Item.Properties())
+                    : Gt6Blocks.isPorcelainCup(entry)
                     ? new PortableFluidMachineBlockItem(
                         block.get(), entry, new Item.Properties(),
                         PorcelainCupItemFluidHandler::isValidPlacementState
@@ -354,6 +363,9 @@ public final class Gt6Items {
                     )
                     : Gt6Blocks.isThermos(entry)
                     ? new PortableFluidMachineBlockItem(block.get(), entry, new Item.Properties(), ThermosItemFluidHandler::isValidPlacementState)
+                    : Gt6Blocks.isMeasuringPot(entry) || Gt6Blocks.isBarometerGasCylinder(entry)
+                    ? new PortableFluidMachineBlockItem(block.get(), entry, new Item.Properties(),
+                        org.gt6modern.neoforge.machine.AdjustableContainerItemFluidHandler::isValidPlacementState)
                     : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
@@ -420,7 +432,9 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerDecorItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.decorBlocks().forEach((id, block) -> {
-            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+            Supplier<? extends Item> item = id.getPath().equals("glowtus")
+                ? Gt6Registries.ITEMS.register(id.getPath(), () -> new org.gt6modern.neoforge.item.GlowtusBlockItem(block.get(), new Item.Properties()))
+                : Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(), block, new Item.Properties()
             );
             if (items.putIfAbsent(id, item) != null) {
@@ -456,7 +470,9 @@ public final class Gt6Items {
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
-        Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {
+        var layerBlocks = new LinkedHashMap<>(Gt6Blocks.stoneLayerBlocks());
+        layerBlocks.putAll(Gt6Blocks.stoneLayerOreBlocks());
+        layerBlocks.forEach((id, block) -> {
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(), block, new Item.Properties()
             );
@@ -550,6 +566,10 @@ public final class Gt6Items {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             items.put(family.stoneId(), MATERIAL_FORM_ITEMS.get(family.stoneId()));
             items.put(family.deepslateId(), DEEPSLATE_ORE_ITEMS.get(family.deepslateId()));
+            for (ResourceLocation id : family.sedimentOreIds()) {
+                items.put(id, Gt6Registries.ITEMS.registerSimpleBlockItem(
+                    id.getPath(), Gt6Blocks.oreBlocks().get(id), new Item.Properties()));
+            }
             if (family.hasSmallOre()) {
                 items.put(family.smallStoneId(), SMALL_ORE_ITEMS.get(family.smallStoneId()));
                 items.put(
@@ -611,6 +631,18 @@ public final class Gt6Items {
     }
 
     private static void registerFluidContainerCapabilities(RegisterCapabilitiesEvent event) {
+        for (var entry : MachineCatalog.loadDefault().entries()) {
+            if (!Gt6Blocks.isMeasuringPot(entry) && !Gt6Blocks.isBarometerGasCylinder(entry)) continue;
+            var item = CATALOG_MACHINE_BLOCK_ITEMS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path()));
+            event.registerItem(Capabilities.FluidHandler.ITEM,
+                (stack, context) -> new org.gt6modern.neoforge.machine.AdjustableContainerItemFluidHandler(stack), item.get());
+        }
+        for (var entry : MachineCatalog.loadDefault().entries()) {
+            if (!Gt6Blocks.isCatalogFluidStorage(entry) && !Gt6Blocks.isBronzeDrum(entry)) continue;
+            var item = CATALOG_MACHINE_BLOCK_ITEMS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path()));
+            event.registerItem(Capabilities.FluidHandler.ITEM,
+                (stack, context) -> new org.gt6modern.neoforge.machine.CatalogFluidStorageItemHandler(stack), item.get());
+        }
         COMPLETE_FLUID_CATALOG.fixedContainers().forEach(definition -> {
             ResourceLocation itemId = ResourceLocation.parse(definition.fullItemId().toString());
             Supplier<? extends Item> item = CATALOG_STANDALONE_ITEMS.get(itemId);

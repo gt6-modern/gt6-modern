@@ -1,0 +1,234 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.gt6modern.core.energy.*;
+import org.gt6modern.core.machine.SolidBurningBox;
+import org.gt6modern.core.machine.SteamBoiler;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
+
+/** Platform adapter for the two reviewed M1 machines; semantic state has a single owner. */
+final class SurvivalSteamRuntime {
+    private final Runnable changed;
+    final SolidBurningBox box;
+    final SteamBoiler boiler;
+    private boolean exploding;
+    SurvivalSteamRuntime(int legacyId, Runnable changed) {
+        this.changed = changed;
+        box = legacyId == 1102 ? new SolidBurningBox() : null;
+        boiler = legacyId == 1202 ? new SteamBoiler() : null;
+    }
+    IItemHandler items(Direction side, Direction front) { return box == null || side == front ? null : inventory; }
+    IFluidHandler fluids(Direction side) { return boiler == null || side == Direction.UP ? null : water; }
+    Gt6EnergyHandler energy() { return boiler == null ? null : heat; }
+
+    void tick(Level level, BlockPos pos, Direction front) {
+        if (box != null) {
+            BlockPos mouth = pos.relative(front);
+            if (!box.snapshot().burning() && level.random.nextInt(200) == 0
+                && level.getBlockState(mouth).is(net.minecraft.tags.BlockTags.FIRE)) box.ignite();
+            boolean air = level.getBlockState(mouth).getCollisionShape(level, mouth).isEmpty()
+                && level.getFluidState(mouth).isEmpty();
+            SolidBurningBox.Tick result = box.tick(air);
+            if (result.heat() > 0) {
+                Gt6EnergyHandler receiver = level.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                    pos.above(), Direction.DOWN);
+                if (receiver != null) receiver.receive(new EnergyPacket(StarterEnergyTypes.HEAT, 1, result.heat()), false);
+                if (level.random.nextInt(7500) == 0) igniteBlock(level,
+                    pos.offset(level.random.nextInt(7)-3, level.random.nextInt(5)-1, level.random.nextInt(7)-3));
+            }
+            if (result.burnFront()) {
+                igniteBlock(level, mouth);
+                for (Direction side : Direction.values()) igniteBlock(level, mouth.relative(side));
+            }
+        } else {
+            if (boiler.snapshot().steam() >= 480000) {
+                explode(level, pos);
+                return;
+            }
+            boiler.tick(level.random.nextInt(10) == 0);
+            int offered = (int)boiler.offeredSteam();
+            if (offered > 0) {
+                IFluidHandler receiver = level.getCapability(Capabilities.FluidHandler.BLOCK, pos.above(), Direction.DOWN);
+                if (receiver != null) {
+                    int accepted = receiver.fill(new FluidStack(Gt6Fluids.STEAM.get(), offered), IFluidHandler.FluidAction.EXECUTE);
+                    boiler.deliverSteam(Math.max(0, Math.min(offered, accepted)));
+                }
+            }
+            if (boiler.explosive()) explode(level, pos);
+        }
+        changed.run();
+    }
+
+    private static void igniteBlock(Level level, BlockPos pos) {
+        var state = level.getBlockState(pos);
+        if (!level.getFluidState(pos).isEmpty() || state.is(net.minecraft.tags.BlockTags.FIRE)) return;
+        if (!state.getCollisionShape(level, pos).isEmpty() && !(state.getBlock() instanceof net.minecraft.world.level.block.CarpetBlock)) return;
+        boolean flammable = false;
+        for (Direction side : Direction.values()) {
+            flammable |= state.isFlammable(level, pos, side);
+            BlockPos adjacent = pos.relative(side);
+            var neighbor = level.getBlockState(adjacent);
+            flammable |= neighbor.is(Blocks.CHEST) || neighbor.is(Blocks.TRAPPED_CHEST)
+                || neighbor.isFlammable(level, adjacent, side.getOpposite());
+        }
+        if (flammable) level.setBlockAndUpdate(pos, Blocks.FIRE.defaultBlockState());
+    }
+    void explode(Level level, BlockPos pos) {
+        if (exploding || boiler == null || level.isClientSide) return;
+        exploding = true;
+        float power = boiler.explosionPower();
+        level.removeBlock(pos, false);
+        level.explode(null, pos.getX()+0.5, pos.getY()+0.5, pos.getZ()+0.5, power, Level.ExplosionInteraction.BLOCK);
+    }
+    float contactDamage() { return box != null ? (box.snapshot().burning() ? 2.4f : 0) : boiler.contactDamage(); }
+    ItemStack playerExtract() {
+        if (box == null) return ItemStack.EMPTY;
+        if (box.snapshot().ashCount() > 0) return inventory.extractItem(1, 64, false);
+        ItemStack fuel = fuelStack(box.snapshot().fuel(), box.extractFuel(64, false));
+        changed.run();
+        return fuel;
+    }
+    void ignite() { if (box != null) { box.ignite(); changed.run(); } }
+    ItemStack insert(ItemStack stack) { return inventory.insertItem(0, stack, false); }
+    ItemStack pendingAsh() { return box == null ? ItemStack.EMPTY : ashStack(box.snapshot().pendingType(), box.snapshot().pendingAsh()); }
+
+    private final IItemHandler inventory = new IItemHandler() {
+        public int getSlots() { return 2; }
+        public ItemStack getStackInSlot(int slot) {
+            checkSlot(slot);
+            return slot == 0 ? fuelStack(box.snapshot().fuel(), box.snapshot().fuelCount())
+                : ashStack(box.snapshot().ash(), box.snapshot().ashCount());
+        }
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            checkSlot(slot);
+            SolidBurningBox.Fuel fuel = fuel(stack);
+            if (slot != 0 || fuel == null) return stack;
+            int accepted = box.insert(fuel, stack.getCount(), simulate);
+            ItemStack remaining = stack.copy();
+            remaining.shrink(accepted);
+            if (!simulate && accepted > 0) changed.run();
+            return remaining;
+        }
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            checkSlot(slot);
+            if (slot != 1) return ItemStack.EMPTY;
+            SolidBurningBox.Fuel type = box.snapshot().ash();
+            int extracted = box.extractAsh(amount, simulate);
+            if (!simulate && extracted > 0) changed.run();
+            return ashStack(type, extracted);
+        }
+        public int getSlotLimit(int slot) { checkSlot(slot); return 64; }
+        public boolean isItemValid(int slot, ItemStack stack) { checkSlot(slot); return slot == 0 && fuel(stack) != null; }
+    };
+    private static void checkSlot(int slot) { if (slot < 0 || slot > 1) throw new IllegalArgumentException("slot"); }
+    private static SolidBurningBox.Fuel fuel(ItemStack stack) {
+        if (stack.isEmpty()) return null;
+        if (stack.is(Items.COAL) && ItemStack.isSameItemSameComponents(stack, new ItemStack(Items.COAL))) return SolidBurningBox.Fuel.COAL;
+        if (stack.is(Items.CHARCOAL) && ItemStack.isSameItemSameComponents(stack, new ItemStack(Items.CHARCOAL))) return SolidBurningBox.Fuel.CHARCOAL;
+        return null;
+    }
+    private static ItemStack fuelStack(SolidBurningBox.Fuel type, int amount) {
+        return amount == 0 ? ItemStack.EMPTY : new ItemStack(type == SolidBurningBox.Fuel.COAL ? Items.COAL : Items.CHARCOAL, amount);
+    }
+    private static ItemStack ashStack(SolidBurningBox.Fuel type, int amount) {
+        return amount == 0 ? ItemStack.EMPTY : MaterialFormStacks.create(MaterialId.parse(
+            type == SolidBurningBox.Fuel.COAL ? "gt6modern:dark_ashes" : "gt6modern:ashes"), "dust_small", amount);
+    }
+    private final IFluidHandler water = new IFluidHandler() {
+        public int getTanks() { return 1; }
+        public FluidStack getFluidInTank(int tank) {
+            if (tank != 0) throw new IllegalArgumentException("tank");
+            return boiler.snapshot().water() == 0 ? FluidStack.EMPTY : new FluidStack(
+                boiler.snapshot().distilled() ? Gt6Fluids.DISTILLED_WATER.get() : Fluids.WATER, boiler.snapshot().water());
+        }
+        public int getTankCapacity(int tank) { if (tank != 0) throw new IllegalArgumentException("tank"); return 4000; }
+        public boolean isFluidValid(int tank, FluidStack fluid) {
+            return tank == 0 && (fluid.is(Fluids.WATER) || fluid.is(Gt6Fluids.DISTILLED_WATER.get()));
+        }
+        public int fill(FluidStack fluid, FluidAction action) {
+            if (!isFluidValid(0, fluid)) return 0;
+            int filled = boiler.fillWater(fluid.getAmount(), fluid.is(Gt6Fluids.DISTILLED_WATER.get()), action.simulate());
+            if (action.execute() && filled > 0) changed.run();
+            return filled;
+        }
+        public FluidStack drain(FluidStack resource, FluidAction action) { return FluidStack.EMPTY; }
+        public FluidStack drain(int amount, FluidAction action) { return FluidStack.EMPTY; }
+    };
+    private final Gt6EnergyHandler heat = new Gt6EnergyHandler() {
+        public EnergyTypeId energyType() { return StarterEnergyTypes.HEAT; }
+        public EnergyReception receive(EnergyPacket packet, boolean simulate) {
+            if (!packet.energyType().equals(energyType())) return new EnergyReception(0, 0, false);
+            long amount;
+            try { amount = packet.totalAbsoluteUnits(); }
+            catch (ArithmeticException exception) { return new EnergyReception(0, 0, false); }
+            if (!boiler.receiveHeat(amount, simulate)) return new EnergyReception(0, 0, false);
+            if (!simulate) changed.run();
+            return new EnergyReception(packet.packetCount(), amount, false);
+        }
+    };
+
+    CompoundTag save() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("schema", 1);
+        if (box != null) {
+            var s = box.snapshot();
+            tag.putString("kind", "solid_bronze");
+            tag.putString("fuel", encode(s.fuel())); tag.putInt("fuel_count", s.fuelCount());
+            tag.putString("ash", encode(s.ash())); tag.putInt("ash_count", s.ashCount());
+            tag.putString("pending_type", encode(s.pendingType())); tag.putInt("pending_ash", s.pendingAsh());
+            tag.putLong("heat", s.heat()); tag.putBoolean("burning", s.burning());
+        } else {
+            var s = boiler.snapshot();
+            tag.putString("kind", "boiler_bronze"); tag.putLong("heat", s.heat());
+            tag.putInt("water", s.water()); tag.putBoolean("distilled", s.distilled());
+            tag.putLong("steam", s.steam()); tag.putInt("efficiency", s.efficiency()); tag.putInt("cooldown", s.cooldown());
+        }
+        return tag;
+    }
+    void load(CompoundTag tag) {
+        require(tag, "schema", Tag.TAG_INT); require(tag, "kind", Tag.TAG_STRING); require(tag, "heat", Tag.TAG_LONG);
+        if (tag.getInt("schema") != 1) throw new IllegalArgumentException("unsupported steam schema");
+        if (box != null) {
+            if (!tag.getString("kind").equals("solid_bronze")) throw new IllegalArgumentException("foreign solid state");
+            for (String key : new String[]{"fuel", "ash", "pending_type"}) require(tag,key,Tag.TAG_STRING);
+            for (String key : new String[]{"fuel_count", "ash_count", "pending_ash"}) require(tag,key,Tag.TAG_INT);
+            require(tag,"burning",Tag.TAG_BYTE);
+            box.restore(new SolidBurningBox.Snapshot(1, decode(tag.getString("fuel")), tag.getInt("fuel_count"),
+                decode(tag.getString("ash")), tag.getInt("ash_count"), decode(tag.getString("pending_type")),
+                tag.getInt("pending_ash"), tag.getLong("heat"), tag.getBoolean("burning")));
+        } else {
+            if (!tag.getString("kind").equals("boiler_bronze")) throw new IllegalArgumentException("foreign boiler state");
+            for (String key : new String[]{"water", "efficiency", "cooldown"}) require(tag,key,Tag.TAG_INT);
+            require(tag,"distilled",Tag.TAG_BYTE); require(tag,"steam",Tag.TAG_LONG);
+            boiler.restore(new SteamBoiler.Snapshot(1, tag.getLong("heat"), tag.getInt("water"),
+                tag.getBoolean("distilled"), tag.getLong("steam"), tag.getInt("efficiency"), tag.getInt("cooldown")));
+        }
+    }
+    private static String encode(SolidBurningBox.Fuel fuel) { return fuel == null ? "empty" : fuel.name().toLowerCase(java.util.Locale.ROOT); }
+    private static SolidBurningBox.Fuel decode(String value) {
+        return switch (value) { case "empty" -> null; case "coal" -> SolidBurningBox.Fuel.COAL;
+            case "charcoal" -> SolidBurningBox.Fuel.CHARCOAL; default -> throw new IllegalArgumentException("unknown fuel"); };
+    }
+    private static void require(CompoundTag tag, String key, int type) {
+        if (!tag.contains(key, type)) throw new IllegalArgumentException("missing steam field " + key);
+        if (type == Tag.TAG_BYTE && tag.getByte(key) != 0 && tag.getByte(key) != 1)
+            throw new IllegalArgumentException("invalid steam boolean " + key);
+    }
+}

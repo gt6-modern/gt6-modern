@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:kesterite_ore",
-    "gt6modern:deepslate_kesterite_ore"
+    "gt6modern:deepslate_kesterite_ore",
+    "gt6modern:stone_layer_marble__kesterite_ore",
+    "gt6modern:stone_layer_deepslate_marble__kesterite_ore"
   ]
 }

@@ -16,11 +16,99 @@ import org.gt6modern.neoforge.tag.MaterialFormTagResolver;
 
 /** Translates live Minecraft item/tag state to and from pure-core recipe stacks. */
 public final class ItemStackRecipeAdapter {
+    public Optional<org.gt6modern.core.recipe.RecipeItemStack> toRecipeInput(
+            ItemStack stack, net.minecraft.core.HolderLookup.Provider registries) {
+        Objects.requireNonNull(stack, "stack");
+        Objects.requireNonNull(registries, "registries");
+        if (stack.isEmpty()) return Optional.empty();
+        var itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        var tags = new java.util.TreeSet<org.gt6modern.core.registry.NamespacedId>();
+        stack.getTags().forEach(tag -> tags.add(org.gt6modern.core.registry.NamespacedId.parse(
+            tag.location().toString())));
+        var effective = new java.util.TreeMap<org.gt6modern.core.registry.NamespacedId, String>();
+        for (var component : stack.getComponents()) {
+            var type = component.type();
+            if (type.codec() != null) {
+                var id = net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(type);
+                effective.put(org.gt6modern.core.registry.NamespacedId.parse(id.toString()),
+                    encodeComponent(component, registries));
+            }
+        }
+        var added = new java.util.TreeMap<org.gt6modern.core.registry.NamespacedId, String>();
+        var removed = new java.util.TreeSet<org.gt6modern.core.registry.NamespacedId>();
+        var encoded = ItemStack.CODEC.encodeStart(registries.createSerializationContext(
+            com.mojang.serialization.JsonOps.INSTANCE), stack).getOrThrow().getAsJsonObject();
+        if (encoded.has("components")) {
+            encoded.getAsJsonObject("components").entrySet().forEach(entry -> {
+                if (entry.getKey().startsWith("!")) {
+                    removed.add(org.gt6modern.core.registry.NamespacedId.parse(entry.getKey().substring(1)));
+                } else {
+                    added.put(org.gt6modern.core.registry.NamespacedId.parse(entry.getKey()),
+                        canonicalComponent(entry.getValue()).toString());
+                }
+            });
+        }
+        return Optional.of(new org.gt6modern.core.recipe.RecipeItemStack(
+            org.gt6modern.core.registry.NamespacedId.parse(itemId.toString()), stack.getCount(),
+            tags, effective, new org.gt6modern.core.recipe.RecipeComponentPatch(added, removed),
+            inputResolver.apply(stack)));
+    }
+
+    public ItemStack toMinecraftOutput(org.gt6modern.core.recipe.RecipeItemStack output,
+            net.minecraft.core.HolderLookup.Provider registries) {
+        var json = new com.google.gson.JsonObject();
+        json.addProperty("id", output.itemId().toString());
+        json.addProperty("count", output.itemCount());
+        var components = new com.google.gson.JsonObject();
+        new java.util.TreeMap<>(output.componentPatch().added()).forEach((id, value) ->
+            components.add(id.toString(), com.google.gson.JsonParser.parseString(value)));
+        new java.util.TreeSet<>(output.componentPatch().removed()).forEach(id ->
+            components.add("!" + id, new com.google.gson.JsonObject()));
+        if (!components.isEmpty()) json.add("components", components);
+        ItemStack result = ItemStack.CODEC.parse(registries.createSerializationContext(
+            com.mojang.serialization.JsonOps.INSTANCE), json).getOrThrow();
+        if (result.getCount() > result.getMaxStackSize()) {
+            throw new IllegalArgumentException("Recipe output exceeds actual item stack limit");
+        }
+        return result;
+    }
+
+    private static <T> String encodeComponent(net.minecraft.core.component.TypedDataComponent<T> value,
+            net.minecraft.core.HolderLookup.Provider registries) {
+        return canonicalComponent(value.type().codec().encodeStart(registries.createSerializationContext(
+            com.mojang.serialization.JsonOps.INSTANCE), value.value()).getOrThrow()).toString();
+    }
+
+    static com.google.gson.JsonElement canonicalComponent(com.google.gson.JsonElement json) {
+        if (json.isJsonObject()) {
+            var result = new com.google.gson.JsonObject();
+            new java.util.TreeMap<>(json.getAsJsonObject().asMap()).forEach((key, value) ->
+                result.add(key, canonicalComponent(value)));
+            return result;
+        }
+        if (json.isJsonArray()) {
+            var result = new com.google.gson.JsonArray();
+            json.getAsJsonArray().forEach(value -> result.add(canonicalComponent(value)));
+            return result;
+        }
+        return json.deepCopy();
+    }
+
     private final Function<ItemStack, Optional<MaterialFormVariant>> inputResolver;
     private final Function<MaterialFormVariant, Optional<? extends Item>> outputResolver;
 
     public ItemStackRecipeAdapter() {
-        this(MaterialFormTagResolver::resolve, ItemStackRecipeAdapter::findStarterItem);
+        this(ItemStackRecipeAdapter::resolveMaterialIdentity, ItemStackRecipeAdapter::findStarterItem);
+    }
+
+    private static Optional<MaterialFormVariant> resolveMaterialIdentity(ItemStack stack) {
+        var tagged = MaterialFormTagResolver.resolve(stack);
+        if (tagged.isPresent() || stack.isEmpty()) return tagged;
+        var itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return org.gt6modern.neoforge.tag.StarterMaterialFormTags.entries().stream()
+            .map(org.gt6modern.neoforge.tag.MaterialFormItemTag::registration)
+            .filter(registration -> registration.itemId().equals(itemId))
+            .map(org.gt6modern.neoforge.registration.MaterialFormRegistration::variant).findFirst();
     }
 
     ItemStackRecipeAdapter(

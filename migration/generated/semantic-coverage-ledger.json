@@ -50461,7 +50461,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 562,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L562 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-563-c15-addrecipe-405c6396a42f3bea",
@@ -50488,7 +50497,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 565,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L565 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-566-c15-addrecipe-f11e55f88ac2d99c",
@@ -50497,7 +50515,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 566,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L566 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-567-c15-addrecipe-3cb51cc388e9d0eb",
@@ -50506,7 +50533,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 567,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L567 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-568-c15-addrecipe-bede82a49c7940a1",
@@ -50551,7 +50587,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 572,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L572 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-573-c15-addrecipe-d10c40a111955eef",
@@ -50560,7 +50605,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 573,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L573 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-574-c15-addrecipe-dbf94cd88f36d6c0",
@@ -50569,7 +50623,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
       "sourceLine": 574,
-      "resolution": "UNREVIEWED"
+      "resolution": "MIGRATED",
+      "target": "gt6modern:handler_material_conversion",
+      "decision": "D086",
+      "evidence": "Pinned Loader_Recipes_Handlers.java L574 is an unambiguous direct AdvancedCrafting1ToY runtime conversion selected only after complete source candidates are grouped by input prefix.",
+      "testEvidence": [
+        "HandlerCraftingRuleCatalogTest",
+        "HandlerMaterialConversionRecipeTest",
+        "HandlerRecipeRuleAuditGeneratorTest"
+      ],
+      "reviewSource": "t128-recipes-handlers"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_handlers.java-576-c15-addrecipe-23fe365e2e9ef9f7",

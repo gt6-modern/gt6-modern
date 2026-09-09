@@ -4,6 +4,23 @@
     "gt6modern:deepslate_small_gold_ore",
     "gt6modern:gravel_small_gold_ore",
     "gt6modern:sand_small_gold_ore",
-    "gt6modern:netherrack_small_gold_ore"
+    "gt6modern:netherrack_small_gold_ore",
+    "gt6modern:stone_layer_deepslate_stone__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__gold_small_ore",
+    "gt6modern:stone_layer_andesite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__gold_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__gold_small_ore"
   ]
 }

@@ -265,22 +265,26 @@ public final class OreProcessingRuleCatalog {
             throw new IllegalArgumentException("Missing required fluid: " + SLUICE_JUICE);
         }
         List<Material> selected = selectWithFallback(byproducts, material, 8);
-        // Legacy Loader_Recipes_Ores.java L417-420 iterates FL.waters(...) for the Sluice
-        // exactly like the Bath special washes below: {Water, Mineral Water, Distilled
-        // Water, Spectral Dew} (FL.java L689). Each water family member yields both the
-        // crushed (900 mB / 144 t) and crushed_tiny (100 mB / 16 t) rows.
-        for (FluidId water : WATER_FAMILY) {
-            requireFluid(fluids, water);
-            putCandidate(recipes, sluiceRecipe(material, selected, false, water, forms, content));
-            putCandidate(recipes, sluiceRecipe(material, selected, true, water, forms, content));
-        }
+        putCandidate(recipes, sluiceRecipe(
+            material,
+            selected,
+            false,
+            forms,
+            content
+        ));
+        putCandidate(recipes, sluiceRecipe(
+            material,
+            selected,
+            true,
+            forms,
+            content
+        ));
     }
 
     private static ProcessingRecipe sluiceRecipe(
         Material material,
         List<Material> byproducts,
         boolean tiny,
-        FluidId water,
         MaterialFormRegistry forms,
         CompleteContentCatalog content
     ) {
@@ -300,14 +304,12 @@ public final class OreProcessingRuleCatalog {
             content
         )));
         return processingRecipe(
-            RecipeId.gt6Modern(
-                "sluice/" + path(material.id()) + '_' + inputForm + '_' + fluidPath(water)
-            ),
+            RecipeId.gt6Modern("sluice/" + path(material.id()) + '_' + inputForm),
             StarterRecipeMaps.SLUICE,
             input,
             outputs,
             SLUICE_CHANCES,
-            List.of(new FluidVolume(water, fluidAmount)),
+            List.of(new FluidVolume(StarterFluids.WATER, fluidAmount)),
             List.of(new FluidVolume(SLUICE_JUICE, fluidAmount)),
             duration
         );
@@ -380,7 +382,7 @@ public final class OreProcessingRuleCatalog {
                 ));
                 chances.add(1_000);
             } else {
-                long oneTinyAmount = divideWithLegacyFloor(
+                long oneTinyAmount = divideRoundingUp(
                     ambientFluid.amountPerMaterialUnitMb(),
                     72
                 );
@@ -487,13 +489,15 @@ public final class OreProcessingRuleCatalog {
     ) {
         requireMaterial(materials, MaterialId.gt6Modern("mercury"), "mercury reagent");
         requireFluid(fluids, MERCURY);
+        // Loader_Recipes_Ores423-424 use MT.Hg.liquid(U/U9,T), not literal mB.
+        long mercuryPerUnit = fluids.get(MERCURY).orElseThrow().amountPerMaterialUnitMb();
         putCandidate(recipes, bathRecipe(
             RecipeId.gt6Modern(
                 "bath/ore_" + path(source.id()) + "_mercury_mercury_no_water_crushed"
             ),
             List.of(stack(source, "crushed", 1, forms, content)),
             washOutputs(source, washTarget, false, forms, content),
-            List.of(new FluidVolume(MERCURY, 1_000)),
+            List.of(new FluidVolume(MERCURY, mercuryPerUnit)),
             List.of(),
             144
         ));
@@ -503,7 +507,7 @@ public final class OreProcessingRuleCatalog {
             ),
             List.of(stack(source, "crushed_tiny", 1, forms, content)),
             washOutputs(source, washTarget, true, forms, content),
-            List.of(new FluidVolume(MERCURY, divideWithLegacyFloor(1_000, 9))),
+            List.of(new FluidVolume(MERCURY, divideRoundingUp(mercuryPerUnit, 9))),
             List.of(),
             16
         ));
@@ -717,13 +721,8 @@ public final class OreProcessingRuleCatalog {
         return candidates.isEmpty() ? null : candidates.getFirst();
     }
 
-    /**
-     * Legacy-aligned floor division for fluid splits: the pinned source computes the
-     * mercury tiny dose (UT.Code.units-style, Loader_Recipes_Ores.java L424) and the
-     * per-U72 ambient fluid dose (Loader_Recipes_Ores.java L465) without rounding up.
-     */
-    private static long divideWithLegacyFloor(long numerator, long denominator) {
-        return Math.floorDiv(numerator, denominator);
+    private static long divideRoundingUp(long numerator, long denominator) {
+        return Math.floorDiv(Math.addExact(numerator, denominator - 1), denominator);
     }
 
     private static MaterialFormStack stack(

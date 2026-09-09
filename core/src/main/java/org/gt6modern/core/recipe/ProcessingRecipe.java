@@ -106,6 +106,16 @@ public record ProcessingRecipe(
         RecipeFlags flags
     ) {
         Objects.requireNonNull(itemInputs, "itemInputs");
+        var normalized = new java.util.LinkedHashMap<org.gt6modern.core.form.MaterialFormVariant, RecipeItemInput>();
+        for (RecipeItemInput item : itemInputs) {
+            normalized.merge(item.variant(), item, (first, second) -> {
+                if (first.isTemplate() || second.isTemplate()) {
+                    throw new IllegalArgumentException("Repeated template requires distinct universal slots");
+                }
+                return new RecipeItemInput(first.variant(), Math.addExact(first.itemCount(), second.itemCount()));
+            });
+        }
+        itemInputs = List.copyOf(normalized.values());
         if (itemInputs.isEmpty() || itemInputs.getFirst().isTemplate()) {
             throw new IllegalArgumentException(
                 "Generalized recipe requires a consumed primary item input"
@@ -149,7 +159,7 @@ public record ProcessingRecipe(
         fluidInputs = List.copyOf(fluidInputs);
         fluidOutputs = List.copyOf(fluidOutputs);
 
-        if (outputs.isEmpty()) {
+        if (outputs.isEmpty() && fluidOutputs.isEmpty()) {
             throw new IllegalArgumentException("Processing recipe must have at least one output");
         }
         // Null entries in outputs are impossible: List.copyOf (above) rejects nulls.

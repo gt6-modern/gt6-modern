@@ -98,9 +98,110 @@ public final class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
+        if (isSurvivalSteam()) {
+            if (!level.isClientSide && player.mayBuild() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.survivalSteam() != null) {
+                SurvivalSteamRuntime runtime = machine.survivalSteam();
+                if (runtime.boiler != null) {
+                    var boiler = runtime.boiler.snapshot();
+                    player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                        "message.gt6modern.boiler_bronze.status", boiler.water(), boiler.steam()), true);
+                    return InteractionResult.SUCCESS;
+                }
+                if (hitResult.getDirection() != state.getValue(HorizontalDirectionalBlock.FACING))
+                    return InteractionResult.PASS;
+                boolean hotAsh = runtime.box != null && runtime.box.snapshot().burning() && runtime.box.snapshot().ashCount() > 0;
+                net.minecraft.world.item.ItemStack extracted = runtime.playerExtract();
+                if (!extracted.isEmpty()) {
+                    player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, extracted);
+                    if (hotAsh) player.hurt(level.damageSources().hotFloor(), 1.2f);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
     }
+
+    @Override
+    protected net.minecraft.world.ItemInteractionResult useItemOn(
+        net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+        Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
+    ) {
+        if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (stack.isEmpty()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        if (!player.mayBuild() || !(level.getBlockEntity(pos) instanceof MachineBlockEntity machine))
+            return net.minecraft.world.ItemInteractionResult.FAIL;
+        SurvivalSteamRuntime runtime = machine.survivalSteam();
+        if (runtime == null) return net.minecraft.world.ItemInteractionResult.FAIL;
+        if (runtime.boiler != null) {
+            net.neoforged.neoforge.fluids.FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
+        } else if (hit.getDirection() == state.getValue(HorizontalDirectionalBlock.FACING)) {
+            if (stack.is(net.minecraft.world.item.Items.FLINT_AND_STEEL)) {
+                runtime.ignite();
+                stack.hurtAndBreak(1, player, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand));
+            } else {
+                net.minecraft.world.item.ItemStack remainder = runtime.insert(stack);
+                if (remainder.getCount() == stack.getCount()) player.displayClientMessage(
+                    net.minecraft.network.chat.Component.translatable("message.gt6modern.solid_bronze.fuel_hint"), true);
+                else if (!player.isCreative()) player.setItemInHand(hand, remainder);
+            }
+        }
+        return net.minecraft.world.ItemInteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(
+        BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+        net.minecraft.world.phys.shapes.CollisionContext context
+    ) {
+        if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
+        if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
+        return super.getCollisionShape(state, level, pos, context);
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.survivalSteam() != null) {
+            float damage = machine.survivalSteam().contactDamage();
+            if (damage > 0) entity.hurt(level.damageSources().hotFloor(), damage);
+        }
+        super.entityInside(state, level, pos, entity);
+    }
+
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+        boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+        if (!level.isClientSide && !player.isCreative() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
+            && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
+        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
+            && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
+        super.onBlockExploded(state, level, pos, explosion);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        if (!state.is(replacement.getBlock()) && !level.isClientSide
+            && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.survivalSteam() != null && machine.survivalSteam().box != null) {
+            var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
+            Block.popResource(level, pos, items.getStackInSlot(0));
+            Block.popResource(level, pos, items.getStackInSlot(1));
+            Block.popResource(level, pos, machine.survivalSteam().pendingAsh());
+        }
+        super.onRemove(state, level, pos, replacement, moving);
+    }
+
+    private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
 
     /**
      * Shared client interaction path for the two electric solar panels.  Keeping the packet

@@ -7,6 +7,38 @@ revision and license.
 
 ## Current inventory
 
+### P12-G06 tree and plant textures (2026-09-08)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`legacy-reference/src/main/resources/assets/gregtech/textures/blocks/`.
+License: the source `LICENSE.assets` default CC0 1.0. These are plant/wood/tool
+surfaces, not logo assets and not covered by `LICENSE.logos`.
+The83 unchanged imports comprise54species textures,8ground-log textures and21source overlays/templates.
+
+- Modern `neoforge/src/main/resources/assets/gt6modern/textures/block/tree/`
+  contains unchanged PNG bytes from `iconsets/{LOG_SIDE,LOG_TOP,BEAM_SIDE,BEAM_TOP,LEAVES,SAPLING_SMALL}_{RUBBER,MAPLE,WILLOW,BLUEMAHOE,HAZEL,CINNAMON,COCONUT,RAINBOWOOD,BLUESPRUCE}.png`;
+  names are lowercased only.
+  The four existing ground-log families additionally use unchanged
+  `iconsets/LOG_{SIDE,TOP}_{DRY,ROTTEN,MOSSY,FROZEN}.png` under the same lowercase naming.
+- Its `source/` folder contains unchanged `iconsets/LOG_HOLE_*`,
+  `LOG_RESIN_RUBBER`, `LOG_SAP_{MAPLE,RAINBOWOOD}`;
+  `machines/plants/bush/{colored,overlay}/{bush,berries_immature,berries}`;
+  `machines/tools/sapbag/{colored,overlay,overlay_full}/{bottom,top,side}`.
+  Path segments are joined with underscores and lowercased.
+- `TreePlantAssetsProvider` produces derived PNGs by multiplying the bush
+  templates by the source species/age RGB and compositing the supplied overlays;
+  tree-hole fronts combine the matching trunk, hole and ready-product overlays.
+  SapBag templates use the source `MT.Leather` RGB(141,65,37), with distinct
+  empty/full overlays; these derivatives are generated, not new imported art.
+  Generated models/blockstates are project-authored, retain the source's parent-face
+  bush bounds and horizontal tree-hole facing, and reference these CC0 derivatives.
+  D140 reuses the16already-recorded D109 Glowtus PNGs without modification,
+  replacing only their project-authored geometry/item variants with source lily
+  bounds. Surface-stick models reference Minecraft's built-in oak log texture;
+  no Minecraft image bytes are bundled.
+
+No externally generated image or copied logo is used.
+
 The Phase 9 art follow-up imports the exact non-logo GT6 item icons and dynamic
 surface textures for the five implemented covers. They come from the pinned
 legacy revision, remain unmodified, and are covered by its default CC0 1.0
@@ -68,8 +100,11 @@ gameplay state.
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/{brown,yellow,blue,white}_clay.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/iconsets/CLAY_{BROWN,YELLOW,BLUE,WHITE}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Four exact unmodified, non-logo copies renamed to stable modern block IDs; source/destination bytes and SHA-256 pairs are locked by `ColoredClayPitResourcesTest` | T127G-W-F2b/D105 |
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/glowtus/{black,red,green,brown,blue,purple,cyan,light_gray,gray,pink,lime,yellow,light_blue,magenta,orange,white}.png` | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/iconsets/GLOWTUS_{BLACK,RED,GREEN,BROWN,BLUE,PURPLE,CYAN,LIGHT_GRAY,GRAY,PINK,LIME,YELLOW,LIGHT_BLUE,MAGENTA,ORANGE,WHITE}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Sixteen exact unmodified, non-logo copies normalized to stable modern lowercase IDs. `GlowtusResourcesTest` locks exact inventory, source/destination bytes, fixed SHA-256 values, state-to-model order, and rejects a shared-model mutation. | T127G-W-G1/D109 |
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/bedrock_indicator/*.png` | `GregTech6/gregtech6`, the 17 used `assets/gregtech/textures/blocks/iconsets/FLOWER_{...}.png` files referenced by `BlocksGT.FlowersA/B` metadata | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Seventeen exact unmodified, non-logo copies renamed to stable per-flower modern IDs. `BedrockIndicatorFlowerResourcesTest` locks inventory and fixed SHA-256 values; generated cross models reference each exact texture. | T127G-MC-BEDROCK-FLOWERS |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/pipeline_fluid/{colored,overlay}/{front,back,side}.png` | `GregTech6/gregtech6`, `src/main/resources/assets/gregtech/textures/blocks/machines/pipelines/fluid/{colored,overlay}/{front,back,side}.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | Six exact unmodified copies; all six visually inspected as non-logo, source/destination SHA-256 equal. Endpoint10061 uses source236–250 colored material plus uncolored overlay and six directional states. | P12-E07 |
 
 ## Import policy
+
+P12-E07 Cell textures: the eight `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/cell/{colored,overlay}/{sides,top,bottom,insides}.png` files are unmodified copies of `GregTech6/gregtech6` `src/main/resources/assets/gregtech/textures/blocks/machines/tanks/cell/{colored,overlay}/{sides,top,bottom,insides}.png`, pinned at `3703e40308c8c030763fd6297dea8b210d2a77b1`. All eight were visually inspected: no logo or logo derivative. `LICENSE.assets` grants CC0 1.0; only destination paths were normalized. Source geometry/layer use is `MultiTileEntityCell.java:41–67`; material/fluid-dependent rendering is E07-owned, separate from H02 generic forms.
 
 1. Verify the exact source path and revision before copying a file.
 2. Verify whether the file is covered by the upstream default asset license

@@ -27,7 +27,7 @@ class BasalticStoneLayerAdjudicationTest {
         // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
         // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
         // The merged stone-site slice migrates Balas Ruby and Spinel (+2/-2).
-        assertEquals(80, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(81, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt()); // P12-G02 custom runtime
         assertEquals(
             3,
             summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt()

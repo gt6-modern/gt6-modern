@@ -126,7 +126,7 @@ class ChemFluidRecipeBatchTest {
         FluidProcessingRecipe h2s = recipe("mixer/hydrosulfuric_acid");
         assertEquals(List.of(
             new FluidVolume(id("hydrogen"), 1_000),
-            new FluidVolume(id("molten_sulfur"), 500)
+            new FluidVolume(id("molten_sulfur"), 72)
         ), h2s.fluidInputs());
         assertEquals(
             List.of(new FluidVolume(id("hydrosulfuric_acid"), 1_500)),
@@ -197,31 +197,31 @@ class ChemFluidRecipeBatchTest {
         // L179-L181: calciothermic uranium tetrafluoride reduction family.
         FluidProcessingRecipe uf4 = recipe("mixer/uranium_from_uf4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_tetrafluoride"), 720)
         ), uf4.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium"), 144)
         ), uf4.fluidOutputs());
         assertEquals(112, uf4.durationTicks());
         FluidProcessingRecipe u238 = recipe("mixer/uranium_238_from_u238f4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_238_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_238_tetrafluoride"), 720)
         ), u238.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium"), 144)
         ), u238.fluidOutputs());
         FluidProcessingRecipe u235 = recipe("mixer/uranium_235_from_u235f4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_235_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_235_tetrafluoride"), 720)
         ), u235.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium_235"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium_235"), 144)
         ), u235.fluidOutputs());
     }
 

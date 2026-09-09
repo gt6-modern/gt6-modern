@@ -72,7 +72,7 @@ class BarometerGasCylinderFluidTankTest {
     }
 
     @Test
-    void componentBearingFluidIsRejectedBeforeSimulationOrExecutionCanMutateState() {
+    void componentBearingFluidIsRetainedWithoutSimulationMutationOrComponentMixing() {
         BarometerGasCylinderState state = new BarometerGasCylinderState();
         AtomicInteger changes = new AtomicInteger();
         BarometerGasCylinderFluidTank tank = new BarometerGasCylinderFluidTank(
@@ -81,11 +81,21 @@ class BarometerGasCylinderFluidTankTest {
         FluidStack namedWater = new FluidStack(Fluids.WATER, 1_000);
         namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("must-not-be-lost"));
 
-        assertFalse(tank.isFluidValid(0, namedWater));
-        assertEquals(0, tank.fill(namedWater, IFluidHandler.FluidAction.SIMULATE));
-        assertTrue(state.contents().isEmpty());
-        assertEquals(0, tank.fill(namedWater, IFluidHandler.FluidAction.EXECUTE));
+        assertTrue(tank.isFluidValid(0, namedWater));
+        assertEquals(1000, tank.fill(namedWater, IFluidHandler.FluidAction.SIMULATE));
         assertTrue(state.contents().isEmpty());
         assertEquals(0, changes.get());
+        assertEquals(1000, tank.fill(namedWater, IFluidHandler.FluidAction.EXECUTE));
+        assertTrue(FluidStack.isSameFluidSameComponents(namedWater, tank.getFluidInTank(0)));
+        assertEquals(0, tank.fill(new FluidStack(Fluids.WATER, 100), IFluidHandler.FluidAction.EXECUTE));
+        assertEquals(1, changes.get());
+        var saved = tank.save();
+        var invalidIdentity = saved.copy();
+        invalidIdentity.putInt("fluid_identity_version", 2);
+        assertThrows(IllegalArgumentException.class, () -> tank.load(invalidIdentity));
+        assertTrue(FluidStack.isSameFluidSameComponents(namedWater, tank.getFluidInTank(0)));
+        var restored = new BarometerGasCylinderFluidTank(new BarometerGasCylinderState(), stack -> stack.is(Fluids.WATER), () -> {});
+        restored.load(saved);
+        assertTrue(FluidStack.isSameFluidSameComponents(namedWater, restored.drain(1000, IFluidHandler.FluidAction.EXECUTE)));
     }
 }

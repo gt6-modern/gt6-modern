@@ -240,6 +240,12 @@ foreach ($label in @('run-a', 'run-b')) {
 if ($first.configuration_digest -ne $second.configuration_digest) {
     throw 'Repeated worldgen configuration digests differ'
 }
+if ($first.configuration_digest -ne $configurationDigest) {
+    throw 'run-a worldgen configuration digest does not match the driver configuration'
+}
+if ($second.configuration_digest -ne $configurationDigest) {
+    throw 'run-b worldgen configuration digest does not match the driver configuration'
+}
 $exactDigestMatch = $first.deterministic_digest -eq $second.deterministic_digest
 
 # Bucket comparison through ORDINAL key sets (see header note).
@@ -288,6 +294,23 @@ $vanilla = [long]0
 foreach ($id in $vanillaIds) {
     if ($totals.ContainsKey($id)) { $vanilla += $totals[$id] }
 }
+# D139, pinned Loader_Worldgen L163-L173: exact source targets, not a
+# restoration of vanilla placed features. Subtract only tracked identities.
+$sourceVanillaTargets = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($id in @(
+    'minecraft:emerald_ore', 'minecraft:diamond_ore', 'minecraft:lapis_ore',
+    'minecraft:redstone_ore', 'minecraft:gold_ore', 'minecraft:iron_ore',
+    'minecraft:coal_ore', 'minecraft:infested_stone'
+)) { [void]$sourceVanillaTargets.Add($id) }
+$allowedSourceTracked = [long]0
+if ($AuditMode -eq 'gt6_replacement' -and $isOverworldAudit) {
+    foreach ($id in $vanillaIds) {
+        if ($sourceVanillaTargets.Contains($id) -and $totals.ContainsKey($id)) {
+            $allowedSourceTracked += $totals[$id]
+        }
+    }
+}
+$forbiddenTracked = $vanilla - $allowedSourceTracked
 $gt6 = [long]0
 $springFluidIds = @(
     'gt6modern:liquid_extra_heavy_oil', 'gt6modern:liquid_heavy_oil',
@@ -343,7 +366,7 @@ if ($AuditMode -eq 'vanilla_baseline') {
     if ($isOverworldAudit -and $vanilla -le 0) { throw 'Vanilla baseline contains no tracked Overworld ore' }
     if ($gt6 -ne 0) { throw 'Vanilla baseline unexpectedly contains GT6 ore' }
 } else {
-    if ($vanilla -ne 0) { throw 'GT6 replacement still contains vanilla Overworld ore' }
+    if ($forbiddenTracked -ne 0) { throw 'GT6 replacement still contains forbidden vanilla Overworld ore' }
     if ($gt6 -le 0) { throw 'GT6 replacement contains no GT6 ore' }
     # T127G-W-I2 (D100): veins and surface rocks are Overworld-slice
     # features; the Nether window carries none by design.
@@ -373,8 +396,11 @@ if ($AuditMode -eq 'vanilla_baseline') {
 }
 
 $secondTotals = Get-TotalMap $second
-foreach ($key in @($totals.Keys)) {
-    $firstCount = $totals[$key]
+$totalKeys = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($key in $totals.Keys) { [void]$totalKeys.Add($key) }
+foreach ($key in $secondTotals.Keys) { [void]$totalKeys.Add($key) }
+foreach ($key in $totalKeys) {
+    $firstCount = if ($totals.ContainsKey($key)) { $totals[$key] } else { [long]0 }
     $secondCount = if ($secondTotals.ContainsKey($key)) { $secondTotals[$key] } else { [long]0 }
     $delta = [Math]::Abs($firstCount - $secondCount)
     $largest = [Math]::Max($firstCount, $secondCount)
@@ -393,6 +419,7 @@ $totalRelativeDelta = $totalDelta / [double]$first.observed_ore_blocks
 $combined = [ordered]@{
     status = 'passed'
     seed = $first.seed
+    configuration_text = $configurationText
     configuration_digest = $first.configuration_digest
     first_deterministic_digest = $first.deterministic_digest
     second_deterministic_digest = $second.deterministic_digest
@@ -402,6 +429,8 @@ $combined = [ordered]@{
     maximum_bucket_delta = $maximumBucketDelta
     chunk_count = $first.bounds.chunk_count
     vanilla_tracked_ore_blocks = $vanilla
+    allowed_source_tracked_ore_blocks = $allowedSourceTracked
+    forbidden_tracked_ore_blocks = $forbiddenTracked
     gt6_ore_blocks = $gt6
     spring_fluid_body_blocks = $springFluidBodies
     decor_blocks = $decorBlocks
@@ -429,6 +458,8 @@ $markdown += "- 两次逐块摘要完全一致：$(if ($exactDigestMatch) { '是
 $markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativeDelta）"
 $markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
 $markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
+$markdown += "- D139 源明确允许的已跟踪方块数：$allowedSourceTracked"
+$markdown += "- 禁止的已跟踪原版方块数：$forbiddenTracked"
 $markdown += "- GT6 自有矿石方块数：$gt6"
 $markdown += "- 流体泉体方块数（task 9 D096，单独计）：$springFluidBodies"
 $markdown += "decor blocks (task 10 D097, separate): $decorBlocks"
@@ -438,9 +469,9 @@ if ($AuditMode -eq 'gt6_replacement') {
     $markdown += '- 两次地表岩石摘要完全一致：是'
 }
 $markdown += if ($AuditMode -eq 'vanilla_baseline') {
-    '- 替代模式零原版矿石门：等待 T103 执行'
+    '- 替代模式禁止原版矿石门：此为原版基线，不适用'
 } else {
-    '- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过'
+    '- 替代模式硬门：禁止的已跟踪原版方块为零、GT6 矿石非空、适用维度矿脉检查及两次精确一致，全部通过'
 }
 $markdown | Set-Content -LiteralPath (Join-Path $script:ReportRoot 'summary.zh_CN.md') -Encoding utf8
 Copy-Item -LiteralPath (Join-Path $script:ReportRoot "$runPrefix-a\surface-rocks.json") `
